@@ -1,0 +1,1 @@
+Sửa bài dựa trên lỗi được cung cấp. Loại bỏ tuyên bố không đủ căn cứ, không bịa thêm nguồn, sửa metadata và cấu trúc, tăng giá trị bằng phân tích hoặc ví dụ đề xuất trung thực. Giữ nguyên góc tiếp cận và category. Tuân thủ đầy đủ hướng dẫn article_writer; trả về Article schema hoàn chỉnh, không chỉ đoạn sửa.
