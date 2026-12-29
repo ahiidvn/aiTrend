@@ -40,3 +40,6 @@ prompt_format_policy: legacy_fixed
 prompt_runtime_tests: false
 fresh_discovery: false
 transient_recovery_rounds: 0
+
+# Historical resume tests use the explicit legacy policy.
+editorial_run_policy: legacy_resume

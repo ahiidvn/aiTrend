@@ -28,6 +28,22 @@ def isolated_runtime_env(monkeypatch):
         monkeypatch.delenv(name, raising=False)
 
 
+@pytest.fixture(autouse=True)
+def virtual_provider_clock(monkeypatch):
+    # All API calls in this suite are mocks. Advance the same provider clock
+    # used by rate-limit checks instead of sleeping for wall-clock minutes.
+    # Keep this isolated to src.ai; network/timeouts still use real clocks.
+    from datetime import timedelta
+    from types import SimpleNamespace
+    from src import ai, storage
+    clock=[storage.now()]
+    def sleep(seconds):
+        clock[0]+=timedelta(seconds=max(0,seconds))
+    monkeypatch.setattr(ai,'now',lambda:clock[0])
+    monkeypatch.setattr(storage,'now',lambda:clock[0])
+    monkeypatch.setattr(ai,'time',SimpleNamespace(sleep=sleep,monotonic=ai.time.monotonic))
+
+
 def build_test_root(destination, project_root=ROOT):
     # Snapshot of default config for deterministic tests; actual repository config
     # and state are validated separately by the offline CLI in the workflow.

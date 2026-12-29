@@ -112,6 +112,8 @@ def recover_revision(root,t,ev,s,current_run,report):
     A later full rewrite can be shallower than an accepted local patch. Keep
     matching evidence and fresh verification mandatory; never restore a score.
     """
+    from .config import fresh_only
+    if fresh_only(s): return None
     base=root/'reports'/'checkpoints'; key=topic_key(t)
     def run_order(path):
         parts=re.findall(r'\d+',path.name)

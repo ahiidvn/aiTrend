@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 from email.utils import parsedate_to_datetime
 from pydantic import ValidationError
 from .storage import digest,now
-from .config import ConfigError,allowed_models,require_live_credentials,model_rate_limits
+from .config import ConfigError,allowed_models,require_live_credentials,model_rate_limits,fresh_only
 from . import model_quota as quota
 from .response_json import read_response,wire_schema,ResponseError
 
@@ -93,6 +93,9 @@ class Gemini:
             # SDK retries disabled: all attempts pass through our quota ledger.
             client=genai.Client(api_key=key,http_options=types.HttpOptions(timeout=s.gemini_timeout_seconds*1000,retry_options=types.HttpRetryOptions(attempts=1)))
         self.client=client
+        # Cache only within this client/execution in fresh-only mode. Never
+        # read an old editorial response even if prompts and evidence match.
+        self.cache={} if fresh_only(s) else self.state.data['cache']
         self.unavailable=set()
         self.stage="unspecified"
         self.health=self.state.data.setdefault("model_health",{})
@@ -143,7 +146,7 @@ class Gemini:
         # A syntactically valid but editorially rejected patch must not be replayed.
         key=getattr(self,'last_cache_key',None)
         if key:
-            self.state.data['cache'].pop(key,None)
+            self.cache.pop(key,None)
             self.state.save()
             self.last_cache_key=None
 
@@ -185,11 +188,11 @@ class Gemini:
         keys={m:digest([m,prompt_text,schema.model_json_schema(),max_output or self.s.max_output_tokens]) for m in self.models}
         for model,key in keys.items():
             if self.stage=='smoke_test': break  # A connectivity check must actually call the API.
-            cached=self.state.data['cache'].get(key)
+            cached=self.cache.get(key)
             if cached:
                 try:
                     result=schema.model_validate(cached['data']); self.last_cache_key=key; self.report['cache_hits']+=1; done('cached',model); return result
-                except (ValidationError,KeyError): self.state.data['cache'].pop(key,None)
+                except (ValidationError,KeyError): self.cache.pop(key,None)
         for model in self.models:
             q=quota.day_row(self.state,now())
             if q.get('blocked'):
@@ -223,7 +226,10 @@ class Gemini:
                     self.report['model_attempts'][-1].update(outcome='success',duration_seconds=round(time.monotonic()-started,2))
                     self.health.pop(model,None)
                     if self.stage!='smoke_test':
-                        self.state.data['cache'][key]={'data':result.model_dump(),'model':model}
+                        self.cache[key]={'data':result.model_dump(),'model':model}
+                        if fresh_only(self.s):
+                            for expired in list(self.cache)[:max(0,len(self.cache)-self.s.max_cache_entries)]:
+                                self.cache.pop(expired,None)
                         self.last_cache_key=key
                     self.state.prune(self.s); self.state.save(); done('completed',model); return result
                 except Exception as exc:

@@ -68,6 +68,9 @@ class Settings(BaseModel):
     prompt_format_policy: Literal['adaptive','legacy_fixed'] = 'adaptive'
     prompt_runtime_tests: bool = True
     fresh_discovery: bool = True
+    # Fresh discovery is independent of editorial recovery. Production starts
+    # every execution with a new candidate queue; legacy mode is opt-in only.
+    editorial_run_policy: Literal['fresh_only','legacy_resume'] = 'fresh_only'
     published_dedup_enabled: bool = True
     published_require_complete_index: bool = False
     published_feed_max_pages: int = Field(default=30, ge=1, le=100)
@@ -99,6 +102,9 @@ class Source(BaseModel):
 def load_yaml(root, name):
     return yaml.safe_load((root / 'config' / (name+'.yaml')).read_text(encoding='utf-8'))
 
+def fresh_only(settings):
+    return getattr(settings,'editorial_run_policy','fresh_only') == 'fresh_only'
+
 def load_config(root=ROOT):
     from .network import canonical_url
     raw=load_yaml(root,'settings')
@@ -106,6 +112,7 @@ def load_config(root=ROOT):
     for key in ('max_input_tokens','max_output_tokens','max_retries'):
         if os.getenv(key.upper(), "").strip(): raw[key]=os.environ[key.upper()].strip()
     settings=Settings.model_validate(raw)
+    if fresh_only(settings): settings.fresh_discovery=True
     if settings.auto_publish: raise ConfigError('Auto publishing is outside scope')
     ZoneInfo(settings.timezone); canonical_url(settings.target_website)
     categories=load_yaml(root,'categories'); scoring=load_yaml(root,'scoring'); models=load_yaml(root,'models')

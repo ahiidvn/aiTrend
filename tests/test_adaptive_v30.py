@@ -34,9 +34,9 @@ def verdict():
     return TrialVerdict(checks=[TrialCheck(index=0,verdict='pass',excerpt='A1',reason='Mã còn nguyên'),TrialCheck(index=1,verdict='pass',excerpt='A2 | hoàn tất',reason='Trạng thái đúng')],failures=[])
 
 def test_defaults_and_short_flexible_prompt(config,adaptive,analyzed_topic,deep_article):
-    d=config[0].model_dump(); [d.pop(k) for k in ('prompt_format_policy','prompt_runtime_tests','fresh_discovery','transient_recovery_rounds')]
+    d=config[0].model_dump(); [d.pop(k) for k in ('prompt_format_policy','prompt_runtime_tests','fresh_discovery','transient_recovery_rounds','editorial_run_policy')]
     defaults=Settings.model_validate(d)
-    assert defaults.prompt_format_policy=='adaptive' and defaults.prompt_runtime_tests and defaults.fresh_discovery and defaults.transient_recovery_rounds==2
+    assert defaults.prompt_format_policy=='adaptive' and defaults.prompt_runtime_tests and defaults.fresh_discovery and defaults.transient_recovery_rounds==2 and defaults.editorial_run_policy=='fresh_only'
     deep_article.workflow_steps=[step()]; c=profile(analyzed_topic,adaptive)
     assert prompt_metrics(step().prompt,c)['deficit']==0 and prompt_metrics('',c)['deficit']>0
     assert not measure(deep_article,analyzed_topic,adaptive)['errors']

@@ -7,6 +7,7 @@ from .schemas import Topic, TopicScores
 from .research import diverse_evidence, source_policy, publisher, dossier_info, tokens, repository_key
 from .intelligence import duplicate, weighted, TOPIC_MAX, topic_key, similarity
 from .content_audit import EDITORIAL_VERSION
+from .config import fresh_only
 
 # Avoid pretending that observed coverage is measured SEO demand.
 PROMPT_TERMS = {'prompt','prompting','prompts','chaining','workflow','workflows','agent','agents','context','engineering','instruction','instructions'}
@@ -63,7 +64,7 @@ def rank_topic(t,ev,s,weights):
     fresh=any(now()-timedelta(days=s.discovery_lookback_days)<=d<=now()+timedelta(days=1) for d in dates)
     n=len({publisher(e) for e in ev}); total=sum(len(e.text) for e in ev)
     t.scores=TopicScores(freshness=20 if fresh else 12 if t.release_status=='evergreen' else 7,trend=13 if any(e.signal and e.signal_type for e in ev) else min(10,4+2*n),utility=19 if t.content_type in ('Prompt Workflow','How-to Tutorial') else 16,search_intent=13,reliability=round(max(e.reliability for e in ev)*.15),originality=8,depth=5 if total>=3500 else 3)
-    if s.fresh_discovery:
+    if s.fresh_discovery or fresh_only(s):
         from .trends import rank_signals
         t.scores.freshness,t.scores.trend=rank_signals(ev[0],ev,s)
     return weighted(t.scores,weights,TOPIC_MAX)
@@ -73,7 +74,8 @@ def select_candidates(ev,state,s,cats,scoring,args,report):
     byid={e.id:e for e in ev}; byurl={e.url:e for e in ev}
     proposals=[]
     # Restore the exact topic from a prior run, but re-fetch evidence and re-check policy.
-    for p in state.data['pending']:
+    clean_run=fresh_only(s)
+    for p in ([] if clean_run else state.data['pending']):
         if not p.get('topic'): continue
         try: t=Topic.model_validate(p['topic'])
         except ValueError: continue
@@ -98,6 +100,8 @@ def select_candidates(ev,state,s,cats,scoring,args,report):
         seen.add(key)
         row={'topic_id':key,'topic':t.title,'anchor_url':anchor.url,'category':t.category,'resumed':resumed}
         decisions.append(row)
+        if clean_run and anchor.signal_details.get('fresh_observation') is not True:
+            row.update(status='rejected',reason='not observed in current discovery scan'); report['rejected_topics']+=1; continue
         if not substantive(anchor):
             row.update(status='rejected',reason='insufficient substantive source text'); report['rejected_topics']+=1; continue
         d=duplicate(t,state.data['history'])
@@ -110,7 +114,7 @@ def select_candidates(ev,state,s,cats,scoring,args,report):
             report['duplicate_topics']+=1
             report['published_duplicates_skipped']=report.get('published_duplicates_skipped',0)+1
             continue
-        related_pool=[e for e in ev if related(anchor,e)]
+        related_pool=[e for e in ev if (not clean_run or e.signal_details.get('fresh_observation') is True) and related(anchor,e)]
         # Keep anchor first; related sources are independently screened. No unrelated source padding.
         evidence=diverse_evidence(t,seed,[] if resumed and len(seed)==len(t.evidence_ids) else related_pool,s,prevalidated=True)
         if anchor.id not in {e.id for e in evidence}:
@@ -124,12 +128,20 @@ def select_candidates(ev,state,s,cats,scoring,args,report):
         score=weighted(t.scores,scoring['topic'],TOPIC_MAX) if resumed and not s.fresh_discovery else rank_topic(t,evidence,s,scoring['topic'])
         row['score']=score
         fingerprint=digest([(e.id,digest(e.text)) for e in evidence]); previous=state.data.get('editorial_rejections',{}).get(key,{})
-        if previous.get('editorial_version')==EDITORIAL_VERSION and previous.get('fingerprint')==fingerprint and (date_parse(previous.get('at')) or now()-timedelta(days=2))>now()-timedelta(hours=24):
+        if not clean_run and previous.get('editorial_version')==EDITORIAL_VERSION and previous.get('fingerprint')==fingerprint and (date_parse(previous.get('at')) or now()-timedelta(days=2))>now()-timedelta(hours=24):
             row.update(status='deferred',reason='unchanged evidence; recently rejected editorial review'); continue
         # Ranking threshold is advisory: select defensible lower-ranked topics rather than bypass quality checks.
         row.update(status='eligible',reason='priority' if score>=s.min_topic_score else 'evidence-qualified, below ranking target')
+        if clean_run:
+            from .trends import current_signal_band
+            band,reason=current_signal_band(anchor,s)
+            row.update(current_signal_band=band,current_signal_reason=reason,discovery_origin='current_scan')
         ranked.append((resumed,score,t,evidence,row))
-    ranked.sort(key=lambda x:(x[0],x[1]>=s.min_topic_score,x[1],x[4]['source_policy']=='multi_source') if s.fresh_discovery else (x[0],x[1]>=s.min_topic_score,x[4]['source_policy']=='multi_source',x[1]),reverse=True)
+    if clean_run:
+        from .trends import SIGNAL_BANDS
+        ranked.sort(key=lambda x:(SIGNAL_BANDS[x[4]['current_signal_band']],x[1],x[4]['source_policy']=='multi_source'),reverse=True)
+    else:
+        ranked.sort(key=lambda x:(x[0],x[1]>=s.min_topic_score,x[1],x[4]['source_policy']=='multi_source') if s.fresh_discovery else (x[0],x[1]>=s.min_topic_score,x[4]['source_policy']=='multi_source',x[1]),reverse=True)
     result=[]; anchors=[]
     for resumed,score,t,evidence,row in ranked:
         # Related titles / same method and same anchor do not monopolize the queue.
@@ -137,6 +149,8 @@ def select_candidates(ev,state,s,cats,scoring,args,report):
             row.update(status='duplicate',reason='near-identical candidate title'); report['duplicate_topics']+=1; continue
         if len(result)>=s.max_candidate_topics:
             row.update(status='deferred',reason='candidate limit'); continue
-        anchors.append(t); row['status']='selected'; result.append((score,t,evidence))
+        anchors.append(t); row['status']='selected'
+        if clean_run: row['discovery_rank']=len(result)+1
+        result.append((score,t,evidence))
     report['qualified_topics']=len(result)
     return result

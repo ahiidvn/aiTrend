@@ -1,7 +1,7 @@
 import argparse, json, os, sys, re, time
 from datetime import datetime
 from pathlib import Path
-from .config import ROOT,load_config,allowed_models,ConfigError,require_live_credentials
+from .config import ROOT,load_config,allowed_models,ConfigError,require_live_credentials,fresh_only
 from .storage import State,StateError,atomic_json,atomic_text,stamp,digest,slug
 from .network import Fetcher
 from .collect import collect,sitemap_links
@@ -19,7 +19,7 @@ from .integrity import prepare_plan, final_integrity, overlap_report
 from .depth import enabled as deep_enabled, measure as measure_depth
 from .published import sync as sync_published, check as check_published
 
-APPLICATION_VERSION='3.0.4'
+APPLICATION_VERSION='3.1.0'
 
 STATUSES={'SUCCESS','PARTIAL_SUCCESS','NO_QUALIFIED_TOPICS','RATE_LIMITED','QUOTA_EXHAUSTED','CONFIG_ERROR','FAILED','DRY_RUN','DISCOVERY_ONLY','DEFERRED','QUALITY_REJECTED'}
 def report_base(run,mode):
@@ -62,6 +62,7 @@ def checkpoint(root,run,t,evidence,stage,value,report,errors=None):
 
 
 def pending_add(state,t,evidence,reason,s):
+    if fresh_only(s): return
     key=topic_key(t); rows=state.data['pending']; rows[:]=[p for p in rows if p.get('id')!=key]
     rows.insert(0,{'id':key,'title':t.title,'product':t.product,'topic':t.model_dump(),'urls':[e.url for e in evidence],'refs':[e.public() for e in evidence],'reason':reason,'at':stamp()}); state.prune(s); state.save()
 def rejected_hold(state,t,evidence):
@@ -97,16 +98,24 @@ def evaluate(root,s,t,a,ev,brief,ai,history,scoring,stage,plan=None):
     result={**review.model_dump(),'quality_score':q,'stage':stage,'deterministic_errors':code_errors,'gate_errors':list(errs),'word_count':count,'content_audit':audit,'writing_contract':writing_contract(a,t,s),'editorial_version':EDITORIAL_VERSION,'score_floors':floors,'gate_passed':not errs}
     if plan is not None and stage.startswith('final_review') and not errs:
         checkpoint(root,ai.run_id,t,ev,stage,review,ai.report)
-        integrity,issues=final_integrity(root,s,t,a,ev,brief,plan,ai,prompt,bounded_data,checkpoint,stage)
-        errs.extend(issues)
-        result.update(integrity_audit=integrity,audit_incomplete=integrity.get('audit_incomplete',False),gate_errors=list(errs),gate_passed=not errs)
-        if not errs and s.prompt_runtime_tests and s.prompt_format_policy=='adaptive':
+        # Stabilize the text-only runtime examples before the expensive final
+        # integrity review. A failing prompt may change its workflow block;
+        # reviewing the whole pre-repair manuscript first wastes the approval.
+        # No tool execution is enabled by this order, and final export still
+        # requires independent integrity checks for the exact final article.
+        if s.prompt_runtime_tests and s.prompt_format_policy=='adaptive':
             from .prompt_trials import test_article_prompts
             trials,trial_errors=test_article_prompts(root,s,t,a,ev,ai,checkpoint)
             errs.extend(trial_errors)
             result.update(prompt_trials=trials,gate_errors=list(errs),gate_passed=not errs)
             if any(x['status']=='external_not_tested' for x in trials):
                 warns.append('Some prompts require external tools/media; only documented/manual verification, no execution claim')
+            if errs:
+                result['integrity_deferred_until_runtime_ready']=True
+                return result,errs,warns,count
+        integrity,issues=final_integrity(root,s,t,a,ev,brief,plan,ai,prompt,bounded_data,checkpoint,stage)
+        errs.extend(issues)
+        result.update(integrity_audit=integrity,audit_incomplete=integrity.get('audit_incomplete',False),gate_errors=list(errs),gate_passed=not errs)
     return result,errs,warns,count
 
 def revision_feedback(review):
@@ -322,6 +331,15 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
     if args.mode=='dry-run':
         allowed_models(models,s); report['status']='DRY_RUN'; report['warnings'].append('Configuration/state checked; no network, AI, or repository writes'); return
     ai=None
+    clean_run=fresh_only(s)
+    report['editorial_run_policy']=s.editorial_run_policy
+    if clean_run and args.mode in ('full','discovery-only'):
+        report['previous_work_ignored']={'pending_topics':len(state.data['pending']),'persistent_ai_cache_entries':len(state.data['cache']),'historical_stall_records':len(state.data.get('completion_stalls',{}))}
+        # Preserve historical reports, cache, model ledger and published index.
+        # Retire only the active backlog. It must not re-enter discovery.
+        state.data['pending']=[]
+        state.save()
+        report['fresh_discovery_policy']='Current scan only. No previous editorial checkpoints, pending URLs or persistent AI responses. Rank current signals; preserve published/history dedup and quota.'
     try:
         if args.mode in ('full','smoke-test'):
             ai=Gemini(s,models,state,run,report,client=ai_client)
@@ -335,7 +353,7 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
         state.published_posts=sync_published(root,s,fetcher,report)
         if s.published_require_complete_index and s.published_dedup_enabled and report['published_feed']['status']!='synced':
             report['status']='DEFERRED'; report['warnings'].append('Complete published index required; skipped editorial generation'); return
-        ev=collect(s,sources,fetcher,state,report,args.category,args.product,args.topic,force=s.fresh_discovery or args.mode=='discovery-only')
+        ev=collect(s,sources,fetcher,state,report,args.category,args.product,args.topic,force=clean_run or s.fresh_discovery or args.mode=='discovery-only')
         report['discovered_topics']=len(ev); state.save()
         if not ev:
             if s.fresh_discovery:
@@ -359,14 +377,21 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
         # another fresh research cycle. Among recoverable candidates, prefer
         # the one with the smallest measurable completion gap.
         recoverable={}
-        for _,candidate,candidate_ev in scored:
-            restored=recover_revision(root,candidate,candidate_ev,s,run,report)
-            if restored: recoverable[topic_key(candidate)]=restored
+        if not clean_run:
+            for _,candidate,candidate_ev in scored:
+                restored=recover_revision(root,candidate,candidate_ev,s,run,report)
+                if restored: recoverable[topic_key(candidate)]=restored
         def completion_priority(item):
             _,candidate,_=item; saved=recoverable.get(topic_key(candidate))
-            return (0,deficit(writing_contract(saved[1],candidate,s))) if saved else (1,0)
-        scored=sorted(scored,key=completion_priority)
-        if s.fresh_discovery:
+            if not saved: return (1,0,0)
+            # Previous missing audit counts are scheduling hints, not approvals.
+            # Prefer nearly completed audits over candidates with real content
+            # issues when their measurable writing deficits are identical.
+            remaining=state.data.get('completion_stalls',{}).get(topic_key(candidate),{}).get('audit_remaining')
+            hint=remaining if isinstance(remaining,int) and not isinstance(remaining,bool) and remaining>=0 else 10000
+            return (0,deficit(writing_contract(saved[1],candidate,s)),hint)
+        if not clean_run: scored=sorted(scored,key=completion_priority)
+        if s.fresh_discovery and not clean_run:
             report['fresh_discovery_policy']='Refresh all configured sources and compare observed signals; finish recoverable work first unless held.'
         report['completion_candidates']=[{'topic_id':topic_key(t),'resumable':topic_key(t) in recoverable} for _,t,_ in scored]
         active=0; research_trials=0
@@ -459,7 +484,9 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                 else:
                     report['rejected_output_paths'].append(path)
                     report['rejected_topics']+=1
-                    if deep_enabled(s):
+                    if clean_run:
+                        report['completion_queue'][-1]['disposition']='archived_not_queued'
+                    elif deep_enabled(s):
                         key=topic_key(t); stalls=state.data.setdefault('completion_stalls',{})
                         ending=measure_depth(article,t,s)['deficit']; prior=stalls.get(key,{})
                         fingerprint=digest([(e.id,digest(e.text)) for e in evidence])
@@ -505,6 +532,8 @@ def summary(report):
     for stage in report.get('stage_progress',[]): lines.append(f"- {stage.get('stage','unknown')}: {stage.get('status','unknown')}")
     for item in report.get('editorial_progress',{}).values():
         lines.append(f"- Candidate checkpoint: {item.get('narrative_words',0)} narrative words; remaining deficit {item.get('remaining_deficit',0)}; unreviewed until final gate passes.")
+    if report.get('editorial_run_policy')=='fresh_only':
+        lines.extend(['','## Fresh discovery policy','Every execution selects topics from the current scan; prior unfinished work is not queued.',f"Retired pending topics: {report.get('previous_work_ignored',{}).get('pending_topics',0)}",'Persistent editorial cache and historical checkpoints are not read.'])
     pub=report.get('published_feed')
     if pub:
         lines.extend(['','## Published Blogger index',f"Status: {pub['status']}; posts: {pub['posts_indexed']}; body-text records (may be partial): {pub['full_text_posts']}; summary-only: {pub['summary_posts']}; permalink-only: {pub['sitemap_only_posts']}",f"Published duplicates skipped: {report.get('published_duplicates_skipped',0)}",'See published_duplicate_checks and published_feed in the run JSON.'])
@@ -542,7 +571,7 @@ def main(argv=None,root=ROOT):
     except QuotaExhausted as exc: report['status']='PARTIAL_SUCCESS' if report['generated_articles'] else 'QUOTA_EXHAUSTED'; report['warnings'].append(str(exc))
     except RateLimited as exc: report['status']='PARTIAL_SUCCESS' if report['generated_articles'] else 'RATE_LIMITED'; report['warnings'].append(str(exc))
     except (RequestBudget,ProviderUnavailable) as exc: report['status']='PARTIAL_SUCCESS' if report['generated_articles'] else 'DEFERRED'; report['warnings'].append(str(exc))
-    except KeyboardInterrupt: report['status']='PARTIAL_SUCCESS' if report['generated_articles'] else 'DEFERRED'; report['warnings'].append('Runner time window ended; saved pending work for next run')
+    except KeyboardInterrupt: report['status']='PARTIAL_SUCCESS' if report['generated_articles'] else 'DEFERRED'; report['warnings'].append('Runner time window ended; checkpoints retained for inspection. Next fresh-only run starts a new discovery scan.' if report.get('editorial_run_policy')=='fresh_only' else 'Runner time window ended; saved pending work for next run')
     except (ConfigError,StateError) as exc: report['status']='CONFIG_ERROR'; report['errors'].append(str(exc))
     except Exception as exc: report['status']='FAILED'; report['errors'].append('Pipeline failure: '+type(exc).__name__)
     report['finished_at']=stamp(); report['duration_seconds']=round(time.monotonic()-start,2)

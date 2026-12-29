@@ -116,3 +116,35 @@ def rank_signals(anchor,evidence,s):
     regional=any(e.signal_details.get('regional_search_matches') for e in evidence)
     corroboration=min(3,max(0,len({e.publisher or e.source_id for e in evidence})-1))
     return freshness,min(15,max(3,signal+corroboration+(4 if regional else 0)))
+
+
+# Ranking labels describe observed signals, not guaranteed search demand. A
+# recently collected cumulative star count alone cannot prove a hot trend.
+SIGNAL_BANDS={'unconfirmed':0,'established':1,'recent_activity':2,'current_attention':3}
+
+
+def current_signal_band(anchor,s):
+    from .collect import date_parse
+    detail=anchor.signal_details
+    if detail.get('fresh_observation') is not True:
+        return 'unconfirmed','No observation in the current scan'
+    at=now(); cut=at-timedelta(days=s.discovery_lookback_days)
+    def recent(value):
+        d=date_parse(value)
+        return bool(d and cut<=d<=at+timedelta(days=1))
+    if detail.get('regional_search_matches'):
+        return 'current_attention','Matched a current regional search spike'
+    if anchor.signal_type=='hacker_news_points' and recent(anchor.published):
+        if anchor.signal>=10 or detail.get('comments',0)>=3:
+            return 'current_attention','Recent discussion with observed engagement'
+    if anchor.signal_type=='github_repository_stars':
+        growth=detail.get('star_change'); hours=detail.get('observation_hours')
+        if isinstance(growth,int) and growth>=5 and isinstance(hours,(int,float)) and .5<=hours<=168:
+            return 'current_attention','Observed repository star growth during a recent comparison window'
+        if recent(detail.get('activity_at')) or recent(anchor.published):
+            return 'recent_activity','Recently created or pushed repository; not necessarily a release'
+        if anchor.signal>=100:
+            return 'established','Observed cumulative stars, not current search volume'
+    elif recent(anchor.published) or recent(anchor.updated):
+        return 'recent_activity','Recent dated source publication or update'
+    return 'unconfirmed','Freshly fetched source without a verified recent attention signal'

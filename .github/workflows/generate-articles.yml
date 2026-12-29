@@ -2,7 +2,7 @@ name: AI Trend & Blog Intelligence
 on:
   schedule:
     # 01:15 UTC = 08:15 Vietnam time; schedules may be delayed by GitHub.
-    - cron: '15 1,6,11 * * *'  # 08:15, 13:15, 18:15 ICT; resume pending work as well as fresh discovery
+    - cron: '15 1,6,11 * * *'  # 08:15, 13:15, 18:15 ICT; fresh discovery every execution; no old drafts
   workflow_dispatch:
     inputs:
       mode:

@@ -7,6 +7,7 @@ from bs4 import BeautifulSoup
 from defusedxml import ElementTree as ET
 from .network import canonical_url,FetchError
 from .storage import now,digest
+from .config import fresh_only
 
 def date_parse(value):
     if not value: return None
@@ -120,7 +121,10 @@ def is_official(source,url):
     return host==origin or (bool(source.publisher) and publisher_for(source,url,{})==source.publisher and publisher_for(source,source.url,{})==source.publisher)
 
 def collect(s,sources,fetcher,state,report,category='',target='',topic='',force=False):
-    candidates=[]; cutoff=now()-timedelta(days=s.discovery_lookback_days); pending_urls={u for p in state.data['pending'] for u in p.get('urls',[])}
+    clean_run=fresh_only(s)
+    force=force or clean_run
+    pending_rows=[] if clean_run else state.data['pending']
+    candidates=[]; cutoff=now()-timedelta(days=s.discovery_lookback_days); pending_urls={u for p in pending_rows for u in p.get('urls',[])}
     for source in sorted(sources,key=lambda x:-x.priority):
         if not source.enabled or (category and source.category!=category and source.category!='general'): continue
         cached=state.data['sources'].get(source.id,{}); last=date_parse(cached.get('at'))
@@ -146,7 +150,7 @@ def collect(s,sources,fetcher,state,report,category='',target='',topic='',force=
             report['sources_failed']+=1; report['warnings'].append(f'{source.id}: {type(e).__name__}: {str(e)[:120] if isinstance(e,FetchError) else "source parse failed"}')
     # Retry pending evidence even if it has already fallen out of an RSS feed.
     registry={source.id:source for source in sources if source.enabled}
-    for pending in state.data['pending']:
+    for pending in pending_rows:
         for ref in pending.get('refs',[]):
             source=registry.get(ref.get('source_id'))
             if not source or (category and source.category!=category and source.category!='general'): continue
@@ -159,10 +163,10 @@ def collect(s,sources,fetcher,state,report,category='',target='',topic='',force=
         if u in seen: continue
         seen.add(u); rank=per.get(source.id,0); per[source.id]=rank+1
         query=' '.join([target,topic]).lower().strip(); title=row.get('title','').lower(); match=sum(w in title for w in query.split() if len(w)>2)
-        unique.append(((-int(u in pending_urls),-match,rank,int(u in state.data['processed']),-source.priority),source,row,u))
+        unique.append(((-int(u in pending_urls),-match,rank,0 if clean_run else int(u in state.data['processed']),-source.priority),source,row,u))
     evidence=[]
     ordered=sorted(unique,key=lambda x:x[0])
-    if getattr(s,'fresh_discovery',False):
+    if getattr(s,'fresh_discovery',False) and not clean_run:
         # Reserve space for new discovery even if many old topics are pending.
         old=[x for x in ordered if x[3] in pending_urls]; new=[x for x in ordered if x[3] not in pending_urls]
         share=min(len(old),max(1,s.max_fetch_pages//3)) if new else len(old)
@@ -175,7 +179,7 @@ def collect(s,sources,fetcher,state,report,category='',target='',topic='',force=
             if recent and recent>now()+timedelta(days=1): continue
             if recent and recent<cutoff and u not in pending_urls and not (target or topic or source.evergreen): continue
             if any(e.url==final for e in evidence): continue
-            evidence.append(Evidence(digest(final)[:16],final,page['title'] or row['title'],source.name,source.id,source.category,is_official(source,final),source.reliability,published,updated,now().isoformat(),page['author'] or row.get('author',''),page['text'],int(row.get('signal') or 0),publisher_for(source,final,row),row.get('signal_type',''),source.evergreen,row.get('signal_url',''),({k:v for k,v in {'fresh_observation':bool(row.get('fresh_observation')),'activity_at':row.get('activity_at'),'comments':row.get('comments',0)}.items() if v is not None} if getattr(s,'fresh_discovery',False) else {})))
+            evidence.append(Evidence(digest(final)[:16],final,page['title'] or row['title'],source.name,source.id,source.category,is_official(source,final),source.reliability,published,updated,now().isoformat(),page['author'] or row.get('author',''),page['text'],int(row.get('signal') or 0),publisher_for(source,final,row),row.get('signal_type',''),source.evergreen,row.get('signal_url',''),({k:v for k,v in {'fresh_observation':bool(row.get('fresh_observation')),'activity_at':row.get('activity_at'),'comments':row.get('comments',0)}.items() if v is not None} if clean_run or getattr(s,'fresh_discovery',False) else {})))
         except Exception as e: report['warnings'].append(f'{source.id} article fetch skipped: {type(e).__name__}')
     report['evidence_collected']=len(evidence)
     report['evidence_publishers']=len({e.publisher for e in evidence})

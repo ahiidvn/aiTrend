@@ -13,6 +13,7 @@ from .evidence_ids import normalized
 from .intelligence import words, topic_key
 from .storage import digest
 from .precision_repair import article_anchors, resolve_article_anchor
+from .review_reference import bind_reference, traceable
 
 
 class CoveragePatch(Strict):
@@ -120,10 +121,7 @@ def _valid_record(group, row, blocks, contract):
     # not check semantic truth, which must be assessed by the provider.
     if group in ('fact_checks', 'block_checks'):
         return len(words(row.rationale)) >= 5
-    return (row.block_id in contract['depth_checks']
-            and 10 <= len(words(row.excerpt)) <= 50
-            and normalized(row.excerpt) in normalized(blocks.get(row.block_id, ''))
-            and len(words(row.rationale)) >= 12)
+    return traceable(row,blocks,set(contract['depth_checks']),adaptive=True)
 
 
 def coverage_targets(audit, manifest, brief, deep=True):
@@ -147,7 +145,7 @@ def coverage_targets(audit, manifest, brief, deep=True):
 def audit_errors(audit, manifest, brief, deep):
     from .integrity import integrity_errors
     from .depth import review_errors
-    return sorted(set(integrity_errors(audit, manifest) + (review_errors(audit, manifest, brief) if deep else [])))
+    return sorted(set(integrity_errors(audit, manifest) + (review_errors(audit, manifest, brief, adaptive=True) if deep else [])))
 
 
 def coverage_only(errors):
@@ -201,8 +199,9 @@ def review_with_recovery(root, s, t, a, ev, brief, plan, ai, prompt, bounded_dat
     argument_prompt = prompt(root,'argument_coverage')
     # Include complete collected text, not only bounded passages, to prevent
     # reuse after an unseen portion of a source changes.
-    context = digest(['integrity-coverage-v3.0.4', base_prompt, patch_prompt, argument_prompt, base_data, deep, [(e.id,e.url,digest(e.text)) for e in ev]])
-    audit, restored = _restore(root, t, context)
+    context = digest(['integrity-coverage-v3.0.5', base_prompt, patch_prompt, argument_prompt, base_data, deep, [(e.id,e.url,digest(e.text)) for e in ev]])
+    from .config import fresh_only
+    audit, restored = (None,None) if fresh_only(s) else _restore(root, t, context)
     if audit is None:
         audit = ai.ask(base_prompt, base_data, IntegrityReview, max_output=10000)
         # The primary audit may already use catalog IDs. Never choose an ID
@@ -210,8 +209,10 @@ def review_with_recovery(root, s, t, a, ev, brief, plan, ai, prompt, bounded_dat
         anchors=base_data.get('article_anchors',[])
         for key in ARGUMENTS:
             setattr(audit,key,resolve_article_anchor(getattr(audit,key),anchors))
+        block_text={b['block_id']:b['text'] for b in manifest['blocks']}
+        allowed=set(coverage_contract(manifest,brief,deep)['depth_checks'])
         for group in ('depth_checks','answer_checks'):
-            setattr(audit,group,[resolve_article_anchor(row,anchors) for row in getattr(audit,group)])
+            setattr(audit,group,[bind_reference(resolve_article_anchor(row,anchors),block_text,allowed) for row in getattr(audit,group)])
     else:
         ai.report.setdefault('integrity_recovery_resumed', []).append({'topic_id':topic_key(t),'path':restored,'article_digest':manifest['article_digest']})
     def persist():
@@ -266,7 +267,9 @@ def review_with_recovery(root, s, t, a, ev, brief, plan, ai, prompt, bounded_dat
         attempts = Counter()
         while coverage_only(audit_errors(audit,manifest,brief,deep)):
             targets = coverage_targets(audit,manifest,brief,deep).get(group,[])
-            batch = [i for i in targets if attempts[i]<2][:4]
+            available=[i for i in targets if attempts[i]<2]
+            first=[i for i in available if attempts[i]==0]
+            batch=first[:4] if first else available[:1]
             if not batch:
                 break
             for i in batch:
@@ -283,12 +286,16 @@ def review_with_recovery(root, s, t, a, ev, brief, plan, ai, prompt, bounded_dat
                      'requested_group':group,'requested_ids':batch,
                      'blocks':blocks,'claims':manifest['claims'],
                      'reader_questions':[{'question_index':i,'question':brief.must_answer[i]} for i in batch] if group=='answer_checks' else [],
-                     'audit_requirements':{'claim_or_block_rationale_words':5,'depth_or_answer_rationale_words':12,'excerpt_words':[10,50]}}
+                     'audit_requirements':{'claim_or_block_rationale_words':5,'depth_or_answer_rationale_words':5,'excerpt_words':[10,50]}}
             anchors=[]
             if group in ('depth_checks','answer_checks'):
                 anchors=article_anchors(blocks,set(contract['depth_checks']))
                 payload['article_anchors']=anchors
+                payload['block_reference_ids']=['@block:'+b['block_id'] for b in blocks if b['block_id'] in contract['depth_checks']]
+                payload['previous_records']=[row.model_dump() for row in getattr(audit,group) if getattr(row,key) in batch]
             p=patch_prompt
+            if any(attempts[i]>1 for i in batch):
+                payload['repair_feedback']='Previous response failed structural validation. Use a listed block reference ID, exactly one requested ID, and a specific rationale. Negative judgments remain blocking.'
             data=bounded_data(ev,payload,p,s,CoveragePatch)
             patch=ai.ask(p,data,CoveragePatch,max_output=4500)
             other=any(getattr(patch,g) for g in GROUPS if g!=group)
@@ -303,7 +310,7 @@ def review_with_recovery(root, s, t, a, ev, brief, plan, ai, prompt, bounded_dat
                 block_text={b['block_id']:b['text'] for b in manifest['blocks']}
                 for row in rows:
                     if group in ('depth_checks','answer_checks'):
-                        row=resolve_article_anchor(row,anchors)
+                        row=bind_reference(resolve_article_anchor(row,anchors),block_text,set(contract['depth_checks']))
                     i=getattr(row,key)
                     negative=(row.verdict!=('supported' if group=='fact_checks' else 'answered' if group=='answer_checks' else 'pass')
                               or (group=='block_checks' and row.source_use in ('derivative','uncertain'))
