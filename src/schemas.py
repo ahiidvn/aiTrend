@@ -1,0 +1,48 @@
+from pydantic import BaseModel,Field,ConfigDict
+from typing import Literal
+
+class Strict(BaseModel): model_config=ConfigDict(extra='forbid')
+class TopicScores(Strict):
+    freshness:int=Field(ge=0,le=20); trend:int=Field(ge=0,le=15); utility:int=Field(ge=0,le=20); search_intent:int=Field(ge=0,le=15); reliability:int=Field(ge=0,le=15); originality:int=Field(ge=0,le=10); depth:int=Field(ge=0,le=5)
+class Topic(Strict):
+    product:str; event:str; feature:str; event_date:str; release_status:Literal['released','beta','preview','announced','rumor','unknown','evergreen']; title:str; category:str; content_type:Literal['Product Introduction','New Feature Analysis','In-depth Review','How-to Tutorial','Tips & Tricks','Product Comparison','Free Alternatives','Practical Workflow','AI Prompt Guide','Prompt Workflow','Technology Explained','AI News Analysis','Beginner Guide','Advanced Guide','Problem & Solution','Best Practices']; search_intent:str; primary_keyword:str; secondary_keywords:list[str]; semantic_keywords:list[str]; long_tail_keywords:list[str]; related_entities:list[str]; user_questions:list[str]; angle:str; evidence_ids:list[str]; scores:TopicScores; rationale:str
+class TopicBatch(Strict): topics:list[Topic]
+class Claim(Strict):
+    claim:str; source_id:str; excerpt:str
+class Section(Strict):
+    heading:str; markdown:str; claims:list[Claim]
+class WorkflowStep(Strict):
+    title:str
+    input:str
+    prompt:str
+    expected_output:str
+    validation:str
+    handoff:str
+
+class Article(Strict):
+    title:str; seo_title:str; description:str; slug:str; category:str; tags:list[str]; summary:str; introduction:str; introduction_claims:list[Claim]; sections:list[Section]; conclusion:str; conclusion_claims:list[Claim]; limitations:list[str]; editorial_notes:list[str]; workflow_steps:list[WorkflowStep]=Field(default_factory=list)
+class QualityScores(Strict):
+    accuracy:int=Field(ge=0,le=20); sources:int=Field(ge=0,le=15); depth:int=Field(ge=0,le=15); utility:int=Field(ge=0,le=15); originality:int=Field(ge=0,le=10); seo:int=Field(ge=0,le=10); vietnamese:int=Field(ge=0,le=10); formatting:int=Field(ge=0,le=5)
+class Review(Strict):
+    scores:QualityScores; supported:bool; original:bool; fake_experience:bool; factual_issues:list[str]; issues:list[str]; improvements:list[str]
+
+class ResearchFinding(Strict):
+    statement:str
+    evidence_ids:list[str]
+    excerpt:str
+    excerpt_source_id:str
+    certainty:Literal['verified','qualified','conflicting']
+
+class ResearchBrief(Strict):
+    audience:str
+    reader_problem:str
+    distinct_angle:str
+    findings:list[ResearchFinding]
+    uncertainties:list[str]
+    outline:list[str]
+    practical_examples:list[str]
+    editorial_risks:list[str]
+    source_assessment:str
+    workflow_goal:str
+    workflow_plan:list[str]
+    trend_assessment:str
