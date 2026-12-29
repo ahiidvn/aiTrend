@@ -1,0 +1,203 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "research_brief",
+  "topic": {
+    "product": "activepieces/activepieces",
+    "event": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+    "feature": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub AI workflow projects"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "1b992a1e33483678"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 13,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "2.8",
+  "sources": [
+    {
+      "id": "1b992a1e33483678",
+      "url": "https://github.com/activepieces/activepieces",
+      "title": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+      "source": "GitHub AI workflow projects",
+      "source_id": "github_workflows",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2022-12-03T02:52:46+00:00",
+      "updated": "2026-12-29T03:03:03+00:00",
+      "accessed": "2026-12-29T08:28:31.646411+00:00",
+      "author": "",
+      "signal": 26363,
+      "publisher": "github:activepieces",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/activepieces/activepieces"
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "audience": "Lập trình viên, kỹ sư tự động hóa và người xây dựng quy trình AI cần đánh giá giải pháp tự triển khai thay thế Zapier hoặc tích hợp MCP server cho Claude Desktop, Cursor, Windsurf trước khi đầu tư thời gian cài đặt.",
+    "reader_problem": "Trang GitHub Activepieces dùng nhiều thông điệp tiếp thị tổng quát và số liệu không đồng nhất (~400 MCP, 280+ pieces, 200+ tích hợp), đồng thời phần trích đoạn không có hướng dẫn triển khai chi tiết hay bảng ranh giới giữa bản MIT và bản thương mại. Độc giả khó biết nên kiểm chứng gì trước khi chọn làm nền tảng tự động hóa hoặc MCP toolkit.",
+    "distinct_angle": "Không viết lại README và không giả lập hướng dẫn cài đặt CLI/Docker khi thiếu tài liệu. Phân tích tập trung vào kiến trúc cốt lõi có căn cứ (pieces TypeScript trên npm tự trở thành MCP server), chỉ rõ điểm mâu thuẫn số lượng tích hợp và ranh giới giấy phép MIT so với Commercial License, từ đó đưa ra quy trình 4 bước thẩm định và thiết kế đặc tả workflow có Human in the Loop trước khi triển khai thực tế.",
+    "findings": [
+      {
+        "statement": "Trong phạm vi tài liệu README của dự án, các tích hợp (pieces) được xây dựng theo framework TypeScript an toàn kiểu (type-safe) và khi đóng góp vào Activepieces sẽ tự động khả dụng như MCP server dùng được với LLM qua Claude Desktop, Cursor hoặc Windsurf.",
+        "evidence_ids": [
+          "1b992a1e33483678"
+        ],
+        "excerpt": "become automatically available as MCP servers that you can use with LLMs",
+        "excerpt_source_id": "1b992a1e33483678",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Số lượng tích hợp và MCP server trong chính hồ sơ repository không thống nhất: tiêu đề repository ghi khoảng 400 MCP servers (~400), một mục trong thân README ghi 280+ pieces khả dụng dưới dạng MCP, còn phần builder và tạo tích hợp ghi 200+ Pieces/hơn 200 dịch vụ.",
+        "evidence_ids": [
+          "1b992a1e33483678"
+        ],
+        "excerpt": "All our pieces (280+) are available as MCP that you can use with LLMs",
+        "excerpt_source_id": "1b992a1e33483678",
+        "certainty": "conflicting"
+      },
+      {
+        "statement": "Activepieces tách giấy phép làm hai phần: Community Edition phát hành mã nguồn mở theo giấy phép MIT, còn các tính năng enterprise thuộc Commercial License; tuy nhiên tài liệu được cung cấp không liệt kê chi tiết tính năng nào bị giới hạn ở bản thương mại.",
+        "evidence_ids": [
+          "1b992a1e33483678"
+        ],
+        "excerpt": "Community Edition is released as open source under the MIT license and enterprise features are released under Commercial License",
+        "excerpt_source_id": "1b992a1e33483678",
+        "certainty": "qualified"
+      },
+      {
+        "statement": "Tài liệu dự án mô tả Activepieces hỗ trợ tự lưu trữ (self-hosted) và triển khai tách mạng (network-gapped) nhằm kiểm soát dữ liệu, nhưng không kèm kiến trúc bảo mật, yêu cầu hạ tầng hay kiểm toán độc lập để xác nhận mức độ bảo mật thực tế.",
+        "evidence_ids": [
+          "1b992a1e33483678"
+        ],
+        "excerpt": "Self-hosted and network-gapped for maximum security and control over your data.",
+        "excerpt_source_id": "1b992a1e33483678",
+        "certainty": "qualified"
+      },
+      {
+        "statement": "Cơ chế Human in the Loop được xây dựng ngay trên framework pieces, cho phép tạm hoãn thực thi luồng trong một khoảng thời gian hoặc yêu cầu người phê duyệt trước khi chạy tiếp.",
+        "evidence_ids": [
+          "1b992a1e33483678"
+        ],
+        "excerpt": "Delay execution for a period of time or require approval.",
+        "excerpt_source_id": "1b992a1e33483678",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Trong trình dựng luồng (builder), dự án nêu tính năng ASK AI trong Code Piece giúp người không chuyên kỹ thuật làm sạch dữ liệu mà không cần viết code, song chưa cung cấp thông tin về mô hình AI mặc định, chi phí API hay cơ chế kiểm lỗi đầu ra.",
+        "evidence_ids": [
+          "1b992a1e33483678"
+        ],
+        "excerpt": "ASK AI in Code Piece (Non technical user can clean data without knowing to code)",
+        "excerpt_source_id": "1b992a1e33483678",
+        "certainty": "qualified"
+      },
+      {
+        "statement": "Về trải nghiệm lập trình viên, mỗi piece là một gói npm viết bằng TypeScript, hỗ trợ tùy biến và có hot reloading khi phát triển cục bộ trên máy cá nhân.",
+        "evidence_ids": [
+          "1b992a1e33483678"
+        ],
+        "excerpt": "Pieces are npm packages in TypeScript, offering full customization with the best developer experience, including hot reloading",
+        "excerpt_source_id": "1b992a1e33483678",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Theo tuyên bố của dự án trong README, mã nguồn các pieces đều mở trên npmjs.com và 60% số pieces do cộng đồng đóng góp; tỷ lệ và mức độ bảo trì từng piece chưa được kiểm chứng độc lập.",
+        "evidence_ids": [
+          "1b992a1e33483678"
+        ],
+        "excerpt": "60% of the pieces are contributed by the community",
+        "excerpt_source_id": "1b992a1e33483678",
+        "certainty": "qualified"
+      }
+    ],
+    "uncertainties": [
+      "Chưa có đối chiếu độc lập từ bài đánh giá kỹ thuật, tài liệu bảo mật hay phản hồi người dùng bên thứ ba (source_policy=project_primary_only).",
+      "Chưa xác minh con số tích hợp và MCP server thực tế đang hoạt động ở thời điểm hiện tại do mâu thuẫn giữa ~400 (tiêu đề), 280+ và 200+ (nội dung README).",
+      "Thiếu danh sách chi tiết tính năng thuộc MIT so với Commercial License cũng như biểu giá trên trang pricing.",
+      "Không có lệnh cài đặt, cấu hình Docker/self-host, biến môi trường, bước kết nối MCP cụ thể vào Claude Desktop/Cursor/Windsurf hay cấu trúc API/SDK trong hồ sơ nguồn.",
+      "Chưa rõ yêu cầu phần cứng, phiên bản runtime Node/TypeScript, cách quản lý bí mật/OAuth trong môi trường network-gapped và giới hạn của cơ chế Auto Retries hoặc versioning."
+    ],
+    "outline": [
+      "Trả lời nhanh: Activepieces thực chất giải quyết bài toán gì và ai nên/chưa nên dùng?",
+      "Giải phẫu kiến trúc cốt lõi: từ gói TypeScript piece đến MCP server cho AI client",
+      "Điểm cần cảnh giác trước khi cam kết: chênh lệch số lượng (~400/280+/200+) và ranh giới MIT so với Commercial License",
+      "Những thành phần đáng giá trong builder: vòng lặp, rẽ nhánh, Human in the Loop và ASK AI trong Code Piece",
+      "Quy trình thực hành 4 bước: thẩm định điều kiện, chọn tích hợp và thiết kế đặc tả workflow mẫu",
+      "Tình huống minh họa xuyên suốt: luồng xử lý dữ liệu qua Form Interface có bước người duyệt",
+      "Cách tự kiểm chứng, xử lý rủi ro khi triển khai và điều kiện để đổi hướng công cụ"
+    ],
+    "practical_examples": [
+      "Ví dụ đề xuất (chưa chạy thử): Thiết kế khung luồng thu nhận yêu cầu từ Form Interface, dùng nhánh điều kiện (Branches) và ASK AI trong Code Piece để chuẩn hóa trường dữ liệu, chèn bước chờ phê duyệt (Human in the Loop) trước khi ghi sang Google Sheets hoặc gửi thông báo Discord.",
+      "Ví dụ kiểm tra chéo tích hợp: Lập bảng đối chiếu yêu cầu thực tế (cần Google Sheets, OpenAI, Discord hay RSS) với danh mục chính thức trên trang pieces của Activepieces và gói npmjs.com thay vì tin vào tổng số ~400 hay 280+.",
+      "Ví dụ phản biện trước khi chọn tự host: Nếu đội ngũ nhỏ không có người quản trị hạ tầng self-hosted, việc vận hành network-gapped và rà soát 60% piece do cộng đồng đóng góp có thể tạo chi phí bảo trì cao hơn giải pháp SaaS."
+    ],
+    "editorial_risks": [
+      "Nguy cơ suy diễn sai rằng Activepieces đã được kiểm thử thực tế hoặc bịa lệnh CLI/Docker/file JSON cấu hình MCP không có trong nguồn.",
+      "Nguy cơ biến các khẩu hiệu quảng cáo như Enterprise-Ready hay Loved by Everyone thành nhận định khách quan.",
+      "Nguy cơ hiểu nhầm toàn bộ tính năng enterprise đều miễn phí theo giấy phép MIT.",
+      "Nguy cơ lấy số sao GitHub (26.363) làm bằng chứng về lượng người dùng thật, độ ổn định sản xuất hoặc độ phổ biến tuyệt đối."
+    ],
+    "source_assessment": "Chỉ có duy nhất một nguồn sơ cấp là README của repository chính github:activepieces (id 1b992a1e33483678, official=false theo metadata tự động nhưng là primary_project=true). Nguồn đủ để mô tả kiến trúc cấp cao, nhóm tính năng builder, giấy phép và định hướng MCP theo lời dự án, nhưng chưa đủ để viết hướng dẫn cài đặt từng bước, so sánh hiệu năng hay khẳng định mức độ sẵn sàng cho production; chưa có đối chiếu độc lập.",
+    "workflow_goal": "Xây dựng một bản thẩm định và đặc tả workflow hoàn chỉnh trên Activepieces (kèm phương án dùng MCP và bước Human in the Loop) trước khi cấp tài nguyên triển khai hoặc nối dữ liệu thật.",
+    "workflow_plan": [
+      "Bước 1 (Action - Rà soát phạm vi & giấy phép): Đầu vào là nhu cầu tự động hóa của đội ngũ; thao tác kiểm tra danh sách dịch vụ bắt buộc trên trang pieces chính thức, đọc bảng so sánh tính năng MIT so với Commercial License tại trang pricing và xác nhận khả năng tự host; đầu ra là bảng điều kiện đạt/không đạt; chuyển giao danh sách dịch vụ đã xác nhận sang Bước 2; nghiệm thu khi không có tính năng bắt buộc nào bị mơ hồ giấy phép.",
+      "Bước 2 (Action - Đánh giá piece & độ tin cậy MCP): Đầu vào là danh sách dịch vụ từ Bước 1; thao tác kiểm tra mã nguồn piece tương ứng trên repository/npmjs.com (tính đến việc 60% do cộng đồng đóng góp) và xác nhận phiên bản có hỗ trợ dùng như MCP server cho client mục tiêu (Claude Desktop, Cursor hoặc Windsurf); đầu ra là danh mục tích hợp được duyệt dùng và các rủi ro cần tự viết piece TypeScript; chuyển giao sang Bước 3.",
+      "Bước 3 (AI Prompt - Thiết kế đặc tả luồng và tiêu chí làm sạch dữ liệu): Đầu vào là danh mục tích hợp được duyệt và mẫu dữ liệu thô giả định từ Form Interface hoặc Chat Interface; yêu cầu AI soạn bản đặc tả luồng gồm trigger, Branches/Loops, quy tắc làm sạch dữ liệu dự kiến cho ASK AI trong Code Piece, điểm dừng Human in the Loop và yêu cầu versioning; đầu ra là tài liệu đặc tả kèm checklist xử lý ngoại lệ; chuyển giao sang Bước 4.",
+      "Bước 4 (Action - Thiết kế kịch bản kiểm chứng trước production): Đầu vào là đặc tả ở Bước 3; thao tác đối chiếu với tài liệu chính thức (Documentation / Contributor Guide / Changelog), xác lập bộ dữ liệu thử nghiệm lành tính, tiêu chí thành công cho bước phê duyệt và Auto Retries cùng kế hoạch xử lý nếu piece cộng đồng ngừng hoạt động; nghiệm thu khi mọi điểm phụ thuộc đều có người chịu trách nhiệm kiểm thử thực tế."
+    ],
+    "trend_assessment": "Metadata ghi nhận 26.363 GitHub stars (chỉ là tín hiệu quan sát tại thời điểm thu thập, không phản ánh số người dùng hoạt động hay hiệu quả thực tế). Chủ đề ở trạng thái evergreen (ngày tạo repo 2022-12-03, thông tin cập nhật trong hồ sơ mang mốc 2026-12-29 bất thường nên không dùng làm ngày phát hành). Không đủ bằng chứng để kết luận mức độ viral hay xu hướng tăng trưởng.",
+    "reader_outcome": "Độc giả phân biệt được dữ kiện đã xác nhận với phần chưa rõ trong README Activepieces, nắm cơ chế biến TypeScript piece thành MCP server, và có sẵn quy trình 4 bước để tự thẩm định, thiết kế đặc tả workflow có bước người duyệt trước khi triển khai thật.",
+    "must_answer": [
+      "Activepieces khác gì về kiến trúc so với công cụ tự động hóa thuần no-code khi kết hợp TypeScript pieces với MCP server?",
+      "Vì sao số liệu tích hợp lại lệch nhau (~400, 280+, 200+) và cần kiểm tra điều gì ở ranh giới MIT so với Commercial License?",
+      "Khi nào nên tận dụng ASK AI trong Code Piece kèm Human in the Loop, và khi nào cần tự kiểm tra kỹ hoặc tự viết piece TypeScript?",
+      "Những thông tin nào hiện thiếu trong README mà người dùng bắt buộc phải đối chiếu trên Documentation chính thức trước khi chạy thật?"
+    ],
+    "practical_scenario": "Tình huống đề xuất (chưa chạy thử): Một nhóm nhỏ muốn tự động tiếp nhận yêu cầu nội dung hoặc phản hồi khách hàng qua Form Interface, chuẩn hóa định dạng bảng (loại bỏ dòng trống, thống nhất cột), nhờ người phụ trách duyệt trước rồi mới ghi vào Google Sheets và gửi thông báo lên Discord. Đầu vào là biểu mẫu có dữ liệu lộn xộn và một bản đặc tả quy tắc. Đầu ra dự kiến là bản thiết kế luồng rõ ràng gồm bước nhận dữ liệu, làm sạch bằng ASK AI/Code Piece, tạm dừng chờ phê duyệt (Human in the Loop), kiểm tra thử kịch bản lỗi với Auto Retries và ghi nhận phiên bản luồng (versioning) trước khi cân nhắc đưa vào vận hành thật.",
+    "verification_plan": "Bài không cung cấp kết quả chạy thật nên độc giả kiểm chứng theo 4 mốc trước khi triển khai: (1) Mở trang pieces và changelog chính thức để xác nhận từng dịch vụ cần dùng còn tồn tại và được bảo trì; (2) Đối chiếu trang pricing chính thức để chắc chắn tính năng cần thiết nằm trong MIT hay phải mua Commercial License; (3) Nếu dùng MCP, kiểm tra trực tiếp hướng dẫn trong Documentation chính thức cho đúng AI client (Claude Desktop, Cursor hoặc Windsurf); (4) Tự chạy thử trên dữ liệu giả định với ít nhất một tình huống dữ liệu sai định dạng để kiểm tra cơ chế Auto Retries và luồng phê duyệt Human in the Loop. Tiêu chí dừng/đổi hướng: bỏ qua nếu tính năng cốt lõi thuộc bản trả phí vượt ngân sách, thiếu đội ngũ vận hành self-hosted/network-gapped hoặc piece cộng đồng không còn được bảo trì.",
+    "excluded_claims": [
+      "Không nêu giá cụ thể của bản thương mại hay giới hạn số tác vụ miễn phí.",
+      "Không chèn lệnh Docker Compose, CLI, mã TypeScript giả hoặc cấu hình JSON kết nối MCP không có trong nguồn.",
+      "Không khẳng định Activepieces bảo mật tuyệt đối, ổn định hơn Zapier/n8n hay tiết kiệm bao nhiêu phần trăm thời gian/chi phí.",
+      "Không coi 26.363 GitHub stars là số lượng người dùng thực tế hay bằng chứng viral.",
+      "Không gọi bài là bài review trải nghiệm hoặc benchmark thực nghiệm.",
+      "Không khẳng định ngày cập nhật 2026-12-29 là ngày phát hành tính năng mới."
+    ],
+    "seo_primary_keyword": "Activepieces workflow tự động hóa AI và MCP",
+    "seo_secondary_keywords": [
+      "Activepieces MCP server",
+      "tự động hóa quy trình AI mã nguồn mở",
+      "Human in the Loop Activepieces",
+      "TypeScript pieces Activepieces",
+      "so sánh bản MIT và thương mại Activepieces"
+    ],
+    "seo_search_intent": "Tìm hiểu và đánh giá trước khi triển khai (Commercial/Informational Investigation): người đọc muốn biết Activepieces có thực sự phù hợp để làm workflow AI/MCP tự host không và cần thẩm định những bước nào thay vì chỉ đọc giới thiệu chung."
+  }
+}

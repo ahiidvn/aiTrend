@@ -1,0 +1,1194 @@
+{
+  "status": "rejected",
+  "topic_score": 86.0,
+  "quality_score": 79.0,
+  "review": {
+    "scores": {
+      "accuracy": 17,
+      "sources": 13,
+      "depth": 11,
+      "utility": 11,
+      "originality": 7,
+      "seo": 8,
+      "vietnamese": 8,
+      "formatting": 4
+    },
+    "supported": false,
+    "original": true,
+    "fake_experience": false,
+    "factual_issues": [
+      "Phần thân bài chưa đạt đủ chiều dài và số lượng từ tối thiểu theo quy định trong writing_contract."
+    ],
+    "issues": [
+      "Bài viết còn quá ngắn ở các phần nội dung chính, chưa đạt mức 1500 từ tường thuật theo yêu cầu.",
+      "Các phần phân tích cần được triển khai sâu hơn với các ví dụ cụ thể về trade-off và cơ chế."
+    ],
+    "improvements": [
+      "Mở rộng nội dung các phần H2 để đạt tối thiểu 140 từ mỗi phần, đảm bảo tổng số từ tường thuật vượt ngưỡng 1500 từ.",
+      "Bổ sung phân tích chi tiết về cơ chế hoạt động của 26 mẫu viết từ Wikipedia và cách agent xử lý xung đột dữ liệu."
+    ],
+    "criterion_notes": {
+      "accuracy": "Các thông tin chính được đối chiếu chính xác với tài liệu GitHub nhưng còn một số điểm chưa được khai thác sâu.",
+      "sources": "Sử dụng đúng và đủ tài liệu gốc từ kho lưu trữ dự án theo chính sách project_primary_only.",
+      "depth": "Độ sâu chưa đạt yêu cầu do các phần nội dung chính còn mỏng và chưa phát triển đủ ý.",
+      "utility": "Cung cấp hướng dẫn cơ bản nhưng các bước thực hành chưa đủ chi tiết để đạt mức tối đa.",
+      "originality": "Có góc nhìn tổng hợp riêng nhưng cấu trúc và lập luận còn bám sát nguồn nguyên bản.",
+      "seo": "Tiêu đề và mô tả chuẩn xác, đúng mục đích tìm kiếm hướng dẫn kỹ thuật.",
+      "vietnamese": "Văn phong tiếng Việt tự nhiên, mạch lạc, thuật ngữ công nghệ được sử dụng hợp lý.",
+      "formatting": "Cấu trúc Markdown rõ ràng, các khối prompt và tiêu đề được phân chia rành mạch."
+    },
+    "reader_value": {
+      "answer_complete": false,
+      "specific_analysis": false,
+      "actionable": true,
+      "coherent": true,
+      "natural_language": true,
+      "metadata_faithful": true
+    },
+    "blocking_issues": [
+      "Tổng số từ tường thuật và độ dài các phần nội dung không đạt yêu cầu tối thiểu của writing_contract."
+    ],
+    "quality_score": 79.0,
+    "stage": "final_review",
+    "deterministic_errors": [
+      "AI prompt lacks reusable specification and quality controls",
+      "Deep editorial prose insufficient",
+      "Too few distinct editorial sections",
+      "Too many underdeveloped sections"
+    ],
+    "gate_errors": [
+      "AI prompt lacks reusable specification and quality controls",
+      "Deep editorial prose insufficient",
+      "Too few distinct editorial sections",
+      "Too many underdeveloped sections",
+      "AI reviewer found unsupported claims",
+      "AI reviewer flagged factual issues",
+      "Reader-value check failed: answer_complete",
+      "Reader-value check failed: specific_analysis",
+      "Editorial reviewer reported unresolved blocking issues",
+      "Quality score below threshold",
+      "accuracy score below mandatory floor 18",
+      "depth score below mandatory floor 12",
+      "utility score below mandatory floor 12",
+      "originality score below mandatory floor 8"
+    ],
+    "word_count": 1827,
+    "content_audit": {
+      "depth": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 6,
+          "minimum_developed_sections": 5,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 180,
+          "target_ai_prompt_words": 260,
+          "prompt_fields": {
+            "context": 24,
+            "input": 18,
+            "task": 35,
+            "constraints": 28,
+            "output": 25,
+            "quality check": 25
+          },
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 3,
+          "minimum_workflow_context_words": 50,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists"
+        },
+        "narrative_words": 518,
+        "introduction_words": 71,
+        "conclusion_words": 64,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Cơ chế kiểm tra mẫu viết tự nhiên",
+            "words": 102,
+            "paragraph_words": [
+              102
+            ],
+            "developed_paragraphs": 1,
+            "deficit": 78,
+            "developed": false
+          },
+          {
+            "index": 2,
+            "heading": "Đồng bộ hóa phong cách cá nhân",
+            "words": 100,
+            "paragraph_words": [
+              100
+            ],
+            "developed_paragraphs": 1,
+            "deficit": 80,
+            "developed": false
+          },
+          {
+            "index": 3,
+            "heading": "Kiểm soát rủi ro thông tin phát sinh",
+            "words": 90,
+            "paragraph_words": [
+              90
+            ],
+            "developed_paragraphs": 1,
+            "deficit": 90,
+            "developed": false
+          },
+          {
+            "index": 4,
+            "heading": "Xử lý văn bản với tệp tin và yêu cầu cụ thể",
+            "words": 91,
+            "paragraph_words": [
+              91
+            ],
+            "developed_paragraphs": 1,
+            "deficit": 89,
+            "developed": false
+          }
+        ],
+        "developed_sections": 0,
+        "required_developed_sections": 5,
+        "thin_section_indices": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Soan prompt Humanizer",
+            "kind": "ai_prompt",
+            "context_words": {
+              "input": 25,
+              "expected_output": 32,
+              "validation": 36,
+              "handoff": 22
+            },
+            "context_deficit": 0,
+            "prompt": {
+              "words": 0,
+              "field_words": {
+                "context": 0,
+                "input": 0,
+                "task": 0,
+                "constraints": 0,
+                "output": 0,
+                "quality check": 0
+              },
+              "missing_fields": [
+                "context",
+                "input",
+                "task",
+                "constraints",
+                "output",
+                "quality check"
+              ],
+              "has_input_variable": false,
+              "deficit": 480
+            }
+          },
+          {
+            "index": 2,
+            "title": "Soạn prompt Humanizer chỉnh sửa văn bản",
+            "kind": "ai_prompt",
+            "context_words": {
+              "input": 32,
+              "expected_output": 33,
+              "validation": 47,
+              "handoff": 26
+            },
+            "context_deficit": 0,
+            "prompt": {
+              "words": 320,
+              "field_words": {
+                "context": 34,
+                "input": 43,
+                "task": 82,
+                "constraints": 61,
+                "output": 36,
+                "quality check": 64
+              },
+              "missing_fields": [],
+              "has_input_variable": true,
+              "deficit": 0
+            }
+          },
+          {
+            "index": 3,
+            "title": "Dong bo phong cách và đối chiếu sự kiện",
+            "kind": "ai_prompt",
+            "context_words": {
+              "input": 34,
+              "expected_output": 37,
+              "validation": 48,
+              "handoff": 29
+            },
+            "context_deficit": 0,
+            "prompt": {
+              "words": 375,
+              "field_words": {
+                "context": 39,
+                "input": 47,
+                "task": 110,
+                "constraints": 68,
+                "output": 43,
+                "quality check": 68
+              },
+              "missing_fields": [],
+              "has_input_variable": true,
+              "deficit": 0
+            }
+          }
+        ],
+        "deficit": 2339,
+        "errors": [
+          "AI prompt lacks reusable specification and quality controls",
+          "Deep editorial prose insufficient",
+          "Too few distinct editorial sections",
+          "Too many underdeveloped sections"
+        ]
+      },
+      "policy_version": "2.8",
+      "narrative_words": 518,
+      "section_narrative_words": [
+        102,
+        100,
+        90,
+        91
+      ],
+      "prompt_words": 889,
+      "repeated_long_sentence_count": 0,
+      "near_duplicate_paragraphs": 0,
+      "repeated_word_ratio": 0.0,
+      "generic_headings": [],
+      "potential_boilerplate_count": 0,
+      "keyword": "humanizer github",
+      "exact_keyword_occurrences": 0,
+      "errors": [
+        "AI prompt lacks reusable specification and quality controls",
+        "Deep editorial prose insufficient",
+        "Too few distinct editorial sections",
+        "Too many underdeveloped sections"
+      ],
+      "warnings": [
+        "Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition"
+      ],
+      "source_overlap": {
+        "method": "12-token contiguous overlap; prose only; collected evidence only",
+        "narrative_tokens": 518,
+        "matched_tokens": 44,
+        "matched_ratio": 0.0849,
+        "sources": [
+          {
+            "source_id": "486e448a5c4b7abe",
+            "matched_words": 44
+          }
+        ],
+        "errors": [],
+        "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+      }
+    },
+    "writing_contract": {
+      "minimum_total_words": 1500,
+      "target_total_words": 2000,
+      "minimum_narrative_words": 1500,
+      "target_narrative_words": 2000,
+      "minimum_sections": 6,
+      "target_sections": 7,
+      "target_words_per_section": 303,
+      "workflow_required": true,
+      "require_three_ai_prompts": false,
+      "minimum_ai_prompt_words": 180,
+      "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+      "minimum_developed_sections": 5,
+      "minimum_section_words": 140,
+      "minimum_paragraph_words": 35,
+      "minimum_developed_paragraphs": 2,
+      "target_ai_prompt_words": 260,
+      "prompt_fields": {
+        "context": 24,
+        "input": 18,
+        "task": 35,
+        "constraints": 28,
+        "output": 25,
+        "quality check": 25
+      },
+      "minimum_ai_steps": 0,
+      "minimum_workflow_steps": 3,
+      "minimum_workflow_context_words": 50,
+      "depth_profile": "deep",
+      "depth_measurement": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 6,
+          "minimum_developed_sections": 5,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 180,
+          "target_ai_prompt_words": 260,
+          "prompt_fields": {
+            "context": 24,
+            "input": 18,
+            "task": 35,
+            "constraints": 28,
+            "output": 25,
+            "quality check": 25
+          },
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 3,
+          "minimum_workflow_context_words": 50,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists"
+        },
+        "narrative_words": 518,
+        "introduction_words": 71,
+        "conclusion_words": 64,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Cơ chế kiểm tra mẫu viết tự nhiên",
+            "words": 102,
+            "paragraph_words": [
+              102
+            ],
+            "developed_paragraphs": 1,
+            "deficit": 78,
+            "developed": false
+          },
+          {
+            "index": 2,
+            "heading": "Đồng bộ hóa phong cách cá nhân",
+            "words": 100,
+            "paragraph_words": [
+              100
+            ],
+            "developed_paragraphs": 1,
+            "deficit": 80,
+            "developed": false
+          },
+          {
+            "index": 3,
+            "heading": "Kiểm soát rủi ro thông tin phát sinh",
+            "words": 90,
+            "paragraph_words": [
+              90
+            ],
+            "developed_paragraphs": 1,
+            "deficit": 90,
+            "developed": false
+          },
+          {
+            "index": 4,
+            "heading": "Xử lý văn bản với tệp tin và yêu cầu cụ thể",
+            "words": 91,
+            "paragraph_words": [
+              91
+            ],
+            "developed_paragraphs": 1,
+            "deficit": 89,
+            "developed": false
+          }
+        ],
+        "developed_sections": 0,
+        "required_developed_sections": 5,
+        "thin_section_indices": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Soan prompt Humanizer",
+            "kind": "ai_prompt",
+            "context_words": {
+              "input": 25,
+              "expected_output": 32,
+              "validation": 36,
+              "handoff": 22
+            },
+            "context_deficit": 0,
+            "prompt": {
+              "words": 0,
+              "field_words": {
+                "context": 0,
+                "input": 0,
+                "task": 0,
+                "constraints": 0,
+                "output": 0,
+                "quality check": 0
+              },
+              "missing_fields": [
+                "context",
+                "input",
+                "task",
+                "constraints",
+                "output",
+                "quality check"
+              ],
+              "has_input_variable": false,
+              "deficit": 480
+            }
+          },
+          {
+            "index": 2,
+            "title": "Soạn prompt Humanizer chỉnh sửa văn bản",
+            "kind": "ai_prompt",
+            "context_words": {
+              "input": 32,
+              "expected_output": 33,
+              "validation": 47,
+              "handoff": 26
+            },
+            "context_deficit": 0,
+            "prompt": {
+              "words": 320,
+              "field_words": {
+                "context": 34,
+                "input": 43,
+                "task": 82,
+                "constraints": 61,
+                "output": 36,
+                "quality check": 64
+              },
+              "missing_fields": [],
+              "has_input_variable": true,
+              "deficit": 0
+            }
+          },
+          {
+            "index": 3,
+            "title": "Dong bo phong cách và đối chiếu sự kiện",
+            "kind": "ai_prompt",
+            "context_words": {
+              "input": 34,
+              "expected_output": 37,
+              "validation": 48,
+              "handoff": 29
+            },
+            "context_deficit": 0,
+            "prompt": {
+              "words": 375,
+              "field_words": {
+                "context": 39,
+                "input": 47,
+                "task": 110,
+                "constraints": 68,
+                "output": 43,
+                "quality check": 68
+              },
+              "missing_fields": [],
+              "has_input_variable": true,
+              "deficit": 0
+            }
+          }
+        ],
+        "deficit": 2339,
+        "errors": [
+          "AI prompt lacks reusable specification and quality controls",
+          "Deep editorial prose insufficient",
+          "Too few distinct editorial sections",
+          "Too many underdeveloped sections"
+        ]
+      },
+      "actual_total_words": 1827,
+      "actual_narrative_words": 518,
+      "missing_total_words": 0,
+      "missing_narrative_words": 982,
+      "section_words": [
+        102,
+        100,
+        90,
+        91
+      ],
+      "workflow_steps": [
+        {
+          "index": 1,
+          "kind": "ai_prompt",
+          "words": 180,
+          "context_words": 115,
+          "validation_words": 36
+        },
+        {
+          "index": 2,
+          "kind": "ai_prompt",
+          "words": 327,
+          "context_words": 138,
+          "validation_words": 47
+        },
+        {
+          "index": 3,
+          "kind": "ai_prompt",
+          "words": 382,
+          "context_words": 148,
+          "validation_words": 48
+        }
+      ]
+    },
+    "editorial_version": "2.8",
+    "score_floors": {
+      "accuracy": 18,
+      "sources": 12,
+      "depth": 12,
+      "utility": 12,
+      "originality": 8,
+      "seo": 8,
+      "vietnamese": 8,
+      "formatting": 4
+    },
+    "gate_passed": false,
+    "source_policy": "project_primary_only",
+    "review_rounds": [
+      {
+        "scores": {
+          "accuracy": 17,
+          "sources": 13,
+          "depth": 11,
+          "utility": 11,
+          "originality": 7,
+          "seo": 8,
+          "vietnamese": 8,
+          "formatting": 4
+        },
+        "supported": false,
+        "original": true,
+        "fake_experience": false,
+        "factual_issues": [
+          "Phần thân bài chưa đạt đủ chiều dài và số lượng từ tối thiểu theo quy định trong writing_contract."
+        ],
+        "issues": [
+          "Bài viết còn quá ngắn ở các phần nội dung chính, chưa đạt mức 1500 từ tường thuật theo yêu cầu.",
+          "Các phần phân tích cần được triển khai sâu hơn với các ví dụ cụ thể về trade-off và cơ chế."
+        ],
+        "improvements": [
+          "Mở rộng nội dung các phần H2 để đạt tối thiểu 140 từ mỗi phần, đảm bảo tổng số từ tường thuật vượt ngưỡng 1500 từ.",
+          "Bổ sung phân tích chi tiết về cơ chế hoạt động của 26 mẫu viết từ Wikipedia và cách agent xử lý xung đột dữ liệu."
+        ],
+        "criterion_notes": {
+          "accuracy": "Các thông tin chính được đối chiếu chính xác với tài liệu GitHub nhưng còn một số điểm chưa được khai thác sâu.",
+          "sources": "Sử dụng đúng và đủ tài liệu gốc từ kho lưu trữ dự án theo chính sách project_primary_only.",
+          "depth": "Độ sâu chưa đạt yêu cầu do các phần nội dung chính còn mỏng và chưa phát triển đủ ý.",
+          "utility": "Cung cấp hướng dẫn cơ bản nhưng các bước thực hành chưa đủ chi tiết để đạt mức tối đa.",
+          "originality": "Có góc nhìn tổng hợp riêng nhưng cấu trúc và lập luận còn bám sát nguồn nguyên bản.",
+          "seo": "Tiêu đề và mô tả chuẩn xác, đúng mục đích tìm kiếm hướng dẫn kỹ thuật.",
+          "vietnamese": "Văn phong tiếng Việt tự nhiên, mạch lạc, thuật ngữ công nghệ được sử dụng hợp lý.",
+          "formatting": "Cấu trúc Markdown rõ ràng, các khối prompt và tiêu đề được phân chia rành mạch."
+        },
+        "reader_value": {
+          "answer_complete": false,
+          "specific_analysis": false,
+          "actionable": true,
+          "coherent": true,
+          "natural_language": true,
+          "metadata_faithful": true
+        },
+        "blocking_issues": [
+          "Tổng số từ tường thuật và độ dài các phần nội dung không đạt yêu cầu tối thiểu của writing_contract."
+        ],
+        "quality_score": 79.0,
+        "stage": "final_review",
+        "deterministic_errors": [
+          "AI prompt lacks reusable specification and quality controls",
+          "Deep editorial prose insufficient",
+          "Too few distinct editorial sections",
+          "Too many underdeveloped sections"
+        ],
+        "gate_errors": [
+          "AI prompt lacks reusable specification and quality controls",
+          "Deep editorial prose insufficient",
+          "Too few distinct editorial sections",
+          "Too many underdeveloped sections",
+          "AI reviewer found unsupported claims",
+          "AI reviewer flagged factual issues",
+          "Reader-value check failed: answer_complete",
+          "Reader-value check failed: specific_analysis",
+          "Editorial reviewer reported unresolved blocking issues",
+          "Quality score below threshold",
+          "accuracy score below mandatory floor 18",
+          "depth score below mandatory floor 12",
+          "utility score below mandatory floor 12",
+          "originality score below mandatory floor 8"
+        ],
+        "word_count": 1827,
+        "content_audit": {
+          "depth": {
+            "contract": {
+              "minimum_narrative_words": 1500,
+              "target_narrative_words": 2000,
+              "minimum_sections": 6,
+              "minimum_developed_sections": 5,
+              "minimum_section_words": 140,
+              "minimum_paragraph_words": 35,
+              "minimum_developed_paragraphs": 2,
+              "target_words_per_section": 303,
+              "minimum_ai_prompt_words": 180,
+              "target_ai_prompt_words": 260,
+              "prompt_fields": {
+                "context": 24,
+                "input": 18,
+                "task": 35,
+                "constraints": 28,
+                "output": 25,
+                "quality check": 25
+              },
+              "minimum_ai_steps": 0,
+              "workflow_required": true,
+              "minimum_workflow_steps": 3,
+              "minimum_workflow_context_words": 50,
+              "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists"
+            },
+            "narrative_words": 518,
+            "introduction_words": 71,
+            "conclusion_words": 64,
+            "sections": [
+              {
+                "index": 1,
+                "heading": "Cơ chế kiểm tra mẫu viết tự nhiên",
+                "words": 102,
+                "paragraph_words": [
+                  102
+                ],
+                "developed_paragraphs": 1,
+                "deficit": 78,
+                "developed": false
+              },
+              {
+                "index": 2,
+                "heading": "Đồng bộ hóa phong cách cá nhân",
+                "words": 100,
+                "paragraph_words": [
+                  100
+                ],
+                "developed_paragraphs": 1,
+                "deficit": 80,
+                "developed": false
+              },
+              {
+                "index": 3,
+                "heading": "Kiểm soát rủi ro thông tin phát sinh",
+                "words": 90,
+                "paragraph_words": [
+                  90
+                ],
+                "developed_paragraphs": 1,
+                "deficit": 90,
+                "developed": false
+              },
+              {
+                "index": 4,
+                "heading": "Xử lý văn bản với tệp tin và yêu cầu cụ thể",
+                "words": 91,
+                "paragraph_words": [
+                  91
+                ],
+                "developed_paragraphs": 1,
+                "deficit": 89,
+                "developed": false
+              }
+            ],
+            "developed_sections": 0,
+            "required_developed_sections": 5,
+            "thin_section_indices": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "very_thin_section_indices": [],
+            "workflow_steps": [
+              {
+                "index": 1,
+                "title": "Soan prompt Humanizer",
+                "kind": "ai_prompt",
+                "context_words": {
+                  "input": 25,
+                  "expected_output": 32,
+                  "validation": 36,
+                  "handoff": 22
+                },
+                "context_deficit": 0,
+                "prompt": {
+                  "words": 0,
+                  "field_words": {
+                    "context": 0,
+                    "input": 0,
+                    "task": 0,
+                    "constraints": 0,
+                    "output": 0,
+                    "quality check": 0
+                  },
+                  "missing_fields": [
+                    "context",
+                    "input",
+                    "task",
+                    "constraints",
+                    "output",
+                    "quality check"
+                  ],
+                  "has_input_variable": false,
+                  "deficit": 480
+                }
+              },
+              {
+                "index": 2,
+                "title": "Soạn prompt Humanizer chỉnh sửa văn bản",
+                "kind": "ai_prompt",
+                "context_words": {
+                  "input": 32,
+                  "expected_output": 33,
+                  "validation": 47,
+                  "handoff": 26
+                },
+                "context_deficit": 0,
+                "prompt": {
+                  "words": 320,
+                  "field_words": {
+                    "context": 34,
+                    "input": 43,
+                    "task": 82,
+                    "constraints": 61,
+                    "output": 36,
+                    "quality check": 64
+                  },
+                  "missing_fields": [],
+                  "has_input_variable": true,
+                  "deficit": 0
+                }
+              },
+              {
+                "index": 3,
+                "title": "Dong bo phong cách và đối chiếu sự kiện",
+                "kind": "ai_prompt",
+                "context_words": {
+                  "input": 34,
+                  "expected_output": 37,
+                  "validation": 48,
+                  "handoff": 29
+                },
+                "context_deficit": 0,
+                "prompt": {
+                  "words": 375,
+                  "field_words": {
+                    "context": 39,
+                    "input": 47,
+                    "task": 110,
+                    "constraints": 68,
+                    "output": 43,
+                    "quality check": 68
+                  },
+                  "missing_fields": [],
+                  "has_input_variable": true,
+                  "deficit": 0
+                }
+              }
+            ],
+            "deficit": 2339,
+            "errors": [
+              "AI prompt lacks reusable specification and quality controls",
+              "Deep editorial prose insufficient",
+              "Too few distinct editorial sections",
+              "Too many underdeveloped sections"
+            ]
+          },
+          "policy_version": "2.8",
+          "narrative_words": 518,
+          "section_narrative_words": [
+            102,
+            100,
+            90,
+            91
+          ],
+          "prompt_words": 889,
+          "repeated_long_sentence_count": 0,
+          "near_duplicate_paragraphs": 0,
+          "repeated_word_ratio": 0.0,
+          "generic_headings": [],
+          "potential_boilerplate_count": 0,
+          "keyword": "humanizer github",
+          "exact_keyword_occurrences": 0,
+          "errors": [
+            "AI prompt lacks reusable specification and quality controls",
+            "Deep editorial prose insufficient",
+            "Too few distinct editorial sections",
+            "Too many underdeveloped sections"
+          ],
+          "warnings": [
+            "Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition"
+          ],
+          "source_overlap": {
+            "method": "12-token contiguous overlap; prose only; collected evidence only",
+            "narrative_tokens": 518,
+            "matched_tokens": 44,
+            "matched_ratio": 0.0849,
+            "sources": [
+              {
+                "source_id": "486e448a5c4b7abe",
+                "matched_words": 44
+              }
+            ],
+            "errors": [],
+            "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+          }
+        },
+        "writing_contract": {
+          "minimum_total_words": 1500,
+          "target_total_words": 2000,
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 6,
+          "target_sections": 7,
+          "target_words_per_section": 303,
+          "workflow_required": true,
+          "require_three_ai_prompts": false,
+          "minimum_ai_prompt_words": 180,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "minimum_developed_sections": 5,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_ai_prompt_words": 260,
+          "prompt_fields": {
+            "context": 24,
+            "input": 18,
+            "task": 35,
+            "constraints": 28,
+            "output": 25,
+            "quality check": 25
+          },
+          "minimum_ai_steps": 0,
+          "minimum_workflow_steps": 3,
+          "minimum_workflow_context_words": 50,
+          "depth_profile": "deep",
+          "depth_measurement": {
+            "contract": {
+              "minimum_narrative_words": 1500,
+              "target_narrative_words": 2000,
+              "minimum_sections": 6,
+              "minimum_developed_sections": 5,
+              "minimum_section_words": 140,
+              "minimum_paragraph_words": 35,
+              "minimum_developed_paragraphs": 2,
+              "target_words_per_section": 303,
+              "minimum_ai_prompt_words": 180,
+              "target_ai_prompt_words": 260,
+              "prompt_fields": {
+                "context": 24,
+                "input": 18,
+                "task": 35,
+                "constraints": 28,
+                "output": 25,
+                "quality check": 25
+              },
+              "minimum_ai_steps": 0,
+              "workflow_required": true,
+              "minimum_workflow_steps": 3,
+              "minimum_workflow_context_words": 50,
+              "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists"
+            },
+            "narrative_words": 518,
+            "introduction_words": 71,
+            "conclusion_words": 64,
+            "sections": [
+              {
+                "index": 1,
+                "heading": "Cơ chế kiểm tra mẫu viết tự nhiên",
+                "words": 102,
+                "paragraph_words": [
+                  102
+                ],
+                "developed_paragraphs": 1,
+                "deficit": 78,
+                "developed": false
+              },
+              {
+                "index": 2,
+                "heading": "Đồng bộ hóa phong cách cá nhân",
+                "words": 100,
+                "paragraph_words": [
+                  100
+                ],
+                "developed_paragraphs": 1,
+                "deficit": 80,
+                "developed": false
+              },
+              {
+                "index": 3,
+                "heading": "Kiểm soát rủi ro thông tin phát sinh",
+                "words": 90,
+                "paragraph_words": [
+                  90
+                ],
+                "developed_paragraphs": 1,
+                "deficit": 90,
+                "developed": false
+              },
+              {
+                "index": 4,
+                "heading": "Xử lý văn bản với tệp tin và yêu cầu cụ thể",
+                "words": 91,
+                "paragraph_words": [
+                  91
+                ],
+                "developed_paragraphs": 1,
+                "deficit": 89,
+                "developed": false
+              }
+            ],
+            "developed_sections": 0,
+            "required_developed_sections": 5,
+            "thin_section_indices": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "very_thin_section_indices": [],
+            "workflow_steps": [
+              {
+                "index": 1,
+                "title": "Soan prompt Humanizer",
+                "kind": "ai_prompt",
+                "context_words": {
+                  "input": 25,
+                  "expected_output": 32,
+                  "validation": 36,
+                  "handoff": 22
+                },
+                "context_deficit": 0,
+                "prompt": {
+                  "words": 0,
+                  "field_words": {
+                    "context": 0,
+                    "input": 0,
+                    "task": 0,
+                    "constraints": 0,
+                    "output": 0,
+                    "quality check": 0
+                  },
+                  "missing_fields": [
+                    "context",
+                    "input",
+                    "task",
+                    "constraints",
+                    "output",
+                    "quality check"
+                  ],
+                  "has_input_variable": false,
+                  "deficit": 480
+                }
+              },
+              {
+                "index": 2,
+                "title": "Soạn prompt Humanizer chỉnh sửa văn bản",
+                "kind": "ai_prompt",
+                "context_words": {
+                  "input": 32,
+                  "expected_output": 33,
+                  "validation": 47,
+                  "handoff": 26
+                },
+                "context_deficit": 0,
+                "prompt": {
+                  "words": 320,
+                  "field_words": {
+                    "context": 34,
+                    "input": 43,
+                    "task": 82,
+                    "constraints": 61,
+                    "output": 36,
+                    "quality check": 64
+                  },
+                  "missing_fields": [],
+                  "has_input_variable": true,
+                  "deficit": 0
+                }
+              },
+              {
+                "index": 3,
+                "title": "Dong bo phong cách và đối chiếu sự kiện",
+                "kind": "ai_prompt",
+                "context_words": {
+                  "input": 34,
+                  "expected_output": 37,
+                  "validation": 48,
+                  "handoff": 29
+                },
+                "context_deficit": 0,
+                "prompt": {
+                  "words": 375,
+                  "field_words": {
+                    "context": 39,
+                    "input": 47,
+                    "task": 110,
+                    "constraints": 68,
+                    "output": 43,
+                    "quality check": 68
+                  },
+                  "missing_fields": [],
+                  "has_input_variable": true,
+                  "deficit": 0
+                }
+              }
+            ],
+            "deficit": 2339,
+            "errors": [
+              "AI prompt lacks reusable specification and quality controls",
+              "Deep editorial prose insufficient",
+              "Too few distinct editorial sections",
+              "Too many underdeveloped sections"
+            ]
+          },
+          "actual_total_words": 1827,
+          "actual_narrative_words": 518,
+          "missing_total_words": 0,
+          "missing_narrative_words": 982,
+          "section_words": [
+            102,
+            100,
+            90,
+            91
+          ],
+          "workflow_steps": [
+            {
+              "index": 1,
+              "kind": "ai_prompt",
+              "words": 180,
+              "context_words": 115,
+              "validation_words": 36
+            },
+            {
+              "index": 2,
+              "kind": "ai_prompt",
+              "words": 327,
+              "context_words": 138,
+              "validation_words": 47
+            },
+            {
+              "index": 3,
+              "kind": "ai_prompt",
+              "words": 382,
+              "context_words": 148,
+              "validation_words": 48
+            }
+          ]
+        },
+        "editorial_version": "2.8",
+        "score_floors": {
+          "accuracy": 18,
+          "sources": 12,
+          "depth": 12,
+          "utility": 12,
+          "originality": 8,
+          "seo": 8,
+          "vietnamese": 8,
+          "formatting": 4
+        },
+        "gate_passed": false
+      }
+    ],
+    "score_change": null,
+    "resumed_revision": true,
+    "required_threshold": 90,
+    "research_dossier": {
+      "source_count": 1,
+      "independent_publishers": [
+        "github:blader"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "486e448a5c4b7abe",
+          "type": "github_repository_stars",
+          "count": 85446,
+          "observed_at": "2026-12-29T08:28:54.530546+00:00",
+          "signal_url": "https://github.com/blader/humanizer"
+        }
+      ]
+    },
+    "editorial_plan": {
+      "thesis": "Kỹ thuật viên và lập trình viên có thể sử dụng kỹ năng agent Humanizer để làm mờ các dấu vết văn bản máy móc bằng cách đối chiếu 26 mẫu nhận diện văn bản AI, tuy nhiên cần kiểm duyệt cẩn thận để tránh phát sinh chi tiết ngoài ý muốn.",
+      "reader_decision": "Quyết định cài đặt và tích hợp kỹ năng Humanizer vào luồng làm việc agent để tinh chỉnh văn bản tự động hoặc tiếp tục xử lý thủ công.",
+      "counterargument": "Việc tự động hóa viết lại văn bản bằng kỹ năng agent có thể âm thầm chèn thêm các sự kiện hoặc chi tiết mới không có trong bản nháp gốc, gây sai lệch thông tin nếu thiếu bước kiểm duyệt thủ công.",
+      "tradeoff": "Tiết kiệm thời gian cấu trúc lại câu chữ đổi lấy rủi ro phải kiểm tra kỹ lưỡng các dữ liệu phát sinh thêm để bảo đảm tính chính xác.",
+      "original_contribution": "Đề xuất quy trình thực hành 3 bước từ cài đặt, cung cấp tuỳ chọn hiển thị giải thích đến bước kiểm tra đối chiếu sự kiện cốt lõi trước khi xuất bản văn bản.",
+      "verification_method": "Độc giả kiểm tra bằng cách so sánh số lượng từ ngữ rườm rà được cắt giảm, đồng thời rà soát từng chi tiết mới xuất hiện trong bản sửa so với bản nháp ban đầu.",
+      "finding_assessments": [
+        {
+          "finding_index": 0,
+          "verdict": "supported",
+          "safe_statement": "",
+          "boundary": "",
+          "rationale": "Đoạn trích xác nhận Humanizer là một kỹ năng agent giúp viết lại các đoạn văn tiếng Anh mang âm hưởng AI thành giọng văn tự nhiên hơn."
+        },
+        {
+          "finding_index": 1,
+          "verdict": "supported",
+          "safe_statement": "",
+          "boundary": "",
+          "rationale": "Đoạn trích nêu rõ công cụ kiểm tra 26 mẫu viết dựa trên tài liệu về dấu hiệu viết bằng AI của Wikipedia và chỉnh sửa các bản nháp."
+        },
+        {
+          "finding_index": 2,
+          "verdict": "supported",
+          "safe_statement": "",
+          "boundary": "",
+          "rationale": "Tài liệu xác nhận Humanizer sử dụng mẫu văn bản để định hình phong cách nhưng lấy dữ liệu thực tế từ bản nháp của người dùng."
+        },
+        {
+          "finding_index": 3,
+          "verdict": "supported",
+          "safe_statement": "",
+          "boundary": "",
+          "rationale": "Tài liệu cảnh báo Humanizer có thể thêm các thông tin chi tiết cụ thể không có sẵn trong bản nháp ban đầu và khuyến nghị kiểm tra trước khi xuất bản."
+        }
+      ],
+      "excluded_claims": [
+        "Khẳng định công cụ hoạt động hoàn hảo trên mọi ngôn ngữ khác ngoài tiếng Anh",
+        "Cam kết cải thiện tương tác hoặc lượt đọc bài viết khi sử dụng kỹ năng"
+      ]
+    }
+  },
+  "errors": [
+    "AI prompt lacks reusable specification and quality controls",
+    "Deep editorial prose insufficient",
+    "Too few distinct editorial sections",
+    "Too many underdeveloped sections",
+    "AI reviewer found unsupported claims",
+    "AI reviewer flagged factual issues",
+    "Reader-value check failed: answer_complete",
+    "Reader-value check failed: specific_analysis",
+    "Editorial reviewer reported unresolved blocking issues",
+    "Quality score below threshold",
+    "accuracy score below mandatory floor 18",
+    "depth score below mandatory floor 12",
+    "utility score below mandatory floor 12",
+    "originality score below mandatory floor 8"
+  ],
+  "warnings": [
+    "Meta description outside editorial target 140–155 characters",
+    "Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition"
+  ],
+  "word_count": 1827,
+  "human_reviewed": false,
+  "editorial_version": "2.8",
+  "reader_brief": {
+    "audience": "Lập trình viên và người sử dụng các công cụ AI agent muốn tinh chỉnh văn bản tự nhiên hơn",
+    "reader_outcome": "Độc giả nắm được cách cài đặt, sử dụng và kiểm soát kỹ năng Humanizer để loại bỏ văn phong AI một cách an toàn",
+    "must_answer": [
+      "Humanizer hoạt động theo cơ chế nào để làm mờ dấu vết văn bản AI?",
+      "Cần lưu ý những rủi ro gì về nội dung phát sinh thêm khi sử dụng công cụ này?"
+    ],
+    "practical_scenario": "Người dùng muốn chuyển đổi một thông báo thương mại khô khan thành một email phản hồi khách hàng tự nhiên hơn bằng cách sử dụng Humanizer",
+    "verification_plan": "Độc giả kiểm tra kết quả viết lại bằng cách so sánh số lượng từ ngữ rườm rà được cắt giảm và đối chiếu các sự kiện cốt lõi so với bản nháp ban đầu"
+  }
+}

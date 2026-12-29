@@ -1,0 +1,126 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "deepen_resumed",
+  "topic": {
+    "product": "f/prompts.chat",
+    "event": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+    "feature": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub prompt engineering projects"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "710168462d8390c6"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 13,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "2.8",
+  "sources": [
+    {
+      "id": "710168462d8390c6",
+      "url": "https://github.com/f/prompts.chat",
+      "title": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+      "source": "GitHub prompt engineering projects",
+      "source_id": "github_prompts",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2022-12-05T13:54:13+00:00",
+      "updated": "2026-12-29T03:11:00+00:00",
+      "accessed": "2026-12-29T08:28:37.582289+00:00",
+      "author": "",
+      "signal": 181739,
+      "publisher": "github:f",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/f/prompts.chat"
+    }
+  ],
+  "validation_errors": [
+    "AI prompt lacks reusable specification and quality controls",
+    "Deep editorial prose insufficient",
+    "Too few distinct editorial sections",
+    "Too many underdeveloped sections",
+    "Workflow step lacks concrete input, output, validation or handoff"
+  ],
+  "data": {
+    "replacements": [
+      {
+        "index": 2,
+        "section": {
+          "heading": "Phương pháp cài đặt và tự host thư viện",
+          "markdown": "Việc tự host prompts.chat cho phép tổ chức tạo lập môi trường lưu trữ prompt riêng tư, tách biệt khỏi các nền tảng công cộng. Quy trình bắt đầu với lựa chọn cài đặt nhanh qua lệnh `npx prompts.chat new my-prompt-library` hoặc clone mã nguồn từ repository và thực thi `npm install && npm run setup`. Trong quá trình này, trình thiết lập (setup wizard) đóng vai trò then chốt để cấu hình nhận diện thương hiệu, giao diện, và các tùy chọn xác thực người dùng như GitHub, Google hoặc Azure AD.\n\nSự phụ thuộc vào cơ sở dữ liệu PostgreSQL là một yêu cầu kỹ thuật quan trọng cần được lưu ý. Mặc dù Neon được khuyến nghị làm dịch vụ database cho môi trường cloud, người dùng hoàn toàn có thể tự triển khai cơ sở dữ liệu trên hạ tầng riêng nếu muốn kiểm soát hoàn toàn dữ liệu prompt nội bộ. Tuy nhiên, việc tự host đồng nghĩa với việc quản trị viên phải chịu trách nhiệm vận hành cơ sở hạ tầng, cập nhật phiên bản phần mềm và duy trì ổn định cho hệ thống xác thực. Điều này tạo ra sự đánh đổi rõ rệt giữa tính kiểm soát dữ liệu và gánh nặng bảo trì hạ tầng thường xuyên.",
+          "claims": [
+            {
+              "claim": "Dự án cung cấp lệnh cài đặt nhanh qua npx hoặc clone kho lưu trữ và chạy thiết lập",
+              "source_id": "710168462d8390c6",
+              "excerpt": "Quick Start:\n\nnpx prompts.chat new my-prompt-library\ncd my-prompt-library\n\nManual Setup:\n\ngit clone https://github.com/f/prompts.chat.git"
+            },
+            {
+              "claim": "Trình thiết lập cho phép cấu hình thương hiệu và xác thực",
+              "source_id": "710168462d8390c6",
+              "excerpt": "The setup wizard configures branding, theme, authentication (GitHub/Google/Azure AD), and features."
+            },
+            {
+              "claim": "PostgreSQL là cơ sở dữ liệu được khuyến nghị sử dụng",
+              "source_id": "710168462d8390c6",
+              "excerpt": "Recommended database: prompts.chat uses PostgreSQL. For a hosted database, we recommend Neon"
+            }
+          ]
+        }
+      }
+    ],
+    "additional_sections": [
+      {
+        "heading": "Tích hợp vào công cụ AI qua MCP Server",
+        "markdown": "Khả năng tích hợp prompts.chat vào các công cụ AI khác thông qua giao thức MCP (Model Context Protocol) Server giúp mở rộng phạm vi sử dụng kho lưu trữ prompt vào các quy trình tự động hóa. Người dùng có thể cấu hình MCP Server trỏ đến endpoint `/api/mcp` của máy chủ prompts.chat để cho phép các AI client truy cập trực tiếp vào thư viện prompt đã thiết lập.\n\nViệc cấu hình MCP Server yêu cầu cập nhật tệp thiết lập của các AI client, trong đó địa chỉ URL của dịch vụ tự host sẽ đóng vai trò là nguồn dữ liệu cho server. Đây là phương thức thực tế để các nhóm lập trình viên có thể đồng bộ prompt nội bộ vào môi trường phát triển (IDE) hoặc các công cụ có hỗ trợ giao thức MCP, từ đó chuẩn hóa các mẫu prompt sử dụng trong tổ chức mà không cần thao tác copy-paste thủ công giữa các công cụ khác nhau.",
+        "claims": [
+          {
+            "claim": "Sử dụng URL API làm MCP server để tích hợp vào các công cụ AI",
+            "source_id": "710168462d8390c6",
+            "excerpt": "Use prompts.chat as an MCP server in your AI tools.\n\nRemote (recommended):\n\n{\n  \"mcpServers\": {\n    \"prompts.chat\": {\n      \"url\": \"https://prompts.chat/api/mcp\"\n    }\n  }\n}"
+          }
+        ]
+      },
+      {
+        "heading": "Quản trị và các lưu ý bảo mật",
+        "markdown": "Dự án áp dụng mô hình giấy phép kép: mã nguồn và nội dung website tuân theo giấy phép MIT, trong khi dữ liệu prompt tuân thủ giấy phép CC0 (Public Domain). Khi tự host, quản trị viên cần lưu ý rằng mặc dù tính năng unlist (ẩn/bỏ niêm yết) được cung cấp để quản lý visibility cho bot và team, các thiết lập bảo mật về xác thực và phân quyền vẫn nằm trong phạm vi quản lý của người sở hữu hạ tầng. Do đó, việc cấu hình an toàn cho cơ sở dữ liệu và các cổng xác thực (OAuth) là bước kiểm soát quan trọng nhất để bảo vệ quyền truy cập nội bộ.\n\nCác quản trị viên cần đánh giá khả năng vận hành khi triển khai cho quy mô tổ chức, đặc biệt là việc cập nhật thủ công các phiên bản phần mềm. Việc không kiểm chứng độc lập về hiệu năng chịu tải ở quy mô lớn từ tài liệu dự án cho thấy người dùng nên có phương án sao lưu dữ liệu PostgreSQL định kỳ và kế hoạch bảo trì hạ tầng dự phòng để đảm bảo tính sẵn sàng của thư viện prompt trong các quy trình làm việc quan trọng.",
+        "claims": [
+          {
+            "claim": "Giấy phép sử dụng bao gồm MIT cho mã nguồn và CC0 cho dữ liệu prompt",
+            "source_id": "710168462d8390c6",
+            "excerpt": "Source code and site-authored content is licensed under the MIT License... Prompt content and data (prompts.csv, PROMPTS.md, user-submitted prompts) is dedicated to the public"
+          },
+          {
+            "claim": "Khả năng unlist để ẩn các bot và team",
+            "source_id": "710168462d8390c6",
+            "excerpt": "Moderation — Bots and teams can be unlisted to hide them from public listings."
+          }
+        ]
+      }
+    ],
+    "workflow_steps": []
+  }
+}

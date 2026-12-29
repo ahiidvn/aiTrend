@@ -1,0 +1,120 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "deepen_draft",
+  "topic": {
+    "product": "microsoft/generative-ai-for-beginners",
+    "event": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+    "feature": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub prompt engineering projects"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "0a41148a11d40ce6"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 13,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "2.8",
+  "sources": [
+    {
+      "id": "0a41148a11d40ce6",
+      "url": "https://github.com/microsoft/generative-ai-for-beginners",
+      "title": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+      "source": "GitHub prompt engineering projects",
+      "source_id": "github_prompts",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2023-06-19T16:28:59+00:00",
+      "updated": "2026-12-29T03:14:36+00:00",
+      "accessed": "2026-12-29T08:28:50.504941+00:00",
+      "author": "",
+      "signal": 126180,
+      "publisher": "github:microsoft",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/microsoft/generative-ai-for-beginners"
+    }
+  ],
+  "validation_errors": [
+    "Deep editorial prose insufficient",
+    "Invalid prompt formatting or unsafe URL",
+    "Too many underdeveloped sections",
+    "Workflow step lacks concrete input, output, validation or handoff"
+  ],
+  "data": {
+    "replacements": [
+      {
+        "index": 4,
+        "section": {
+          "heading": "Quản lý môi trường Python và phụ thuộc đặc thù",
+          "markdown": "Mặc dù tài liệu cung cấp hướng dẫn cài đặt chung cho toàn bộ kho lưu trữ, các bài học chuyên sâu như bài 17 đòi hỏi cấu hình phụ thuộc và định danh riêng biệt. Việc quản lý môi trường không thể chỉ dựa vào một thiết lập duy nhất cho mọi thư mục thực hành. Theo tài liệu dự án, khóa học khuyến nghị sử dụng Python 3.14.11, với Python 3.12 là mức tối thiểu để đảm bảo tính tương thích của mã nguồn. Khi bước vào các bài học có tính chất tích hợp nâng cao hoặc sử dụng agent, người học bắt buộc phải tuân theo các hướng dẫn cục bộ của riêng bài học đó thay vì chỉ dựa vào môi trường gốc ban đầu. Quy trình này giúp tránh các lỗi xung đột gói thư viện thường gặp khi phát triển ứng dụng AI. Đối với trường hợp thực thi bài 17, tài liệu lưu ý việc cần cấu hình các dịch vụ và xác thực riêng biệt, điều này phản ánh tính chất đặc thù của từng mô đun học tập thay vì một công thức chung cho tất cả các bài thực hành.",
+          "claims": [
+            {
+              "claim": "Dự án khuyến nghị sử dụng Python 3.14.11, với tối thiểu là phiên bản 3.12.",
+              "source_id": "0a41148a11d40ce6",
+              "excerpt": "The course recommends Python 3.14.11 , with Python 3.12 as the minimum"
+            },
+            {
+              "claim": "Bài 17 yêu cầu tuân theo các hướng dẫn dependency và môi trường cục bộ riêng thay vì chỉ dùng thiết lập gốc.",
+              "source_id": "0a41148a11d40ce6",
+              "excerpt": "Lesson 17 also needs its own dependencies, a Microsoft Foundry project and Microsoft Entra ID sign-in; its alternative is the .NET 10 SDK or later . Follow its lesson-local dependency and environment instructions rather than the root setup alone."
+            }
+          ]
+        }
+      },
+      {
+        "index": 6,
+        "section": {
+          "heading": "Nghiệm thu môi trường và bước tiếp theo",
+          "markdown": "Việc thiết lập môi trường phát triển chỉ là bước khởi đầu trong chuỗi các bài học xây dựng ứng dụng AI. Để đảm bảo hệ thống đã sẵn sàng trước khi đi sâu vào mã nguồn, người học cần thực hiện các bước kiểm tra cơ bản dựa trên tài liệu hướng dẫn cấu hình ban đầu. Sau khi đã hoàn thành toàn bộ lộ trình cơ bản, nếu có nhu cầu tiếp cận các kỹ thuật lập trình nâng cao hơn, người học có thể tham khảo thêm hệ thống tài nguyên bổ sung được duy trì bởi đội ngũ phát triển. Theo tài liệu chính thức của dự án, bộ sưu tập mã nguồn mở rộng bao gồm các ví dụ được viết bằng cả Python và TypeScript. Đây là nguồn tài liệu tham khảo hữu ích để mở rộng năng lực triển khai thực tế sau khi đã nắm vững các khái niệm nền tảng trong 21 bài học chính.",
+          "claims": [
+            {
+              "claim": "Dự án cung cấp bộ sưu tập mã nguồn nâng cao cho cả Python và TypeScript dành cho người muốn học tiếp.",
+              "source_id": "0a41148a11d40ce6",
+              "excerpt": "If you are looking for more advanced code samples, check out our collection of Generative AI Code Samples in both Python and TypeScript ."
+            }
+          ]
+        }
+      },
+      {
+        "index": 2,
+        "section": {
+          "heading": "Tối ưu hóa dung lượng khi thiết lập môi trường",
+          "markdown": "Khi bắt đầu làm việc với kho lưu trữ mã nguồn chứa nhiều tệp tài liệu dịch thuật đa ngôn ngữ, dung lượng tải xuống tổng thể có thể tăng lên đáng kể. Đối với người học có đường truyền mạng hạn chế hoặc không muốn lưu trữ các tệp không cần thiết trên thiết bị cá nhân, việc sao chép toàn bộ kho lưu trữ theo cách thông thường sẽ tiêu tốn nhiều thời gian và tài nguyên ổ đĩa. Giải pháp kỹ thuật được tài liệu dự án đề xuất là sử dụng lệnh sparse checkout để loại bỏ các thư mục dịch thuật và hình ảnh đã được dịch trước khi thực hiện lệnh clone. Thao tác này giúp giới hạn phạm vi tải xuống chỉ ở các thành phần mã nguồn cốt lõi cần thiết cho quá trình học tập. Việc áp dụng phương pháp này không chỉ giúp tối ưu hóa băng thông mạng mà còn giúp cấu trúc thư mục làm việc gọn gàng hơn, tạo điều kiện thuận lợi cho việc quản lý mã nguồn trong suốt khóa học.",
+          "claims": [
+            {
+              "claim": "Dự án cung cấp tùy chọn sparse checkout để người học có thể sao chép kho lưu trữ mà không cần tải xuống toàn bộ dữ liệu dịch thuật.",
+              "source_id": "0a41148a11d40ce6",
+              "excerpt": "To clone without translations, use sparse checkout"
+            }
+          ]
+        }
+      }
+    ],
+    "additional_sections": [],
+    "workflow_steps": []
+  }
+}

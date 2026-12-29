@@ -1,0 +1,77 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "deepen_step_draft_3_1",
+  "topic": {
+    "product": "microsoft/generative-ai-for-beginners",
+    "event": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+    "feature": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub prompt engineering projects"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "0a41148a11d40ce6"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 13,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "2.8",
+  "sources": [
+    {
+      "id": "0a41148a11d40ce6",
+      "url": "https://github.com/microsoft/generative-ai-for-beginners",
+      "title": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+      "source": "GitHub prompt engineering projects",
+      "source_id": "github_prompts",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2023-06-19T16:28:59+00:00",
+      "updated": "2026-12-29T03:14:36+00:00",
+      "accessed": "2026-12-29T08:28:50.504941+00:00",
+      "author": "",
+      "signal": 126180,
+      "publisher": "github:microsoft",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/microsoft/generative-ai-for-beginners"
+    }
+  ],
+  "validation_errors": [
+    "AI prompt lacks reusable specification and quality controls",
+    "Deep editorial prose insufficient",
+    "Invalid prompt formatting or unsafe URL",
+    "Too many underdeveloped sections",
+    "Workflow step lacks concrete input, output, validation or handoff"
+  ],
+  "data": {
+    "kind": "ai_prompt",
+    "title": "Thiết lập môi trường và cấu hình dự án Generative AI",
+    "input": "[INPUT: lesson_directory] Đường dẫn thư mục bài học cụ thể (ví dụ: lesson-06) mà người dùng cần khởi tạo trong kho lưu trữ Generative AI for Beginners.",
+    "prompt": "[CONTEXT] Người học đang sử dụng kho lưu trữ Generative AI for Beginners của Microsoft với 21 bài học. Tài liệu yêu cầu tuân thủ nghiêm ngặt các phụ thuộc phiên bản Python (khuyến nghị 3.14.11, tối thiểu 3.12) và xử lý sự khác biệt giữa các bài học 'Learn' và 'Build'. Mỗi bài 'Build' có thể yêu cầu tệp 'requirements.txt' riêng biệt thay vì dựa vào cấu hình gốc của kho lưu trữ. [INPUT: lesson_directory] [TASK] Bạn cần hướng dẫn người học quy trình thiết lập môi trường cho thư mục bài học được cung cấp. Quy trình bao gồm: 1. Kiểm tra phiên bản Python hiện tại để đảm bảo tính tương thích; 2. Khởi tạo một môi trường ảo (venv) bên trong thư mục bài học đó để cô lập các thư viện; 3. Thực hiện cài đặt các phụ thuộc từ tệp 'requirements.txt' cục bộ của bài học đó; 4. Hướng dẫn người học cách kiểm tra biến môi trường cần thiết (ví dụ: khóa API hoặc thiết lập mô hình cục bộ) trước khi chạy lệnh thực thi chính. [CONSTRAINTS] Không được tự ý cài đặt toàn bộ kho lưu trữ nếu người dùng chỉ tập trung vào một bài. Không được giả định người dùng đã có sẵn dịch vụ Azure hay OpenAI trả phí; hãy nêu rõ tùy chọn mô hình cục bộ (Foundry Local). Cảnh báo về các đặc thù của bài 17 (yêu cầu Microsoft Entra ID hoặc .NET SDK). Mọi lệnh phải tuân thủ hướng dẫn từ tài liệu gốc. [OUTPUT] Danh sách các lệnh CLI cần thiết để thiết lập môi trường và cấu hình tệp thực thi cho [INPUT: lesson_directory], kèm theo ghi chú về cách xử lý lỗi ImportErrors phổ biến. [QUALITY CHECK] Kiểm tra xem lệnh pip install có trỏ đúng vào requirements.txt của thư mục con không. Đảm bảo quy trình yêu cầu xác nhận kết quả bằng lệnh 'python --version' và 'pip list' trong môi trường đã kích hoạt. Nếu bài học không có tệp requirements, hướng dẫn người dùng tìm tệp hướng dẫn README cục bộ. Phải chỉ rõ hành động cần làm nếu xảy ra xung đột thư viện giữa các bài học khác nhau.",
+    "expected_output": "Một hướng dẫn CLI chi tiết bao gồm các lệnh tạo venv, kích hoạt venv, cài đặt requirements.txt cục bộ và kiểm tra cấu hình biến môi trường trước khi chạy tệp app.py, đảm bảo người dùng có môi trường độc lập cho từng bài học.",
+    "validation": "So sánh danh sách thư viện đã cài đặt với nội dung tệp requirements.txt trong thư mục bài học. Nếu lệnh chạy báo lỗi thiếu mô-đun, người dùng phải hủy kích hoạt venv và kiểm tra lại phiên bản Python cục bộ trước khi cài đặt lại từ đầu.",
+    "handoff": "Môi trường đã sẵn sàng, người dùng có thể thực thi script bài học (app.py) và bắt đầu thử nghiệm mô hình Generative AI theo lộ trình."
+  }
+}

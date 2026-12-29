@@ -1,0 +1,114 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "deepen_step_resumed_1_1",
+  "topic": {
+    "product": "Cursor Changelog",
+    "event": "Voice Chat with Agents · Cursor",
+    "feature": "Voice Chat with Agents · Cursor",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Voice Chat with Agents · Cursor",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Voice Chat with Agents · Cursor",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Cursor Changelog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "c4d4ae025fb20115",
+      "1b992a1e33483678",
+      "4ed38cca6d136197"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 13,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "2.8",
+  "sources": [
+    {
+      "id": "c4d4ae025fb20115",
+      "url": "https://cursor.com/changelog/voice-chat",
+      "title": "Voice Chat with Agents · Cursor",
+      "source": "Cursor Changelog",
+      "source_id": "cursor",
+      "category": "coding",
+      "official": true,
+      "reliability": 95,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-29T08:28:31.028524+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "cursor.com",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": ""
+    },
+    {
+      "id": "1b992a1e33483678",
+      "url": "https://github.com/activepieces/activepieces",
+      "title": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+      "source": "GitHub AI workflow projects",
+      "source_id": "github_workflows",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2022-12-03T02:52:46+00:00",
+      "updated": "2026-12-29T03:03:03+00:00",
+      "accessed": "2026-12-29T08:28:31.646411+00:00",
+      "author": "",
+      "signal": 26363,
+      "publisher": "github:activepieces",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/activepieces/activepieces"
+    },
+    {
+      "id": "4ed38cca6d136197",
+      "url": "https://cursor.com/changelog/multiplayer-slack",
+      "title": "Multiplayer Agents Everywhere you Work · Cursor",
+      "source": "Cursor Changelog",
+      "source_id": "cursor",
+      "category": "coding",
+      "official": true,
+      "reliability": 95,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-29T08:28:30.136286+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "cursor.com",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": ""
+    }
+  ],
+  "validation_errors": [
+    "AI prompt lacks reusable specification and quality controls",
+    "Workflow step lacks concrete input, output, validation or handoff"
+  ],
+  "data": {
+    "kind": "ai_prompt",
+    "title": "Thiết lập phiên hội thoại giọng nói",
+    "input": "Độc giả cần chuẩn bị trạng thái làm việc thực tế nơi Agent đang ở trạng thái idle, khung chat trong Agents Window trống, và [INPUT: agent_idle_status] đã được xác nhận sẵn sàng trên Cursor.",
+    "prompt": "[CONTEXT]\nBạn là một kỹ sư phần mềm chuyên nghiệp đang thực hiện đánh giá và tương tác thời gian thực với AI Agent thông qua tính năng Voice Chat mới trên Cursor Changelog. Mục tiêu của bạn là thiết lập một phiên hội thoại hai chiều an toàn, chính xác và tách biệt hoàn toàn với tính năng Dictation thông thường.\n\n[INPUT]\n[INPUT: agent_idle_status] xác nhận rằng Agent đang trong trạng thái nhàn rỗi, không có tiến trình chạy ngầm nào đang chiếm dụng giao diện, và khung nhập liệu chat đang hoàn toàn trống trải để sẵn sàng tiếp nhận lệnh mới.\n\n[TASK]\nThực hiện quy trình kiểm tra giao diện để xác định vị trí của nút waveform (dùng cho Voice Chat) đặt ở vị trí nút Send thông thường, ngay bên cạnh nút microphone của tính năng Dictation. Hướng dẫn chi tiết cách kích hoạt cuộc gọi thoại thời gian thực, lựa chọn giọng nói phù hợp từ cài đặt, và xác thực rằng hệ thống chuyển sang chế độ hội thoại hai chiều thay vì chỉ chuyển đổi giọng nói thành văn bản thô.\n\n[CONSTRAINTS]\nTuyệt đối không sử dụng các lệnh giọng nói ngoài tài liệu chính thức hoặc giả định các tính năng không được Cursor hỗ trợ. Không giả lập trạng thái mạng hoặc kết nối ngoài đời thực nếu chưa có kiểm chứng từ tài liệu chính thức. Giữ phạm vi tập trung hoàn toàn vào việc kích hoạt và kiểm tra phiên thoại.\n\n[OUTPUT]\nBản ghi hướng dẫn từng bước kiểm tra giao diện, xác thực trạng thái nút waveform, kích hoạt cuộc gọi thoại thành công và phân biệt rõ kết quả phản hồi âm thanh từ Agent so với văn bản thông thường.\n\n[QUALITY CHECK]\nĐảm bảo hướng dẫn phân biệt chính xác giữa biểu tượng microphone của Dictation và biểu tượng waveform của Voice Chat. Xác thực rằng Agent phản hồi bằng giọng nói thực tế và kiểm tra điều kiện kích hoạt Privacy Mode khi cần thiết.",
+    "expected_output": "Thông báo xác nhận trạng thái kết nối âm thanh thành công, giao diện chuyển sang chế độ lắng nghe thời gian thực và sẵn sàng tiếp nhận yêu cầu lập trình bằng giọng nói.",
+    "validation": "Kiểm tra kỹ lưỡng giao diện Agents Window để đảm bảo biểu tượng waveform đã được nhấn thành công, hệ thống chuyển sang chế độ lắng nghe và phản hồi âm thanh chính xác. Nếu hệ thống chỉ hiển thị văn bản, hãy dừng lại và xác minh xem có đang nhầm lẫn với tính năng Dictation hay không.",
+    "handoff": "Tiến hành truyền đạt các yêu cầu và câu hỏi lập trình đầu tiên thông qua kênh Voice Chat vừa thiết lập."
+  }
+}

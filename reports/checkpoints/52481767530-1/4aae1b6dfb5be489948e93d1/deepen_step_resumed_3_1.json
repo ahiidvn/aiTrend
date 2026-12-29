@@ -1,0 +1,77 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "deepen_step_resumed_3_1",
+  "topic": {
+    "product": "f/prompts.chat",
+    "event": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+    "feature": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub prompt engineering projects"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "710168462d8390c6"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 13,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "2.8",
+  "sources": [
+    {
+      "id": "710168462d8390c6",
+      "url": "https://github.com/f/prompts.chat",
+      "title": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+      "source": "GitHub prompt engineering projects",
+      "source_id": "github_prompts",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2022-12-05T13:54:13+00:00",
+      "updated": "2026-12-29T03:11:00+00:00",
+      "accessed": "2026-12-29T08:28:37.582289+00:00",
+      "author": "",
+      "signal": 181739,
+      "publisher": "github:f",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/f/prompts.chat"
+    }
+  ],
+  "validation_errors": [
+    "AI prompt lacks reusable specification and quality controls",
+    "Deep editorial prose insufficient",
+    "Invalid prompt formatting or unsafe URL",
+    "Too few distinct editorial sections",
+    "Too many underdeveloped sections"
+  ],
+  "data": {
+    "kind": "ai_prompt",
+    "title": "Xác thực cấu hình và kiểm tra kết nối MCP Server cho thư viện prompts.chat",
+    "input": "Cấu hình JSON hiện tại của tệp mcpServers.config.json và báo cáo đánh giá prompt từ bước trước đó.",
+    "prompt": "[CONTEXT] Bạn đang hỗ trợ một quản trị viên hệ thống triển khai thư viện prompts.chat dưới dạng MCP (Model Context Protocol) Server để tích hợp vào các công cụ AI hỗ trợ lập trình. Việc này yêu cầu cấu hình chính xác tệp tin mcpServers để AI có thể truy xuất dữ liệu prompt nội bộ một cách bảo mật và hiệu quả. [INPUT] Tệp cấu hình [INPUT: mcp_config_json] chứa các định nghĩa máy chủ, cần được thẩm định cú pháp và khả năng kết nối. [TASK] Thực hiện kiểm tra toàn diện cấu hình MCP Server. Đầu tiên, hãy phân tích cú pháp của [INPUT: mcp_config_json] để đảm bảo đúng định dạng JSON chuẩn. Thứ hai, đối chiếu cấu hình với tài liệu dự án prompts.chat về việc sử dụng endpoint API từ xa (https://prompts.chat/api/mcp). Thứ ba, xây dựng kịch bản kiểm tra logic giao tiếp: mô phỏng quá trình client gửi yêu cầu, kiểm tra phản hồi từ server, xác định độ trễ lý thuyết dựa trên kết nối API, và thiết lập các bước xử lý lỗi cụ thể khi kết nối bị ngắt quãng hoặc bị chặn bởi tường lửa. [CONSTRAINTS] Không được tự ý thay đổi cấu hình gốc mà không có giải trình. Chỉ sử dụng thông tin từ tài liệu chính thức về URL API của prompts.chat. Mọi kịch bản lỗi phải dựa trên phản hồi HTTP thông thường (401, 403, 500, 503). Tránh giả định về quyền truy cập hệ thống cục bộ nếu không được cung cấp. Giới hạn phạm vi kiểm tra trong khả năng của giao thức MCP hiện hành. [OUTPUT] Tạo một tài liệu kiểm tra mang tên Báo_cáo_xác_thực_MCP.md bao gồm ba phần: phân tích cú pháp, kịch bản kết nối thực tế, và quy trình ứng phó sự cố (Error Handling Workflow). [QUALITY CHECK] Kiểm tra: Cấu hình phải có key \"mcpServers\" hợp lệ. Kịch bản lỗi phải bao quát ít nhất các trường hợp timeout và lỗi xác thực. Báo cáo phải liệt kê các lệnh kiểm tra kết nối bằng cURL để người dùng xác thực thủ công sau khi AI phân tích xong.",
+    "expected_output": "Một bản báo cáo định dạng Markdown chi tiết xác nhận tính hợp lệ của tệp JSON và cung cấp kịch bản thực thi kết nối MCP hoàn chỉnh, bao gồm hướng dẫn xử lý lỗi mạng thực tế.",
+    "validation": "So sánh định dạng cấu hình JSON với tài liệu dự án; kiểm tra các kịch bản lỗi trong báo cáo có khớp với các mã phản hồi HTTP tiêu chuẩn hay không. Nếu phát hiện sai sót, yêu cầu tái lập cấu hình.",
+    "handoff": "Kết quả xác thực thành công là cơ sở để khởi chạy dịch vụ AI với sự hỗ trợ đầy đủ của thư viện prompt đã được đồng bộ."
+  }
+}

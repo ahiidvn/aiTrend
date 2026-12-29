@@ -1,0 +1,114 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "deepen_step_resumed_3_2",
+  "topic": {
+    "product": "Cursor Changelog",
+    "event": "Voice Chat with Agents · Cursor",
+    "feature": "Voice Chat with Agents · Cursor",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Voice Chat with Agents · Cursor",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Voice Chat with Agents · Cursor",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Cursor Changelog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "c4d4ae025fb20115",
+      "1b992a1e33483678",
+      "4ed38cca6d136197"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 13,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "2.8",
+  "sources": [
+    {
+      "id": "c4d4ae025fb20115",
+      "url": "https://cursor.com/changelog/voice-chat",
+      "title": "Voice Chat with Agents · Cursor",
+      "source": "Cursor Changelog",
+      "source_id": "cursor",
+      "category": "coding",
+      "official": true,
+      "reliability": 95,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-29T08:28:31.028524+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "cursor.com",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": ""
+    },
+    {
+      "id": "1b992a1e33483678",
+      "url": "https://github.com/activepieces/activepieces",
+      "title": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+      "source": "GitHub AI workflow projects",
+      "source_id": "github_workflows",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2022-12-03T02:52:46+00:00",
+      "updated": "2026-12-29T03:03:03+00:00",
+      "accessed": "2026-12-29T08:28:31.646411+00:00",
+      "author": "",
+      "signal": 26363,
+      "publisher": "github:activepieces",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/activepieces/activepieces"
+    },
+    {
+      "id": "4ed38cca6d136197",
+      "url": "https://cursor.com/changelog/multiplayer-slack",
+      "title": "Multiplayer Agents Everywhere you Work · Cursor",
+      "source": "Cursor Changelog",
+      "source_id": "cursor",
+      "category": "coding",
+      "official": true,
+      "reliability": 95,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-29T08:28:30.136286+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "cursor.com",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": ""
+    }
+  ],
+  "validation_errors": [
+    "AI prompt lacks reusable specification and quality controls",
+    "Workflow step lacks concrete input, output, validation or handoff"
+  ],
+  "data": {
+    "kind": "ai_prompt",
+    "title": "Nghiệm thu kết quả qua Voice Chat",
+    "input": "Người lập trình đã hoàn thành một tác vụ viết mã và nhận được phản hồi âm thanh từ Cursor Agent thông qua kênh Voice Chat. Trước đó, hệ thống đã được cấu hình với Privacy Mode để đảm bảo không lưu trữ dữ liệu cá nhân trong suốt phiên làm việc thời gian thực này.",
+    "prompt": "[CONTEXT]\nCursor cho phép Agent thực hiện hội thoại giọng nói hai chiều thời gian thực nhờ công nghệ Grok Voice. Khi hoàn tất tác vụ, Agent gửi tóm tắt bằng âm thanh. Lập trình viên cần đảm bảo sự đồng nhất giữa nội dung lời nói và mã nguồn thực tế trong môi trường phát triển tích hợp (IDE).\n\n[INPUT]\n[INPUT: task_completion_summary] là đoạn tóm tắt tiến độ hoặc kết quả cuối cùng do Agent phát ra qua kênh Voice Chat sau khi thực hiện xong một thay đổi mã nguồn cụ thể trong dự án.\n\n[TASK]\nQuy trình kiểm tra bao gồm các bước chi tiết sau đây: 1. Nghe kỹ bản tóm tắt âm thanh từ Agent để ghi nhận các điểm chính về logic thay đổi; 2. Mở cửa sổ Diff view trong Cursor để quan sát toàn bộ các thay đổi mã nguồn thực tế; 3. Đối chiếu từng phần logic trong bản tóm tắt với logic thực tế hiện hữu trong mã nguồn; 4. Đánh giá mức độ hoàn thiện so với mục tiêu lập trình ban đầu; 5. Xác định xem Agent có vô tình bỏ sót các ràng buộc kỹ thuật hoặc tạo ra lỗi cú pháp nào hay không.\n\n[CONSTRAINTS]\nKhông được tin tưởng tuyệt đối vào bản tóm tắt bằng giọng nói mà không kiểm tra lại mã nguồn. Mọi thay đổi phải được kiểm chứng thông qua cửa sổ Diff view. Giới hạn phân tích trong phạm vi mã nguồn đã được sửa đổi trực tiếp. Nếu có bất kỳ sự mơ hồ nào về thuật ngữ kỹ thuật trong giọng nói, phải ưu tiên kiểm tra văn bản gốc trong lịch sử chat.\n\n[OUTPUT]\nMột bảng kiểm tra (checklist) nghiệm thu bao gồm ba tiêu chí cụ thể: Đối chiếu Logic, Xác thực Cú pháp và Kiểm tra Ràng buộc. Cuối cùng, đưa ra lệnh xác nhận hoàn thành hoặc đề xuất yêu cầu sửa đổi (Needs Revision) kèm theo lý do cụ thể.\n\n[QUALITY CHECK]\nĐánh giá thành công khi: 1. Mã nguồn hiển thị trong Diff view khớp hoàn toàn với mô tả giọng nói của Agent; 2. Không có lỗi biên dịch hoặc cảnh báo cú pháp xuất hiện; 3. Các ràng buộc bảo mật như chế độ Privacy Mode được duy trì suốt phiên. Nếu phát hiện sai lệch, phải ghi rõ vị trí lỗi và yêu cầu Agent tiến hành chỉnh sửa ngay lập tức.",
+    "expected_output": "Người dùng nhận được một bảng kiểm tra nghiệm thu chi tiết, xác nhận sự đồng nhất tuyệt đối giữa phản hồi thoại của Agent và các thay đổi thực tế trong mã nguồn.",
+    "validation": "Người dùng thực hiện so sánh trực tiếp mã nguồn trong cửa sổ diff view với tóm tắt của Agent. Nếu kết quả không trùng khớp hoặc sai lệch logic, hãy yêu cầu Agent chỉnh sửa ngay lập tức.",
+    "handoff": "Kết thúc phiên thoại bằng lệnh đóng cuộc gọi an toàn sau khi đã xác nhận mã nguồn chính xác và đạt yêu cầu."
+  }
+}

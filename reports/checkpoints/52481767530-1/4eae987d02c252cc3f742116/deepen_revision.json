@@ -1,0 +1,114 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "deepen_revision",
+  "topic": {
+    "product": "juliusbrussee/caveman",
+    "event": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "feature": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub prompt engineering projects"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "7c54fa4f1ed3ec23"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 13,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "2.8",
+  "sources": [
+    {
+      "id": "7c54fa4f1ed3ec23",
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "title": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+      "source": "GitHub prompt engineering projects",
+      "source_id": "github_prompts",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2026-04-04T10:03:00+00:00",
+      "updated": "2026-12-29T03:09:19+00:00",
+      "accessed": "2026-12-29T08:28:44.939496+00:00",
+      "author": "",
+      "signal": 129260,
+      "publisher": "github:juliusbrussee",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/JuliusBrussee/caveman"
+    }
+  ],
+  "validation_errors": [
+    "AI prompt lacks reusable specification and quality controls",
+    "Claim excerpt not present verbatim or outside length bounds",
+    "Deep editorial prose insufficient"
+  ],
+  "data": {
+    "replacements": [
+      {
+        "index": 3,
+        "section": {
+          "heading": "Triển khai cài đặt trong môi trường lập trình",
+          "markdown": "Việc tích hợp Caveman khá đơn giản thông qua CLI, hỗ trợ tốt cho các môi trường Node.js. Người dùng có thể cài đặt bằng lệnh `npx @caveman-ai/cli@latest` trên máy cục bộ, hỗ trợ các hệ điều hành phổ biến như macOS, Linux và Windows. Sau khi cài đặt, công cụ sẽ tự động nhận diện các agent đang hoạt động, chẳng hạn như Claude Code hoặc Gemini CLI, miễn là người dùng đã đăng nhập sẵn trong phiên làm việc của mình.\n\nĐối với các plugin chuyên dụng, việc thêm vào marketplace sẽ giúp kích hoạt chế độ tinh giản tự động trong mọi phiên tương tác sau đó. Điểm đặc biệt của quy trình này là công cụ chạy hoàn toàn trên máy người dùng, sử dụng các khóa API hoặc thông tin đăng nhập hiện có, giúp người dùng không phải cấu hình lại dịch vụ cho từng ứng dụng. Điều này biến việc tối ưu hóa token trở thành một phần ngầm định trong luồng làm việc hàng ngày của lập trình viên.",
+          "claims": [
+            {
+              "claim": "Caveman hỗ trợ cài đặt qua CLI và tích hợp tự động vào nhiều coding agent.",
+              "source_id": "7c54fa4f1ed3ec23",
+              "excerpt": "One command. Mac, Linux, Windows. Caveman find your agents and your logins"
+            }
+          ]
+        }
+      },
+      {
+        "index": 4,
+        "section": {
+          "heading": "Quy trình kiểm chứng hiệu quả tối ưu",
+          "markdown": "Để xác thực hiệu quả của Caveman, lập trình viên không nên dựa vào các tuyên bố lý thuyết mà nên trực tiếp so sánh số liệu trong thực tế. Ví dụ, trong một tác vụ sửa lỗi React component thông thường, phản hồi gốc của agent có thể tốn 63 token, nhưng sau khi áp dụng Caveman, con số này có thể giảm xuống chỉ còn 20 token cho cùng một giải pháp (`useMemo`).\n\nNgười dùng nên quan sát log đầu ra trong terminal trong cùng một phiên làm việc để theo dõi số lượng token tiêu thụ. Việc so sánh này cho thấy liệu công cụ có thực sự mang lại giá trị tiết kiệm cho khối lượng công việc cụ thể hay không. Đặc biệt, nếu nền tảng thanh toán của bạn dựa trên số lượng token, việc cắt giảm này sẽ tác động trực tiếp đến chi phí sử dụng hàng tháng của bạn.",
+          "claims": [
+            {
+              "claim": "Caveman có thể giảm số lượng token phản hồi cho các yêu cầu code cụ thể.",
+              "source_id": "7c54fa4f1ed3ec23",
+              "excerpt": "Normal agent · 63 tokens Caveman agent · 20 tokens"
+            }
+          ]
+        }
+      },
+      {
+        "index": 5,
+        "section": {
+          "heading": "Giới hạn và rủi ro tiềm ẩn khi sử dụng",
+          "markdown": "Caveman mang lại lợi ích về tiết kiệm token, nhưng cũng có những hạn chế đáng lưu ý. Đầu tiên, bản thân các bộ quy tắc tinh giản cũng tiêu tốn khoảng 1.160 token đầu vào trong mỗi phiên làm việc. Do đó, nếu bạn có số lượng truy vấn thấp, lợi ích từ việc giảm token đầu ra có thể không bù đắp được chi phí cho các bộ quy tắc này.\n\nBên cạnh đó, việc cắt giảm tự động nội dung luôn đi kèm rủi ro mất mát ngữ cảnh quan trọng. Đặc biệt trong các tác vụ đòi hỏi sự giải thích chi tiết hoặc các hướng dẫn logic phức tạp, sự cô đọng quá mức của Caveman có thể làm giảm khả năng theo dõi của người dùng. Ngoài ra, các số liệu về khả năng tiết kiệm chi phí từ dự án là dữ liệu tự đo lường của tác giả, chưa có đối chiếu độc lập từ các đơn vị bên ngoài, do đó lập trình viên nên tự kiểm tra mức độ phù hợp với dự án cá nhân.",
+          "claims": [
+            {
+              "claim": "Các bộ quy tắc tinh giản nội dung cũng tiêu tốn một lượng token nhất định.",
+              "source_id": "7c54fa4f1ed3ec23",
+              "excerpt": "The rules cost about 1,160 tokens of input"
+            }
+          ]
+        }
+      }
+    ],
+    "additional_sections": [],
+    "workflow_steps": []
+  }
+}

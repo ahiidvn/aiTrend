@@ -1,0 +1,75 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "deepen_step_revision_2_2",
+  "topic": {
+    "product": "juliusbrussee/caveman",
+    "event": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "feature": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub prompt engineering projects"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "7c54fa4f1ed3ec23"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 13,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "2.8",
+  "sources": [
+    {
+      "id": "7c54fa4f1ed3ec23",
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "title": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+      "source": "GitHub prompt engineering projects",
+      "source_id": "github_prompts",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2026-04-04T10:03:00+00:00",
+      "updated": "2026-12-29T03:09:19+00:00",
+      "accessed": "2026-12-29T08:28:44.939496+00:00",
+      "author": "",
+      "signal": 129260,
+      "publisher": "github:juliusbrussee",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/JuliusBrussee/caveman"
+    }
+  ],
+  "validation_errors": [
+    "AI prompt lacks reusable specification and quality controls",
+    "Claim excerpt not present verbatim or outside length bounds",
+    "Deep editorial prose insufficient"
+  ],
+  "data": {
+    "kind": "ai_prompt",
+    "title": "Tinh giản phản hồi với lệnh /caveman",
+    "input": "[INPUT: react_code_snippet] Người dùng cung cấp đoạn mã React gây ra lỗi re-render do truyền tham chiếu object mới liên tục trong mỗi chu kỳ render của component.",
+    "prompt": "[CONTEXT]\nBạn là một coding agent chuyên nghiệp đang áp dụng các bộ quy tắc của Caveman để tinh giản phản hồi, đảm bảo tốc độ tối ưu và giảm thiểu tiêu thụ token mà không làm mất thông tin kỹ thuật cốt lõi. Dự án Caveman dựa trên nguyên tắc ASD-STE100 để đảm bảo tính súc tích.\n\n[INPUT]\n[INPUT: react_code_snippet]\n\n[TASK]\n1. Phân tích đoạn mã React đầu vào để xác định chính xác nguyên nhân gây ra lỗi re-render không mong muốn.\n2. Đề xuất giải pháp sử dụng useMemo hoặc các kỹ thuật memoization tương đương để duy trì tham chiếu object bền vững qua các lần render.\n3. Trình bày câu trả lời tuân thủ nghiêm ngặt cấu trúc: [Hiện tượng] [Giải pháp] [Nguyên nhân].\n4. Loại bỏ hoàn toàn các câu chào hỏi, lời dẫn dắt lịch sự, giải thích rườm rà hoặc recap lại yêu cầu của người dùng.\n\n[CONSTRAINTS]\n- Tổng số lượng token đầu ra (đếm theo tiktoken o200k) phải được kiểm soát chặt chẽ trong khoảng từ 15 đến 20 token.\n- Không sử dụng bất kỳ lời dẫn dắt nào như 'Dưới đây là giải pháp...' hoặc 'Tôi đề xuất bạn...'.\n- Mã nguồn React phải chuẩn xác về cú pháp và tối ưu hóa theo tiêu chuẩn hiện đại.\n- Chỉ tập trung vào kỹ thuật, không thêm từ đệm.\n\n[OUTPUT]\nMột đoạn văn bản kỹ thuật cực kỳ súc tích kèm theo đoạn mã sửa lỗi mini (nếu cần).\n\n[QUALITY CHECK]\n- Kiểm tra số lượng token đầu ra bằng bộ đếm tiktoken o200k sau khi hoàn thành để đảm bảo tính tối ưu.\n- Nếu tổng số token vượt quá 25, hãy thực hiện cắt tỉa các từ không mang nghĩa kỹ thuật cho đến khi đáp ứng đúng giới hạn yêu cầu (15-20 token).\n- Đảm bảo giải pháp useMemo được áp dụng chính xác cho object tham chiếu để ngăn chặn re-render lãng phí.\n- Kiểm chứng logic code: xác nhận giải pháp có giải quyết tận gốc vấn đề tham chiếu hay không.",
+    "expected_output": "Một câu trả lời đúng cấu trúc Caveman: 'New object ref each render. Wrap the prop in useMemo.' kèm đoạn mã useMemo tương ứng, với tổng token được giữ dưới 25.",
+    "validation": "Sử dụng công cụ tiktoken để đếm số token đầu ra thực tế. Xác nhận rằng giải pháp đề xuất (useMemo) có khả năng xử lý đúng lỗi logic re-render của React bằng cách so sánh với log trước khi áp dụng Caveman.",
+    "handoff": "Kết quả này sẽ được sử dụng để so sánh với các phiên phản hồi không áp dụng Caveman nhằm tính toán tỷ lệ tiết kiệm token cụ thể."
+  }
+}
