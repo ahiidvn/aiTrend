@@ -7,6 +7,7 @@ from src.completion import repair_workflow_step, narrative_targets, workflow_tar
 from src.depth import measure
 from src.main import pipeline, report_base, checkpoint, prompt, bounded_data
 from src.schemas import WorkflowStep
+from src.workflow_format import StructuredStep, PromptFields
 from src.selection import make_topic
 from src.storage import State
 from test_ai import Fake
@@ -23,6 +24,11 @@ def action(i):
         handoff='Chuyển bản ghi nhận xét có mã tham chiếu sang người kiểm tra tiếp theo.')
 
 
+def structured_action(i):
+    d=action(i).model_dump(); instruction=d.pop('prompt')
+    return StructuredStep(**d,instruction=instruction,prompt_fields=PromptFields(context='',input_spec='',task='',constraints='',output_spec='',quality_check=''))
+
+
 def short_steps():
     return [WorkflowStep(kind='ai_prompt',title=f'Kiểm tra {i}',input='Dữ liệu',prompt='Hãy đọc và kiểm tra.',expected_output='Kết quả',validation='Đối chiếu',handoff='Bước sau') for i in range(1,4)]
 
@@ -34,9 +40,9 @@ def test_workflow_only_patch_preserves_prose(root,deep,analyzed_topic,deep_artic
     class AI:
         run_id='28-1'; report=report_base(run_id,'full'); stage=''
         def ask(self,p,data,schema,**kw):
-            assert schema is WorkflowStep and kw['max_output']==4000
+            assert schema is StructuredStep and kw['max_output']==4000
             assert 'article_to_repair' not in data and 'target_sections' not in data
-            return action(data['target_step_index'])
+            return structured_action(data['target_step_index'])
     ai=AI()
     for i in (1,2,3):
         a,used=repair_workflow_step(root,deep,analyzed_topic,a,ev,brief,ai,[],'resumed',i,prompt,bounded_data,checkpoint)
@@ -53,7 +59,7 @@ def test_genuine_prompt_cannot_be_relabelled(root,deep,topic,deep_article,brief,
         run_id='28-prompt'; report=report_base(run_id,'full'); stage=''
         def ask(self,p,data,schema,**kw):
             assert data['must_be_ai_prompt']
-            return action(1)
+            return structured_action(1)
     ai=AI(); result,used=repair_workflow_step(root,deep,topic,a,[evidence,second_evidence],brief,ai,[],'resumed',1,prompt,bounded_data,checkpoint)
     assert used==1 and result==a and not ai.report['workflow_completion_attempts'][0]['patch_valid']
 
@@ -79,11 +85,11 @@ def test_interrupted_step_resume_and_export(root,config,deep_article,brief,evide
         return ask(self,*args,**kwargs)
     monkeypatch.setattr(Gemini,'ask',interrupt)
     r=report_base('201-1','full')
-    with pytest.raises(ProviderUnavailable): pipeline(root,ARGS,'201-1',r,ai_client=Fake([action(1).model_dump_json()]),fetcher=object())
+    with pytest.raises(ProviderUnavailable): pipeline(root,ARGS,'201-1',r,ai_client=Fake([structured_action(1).model_dump_json()]),fetcher=object())
     assert r['workflow_completion_attempts'][0]['accepted'] and r['generated_articles']==0
     assert State(root).data['pending']
     monkeypatch.setattr(Gemini,'ask',ask)
-    r2=report_base('202-1','full'); fake=Fake([action(2).model_dump_json(),action(3).model_dump_json(),review.model_dump_json()],integrity_reply=audit_reply)
+    r2=report_base('202-1','full'); fake=Fake([structured_action(2).model_dump_json(),structured_action(3).model_dump_json(),review.model_dump_json()],integrity_reply=audit_reply)
     pipeline(root,ARGS,'202-1',r2,ai_client=fake,fetcher=object())
     assert [x['index'] for x in r2['workflow_completion_attempts']]==[2,3],r2['stage_progress']
     assert r2['generated_articles']==1,r2['quality_gate_results']

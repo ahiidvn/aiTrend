@@ -149,7 +149,7 @@ def test_deep_pipeline_exports_only_with_depth_review(root,deep_article,brief,ev
     path=root/'config/settings.yaml'; d=yaml.safe_load(path.read_text()); d.pop('editorial_depth_profile'); path.write_text(yaml.safe_dump(d))
     deep_article.conclusion='Người đọc nên thử trên một tài liệu nhỏ trước khi áp dụng quy trình cho cả nhóm, rồi điều chỉnh theo mục tiêu đã thống nhất.'
     configure(monkeypatch,[evidence,second_evidence]); r=report_base('v27-deep','full')
-    fake=Fake([brief.model_dump_json(),deep_article.model_dump_json(),review.model_dump_json(),deep_article.model_dump_json(),review.model_dump_json()],integrity_reply=audit_reply)
+    fake=Fake([brief.model_dump_json(),deep_article.model_dump_json(),review.model_dump_json()],integrity_reply=audit_reply)
     pipeline(root,ARGS,'v27-deep',r,ai_client=fake,fetcher=object())
     assert r['generated_articles']==1,r['quality_gate_results']
     target=root/r['ready_output_paths'][0]; assert (target/'article.md').is_file() and (target/'article.html').is_file()
@@ -166,10 +166,11 @@ def test_deep_gate_overrides_100_score(root,deep_article,brief,evidence,second_e
     for section in short.sections: section.markdown=' '.join(section.markdown.split()[:75])
     noop=DepthPatch(replacements=[],additional_sections=[],workflow_steps=[])
     configure(monkeypatch,[evidence,second_evidence]); r=report_base('v27-reject','full')
-    fake=Fake([brief.model_dump_json(),short.model_dump_json(),noop.model_dump_json(),review.model_dump_json(),short.model_dump_json(),noop.model_dump_json(),review.model_dump_json()])
+    fake=Fake([brief.model_dump_json(),short.model_dump_json(),noop.model_dump_json(),noop.model_dump_json()])
     pipeline(root,ARGS,'v27-reject',r,ai_client=fake,fetcher=object())
     assert r['generated_articles']==0 and not r['ready_output_paths']
-    assert r['quality_gate_results'][0]['score']==100
+    assert r['quality_gate_results'][0]['score'] is None
+    assert r['preflight_deferrals'] and not any(x['stage'].startswith('final_review') for x in r['stage_progress'])
     assert 'Deep editorial prose insufficient' in r['quality_gate_results'][0]['errors']
     assert not list((root/'output').rglob('article.html'))
     assert all(not x['accepted'] for x in r['depth_completion_attempts'])
@@ -181,7 +182,7 @@ def test_deep_patch_and_final_export(root,deep_article,brief,evidence,second_evi
     short=deep_article.model_copy(deep=True); short.sections[0].markdown='Mục còn thiếu diễn giải.'
     patch=DepthPatch(replacements=[SectionReplacement(index=1,section=deep_article.sections[0])],additional_sections=[],workflow_steps=[])
     configure(monkeypatch,[evidence,second_evidence]); r=report_base('v27-complete','full')
-    fake=Fake([brief.model_dump_json(),short.model_dump_json(),patch.model_dump_json(),review.model_dump_json(),deep_article.model_dump_json(),review.model_dump_json()],integrity_reply=audit_reply)
+    fake=Fake([brief.model_dump_json(),short.model_dump_json(),patch.model_dump_json(),review.model_dump_json()],integrity_reply=audit_reply)
     pipeline(root,ARGS,'v27-complete',r,ai_client=fake,fetcher=object())
     assert r['generated_articles']==1,r['quality_gate_results']
     assert r['depth_completion_attempts'][0]['accepted']

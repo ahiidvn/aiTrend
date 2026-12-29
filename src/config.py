@@ -64,6 +64,12 @@ class Settings(BaseModel):
     gemini_timeout_seconds: int = Field(default=150, ge=30, le=240)
     min_article_words: int = Field(default=750, ge=350, le=2000)
     editorial_depth_profile: Literal['deep','legacy'] = 'deep'
+    # Legacy policy is retained only for compatibility with historical tests.
+    prompt_format_policy: Literal['adaptive','legacy_fixed'] = 'adaptive'
+    prompt_runtime_tests: bool = True
+    fresh_discovery: bool = True
+    transient_recovery_rounds: int = Field(default=2, ge=0, le=4)
+    transient_wait_seconds: int = Field(default=150, ge=1, le=300)
 
 class Source(BaseModel):
     model_config = ConfigDict(extra='forbid')
@@ -97,6 +103,10 @@ def load_config(root=ROOT):
     ZoneInfo(settings.timezone); canonical_url(settings.target_website)
     categories=load_yaml(root,'categories'); scoring=load_yaml(root,'scoring'); models=load_yaml(root,'models')
     sources=[Source.model_validate(s) for s in load_yaml(root,'sources')]
+    if settings.fresh_discovery:
+        from .trends import discovery_sources
+        existing={s.id for s in sources}
+        sources.extend(s for s in discovery_sources(categories) if s.id not in existing)
     if len({s.id for s in sources}) != len(sources): raise ConfigError('Duplicate source IDs')
     for s in sources:
         canonical_url(s.url)

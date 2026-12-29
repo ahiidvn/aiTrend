@@ -63,6 +63,9 @@ def rank_topic(t,ev,s,weights):
     fresh=any(now()-timedelta(days=s.discovery_lookback_days)<=d<=now()+timedelta(days=1) for d in dates)
     n=len({publisher(e) for e in ev}); total=sum(len(e.text) for e in ev)
     t.scores=TopicScores(freshness=20 if fresh else 12 if t.release_status=='evergreen' else 7,trend=13 if any(e.signal and e.signal_type for e in ev) else min(10,4+2*n),utility=19 if t.content_type in ('Prompt Workflow','How-to Tutorial') else 16,search_intent=13,reliability=round(max(e.reliability for e in ev)*.15),originality=8,depth=5 if total>=3500 else 3)
+    if s.fresh_discovery:
+        from .trends import rank_signals
+        t.scores.freshness,t.scores.trend=rank_signals(ev[0],ev,s)
     return weighted(t.scores,weights,TOPIC_MAX)
 
 def select_candidates(ev,state,s,cats,scoring,args,report):
@@ -111,7 +114,7 @@ def select_candidates(ev,state,s,cats,scoring,args,report):
         if policy=='insufficient':
             row.update(status='rejected',reason='insufficient independent sources and no substantive official primary-source scope'); report['rejected_topics']+=1; continue
         t.evidence_ids=[e.id for e in evidence]
-        score=weighted(t.scores,scoring['topic'],TOPIC_MAX) if resumed else rank_topic(t,evidence,s,scoring['topic'])
+        score=weighted(t.scores,scoring['topic'],TOPIC_MAX) if resumed and not s.fresh_discovery else rank_topic(t,evidence,s,scoring['topic'])
         row['score']=score
         fingerprint=digest([(e.id,digest(e.text)) for e in evidence]); previous=state.data.get('editorial_rejections',{}).get(key,{})
         if previous.get('editorial_version')==EDITORIAL_VERSION and previous.get('fingerprint')==fingerprint and (date_parse(previous.get('at')) or now()-timedelta(days=2))>now()-timedelta(hours=24):
@@ -119,7 +122,7 @@ def select_candidates(ev,state,s,cats,scoring,args,report):
         # Ranking threshold is advisory: select defensible lower-ranked topics rather than bypass quality checks.
         row.update(status='eligible',reason='priority' if score>=s.min_topic_score else 'evidence-qualified, below ranking target')
         ranked.append((resumed,score,t,evidence,row))
-    ranked.sort(key=lambda x:(x[0],x[1]>=s.min_topic_score,x[4]['source_policy']=='multi_source',x[1]),reverse=True)
+    ranked.sort(key=lambda x:(x[0],x[1]>=s.min_topic_score,x[1],x[4]['source_policy']=='multi_source') if s.fresh_discovery else (x[0],x[1]>=s.min_topic_score,x[4]['source_policy']=='multi_source',x[1]),reverse=True)
     result=[]; anchors=[]
     for resumed,score,t,evidence,row in ranked:
         # Related titles / same method and same anchor do not monopolize the queue.

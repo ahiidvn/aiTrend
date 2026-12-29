@@ -1,7 +1,7 @@
 from datetime import datetime,timezone,timedelta
 from email.utils import parsedate_to_datetime
 from urllib.parse import urljoin,urlsplit,urlencode
-from dataclasses import dataclass,asdict
+from dataclasses import dataclass,asdict,field
 import json,re
 from bs4 import BeautifulSoup
 from defusedxml import ElementTree as ET
@@ -73,8 +73,8 @@ def extract_page(body,limit):
 
 @dataclass
 class Evidence:
-    id:str; url:str; title:str; source:str; source_id:str; category:str; official:bool; reliability:int; published:str|None; updated:str|None; accessed:str; author:str; text:str; signal:int=0; publisher:str=""; signal_type:str=""; evergreen:bool=False; signal_url:str=""
-    def public(self): return {k:v for k,v in asdict(self).items() if k!='text'}
+    id:str; url:str; title:str; source:str; source_id:str; category:str; official:bool; reliability:int; published:str|None; updated:str|None; accessed:str; author:str; text:str; signal:int=0; publisher:str=""; signal_type:str=""; evergreen:bool=False; signal_url:str=""; signal_details:dict=field(default_factory=dict)
+    def public(self): return {k:v for k,v in asdict(self).items() if k!='text' and (k!='signal_details' or v)}
     def ai(self,limit=7000): return {**{k:v for k,v in self.public().items() if k not in ('accessed','author')},'text':self.text[:limit]}
 
 def items_for(source,fetcher,s):
@@ -90,9 +90,9 @@ def items_for(source,fetcher,s):
     final,body,_=fetcher.get(url)
     if source.type=='feed': rows=feed_items(body)
     elif source.type=='github':
-        rows=[dict(title=r['full_name'],url=r['html_url'],published=date_iso(r.get('created_at')),updated=date_iso(r.get('updated_at')),summary=r.get('description') or '',signal=r.get('stargazers_count',0),signal_type='github_repository_stars',signal_url=r['html_url'],publisher=r['full_name'].split('/')[0]) for r in json.loads(body)['items']]
+        rows=[dict(title=r['full_name'],url=r['html_url'],published=date_iso(r.get('created_at')),updated=date_iso(r.get('updated_at')),activity_at=date_iso(r.get('pushed_at')),summary=r.get('description') or '',signal=r.get('stargazers_count',0),signal_type='github_repository_stars',signal_url=r['html_url'],publisher=r['full_name'].split('/')[0]) for r in json.loads(body)['items']]
     elif source.type=='hn':
-        rows=[dict(title=r.get('title') or '',url=r.get('url') or '',published=date_iso(r.get('created_at')),summary='',signal=r.get('points') or 0,signal_type='hacker_news_points',signal_url='https://news.ycombinator.com/item?id='+str(r['objectID']) if str(r.get('objectID','')).isdigit() else '') for r in json.loads(body)['hits']]
+        rows=[dict(title=r.get('title') or '',url=r.get('url') or '',published=date_iso(r.get('created_at')),summary='',signal=r.get('points') or 0,comments=int(r.get('num_comments') or 0),signal_type='hacker_news_points',signal_url='https://news.ycombinator.com/item?id='+str(r['objectID']) if str(r.get('objectID','')).isdigit() else '') for r in json.loads(body)['hits']]
     else:
         soup=BeautifulSoup(body,'html.parser'); rows=[]; seen=set()
         for a in soup.select('a[href]'):
@@ -127,19 +127,21 @@ def collect(s,sources,fetcher,state,report,category='',target='',topic='',force=
         try:
             report['sources_checked']+=1
             if not force and last and now()-last<timedelta(hours=source.interval_hours) and 'rows' in cached:
-                rows=cached['rows']
+                rows=cached['rows']; fresh=False
             else:
-                rows=items_for(source,fetcher,s)
+                rows=items_for(source,fetcher,s); fresh=True
                 # Persist only title/URL/date and public numeric signals, not source text.
                 state.data['sources'][source.id]={'at':now().isoformat(),'rows':[{k:v for k,v in r.items() if k!='summary'} for r in rows]}
             report['sources_successful']+=1
             for row in rows:
-                try: u=canonical_url(urljoin(source.url,row['url']))
+                try:
+                    if not row.get('url'): continue
+                    u=canonical_url(urljoin(source.url,row['url']))
                 except (FetchError,KeyError): continue
                 published=date_parse(row.get('published')); updated=date_parse(row.get('updated')); recent=max([d for d in (published,updated) if d],default=None)
                 if recent and recent>now()+timedelta(days=1): continue
                 if recent and recent<cutoff and u not in pending_urls and not (target or topic or source.evergreen): continue
-                candidates.append((source,row,u))
+                candidates.append((source,{**row,'fresh_observation':fresh},u))
         except Exception as e:
             report['sources_failed']+=1; report['warnings'].append(f'{source.id}: {type(e).__name__}: {str(e)[:120] if isinstance(e,FetchError) else "source parse failed"}')
     # Retry pending evidence even if it has already fallen out of an RSS feed.
@@ -150,7 +152,7 @@ def collect(s,sources,fetcher,state,report,category='',target='',topic='',force=
             if not source or (category and source.category!=category and source.category!='general'): continue
             try: u=canonical_url(ref['url'])
             except (FetchError,KeyError): continue
-            candidates.append((source,{'title':ref.get('title',''),'published':ref.get('published'),'updated':ref.get('updated'),'signal':ref.get('signal',0),'signal_type':ref.get('signal_type',''),'signal_url':ref.get('signal_url',''),'publisher':ref.get('publisher','')},u))
+            candidates.append((source,{'title':ref.get('title',''),'published':ref.get('published'),'updated':ref.get('updated'),'signal':ref.get('signal',0),'signal_type':ref.get('signal_type',''),'signal_url':ref.get('signal_url',''),'publisher':ref.get('publisher',''),'fresh_observation':False},u))
     # Round-robin across registries; targeted title matches and pending work first.
     seen=set(); unique=[]; per={}
     for source,row,u in candidates:
@@ -159,7 +161,13 @@ def collect(s,sources,fetcher,state,report,category='',target='',topic='',force=
         query=' '.join([target,topic]).lower().strip(); title=row.get('title','').lower(); match=sum(w in title for w in query.split() if len(w)>2)
         unique.append(((-int(u in pending_urls),-match,rank,int(u in state.data['processed']),-source.priority),source,row,u))
     evidence=[]
-    for _,source,row,u in sorted(unique,key=lambda x:x[0])[:s.max_fetch_pages]:
+    ordered=sorted(unique,key=lambda x:x[0])
+    if getattr(s,'fresh_discovery',False):
+        # Reserve space for new discovery even if many old topics are pending.
+        old=[x for x in ordered if x[3] in pending_urls]; new=[x for x in ordered if x[3] not in pending_urls]
+        share=min(len(old),max(1,s.max_fetch_pages//3)) if new else len(old)
+        ordered=old[:share]+new+old[share:]
+    for _,source,row,u in ordered[:s.max_fetch_pages]:
         try:
             final,body,headers=fetcher.get(u); page=extract_page(body,s.max_source_chars)
             if len(page['text'])<180: continue
@@ -167,7 +175,7 @@ def collect(s,sources,fetcher,state,report,category='',target='',topic='',force=
             if recent and recent>now()+timedelta(days=1): continue
             if recent and recent<cutoff and u not in pending_urls and not (target or topic or source.evergreen): continue
             if any(e.url==final for e in evidence): continue
-            evidence.append(Evidence(digest(final)[:16],final,page['title'] or row['title'],source.name,source.id,source.category,is_official(source,final),source.reliability,published,updated,now().isoformat(),page['author'] or row.get('author',''),page['text'],int(row.get('signal') or 0),publisher_for(source,final,row),row.get('signal_type',''),source.evergreen,row.get('signal_url','')))
+            evidence.append(Evidence(digest(final)[:16],final,page['title'] or row['title'],source.name,source.id,source.category,is_official(source,final),source.reliability,published,updated,now().isoformat(),page['author'] or row.get('author',''),page['text'],int(row.get('signal') or 0),publisher_for(source,final,row),row.get('signal_type',''),source.evergreen,row.get('signal_url',''),({k:v for k,v in {'fresh_observation':bool(row.get('fresh_observation')),'activity_at':row.get('activity_at'),'comments':row.get('comments',0)}.items() if v is not None} if getattr(s,'fresh_discovery',False) else {})))
         except Exception as e: report['warnings'].append(f'{source.id} article fetch skipped: {type(e).__name__}')
     report['evidence_collected']=len(evidence)
     report['evidence_publishers']=len({e.publisher for e in evidence})

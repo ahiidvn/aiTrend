@@ -88,15 +88,24 @@ def validate_article(a,t,evidence,history,s=None):
         if len(paragraphs)!=len(set(paragraphs)): errors.append('Repeated paragraphs')
         for i,x in enumerate(a.sections):
             if any(similarity(x.markdown,y.markdown)>.94 for y in a.sections[:i]): errors.append('Near-identical sections')
+        from .depth import adaptive
+        flexible=adaptive(s)
         if is_prompt_topic(t) or a.workflow_steps:
-            if is_prompt_topic(t) and len(a.workflow_steps)<3: errors.append('Prompt workflow requires at least three complete steps')
-            if t.content_type in PROMPT_TYPES and sum(step.kind=='ai_prompt' for step in a.workflow_steps)<3: errors.append('AI prompt guide requires at least three AI prompt steps')
+            if not flexible and is_prompt_topic(t) and len(a.workflow_steps)<3: errors.append('Prompt workflow requires at least three complete steps')
+            if t.content_type in PROMPT_TYPES and sum(step.kind=='ai_prompt' for step in a.workflow_steps)<(1 if flexible else 3): errors.append('AI prompt guide requires a usable AI prompt' if flexible else 'AI prompt guide requires at least three AI prompt steps')
             seen=set()
             for step in a.workflow_steps:
                 if not all(x.strip() for x in (step.title,step.input,step.prompt,step.expected_output,step.validation,step.handoff)): errors.append('Incomplete prompt workflow step')
-                if step.kind=='ai_prompt' and len(words(step.prompt))<35: errors.append('Prompt step too short to be actionable')
-                if step.kind in ('command','action') and (len(words(step.input))+len(words(step.expected_output))+len(words(step.validation))+len(words(step.handoff))<20 or len(words(step.validation))<4): errors.append('Practical step lacks concrete context or verification')
-                if any('```' in x or '\r' in x or re.search(r'https?://|<\s*/?\s*(?:script|iframe|img|style)\b',x,re.I) for x in (step.title,step.input,step.expected_output,step.validation,step.handoff)) or '```' in step.prompt or '\r' in step.prompt or re.search(r'<\s*/?\s*(?:script|iframe|img|style)\b',step.prompt,re.I) or (not _code_urls_allowed(step.prompt,evidence) if step.kind=='command' else bool(re.search(r'https?://',step.prompt,re.I))): errors.append('Invalid prompt formatting or unsafe URL')
+                if not flexible and step.kind=='ai_prompt' and len(words(step.prompt))<35: errors.append('Prompt step too short to be actionable')
+                if not flexible and step.kind in ('command','action') and (len(words(step.input))+len(words(step.expected_output))+len(words(step.validation))+len(words(step.handoff))<20 or len(words(step.validation))<4): errors.append('Practical step lacks concrete context or verification')
+                if flexible:
+                    outside=(step.title,step.input,step.expected_output,step.validation,step.handoff)
+                    if any('```' in x or '\r' in x or re.search(r'https?://|<\s*/?\s*(?:script|iframe|img|style)\b',x,re.I) for x in outside) or '\r' in step.prompt or not _code_urls_allowed(step.prompt,evidence):
+                        errors.append('Invalid prompt formatting or unsafe URL')
+                    if step.kind=='action' and ('```' in step.prompt or re.search(r'<\s*/?\s*(?:script|iframe|img|style)\b|https?://',step.prompt,re.I)):
+                        errors.append('Invalid prompt formatting or unsafe URL')
+                else:
+                    if any('```' in x or '\r' in x or re.search(r'https?://|<\s*/?\s*(?:script|iframe|img|style)\b',x,re.I) for x in (step.title,step.input,step.expected_output,step.validation,step.handoff)) or '```' in step.prompt or '\r' in step.prompt or re.search(r'<\s*/?\s*(?:script|iframe|img|style)\b',step.prompt,re.I) or (not _code_urls_allowed(step.prompt,evidence) if step.kind=='command' else bool(re.search(r'https?://',step.prompt,re.I))): errors.append('Invalid prompt formatting or unsafe URL')
                 if '\n' in step.title or len(step.title)>150: errors.append('Invalid workflow step title')
                 key=' '.join(words(step.prompt))
                 if key in seen: errors.append('Repeated workflow prompt')
@@ -156,7 +165,14 @@ def find_internal(t,links,fetcher,article=None,brief=None):
         if len(results)>=3: break
     return results
 
-def assemble(a,t,evidence,internal):
+def fenced_literal(text,language):
+    # A fence longer than any embedded run of backticks preserves arbitrary
+    # Markdown/XML prompt content as literal text, never executable HTML.
+    fence='`'*max(3,1+max((len(x) for x in re.findall(r'`+',text)),default=0))
+    return fence+language+'\n'+text.strip()+'\n'+fence
+
+
+def assemble(a,t,evidence,internal,trial_rows=None):
     index={e.id:e for e in evidence}; ids=list(dict.fromkeys(c.source_id for c in all_claims(a)))
     number={i:n+1 for n,i in enumerate(ids)}
     def cite(claims):
@@ -165,10 +181,15 @@ def assemble(a,t,evidence,internal):
     parts=[a.introduction.strip()+cite(a.introduction_claims)]
     for s in a.sections: parts.extend(['## '+markdown_escape(s.heading),s.markdown.strip()+cite(s.claims)])
     if a.workflow_steps:
-        heading='## Bộ prompt nhiều bước: từ ý tưởng đến sản phẩm' if all(step.kind=='ai_prompt' for step in a.workflow_steps) else '## Quy trình thực hành từng bước'
-        parts.extend([heading, '*Quy trình minh họa do hệ thống đề xuất, chưa được chạy thử; hãy điều chỉnh theo công cụ và kiểm tra đầu ra từng bước.*'])
+        heading=('## Prompt thực hành' if len(a.workflow_steps)==1 else '## Bộ prompt thực hành') if all(step.kind=='ai_prompt' for step in a.workflow_steps) else '## Quy trình thực hành từng bước'
+        parts.extend([heading, '*Quy trình đề xuất; toàn bộ quy trình chưa được chạy thử trên môi trường thực. Khả năng áp dụng phụ thuộc vào công cụ, dữ liệu và quyền truy cập. Kiểm tra đầu ra từng bước. Thử nghiệm văn bản (nếu có) được ghi riêng trong báo cáo chất lượng.*'])
         for i,step in enumerate(a.workflow_steps,1):
-            parts.extend([f'### Bước {i}: '+markdown_escape(step.title),'**Đầu vào:** '+markdown_escape(step.input),('**Prompt AI:**\n\n```text\n'+step.prompt.strip()+'\n```' if step.kind=='ai_prompt' else '**Lệnh thực thi:**\n\n```bash\n'+step.prompt.strip()+'\n```' if step.kind=='command' else '**Thao tác:** '+markdown_escape(step.prompt)),'**Đầu ra mong đợi:** '+markdown_escape(step.expected_output),'**Kiểm tra:** '+markdown_escape(step.validation),'**Chuyển tiếp:** '+markdown_escape(step.handoff)])
+            parts.extend([f'### Bước {i}: '+markdown_escape(step.title),'**Đầu vào:** '+markdown_escape(step.input),('**Prompt AI:**\n\n'+fenced_literal(step.prompt,'text') if step.kind=='ai_prompt' else '**Lệnh thực thi:**\n\n'+fenced_literal(step.prompt,'bash') if step.kind=='command' else '**Thao tác:** '+markdown_escape(step.prompt)),'**Đầu ra mong đợi:** '+markdown_escape(step.expected_output),'**Kiểm tra:** '+markdown_escape(step.validation),'**Chuyển tiếp:** '+markdown_escape(step.handoff)])
+        if trial_rows:
+            passed=[str(r['index']) for r in trial_rows if r['status']=='text_trial_passed']
+            external=[str(r['index']) for r in trial_rows if r['status']=='external_not_tested']
+            if passed: parts.append('*Bước '+', '.join(passed)+': đã có lượt thử văn bản bằng Gemini với dữ liệu giả lập và đánh giá kết quả. Không xác nhận chạy mã, thao tác công cụ hoặc tương thích với mọi mô hình.*')
+            if external: parts.append('*Bước '+', '.join(external)+': cần kiểm tra trực tiếp trên công cụ đích; chưa thực thi bên ngoài hệ thống.*')
     parts.extend(['## Kết luận',a.conclusion.strip()+cite(a.conclusion_claims),'## Giới hạn và lưu ý','\n'.join('- '+markdown_escape(x) for x in a.limitations)])
     if internal:
         parts.extend(['## Bài viết liên quan','\n'.join(f'- [{markdown_escape(urlsplit(u).path.split("/")[-1].replace(".html","").replace("-"," "))}](<{u}>)' for u in internal)])
@@ -203,7 +224,7 @@ def render_html(body,allowed_links):
     return rendered+'\n'
 
 def quality_markdown(report):
-    r=report.get('review',{}); lines=['# Báo cáo chất lượng biên tập','',f"- Trạng thái: **{report['status']}**",f"- Điểm cuối: **{report['quality_score']}/100**",f"- Ngưỡng: {r.get('required_threshold','theo cấu hình')}",f"- Độ dài (đếm từ xấp xỉ): {report['word_count']}",'- Kiểm duyệt con người: chưa thực hiện. Điểm AI là chỉ báo nội bộ, không phải chứng nhận chính xác hay SEO.','', '## Điểm thành phần','| Tiêu chí | Điểm | Tối đa | Điểm sàn |','|---|---:|---:|---:|']
+    r=report.get('review',{}); lines=['# Báo cáo chất lượng biên tập','',f"- Trạng thái: **{report['status']}**",('- Điểm cuối: chưa chấm (kiểm tra cục bộ chưa đạt)' if report['quality_score'] is None else f"- Điểm cuối: **{report['quality_score']}/100**"),f"- Ngưỡng: {r.get('required_threshold','theo cấu hình')}",f"- Độ dài (đếm từ xấp xỉ): {report['word_count']}",'- Kiểm duyệt con người: chưa thực hiện. Điểm AI là chỉ báo nội bộ, không phải chứng nhận chính xác hay SEO.','', '## Điểm thành phần','| Tiêu chí | Điểm | Tối đa | Điểm sàn |','|---|---:|---:|---:|']
     labels={'accuracy':'Độ chính xác','sources':'Chất lượng nguồn','depth':'Chiều sâu','utility':'Giá trị thực tế','originality':'Tính nguyên bản','seo':'SEO và search intent','vietnamese':'Tiếng Việt','formatting':'Định dạng'}
     for k,v in QUALITY_MAX.items(): lines.append(f"| {labels[k]} | {r.get('scores',{}).get(k,'—')} | {v} | {r.get('score_floors',{}).get(k,'—')} |")
     notes=r.get('criterion_notes',{})
@@ -254,6 +275,12 @@ def quality_markdown(report):
     for row in r.get('review_rounds',[]): lines.append(f"| {markdown_escape(row.get('stage',''))} | {row.get('quality_score',0)} | {len(row.get('gate_errors',row.get('deterministic_errors',[])))} |")
     dossier=r.get('research_dossier',{})
     lines.extend(['','## Hồ sơ nguồn',f"- Số nguồn: {dossier.get('source_count',0)}",f"- Nguồn chính thức: {dossier.get('official_count',0)}",f"- Chính sách nguồn: {r.get('source_policy','chưa ghi nhận')}",f"- Nhà xuất bản độc lập: {len(dossier.get('independent_publishers',[]))}"])
+    if r.get('prompt_trials'):
+        lines.extend(['','## Thử nghiệm prompt (dữ liệu giả lập)'])
+        for x in r['prompt_trials']:
+            lines.append(f"- Bước {x['index']}: {x['status']} — {markdown_escape(x.get('test_scope',''))}")
+            for problem in x.get('failures',[]): lines.append('  - '+markdown_escape(problem))
+        lines.append('Xem prompt-test-report.json để đọc đầu vào, đầu ra thực tế và nhận xét. Không phải kiểm thử trên mọi công cụ AI.')
     for heading,items in [('Lỗi chặn xuất bài',report.get('errors',[])),('Cảnh báo',report.get('warnings',[])),('Vấn đề thực tế',r.get('factual_issues',[])),('Lỗi biên tập cần xử lý',r.get('blocking_issues',[])),('Nhận xét biên tập',r.get('issues',[])),('Đề xuất cải thiện',r.get('improvements',[]))]:
         lines.extend(['','## '+heading]); lines.extend('- '+markdown_escape(x) for x in items) if items else lines.append('Không có mục được ghi nhận.')
     return '\n'.join(lines)+'\n'
@@ -271,6 +298,10 @@ def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,statu
         from .depth import enabled, measure, review_errors
         if enabled(s) and (measure(a,t,s)['errors'] or not brief or review_errors(audit,manifest,brief)):
             raise ValueError('Ready export requires passing section-level depth and reader-answer checks')
+        if s.prompt_runtime_tests and s.prompt_format_policy=='adaptive':
+            from .prompt_trials import validate_trial_records
+            if validate_trial_records(a,review.get('prompt_trials',[])):
+                raise ValueError('Ready export requires passing text trials or documented external checks for the exact AI steps')
     stamp_value=stamp(); day=datetime.now(ZoneInfo(s.timezone)).date().isoformat()
     product=slug(t.product) or 'ai-product'; article_slug=slug(a.slug or a.title) or topic_key(t)
     base=root/('output' if status=='ready' else 'rejected'); target=safe_path(base,day,product,article_slug)
@@ -281,16 +312,20 @@ def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,statu
     temp=Path(tempfile.mkdtemp(prefix='.article-',dir=target.parent))
     meta={'title':a.title,'seo_title':a.seo_title,'slug':article_slug,'description':a.description,'category':a.category,'tags':a.tags,'blogger_labels':a.tags,'primary_keyword':(brief.seo_primary_keyword if brief and brief.seo_primary_keyword else t.primary_keyword),'secondary_keywords':(brief.seo_secondary_keywords if brief and brief.seo_secondary_keywords else t.secondary_keywords),'semantic_keywords':t.semantic_keywords,'long_tail_keywords':t.long_tail_keywords,'related_entities':t.related_entities,'user_questions':brief.must_answer if brief else t.user_questions,'search_intent':(brief.seo_search_intent if brief and brief.seo_search_intent else t.search_intent),'content_type':t.content_type,'product_name':t.product,'product_id':product,'topic_id':topic_key(t),'event':t.event,'event_date':t.event_date or None,'release_status':t.release_status,'summary':a.summary,'generated_at':stamp_value,'publication_date':None,'last_verified_at':stamp_value,'sources':[e.url for e in evidence],'cited_sources':[e.url for e in evidence if e.id in {c.source_id for c in all_claims(a)}],'suggested_internal_links':internal,'source_policy':review.get('source_policy',source_policy(t,evidence,s)),'editorial_status':'awaiting_human_review' if status=='ready' else 'rejected','ai_assisted':True,'editorial_version':EDITORIAL_VERSION,'integrity_review_passed':bool((review.get('integrity_audit') or {}).get('passed'))}
     report={'status':status,'topic_score':score,'quality_score':review.get('quality_score',0),'review':review,'errors':errors,'warnings':warnings,'word_count':count,'human_reviewed':False,'editorial_version':EDITORIAL_VERSION,'reader_brief':{k:getattr(brief,k) for k in ('audience','reader_outcome','must_answer','practical_scenario','verification_plan')} if brief else None}
+    if review.get('prompt_trials') is not None:
+        meta['prompt_trial_status']=[{'index':x['index'],'status':x['status'],'model':x.get('model')} for x in review['prompt_trials']]
     try:
         if status=='ready':
-            body=assemble(a,t,evidence,internal)
-            if meta['source_policy'] in PRIMARY_POLICIES: body='*Phạm vi xác minh: bài phân tích dựa trên tài liệu của nhà phát triển hoặc dự án, chưa có đối chiếu độc lập. Các ví dụ đề xuất chưa được thử nghiệm.*\n\n'+body
+            body=assemble(a,t,evidence,internal,review.get('prompt_trials'))
+            if meta['source_policy'] in PRIMARY_POLICIES: body='*Phạm vi xác minh: bài phân tích dựa trên tài liệu của nhà phát triển hoặc dự án, chưa có đối chiếu độc lập. Các ví dụ thực hiện trên sản phẩm cần được xác minh trực tiếp.*\n\n'+body
             front=yaml.safe_dump(meta,allow_unicode=True,sort_keys=False,width=120)
             # H1 is archive title only; Blogger receives body fragment.
             atomic_text(temp/'article.md','---\n'+front+'---\n\n# '+markdown_escape(a.title)+'\n\n'+body)
             atomic_text(temp/'article.html',render_html(body,{e.url for e in evidence}|set(internal)))
         else:
             atomic_json(temp/'draft.json',a.model_dump())
+        if review.get('prompt_trials') is not None:
+            atomic_json(temp/'prompt-test-report.json',{'article_digest':digest(a.model_dump()),'trials':review['prompt_trials'],'scope':'Text-only Gemini with synthetic inputs; external execution and other providers not tested.'})
         atomic_json(temp/'metadata.json',meta)
         atomic_json(temp/'research.json',{'topic':t.model_dump(),'claims':[c.model_dump() for c in all_claims(a)],'limitations':a.limitations,'editorial_notes':a.editorial_notes,'research_brief':brief.model_dump() if brief else None,'editorial_plan':review.get('editorial_plan'),'dossier':dossier_info(evidence),'workflow_steps':[x.model_dump() for x in a.workflow_steps]})
         atomic_json(temp/'sources.json',[e.public() for e in evidence]); atomic_json(temp/'quality-report.json',report); atomic_text(temp/'quality-report.md',quality_markdown(report))

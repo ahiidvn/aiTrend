@@ -8,6 +8,7 @@ import re
 import unicodedata
 from markdown_it import MarkdownIt
 from .intelligence import words
+from .workflow_format import split_prompt, VARIABLE
 
 MD=MarkdownIt('commonmark',{'html':False}).enable('table')
 TUTORIALS={'How-to Tutorial','Beginner Guide','Advanced Guide','Practical Workflow','Best Practices','Problem & Solution'}
@@ -19,13 +20,14 @@ FIELD_RE=re.compile(r'^\s*\[(CONTEXT|INPUT|TASK|CONSTRAINTS|OUTPUT|QUALITY CHECK
 
 
 def enabled(s): return bool(s and getattr(s,'editorial_depth_profile','deep')=='deep')
+def adaptive(s): return getattr(s,'prompt_format_policy','adaptive')=='adaptive'
 
 
 def profile(t,s):
     c=t.content_type
     floor,sections,per,target=(1500,6,140,2000) if c in TUTORIALS|PROMPTS else (1000,5,110,1400) if c in SHORT else (1350,5,135,1800)
     floor=max(floor,s.min_article_words)
-    return {'minimum_narrative_words':floor,'target_narrative_words':max(target,floor+350),
+    contract={'minimum_narrative_words':floor,'target_narrative_words':max(target,floor+350),
             'minimum_sections':sections,'minimum_developed_sections':sections-1,
             'minimum_section_words':per,'minimum_paragraph_words':35,'minimum_developed_paragraphs':2,
             'target_words_per_section':max(220,(max(target,floor+350)-180)//sections),
@@ -34,6 +36,13 @@ def profile(t,s):
             'workflow_required': c in PROMPTS|{'Practical Workflow'} or t.category=='prompts',
             'minimum_workflow_steps':4 if c in PROMPTS else 3,
             'minimum_workflow_context_words':50,'word_count_method':'Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists'}
+    if adaptive(s):
+        # No prompt length, label, field word count or arbitrary stage count is a gate.
+        contract.update(prompt_format_policy='adaptive',minimum_ai_prompt_words=0,target_ai_prompt_words=None,
+                        prompt_fields={},minimum_ai_steps=1 if c in PROMPTS else 0,
+                        workflow_required=c in PROMPTS|{'Practical Workflow','How-to Tutorial'} and (c in PROMPTS or t.category=='prompts'),
+                        minimum_workflow_steps=1,minimum_workflow_context_words=0)
+    return contract
 
 
 def paragraphs(markdown):
@@ -57,18 +66,22 @@ def section_metrics(text,contract):
 
 
 def prompt_metrics(text,contract):
-    matches=list(FIELD_RE.finditer(text)); fields={}; counts={}
-    for i,m in enumerate(matches):
-        name=m.group(1).lower(); value=text[m.end():matches[i+1].start() if i+1<len(matches) else len(text)].strip()
-        fields.setdefault(name,[]).append(value)
+    if contract.get('prompt_format_policy')=='adaptive':
+        # This is only a deterministic empty-content check. Actual utility is
+        # checked by the reviewer and the Gemini trial, not a heading parser.
+        count=len(words(text))
+        return {'words':count,'field_words':{},'missing_fields':[],
+                'has_input_variable':None,'deficit':0 if count else 1,'format':'adaptive'}
+    fields,complete=split_prompt(text); counts={}
     for k in FIELDS: counts[k]=len(words(fields.get(k,[''])[0]))
     missing=[k for k,min_words in FIELDS.items() if len(fields.get(k,[]))!=1 or counts[k]<min_words]
     count=sum(len(words(v)) for vs in fields.values() for v in vs)
     gap=max(0,contract['minimum_ai_prompt_words']-count)+sum(max(0,FIELDS[k]-counts[k])+20*(len(fields.get(k,[]))!=1) for k in FIELDS)
     # A list of labels is not a prompt. A parameter with a semantic name must
     # exist in the input block (reusable even when a concrete example is given).
-    has_variable=bool(re.search(r'\[INPUT:\s*[^\]\n]{3,80}\]', ' '.join(fields.get('input',[])),re.I))
+    has_variable=bool(VARIABLE.search(' '.join(fields.get('input',[]))))
     if not has_variable: gap+=25
+    if not complete and not missing: gap+=25  # prefix / out-of-order labels remain invalid
     return {'words':count,'field_words':counts,'missing_fields':missing,'has_input_variable':has_variable,'deficit':gap}
 
 
@@ -103,7 +116,7 @@ def measure(a,t,s):
     for i,x in enumerate(a.workflow_steps,1):
         ctx={k:len(words(getattr(x,k))) for k in ('input','expected_output','validation','handoff')}
         mins={'input':12,'expected_output':14,'validation':16,'handoff':8}
-        context_gap=sum(max(0,mins[k]-ctx[k]) for k in mins)
+        context_gap=sum(not getattr(x,k).strip() for k in mins) if adaptive(s) else sum(max(0,mins[k]-ctx[k]) for k in mins)
         p=prompt_metrics(x.prompt,c) if x.kind=='ai_prompt' else None
         if p and p['deficit']: errors.append('AI prompt lacks reusable specification and quality controls')
         if context_gap: errors.append('Workflow step lacks concrete input, output, validation or handoff')

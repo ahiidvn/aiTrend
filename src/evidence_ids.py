@@ -46,7 +46,7 @@ def normalize_brief(brief, evidence):
     return result, changes
 
 
-def normalize_article(article, evidence):
+def normalize_article(article, evidence, canonicalize=True):
     result = article.model_copy(deep=True)
     changes = []
     claims = [*result.introduction_claims, *[c for section in result.sections for c in section.claims], *result.conclusion_claims]
@@ -55,4 +55,9 @@ def normalize_article(article, evidence):
         if e is not None and c.source_id != e.id:
             changes.append({'claim_index': n, 'resolved_id': e.id})
             c.source_id = e.id
+    # Formatting only: preserve words, variables and factual meaning. The final
+    # reviewer sees the exact canonical article that will be rendered.
+    from .workflow_format import canonical_prompt
+    for step in result.workflow_steps:
+        if canonicalize and step.kind=='ai_prompt': step.prompt=canonical_prompt(step.prompt)
     return result, changes

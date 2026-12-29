@@ -34,3 +34,9 @@ gemini_timeout_seconds: 150
 
 # Historical regression tests exercise legacy contracts; v2.7 tests explicitly enable deep.
 editorial_depth_profile: legacy
+
+# v3.0 legacy regression harness; new tests explicitly use production defaults.
+prompt_format_policy: legacy_fixed
+prompt_runtime_tests: false
+fresh_discovery: false
+transient_recovery_rounds: 0

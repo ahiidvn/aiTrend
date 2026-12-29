@@ -46,3 +46,5 @@ class State:
             d=self.data[k]
             for key in list(d)[:max(0,len(d)-n)]: del d[key]
         self.data['pending']=self.data['pending'][:s.max_pending_topics]
+        stalls=self.data.get('completion_stalls',{})
+        for key in list(stalls)[:max(0,len(stalls)-200)]: del stalls[key]

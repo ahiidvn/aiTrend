@@ -121,8 +121,12 @@ def validate_brief(brief,t,evidence,s):
     if not all(x.strip() for x in (brief.audience,brief.distinct_angle,brief.reader_outcome,brief.practical_scenario,brief.verification_plan)) or len({x.strip().casefold() for x in brief.must_answer if x.strip()})<2:
         errors.append('Research brief lacks concrete reader outcome, questions, scenario or verification plan')
     if not brief.seo_primary_keyword.strip() or not brief.seo_search_intent.strip(): errors.append('Research brief lacks search intent or primary keyword')
-    if is_prompt_topic(t) and (not brief.workflow_goal.strip() or len(brief.workflow_plan)<3): errors.append('Prompt research requires a concrete goal and at least three workflow stages')
+    from .depth import adaptive
+    if adaptive(s):
+        if t.content_type in PROMPT_TYPES|{'Practical Workflow'} and is_prompt_topic(t) and (not brief.workflow_goal.strip() or not any(x.strip() for x in brief.workflow_plan)):
+            errors.append('Prompt research requires a concrete goal and a usable plan')
+    elif is_prompt_topic(t) and (not brief.workflow_goal.strip() or len(brief.workflow_plan)<3): errors.append('Prompt research requires a concrete goal and at least three workflow stages')
     return sorted(set(errors))
 
 def dossier_info(evidence):
-    return {'source_count':len(evidence),'independent_publishers':sorted({publisher(e) for e in evidence}),'official_count':sum(e.official for e in evidence),'observed_signals':[{'source_id':e.id,'type':e.signal_type,'count':e.signal,'observed_at':e.accessed,'signal_url':e.signal_url or e.url} for e in evidence if e.signal and e.signal_type]}
+    return {'source_count':len(evidence),'independent_publishers':sorted({publisher(e) for e in evidence}),'official_count':sum(e.official for e in evidence),'observed_signals':[{'source_id':e.id,'type':e.signal_type,'count':e.signal,'observed_at':e.accessed,'signal_url':e.signal_url or e.url,**({'signal_details':e.signal_details} if e.signal_details else {})} for e in evidence if e.signal and e.signal_type],**({'regional_search_matches':[{'source_id':e.id,'matches':e.signal_details['regional_search_matches']} for e in evidence if e.signal_details.get('regional_search_matches')]} if any(e.signal_details.get('regional_search_matches') for e in evidence) else {})}

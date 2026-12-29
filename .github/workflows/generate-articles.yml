@@ -2,7 +2,7 @@ name: AI Trend & Blog Intelligence
 on:
   schedule:
     # 01:15 UTC = 08:15 Vietnam time; schedules may be delayed by GitHub.
-    - cron: '15 1 * * *'
+    - cron: '15 1,6,11 * * *'  # 08:15, 13:15, 18:15 ICT; resume pending work as well as fresh discovery
   workflow_dispatch:
     inputs:
       mode:
@@ -79,7 +79,8 @@ jobs:
         run: |
           args=(--mode "$MODE" --category "$INPUT_CATEGORY" --product "$INPUT_PRODUCT" --topic "$INPUT_TOPIC")
           if [ -n "$INPUT_MAX" ]; then args+=(--max-articles "$INPUT_MAX"); fi
-          python -m src.main "${args[@]}"
+          # Leave time for state commit/upload even when a free-tier request stalls.
+          timeout --preserve-status --signal=INT --kill-after=30s 40m python -m src.main "${args[@]}"
       - name: Commit reports, articles and state
         if: always() && !cancelled() && env.MODE != 'dry-run' && steps.generate.outcome != 'skipped'
         run: bash .github/commit-results.sh 'Save AI editorial run' state output rejected reports
