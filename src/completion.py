@@ -260,6 +260,10 @@ def deepen_if_needed(root,s,t,a,ev,brief,ai,history,label,prompt,bounded_data,ch
     from .schemas import DepthPatch
     before=measure(a,t,s)
     if not before['errors']: return a,0
+    if s.prompt_format_policy=='adaptive':
+        from .precision_repair import append_prose
+        appended=append_prose(root,s,t,a,ev,brief,ai,history,label,prompt,bounded_data,checkpoint,plan,attempt)
+        if appended is not None: return appended
     indices,additional=narrative_targets(before)
     if not indices and not additional: return a,0
     if focus:

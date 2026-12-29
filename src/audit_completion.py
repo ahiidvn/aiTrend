@@ -10,6 +10,7 @@ from .schemas import Strict, FactAssessment, BlockAssessment, DepthAssessment, A
 from .evidence_ids import normalized
 from .intelligence import words, topic_key
 from .storage import digest
+from .precision_repair import article_anchors, resolve_article_anchor
 
 
 class CoveragePatch(Strict):
@@ -154,6 +155,10 @@ def review_with_recovery(root, s, t, a, ev, brief, plan, ai, prompt, bounded_dat
                      'blocks':blocks,'claims':manifest['claims'],
                      'reader_questions':[{'question_index':i,'question':brief.must_answer[i]} for i in batch] if group=='answer_checks' else [],
                      'audit_requirements':{'claim_or_block_rationale_words':5,'depth_or_answer_rationale_words':12,'excerpt_words':[10,50]}}
+            anchors=[]
+            if group in ('depth_checks','answer_checks'):
+                anchors=article_anchors(blocks,set(contract['depth_checks']))
+                payload['article_anchors']=anchors
             p=patch_prompt
             data=bounded_data(ev,payload,p,s,CoveragePatch)
             patch=ai.ask(p,data,CoveragePatch,max_output=4500)
@@ -168,6 +173,8 @@ def review_with_recovery(root, s, t, a, ev, brief, plan, ai, prompt, bounded_dat
                 # model cannot supply a valid excerpt or long rationale.
                 block_text={b['block_id']:b['text'] for b in manifest['blocks']}
                 for row in rows:
+                    if group in ('depth_checks','answer_checks'):
+                        row=resolve_article_anchor(row,anchors)
                     i=getattr(row,key)
                     negative=(row.verdict!=('supported' if group=='fact_checks' else 'answered' if group=='answer_checks' else 'pass')
                               or (group=='block_checks' and row.source_use in ('derivative','uncertain'))
@@ -183,7 +190,7 @@ def review_with_recovery(root, s, t, a, ev, brief, plan, ai, prompt, bounded_dat
             remaining=coverage_targets(audit,manifest,brief,deep).get(group,[])
             ai.report.setdefault('integrity_coverage_repairs',[]).append({'topic_id':topic_key(t),'stage':ai.stage,'article_digest':manifest['article_digest'],
                 'group':group,'requested_ids':batch,'accepted_ids':list(dict.fromkeys(getattr(row,key) for row in accepted)),
-                'unexpected_response':unexpected,'remaining_ids':remaining})
+                'unexpected_response':unexpected,'remaining_ids':remaining,'anchor_options':len(anchors)})
             checkpoint(root,ai.run_id,t,ev,ai.stage,patch,ai.report)
             persist()
             if unexpected or any(i in remaining for i in batch):

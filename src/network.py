@@ -1,5 +1,7 @@
 """Public HTTP only. DNS pinned to the inspected IP, TLS validated for original host."""
 import http.client
+import gzip
+import io
 import ipaddress
 import re
 import socket
@@ -55,18 +57,19 @@ class PinnedHTTP(http.client.HTTPConnection):
 
 class Fetcher:
     def __init__(self,settings):
-        self.settings=settings; self.cache={}; self.robots={}; self.last={}
+        self.settings=settings; self.cache={}; self.robots={}; self.robots_errors={}; self.last={}
     def _request(self,url,limit):
         u=urlsplit(url); port=443 if u.scheme=='https' else 80
         ips=public_addresses(u.hostname,port)
         for ip in ips[:2]:
             conn=(PinnedHTTPS if port==443 else PinnedHTTP)(u.hostname,ip,self.settings.http_timeout_seconds)
             try:
-                conn.request('GET',u.path+('?' + u.query if u.query else ''),headers={'User-Agent':UA,'Accept':'application/rss+xml, application/atom+xml, application/json, text/html, text/plain, */*','Accept-Encoding':'identity','Connection':'close'})
+                conn.request('GET',u.path+('?' + u.query if u.query else ''),headers={'User-Agent':UA,'Accept':'application/rss+xml, application/atom+xml, application/json, text/html, text/plain, */*','Accept-Encoding':'gzip, identity','Connection':'close'})
                 res=conn.getresponse(); headers={k.lower():v for k,v in res.getheaders()}
                 if res.status in (301,302,303,307,308): return res.status,headers,b''
                 if res.status!=200: return res.status,headers,b''
-                if headers.get('content-encoding','identity').lower() not in ('identity',''): raise FetchError('Unsupported content encoding')
+                encoding=headers.get('content-encoding','identity').strip().lower()
+                if encoding not in ('identity','','gzip','x-gzip'): raise FetchError('Unsupported content encoding: '+encoding[:24])
                 start=time.monotonic(); data=bytearray()
                 while True:
                     if time.monotonic()-start>self.settings.http_timeout_seconds*2: raise FetchError('Read deadline exceeded')
@@ -74,6 +77,13 @@ class Fetcher:
                     if not block: break
                     data.extend(block)
                     if len(data)>limit: raise FetchError('Response too large')
+                if encoding in ('gzip','x-gzip'):
+                    try:
+                        with gzip.GzipFile(fileobj=io.BytesIO(data)) as zipped:
+                            decoded=zipped.read(limit+1)
+                    except (OSError,EOFError,ValueError) as exc: raise FetchError('Invalid gzip response') from exc
+                    if len(decoded)>limit: raise FetchError('Decompressed response too large')
+                    data=decoded
                 return res.status,headers,bytes(data)
             except (OSError,http.client.HTTPException,ssl.SSLError): continue
             finally: conn.close()
@@ -82,12 +92,27 @@ class Fetcher:
         u=urlsplit(url); origin=f'{u.scheme}://{u.netloc}'
         if origin not in self.robots:
             try:
-                status,_,body=self._request(origin+'/robots.txt',250000)
+                target=origin+'/robots.txt'; seen=set()
+                # Blogger/custom domains may redirect the robots resource.
+                # Resolve safely, with the same public DNS/TLS protections.
+                for _ in range(5):
+                    if target in seen: raise FetchError('robots.txt redirect loop')
+                    seen.add(target)
+                    status,headers,body=self._request(target,250000)
+                    if status not in (301,302,303,307,308): break
+                    next_url=canonical_url(urljoin(target,headers.get('location','')))
+                    if target.startswith('https:') and not next_url.startswith('https:'): raise FetchError('robots.txt HTTPS downgrade blocked')
+                    target=next_url
+                else: raise FetchError('robots.txt too many redirects')
                 if status in (404,410): self.robots[origin]=True
                 elif status==200:
-                    robot=RobotFileParser(); robot.parse(body.decode('utf-8','replace').splitlines()); self.robots[origin]=robot
-                else: self.robots[origin]=False
-            except FetchError: self.robots[origin]=False
+                    text=body.decode('utf-8-sig','replace')
+                    if re.search(r'<(?:!doctype\s+html|html\b|head\b|body\b)',text[:1000],re.I):
+                        raise FetchError('robots.txt returned HTML, not robots policy')
+                    robot=RobotFileParser(); robot.parse(text.splitlines()); self.robots[origin]=robot
+                else: raise FetchError(f'robots.txt HTTP {status}')
+            except FetchError as exc:
+                self.robots[origin]=False; self.robots_errors[origin]=str(exc)[:150]
         rule=self.robots[origin]
         if isinstance(rule,bool): return rule
         return rule.can_fetch(UA,url)
@@ -95,7 +120,9 @@ class Fetcher:
         url=canonical_url(url); initial=url
         if initial in self.cache: return self.cache[initial]
         for _ in range(5):
-            if not self._robots_allowed(url): raise FetchError('Robots policy unavailable or disallowed')
+            if not self._robots_allowed(url):
+                u=urlsplit(url); reason=self.robots_errors.get(f'{u.scheme}://{u.netloc}','explicit robots exclusion')
+                raise FetchError('Robots policy unavailable or disallowed: '+reason)
             host=urlsplit(url).hostname
             rule=self.robots.get(f'{urlsplit(url).scheme}://{urlsplit(url).netloc}')
             interval=1
