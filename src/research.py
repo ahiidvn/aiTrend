@@ -58,7 +58,7 @@ def diverse_evidence(t,selected,pool,s,prevalidated=False):
 def validate_brief(brief,t,evidence,s):
     index={e.id:e for e in evidence}; errors=[]; used=set()
     if len(brief.findings)<3: errors.append('Research brief requires at least three distinct grounded findings')
-    statements=set()
+    statements=set(); excerpts=set()
     for f in brief.findings:
         normalized=' '.join(words(f.statement))
         if not normalized or normalized in statements: errors.append('Duplicate or empty research finding')
@@ -68,12 +68,19 @@ def validate_brief(brief,t,evidence,s):
             errors.append('Research finding references unknown or missing evidence'); continue
         quote=' '.join(f.excerpt.split()); body=' '.join(index[f.excerpt_source_id].text.split())
         if len(quote)<12 or len(quote.split())>20 or quote not in body: errors.append('Research evidence excerpt is not grounded')
+        key=(f.excerpt_source_id,quote)
+        if key in excerpts: errors.append('Research findings reuse the same evidence excerpt')
+        excerpts.add(key)
     used_ev=[index[i] for i in used if i in index]
     policy=source_policy(t,evidence,s)
     if policy=='multi_source' and source_policy(t,used_ev,s)!='multi_source': errors.append('Research brief lacks independent source coverage')
     if policy=='official_primary_only' and source_policy(t,used_ev,s)=='insufficient': errors.append('Research brief must ground findings in substantive official primary source')
     if policy=='insufficient': errors.append('Research requires sufficient relevant sources')
-    if len(brief.outline)<4 or not brief.reader_problem.strip() or not brief.practical_examples: errors.append('Research brief lacks editorial structure or practical examples')
+    unique_outline={x.strip().casefold() for x in brief.outline if x.strip()}
+    if len(unique_outline)<4 or not brief.reader_problem.strip() or not any(x.strip() for x in brief.practical_examples): errors.append('Research brief lacks editorial structure or practical examples')
+    if not all(x.strip() for x in (brief.audience,brief.distinct_angle,brief.reader_outcome,brief.practical_scenario,brief.verification_plan)) or len({x.strip().casefold() for x in brief.must_answer if x.strip()})<2:
+        errors.append('Research brief lacks concrete reader outcome, questions, scenario or verification plan')
+    if not brief.seo_primary_keyword.strip() or not brief.seo_search_intent.strip(): errors.append('Research brief lacks search intent or primary keyword')
     if is_prompt_topic(t) and (not brief.workflow_goal.strip() or len(brief.workflow_plan)<3): errors.append('Prompt research requires a concrete goal and at least three workflow stages')
     return sorted(set(errors))
 

@@ -1,6 +1,14 @@
-# AI Trend & Blog Intelligence v2.1 — Evidence-first & Recoverable Editorial Pipeline
+# AI Trend & Blog Intelligence v2.2.1 — Editorial Value & API Recovery
 
 Nền tảng nghiên cứu công nghệ AI và biên tập bài tiếng Việt cho **ahi.id.vn**, vận hành trên GitHub Actions bằng Gemini Developer API Free Tier. Không có server, frontend, database server hay tự động xuất bản Blogger. Đây là công cụ hỗ trợ biên tập; mọi bài đạt ngưỡng vẫn cần con người kiểm tra trước khi đăng.
+
+## Latest update: v2.2.1
+
+This cumulative update retains the v2.2 editorial policy and fixes API-response recovery, persistent model cooldown, and request-budget visibility. See [API-RECOVERY-v2.2.1.md](docs/API-RECOVERY-v2.2.1.md) for incident diagnosis, deployment, model-order trial and test results (118/118 passed offline). Preserve production state and configuration. The app's daily budget follows Pacific midnight, not local midnight in Vietnam. A successful workflow invocation does not necessarily mean a completed article; check the execution report.
+
+## Previous update: v2.2
+
+**Existing v2.1/v2.1.1 repository:** extract the editorial upgrade ZIP into the repository root, preserving your production config, model order, quota, state and output. Includes CI isolation hotfix, shared editorial rules, content-type-specific contracts, grounded research context, mandatory revision, explainable 100-point rubric, eight independent score floors, reader-value hard gates, and SEO/content audits. No new dependencies or mandatory API stages. See [EDITORIAL-v2.2.md](docs/EDITORIAL-v2.2.md) for the exact upgrade procedure, limitations and quality thresholds. See [QA-v2.2.md](docs/QA-v2.2.md) for the latest test results. Earlier v2.1 instructions below remain historical context; the latest upgrade instructions take precedence.
 
 ## 1. Nâng cấp v2.0 → v2.1
 

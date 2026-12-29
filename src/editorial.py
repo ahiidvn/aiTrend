@@ -10,6 +10,7 @@ from .network import canonical_url,FetchError
 from .storage import atomic_text,atomic_json,safe_path,slug,digest,stamp
 from .intelligence import words,similarity,weighted,QUALITY_MAX,duplicate,fingerprint,topic_key
 from .research import is_prompt_topic,independent_sources,dossier_info,source_policy
+from .content_audit import EDITORIAL_VERSION
 
 MD=MarkdownIt('commonmark',{'html':False,'linkify':False,'typographer':False}).enable('table')
 ALLOWED=['p','h2','h3','h4','strong','em','ul','ol','li','blockquote','table','thead','tbody','tr','th','td','pre','code','a','hr','br','div']
@@ -92,16 +93,39 @@ def validate_article(a,t,evidence,history,s=None):
         if any(' '.join(src_words[i:i+20]) in grams for i in range(max(0,len(src_words)-19))): errors.append('Long verbatim source overlap'); break
     return sorted(set(errors)),warnings,count
 
-def find_internal(t,links,fetcher):
-    terms=t.primary_keyword+' '+t.product+' '+t.title
-    ranked=sorted([(similarity(terms,urlsplit(u).path.replace('-',' ').replace('.html','')),u) for u in links],reverse=True)
+def _post_slug(url):
+    return slug(urlsplit(url).path.rsplit('/',1)[-1].removesuffix('.html'))
+
+
+def sitemap_overlap(a,links):
+    # A matching public permalink is a review hint, not proof of keyword cannibalization.
+    return [u for u in links if _post_slug(u)==a.slug]
+
+
+def find_internal(t,links,fetcher,article=None,brief=None):
+    # Match final Vietnamese editorial terms, normalized like Blogger ASCII slugs.
+    # Exclude generic words so 'AI' alone is not a reason to insert a link.
+    stop={'ai','cong','nghe','cach','huong','dan','su','dung','tao','voi','cho','cac','moi','va','la','the','nao','mot','nhung','blog','bai','viet'}
+    def terms(text): return set(slug(text).split('-'))-stop-{''}
+    key=brief.seo_primary_keyword if brief else t.primary_keyword
+    # slug() truncates long phrases; tokenize each field independently.
+    fields=[key,t.product,article.title if article else t.title,article.slug if article else '',*(brief.seo_secondary_keywords[:4] if brief else [])]
+    query=set().union(*(terms(x) for x in fields)); primary=terms(key)
+    ranked=[]
+    for u in links:
+        candidate=_post_slug(u)
+        if not candidate or (article and candidate==article.slug): continue
+        match=terms(candidate); shared=query&match
+        if len(shared)<2 and not (primary and primary<=match and len(primary)==1 and len(next(iter(primary)))>=6): continue
+        rank=(len(shared)/max(1,len(match)))*.7+(len(primary&match)/max(1,len(primary)))*.3
+        if rank>=.28: ranked.append((rank,u))
     results=[]
-    for score,u in ranked[:5]:
-        if score<.15: continue
+    for score,u in sorted(ranked,reverse=True)[:5]:
         try:
             final,_,_=fetcher.get(u)
-            if urlsplit(final).hostname!=urlsplit(u).hostname: continue
-            results.append(final)
+            if urlsplit(final).hostname!=urlsplit(u).hostname or not re.search(r'/\d{4}/\d{2}/[^/]+\.html$',urlsplit(final).path): continue
+            if article and _post_slug(final)==article.slug: continue
+            if final not in results: results.append(final)
         except FetchError: pass
         if len(results)>=3: break
     return results
@@ -111,7 +135,7 @@ def assemble(a,t,evidence,internal):
     number={i:n+1 for n,i in enumerate(ids)}
     def cite(claims):
         nums=sorted({number[c.source_id] for c in claims if c.source_id in number})
-        return '\n\n*Nguồn đối chiếu: '+', '.join(f'[{n}]' for n in nums)+'.*' if nums else ''
+        return '\n\n*Nguồn đối chiếu: '+', '.join(f'[{n}](<{index[ids[n-1]].url}>)' for n in nums)+'.*' if nums else ''
     parts=[a.introduction.strip()+cite(a.introduction_claims)]
     for s in a.sections: parts.extend(['## '+markdown_escape(s.heading),s.markdown.strip()+cite(s.claims)])
     if a.workflow_steps:
@@ -123,7 +147,12 @@ def assemble(a,t,evidence,internal):
         parts.extend(['## Bài viết liên quan','\n'.join(f'- [{markdown_escape(urlsplit(u).path.split("/")[-1].replace(".html","").replace("-"," "))}](<{u}>)' for u in internal)])
     parts.append('## Nguồn tham khảo')
     for i in ids:
-        e=index[i]; parts.append(f'- [{number[i]}] [{markdown_escape(e.title)}](<{e.url}>) — {markdown_escape(e.source)}; truy cập {e.accessed[:10]}.' )
+        e=index[i]
+        dates=[]
+        if e.published: dates.append('xuất bản '+markdown_escape(e.published[:10]))
+        if e.updated and e.updated!=e.published: dates.append('cập nhật '+markdown_escape(e.updated[:10]))
+        dates.append('truy cập '+markdown_escape(e.accessed[:10]))
+        parts.append(f'- [{number[i]}] [{markdown_escape(e.title)}](<{e.url}>) — {markdown_escape(e.source)}; '+ '; '.join(dates)+'.')
     parts.append('*Bài viết được hỗ trợ bởi AI từ các nguồn công khai; cần kiểm duyệt trước khi xuất bản.*')
     return '\n\n'.join(parts)+'\n'
 
@@ -147,18 +176,35 @@ def render_html(body,allowed_links):
     return rendered+'\n'
 
 def quality_markdown(report):
-    r=report.get('review',{}); lines=['# Báo cáo chất lượng biên tập','',f"- Trạng thái: **{report['status']}**",f"- Điểm cuối: **{report['quality_score']}/100**",f"- Ngưỡng: {r.get('required_threshold','theo cấu hình')}",f"- Độ dài (đếm từ xấp xỉ): {report['word_count']}",'- Kiểm duyệt con người: chưa thực hiện. Điểm AI là chỉ báo nội bộ, không phải chứng nhận chính xác hay SEO.','', '## Điểm thành phần','| Tiêu chí | Điểm | Tối đa |','|---|---:|---:|']
+    r=report.get('review',{}); lines=['# Báo cáo chất lượng biên tập','',f"- Trạng thái: **{report['status']}**",f"- Điểm cuối: **{report['quality_score']}/100**",f"- Ngưỡng: {r.get('required_threshold','theo cấu hình')}",f"- Độ dài (đếm từ xấp xỉ): {report['word_count']}",'- Kiểm duyệt con người: chưa thực hiện. Điểm AI là chỉ báo nội bộ, không phải chứng nhận chính xác hay SEO.','', '## Điểm thành phần','| Tiêu chí | Điểm | Tối đa | Điểm sàn |','|---|---:|---:|---:|']
     labels={'accuracy':'Độ chính xác','sources':'Chất lượng nguồn','depth':'Chiều sâu','utility':'Giá trị thực tế','originality':'Tính nguyên bản','seo':'SEO và search intent','vietnamese':'Tiếng Việt','formatting':'Định dạng'}
-    for k,v in QUALITY_MAX.items(): lines.append(f"| {labels[k]} | {r.get('scores',{}).get(k,'—')} | {v} |")
+    for k,v in QUALITY_MAX.items(): lines.append(f"| {labels[k]} | {r.get('scores',{}).get(k,'—')} | {v} | {r.get('score_floors',{}).get(k,'—')} |")
+    notes=r.get('criterion_notes',{})
+    if notes:
+        lines.extend(['','## Giải trình điểm số'])
+        for k in QUALITY_MAX: lines.append('- **'+labels[k]+':** '+markdown_escape(notes.get(k,'Không có giải trình.')))
+    value=r.get('reader_value',{})
+    if value:
+        lines.extend(['','## Kiểm tra giá trị độc giả'])
+        value_labels={'answer_complete':'Giải đáp đúng nhu cầu tìm kiếm','specific_analysis':'Phân tích cụ thể, có chiều sâu','actionable':'Ví dụ, thao tác hoặc quyết định có thể áp dụng','coherent':'Mạch bài rõ, các phần không trùng ý','natural_language':'Tiếng Việt tự nhiên','metadata_faithful':'Tiêu đề và mô tả đúng nội dung'}
+        for k,label in value_labels.items(): lines.append('- '+label+': **'+('Đạt' if value.get(k) is True else 'Chưa đạt')+'**')
+    audit=r.get('content_audit',{})
+    if audit:
+        lines.extend(['','## Kiểm tra bằng mã nguồn (không phải điểm SEO)',f"- Phiên bản quy tắc: {audit.get('policy_version','—')}",f"- Số từ phần diễn giải, không gồm code/prompt: {audit.get('narrative_words',0)}",f"- Số từ trong bộ prompt: {audit.get('prompt_words',0)}",f"- Số câu dài bị lặp: {audit.get('repeated_long_sentence_count',0)}",f"- Đoạn văn dài gần trùng nhau: {audit.get('near_duplicate_paragraphs',0)}",f"- Tỷ lệ từ lặp trong các câu dài: {audit.get('repeated_word_ratio',0)*100:.1f}%",f"- Từ khóa dự kiến: {markdown_escape(audit.get('keyword',''))}",f"- Số lần xuất hiện cụm từ chính xác: {audit.get('exact_keyword_occurrences',0)} (chỉ để rà soát, không phải mật độ mục tiêu)"])
+    plan=report.get('reader_brief') or {}
+    if plan:
+        lines.extend(['','## Mục tiêu biên tập', '- Đối tượng: '+markdown_escape(plan.get('audience','')), '- Kết quả độc giả cần đạt: '+markdown_escape(plan.get('reader_outcome','')), '- Tình huống minh họa: '+markdown_escape(plan.get('practical_scenario','')), '- Cách kiểm tra: '+markdown_escape(plan.get('verification_plan','')), '', 'Câu hỏi phải giải đáp:'])
+        lines.extend('- '+markdown_escape(x) for x in plan.get('must_answer',[]))
     lines.extend(['','## Các vòng rà soát','| Vòng | Điểm | Lỗi chặn |','|---|---:|---:|'])
-    for row in r.get('review_rounds',[]): lines.append(f"| {markdown_escape(row.get('stage',''))} | {row.get('quality_score',0)} | {len(row.get('deterministic_errors',[]))} |")
+    for row in r.get('review_rounds',[]): lines.append(f"| {markdown_escape(row.get('stage',''))} | {row.get('quality_score',0)} | {len(row.get('gate_errors',row.get('deterministic_errors',[])))} |")
     dossier=r.get('research_dossier',{})
     lines.extend(['','## Hồ sơ nguồn',f"- Số nguồn: {dossier.get('source_count',0)}",f"- Nguồn chính thức: {dossier.get('official_count',0)}",f"- Chính sách nguồn: {r.get('source_policy','chưa ghi nhận')}",f"- Nhà xuất bản độc lập: {len(dossier.get('independent_publishers',[]))}"])
-    for heading,items in [('Lỗi chặn xuất bài',report.get('errors',[])),('Cảnh báo',report.get('warnings',[])),('Vấn đề thực tế',r.get('factual_issues',[])),('Nhận xét biên tập',r.get('issues',[])),('Đề xuất cải thiện',r.get('improvements',[]))]:
+    for heading,items in [('Lỗi chặn xuất bài',report.get('errors',[])),('Cảnh báo',report.get('warnings',[])),('Vấn đề thực tế',r.get('factual_issues',[])),('Lỗi biên tập cần xử lý',r.get('blocking_issues',[])),('Nhận xét biên tập',r.get('issues',[])),('Đề xuất cải thiện',r.get('improvements',[]))]:
         lines.extend(['','## '+heading]); lines.extend('- '+markdown_escape(x) for x in items) if items else lines.append('Không có mục được ghi nhận.')
     return '\n'.join(lines)+'\n'
 
 def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,status='ready',brief=None):
+    if status=='ready' and errors: raise ValueError('Cannot export an article with blocking quality errors as ready')
     stamp_value=stamp(); day=datetime.now(ZoneInfo(s.timezone)).date().isoformat()
     product=slug(t.product) or 'ai-product'; article_slug=slug(a.slug or a.title) or topic_key(t)
     base=root/('output' if status=='ready' else 'rejected'); target=safe_path(base,day,product,article_slug)
@@ -167,8 +213,8 @@ def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,statu
     if target.exists(): raise FileExistsError('Output already exists; refusing overwrite')
     target.parent.mkdir(parents=True,exist_ok=True)
     temp=Path(tempfile.mkdtemp(prefix='.article-',dir=target.parent))
-    meta={'title':a.title,'seo_title':a.seo_title,'slug':article_slug,'description':a.description,'category':a.category,'tags':a.tags,'blogger_labels':a.tags,'primary_keyword':(brief.seo_primary_keyword if brief and brief.seo_primary_keyword else t.primary_keyword),'secondary_keywords':(brief.seo_secondary_keywords if brief and brief.seo_secondary_keywords else t.secondary_keywords),'semantic_keywords':t.semantic_keywords,'long_tail_keywords':t.long_tail_keywords,'related_entities':t.related_entities,'user_questions':t.user_questions,'search_intent':(brief.seo_search_intent if brief and brief.seo_search_intent else t.search_intent),'content_type':t.content_type,'product_name':t.product,'product_id':product,'topic_id':topic_key(t),'event':t.event,'event_date':t.event_date or None,'release_status':t.release_status,'summary':a.summary,'generated_at':stamp_value,'publication_date':None,'last_verified_at':stamp_value,'sources':[e.url for e in evidence],'suggested_internal_links':internal,'source_policy':review.get('source_policy',source_policy(t,evidence,s)),'editorial_status':'awaiting_human_review' if status=='ready' else 'rejected','ai_assisted':True}
-    report={'status':status,'topic_score':score,'quality_score':review.get('quality_score',0),'review':review,'errors':errors,'warnings':warnings,'word_count':count,'human_reviewed':False}
+    meta={'title':a.title,'seo_title':a.seo_title,'slug':article_slug,'description':a.description,'category':a.category,'tags':a.tags,'blogger_labels':a.tags,'primary_keyword':(brief.seo_primary_keyword if brief and brief.seo_primary_keyword else t.primary_keyword),'secondary_keywords':(brief.seo_secondary_keywords if brief and brief.seo_secondary_keywords else t.secondary_keywords),'semantic_keywords':t.semantic_keywords,'long_tail_keywords':t.long_tail_keywords,'related_entities':t.related_entities,'user_questions':brief.must_answer if brief else t.user_questions,'search_intent':(brief.seo_search_intent if brief and brief.seo_search_intent else t.search_intent),'content_type':t.content_type,'product_name':t.product,'product_id':product,'topic_id':topic_key(t),'event':t.event,'event_date':t.event_date or None,'release_status':t.release_status,'summary':a.summary,'generated_at':stamp_value,'publication_date':None,'last_verified_at':stamp_value,'sources':[e.url for e in evidence],'cited_sources':[e.url for e in evidence if e.id in {c.source_id for c in all_claims(a)}],'suggested_internal_links':internal,'source_policy':review.get('source_policy',source_policy(t,evidence,s)),'editorial_status':'awaiting_human_review' if status=='ready' else 'rejected','ai_assisted':True,'editorial_version':EDITORIAL_VERSION}
+    report={'status':status,'topic_score':score,'quality_score':review.get('quality_score',0),'review':review,'errors':errors,'warnings':warnings,'word_count':count,'human_reviewed':False,'editorial_version':EDITORIAL_VERSION,'reader_brief':{k:getattr(brief,k) for k in ('audience','reader_outcome','must_answer','practical_scenario','verification_plan')} if brief else None}
     try:
         if status=='ready':
             body=assemble(a,t,evidence,internal)
@@ -187,5 +233,5 @@ def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,statu
         if temp.exists(): shutil.rmtree(temp)
     return target.relative_to(root).as_posix()
 
-def history_entry(t,a,path,evidence):
-    return {'topic_id':topic_key(t),'product_id':slug(t.product),'event_id':slug(t.event),'feature_id':slug(t.feature),'intent_id':slug(t.search_intent),'keyword':t.primary_keyword,'title':a.title,'slug':a.slug,'urls':[e.url for e in evidence],'fingerprint':fingerprint(' '.join(sections_text(a))),'path':path,'created_at':stamp()}
+def history_entry(t,a,path,evidence,brief=None):
+    return {'topic_id':topic_key(t),'product_id':slug(t.product),'event_id':slug(t.event),'feature_id':slug(t.feature),'intent_id':slug(t.search_intent),'keyword':brief.seo_primary_keyword if brief else t.primary_keyword,'editorial_search_intent':brief.seo_search_intent if brief else t.search_intent,'editorial_version':EDITORIAL_VERSION,'title':a.title,'slug':a.slug,'urls':[e.url for e in evidence],'fingerprint':fingerprint(' '.join(sections_text(a))),'path':path,'created_at':stamp()}

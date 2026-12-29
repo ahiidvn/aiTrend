@@ -23,8 +23,15 @@ class Article(Strict):
     title:str; seo_title:str; description:str; slug:str; category:str; tags:list[str]; summary:str; introduction:str; introduction_claims:list[Claim]; sections:list[Section]; conclusion:str; conclusion_claims:list[Claim]; limitations:list[str]; editorial_notes:list[str]; workflow_steps:list[WorkflowStep]=Field(default_factory=list)
 class QualityScores(Strict):
     accuracy:int=Field(ge=0,le=20); sources:int=Field(ge=0,le=15); depth:int=Field(ge=0,le=15); utility:int=Field(ge=0,le=15); originality:int=Field(ge=0,le=10); seo:int=Field(ge=0,le=10); vietnamese:int=Field(ge=0,le=10); formatting:int=Field(ge=0,le=5)
+class CriterionNotes(Strict):
+    accuracy:str; sources:str; depth:str; utility:str; originality:str; seo:str; vietnamese:str; formatting:str
+class ReaderValue(Strict):
+    answer_complete:bool; specific_analysis:bool; actionable:bool; coherent:bool; natural_language:bool; metadata_faithful:bool
 class Review(Strict):
     scores:QualityScores; supported:bool; original:bool; fake_experience:bool; factual_issues:list[str]; issues:list[str]; improvements:list[str]
+    criterion_notes:CriterionNotes
+    reader_value:ReaderValue
+    blocking_issues:list[str]
 
 class ResearchFinding(Strict):
     statement:str
@@ -46,6 +53,11 @@ class ResearchBrief(Strict):
     workflow_goal:str
     workflow_plan:list[str]
     trend_assessment:str
-    seo_primary_keyword:str = ""
-    seo_secondary_keywords:list[str] = Field(default_factory=list)
-    seo_search_intent:str = ""
+    reader_outcome:str
+    must_answer:list[str]
+    practical_scenario:str
+    verification_plan:str
+    excluded_claims:list[str]
+    seo_primary_keyword:str
+    seo_secondary_keywords:list[str]
+    seo_search_intent:str

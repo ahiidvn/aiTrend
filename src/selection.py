@@ -6,6 +6,7 @@ from .storage import now, slug, digest
 from .schemas import Topic, TopicScores
 from .research import diverse_evidence, source_policy, publisher, dossier_info, tokens
 from .intelligence import duplicate, weighted, TOPIC_MAX, topic_key, similarity
+from .content_audit import EDITORIAL_VERSION
 
 # Avoid pretending that observed coverage is measured SEO demand.
 PROMPT_TERMS = {'prompt','prompting','prompts','chaining','workflow','workflows','agent','agents','context','engineering','instruction','instructions'}
@@ -91,7 +92,7 @@ def select_candidates(ev,state,s,cats,scoring,args,report):
         score=weighted(t.scores,scoring['topic'],TOPIC_MAX) if resumed else rank_topic(t,evidence,s,scoring['topic'])
         row['score']=score
         fingerprint=digest([(e.id,digest(e.text)) for e in evidence]); previous=state.data.get('editorial_rejections',{}).get(key,{})
-        if previous.get('fingerprint')==fingerprint and (date_parse(previous.get('at')) or now()-timedelta(days=2))>now()-timedelta(hours=24):
+        if previous.get('editorial_version')==EDITORIAL_VERSION and previous.get('fingerprint')==fingerprint and (date_parse(previous.get('at')) or now()-timedelta(days=2))>now()-timedelta(hours=24):
             row.update(status='deferred',reason='unchanged evidence; recently rejected editorial review'); continue
         # Ranking threshold is advisory: select defensible lower-ranked topics rather than bypass quality checks.
         row.update(status='eligible',reason='priority' if score>=s.min_topic_score else 'evidence-qualified, below ranking target')
