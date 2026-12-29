@@ -1,0 +1,2416 @@
+{
+  "run_id": "52464288985-1",
+  "mode": "full",
+  "started_at": "2026-12-29T06:26:34.943069+00:00",
+  "status": "DEFERRED",
+  "sources_checked": 31,
+  "sources_successful": 27,
+  "sources_failed": 4,
+  "discovered_topics": 45,
+  "duplicate_topics": 1,
+  "selected_topics": 22,
+  "rejected_topics": 29,
+  "generated_articles": 0,
+  "quality_gate_results": [
+    {
+      "topic": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+      "score": 93.0,
+      "status": "rejected",
+      "errors": [
+        "Prompt step too short to be actionable"
+      ],
+      "reader_value": {
+        "answer_complete": true,
+        "specific_analysis": true,
+        "actionable": true,
+        "coherent": true,
+        "natural_language": true,
+        "metadata_faithful": true
+      },
+      "editorial_version": "2.4"
+    },
+    {
+      "topic": "Voice Chat with Agents · Cursor",
+      "score": 93.0,
+      "status": "rejected",
+      "errors": [
+        "Article too short for useful editorial review"
+      ],
+      "reader_value": {
+        "answer_complete": true,
+        "specific_analysis": true,
+        "actionable": true,
+        "coherent": true,
+        "natural_language": true,
+        "metadata_faithful": true
+      },
+      "editorial_version": "2.4"
+    },
+    {
+      "topic": "Prompt engineering | OpenAI API",
+      "score": 91.0,
+      "status": "rejected",
+      "errors": [
+        "Article too short for useful editorial review",
+        "Prompt step too short to be actionable"
+      ],
+      "reader_value": {
+        "answer_complete": true,
+        "specific_analysis": true,
+        "actionable": true,
+        "coherent": true,
+        "natural_language": true,
+        "metadata_faithful": true
+      },
+      "editorial_version": "2.4"
+    },
+    {
+      "topic": "GitHub - blader/humanizer: Agent skill that removes signs of AI-generated writing from text",
+      "score": 94.0,
+      "status": "rejected",
+      "errors": [
+        "Article too short for useful editorial review",
+        "Prompt step too short to be actionable"
+      ],
+      "reader_value": {
+        "answer_complete": true,
+        "specific_analysis": true,
+        "actionable": true,
+        "coherent": true,
+        "natural_language": true,
+        "metadata_faithful": true
+      },
+      "editorial_version": "2.4"
+    }
+  ],
+  "research_reports": [
+    {
+      "topic": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+      "status": "verified_structure",
+      "errors": [],
+      "source_count": 1,
+      "independent_publishers": [
+        "github:f"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "710168462d8390c6",
+          "type": "github_repository_stars",
+          "count": 181739,
+          "observed_at": "2026-12-29T06:26:37.364443+00:00",
+          "signal_url": "https://github.com/f/prompts.chat"
+        }
+      ]
+    },
+    {
+      "topic": "Voice Chat with Agents · Cursor",
+      "status": "rejected",
+      "errors": [
+        "Research brief lacks independent source coverage"
+      ],
+      "source_count": 3,
+      "independent_publishers": [
+        "cursor.com",
+        "github:activepieces"
+      ],
+      "official_count": 2,
+      "observed_signals": [
+        {
+          "source_id": "1b992a1e33483678",
+          "type": "github_repository_stars",
+          "count": 26363,
+          "observed_at": "2026-12-29T06:27:00.436836+00:00",
+          "signal_url": "https://github.com/activepieces/activepieces"
+        }
+      ]
+    },
+    {
+      "topic": "Voice Chat with Agents · Cursor",
+      "status": "verified_structure_after_repair",
+      "errors": [],
+      "source_count": 3,
+      "independent_publishers": [
+        "cursor.com",
+        "github:activepieces"
+      ],
+      "official_count": 2,
+      "observed_signals": [
+        {
+          "source_id": "1b992a1e33483678",
+          "type": "github_repository_stars",
+          "count": 26363,
+          "observed_at": "2026-12-29T06:27:00.436836+00:00",
+          "signal_url": "https://github.com/activepieces/activepieces"
+        }
+      ]
+    },
+    {
+      "topic": "What if your data analytics agent can learn in between requests?",
+      "status": "rejected",
+      "errors": [
+        "Research brief lacks independent source coverage"
+      ],
+      "source_count": 3,
+      "independent_publishers": [
+        "github.com",
+        "github:f",
+        "huggingface.co"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "710168462d8390c6",
+          "type": "github_repository_stars",
+          "count": 181739,
+          "observed_at": "2026-12-29T06:26:37.364443+00:00",
+          "signal_url": "https://github.com/f/prompts.chat"
+        }
+      ]
+    },
+    {
+      "topic": "What if your data analytics agent can learn in between requests?",
+      "status": "rejected",
+      "errors": [
+        "Research brief lacks independent source coverage"
+      ],
+      "source_count": 3,
+      "independent_publishers": [
+        "github.com",
+        "github:f",
+        "huggingface.co"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "710168462d8390c6",
+          "type": "github_repository_stars",
+          "count": 181739,
+          "observed_at": "2026-12-29T06:26:37.364443+00:00",
+          "signal_url": "https://github.com/f/prompts.chat"
+        }
+      ]
+    },
+    {
+      "topic": "Prompt engineering | OpenAI API",
+      "status": "verified_structure",
+      "errors": [],
+      "source_count": 2,
+      "independent_publishers": [
+        "github:promptslab",
+        "openai"
+      ],
+      "official_count": 1,
+      "observed_signals": []
+    },
+    {
+      "topic": "GitHub - blader/humanizer: Agent skill that removes signs of AI-generated writing from text",
+      "status": "verified_structure",
+      "errors": [],
+      "source_count": 1,
+      "independent_publishers": [
+        "github:blader"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "486e448a5c4b7abe",
+          "type": "github_repository_stars",
+          "count": 85446,
+          "observed_at": "2026-12-29T06:27:04.528014+00:00",
+          "signal_url": "https://github.com/blader/humanizer"
+        }
+      ]
+    },
+    {
+      "topic": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+      "status": "rejected",
+      "errors": [
+        "Research evidence excerpt is not grounded"
+      ],
+      "source_count": 1,
+      "independent_publishers": [
+        "github:microsoft"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "0a41148a11d40ce6",
+          "type": "github_repository_stars",
+          "count": 126180,
+          "observed_at": "2026-12-29T06:26:40.428345+00:00",
+          "signal_url": "https://github.com/microsoft/generative-ai-for-beginners"
+        }
+      ]
+    },
+    {
+      "topic": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+      "status": "rejected",
+      "errors": [
+        "Research evidence excerpt is not grounded"
+      ],
+      "source_count": 1,
+      "independent_publishers": [
+        "github:microsoft"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "0a41148a11d40ce6",
+          "type": "github_repository_stars",
+          "count": 126180,
+          "observed_at": "2026-12-29T06:26:40.428345+00:00",
+          "signal_url": "https://github.com/microsoft/generative-ai-for-beginners"
+        }
+      ]
+    },
+    {
+      "topic": "GitHub - harry0703/MoneyPrinterTurbo: 利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow.",
+      "status": "rejected",
+      "errors": [
+        "Research evidence excerpt is not grounded"
+      ],
+      "source_count": 1,
+      "independent_publishers": [
+        "github:harry0703"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "7e16bffae8ad9bdb",
+          "type": "github_repository_stars",
+          "count": 151190,
+          "observed_at": "2026-12-29T06:26:47.145413+00:00",
+          "signal_url": "https://github.com/harry0703/MoneyPrinterTurbo"
+        }
+      ]
+    },
+    {
+      "topic": "GitHub - harry0703/MoneyPrinterTurbo: 利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow.",
+      "status": "verified_structure_after_repair",
+      "errors": [],
+      "source_count": 1,
+      "independent_publishers": [
+        "github:harry0703"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "7e16bffae8ad9bdb",
+          "type": "github_repository_stars",
+          "count": 151190,
+          "observed_at": "2026-12-29T06:26:47.145413+00:00",
+          "signal_url": "https://github.com/harry0703/MoneyPrinterTurbo"
+        }
+      ]
+    }
+  ],
+  "topic_decisions": [
+    {
+      "topic_id": "85038ca077a5704c9e607d08",
+      "topic": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+      "anchor_url": "https://github.com/f/prompts.chat",
+      "category": "prompts",
+      "resumed": true,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:f"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "710168462d8390c6",
+          "type": "github_repository_stars",
+          "count": 181739,
+          "observed_at": "2026-12-29T06:26:37.364443+00:00",
+          "signal_url": "https://github.com/f/prompts.chat"
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 92.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "74b48777f858636f16be0c56",
+      "topic": "6 ways to stick to your 2027 resolutions with Search",
+      "anchor_url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+      "category": "platforms",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "google"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 82.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "1539c95bee21fce555fa20f9",
+      "topic": "Animating worlds",
+      "anchor_url": "https://openai.com/index/animating-worlds/",
+      "category": "platforms",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "openai"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 82.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "b17bcd30ca3e7d1996ec718b",
+      "topic": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "anchor_url": "https://openai.com/index/chatgpt-financial-services-updates/",
+      "category": "platforms",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "openai"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 82.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "1885622af05a4ebc98365521",
+      "topic": "An update on OpenAI’s approach to safety cases",
+      "anchor_url": "https://openai.com/index/openai-safety-cases-update/",
+      "category": "platforms",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "openai"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 82.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "8397c3dd900b833254e1432f",
+      "topic": "Prompt engineering | OpenAI API",
+      "anchor_url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 2,
+      "independent_publishers": [
+        "github:promptslab",
+        "openai"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "multi_source",
+      "score": 79.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "e768fc11f845f17dde326222",
+      "topic": "Prompting best practices",
+      "anchor_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "anthropic"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 77.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "5a9da68754a2a1eda34a7480",
+      "topic": "Announcements",
+      "anchor_url": "https://www.anthropic.com/news/announcements",
+      "category": "platforms",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "anthropic"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 69.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target"
+    },
+    {
+      "topic_id": "f1be099a91469226fa9f7a3f",
+      "topic": "Multiplayer Agents Everywhere you Work · Cursor",
+      "anchor_url": "https://cursor.com/changelog/multiplayer-slack",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 2,
+      "independent_publishers": [
+        "cursor.com"
+      ],
+      "official_count": 2,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 69.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target"
+    },
+    {
+      "topic_id": "e53849522d790c870f09fe5d",
+      "topic": "Build Live Apps in Cursor · Cursor",
+      "anchor_url": "https://cursor.com/changelog/build-live-apps",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 2,
+      "independent_publishers": [
+        "cursor.com"
+      ],
+      "official_count": 2,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 69.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target"
+    },
+    {
+      "topic_id": "2f9b19de532b68cb4ce6895e",
+      "topic": "Agent SDK · Cursor",
+      "anchor_url": "https://cursor.com/changelog/agent-sdk",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "cursor.com"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 67.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target"
+    },
+    {
+      "topic_id": "cd1c4d5df14ed88fd19b2f98",
+      "topic": "Voice Chat with Agents · Cursor",
+      "anchor_url": "https://cursor.com/changelog/voice-chat",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 3,
+      "independent_publishers": [
+        "cursor.com",
+        "github:activepieces"
+      ],
+      "official_count": 2,
+      "observed_signals": [
+        {
+          "source_id": "1b992a1e33483678",
+          "type": "github_repository_stars",
+          "count": 26363,
+          "observed_at": "2026-12-29T06:27:00.436836+00:00",
+          "signal_url": "https://github.com/activepieces/activepieces"
+        }
+      ],
+      "source_policy": "multi_source",
+      "score": 89.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "ceb8548d211beba347597294",
+      "topic": "Prompt engineering overview",
+      "anchor_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "anthropic"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 75.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "e669c9d5dc8a123d17874058",
+      "topic": "Secret scanning adds Anthropic and Baseten detectors",
+      "anchor_url": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 3,
+      "independent_publishers": [
+        "github.com"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "84175edb447e850238268bdc",
+      "topic": "Automations cron trigger and more in Copilot for JetBrains",
+      "anchor_url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github.com"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "0f7ff90e14ecfec69dc3e20f",
+      "topic": "Secret scanning adds CrowdStrike and GoDaddy detectors",
+      "anchor_url": "https://blog.github.com/changelog/2026-12-23-secret-scanning-adds-crowdstrike-and-godaddy-detectors/",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 3,
+      "independent_publishers": [
+        "github.com"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "171537a11de865ebe7197aed",
+      "topic": "Secret scanning adds a detector for Confluent",
+      "anchor_url": "https://blog.github.com/changelog/2026-12-22-secret-scanning-adds-a-detector-for-confluent/",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 3,
+      "independent_publishers": [
+        "github.com"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "c3acacabbe1ae697103bfcfd",
+      "topic": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+      "anchor_url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github.com"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "5227deb63313a4b4545aa1e4",
+      "topic": "What if your data analytics agent can learn in between requests?",
+      "anchor_url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 3,
+      "independent_publishers": [
+        "github.com",
+        "github:f",
+        "huggingface.co"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "710168462d8390c6",
+          "type": "github_repository_stars",
+          "count": 181739,
+          "observed_at": "2026-12-29T06:26:37.364443+00:00",
+          "signal_url": "https://github.com/f/prompts.chat"
+        }
+      ],
+      "source_policy": "multi_source",
+      "score": 89.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "ddbcd466901f6efabdbb5f7a",
+      "topic": "Prompt Chaining – Nextra",
+      "anchor_url": "https://www.promptingguide.ai/techniques/prompt_chaining",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "dair-ai"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "6d68406be317f97535424c9d",
+      "topic": "Prompting Techniques – Nextra",
+      "anchor_url": "https://www.promptingguide.ai/techniques",
+      "category": "prompts",
+      "resumed": false,
+      "status": "rejected",
+      "reason": "insufficient substantive source text"
+    },
+    {
+      "topic_id": "5dba66a2ced37926a2a2ec48",
+      "topic": "Publishing Git repos with a static site generator",
+      "anchor_url": "https://simonwillison.net/2026/Dec/27/git-repos-static/",
+      "category": "productivity",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "simonwillison.net"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "79534cd42e0210501c2ca3c4",
+      "topic": "Endings and Beginnings",
+      "anchor_url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+      "category": "productivity",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "simonwillison.net"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "a5e365b083adc3cf2cf0ddab",
+      "topic": "Comment: You Can't Force People to Fix Things: An Interview with Colin Percival",
+      "anchor_url": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
+      "category": "productivity",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "simonwillison.net"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "1825d09229ad8004ad1c1193",
+      "topic": "Paper page - Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
+      "anchor_url": "https://huggingface.co/papers/2612.39241",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "huggingface.co"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "fcd9b9cbed9b0fb44123da74",
+      "topic": "Paper page - Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule",
+      "anchor_url": "https://huggingface.co/papers/2612.34357",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "huggingface.co"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "ff6424c143aa4bc095c010f1",
+      "topic": "Paper page - One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+      "anchor_url": "https://huggingface.co/papers/2612.41456",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "huggingface.co"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "f33d2462aa1593bc2066aa93",
+      "topic": "Paper page - Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
+      "anchor_url": "https://huggingface.co/papers/2612.37610",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "huggingface.co"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "ae0e9148d8f8703427bbd930",
+      "topic": "GitHub - blader/humanizer: Agent skill that removes signs of AI-generated writing from text",
+      "anchor_url": "https://github.com/blader/humanizer",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:blader"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "486e448a5c4b7abe",
+          "type": "github_repository_stars",
+          "count": 85446,
+          "observed_at": "2026-12-29T06:27:04.528014+00:00",
+          "signal_url": "https://github.com/blader/humanizer"
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 89.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "62308a6a578d72c251929de9",
+      "topic": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+      "anchor_url": "https://github.com/microsoft/generative-ai-for-beginners",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:microsoft"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "0a41148a11d40ce6",
+          "type": "github_repository_stars",
+          "count": 126180,
+          "observed_at": "2026-12-29T06:26:40.428345+00:00",
+          "signal_url": "https://github.com/microsoft/generative-ai-for-beginners"
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 89.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "2d13333eca2dbe93a07c6300",
+      "topic": "GitHub - harry0703/MoneyPrinterTurbo: 利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow.",
+      "anchor_url": "https://github.com/harry0703/MoneyPrinterTurbo",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:harry0703"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "7e16bffae8ad9bdb",
+          "type": "github_repository_stars",
+          "count": 151190,
+          "observed_at": "2026-12-29T06:26:47.145413+00:00",
+          "signal_url": "https://github.com/harry0703/MoneyPrinterTurbo"
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 89.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "4aae1b6dfb5be489948e93d1",
+      "topic": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+      "anchor_url": "https://github.com/f/prompts.chat",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:f"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "710168462d8390c6",
+          "type": "github_repository_stars",
+          "count": 181739,
+          "observed_at": "2026-12-29T06:26:37.364443+00:00",
+          "signal_url": "https://github.com/f/prompts.chat"
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 89.0,
+      "status": "duplicate",
+      "reason": "near-identical candidate title"
+    },
+    {
+      "topic_id": "4eae987d02c252cc3f742116",
+      "topic": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+      "anchor_url": "https://github.com/JuliusBrussee/caveman",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:juliusbrussee"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "7c54fa4f1ed3ec23",
+          "type": "github_repository_stars",
+          "count": 129260,
+          "observed_at": "2026-12-29T06:26:53.466112+00:00",
+          "signal_url": "https://github.com/JuliusBrussee/caveman"
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 89.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "82e95bd249f27e9b1bed9900",
+      "topic": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+      "anchor_url": "https://github.com/activepieces/activepieces",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:activepieces"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "1b992a1e33483678",
+          "type": "github_repository_stars",
+          "count": 26363,
+          "observed_at": "2026-12-29T06:27:00.436836+00:00",
+          "signal_url": "https://github.com/activepieces/activepieces"
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 89.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "0113faf659a8a1e7b32f58f4",
+      "topic": "GitHub - microsoft/mcp-for-beginners: This open-source curriculum introduces the fundamentals of Model Context Protocol (MCP) through real-world, cross-language examples in .NET, Java, TypeScript, JavaScript, Rust and Py",
+      "anchor_url": "https://github.com/microsoft/mcp-for-beginners",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:microsoft"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "3132b8647f28b161",
+          "type": "github_repository_stars",
+          "count": 17956,
+          "observed_at": "2026-12-29T06:27:05.585461+00:00",
+          "signal_url": "https://github.com/microsoft/mcp-for-beginners"
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 89.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "2b868e2b0648526b93af5942",
+      "topic": "GitHub - labring/FastGPT: FastGPT is a knowledge-based platform built on the LLMs, offers a comprehensive suite of out-of-the-box capabilities such as data processing, RAG retrieval, and visual AI workflow orchestration,",
+      "anchor_url": "https://github.com/labring/FastGPT",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:labring"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "aacca95d6366ac72",
+          "type": "github_repository_stars",
+          "count": 30247,
+          "observed_at": "2026-12-29T06:26:54.372396+00:00",
+          "signal_url": "https://github.com/labring/FastGPT"
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 87.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "192cb8f1c72adcf770cb1329",
+      "topic": "GitHub - promptslab/Awesome-Prompt-Engineering: This repository contains a hand-curated resources for Prompt Engineering with a focus on Generative Pre-trained Transformer (GPT), ChatGPT, PaLM etc",
+      "anchor_url": "https://github.com/promptslab/Awesome-Prompt-Engineering",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:promptslab"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "project_primary_only",
+      "score": 74.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target"
+    },
+    {
+      "topic_id": "34bececfc0313a586ce492e6",
+      "topic": "GitHub - ai-boost/awesome-prompts: Curated prompts, frameworks and papers for LLMs and agents, with an engineering bias. Prompt engineering, context engineering, agent harnesses, red teaming.",
+      "anchor_url": "https://github.com/ai-boost/awesome-prompts",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:ai-boost"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "0ca83251bb26eaca94bae4c2",
+      "topic": "GitHub - pixelgood8656/devika: For developers who want a local AI coding agent, Devika runs on Windows and breaks natural language tasks into steps it plans, writes, and executes on your machine.",
+      "anchor_url": "https://github.com/pixelgood8656/devika",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:pixelgood8656"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "aed02780b0ce1945",
+          "type": "github_repository_stars",
+          "count": 486,
+          "observed_at": "2026-12-29T06:26:49.599085+00:00",
+          "signal_url": "https://github.com/pixelgood8656/devika"
+        }
+      ],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "d6c51939f8e1a82794d78eb9",
+      "topic": "GitHub - coolriversync/mirascope: Mirascope gives developers a Python toolkit for building LLM applications, with prompt templating and structured response parsing that work the same on Windows and Linux.",
+      "anchor_url": "https://github.com/coolriversync/mirascope",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:coolriversync"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "320acdc12c9ae867",
+          "type": "github_repository_stars",
+          "count": 479,
+          "observed_at": "2026-12-29T06:26:57.167679+00:00",
+          "signal_url": "https://github.com/coolriversync/mirascope"
+        }
+      ],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "41bb2871100c0a7fc45bb8bf",
+      "topic": "GitHub - marina-kaya2000/litserve: LitServe is a Python serving engine that wraps ML models in FastAPI and handles batching, streaming, and GPU workers behind one endpoint.",
+      "anchor_url": "https://github.com/marina-kaya2000/litserve",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:marina-kaya2000"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "1bc908dcaf22210a",
+          "type": "github_repository_stars",
+          "count": 472,
+          "observed_at": "2026-12-29T06:27:01.698494+00:00",
+          "signal_url": "https://github.com/marina-kaya2000/litserve"
+        }
+      ],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "891e0c1f976a1ec1b1a4617f",
+      "topic": "GitHub - boristsr/buncha.ai",
+      "anchor_url": "https://github.com/boristsr/buncha.ai",
+      "category": "prompts",
+      "resumed": false,
+      "status": "rejected",
+      "reason": "insufficient substantive source text"
+    },
+    {
+      "topic_id": "2902f008e152b4c4f5cc4e93",
+      "topic": "Workflows in the AI Era: Custom AI IDE Based on Herdr · S.D",
+      "anchor_url": "https://sidelch.pages.dev/custom-ai-ide-based-on-herdr",
+      "category": "prompts",
+      "resumed": false,
+      "status": "rejected",
+      "reason": "insufficient substantive source text"
+    },
+    {
+      "topic_id": "7e783d0fd3ff09711016fa26",
+      "topic": "Ask HN: Is 2027 end of software engineering?",
+      "anchor_url": "https://hn.algolia.com/api/v1/search",
+      "category": "prompts",
+      "resumed": false,
+      "status": "rejected",
+      "reason": "insufficient substantive source text"
+    },
+    {
+      "topic_id": "51a2e03be47a0c3cb0f90743",
+      "topic": "He warned the Navy without reading a single message. Nobody believed him",
+      "anchor_url": "https://hn.algolia.com/api/v1/search_by_date",
+      "category": "general",
+      "resumed": false,
+      "status": "rejected",
+      "reason": "insufficient substantive source text"
+    },
+    {
+      "topic_id": "5e935214f20ff2cadd6d89ec",
+      "topic": "The review surface for AI engineering · Chorus",
+      "anchor_url": "https://buildwithchorus.com/review",
+      "category": "general",
+      "resumed": false,
+      "status": "rejected",
+      "reason": "insufficient substantive source text"
+    }
+  ],
+  "stage_progress": [
+    {
+      "stage": "research_brief",
+      "status": "completed",
+      "input_bytes": 25365,
+      "attempts_before": 0,
+      "api_requests": 1,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "stage": "draft",
+      "status": "completed",
+      "input_bytes": 28093,
+      "attempts_before": 1,
+      "api_requests": 1,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "stage": "draft_review",
+      "status": "completed",
+      "input_bytes": 39096,
+      "attempts_before": 2,
+      "api_requests": 1,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "stage": "revision",
+      "status": "completed",
+      "input_bytes": 41630,
+      "attempts_before": 3,
+      "api_requests": 1,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "stage": "final_review",
+      "status": "completed",
+      "input_bytes": 39218,
+      "attempts_before": 4,
+      "api_requests": 2,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "repair_1",
+      "status": "completed",
+      "input_bytes": 42932,
+      "attempts_before": 6,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "final_review_after_repair_1",
+      "status": "completed",
+      "input_bytes": 38036,
+      "attempts_before": 7,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "research_brief",
+      "status": "completed",
+      "input_bytes": 28688,
+      "attempts_before": 8,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "research_repair",
+      "status": "completed",
+      "input_bytes": 33941,
+      "attempts_before": 9,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "draft",
+      "status": "completed",
+      "input_bytes": 34147,
+      "attempts_before": 10,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "draft_review",
+      "status": "completed",
+      "input_bytes": 43448,
+      "attempts_before": 11,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "revision",
+      "status": "completed",
+      "input_bytes": 46138,
+      "attempts_before": 12,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "final_review",
+      "status": "completed",
+      "input_bytes": 43191,
+      "attempts_before": 13,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "repair_1",
+      "status": "completed",
+      "input_bytes": 46015,
+      "attempts_before": 14,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "final_review_after_repair_1",
+      "status": "completed",
+      "input_bytes": 43206,
+      "attempts_before": 15,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "research_brief",
+      "status": "completed",
+      "input_bytes": 34347,
+      "attempts_before": 16,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "research_repair",
+      "status": "completed",
+      "input_bytes": 40287,
+      "attempts_before": 17,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "research_brief",
+      "status": "completed",
+      "input_bytes": 29387,
+      "attempts_before": 18,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "draft",
+      "status": "completed",
+      "input_bytes": 36511,
+      "attempts_before": 19,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "draft_review",
+      "status": "completed",
+      "input_bytes": 45254,
+      "attempts_before": 20,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "revision",
+      "status": "completed",
+      "input_bytes": 48087,
+      "attempts_before": 21,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "final_review",
+      "status": "completed",
+      "input_bytes": 45666,
+      "attempts_before": 22,
+      "api_requests": 1,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "stage": "repair_1",
+      "status": "completed",
+      "input_bytes": 48759,
+      "attempts_before": 23,
+      "api_requests": 1,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "stage": "final_review_after_repair_1",
+      "status": "completed",
+      "input_bytes": 45841,
+      "attempts_before": 24,
+      "api_requests": 1,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "stage": "research_brief",
+      "status": "completed",
+      "input_bytes": 24763,
+      "attempts_before": 25,
+      "api_requests": 1,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "stage": "draft",
+      "status": "completed",
+      "input_bytes": 30472,
+      "attempts_before": 26,
+      "api_requests": 1,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "stage": "draft_review",
+      "status": "completed",
+      "input_bytes": 40398,
+      "attempts_before": 27,
+      "api_requests": 2,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "revision",
+      "status": "completed",
+      "input_bytes": 42777,
+      "attempts_before": 29,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "final_review",
+      "status": "completed",
+      "input_bytes": 39724,
+      "attempts_before": 30,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "repair_1",
+      "status": "completed",
+      "input_bytes": 42731,
+      "attempts_before": 31,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "final_review_after_repair_1",
+      "status": "completed",
+      "input_bytes": 40142,
+      "attempts_before": 32,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "research_brief",
+      "status": "completed",
+      "input_bytes": 24923,
+      "attempts_before": 33,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "research_repair",
+      "status": "completed",
+      "input_bytes": 30443,
+      "attempts_before": 34,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "research_brief",
+      "status": "completed",
+      "input_bytes": 29113,
+      "attempts_before": 35,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "research_repair",
+      "status": "completed",
+      "input_bytes": 34626,
+      "attempts_before": 36,
+      "api_requests": 3,
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "stage": "draft",
+      "status": "completed",
+      "input_bytes": 36901,
+      "attempts_before": 39,
+      "api_requests": 1,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "stage": "draft_review",
+      "status": "completed",
+      "input_bytes": 48058,
+      "attempts_before": 40,
+      "api_requests": 1,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "stage": "revision",
+      "status": "completed",
+      "input_bytes": 50656,
+      "attempts_before": 41,
+      "api_requests": 1,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "stage": "final_review",
+      "status": "completed",
+      "input_bytes": 47762,
+      "attempts_before": 42,
+      "api_requests": 1,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "stage": "repair_1",
+      "status": "completed",
+      "input_bytes": 50841,
+      "attempts_before": 43,
+      "api_requests": 1,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "stage": "final_review_after_repair_1",
+      "status": "failed",
+      "input_bytes": 47777,
+      "attempts_before": 44,
+      "api_requests": 6
+    }
+  ],
+  "models_used": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.6-flash",
+    "gemini-3.8-flash",
+    "gemini-helium",
+    "gemini-4-hydrogen"
+  ],
+  "model_attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "input_bytes": 25365,
+      "max_output_tokens": 8000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.89
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "draft",
+      "input_bytes": 28093,
+      "max_output_tokens": 16000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 7.35
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "draft_review",
+      "input_bytes": 39096,
+      "max_output_tokens": 6000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.42
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "revision",
+      "input_bytes": 41630,
+      "max_output_tokens": 16000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.38
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "final_review",
+      "input_bytes": 39218,
+      "max_output_tokens": 6000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 1.15
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "final_review",
+      "input_bytes": 39218,
+      "max_output_tokens": 6000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.25
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "repair_1",
+      "input_bytes": 42932,
+      "max_output_tokens": 16000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 55.37
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "final_review_after_repair_1",
+      "input_bytes": 38036,
+      "max_output_tokens": 6000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.8
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "input_bytes": 28688,
+      "max_output_tokens": 8000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.55
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_repair",
+      "input_bytes": 33941,
+      "max_output_tokens": 8000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.5
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft",
+      "input_bytes": 34147,
+      "max_output_tokens": 16000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 8.29
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_review",
+      "input_bytes": 43448,
+      "max_output_tokens": 6000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.81
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "revision",
+      "input_bytes": 46138,
+      "max_output_tokens": 16000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.1
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "final_review",
+      "input_bytes": 43191,
+      "max_output_tokens": 6000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.57
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "repair_1",
+      "input_bytes": 46015,
+      "max_output_tokens": 16000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.05
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "final_review_after_repair_1",
+      "input_bytes": 43206,
+      "max_output_tokens": 6000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.56
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "input_bytes": 34347,
+      "max_output_tokens": 8000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.11
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_repair",
+      "input_bytes": 40287,
+      "max_output_tokens": 8000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.52
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "input_bytes": 29387,
+      "max_output_tokens": 8000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.45
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft",
+      "input_bytes": 36511,
+      "max_output_tokens": 16000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 6.61
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_review",
+      "input_bytes": 45254,
+      "max_output_tokens": 6000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 6.69
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "revision",
+      "input_bytes": 48087,
+      "max_output_tokens": 16000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.81
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "final_review",
+      "input_bytes": 45666,
+      "max_output_tokens": 6000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 6.02
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "repair_1",
+      "input_bytes": 48759,
+      "max_output_tokens": 16000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.93
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "final_review_after_repair_1",
+      "input_bytes": 45841,
+      "max_output_tokens": 6000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.07
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "input_bytes": 24763,
+      "max_output_tokens": 8000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 6.31
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "draft",
+      "input_bytes": 30472,
+      "max_output_tokens": 16000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 8.25
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "draft_review",
+      "input_bytes": 40398,
+      "max_output_tokens": 6000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 1.59
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_review",
+      "input_bytes": 40398,
+      "max_output_tokens": 6000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.67
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "revision",
+      "input_bytes": 42777,
+      "max_output_tokens": 16000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.68
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "final_review",
+      "input_bytes": 39724,
+      "max_output_tokens": 6000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.67
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "repair_1",
+      "input_bytes": 42731,
+      "max_output_tokens": 16000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.91
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "final_review_after_repair_1",
+      "input_bytes": 40142,
+      "max_output_tokens": 6000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.78
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "input_bytes": 24923,
+      "max_output_tokens": 8000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.41
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_repair",
+      "input_bytes": 30443,
+      "max_output_tokens": 8000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.76
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "input_bytes": 29113,
+      "max_output_tokens": 8000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.26
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_repair",
+      "input_bytes": 34626,
+      "max_output_tokens": 8000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 3.6
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "attempt": 1,
+      "stage": "research_repair",
+      "input_bytes": 34626,
+      "max_output_tokens": 8000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 5.61
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "attempt": 1,
+      "stage": "research_repair",
+      "input_bytes": 34626,
+      "max_output_tokens": 8000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 124.25
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "draft",
+      "input_bytes": 36901,
+      "max_output_tokens": 16000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 6.77
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "draft_review",
+      "input_bytes": 48058,
+      "max_output_tokens": 6000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.92
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "revision",
+      "input_bytes": 50656,
+      "max_output_tokens": 16000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 8.64
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "final_review",
+      "input_bytes": 47762,
+      "max_output_tokens": 6000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.17
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "repair_1",
+      "input_bytes": 50841,
+      "max_output_tokens": 16000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 6.69
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "final_review_after_repair_1",
+      "input_bytes": 47777,
+      "max_output_tokens": 6000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 1.77
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "final_review_after_repair_1",
+      "input_bytes": 47777,
+      "max_output_tokens": 6000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 40.36
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "attempt": 1,
+      "stage": "final_review_after_repair_1",
+      "input_bytes": 47777,
+      "max_output_tokens": 6000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 7.3
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "attempt": 1,
+      "stage": "final_review_after_repair_1",
+      "input_bytes": 47777,
+      "max_output_tokens": 6000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 4.95
+    },
+    {
+      "model": "gemini-helium",
+      "attempt": 1,
+      "stage": "final_review_after_repair_1",
+      "input_bytes": 47777,
+      "max_output_tokens": 6000,
+      "outcome": "HTTP_504",
+      "duration_seconds": 149.74
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "attempt": 1,
+      "stage": "final_review_after_repair_1",
+      "input_bytes": 47777,
+      "max_output_tokens": 6000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 0.79
+    }
+  ],
+  "model_skips": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3-flash-preview"
+  ],
+  "api_requests": 50,
+  "token_usage": 384738,
+  "cache_hits": 0,
+  "warnings": [
+    "vscode: FetchError: Robots policy unavailable or disallowed",
+    "ollama: FetchError: Robots policy unavailable or disallowed",
+    "canva: FetchError: HTTP 403",
+    "microsoft: FetchError: HTTP 404",
+    "deepmind article fetch skipped: FetchError",
+    "openai article fetch skipped: FetchError",
+    "deepmind article fetch skipped: FetchError",
+    "hn article fetch skipped: FetchError",
+    "gemini-3.5-flash-lite: bounded attempts exhausted; trying next configured model",
+    "gemini-3.5-flash-lite: bounded attempts exhausted; trying next configured model",
+    "gemini-3.1-flash-lite: bounded attempts exhausted; trying next configured model",
+    "gemini-3.6-flash: bounded attempts exhausted; trying next configured model",
+    "gemini-3.5-flash-lite: bounded attempts exhausted; trying next configured model",
+    "gemini-3.1-flash-lite: bounded attempts exhausted; trying next configured model",
+    "gemini-3.6-flash: bounded attempts exhausted; trying next configured model",
+    "gemini-3.8-flash: bounded attempts exhausted; trying next configured model",
+    "gemini-helium: bounded attempts exhausted; trying next configured model",
+    "gemini-4-hydrogen: bounded attempts exhausted; trying next configured model",
+    "No configured model returned a valid response; preserve editorial progress and retry after recovery"
+  ],
+  "errors": [],
+  "output_paths": [
+    "rejected/2026-12-29/ai-prompt-engineering/huong-dan-tu-host-prompts-chat",
+    "rejected/2026-12-29/cursor-changelog/voice-chat-cursor-agent-guide",
+    "rejected/2026-12-29/ai-prompt-engineering/xu-ly-phan-hoi-openai-api",
+    "rejected/2026-12-29/blader-humanizer/huong-dan-su-dung-humanizer-github"
+  ],
+  "ready_output_paths": [],
+  "rejected_output_paths": [
+    "rejected/2026-12-29/ai-prompt-engineering/huong-dan-tu-host-prompts-chat",
+    "rejected/2026-12-29/cursor-changelog/voice-chat-cursor-agent-guide",
+    "rejected/2026-12-29/ai-prompt-engineering/xu-ly-phan-hoi-openai-api",
+    "rejected/2026-12-29/blader-humanizer/huong-dan-su-dung-humanizer-github"
+  ],
+  "checkpoint_paths": [
+    "reports/checkpoints/52464288985-1/85038ca077a5704c9e607d08/research_brief.json",
+    "reports/checkpoints/52464288985-1/85038ca077a5704c9e607d08/draft.json",
+    "reports/checkpoints/52464288985-1/85038ca077a5704c9e607d08/revision.json",
+    "reports/checkpoints/52464288985-1/85038ca077a5704c9e607d08/repair_1.json",
+    "reports/checkpoints/52464288985-1/cd1c4d5df14ed88fd19b2f98/research_brief.json",
+    "reports/checkpoints/52464288985-1/cd1c4d5df14ed88fd19b2f98/research_repair.json",
+    "reports/checkpoints/52464288985-1/cd1c4d5df14ed88fd19b2f98/draft.json",
+    "reports/checkpoints/52464288985-1/cd1c4d5df14ed88fd19b2f98/revision.json",
+    "reports/checkpoints/52464288985-1/cd1c4d5df14ed88fd19b2f98/repair_1.json",
+    "reports/checkpoints/52464288985-1/5227deb63313a4b4545aa1e4/research_brief.json",
+    "reports/checkpoints/52464288985-1/5227deb63313a4b4545aa1e4/research_repair.json",
+    "reports/checkpoints/52464288985-1/8397c3dd900b833254e1432f/research_brief.json",
+    "reports/checkpoints/52464288985-1/8397c3dd900b833254e1432f/draft.json",
+    "reports/checkpoints/52464288985-1/8397c3dd900b833254e1432f/revision.json",
+    "reports/checkpoints/52464288985-1/8397c3dd900b833254e1432f/repair_1.json",
+    "reports/checkpoints/52464288985-1/ae0e9148d8f8703427bbd930/research_brief.json",
+    "reports/checkpoints/52464288985-1/ae0e9148d8f8703427bbd930/draft.json",
+    "reports/checkpoints/52464288985-1/ae0e9148d8f8703427bbd930/revision.json",
+    "reports/checkpoints/52464288985-1/ae0e9148d8f8703427bbd930/repair_1.json",
+    "reports/checkpoints/52464288985-1/62308a6a578d72c251929de9/research_brief.json",
+    "reports/checkpoints/52464288985-1/62308a6a578d72c251929de9/research_repair.json",
+    "reports/checkpoints/52464288985-1/2d13333eca2dbe93a07c6300/research_brief.json",
+    "reports/checkpoints/52464288985-1/2d13333eca2dbe93a07c6300/research_repair.json",
+    "reports/checkpoints/52464288985-1/2d13333eca2dbe93a07c6300/draft.json",
+    "reports/checkpoints/52464288985-1/2d13333eca2dbe93a07c6300/revision.json",
+    "reports/checkpoints/52464288985-1/2d13333eca2dbe93a07c6300/repair_1.json"
+  ],
+  "citation_normalizations": [],
+  "editorial_version": "2.4",
+  "model_skip_details": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "repair_1",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T06:29:29.046331+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "final_review_after_repair_1",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T06:29:29.046331+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "research_brief",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T06:29:29.046331+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "research_repair",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T06:29:29.046331+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "draft",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T06:29:29.046331+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "draft_review",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T06:29:29.046331+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "revision",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T06:29:29.046331+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "final_review",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T06:29:29.046331+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "repair_1",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T06:29:29.046331+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "final_review_after_repair_1",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T06:29:29.046331+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "research_brief",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T06:29:29.046331+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "research_repair",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T06:29:29.046331+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "research_brief",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T06:29:29.046331+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "draft",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T06:29:29.046331+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "draft_review",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T06:29:29.046331+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "revision",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T06:29:29.046331+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "revision",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T06:31:59.674108+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "final_review",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T06:31:59.674108+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "repair_1",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T06:31:59.674108+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "final_review_after_repair_1",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T06:31:59.674108+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "research_brief",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T06:31:59.674108+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "research_repair",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T06:31:59.674108+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "research_brief",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T06:31:59.674108+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "research_repair",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T06:31:59.674108+00:00"
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "stage": "final_review_after_repair_1",
+      "reason": "HTTP_404",
+      "until": "2026-12-30T06:07:41.764233+00:00"
+    }
+  ],
+  "evidence_collected": 45,
+  "evidence_publishers": 24,
+  "qualified_topics": 22,
+  "budget": {
+    "policy": "provider_per_model",
+    "pacific_day": "2026-12-28",
+    "aggregate_request_cap": null,
+    "per_run_request_cap": null,
+    "accounted_requests": 89,
+    "provider_daily_blocked": false,
+    "next_reset_local": "2026-12-29T15:00:00+07:00",
+    "next_reset_utc": "2026-12-29T08:00:00+00:00",
+    "usage_note": "Local observations since upgrade, not live AI Studio counters; failed attempts may also count at Google. Legacy aggregate reservations are audit only.",
+    "models": [
+      {
+        "model": "gemini-3.5-flash-lite",
+        "rpm": 15,
+        "tpm": 250000,
+        "rpd": 500,
+        "local_attempts": 19,
+        "local_responses": 15,
+        "remaining_rpd_upper_bound": 485,
+        "input_tokens_reported": 131406,
+        "total_tokens_reported": 151978,
+        "provider_daily_blocked": false,
+        "daily_skip_reason": null,
+        "cooldown_until": "2026-12-29T06:35:18.575770+00:00"
+      },
+      {
+        "model": "gemini-3.1-flash-lite",
+        "rpm": 15,
+        "tpm": 250000,
+        "rpd": 500,
+        "local_attempts": 33,
+        "local_responses": 30,
+        "remaining_rpd_upper_bound": 470,
+        "input_tokens_reported": 260295,
+        "total_tokens_reported": 297294,
+        "provider_daily_blocked": false,
+        "daily_skip_reason": null,
+        "cooldown_until": "2026-12-29T06:35:58.941986+00:00"
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "rpm": 5,
+        "tpm": 250000,
+        "rpd": 20,
+        "local_attempts": 5,
+        "local_responses": 2,
+        "remaining_rpd_upper_bound": 18,
+        "input_tokens_reported": 27682,
+        "total_tokens_reported": 34671,
+        "provider_daily_blocked": false,
+        "daily_skip_reason": null,
+        "cooldown_until": "2026-12-29T06:36:06.255768+00:00"
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "rpm": 5,
+        "tpm": 250000,
+        "rpd": 20,
+        "local_attempts": 3,
+        "local_responses": 1,
+        "remaining_rpd_upper_bound": 19,
+        "input_tokens_reported": 7509,
+        "total_tokens_reported": 10022,
+        "provider_daily_blocked": false,
+        "daily_skip_reason": null,
+        "cooldown_until": "2026-12-29T06:36:11.219110+00:00"
+      },
+      {
+        "model": "gemini-helium",
+        "rpm": 5,
+        "tpm": 250000,
+        "rpd": 20,
+        "local_attempts": 2,
+        "local_responses": 1,
+        "remaining_rpd_upper_bound": 19,
+        "input_tokens_reported": 11842,
+        "total_tokens_reported": 19842,
+        "provider_daily_blocked": false,
+        "daily_skip_reason": null,
+        "cooldown_until": "2026-12-29T06:38:40.969208+00:00"
+      },
+      {
+        "model": "gemini-4-hydrogen",
+        "rpm": 5,
+        "tpm": 250000,
+        "rpd": 20,
+        "local_attempts": 2,
+        "local_responses": 0,
+        "remaining_rpd_upper_bound": 20,
+        "input_tokens_reported": 0,
+        "total_tokens_reported": 0,
+        "provider_daily_blocked": false,
+        "daily_skip_reason": null,
+        "cooldown_until": "2026-12-29T06:38:41.770294+00:00"
+      },
+      {
+        "model": "gemini-3-flash-preview",
+        "rpm": 5,
+        "tpm": 250000,
+        "rpd": 20,
+        "local_attempts": 1,
+        "local_responses": 0,
+        "remaining_rpd_upper_bound": 20,
+        "input_tokens_reported": 0,
+        "total_tokens_reported": 0,
+        "provider_daily_blocked": false,
+        "daily_skip_reason": null,
+        "cooldown_until": "2026-12-30T06:07:41.764233+00:00"
+      }
+    ]
+  },
+  "pending_topics": 1,
+  "finished_at": "2026-12-29T06:36:41.783804+00:00",
+  "duration_seconds": 606.84
+}

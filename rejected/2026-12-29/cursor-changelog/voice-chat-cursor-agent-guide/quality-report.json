@@ -1,0 +1,362 @@
+{
+  "status": "rejected",
+  "topic_score": 89.0,
+  "quality_score": 93.0,
+  "review": {
+    "scores": {
+      "accuracy": 19,
+      "sources": 15,
+      "depth": 14,
+      "utility": 14,
+      "originality": 8,
+      "seo": 9,
+      "vietnamese": 9,
+      "formatting": 5
+    },
+    "supported": true,
+    "original": true,
+    "fake_experience": false,
+    "factual_issues": [],
+    "issues": [],
+    "improvements": [],
+    "criterion_notes": {
+      "accuracy": "Thông tin về tính năng Voice Chat được trích xuất chính xác từ tài liệu chính thức của Cursor.",
+      "sources": "Sử dụng nguồn từ Cursor Changelog và GitHub, đảm bảo tính xác thực của thông tin kỹ thuật.",
+      "depth": "Giải thích rõ ràng cơ chế hội thoại hai chiều và phân biệt với dictation truyền thống.",
+      "utility": "Cung cấp quy trình làm việc thực tế giúp lập trình viên áp dụng ngay vào công việc.",
+      "originality": "Tổng hợp được giá trị của Voice Chat trong bối cảnh tối ưu hóa luồng làm việc với AI.",
+      "seo": "Tiêu đề và nội dung trả lời đúng nhu cầu tìm kiếm của người dùng về công nghệ AI IDE.",
+      "vietnamese": "Ngôn ngữ tự nhiên, thuật ngữ chuyên ngành được sử dụng chuẩn xác.",
+      "formatting": "Cấu trúc bài viết sử dụng heading và các mục rõ ràng, dễ theo dõi."
+    },
+    "reader_value": {
+      "answer_complete": true,
+      "specific_analysis": true,
+      "actionable": true,
+      "coherent": true,
+      "natural_language": true,
+      "metadata_faithful": true
+    },
+    "blocking_issues": [],
+    "quality_score": 93.0,
+    "stage": "final_review_after_repair_1",
+    "deterministic_errors": [
+      "Article too short for useful editorial review"
+    ],
+    "gate_errors": [
+      "Article too short for useful editorial review"
+    ],
+    "word_count": 657,
+    "content_audit": {
+      "policy_version": "2.4",
+      "narrative_words": 431,
+      "section_narrative_words": [
+        86,
+        88,
+        53,
+        71
+      ],
+      "prompt_words": 59,
+      "repeated_long_sentence_count": 0,
+      "near_duplicate_paragraphs": 0,
+      "repeated_word_ratio": 0.0,
+      "generic_headings": [],
+      "potential_boilerplate_count": 0,
+      "keyword": "Voice Chat với các Agent trong Cursor",
+      "exact_keyword_occurrences": 1,
+      "errors": [],
+      "warnings": []
+    },
+    "editorial_version": "2.4",
+    "score_floors": {
+      "accuracy": 18,
+      "sources": 12,
+      "depth": 12,
+      "utility": 12,
+      "originality": 8,
+      "seo": 8,
+      "vietnamese": 8,
+      "formatting": 4
+    },
+    "gate_passed": false,
+    "source_policy": "multi_source",
+    "review_rounds": [
+      {
+        "scores": {
+          "accuracy": 18,
+          "sources": 15,
+          "depth": 14,
+          "utility": 14,
+          "originality": 8,
+          "seo": 9,
+          "vietnamese": 9,
+          "formatting": 5
+        },
+        "supported": true,
+        "original": true,
+        "fake_experience": false,
+        "factual_issues": [],
+        "issues": [
+          "The article is relatively short, which limits the depth of exploration into complex workflow scenarios beyond basic use cases.",
+          "Could provide more specific guidance on how to manage voice-to-text accuracy issues for technical terminology."
+        ],
+        "improvements": [
+          "Add a brief troubleshooting section for common issues like microphone permission errors or low-quality voice recognition.",
+          "Elaborate on how to effectively structure verbal commands to get the best responses from the AI agent."
+        ],
+        "criterion_notes": {
+          "accuracy": "Tất cả tuyên bố về tính năng Voice Chat và MCP đều tuân thủ chính xác nguồn tài liệu chính thức.",
+          "sources": "Sử dụng đầy đủ và chính xác các nguồn từ Cursor Changelog và GitHub, đạt yêu cầu trích dẫn.",
+          "depth": "Giải thích rõ ràng cơ chế hội thoại hai chiều và phân biệt với Dictation, đáp ứng tốt nhu cầu tìm hiểu.",
+          "utility": "Cung cấp quy trình làm việc thực tế và ví dụ minh họa rõ ràng giúp lập trình viên áp dụng được ngay.",
+          "originality": "Cách tổng hợp thông tin từ nguồn changelog và hệ sinh thái MCP tạo ra giá trị nội dung mới.",
+          "seo": "Tiêu đề và mô tả giải quyết đúng intent tìm kiếm, sử dụng từ khóa tự nhiên, phù hợp với người đọc.",
+          "vietnamese": "Ngôn ngữ mạch lạc, thuật ngữ chuyên ngành được sử dụng chuẩn xác trong ngữ cảnh lập trình.",
+          "formatting": "Markdown được trình bày khoa học, dễ đọc, phù hợp cho định dạng bài viết blog công nghệ."
+        },
+        "reader_value": {
+          "answer_complete": true,
+          "specific_analysis": true,
+          "actionable": true,
+          "coherent": true,
+          "natural_language": true,
+          "metadata_faithful": true
+        },
+        "blocking_issues": [],
+        "quality_score": 92.0,
+        "stage": "draft_review",
+        "deterministic_errors": [
+          "Article too short for useful editorial review"
+        ],
+        "gate_errors": [
+          "Article too short for useful editorial review"
+        ],
+        "word_count": 663,
+        "content_audit": {
+          "policy_version": "2.4",
+          "narrative_words": 437,
+          "section_narrative_words": [
+            86,
+            94,
+            53,
+            71
+          ],
+          "prompt_words": 59,
+          "repeated_long_sentence_count": 0,
+          "near_duplicate_paragraphs": 0,
+          "repeated_word_ratio": 0.0,
+          "generic_headings": [],
+          "potential_boilerplate_count": 0,
+          "keyword": "Voice Chat với các Agent trong Cursor",
+          "exact_keyword_occurrences": 1,
+          "errors": [],
+          "warnings": []
+        },
+        "editorial_version": "2.4",
+        "score_floors": {
+          "accuracy": 18,
+          "sources": 12,
+          "depth": 12,
+          "utility": 12,
+          "originality": 8,
+          "seo": 8,
+          "vietnamese": 8,
+          "formatting": 4
+        },
+        "gate_passed": false
+      },
+      {
+        "scores": {
+          "accuracy": 18,
+          "sources": 15,
+          "depth": 14,
+          "utility": 15,
+          "originality": 9,
+          "seo": 9,
+          "vietnamese": 9,
+          "formatting": 5
+        },
+        "supported": true,
+        "original": true,
+        "fake_experience": false,
+        "factual_issues": [],
+        "issues": [],
+        "improvements": [],
+        "criterion_notes": {
+          "accuracy": "Tất cả thông tin về Voice Chat và Privacy Mode đều khớp với nguồn chính thức Cursor Changelog.",
+          "sources": "Sử dụng nguồn từ Cursor và Activepieces để làm rõ cả tính năng và hệ sinh thái MCP.",
+          "depth": "Phân tích được cơ chế hội thoại hai chiều và phân biệt rõ ràng với Dictation.",
+          "utility": "Hướng dẫn các bước thực hiện cụ thể kèm theo ví dụ áp dụng thực tế.",
+          "originality": "Cách tiếp cận phân tích sự khác biệt về luồng tư duy là điểm đóng góp giá trị.",
+          "seo": "Tiêu đề và mô tả chứa từ khóa chính, đáp ứng đúng nhu cầu tìm kiếm của lập trình viên.",
+          "vietnamese": "Sử dụng ngôn ngữ tự nhiên, thuật ngữ chuyên môn chính xác và dễ hiểu.",
+          "formatting": "Markdown được trình bày rõ ràng với các section và workflow hợp lý."
+        },
+        "reader_value": {
+          "answer_complete": true,
+          "specific_analysis": true,
+          "actionable": true,
+          "coherent": true,
+          "natural_language": true,
+          "metadata_faithful": true
+        },
+        "blocking_issues": [],
+        "quality_score": 94.0,
+        "stage": "final_review",
+        "deterministic_errors": [
+          "Article too short for useful editorial review"
+        ],
+        "gate_errors": [
+          "Article too short for useful editorial review"
+        ],
+        "word_count": 657,
+        "content_audit": {
+          "policy_version": "2.4",
+          "narrative_words": 431,
+          "section_narrative_words": [
+            86,
+            88,
+            53,
+            71
+          ],
+          "prompt_words": 59,
+          "repeated_long_sentence_count": 0,
+          "near_duplicate_paragraphs": 0,
+          "repeated_word_ratio": 0.0,
+          "generic_headings": [],
+          "potential_boilerplate_count": 0,
+          "keyword": "Voice Chat với các Agent trong Cursor",
+          "exact_keyword_occurrences": 1,
+          "errors": [],
+          "warnings": []
+        },
+        "editorial_version": "2.4",
+        "score_floors": {
+          "accuracy": 18,
+          "sources": 12,
+          "depth": 12,
+          "utility": 12,
+          "originality": 8,
+          "seo": 8,
+          "vietnamese": 8,
+          "formatting": 4
+        },
+        "gate_passed": false
+      },
+      {
+        "scores": {
+          "accuracy": 19,
+          "sources": 15,
+          "depth": 14,
+          "utility": 14,
+          "originality": 8,
+          "seo": 9,
+          "vietnamese": 9,
+          "formatting": 5
+        },
+        "supported": true,
+        "original": true,
+        "fake_experience": false,
+        "factual_issues": [],
+        "issues": [],
+        "improvements": [],
+        "criterion_notes": {
+          "accuracy": "Thông tin về tính năng Voice Chat được trích xuất chính xác từ tài liệu chính thức của Cursor.",
+          "sources": "Sử dụng nguồn từ Cursor Changelog và GitHub, đảm bảo tính xác thực của thông tin kỹ thuật.",
+          "depth": "Giải thích rõ ràng cơ chế hội thoại hai chiều và phân biệt với dictation truyền thống.",
+          "utility": "Cung cấp quy trình làm việc thực tế giúp lập trình viên áp dụng ngay vào công việc.",
+          "originality": "Tổng hợp được giá trị của Voice Chat trong bối cảnh tối ưu hóa luồng làm việc với AI.",
+          "seo": "Tiêu đề và nội dung trả lời đúng nhu cầu tìm kiếm của người dùng về công nghệ AI IDE.",
+          "vietnamese": "Ngôn ngữ tự nhiên, thuật ngữ chuyên ngành được sử dụng chuẩn xác.",
+          "formatting": "Cấu trúc bài viết sử dụng heading và các mục rõ ràng, dễ theo dõi."
+        },
+        "reader_value": {
+          "answer_complete": true,
+          "specific_analysis": true,
+          "actionable": true,
+          "coherent": true,
+          "natural_language": true,
+          "metadata_faithful": true
+        },
+        "blocking_issues": [],
+        "quality_score": 93.0,
+        "stage": "final_review_after_repair_1",
+        "deterministic_errors": [
+          "Article too short for useful editorial review"
+        ],
+        "gate_errors": [
+          "Article too short for useful editorial review"
+        ],
+        "word_count": 657,
+        "content_audit": {
+          "policy_version": "2.4",
+          "narrative_words": 431,
+          "section_narrative_words": [
+            86,
+            88,
+            53,
+            71
+          ],
+          "prompt_words": 59,
+          "repeated_long_sentence_count": 0,
+          "near_duplicate_paragraphs": 0,
+          "repeated_word_ratio": 0.0,
+          "generic_headings": [],
+          "potential_boilerplate_count": 0,
+          "keyword": "Voice Chat với các Agent trong Cursor",
+          "exact_keyword_occurrences": 1,
+          "errors": [],
+          "warnings": []
+        },
+        "editorial_version": "2.4",
+        "score_floors": {
+          "accuracy": 18,
+          "sources": 12,
+          "depth": 12,
+          "utility": 12,
+          "originality": 8,
+          "seo": 8,
+          "vietnamese": 8,
+          "formatting": 4
+        },
+        "gate_passed": false
+      }
+    ],
+    "score_change": 1.0,
+    "required_threshold": 90,
+    "research_dossier": {
+      "source_count": 3,
+      "independent_publishers": [
+        "cursor.com",
+        "github:activepieces"
+      ],
+      "official_count": 2,
+      "observed_signals": [
+        {
+          "source_id": "1b992a1e33483678",
+          "type": "github_repository_stars",
+          "count": 26363,
+          "observed_at": "2026-12-29T06:27:00.436836+00:00",
+          "signal_url": "https://github.com/activepieces/activepieces"
+        }
+      ]
+    }
+  },
+  "errors": [
+    "Article too short for useful editorial review"
+  ],
+  "warnings": [],
+  "word_count": 657,
+  "human_reviewed": false,
+  "editorial_version": "2.4",
+  "reader_brief": {
+    "audience": "Các lập trình viên và người dùng IDE chuyên nghiệp đang tìm cách tối ưu hóa tương tác với AI trong quá trình phát triển phần mềm.",
+    "reader_outcome": "Độc giả nắm vững cách kích hoạt và ứng dụng Voice Chat để duy trì luồng tư duy trong quá trình code cùng AI.",
+    "must_answer": [
+      "Làm sao để bắt đầu cuộc hội thoại giọng nói với Agent?",
+      "Voice Chat khác gì với Dictation truyền thống?"
+    ],
+    "practical_scenario": "Lập trình viên đang refactor hàm, kích hoạt Voice Chat để hỏi Agent về thay đổi vừa thực hiện mà không cần rời mắt khỏi màn hình code.",
+    "verification_plan": "Độc giả kiểm tra bằng cách bấm nút waveform trong Agents Window, so sánh phản hồi giọng nói với nội dung chat văn bản để hiểu rõ sự khác biệt về thông tin."
+  }
+}

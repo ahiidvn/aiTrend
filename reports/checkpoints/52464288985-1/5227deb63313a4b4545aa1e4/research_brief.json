@@ -1,0 +1,184 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "research_brief",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "What if your data analytics agent can learn in between requests?",
+    "feature": "What if your data analytics agent can learn in between requests?",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "What if your data analytics agent can learn in between requests?",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "What if your data analytics agent can learn in between requests?",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "532c253ff7ffceac",
+      "710168462d8390c6",
+      "2b00a730b16c63bf"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 13,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "2.4",
+  "sources": [
+    {
+      "id": "532c253ff7ffceac",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+      "title": "What if your data analytics agent can learn in between requests?",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": false,
+      "reliability": 90,
+      "published": "2026-12-22T16:00:00+00:00",
+      "updated": "2026-12-22T16:00:00+00:00",
+      "accessed": "2026-12-29T06:26:52.314518+00:00",
+      "author": "Tobias Tschuemperlin",
+      "signal": 0,
+      "publisher": "github.com",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": ""
+    },
+    {
+      "id": "710168462d8390c6",
+      "url": "https://github.com/f/prompts.chat",
+      "title": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+      "source": "GitHub prompt engineering projects",
+      "source_id": "github_prompts",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2022-12-05T13:54:13+00:00",
+      "updated": "2026-12-29T03:11:00+00:00",
+      "accessed": "2026-12-29T06:26:37.364443+00:00",
+      "author": "",
+      "signal": 181739,
+      "publisher": "github:f",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/f/prompts.chat"
+    },
+    {
+      "id": "2b00a730b16c63bf",
+      "url": "https://huggingface.co/papers/2612.39241",
+      "title": "Paper page - Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
+      "source": "Hugging Face daily papers",
+      "source_id": "hf_papers",
+      "category": "emerging",
+      "official": false,
+      "reliability": 80,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-29T06:27:06.267974+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "huggingface.co",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": ""
+    }
+  ],
+  "validation_errors": [
+    "Research brief lacks independent source coverage"
+  ],
+  "data": {
+    "audience": "Lập trình viên và kỹ sư dữ liệu quan tâm đến việc cải thiện độ chính xác và hiệu quả cho các tác nhân AI (AI agents) trong công việc thực tế.",
+    "reader_problem": "Các AI agent thường gặp khó khăn với các lỗi lặp đi lặp lại hoặc thiếu ngữ cảnh liên tục khi truy vấn dữ liệu, gây lãng phí tài nguyên và thời gian xử lý.",
+    "distinct_angle": "Phân tích phương pháp 'học giữa các yêu cầu' thông qua các vòng lặp tự động hóa (learning loops) để tối ưu hóa context cho AI agent thay vì chỉ dựa vào prompt đơn lẻ.",
+    "findings": [
+      {
+        "statement": "Tự động hóa việc học giữa các yêu cầu có thể giúp AI agent cải thiện hành vi và giảm thiểu lỗi bằng cách tích lũy kiến thức từ lịch sử truy vấn.",
+        "evidence_ids": [
+          "532c253ff7ffceac"
+        ],
+        "excerpt": "This is a first step toward a self-improving analytics agent.",
+        "excerpt_source_id": "532c253ff7ffceac",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Các vòng lặp học tập cần tuân thủ nguyên tắc actionable, generalizable và non-obvious để tránh nhiễu thông tin cho agent.",
+        "evidence_ids": [
+          "532c253ff7ffceac"
+        ],
+        "excerpt": "every artifact must follow three core principles: Actionable: It should meaningfully improve Qubot's future behavior",
+        "excerpt_source_id": "532c253ff7ffceac",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Việc kết hợp kiểm tra dữ liệu trước khi thực thi tool call giúp agent dự đoán vi phạm chính sách và tự điều chỉnh hướng xử lý.",
+        "evidence_ids": [
+          "2b00a730b16c63bf"
+        ],
+        "excerpt": "SteerGen’s symbolic monitoring engine gives the model lookahead before it commits",
+        "excerpt_source_id": "2b00a730b16c63bf",
+        "certainty": "verified"
+      }
+    ],
+    "uncertainties": [
+      "Hiệu quả thực tế của việc áp dụng các vòng lặp học tập này bên ngoài môi trường dữ liệu quy mô lớn của GitHub.",
+      "Chi phí vận hành thực tế khi triển khai các hệ thống kiểm tra trung gian cho các ứng dụng quy mô vừa và nhỏ."
+    ],
+    "outline": [
+      "Vấn đề của các AI agent hiện nay: Lãng phí tài nguyên và lỗi lặp lại",
+      "Cơ chế tự cải thiện: Xây dựng vòng lặp học tập giữa các yêu cầu",
+      "Nguyên tắc cốt lõi: Lọc dữ liệu học tập tránh nhiễu",
+      "Kết hợp giám sát symbolic để tối ưu hóa thực thi tool call",
+      "Hướng dẫn tự kiểm tra và đánh giá tiềm năng cho dự án của bạn"
+    ],
+    "practical_examples": [
+      "Tự động trích xuất các truy vấn SQL thành công làm mẫu cho các yêu cầu tương lai.",
+      "Tự động tạo pull request để cập nhật hướng dẫn cho agent khi phát hiện lỗi hệ thống nhất quán."
+    ],
+    "editorial_risks": [
+      "Dễ gây hiểu lầm rằng bất kỳ AI agent nào cũng có thể tự học nếu không có cấu trúc vòng lặp rõ ràng.",
+      "Độc giả có thể nhầm lẫn giữa việc 'học giữa các yêu cầu' với khả năng tự học thực sự của các mô hình ngôn ngữ lớn (LLM)."
+    ],
+    "source_assessment": "Dữ liệu được tổng hợp từ bài viết kỹ thuật của GitHub về agent nội bộ (Qubot) và nghiên cứu khoa học về SteerGen (từ Hugging Face) cung cấp cái nhìn đa chiều về tự động hóa trong agentic workflows.",
+    "workflow_goal": "Thiết lập hệ thống phản hồi lỗi và cải thiện context cho AI agent.",
+    "workflow_plan": [
+      "Thiết lập nhật ký (session logs) ghi lại các lỗi và retries của agent.",
+      "Xây dựng bộ lọc để trích xuất các mẫu truy vấn có tính tái sử dụng cao.",
+      "Tạo vòng lặp định kỳ (nightly/weekly) để tổng hợp artifact và cập nhật ngữ cảnh cho agent."
+    ],
+    "trend_assessment": "Xu hướng dịch chuyển từ việc tinh chỉnh mô hình đơn thuần sang xây dựng hệ thống agent có khả năng tự giám sát và học hỏi từ luồng dữ liệu thời gian thực.",
+    "reader_outcome": "Độc giả hiểu cách thiết kế hệ thống vòng lặp để agent có thể học từ sai lầm, giúp tăng độ chính xác trong công việc phân tích dữ liệu hoặc các tác vụ lặp lại.",
+    "must_answer": [
+      "Làm thế nào để phân biệt giữa dữ liệu hữu ích và nhiễu khi cho agent học từ lịch sử?",
+      "Các điều kiện cần thiết để bắt đầu xây dựng một agent có khả năng tự cải thiện là gì?"
+    ],
+    "practical_scenario": "Một nhóm dữ liệu sử dụng AI để truy vấn kho dữ liệu. Thay vì để AI lặp lại lỗi cũ, họ thiết lập hệ thống ghi nhật ký tuần, lọc ra lỗi phổ biến và tạo prompt mới chứa hướng dẫn sửa lỗi (fix) cho lần chạy sau.",
+    "verification_plan": "Kiểm tra bằng cách đo lường tỷ lệ lỗi (error rate) của agent sau khi triển khai các vòng lặp so với trước đó; xác định xem các bản sửa lỗi (fix) có được agent áp dụng chính xác cho các truy vấn tương tự hay không.",
+    "excluded_claims": [
+      "Các tuyên bố về số lượt dùng hoặc mức độ viral không được xác minh.",
+      "Khả năng agent tự học hoàn toàn không cần can thiệp từ kiến trúc hệ thống."
+    ],
+    "seo_primary_keyword": "AI agent học hỏi giữa các yêu cầu",
+    "seo_secondary_keywords": [
+      "tối ưu hóa AI agent",
+      "vòng lặp học tập tự động",
+      "context layer AI",
+      "xử lý lỗi AI agent"
+    ],
+    "seo_search_intent": "Informational: Người dùng muốn hiểu cách cải thiện hiệu quả và độ tin cậy của AI agent thông qua các kỹ thuật học tập bổ sung."
+  }
+}

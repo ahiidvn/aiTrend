@@ -1,0 +1,116 @@
+{
+  "title": "Tối ưu văn phong tự nhiên với Humanizer: Hướng dẫn kỹ năng Agent",
+  "seo_title": "Hướng dẫn sử dụng Humanizer để loại bỏ giọng văn AI hiệu quả",
+  "description": "Tìm hiểu cách sử dụng Humanizer trên GitHub để chuyển đổi văn bản máy móc thành giọng văn tự nhiên, kiểm soát rủi ro nội dung và tùy chỉnh phong cách cá nhân.",
+  "slug": "huong-dan-su-dung-humanizer-github",
+  "category": "prompts",
+  "tags": [
+    "humanizer",
+    "agent skill",
+    "ai writing",
+    "prompt engineering"
+  ],
+  "summary": "Hướng dẫn thực hành kỹ năng agent Humanizer nhằm giảm bớt sự cứng nhắc của các văn bản tạo bởi AI thông qua đối chiếu với các mẫu viết chuẩn, đảm bảo tính cá nhân hóa và chính xác.",
+  "introduction": "Văn bản tạo ra từ các công cụ AI thường mang giọng điệu cứng nhắc, dễ nhận biết và thiếu sự tự nhiên. Kỹ năng agent Humanizer trên GitHub hỗ trợ người dùng viết lại các đoạn văn tiếng Anh sao cho giống với văn phong con người hơn. Bài viết này hướng dẫn quy trình vận hành công cụ và phương pháp kiểm soát nội dung đầu ra hiệu quả.",
+  "introduction_claims": [
+    {
+      "claim": "Humanizer là kỹ năng agent giúp viết lại các đoạn văn tiếng Anh mang âm hưởng AI thành giọng văn tự nhiên như con người",
+      "source_id": "486e448a5c4b7abe",
+      "excerpt": "An agent skill that rewrites AI-sounding English prose so it reads like you wrote it."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Cơ chế kiểm tra mẫu viết tự nhiên",
+      "markdown": "Humanizer vận hành bằng cách đối chiếu văn bản với 26 mẫu viết được đúc kết từ các tài liệu về dấu hiệu nhận biết văn bản AI trên Wikipedia. Các mẫu này được sắp xếp theo thứ tự ưu tiên; những dấu hiệu yếu hơn chỉ kích hoạt khi kết hợp cùng các yếu tố khác. Trước khi thực hiện thay đổi, công cụ sẽ đọc toàn bộ bản nháp để hiểu ngữ cảnh, từ đó cắt bỏ các phần rườm rà và điều chỉnh giọng điệu. Nếu một bản nháp đã đạt tiêu chuẩn, công cụ sẽ không can thiệp.",
+      "claims": [
+        {
+          "claim": "Humanizer kiểm tra 26 mẫu viết dựa trên tài liệu về các dấu hiệu viết bằng AI của Wikipedia",
+          "source_id": "486e448a5c4b7abe",
+          "excerpt": "Humanizer checks 26 writing patterns drawn from Wikipedia's Signs of AI writing and edits to real drafts."
+        },
+        {
+          "claim": "Công cụ này cắt bỏ các phần rườm rà và điều chỉnh giọng điệu phù hợp với người đọc",
+          "source_id": "486e448a5c4b7abe",
+          "excerpt": "Humanizer cuts filler and matches the tone to the person reading."
+        }
+      ]
+    },
+    {
+      "heading": "Đồng bộ hóa phong cách cá nhân",
+      "markdown": "Để văn bản phản ánh đúng sắc thái riêng, bạn có thể cung cấp mẫu viết cá nhân cho agent. Humanizer sử dụng các mẫu này chỉ để áp dụng cách diễn đạt, trong khi vẫn duy trì các sự kiện cốt lõi từ bản nháp gốc. Điều này đặc biệt hữu ích khi cần chuyển đổi các thông báo thương mại hoặc tài liệu kỹ thuật khô khan sang ngôn ngữ giao tiếp tự nhiên mà không làm thay đổi nội dung cần truyền tải.",
+      "claims": [
+        {
+          "claim": "Humanizer sử dụng mẫu văn bản của người dùng để điều chỉnh phong cách nhưng vẫn giữ nguyên sự kiện từ bản nháp",
+          "source_id": "486e448a5c4b7abe",
+          "excerpt": "Humanizer uses the sample for style only and takes the facts from your draft."
+        }
+      ]
+    },
+    {
+      "heading": "Kiểm soát rủi ro thông tin phát sinh",
+      "markdown": "Một lưu ý quan trọng là Humanizer có khả năng tự bổ sung các chi tiết cụ thể không tồn tại trong bản nháp ban đầu. Do đó, quy trình rà soát lại văn bản trước khi xuất bản là bắt buộc. Nếu yêu cầu tính chính xác tuyệt đối, người dùng có thể chỉ định agent sử dụng nghiêm ngặt các sự kiện đã cung cấp từ bản nháp ban đầu.",
+      "claims": [
+        {
+          "claim": "Humanizer có thể thêm các thông tin chi tiết cụ thể không có sẵn trong bản nháp ban đầu",
+          "source_id": "486e448a5c4b7abe",
+          "excerpt": "Humanizer can add specific facts that weren't in your draft, so check new details before you publish."
+        }
+      ]
+    },
+    {
+      "heading": "Xử lý văn bản với tệp tin và yêu cầu cụ thể",
+      "markdown": "Khi làm việc trên các tệp tin, Humanizer có khả năng xử lý văn bản mà vẫn giữ nguyên cấu trúc mã nguồn, siêu dữ liệu hoặc các liên kết. Người dùng cũng có thể linh hoạt yêu cầu agent thực hiện các tác vụ cụ thể như: chỉ lấy phần văn bản đã viết lại, yêu cầu giải thích ngắn gọn về các thay đổi, hoặc chỉ đánh giá bản nháp có mang dấu hiệu AI hay không.",
+      "claims": [
+        {
+          "claim": "Người dùng có thể yêu cầu chỉ lấy kết quả viết lại hoặc xem các điểm chỉnh sửa",
+          "source_id": "486e448a5c4b7abe",
+          "excerpt": "The rewrite and a short explanation Humanize this and show the edits."
+        }
+      ]
+    }
+  ],
+  "conclusion": "Việc sử dụng kỹ năng Humanizer giúp giảm bớt sự cứng nhắc của các văn bản tạo bởi AI thông qua việc đối chiếu với các mẫu viết tiêu chuẩn. Tuy nhiên, người dùng cần thực hiện bước kiểm tra các chi tiết mới phát sinh và đối chiếu sự kiện trước khi công bố để đảm bảo chất lượng nội dung cuối cùng.",
+  "conclusion_claims": [
+    {
+      "claim": "Cần kiểm tra các chi tiết mới phát sinh trước khi xuất bản nội dung đã chỉnh sửa",
+      "source_id": "486e448a5c4b7abe",
+      "excerpt": "Humanizer can add specific facts that weren't in your draft, so check new details before you publish."
+    }
+  ],
+  "limitations": [
+    "Công cụ hiện tại chủ yếu tập trung xử lý văn bản tiếng Anh.",
+    "Chưa có đối chiếu độc lập từ các nguồn ngoài tài liệu của dự án.",
+    "Khả năng phát sinh thêm thông tin mới đòi hỏi sự kiểm soát và rà soát chặt chẽ từ người dùng."
+  ],
+  "editorial_notes": [
+    "Bài viết tập trung vào việc hướng dẫn quy trình dựa trên tài liệu chính thức từ repository.",
+    "Cần nhấn mạnh cho độc giả về việc kiểm tra các chi tiết ngoài ý muốn sau khi AI xử lý."
+  ],
+  "workflow_steps": [
+    {
+      "title": "Cài đặt kỹ năng Humanizer",
+      "input": "Môi trường dòng lệnh hỗ trợ Skills CLI",
+      "prompt": "npx skills add blader/humanizer",
+      "expected_output": "Kỹ năng Humanizer được tích hợp thành công vào agent của bạn.",
+      "validation": "Xác nhận kỹ năng đã xuất hiện trong danh sách agent skills khả dụng.",
+      "handoff": "Tiếp tục bằng cách cung cấp văn bản cần xử lý cho agent."
+    },
+    {
+      "title": "Yêu cầu chỉnh sửa văn bản",
+      "input": "Bản nháp cần loại bỏ giọng văn AI",
+      "prompt": "Humanize this and show the edits. [Chèn nội dung bản nháp vào đây]",
+      "expected_output": "Văn bản được viết lại kèm giải thích các điểm đã thay đổi.",
+      "validation": "So sánh các từ ngữ rườm rà trong bản gốc với bản đã chỉnh sửa để đánh giá hiệu quả.",
+      "handoff": "Đồng bộ phong cách cá nhân nếu cần."
+    },
+    {
+      "title": "Đồng bộ phong cách và đối chiếu sự kiện",
+      "input": "Mẫu văn bản của người dùng và bản nháp gốc",
+      "prompt": "Humanize this in my voice. Writing sample: [Chèn mẫu văn bản của bạn] Draft: [Chèn bản nháp gốc]",
+      "expected_output": "Văn bản hoàn thiện với giọng văn tự nhiên dựa trên phong cách cá nhân.",
+      "validation": "Kiểm tra kỹ các thông tin/chi tiết mới phát sinh so với bản gốc để tránh sai lệch dữ liệu trước khi xuất bản.",
+      "handoff": "Hoàn tất quy trình xử lý nội dung."
+    }
+  ]
+}
