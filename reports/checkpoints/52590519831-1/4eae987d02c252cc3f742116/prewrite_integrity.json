@@ -1,0 +1,105 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "prewrite_integrity",
+  "topic": {
+    "product": "juliusbrussee/caveman",
+    "event": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "feature": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub prompt engineering projects"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "7c54fa4f1ed3ec23"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 12,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.0.1",
+  "sources": [
+    {
+      "id": "7c54fa4f1ed3ec23",
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "title": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+      "source": "GitHub prompt engineering projects",
+      "source_id": "github_prompts",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2026-04-04T10:03:00+00:00",
+      "updated": "2026-12-29T18:46:14+00:00",
+      "accessed": "2026-12-29T18:55:25.835727+00:00",
+      "author": "",
+      "signal": 129424,
+      "publisher": "github:juliusbrussee",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/JuliusBrussee/caveman",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2026-12-28T16:39:55+00:00",
+        "comments": 0,
+        "star_change": 24,
+        "observation_hours": 3.36
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "thesis": "Công cụ Caveman hoạt động như một proxy cục bộ để tối ưu hóa lưu lượng token giữa lập trình viên và các AI coding agent, bằng cách lược bỏ các chi tiết thừa thãi mà không làm thay đổi logic code cốt lõi.",
+    "reader_decision": "Người dùng cần đánh giá xem liệu chi phí tiết kiệm được từ việc giảm token có xứng đáng với sự thay đổi trong phong cách phản hồi của agent hay không, đồng thời cần kiểm tra tính toàn vẹn của code trong các dự án phức tạp.",
+    "counterargument": "Việc nén quá đà (như các thiết lập /megacave) có thể gây mất ngữ cảnh cho các tác vụ lập trình phức tạp, dẫn đến kết quả phản hồi không đầy đủ hoặc thiếu dữ liệu tham chiếu cần thiết.",
+    "tradeoff": "Sự đánh đổi nằm ở việc giảm thiểu đáng kể chi phí vận hành và tốc độ phản hồi so với nguy cơ mất đi các chi tiết bổ sung trong lời giải thích hoặc logs kỹ thuật nếu bộ lọc không được cấu hình phù hợp.",
+    "original_contribution": "Đề xuất một quy trình kiểm thử nghiệm thu: trước khi áp dụng đại trà, người dùng nên chạy thử một tác vụ yêu cầu debug cụ thể, so sánh kết quả code đầu ra với phiên bản không dùng Caveman để đảm bảo logic vẫn chính xác tuyệt đối.",
+    "verification_method": "Sử dụng các công cụ đếm token (như tiktoken) để so sánh số lượng token trong các phiên làm việc CLI trước và sau khi kích hoạt các skill của Caveman, đồng thời kiểm chứng bằng các bài kiểm tra tự động (unit tests) của dự án.",
+    "finding_assessments": [
+      {
+        "finding_index": 0,
+        "verdict": "supported",
+        "safe_statement": "Caveman hỗ trợ giảm đáng kể lượng token đầu ra cho các tác vụ coding và vận hành, với báo cáo thử nghiệm từ dự án ghi nhận mức giảm lên tới 63.6% trong một số kịch bản.",
+        "boundary": "Kết quả này dựa trên đo lường nội bộ của tác giả dự án.",
+        "rationale": "Nguồn cung cấp số liệu cụ thể về khả năng giảm token trong các tác vụ kiểm thử tại Elasticsearch Labs."
+      },
+      {
+        "finding_index": 1,
+        "verdict": "supported",
+        "safe_statement": "Caveman vận hành như một lớp proxy cục bộ, tương thích với nhiều CLI coding agent phổ biến như Claude Code và Gemini CLI.",
+        "boundary": "Yêu cầu môi trường terminal và Node.js 22.13 trở lên.",
+        "rationale": "Tài liệu dự án liệt kê rõ ràng khả năng tích hợp và danh sách hơn 30 công cụ hỗ trợ."
+      },
+      {
+        "finding_index": 2,
+        "verdict": "supported",
+        "safe_statement": "Hiệu quả cắt giảm token có thể điều chỉnh thông qua các cấp độ (skill) khác nhau như /caveman, /ultracave hoặc /megacave.",
+        "boundary": "Mỗi cấp độ cung cấp mức độ súc tích khác nhau cho cùng một nội dung.",
+        "rationale": "Nguồn cung cấp ví dụ cụ thể về số lượng token cho cùng một câu trả lời ở các mức độ skill khác nhau."
+      }
+    ],
+    "excluded_claims": [
+      "Các khẳng định về vị trí số 1 trên Hacker News hoặc GitHub Trending không phải là bằng chứng khẳng định chất lượng kỹ thuật của sản phẩm.",
+      "Không trích dẫn các ý kiến chủ quan từ bên thứ ba như bằng chứng xác nhận tính năng.",
+      "Không khẳng định công cụ hoạt động hoàn hảo trên các nền tảng ngoài terminal như web hoặc ứng dụng di động nếu chưa có kiểm thử end-to-end."
+    ]
+  }
+}
