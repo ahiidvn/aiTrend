@@ -1,0 +1,205 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "deepen_resumed",
+  "topic": {
+    "product": "Cursor Changelog",
+    "event": "Voice Chat with Agents · Cursor",
+    "feature": "Voice Chat with Agents · Cursor",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Voice Chat with Agents · Cursor",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Voice Chat with Agents · Cursor",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Cursor Changelog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "c4d4ae025fb20115",
+      "1b992a1e33483678",
+      "4ed38cca6d136197"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 13,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "2.7",
+  "sources": [
+    {
+      "id": "c4d4ae025fb20115",
+      "url": "https://cursor.com/changelog/voice-chat",
+      "title": "Voice Chat with Agents · Cursor",
+      "source": "Cursor Changelog",
+      "source_id": "cursor",
+      "category": "coding",
+      "official": true,
+      "reliability": 95,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-29T08:05:31.304096+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "cursor.com",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": ""
+    },
+    {
+      "id": "1b992a1e33483678",
+      "url": "https://github.com/activepieces/activepieces",
+      "title": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+      "source": "GitHub AI workflow projects",
+      "source_id": "github_workflows",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2022-12-03T02:52:46+00:00",
+      "updated": "2026-12-29T03:03:03+00:00",
+      "accessed": "2026-12-29T08:05:39.146276+00:00",
+      "author": "",
+      "signal": 26363,
+      "publisher": "github:activepieces",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/activepieces/activepieces"
+    },
+    {
+      "id": "4ed38cca6d136197",
+      "url": "https://cursor.com/changelog/multiplayer-slack",
+      "title": "Multiplayer Agents Everywhere you Work · Cursor",
+      "source": "Cursor Changelog",
+      "source_id": "cursor",
+      "category": "coding",
+      "official": true,
+      "reliability": 95,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-29T08:05:20.251232+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "cursor.com",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": ""
+    }
+  ],
+  "validation_errors": [
+    "AI prompt lacks reusable specification and quality controls",
+    "Workflow step lacks concrete input, output, validation or handoff"
+  ],
+  "data": {
+    "replacements": [
+      {
+        "index": 1,
+        "section": {
+          "heading": "Cơ chế hội thoại hai chiều",
+          "markdown": "Voice Chat trong Cursor không phải là công cụ chuyển đổi giọng nói thành văn bản thông thường, mà là một cuộc hội thoại hai chiều (two-way conversation) thực thụ. Cơ chế này được kích hoạt thông qua nút waveform ngay tại vị trí thường dùng cho khung chat, thay thế hoàn toàn nhu cầu nhập liệu bằng bàn phím trong các tình huống cần tương tác nhanh. Khi bắt đầu cuộc gọi, Agent không chỉ tiếp nhận yêu cầu mà còn có khả năng phản hồi trực tiếp bằng lời nói (speaks for itself). Điều này giúp lập trình viên duy trì luồng tư duy mà không cần chuyển hướng chú ý sang màn hình để kiểm tra văn bản phản hồi.\n\nĐiểm quan trọng trong cơ chế này là sự liên tục. Trong khi Agent đang thực hiện các tác vụ lập trình phức tạp, bạn có thể giữ kết nối hội thoại để truy vấn tiến độ, yêu cầu giải thích thay đổi trong file diff hoặc điều hướng tác vụ mà không cần dừng Agent lại. Thay vì chờ đợi đoạn văn bản dài xuất hiện trên màn hình, Agent sẽ đưa ra các ghi chú tiến độ ngắn gọn ngay lập tức. Đây là cách thức giúp biến Agent trở thành một cộng sự thực sự, đóng vai trò giám sát viên âm thanh giúp bạn nắm bắt tình hình dự án một cách chủ động trong khi vẫn tập trung xử lý code.",
+          "claims": [
+            {
+              "claim": "Voice Chat là cuộc hội thoại hai chiều cho phép Agent phản hồi bằng giọng nói.",
+              "source_id": "c4d4ae025fb20115",
+              "excerpt": "Voice chat is a two-way conversation where the agent answers out loud."
+            },
+            {
+              "claim": "Người dùng có thể duy trì hội thoại bằng giọng nói ngay trong khi Agent đang thực thi các tác vụ lập trình.",
+              "source_id": "c4d4ae025fb20115",
+              "excerpt": "While that agent runs, you can keep the conversation going."
+            }
+          ]
+        }
+      },
+      {
+        "index": 2,
+        "section": {
+          "heading": "Phân biệt Voice Chat và Dictation trong quy trình làm việc",
+          "markdown": "Việc hiểu rõ ranh giới giữa Voice Chat và Dictation là cần thiết để tránh nhầm lẫn trong quá trình làm việc. Dictation (trước đây gọi là Voice Mode) thực hiện chức năng chuyển đổi lời nói thành văn bản trong khung chat. Khi sử dụng Dictation, mọi điều bạn nói được ghi lại thành các dòng lệnh văn bản, yêu cầu Agent xử lý sau đó, tạo thành một quy trình nhập liệu gián đoạn. Bạn buộc phải kiểm tra lại nội dung trên màn hình để đảm bảo thông tin đã được ghi nhận chính xác trước khi Agent bắt đầu chạy tác vụ.\n\nTrái lại, Voice Chat bỏ qua bước chuyển đổi trung gian này bằng cách cung cấp kênh giao tiếp âm thanh trực tiếp. Agent phản hồi lại bằng giọng nói, giúp việc cập nhật trạng thái trở nên nhanh chóng và ít đòi hỏi sự chú ý thị giác hơn. Việc chọn lựa giữa hai phương thức này tùy thuộc vào mục tiêu công việc: Nếu bạn cần soạn thảo các cấu trúc câu lệnh phức tạp, Dictation vẫn là lựa chọn an toàn. Nếu bạn cần giám sát tiến độ hoặc trao đổi nhanh, Voice Chat sẽ tối ưu hơn hẳn nhờ khả năng hội thoại thời gian thực, giúp giảm bớt số lần phải rời mắt khỏi không gian làm việc chính.",
+          "claims": [
+            {
+              "claim": "Voice Chat là hội thoại hai chiều phản hồi bằng giọng nói, khác với Dictation vốn chỉ chuyển lời nói thành văn bản.",
+              "source_id": "c4d4ae025fb20115",
+              "excerpt": "Voice chat is a two-way conversation where the agent answers out loud."
+            },
+            {
+              "claim": "Dictation vẫn chuyển đổi lời nói của bạn thành văn bản trong khung chat.",
+              "source_id": "c4d4ae025fb20115",
+              "excerpt": "Dictation still turns your speech into text in the chat input"
+            }
+          ]
+        }
+      },
+      {
+        "index": 3,
+        "section": {
+          "heading": "Thiết lập bảo mật với Privacy Mode",
+          "markdown": "Đối với các lập trình viên làm việc trên mã nguồn nhạy cảm hoặc độc quyền, Privacy Mode là một thiết lập không thể bỏ qua khi sử dụng Voice Chat. Khi tính năng này được kích hoạt, hệ thống sẽ vận hành với chính sách không lưu trữ dữ liệu (zero data retention), đảm bảo các trao đổi thoại và nội dung dữ liệu được xử lý trong môi trường an toàn, không để lại vết dấu trên hệ thống máy chủ của công nghệ nhận diện giọng nói.\n\nBạn cần cân nhắc chính sách dữ liệu của tổ chức trước khi quyết định bật hoặc tắt chế độ này. Việc bật Privacy Mode đồng nghĩa với việc bạn từ bỏ khả năng truy xuất lịch sử các phiên gọi thoại sau đó để đảm bảo quyền kiểm soát thông tin ở mức cao nhất. Đây là phương pháp hiệu quả nhất để tuân thủ các quy trình quản lý dữ liệu chặt chẽ mà không làm gián đoạn trải nghiệm giao tiếp bằng giọng nói. Nếu dự án của bạn yêu cầu lưu nhật ký chat cho mục đích kiểm soát phiên bản hoặc quản lý tri thức, hãy đánh giá lại liệu Privacy Mode có phù hợp với ngưỡng an toàn được thiết lập hay không.",
+          "claims": [
+            {
+              "claim": "Privacy Mode cho phép vận hành Voice Chat với chính sách không lưu trữ dữ liệu.",
+              "source_id": "c4d4ae025fb20115",
+              "excerpt": "With Privacy Mode on, voice chat runs with zero data retention."
+            }
+          ]
+        }
+      },
+      {
+        "index": 4,
+        "section": {
+          "heading": "Mở rộng khả năng của Agent với hệ sinh thái MCP",
+          "markdown": "Khả năng của các Agent không chỉ giới hạn trong việc viết code nhờ sự hỗ trợ của giao thức Model Context Protocol (MCP). Đây là một hệ sinh thái cho phép tích hợp hàng trăm dịch vụ tự động hóa bên ngoài vào Cursor. Với hơn 280 MCP server hiện có, Agent có thể mở rộng tầm nhìn của mình để tương tác trực tiếp với các tài nguyên, API hoặc quy trình dữ liệu của dự án mà không cần phải lập trình lại hệ thống từ đầu.\n\nKhi kết hợp hệ sinh thái này với Voice Chat, bạn có thể thực hiện các yêu cầu điều khiển các công cụ hỗ trợ thông qua giọng nói. Ví dụ, thay vì cấu hình thủ công, bạn có thể trực tiếp hỏi Agent về trạng thái của các quy trình đang kết nối với các công cụ này. Tuy nhiên, lập trình viên cần lưu ý rằng mỗi Agent cần được cấu hình MCP phù hợp để đảm bảo tính nhất quán. Việc quản lý sự kết hợp này yêu cầu bạn hiểu rõ các giới hạn về bảo mật khi cho phép Agent tương tác với các nguồn bên thứ ba, từ đó thiết lập ngưỡng sử dụng giọng nói một cách hiệu quả và an toàn nhất cho quy trình làm việc hàng ngày.",
+          "claims": [
+            {
+              "claim": "Hệ sinh thái MCP hỗ trợ tích hợp mở rộng các công cụ tự động hóa vào Cursor để nâng cao năng lực cho Agent.",
+              "source_id": "1b992a1e33483678",
+              "excerpt": "All our pieces (280+) are available as MCP that you can use with LLMs on Claude Desktop, Cursor or Windsurf."
+            }
+          ]
+        }
+      }
+    ],
+    "additional_sections": [],
+    "workflow_steps": [
+      {
+        "kind": "ai_prompt",
+        "title": "Thiết lập phiên hội thoại giọng nói",
+        "input": "[INPUT: agent_idle_status]",
+        "prompt": "[CONTEXT]\nBạn là một lập trình viên đang chuẩn bị môi trường làm việc với Voice Chat. Mục tiêu là bắt đầu hội thoại an toàn khi Agent sẵn sàng.\n\n[INPUT]\n[INPUT: agent_idle_status] xác nhận Agent nhàn rỗi, không có tác vụ nào đang chạy.\n\n[TASK]\nHướng dẫn người dùng xác định vị trí nút waveform để thay thế nút Send, phân biệt với nút microphone của Dictation, và quy trình bấm để kích hoạt giọng nói.\n\n[CONSTRAINTS]\nKhông được giả định lệnh bổ sung. Chỉ mô tả thao tác khởi tạo chính thức từ tài liệu, không vượt quá giới hạn thiết bị.\n\n[OUTPUT]\nBản danh sách các bước xác nhận giao diện và thao tác bấm waveform để kết nối thoại.\n\n[QUALITY CHECK]\nĐảm bảo phân biệt rõ vị trí và chức năng giữa waveform (Voice Chat) và microphone (Dictation), xác nhận trạng thái idle trước khi kích hoạt.",
+        "expected_output": "Xác nhận trạng thái sẵn sàng lắng nghe của Agent thông qua phản hồi âm thanh hoặc chỉ báo trên giao diện.",
+        "validation": "Kiểm tra biểu tượng waveform trong Agents Window đã chuyển trạng thái sang nghe và đảm bảo khung chat văn bản không còn chiếm quyền ưu tiên nhập liệu.",
+        "handoff": "Tiến hành gửi yêu cầu lập trình bằng giọng nói qua kênh kết nối vừa thiết lập."
+      },
+      {
+        "kind": "ai_prompt",
+        "title": "Giám sát tiến độ bằng Voice-First",
+        "input": "[INPUT: active_coding_task]",
+        "prompt": "[CONTEXT]\nBạn đang vận hành Voice-First Monitoring để giám sát Agent thực hiện các thay đổi code phức tạp mà không bị gián đoạn.\n\n[INPUT]\n[INPUT: active_coding_task] xác định Agent đang xử lý refactoring code trong file hiện hành.\n\n[TASK]\nSoạn thảo câu lệnh Voice Chat yêu cầu Agent tóm tắt ngắn gọn những thay đổi vừa thực hiện trong file diff và cập nhật trạng thái làm việc hiện tại mà không dừng task.\n\n[CONSTRAINTS]\nYêu cầu phản hồi giọng nói ngắn gọn. Không làm ảnh hưởng đến luồng công việc đang thực thi của Agent.\n\n[OUTPUT]\nĐịnh dạng tóm tắt trạng thái ngắn gọn bằng lời nói, dưới 30 từ, tập trung vào kết quả thay đổi trong code.\n\n[QUALITY CHECK]\nKiểm tra xem phản hồi có giữ được tính tóm tắt và tập trung vào tiến độ thay vì chi tiết văn bản dài hay không.",
+        "expected_output": "Agent đưa ra cập nhật giọng nói nhanh gọn về các thay đổi vừa xử lý.",
+        "validation": "Người dùng lắng nghe và xác nhận thông tin nhận được tương ứng với logic thay đổi trong code, không gây xao nhãng.",
+        "handoff": "Đánh giá thông tin từ Agent để quyết định tiếp tục hội thoại hoặc thực hiện hiệu chỉnh code."
+      },
+      {
+        "kind": "ai_prompt",
+        "title": "Nghiệm thu kết quả lập trình",
+        "input": "[INPUT: agent_voice_summary]",
+        "prompt": "[CONTEXT]\nAgent đã thông báo hoàn tất nhiệm vụ qua giọng nói. Bước này cần xác nhận kết quả công việc để đóng phiên làm việc an toàn.\n\n[INPUT]\n[INPUT: agent_voice_summary] là nội dung tóm tắt bằng giọng nói từ Agent sau khi hoàn tất tác vụ.\n\n[TASK]\nThiết lập các tiêu chí đối chiếu giữa thông tin phản hồi giọng nói với mã nguồn hiển thị trong Diff view. Đưa ra hướng xử lý khi có sai lệch logic.\n\n[CONSTRAINTS]\nTuyệt đối không bỏ qua bước kiểm tra mã nguồn (diff view). Ghi lại lỗi nếu có sự khác biệt giữa lời nói của Agent và thực tế.\n\n[OUTPUT]\nBản danh sách tiêu chí kiểm tra: logic, cú pháp, ràng buộc; kèm lệnh kết thúc phiên.\n\n[QUALITY CHECK]\nNếu phát hiện sai lệch so với tóm tắt thoại, trả về trạng thái NEEDS_REVISION.",
+        "expected_output": "Sự đồng nhất được xác nhận giữa phản hồi giọng nói và mã nguồn trong Diff view.",
+        "validation": "Người dùng so sánh code thực tế với tóm tắt từ Agent, kiểm tra các lỗi logic phát sinh hoặc các điểm chưa hoàn thiện.",
+        "handoff": "Kết thúc phiên thoại bằng lệnh đóng cuộc gọi và lưu trạng thái thành công."
+      }
+    ]
+  }
+}
