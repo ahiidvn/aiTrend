@@ -1,8 +1,14 @@
-# AI Trend & Blog Intelligence v2.7 — aHí Editorial Depth
+# AI Trend & Blog Intelligence v2.8 — Surgical Completion
 
 Nền tảng nghiên cứu công nghệ AI và biên tập bài tiếng Việt cho **ahi.id.vn**, vận hành trên GitHub Actions bằng Gemini Developer API Free Tier. Không có server, frontend, database server hay tự động xuất bản Blogger. Đây là công cụ hỗ trợ biên tập; mọi bài đạt ngưỡng vẫn cần con người kiểm tra trước khi đăng.
 
-## Latest update: v2.7 — aHí Editorial Depth
+## Latest update: v2.8 — Surgical Completion & Recovery
+
+Khắc phục sự cố run `52478242697-1`: phần văn xuôi đã đạt 1.450 đơn vị từ, chỉ còn ba bước workflow chưa đạt; không sửa lại cả bài để xử lý lỗi này. Tách sửa section và sửa từng WorkflowStep, lưu bản đã cải thiện sau mỗi bước, chọn checkpoint tốt nhất còn có bằng chứng hợp lệ, tránh bản sửa làm giảm chiều sâu. Các thao tác UI và lệnh terminal không bị ép thành AI prompt dài. Bài Prompt Workflow thực sự vẫn phải đủ số prompt và các trường bắt buộc. Khi chưa đạt, lưu `reports/checkpoints/<run>/<topic>/best_revision.json` và `candidate-review.md` (nếu không có lỗi định dạng không an toàn); bản xem trước không được đăng blog. Chỉ `output/` chứa bài qua toàn bộ kiểm tra. Báo cáo JSON có `workflow_completion_attempts` và `editorial_progress`.
+
+**Nâng cấp từ v2.7:** giải nén overlay vào root repo, ghi đè các file có trong ZIP. Giữ nguyên config, state, reports/checkpoints, output và rejected. Chạy Validate project rồi `full`, `max_articles=1`; giữ nguyên thiết lập model và quota hiện có. Chi tiết, phép tái dựng run thật và giới hạn: [COMPLETION-RECOVERY-v2.8.md](docs/COMPLETION-RECOVERY-v2.8.md). Không đảm bảo có bài nếu Gemini tiếp tục không phản hồi hoặc bằng chứng/kiểm duyệt không đạt.
+
+## Previous update: v2.7 — aHí Editorial Depth
 
 Không chấp nhận bài có các mục chỉ là dàn ý hoặc đoạn tóm tắt. Đếm phần văn xuôi thực sự (không tính heading, bảng, danh sách, code/prompt), áp dụng ngưỡng theo loại bài, phát triển từng mục thiếu và kiểm tra từng câu hỏi độc giả. AI prompt có sáu trường, đầu vào tái sử dụng, nhiệm vụ, ràng buộc, artifact đầu ra và kiểm tra chất lượng. Không đánh tráo lệnh terminal/thao tác GUI thành prompt. Giữ kiểm chứng nguồn, originality, Quality Gate 90/100, bản đối chứng cuối và duyệt thủ công. Số đo không phải chứng nhận chất lượng SEO hay độ đúng tuyệt đối.
 

@@ -115,7 +115,7 @@ def test_targeted_patch_replaces_weak_sections_only(root,deep,analyzed_topic,dee
     original=deep_article.model_copy(deep=True); original.sections[0].markdown='Tóm tắt ngắn.'
     class AI:
         run_id='depth-patch'; report=report_base(run_id,'full'); stage=''
-        def ask(self,p,data,schema):
+        def ask(self,p,data,schema,**kwargs):
             assert 1 in data['target_section_indices']
             return DepthPatch(replacements=[SectionReplacement(index=1,section=deep_article.sections[0])],additional_sections=[],workflow_steps=[])
     ai=AI(); candidate,n=expand_if_needed(root,deep,analyzed_topic,original,[evidence,second_evidence],brief,ai,[],'draft',prompt,bounded_data,checkpoint)
@@ -128,7 +128,7 @@ def test_unrequested_patch_rejected(root,deep,analyzed_topic,deep_article,brief,
     original=deep_article.model_copy(deep=True); original.sections[0].markdown='Tóm tắt ngắn.'
     class AI:
         run_id='depth-reject'; report=report_base(run_id,'full'); stage=''
-        def ask(self,p,data,schema):
+        def ask(self,p,data,schema,**kwargs):
             bad=next(i for i in range(1,len(original.sections)+1) if i not in data['target_section_indices'])
             return DepthPatch(replacements=[SectionReplacement(index=bad,section=deep_article.sections[0])],additional_sections=[],workflow_steps=[])
     ai=AI(); result,n=expand_if_needed(root,deep,analyzed_topic,original,[evidence,second_evidence],brief,ai,[],'draft',prompt,bounded_data,checkpoint)
