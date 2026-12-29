@@ -148,4 +148,6 @@ def test_full_pipeline_audit_only_recovery(root,config,deep_article,brief,eviden
     else:
         assert r['generated_articles']==0 and r['status']=='DEFERRED' and not r['ready_output_paths']
         assert State(root).data['pending'][0]['reason']=='resume incomplete integrity review'
-        assert not any(x['stage'].startswith('prompt_trial_') for x in r['stage_progress'])
+        # Runtime checks precede final integrity in v3.0.5; a passed text
+        # trial cannot override a missing/invalid integrity verdict.
+        assert any(x['stage'].startswith('prompt_trial_') for x in r['stage_progress'])

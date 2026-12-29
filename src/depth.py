@@ -127,24 +127,24 @@ def measure(a,t,s):
     return {'contract':c,'narrative_words':prose,'introduction_words':intro,'conclusion_words':conclusion,'sections':sec,'developed_sections':developed,'required_developed_sections':needed,'thin_section_indices':thin,'very_thin_section_indices':very_thin,'workflow_steps':step_metrics,'deficit':deficit,'errors':sorted(set(errors))}
 
 
-def review_errors(audit,manifest,brief):
+def review_errors(audit,manifest,brief,*,adaptive=False):
     """Require traceable judgments about each section, prompt and reader question.
     An excerpt proves location, not semantic truth; Gemini still assesses meaning.
     """
     from collections import Counter
-    from .evidence_ids import normalized
+    from .review_reference import traceable
     blocks={x['block_id']:x['text'] for x in manifest['blocks']}
     expected={k for k in blocks if k.startswith(('section_','workflow_')) or k in ('intro','conclusion')}
     errors=[]
     if Counter(x.block_id for x in audit.depth_checks)!=Counter(expected): errors.append('Depth review must cover every section and workflow step')
     for x in audit.depth_checks:
         if x.verdict!='pass' or x.missing: errors.append('Depth review found incomplete reasoning or utility: '+x.block_id)
-        if not 10<=len(words(x.excerpt))<=50 or normalized(x.excerpt) not in normalized(blocks.get(x.block_id,'')) or len(words(x.rationale))<12:
+        if not traceable(x,blocks,expected,adaptive=adaptive):
             errors.append('Depth review lacks a traceable substantive rationale: '+x.block_id)
     questions=brief.must_answer if brief else []
     if Counter(x.question_index for x in audit.answer_checks)!=Counter(range(len(questions))): errors.append('Depth review must verify every reader question')
     for x in audit.answer_checks:
         if x.verdict!='answered': errors.append('Reader question not substantively answered: '+str(x.question_index))
-        if x.block_id not in expected or not 10<=len(words(x.excerpt))<=50 or normalized(x.excerpt) not in normalized(blocks.get(x.block_id,'')) or len(words(x.rationale))<12:
+        if not traceable(x,blocks,expected,adaptive=adaptive):
             errors.append('Reader answer has no traceable evidence: '+str(x.question_index))
     return sorted(set(errors))

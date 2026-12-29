@@ -296,7 +296,7 @@ def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,statu
         audit=IntegrityReview.model_validate({k:checked[k] for k in IntegrityReview.model_fields if k in checked})
         if integrity_errors(audit,manifest): raise ValueError('Final integrity audit is incomplete or has blocking findings')
         from .depth import enabled, measure, review_errors
-        if enabled(s) and (measure(a,t,s)['errors'] or not brief or review_errors(audit,manifest,brief)):
+        if enabled(s) and (measure(a,t,s)['errors'] or not brief or review_errors(audit,manifest,brief,adaptive=s.prompt_format_policy=='adaptive')):
             raise ValueError('Ready export requires passing section-level depth and reader-answer checks')
         if s.prompt_runtime_tests and s.prompt_format_policy=='adaptive':
             from .prompt_trials import validate_trial_records

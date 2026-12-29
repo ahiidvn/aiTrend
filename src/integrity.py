@@ -147,13 +147,13 @@ def final_integrity(root,s,t,a,ev,brief,plan,ai,prompt,bounded_data,checkpoint,s
         from .precision_repair import article_anchors
         from .ai import AIError
         payload['coverage_contract']=coverage_contract(manifest,brief,enabled(s))
-        p+='\nReturn exactly one record per ID in the four fact/block/depth/answer arrays of coverage_contract. argument_checks lists the four named top-level argument objects (NOT an additional array). All required arrays must be explicitly present; use the given IDs, not inferred numbering.'
+        p+='\nFor adaptive depth_checks and answer_checks, cite the complete reviewed manuscript block by setting excerpt to @block:<exact block_id> (example @block:section_2). Explain the specific reasoning or answer in a concise sentence of at least 5 words. Do not retype prose for these two arrays. This is a block reference, not a source quotation. The four argument anchors still require a real passage. Negative verdicts and issues must be reported.\nReturn exactly one record per ID in the four fact/block/depth/answer arrays of coverage_contract. argument_checks lists the four named top-level argument objects (NOT an additional array). All required arrays must be explicitly present; use the given IDs, not inferred numbering.'
         # Prefer passage IDs at the FIRST review, not only after a quotation
         # failure. Retain the full manuscript and fall back to the existing
         # exact-quote contract if the optional catalog exceeds the input cap.
         allowed={b['block_id'] for b in manifest['blocks'] if b['block_id'] in ('intro','conclusion') or b['block_id'].startswith(('section_','workflow_'))}
         anchored={**payload,'article_anchors':article_anchors(manifest['blocks'],allowed)}
-        anchored_prompt=p+'\nWhen article_anchors are supplied, select a matching anchor_id in excerpt for each argument, depth and answer record, instead of retyping a passage. Use only matching block IDs and semantically relevant manuscript passages. If no valid passage supports the judgment, record the substantive negative verdict or issue. Python resolves IDs before validation.'
+        anchored_prompt=p+'\nWhen article_anchors are supplied, select a matching anchor_id in excerpt for each of the four argument records. For depth and answer records use the @block: ID above; an exact passage ID is also accepted. Use only matching block IDs and semantically relevant manuscript passages. If no valid passage supports the judgment, record the substantive negative verdict or issue. Python resolves IDs before validation.'
         try:
             data=bounded_data(ev,anchored,anchored_prompt,s,IntegrityReview); p=anchored_prompt
         except AIError:
@@ -173,6 +173,7 @@ def final_integrity(root,s,t,a,ev,brief,plan,ai,prompt,bounded_data,checkpoint,s
     result={**audit.model_dump(),'article_digest':manifest['article_digest'],'errors':errors,'passed':not errors,'audit_incomplete':incomplete,'claim_count':len(manifest['claims']),'block_count':len(manifest['blocks']), 'scope':'Model-assisted semantic review of supplied evidence, not independent human fact checking.'}
     if adaptive:
         required=coverage_contract(manifest,brief,enabled(s)); remaining=coverage_targets(audit,manifest,brief,enabled(s))
+        result['review_reference_policy']='Adaptive depth/answer judgments may reference a complete reviewed block bound to its exact digest; factual source quotations and argument anchors remain exact.'
         result['coverage']={'required_ids':required,'remaining_ids':remaining,'remaining_count':sum(len(v) for v in remaining.values())}
     ai.report.setdefault('integrity_reviews',[]).append({'topic_id':topic_key(t),'stage':ai.stage,'article_digest':manifest['article_digest'],'passed':not errors,'audit_incomplete':incomplete,'errors':errors,'claim_count':result['claim_count'],'block_count':result['block_count'],**({'coverage':result['coverage']} if adaptive else {})})
     return result,errors
