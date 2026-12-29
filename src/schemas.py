@@ -46,3 +46,6 @@ class ResearchBrief(Strict):
     workflow_goal:str
     workflow_plan:list[str]
     trend_assessment:str
+    seo_primary_keyword:str = ""
+    seo_secondary_keywords:list[str] = Field(default_factory=list)
+    seo_search_intent:str = ""

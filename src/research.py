@@ -16,6 +16,17 @@ def publisher(e):
 
 def independent_sources(evidence): return len({publisher(e) for e in evidence})
 
+PRIMARY_SCOPE={'How-to Tutorial','Technology Explained','AI Prompt Guide','Prompt Workflow','Practical Workflow','Tips & Tricks','Best Practices','Beginner Guide','Advanced Guide'}
+def source_policy(t,evidence,s):
+    """Multi-source preferred. Narrow primary-source analysis is allowed, never a claim of independent verification."""
+    n=independent_sources(evidence)
+    if n>=s.min_independent_sources and (any(e.official for e in evidence) or n>=max(3,s.min_independent_sources)):
+        return 'multi_source'
+    if s.allow_primary_source_articles and t.content_type in PRIMARY_SCOPE and t.release_status in ('evergreen','unknown') and any(e.official and e.reliability>=90 and len(e.text)>=1400 and len(set(words(e.text)))>=80 for e in evidence):
+        return 'official_primary_only'
+    return 'insufficient'
+
+
 STOP=set('ai new the a an for with and tool tools model models prompt prompts workflow workflows using use to in of on guide how from feature features update release công cụ mới hướng dẫn và cách sử dụng tạo với các một cho'.split())
 def tokens(text): return {w for w in words(text) if len(w)>2 and w not in STOP}
 
@@ -26,7 +37,7 @@ def match_topic(t,e):
     product_hit=bool(product and product<=body) or bool(product&title)
     return min(1,overlap*1.4+coverage*.4+(.22 if product_hit else 0))
 
-def diverse_evidence(t,selected,pool,s):
+def diverse_evidence(t,selected,pool,s,prevalidated=False):
     """Deduplicate syndicated text, rank relevant sources and favor independent publishers."""
     kept=[]; fingerprints=[]; urls=set(); publishers=set()
     def add(e):
@@ -35,10 +46,10 @@ def diverse_evidence(t,selected,pool,s):
         if any(jaccard(fp,x)>=.65 for x in fingerprints): return False
         kept.append(e); fingerprints.append(fp); urls.add(e.url); publishers.add(publisher(e)); return True
     # Selected evidence is a starting point, not the whole dossier. Official items first.
-    for e in sorted(selected,key=lambda e:(e.official,e.reliability,match_topic(t,e)),reverse=True):
+    for e in (selected if prevalidated else sorted(selected,key=lambda e:(e.official,e.reliability,match_topic(t,e)),reverse=True)):
         if len(kept)>=s.max_research_sources: break
         add(e)
-    remaining=[e for e in pool if e.url not in urls and (match_topic(t,e)>=.22 or (is_prompt_topic(t) and e.category=='prompts' and e.official and match_topic(t,e)>=.08))]
+    remaining=[e for e in pool if e.url not in urls and (prevalidated or match_topic(t,e)>=.22 or (is_prompt_topic(t) and e.category=='prompts' and e.official and match_topic(t,e)>=.08))]
     while remaining and len(kept)<s.max_research_sources:
         remaining.sort(key=lambda e:(publisher(e) not in publishers,match_topic(t,e),e.official,e.reliability),reverse=True)
         add(remaining.pop(0))
@@ -57,8 +68,11 @@ def validate_brief(brief,t,evidence,s):
             errors.append('Research finding references unknown or missing evidence'); continue
         quote=' '.join(f.excerpt.split()); body=' '.join(index[f.excerpt_source_id].text.split())
         if len(quote)<12 or len(quote.split())>20 or quote not in body: errors.append('Research evidence excerpt is not grounded')
-    if independent_sources([index[i] for i in used if i in index])<s.min_independent_sources: errors.append('Research brief lacks independent source coverage')
-    if not any(index[i].official for i in used if i in index) and independent_sources([index[i] for i in used if i in index])<max(3,s.min_independent_sources): errors.append('Research requires an official source or at least three independent publishers')
+    used_ev=[index[i] for i in used if i in index]
+    policy=source_policy(t,evidence,s)
+    if policy=='multi_source' and source_policy(t,used_ev,s)!='multi_source': errors.append('Research brief lacks independent source coverage')
+    if policy=='official_primary_only' and source_policy(t,used_ev,s)=='insufficient': errors.append('Research brief must ground findings in substantive official primary source')
+    if policy=='insufficient': errors.append('Research requires sufficient relevant sources')
     if len(brief.outline)<4 or not brief.reader_problem.strip() or not brief.practical_examples: errors.append('Research brief lacks editorial structure or practical examples')
     if is_prompt_topic(t) and (not brief.workflow_goal.strip() or len(brief.workflow_plan)<3): errors.append('Prompt research requires a concrete goal and at least three workflow stages')
     return sorted(set(errors))

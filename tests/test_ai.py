@@ -88,9 +88,9 @@ def test_preflight_missing_confirmation(root,monkeypatch,capsys):
 
 def test_model_sequence_and_model_daily_block(root,config,monkeypatch):
     monkeypatch.setattr('src.ai.time.sleep',lambda x:None)
-    m=config[-1]['order']; ai,fake,state,report=setup(root,config,[ApiFailure(404),ApiFailure(429,'RequestsPerDay per model '+m[1]),ApiFailure(503),ApiFailure(503),'{"ok":true}','{"ok":true}'])
+    m=config[-1]['order']; ai,fake,state,report=setup(root,config,[ApiFailure(404),ApiFailure(429,'RequestsPerDay per model '+m[1]),ApiFailure(503),'{"ok":true}','{"ok":true}'])
     assert ai.ask('p',{},Reply).ok
-    assert [x['model'] for x in fake.calls]==[m[0],m[1],m[2],m[2],m[3]]
+    assert [x['model'] for x in fake.calls]==[m[0],m[1],m[2],m[3]]
     assert m[1] in State(root).quota()['model_blocks'] and not state.quota()['blocked']
     assert ai.ask('another prompt',{},Reply).ok and fake.calls[-1]['model']==m[3]
     assert report['model_attempts'][0]['outcome']=='HTTP_404'

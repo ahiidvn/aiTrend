@@ -5,34 +5,44 @@ from .config import ROOT,load_config,allowed_models,ConfigError,require_live_cre
 from .storage import State,StateError,atomic_json,atomic_text,stamp,digest,slug
 from .network import Fetcher
 from .collect import collect,sitemap_links
-from .ai import Gemini,AIError,QuotaExhausted,RateLimited,RequestBudget,reserve,finish_reservation,estimate_tokens,GUARD
+from .ai import Gemini,AIError,QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,reserve,finish_reservation,estimate_tokens,GUARD
 from .schemas import TopicBatch,Article,Review,ResearchBrief
-from .research import diverse_evidence, independent_sources, validate_brief, dossier_info
+from .research import validate_brief, dossier_info, source_policy
+from .selection import select_candidates
 from .intelligence import score_topic,weighted,QUALITY_MAX,duplicate,rank_evidence,topic_key
 from .editorial import validate_article,export,history_entry,find_internal
 
-STATUSES={'SUCCESS','PARTIAL_SUCCESS','NO_QUALIFIED_TOPICS','RATE_LIMITED','QUOTA_EXHAUSTED','CONFIG_ERROR','FAILED','DRY_RUN','DISCOVERY_ONLY'}
+STATUSES={'SUCCESS','PARTIAL_SUCCESS','NO_QUALIFIED_TOPICS','RATE_LIMITED','QUOTA_EXHAUSTED','CONFIG_ERROR','FAILED','DRY_RUN','DISCOVERY_ONLY','DEFERRED','QUALITY_REJECTED'}
 def report_base(run,mode):
-    return dict(run_id=run,mode=mode,started_at=stamp(),status='FAILED',sources_checked=0,sources_successful=0,sources_failed=0,discovered_topics=0,duplicate_topics=0,selected_topics=0,rejected_topics=0,generated_articles=0,quality_gate_results=[],research_reports=[],models_used=[],model_attempts=[],model_skips=[],api_requests=0,token_usage=0,cache_hits=0,remaining_request_budget=0,warnings=[],errors=[],output_paths=[])
+    return dict(run_id=run,mode=mode,started_at=stamp(),status='FAILED',sources_checked=0,sources_successful=0,sources_failed=0,discovered_topics=0,duplicate_topics=0,selected_topics=0,rejected_topics=0,generated_articles=0,quality_gate_results=[],research_reports=[],topic_decisions=[],stage_progress=[],models_used=[],model_attempts=[],model_skips=[],api_requests=0,token_usage=0,cache_hits=0,remaining_request_budget=0,warnings=[],errors=[],output_paths=[])
 def prompt(root,name): return (root/'prompts'/f'{name}.md').read_text(encoding='utf-8')
 def bounded_data(evidence,other,prompt_text,s,schema):
     cap=min(s.max_input_tokens,s.max_input_tokens_per_minute)
-    for length in (14000,10000,7000,5000,3500,2000,1000,500):
+    for length in (5000,3500,2500,1500,1000,500):
         data={**other,'evidence':[e.ai(length) for e in evidence]}
+        # Volatile access timestamps must not invalidate cached stages on the next run.
+        if 'source_dossier' in data:
+            data['source_dossier']={**data['source_dossier'],'observed_signals':[{k:v for k,v in x.items() if k!='observed_at'} for x in data['source_dossier']['observed_signals']]}
         full=GUARD+prompt_text+json.dumps(data,ensure_ascii=False,separators=(',',':'))+json.dumps(schema.model_json_schema(),ensure_ascii=False)
         if estimate_tokens(full)+128<cap: return data
     raise AIError('Research payload too large for configured budget')
 
 def pending_add(state,t,evidence,reason,s):
     key=topic_key(t); rows=state.data['pending']; rows[:]=[p for p in rows if p.get('id')!=key]
-    rows.insert(0,{'id':key,'title':t.title,'product':t.product,'urls':[e.url for e in evidence],'refs':[e.public() for e in evidence],'reason':reason,'at':stamp()}); state.prune(s); state.save()
+    rows.insert(0,{'id':key,'title':t.title,'product':t.product,'topic':t.model_dump(),'urls':[e.url for e in evidence],'refs':[e.public() for e in evidence],'reason':reason,'at':stamp()}); state.prune(s); state.save()
+def rejected_hold(state,t,evidence):
+    rows=state.data.setdefault('editorial_rejections',{})
+    rows[topic_key(t)]={'at':stamp(),'fingerprint':digest([(e.id,digest(e.text)) for e in evidence])}
+    for key in list(rows)[:max(0,len(rows)-200)]: del rows[key]
+
 def pending_remove(state,t):
     state.data['pending']=[p for p in state.data['pending'] if p.get('id')!=topic_key(t)]
 
 def evaluate(root,s,t,a,ev,brief,ai,history,scoring,stage):
     errs,warns,count=validate_article(a,t,ev,history,s=s)
     p=prompt(root,'quality_review')
-    data=bounded_data(ev,{'stage':stage,'topic':t.model_dump(),'research_brief':brief.model_dump(),'article':a.model_dump(),'deterministic_errors':errs},p,s,Review)
+    ai.stage=stage
+    data=bounded_data(ev,{'stage':stage,'topic':t.model_dump(),'research_brief':brief.model_dump(),'article':a.model_dump(),'deterministic_errors':errs,'source_policy':source_policy(t,ev,s)},p,s,Review)
     review=ai.ask(p,data,Review,max_output=4500)
     q=weighted(review.scores,scoring['quality'],QUALITY_MAX)
     if not review.supported: errs.append('AI reviewer found unsupported claims')
@@ -49,20 +59,21 @@ def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring):
     # Every accepted article is reviewed, restructured, and independently reviewed again.
     first,errs,warns,count=evaluate(root,s,t,a,ev,brief,ai,history,scoring,'draft_review')
     rounds=[first]
-    if ai.remaining()<2: raise RequestBudget('Need editorial revision and final review; article not accepted')
     p=prompt(root,'article_writer')+'\n'+prompt(root,'editorial_revision')
-    data=bounded_data(ev,{'topic':t.model_dump(),'research_brief':brief.model_dump(),'article_to_repair':a.model_dump(),'review':first},p,s,Article)
+    data=bounded_data(ev,{'topic':t.model_dump(),'research_brief':brief.model_dump(),'article_to_repair':a.model_dump(),'review':first,'source_policy':source_policy(t,ev,s)},p,s,Article)
+    ai.stage='revision'
     a=ai.ask(p,data,Article)
     final,errs,warns,count=evaluate(root,s,t,a,ev,brief,ai,history,scoring,'final_review')
     rounds.append(final)
     for attempt in range(s.max_repairs):
-        if not errs or ai.remaining()<2: break
+        if not errs: break
         p=prompt(root,'article_writer')+'\n'+prompt(root,'repair')+'\n'+prompt(root,'editorial_revision')
-        data=bounded_data(ev,{'topic':t.model_dump(),'research_brief':brief.model_dump(),'article_to_repair':a.model_dump(),'review':final},p,s,Article)
+        data=bounded_data(ev,{'topic':t.model_dump(),'research_brief':brief.model_dump(),'article_to_repair':a.model_dump(),'review':final,'source_policy':source_policy(t,ev,s)},p,s,Article)
+        ai.stage=f'repair_{attempt+1}'
         a=ai.ask(p,data,Article)
         final,errs,warns,count=evaluate(root,s,t,a,ev,brief,ai,history,scoring,f'final_review_after_repair_{attempt+1}')
         rounds.append(final)
-    result={**final,'review_rounds':rounds,'score_change':round(final['quality_score']-first['quality_score'],1),'required_threshold':s.min_article_quality_score,'research_dossier':dossier_info(ev)}
+    result={**final,'source_policy':source_policy(t,ev,s),'review_rounds':rounds,'score_change':round(final['quality_score']-first['quality_score'],1),'required_threshold':s.min_article_quality_score,'research_dossier':dossier_info(ev)}
     return a,result,errs,warns,count
 
 def pipeline(root,args,run,report,ai_client=None,fetcher=None):
@@ -90,45 +101,38 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
         if not ev:
             report['status']='FAILED' if report['sources_checked'] and not report['sources_successful'] else 'NO_QUALIFIED_TOPICS'; return
         candidates=rank_evidence(ev,s.max_candidate_topics); index={e.id:e for e in candidates}
+        scored=select_candidates(ev,state,s,cats,scoring,args,report)
         if args.mode=='discovery-only':
-            report['discovery']=[e.public() for e in candidates]; report['status']='DISCOVERY_ONLY'; return
-        p=prompt(root,'topic_analysis')
-        compact=[e.ai(700) for e in candidates]
-        history=[{'product':h.get('product_id'),'title':h.get('title'),'event':h.get('event_id'),'intent':h.get('intent_id')} for h in state.data['history'][-30:]]
-        data={'category_filter':args.category,'target_product':args.product,'target_topic':args.topic,'categories':cats,'history':history,'evidence':compact}
-        while len(compact)>1 and estimate_tokens(GUARD+p+json.dumps(data,ensure_ascii=False)+json.dumps(TopicBatch.model_json_schema(),ensure_ascii=False))>min(s.max_input_tokens,s.max_input_tokens_per_minute)-256: compact.pop()
-        used_ids={e['id'] for e in compact}
-        batch=ai.ask(p,data,TopicBatch,max_output=min(s.max_output_tokens,7500)); scored=[]; seen=set()
-        for t in batch.topics[:s.max_candidate_topics]:
-            if t.category not in cats or (args.category and t.category!=args.category) or not t.product.strip() or not t.event.strip() or t.release_status=='rumor' or not t.evidence_ids or any(i not in used_ids for i in t.evidence_ids): report['rejected_topics']+=1; continue
-            evidence=diverse_evidence(t,[index[i] for i in dict.fromkeys(t.evidence_ids)][:s.max_evidence_per_topic],ev,s)
-            publishers=independent_sources(evidence)
-            if publishers<s.min_independent_sources or (not any(e.official for e in evidence) and publishers<max(3,s.min_independent_sources)):
-                report['rejected_topics']+=1; report['research_reports'].append({'topic':t.title,'status':'insufficient_source_diversity',**dossier_info(evidence)}); continue
-            key=topic_key(t)
-            if key in seen or duplicate(t,state.data['history']): report['duplicate_topics']+=1; continue
-            seen.add(key); score=score_topic(t,evidence,scoring['topic'],s.discovery_lookback_days)
-            if score<s.min_topic_score: report['rejected_topics']+=1; continue
-            scored.append((score,t,evidence))
-        scored.sort(key=lambda x:x[0],reverse=True); report['selected_topics']=len(scored)
+            report['discovery']=[e.public() for e in candidates]; report['selected_topics']=len(scored); report['status']='DISCOVERY_ONLY'; return
+        report['selected_topics']=len(scored)
         limit=args.max_articles or s.max_articles_per_run
-        for score,t,evidence in scored:
-            pending_add(state,t,evidence,'qualified',s)
+        # Add only topics actually attempted to the pending queue; preserve older checkpoints.
         if not scored: report['status']='NO_QUALIFIED_TOPICS'; return
         sitemap=sitemap_links(fetcher,s.target_website) if s.internal_links else []
         for score,t,evidence in scored:
             if report['generated_articles']>=limit: break
             if duplicate(t,state.data['history']): report['duplicate_topics']+=1; pending_remove(state,t); continue
-            if ai.remaining()<5: raise RequestBudget('Insufficient budget for research, draft, critique, revision and final review')
+            pending_add(state,t,evidence,'qualified',s)
             p=prompt(root,'article_writer')
             try:
                 rp=prompt(root,'research_brief')
-                brief=ai.ask(rp,bounded_data(evidence,{'topic':t.model_dump(),'source_dossier':dossier_info(evidence)},rp,s,ResearchBrief),ResearchBrief,max_output=6000)
+                policy=source_policy(t,evidence,s)
+                rd={'topic':t.model_dump(),'source_dossier':dossier_info(evidence),'source_policy':policy}
+                ai.stage='research_brief'
+                brief=ai.ask(rp,bounded_data(evidence,rd,rp,s,ResearchBrief),ResearchBrief,max_output=3500)
                 brief_errors=validate_brief(brief,t,evidence,s)
                 report['research_reports'].append({'topic':t.title,'status':'rejected' if brief_errors else 'verified_structure','errors':brief_errors,**dossier_info(evidence)})
                 if brief_errors:
-                    report['rejected_topics']+=1; pending_add(state,t,evidence,'research quality insufficient',s); continue
-                data=bounded_data(evidence,{'topic':t.model_dump(),'research_brief':brief.model_dump(),'website':s.target_website,'language':s.language},p,s,Article)
+                    # One targeted correction instead of abandoning the candidate for a fixable schema/evidence mistake.
+                    ai.stage='research_repair'
+                    correction={**rd,'previous_brief':brief.model_dump(),'validation_errors':brief_errors}
+                    brief=ai.ask(rp+'\nSửa chính xác các lỗi kiểm tra; không thêm dữ kiện không có trong nguồn.',bounded_data(evidence,correction,rp,s,ResearchBrief),ResearchBrief,max_output=3500)
+                    brief_errors=validate_brief(brief,t,evidence,s)
+                    report['research_reports'].append({'topic':t.title,'status':'rejected' if brief_errors else 'verified_structure_after_repair','errors':brief_errors,**dossier_info(evidence)})
+                if brief_errors:
+                    report['rejected_topics']+=1; rejected_hold(state,t,evidence); pending_remove(state,t); state.save(); continue
+                data=bounded_data(evidence,{'topic':t.model_dump(),'research_brief':brief.model_dump(),'website':s.target_website,'language':s.language,'source_policy':policy},p,s,Article)
+                ai.stage='draft'
                 article=ai.ask(p,data,Article)
                 article,review,errors,warnings,count=repair_and_review(root,s,t,article,evidence,brief,ai,state.data['history'],scoring)
                 internal=find_internal(t,sitemap,fetcher) if not errors else []
@@ -142,12 +146,13 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                     for e in evidence: state.data['processed'][e.url]={'updated':e.updated or e.published,'at':stamp()}
                     pending_remove(state,t)
                 else:
-                    report['rejected_topics']+=1; pending_remove(state,t)
+                    report['rejected_topics']+=1; rejected_hold(state,t,evidence); pending_remove(state,t)
                 state.prune(s); state.save()
-            except (QuotaExhausted,RateLimited,RequestBudget,ConfigError): raise
+            except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,ConfigError):
+                pending_add(state,t,evidence,'resume interrupted editorial stages',s); raise
             except AIError as exc:
                 report['warnings'].append(str(exc)); report['research_reports'].append({'topic':t.title,'status':'processing_failed','errors':[str(exc)]}); pending_add(state,t,evidence,'AI generation/review failure',s)
-        report['status']='SUCCESS' if report['generated_articles'] and not report['sources_failed'] and not any(x['status']=='rejected' for x in report['quality_gate_results']) else 'PARTIAL_SUCCESS' if report['generated_articles'] else 'FAILED' if any(x['status']=='processing_failed' for x in report['research_reports']) else 'NO_QUALIFIED_TOPICS' if report['quality_gate_results'] or report['research_reports'] else 'FAILED'
+        report['status']='SUCCESS' if report['generated_articles'] and not report['sources_failed'] and not any(x['status']=='rejected' for x in report['quality_gate_results']) else 'PARTIAL_SUCCESS' if report['generated_articles'] else 'FAILED' if any(x['status']=='processing_failed' for x in report['research_reports']) else 'QUALITY_REJECTED' if report['quality_gate_results'] or report['research_reports'] else 'FAILED'
     finally:
         if ai: report['remaining_request_budget']=ai.remaining()
         if args.mode in ('full','smoke-test'): finish_reservation(state,run)
@@ -159,6 +164,8 @@ def summary(report):
     for k in ('sources_checked','sources_successful','sources_failed','discovered_topics','duplicate_topics','selected_topics','rejected_topics','generated_articles','api_requests','token_usage','cache_hits','remaining_request_budget'): lines.append(f'| {k.replace("_"," ")} | {report[k]} |')
     lines.extend(['','Model(s): '+', '.join(report['models_used']),'','## Editorial quality','| Article | Score | Status |','|---|---:|---|'])
     for i,row in enumerate(report['quality_gate_results'],1): lines.append(f"| {i} | {row['score']} | {row['status']} |")
+    lines.extend(['','## Topic selection',f"Eligible: {report.get('qualified_topics',0)}; rejected: {report['rejected_topics']}",'See topic_decisions for each score, source policy and rejection reason.','## Editorial checkpoints'])
+    for stage in report.get('stage_progress',[]): lines.append(f"- {stage.get('stage','unknown')}: {stage.get('status','unknown')}")
     lines.append('Full research evidence, review rounds and output paths are stored in the execution JSON.')
     return '\n'.join(lines)+'\n'
 
@@ -182,8 +189,9 @@ def main(argv=None,root=ROOT):
             return 1
     start=time.monotonic(); report=report_base(run,args.mode)
     try: pipeline(root,args,run,report)
-    except QuotaExhausted as exc: report['status']='QUOTA_EXHAUSTED'; report['warnings'].append(str(exc))
-    except (RateLimited,RequestBudget) as exc: report['status']='RATE_LIMITED'; report['warnings'].append(str(exc))
+    except QuotaExhausted as exc: report['status']='PARTIAL_SUCCESS' if report['generated_articles'] else 'QUOTA_EXHAUSTED'; report['warnings'].append(str(exc))
+    except RateLimited as exc: report['status']='PARTIAL_SUCCESS' if report['generated_articles'] else 'RATE_LIMITED'; report['warnings'].append(str(exc))
+    except (RequestBudget,ProviderUnavailable) as exc: report['status']='PARTIAL_SUCCESS' if report['generated_articles'] else 'DEFERRED'; report['warnings'].append(str(exc))
     except (ConfigError,StateError) as exc: report['status']='CONFIG_ERROR'; report['errors'].append(str(exc))
     except Exception as exc: report['status']='FAILED'; report['errors'].append('Pipeline failure: '+type(exc).__name__)
     report['finished_at']=stamp(); report['duration_seconds']=round(time.monotonic()-start,2)
@@ -191,5 +199,5 @@ def main(argv=None,root=ROOT):
     print(summary(report))
     if os.getenv('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as f: f.write(summary(report))
-    return 1 if report['status'] in ('FAILED','CONFIG_ERROR') else 0
+    return 1 if report['status'] in ('FAILED','CONFIG_ERROR','QUALITY_REJECTED') else 0
 if __name__=='__main__': sys.exit(main())

@@ -1,0 +1,109 @@
+"""Evidence-first shortlist. Editorial planning is done by the research brief, not a quota-consuming topic batch."""
+from datetime import timedelta
+import re
+from .collect import date_parse
+from .storage import now, slug, digest
+from .schemas import Topic, TopicScores
+from .research import diverse_evidence, source_policy, publisher, dossier_info, tokens
+from .intelligence import duplicate, weighted, TOPIC_MAX, topic_key, similarity
+
+# Avoid pretending that observed coverage is measured SEO demand.
+PROMPT_TERMS = {'prompt','prompting','prompts','chaining','workflow','workflows','agent','agents','context','engineering','instruction','instructions'}
+
+def substantive(e):
+    return len(e.text.strip()) >= 400 and len(tokens(e.text)) >= 20 and len(e.title.strip()) >= 8 and e.reliability >= 65
+
+def matches_filters(e, category, product, topic):
+    if category and e.category != category and e.category != 'general': return False
+    text=' '.join((e.title,e.source,e.url,e.text[:12000])).casefold()
+    for query in (product,topic):
+        if query and query.casefold() not in text:
+            terms=tokens(query)
+            if not terms or not terms <= tokens(text): return False
+    return True
+
+def related(anchor, other):
+    if anchor.id == other.id or not substantive(other): return False
+    a=tokens(anchor.title); b=tokens(other.title); body=tokens(other.text[:10000]); overlap=a&b
+    # Generic prompt docs can supply background to an evergreen, cross-tool technique;
+    # they cannot corroborate a particular product launch or popularity claim.
+    if anchor.evergreen and anchor.category == 'prompts' and other.evergreen and other.category == 'prompts':
+        return bool((a|tokens(anchor.text[:3000])) & PROMPT_TERMS and (b|body) & PROMPT_TERMS)
+    return (len(overlap)>=2 and len(overlap)/max(1,min(len(a),len(b)))>=.35) or (len(a)>=3 and len(a&body)/len(a)>=.7 and bool(overlap))
+
+def make_topic(anchor, args, cats):
+    category=args.category or anchor.category
+    if category not in cats: category='general'
+    is_prompt=category=='prompts'
+    product=args.product or anchor.source
+    if is_prompt and anchor.evergreen and not args.product: product='AI Prompt Engineering'
+    # Source title is the stable event identity; no fabricated release date or status.
+    content_type='Prompt Workflow' if is_prompt else 'How-to Tutorial' if anchor.evergreen else 'Technology Explained'
+    intent='Tutorial' if is_prompt or anchor.evergreen else 'Informational'
+    event=anchor.title.strip()[:220]
+    return Topic(product=product,event=event,feature=event,event_date='',release_status='evergreen' if anchor.evergreen else 'unknown',title=event,category=category,content_type=content_type,search_intent=intent,primary_keyword=args.topic or event,secondary_keywords=[],semantic_keywords=[],long_tail_keywords=[],related_entities=[anchor.source],user_questions=['Có thể áp dụng vào việc gì và cần kiểm tra điều gì?'],angle='Quy trình thực hành và giới hạn có căn cứ' if intent=='Tutorial' else 'Phân tích thông tin nguồn, giá trị thực tế và giới hạn',evidence_ids=[anchor.id],scores=TopicScores(freshness=0,trend=0,utility=0,search_intent=0,reliability=0,originality=0,depth=0),rationale='Evidence-first: editorial relevance estimate, not measured search volume.')
+
+def rank_topic(t,ev,s,weights):
+    dates=[d for e in ev for d in (date_parse(e.published),date_parse(e.updated)) if d]
+    fresh=any(now()-timedelta(days=s.discovery_lookback_days)<=d<=now()+timedelta(days=1) for d in dates)
+    n=len({publisher(e) for e in ev}); total=sum(len(e.text) for e in ev)
+    t.scores=TopicScores(freshness=20 if fresh else 12 if t.release_status=='evergreen' else 7,trend=13 if any(e.signal and e.signal_type for e in ev) else min(10,4+2*n),utility=19 if t.content_type in ('Prompt Workflow','How-to Tutorial') else 16,search_intent=13,reliability=round(max(e.reliability for e in ev)*.15),originality=8,depth=5 if total>=3500 else 3)
+    return weighted(t.scores,weights,TOPIC_MAX)
+
+def select_candidates(ev,state,s,cats,scoring,args,report):
+    ranked=[]; seen=set(); decisions=report.setdefault('topic_decisions',[])
+    byid={e.id:e for e in ev}; byurl={e.url:e for e in ev}
+    proposals=[]
+    # Restore the exact topic from a prior run, but re-fetch evidence and re-check policy.
+    for p in state.data['pending']:
+        if not p.get('topic'): continue
+        try: t=Topic.model_validate(p['topic'])
+        except ValueError: continue
+        available=[byurl[u] for u in p.get('urls',[]) if u in byurl]
+        if not available or not any(matches_filters(e,args.category,args.product,args.topic) for e in available): continue
+        if args.category and t.category!=args.category: continue
+        proposals.append((t,available[0],available,True))
+    for anchor in sorted(ev,key=lambda e:(e.official, e.reliability, bool(e.signal),e.updated or e.published or '',len(e.text)),reverse=True):
+        if not matches_filters(anchor,args.category,args.product,args.topic): continue
+        t=make_topic(anchor,args,cats)
+        proposals.append((t,anchor,[anchor],False))
+    for t,anchor,seed,resumed in proposals:
+        key=topic_key(t)
+        if key in seen: continue
+        seen.add(key)
+        row={'topic_id':key,'topic':t.title,'anchor_url':anchor.url,'category':t.category,'resumed':resumed}
+        decisions.append(row)
+        if not substantive(anchor):
+            row.update(status='rejected',reason='insufficient substantive source text'); report['rejected_topics']+=1; continue
+        d=duplicate(t,state.data['history'])
+        if not d and any(anchor.url in h.get('urls',[]) and slug(t.event)==h.get('event_id') for h in state.data['history']): d='source event already covered'
+        if d: row.update(status='duplicate',reason=d); report['duplicate_topics']+=1; continue
+        related_pool=[e for e in ev if related(anchor,e)]
+        # Keep anchor first; related sources are independently screened. No unrelated source padding.
+        evidence=diverse_evidence(t,seed,[] if resumed and len(seed)==len(t.evidence_ids) else related_pool,s,prevalidated=True)
+        if anchor.id not in {e.id for e in evidence}:
+            row.update(status='rejected',reason='anchor missing from research dossier'); report['rejected_topics']+=1; continue
+        policy=source_policy(t,evidence,s)
+        row.update(dossier_info(evidence),source_policy=policy)
+        if policy=='insufficient':
+            row.update(status='rejected',reason='insufficient independent sources and no substantive official primary-source scope'); report['rejected_topics']+=1; continue
+        t.evidence_ids=[e.id for e in evidence]
+        score=weighted(t.scores,scoring['topic'],TOPIC_MAX) if resumed else rank_topic(t,evidence,s,scoring['topic'])
+        row['score']=score
+        fingerprint=digest([(e.id,digest(e.text)) for e in evidence]); previous=state.data.get('editorial_rejections',{}).get(key,{})
+        if previous.get('fingerprint')==fingerprint and (date_parse(previous.get('at')) or now()-timedelta(days=2))>now()-timedelta(hours=24):
+            row.update(status='deferred',reason='unchanged evidence; recently rejected editorial review'); continue
+        # Ranking threshold is advisory: select defensible lower-ranked topics rather than bypass quality checks.
+        row.update(status='eligible',reason='priority' if score>=s.min_topic_score else 'evidence-qualified, below ranking target')
+        ranked.append((resumed,score,t,evidence,row))
+    ranked.sort(key=lambda x:(x[0],x[1]>=s.min_topic_score,x[4]['source_policy']=='multi_source',x[1]),reverse=True)
+    result=[]; anchors=[]
+    for resumed,score,t,evidence,row in ranked:
+        # Related titles / same method and same anchor do not monopolize the queue.
+        if any(similarity(t.event,x.event)>=.86 and t.category==x.category for x in anchors):
+            row.update(status='duplicate',reason='near-identical candidate title'); report['duplicate_topics']+=1; continue
+        if len(result)>=s.max_candidate_topics:
+            row.update(status='deferred',reason='candidate limit'); continue
+        anchors.append(t); row['status']='selected'; result.append((score,t,evidence))
+    report['qualified_topics']=len(result)
+    return result

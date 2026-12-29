@@ -16,7 +16,7 @@ def config(root): return load_config(root)
 @pytest.fixture
 def evidence():
     text='The example product offers a configurable research workspace. Users can organize notes in a project. The feature is currently in preview. The documentation describes a manual export workflow. '+('Different factual context is provided for editorial research. '*15)
-    return Evidence('evidence01','https://example.com/product','Example product official notes','Example Labs','official','platforms',True,95,stamp(),None,stamp(),'Public organization',text,100,signal_type='github_repository_stars')
+    return Evidence('evidence01','https://example.com/product','Example AI research workspace official notes','Example Labs','official','platforms',True,95,stamp(),None,stamp(),'Public organization',text,100,signal_type='github_repository_stars')
 @pytest.fixture
 def topic(evidence):
     return Topic(product='Example AI',event='Research workspace preview',feature='Research workspace',event_date=stamp(),release_status='preview',title='Tìm hiểu Example AI',category='platforms',content_type='Practical Workflow',search_intent='Tutorial',primary_keyword='Example AI',secondary_keywords=['AI workspace'],semantic_keywords=['ghi chú'],long_tail_keywords=['cách tổ chức ghi chú'],related_entities=['Example AI'],user_questions=['Dùng như thế nào?'],angle='Quy trình tổ chức ghi chú',evidence_ids=[evidence.id],scores=TopicScores(freshness=20,trend=15,utility=20,search_intent=15,reliability=15,originality=10,depth=5),rationale='Ví dụ có căn cứ')

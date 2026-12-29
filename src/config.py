@@ -45,6 +45,9 @@ class Settings(BaseModel):
     min_source_score: int = Field(default=12, ge=0, le=15)
     min_depth_score: int = Field(default=12, ge=0, le=15)
     min_utility_score: int = Field(default=12, ge=0, le=15)
+    allow_primary_source_articles: bool = True
+    model_cooldown_minutes: int = Field(default=45, ge=0, le=180)
+    gemini_timeout_seconds: int = Field(default=150, ge=30, le=240)
     min_article_words: int = Field(default=750, ge=350, le=2000)
 
 class Source(BaseModel):

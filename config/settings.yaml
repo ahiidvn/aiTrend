@@ -2,7 +2,7 @@ timezone: Asia/Ho_Chi_Minh
 language: vi-VN
 target_website: https://ahi.id.vn
 auto_publish: false
-max_articles_per_run: 2
+max_articles_per_run: 1
 discovery_lookback_days: 7
 min_topic_score: 75
 min_article_quality_score: 90
@@ -13,7 +13,7 @@ max_input_tokens: 90000
 max_output_tokens: 16000
 max_input_tokens_per_minute: 100000
 max_requests_per_minute: 4
-max_retries: 2
+max_retries: 0
 request_interval_seconds: 16
 max_source_items: 15
 max_fetch_pages: 60
@@ -27,9 +27,12 @@ max_repairs: 1
 model_verification_max_age_days: 60
 internal_links: true
 min_independent_sources: 2
-max_research_sources: 8
+max_research_sources: 5
 min_accuracy_score: 18
 min_source_score: 12
 min_depth_score: 12
 min_utility_score: 12
 min_article_words: 750
+allow_primary_source_articles: true
+model_cooldown_minutes: 45
+gemini_timeout_seconds: 150

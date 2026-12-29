@@ -53,11 +53,11 @@ def test_full_pipeline(root,config,topic,long_article,evidence,second_evidence,b
     topic.evidence_ids.append(second_evidence.id)
     monkeypatch.setenv("MAX_REQUESTS_PER_MINUTE","60"); monkeypatch.setenv("MAX_INPUT_TOKENS_PER_MINUTE","1000000")
     monkeypatch.setattr('src.main.collect',lambda *a,**k:[evidence,second_evidence]); monkeypatch.setattr('src.main.sitemap_links',lambda *a:[]); monkeypatch.setattr('src.ai.time.sleep',lambda x:None); monkeypatch.setenv('REQUEST_INTERVAL_SECONDS','0')
-    fake=Fake([TopicBatch(topics=[topic]).model_dump_json(),brief.model_dump_json(),article.model_dump_json(),review.model_dump_json(),article.model_dump_json(),review.model_dump_json()]); args=SimpleNamespace(mode='full',category='',product='',topic='',max_articles=1); r=report_base('integration','full')
-    pipeline(root,args,'integration',r,ai_client=fake,fetcher=object()); assert r['generated_articles']==1,r; assert r['status']=='SUCCESS' and len(fake.calls)==6
-    assert (root/r['output_paths'][0]/'article.html').exists(); assert len(json.loads((root/r['output_paths'][0]/'quality-report.json').read_text())['review']['review_rounds'])==2; assert State(root).data['history'] and State(root).quota()['requests']==6
+    fake=Fake([brief.model_dump_json(),article.model_dump_json(),review.model_dump_json(),article.model_dump_json(),review.model_dump_json()]); args=SimpleNamespace(mode='full',category='',product='',topic='',max_articles=1); r=report_base('integration','full')
+    pipeline(root,args,'integration',r,ai_client=fake,fetcher=object()); assert r['generated_articles']==1,r; assert r['status']=='SUCCESS' and len(fake.calls)==5
+    assert (root/r['output_paths'][0]/'article.html').exists(); assert len(json.loads((root/r['output_paths'][0]/'quality-report.json').read_text())['review']['review_rounds'])==2; assert State(root).data['history'] and State(root).quota()['requests']==5
     # Replay same topic: no second article and no repeat writing request.
-    r2=report_base('integration2','full'); pipeline(root,args,'integration2',r2,ai_client=Fake([TopicBatch(topics=[topic]).model_dump_json()]),fetcher=object()); assert r2['duplicate_topics']==1 and r2['generated_articles']==0
+    r2=report_base('integration2','full'); pipeline(root,args,'integration2',r2,ai_client=Fake([]),fetcher=object()); assert r2['duplicate_topics']>=1 and r2['generated_articles']==0
 
 def test_dry_run_no_writes(root):
     before=(root/'state/state.json').read_bytes(); r=report_base('dry','dry-run'); args=SimpleNamespace(mode='dry-run',category='',product='',topic='',max_articles=None)
@@ -72,12 +72,12 @@ def test_pipeline_rejects_unsupported(root,config,topic,long_article,evidence,se
     # One repair, still unsupported, so only a rejected draft is saved.
     args=SimpleNamespace(mode='full',category='',product='',topic='',max_articles=1); r=report_base('rejected-integration','full')
     # Identical repair input must have its own cache key; provide repair response.
-    fake=Fake([TopicBatch(topics=[topic]).model_dump_json(),brief.model_dump_json(),article.model_dump_json(),review.model_dump_json(),article.model_dump_json(),review.model_dump_json(),article.model_dump_json(),review.model_dump_json()]); pipeline(root,args,'rejected-integration',r,ai_client=fake,fetcher=object())
+    fake=Fake([brief.model_dump_json(),article.model_dump_json(),review.model_dump_json(),article.model_dump_json(),review.model_dump_json(),article.model_dump_json(),review.model_dump_json()]); pipeline(root,args,'rejected-integration',r,ai_client=fake,fetcher=object())
     assert r['generated_articles']==0 and r['output_paths'][0].startswith('rejected/') and not list((root/'output').rglob('article.html'))
 
 def test_no_topics_is_not_success(root,config,evidence,monkeypatch):
     monkeypatch.setattr('src.main.collect',lambda *a,**k:[evidence]); monkeypatch.setenv('REQUEST_INTERVAL_SECONDS','0')
-    fake=Fake([TopicBatch(topics=[]).model_dump_json()]); args=SimpleNamespace(mode='full',category='',product='',topic='',max_articles=1); r=report_base('none','full')
+    fake=Fake([]); args=SimpleNamespace(mode='full',category='',product='',topic='',max_articles=1); r=report_base('none','full')
     pipeline(root,args,'none',r,ai_client=fake,fetcher=object()); assert r['status']=='NO_QUALIFIED_TOPICS' and r['generated_articles']==0
 
 def test_discovery_only_no_ai(root,evidence,monkeypatch):

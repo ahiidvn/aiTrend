@@ -9,7 +9,7 @@ from markdown_it import MarkdownIt
 from .network import canonical_url,FetchError
 from .storage import atomic_text,atomic_json,safe_path,slug,digest,stamp
 from .intelligence import words,similarity,weighted,QUALITY_MAX,duplicate,fingerprint,topic_key
-from .research import is_prompt_topic,independent_sources,dossier_info
+from .research import is_prompt_topic,independent_sources,dossier_info,source_policy
 
 MD=MarkdownIt('commonmark',{'html':False,'linkify':False,'typographer':False}).enable('table')
 ALLOWED=['p','h2','h3','h4','strong','em','ul','ol','li','blockquote','table','thead','tbody','tr','th','td','pre','code','a','hr','br','div']
@@ -55,7 +55,11 @@ def validate_article(a,t,evidence,history,s=None):
     if count<(s.min_article_words if s else 350): errors.append('Article too short for useful editorial review')
     if s:
         cited={c.source_id for c in all_claims(a)}
-        if independent_sources([e for e in evidence if e.id in cited])<s.min_independent_sources: errors.append('Article claims lack independent publisher coverage')
+        policy=source_policy(t,evidence,s); cited_policy=source_policy(t,[e for e in evidence if e.id in cited],s)
+        if policy=='multi_source' and cited_policy!='multi_source': errors.append('Article claims lack independent publisher coverage')
+        if policy=='official_primary_only' and cited_policy=='insufficient': errors.append('Article claims lack official primary-source coverage')
+        if policy=='insufficient': errors.append('Article source policy insufficient')
+        if policy=='official_primary_only' and not any(re.search(r'(chưa|không)[^.]{0,150}độc lập',x,re.I) for x in a.limitations): errors.append('Disclose lack of independent verification in limitations')
         # Stop obvious filler: repeated long paragraphs and near-identical sections.
         paragraphs=[' '.join(words(p)) for section in a.sections for p in section.markdown.split('\n\n') if len(words(p))>=35]
         if len(paragraphs)!=len(set(paragraphs)): errors.append('Repeated paragraphs')
@@ -149,7 +153,7 @@ def quality_markdown(report):
     lines.extend(['','## Các vòng rà soát','| Vòng | Điểm | Lỗi chặn |','|---|---:|---:|'])
     for row in r.get('review_rounds',[]): lines.append(f"| {markdown_escape(row.get('stage',''))} | {row.get('quality_score',0)} | {len(row.get('deterministic_errors',[]))} |")
     dossier=r.get('research_dossier',{})
-    lines.extend(['','## Hồ sơ nguồn',f"- Số nguồn: {dossier.get('source_count',0)}",f"- Nguồn chính thức: {dossier.get('official_count',0)}",f"- Nhà xuất bản độc lập: {len(dossier.get('independent_publishers',[]))}"])
+    lines.extend(['','## Hồ sơ nguồn',f"- Số nguồn: {dossier.get('source_count',0)}",f"- Nguồn chính thức: {dossier.get('official_count',0)}",f"- Chính sách nguồn: {r.get('source_policy','chưa ghi nhận')}",f"- Nhà xuất bản độc lập: {len(dossier.get('independent_publishers',[]))}"])
     for heading,items in [('Lỗi chặn xuất bài',report.get('errors',[])),('Cảnh báo',report.get('warnings',[])),('Vấn đề thực tế',r.get('factual_issues',[])),('Nhận xét biên tập',r.get('issues',[])),('Đề xuất cải thiện',r.get('improvements',[]))]:
         lines.extend(['','## '+heading]); lines.extend('- '+markdown_escape(x) for x in items) if items else lines.append('Không có mục được ghi nhận.')
     return '\n'.join(lines)+'\n'
@@ -163,11 +167,12 @@ def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,statu
     if target.exists(): raise FileExistsError('Output already exists; refusing overwrite')
     target.parent.mkdir(parents=True,exist_ok=True)
     temp=Path(tempfile.mkdtemp(prefix='.article-',dir=target.parent))
-    meta={'title':a.title,'seo_title':a.seo_title,'slug':article_slug,'description':a.description,'category':a.category,'tags':a.tags,'blogger_labels':a.tags,'primary_keyword':t.primary_keyword,'secondary_keywords':t.secondary_keywords,'semantic_keywords':t.semantic_keywords,'long_tail_keywords':t.long_tail_keywords,'related_entities':t.related_entities,'user_questions':t.user_questions,'search_intent':t.search_intent,'content_type':t.content_type,'product_name':t.product,'product_id':product,'topic_id':topic_key(t),'event':t.event,'event_date':t.event_date or None,'release_status':t.release_status,'summary':a.summary,'generated_at':stamp_value,'publication_date':None,'last_verified_at':stamp_value,'sources':[e.url for e in evidence],'suggested_internal_links':internal,'editorial_status':'awaiting_human_review' if status=='ready' else 'rejected','ai_assisted':True}
+    meta={'title':a.title,'seo_title':a.seo_title,'slug':article_slug,'description':a.description,'category':a.category,'tags':a.tags,'blogger_labels':a.tags,'primary_keyword':(brief.seo_primary_keyword if brief and brief.seo_primary_keyword else t.primary_keyword),'secondary_keywords':(brief.seo_secondary_keywords if brief and brief.seo_secondary_keywords else t.secondary_keywords),'semantic_keywords':t.semantic_keywords,'long_tail_keywords':t.long_tail_keywords,'related_entities':t.related_entities,'user_questions':t.user_questions,'search_intent':(brief.seo_search_intent if brief and brief.seo_search_intent else t.search_intent),'content_type':t.content_type,'product_name':t.product,'product_id':product,'topic_id':topic_key(t),'event':t.event,'event_date':t.event_date or None,'release_status':t.release_status,'summary':a.summary,'generated_at':stamp_value,'publication_date':None,'last_verified_at':stamp_value,'sources':[e.url for e in evidence],'suggested_internal_links':internal,'source_policy':review.get('source_policy',source_policy(t,evidence,s)),'editorial_status':'awaiting_human_review' if status=='ready' else 'rejected','ai_assisted':True}
     report={'status':status,'topic_score':score,'quality_score':review.get('quality_score',0),'review':review,'errors':errors,'warnings':warnings,'word_count':count,'human_reviewed':False}
     try:
         if status=='ready':
             body=assemble(a,t,evidence,internal)
+            if meta['source_policy']=='official_primary_only': body='*Phạm vi xác minh: bài phân tích dựa trên tài liệu chính thức, chưa có đối chiếu độc lập. Các ví dụ đề xuất chưa được thử nghiệm.*\n\n'+body
             front=yaml.safe_dump(meta,allow_unicode=True,sort_keys=False,width=120)
             # H1 is archive title only; Blogger receives body fragment.
             atomic_text(temp/'article.md','---\n'+front+'---\n\n# '+markdown_escape(a.title)+'\n\n'+body)
