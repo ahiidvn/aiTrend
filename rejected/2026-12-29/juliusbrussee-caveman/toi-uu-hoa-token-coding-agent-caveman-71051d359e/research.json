@@ -1,0 +1,274 @@
+{
+  "topic": {
+    "product": "juliusbrussee/caveman",
+    "event": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "feature": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub prompt engineering projects"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "7c54fa4f1ed3ec23"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 7,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "claims": [
+    {
+      "claim": "Caveman giúp AI phản hồi ngắn gọn hơn mà vẫn đảm bảo tính chính xác của mã nguồn.",
+      "source_id": "7c54fa4f1ed3ec23",
+      "excerpt": "Caveman make your AI agent say less and read less. Code stay exact."
+    },
+    {
+      "claim": "Caveman sử dụng cấu trúc phản hồi cụ thể để loại bỏ nội dung thừa.",
+      "source_id": "7c54fa4f1ed3ec23",
+      "excerpt": "Every reply follows the same structure. Rule What it means Answer first [thing] [action] [reason]"
+    },
+    {
+      "claim": "Các lệnh như /caveman và /ultracave cho phép người dùng tùy chọn mức độ tinh giản token.",
+      "source_id": "7c54fa4f1ed3ec23",
+      "excerpt": "Pick your club: Skill Same answer Tokens /caveman New object ref each render"
+    },
+    {
+      "claim": "Caveman hỗ trợ cài đặt qua CLI và tích hợp tự động vào nhiều coding agent.",
+      "source_id": "7c54fa4f1ed3ec23",
+      "excerpt": "One command. Mac, Linux, Windows. Caveman find your agents and your logins"
+    },
+    {
+      "claim": "Công cụ có thể được cài đặt như một plugin cho các môi trường như Claude Code hoặc Gemini CLI.",
+      "source_id": "7c54fa4f1ed3ec23",
+      "excerpt": "claude plugin marketplace add JuliusBrussee/caveman && claude plugin install caveman@caveman # Gemini CLI gemini extensions install"
+    },
+    {
+      "claim": "Caveman có thể giảm số lượng token phản hồi cho các yêu cầu code cụ thể.",
+      "source_id": "7c54fa4f1ed3ec23",
+      "excerpt": "Normal agent · 63 tokens Caveman agent · 20 tokens"
+    },
+    {
+      "claim": "Các bộ quy tắc tinh giản nội dung cũng tiêu tốn một lượng token nhất định.",
+      "source_id": "7c54fa4f1ed3ec23",
+      "excerpt": "The rules cost about 1,160 tokens of input"
+    },
+    {
+      "claim": "Caveman giúp tối ưu hóa hiệu suất và chi phí của coding agent thông qua tinh giản phản hồi.",
+      "source_id": "7c54fa4f1ed3ec23",
+      "excerpt": "why many token when few do trick Caveman make your AI agent say less and read less. Code stay exact."
+    },
+    {
+      "claim": "Caveman giúp tối ưu hóa hiệu suất và chi phí của coding agent thông qua tinh giản phản hồi.",
+      "source_id": "7c54fa4f1ed3ec23",
+      "excerpt": "why many token when few do trick Caveman make your AI agent say less and read less. Code stay exact."
+    }
+  ],
+  "limitations": [
+    "Toàn bộ thông tin về hiệu năng và tính năng dựa trên tài liệu từ dự án chính thức và chưa được đối chiếu bởi các nguồn độc lập.",
+    "Việc cắt giảm tự động có thể làm mất đi các ngữ cảnh chi tiết trong những yêu cầu logic phức tạp.",
+    "Chi phí cho các bộ quy tắc tinh giản (prompt overhead) có thể ảnh hưởng đến tổng token nếu tần suất truy vấn thấp.",
+    "Hiệu quả tiết kiệm chi phí phụ thuộc vào mô hình tính giá (token vs. request) của từng nền tảng dịch vụ AI.",
+    "Tính ổn định trên môi trường web (trình duyệt) chưa được kiểm thử toàn diện so với môi trường terminal."
+  ],
+  "editorial_notes": [
+    "Bài viết cần nhấn mạnh việc người đọc nên tự thực hiện so sánh log token của chính họ thay vì tin tưởng tuyệt đối vào số liệu benchmark của dự án.",
+    "Cần lưu ý lập trình viên rằng Caveman là dự án cộng đồng, hiệu quả có thể biến động theo thời gian và sự thay đổi của mô hình AI.",
+    "Tránh khẳng định công cụ hoạt động hoàn hảo trên mọi nền tảng web hoặc ứng dụng di động."
+  ],
+  "research_brief": {
+    "audience": "Các lập trình viên và người dùng coding agent (như Claude Code, Codex, Gemini CLI) muốn tối ưu hóa chi phí và giảm độ trễ phản hồi bằng cách tinh giản token.",
+    "reader_problem": "Người dùng thường gặp tình trạng coding agent phản hồi quá dài dòng, tốn token không cần thiết nhưng vẫn cần giữ nguyên độ chính xác của mã nguồn.",
+    "distinct_angle": "Phân tích cơ chế kỹ thuật của Caveman trong việc tối ưu hóa token thông qua proxy cục bộ và các bộ quy tắc tinh giản nội dung, thay vì chỉ là một công cụ đơn lẻ.",
+    "findings": [
+      {
+        "statement": "Caveman giảm lượng token phản hồi bằng cách áp dụng các bộ quy tắc tinh giản giúp AI tóm tắt câu trả lời trong khi vẫn giữ nguyên tính chính xác của mã nguồn.",
+        "evidence_ids": [
+          "7c54fa4f1ed3ec23"
+        ],
+        "excerpt": "Caveman make your AI agent say less and read less. Code stay exact.",
+        "excerpt_source_id": "7c54fa4f1ed3ec23",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Công cụ này cung cấp nhiều mức độ tinh giản khác nhau, từ /caveman (mặc định) đến /ultracave, cho phép kiểm soát mức độ cắt giảm token tùy theo nhu cầu.",
+        "evidence_ids": [
+          "7c54fa4f1ed3ec23"
+        ],
+        "excerpt": "Pick your club: Skill Same answer Tokens /caveman New object ref each render",
+        "excerpt_source_id": "7c54fa4f1ed3ec23",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Caveman hoạt động như một skill và proxy cục bộ trên máy tính hỗ trợ các agent lập trình CLI như Claude Code, Gemini CLI hay Codex.",
+        "evidence_ids": [
+          "7c54fa4f1ed3ec23"
+        ],
+        "excerpt": "It runs on your machine, with your keys and your Claude Pro/Max login.",
+        "excerpt_source_id": "7c54fa4f1ed3ec23",
+        "certainty": "qualified"
+      }
+    ],
+    "uncertainties": [
+      "Khả năng hoạt động ổn định khi kết nối với các plugin Claude trên giao diện Web hoặc ứng dụng di động chưa được kiểm thử toàn diện.",
+      "Hiệu quả tiết kiệm chi phí thực tế có thể thay đổi tùy thuộc vào mô hình AI và bảng giá theo lượt truy vấn (request) thay vì theo token.",
+      "Tài liệu không liệt kê cụ thể danh sách 30+ công cụ được hỗ trợ, chỉ đề cập chung là hỗ trợ hơn 30 agent.",
+      "Tác giả chỉ rõ chưa kiểm thử toàn diện trên Claude web, ứng dụng di động hoặc môi trường không phải terminal.",
+      "Chỉ áp dụng ổn định cho môi trường terminal cục bộ có Node.js 22.13+; chưa được chứng minh hoạt động hoàn chỉnh trên Claude web hay ứng dụng di động."
+    ],
+    "outline": [
+      "Cơ chế hoạt động của Caveman trong việc tối ưu hóa coding agent",
+      "Phân biệt các cấp độ tinh giản token: Từ /caveman đến /ultracave",
+      "Hướng dẫn cài đặt và tích hợp với các môi trường lập trình phổ biến",
+      "Quy trình kiểm tra hiệu quả tinh giản token trên dự án thực tế",
+      "Các lưu ý về giới hạn và rủi ro khi sử dụng công cụ proxy cục bộ"
+    ],
+    "practical_examples": [
+      "Sử dụng lệnh npx @caveman-ai/cli@latest để cài đặt nhanh trên môi trường Node.js 22.13+.",
+      "Chuyển đổi các câu trả lời giải thích dài dòng của React component sang định dạng tóm tắt sử dụng lệnh /caveman.",
+      "Cấu hình plugin cho Claude Code thông qua marketplace để tự động kích hoạt chế độ tinh giản trong mỗi phiên làm việc."
+    ],
+    "editorial_risks": [
+      "Người dùng có thể nhầm lẫn giữa việc tiết kiệm token và tiết kiệm chi phí thực tế trên các nền tảng tính phí theo request.",
+      "Việc tự động cắt giảm nội dung (Read less) có thể vô tình loại bỏ thông tin ngữ cảnh quan trọng nếu không được kiểm tra kỹ."
+    ],
+    "source_assessment": "Dữ liệu được lấy từ repository chính thức của dự án (GitHub). Đây là nguồn thông tin kỹ thuật trực tiếp, chưa có đánh giá độc lập về hiệu năng thực tế ngoài các báo cáo từ dự án.",
+    "workflow_goal": "Thiết lập quy trình tinh giản luồng phản hồi của coding agent để giảm token mà không làm mất thông tin quan trọng.",
+    "workflow_plan": [
+      "Bước 1: Cài đặt CLI của Caveman và xác thực quyền truy cập vào các coding agent hiện có.",
+      "Bước 2: Kích hoạt plugin cho môi trường làm việc cụ thể (ví dụ: Claude Code hoặc Gemini CLI).",
+      "Bước 3: Thực hiện một yêu cầu code mẫu và so sánh số lượng token phản hồi trước/sau khi sử dụng lệnh /caveman.",
+      "Bước 4: Tinh chỉnh mức độ cắt giảm bằng /ultracave nếu kết quả vẫn chưa đạt yêu cầu về độ ngắn gọn."
+    ],
+    "trend_assessment": "Caveman đang là một dự án nhận được sự quan tâm đáng kể từ cộng đồng lập trình trên GitHub, phản ánh xu hướng tối ưu hóa chi phí cho các agent AI chuyên dụng.",
+    "reader_outcome": "Độc giả hiểu cách vận hành của Caveman và có thể tự thực hiện quy trình cài đặt, cấu hình để cắt giảm token cho các coding agent trên máy cá nhân.",
+    "must_answer": [
+      "Caveman hoạt động như thế nào để cắt giảm token mà không ảnh hưởng đến code?",
+      "Làm sao để biết công cụ có thực sự hiệu quả trong việc giảm token trong phiên làm việc của mình?"
+    ],
+    "practical_scenario": "Người dùng đang sử dụng Claude Code để sửa lỗi React component. Thay vì nhận lại toàn bộ đoạn giải thích dài, người dùng kích hoạt /caveman để nhận được giải pháp (ví dụ: dùng useMemo) chỉ với 20 token thay vì 63 token như ban đầu.",
+    "verification_plan": "Độc giả có thể kiểm tra kết quả bằng cách so sánh token đầu ra của agent trong terminal trước và sau khi kích hoạt Caveman bằng cách quan sát log hoặc công cụ đếm token tích hợp.",
+    "excluded_claims": [
+      "Các số liệu cụ thể về hiệu năng như '21% rẻ hơn Codex' hoặc kết quả từ Terminal-Bench được trích dẫn như một quan sát của dự án, cần được hiểu là kết quả tự đo lường của tác giả.",
+      "Không khẳng định công cụ hoạt động hoàn hảo trên mọi nền tảng web.",
+      "Khẳng định các số liệu cụ thể về tiết kiệm chi phí (ví dụ: '21% rẻ hơn Codex') như là sự thật hiển nhiên, vì đây là dữ liệu tự đo lường của tác giả dự án.",
+      "Khẳng định công cụ hoạt động hoàn hảo trên mọi nền tảng web hoặc ứng dụng di động.",
+      "Khẳng định chắc chắn về tính ổn định khi sử dụng với Claude plugin trên web hoặc thiết bị di động vì tác giả thừa nhận chưa kiểm thử toàn diện.",
+      "Các khẳng định cụ thể về việc tiết kiệm 21% chi phí so với các đối thủ như Codex hay các số liệu benchmark riêng lẻ vì đó là kết quả tự đo lường của dự án.",
+      "Khẳng định tính ổn định tuyệt đối khi sử dụng với Claude plugin trên môi trường Web.",
+      "Tuyên bố Caveman giúp tiết kiệm chi phí cho các nền tảng tính phí theo từng request như GitHub Copilot.",
+      "Coi kết quả tiết kiệm 21% chi phí so với Codex trên Terminal-Bench là số liệu đo lường độc lập ngoài dự án.",
+      "Khẳng định công cụ hoạt động ổn định trên giao diện Claude Web hoặc ứng dụng di động."
+    ],
+    "seo_primary_keyword": "tối ưu hóa token cho coding agent",
+    "seo_secondary_keywords": [
+      "giảm chi phí AI agent",
+      "Caveman code",
+      "tối ưu prompt lập trình"
+    ],
+    "seo_search_intent": "Tutorial"
+  },
+  "editorial_plan": {
+    "thesis": "Áp dụng Caveman để tối ưu lượng token cho coding agent CLI là giải pháp phù hợp khi trả phí theo token, nhưng không mang lại hiệu quả chi phí cho mô hình tính phí theo lượt truy vấn.",
+    "reader_decision": "Quyết định tích hợp Caveman vào công cụ lập trình terminal dựa trên hình thức tính phí token của nhà cung cấp mô hình AI.",
+    "counterargument": "Việc tinh giản tối đa lời giải thích có thể làm mất đi bối cảnh hướng dẫn chi tiết cho người mới, đồng thời bộ quy tắc rút gọn làm tốn khoảng 1.160 input token ban đầu.",
+    "tradeoff": "Đánh đổi sự giải thích dài dòng lấy tốc độ và tiết kiệm token đầu ra, nhưng phải duy trì môi trường Node.js 22.13+ và chấp nhận giới hạn trên giao diện web.",
+    "original_contribution": "Thiết kế quy trình 4 bước thẩm định hiệu quả tiết kiệm token thực tế trên môi trường terminal cá nhân bằng cách đối chiếu log token trước và sau khi dùng lệnh /caveman.",
+    "verification_method": "Người dùng kiểm tra bằng cách so sánh chỉ số token phản hồi đầu ra ghi nhận trên log terminal của agent trước và sau khi bật chế độ /caveman.",
+    "finding_assessments": [
+      {
+        "finding_index": 0,
+        "verdict": "supported",
+        "safe_statement": "",
+        "boundary": "",
+        "rationale": "Tài liệu GitHub của dự án xác nhận Caveman giúp agent AI viết ngắn gọn hơn và đọc ít hơn trong khi giữ nguyên tính chính xác của mã nguồn."
+      },
+      {
+        "finding_index": 1,
+        "verdict": "supported",
+        "safe_statement": "",
+        "boundary": "",
+        "rationale": "Tài liệu dự án liệt kê rõ ràng các lệnh tinh giản như /caveman (20 token), /ultracave (14 token) và /megacave (13 token)."
+      },
+      {
+        "finding_index": 2,
+        "verdict": "qualified",
+        "safe_statement": "Caveman hoạt động như một skill và proxy cục bộ trên máy tính hỗ trợ các agent lập trình CLI như Claude Code, Gemini CLI hay Codex.",
+        "boundary": "Chỉ áp dụng ổn định cho môi trường terminal cục bộ có Node.js 22.13+; chưa được chứng minh hoạt động hoàn chỉnh trên Claude web hay ứng dụng di động.",
+        "rationale": "Tài liệu nêu rõ công cụ chạy cục bộ với các API key của người dùng, nhưng tác giả thừa nhận chưa kiểm thử end-to-end trên web và mobile."
+      }
+    ],
+    "excluded_claims": [
+      "Tuyên bố Caveman giúp tiết kiệm chi phí cho các nền tảng tính phí theo từng request như GitHub Copilot.",
+      "Coi kết quả tiết kiệm 21% chi phí so với Codex trên Terminal-Bench là số liệu đo lường độc lập ngoài dự án.",
+      "Khẳng định công cụ hoạt động ổn định trên giao diện Claude Web hoặc ứng dụng di động."
+    ]
+  },
+  "dossier": {
+    "source_count": 1,
+    "independent_publishers": [
+      "github:juliusbrussee"
+    ],
+    "official_count": 0,
+    "observed_signals": [
+      {
+        "source_id": "7c54fa4f1ed3ec23",
+        "type": "github_repository_stars",
+        "count": 129380,
+        "observed_at": "2026-12-29T14:01:00.967066+00:00",
+        "signal_url": "https://github.com/JuliusBrussee/caveman",
+        "signal_details": {
+          "fresh_observation": true,
+          "activity_at": "2026-12-28T16:39:55+00:00",
+          "comments": 0
+        }
+      }
+    ]
+  },
+  "workflow_steps": [
+    {
+      "kind": "command",
+      "title": "Cài đặt Caveman qua CLI",
+      "input": "Người dùng đã cài đặt Node.js phiên bản 22.13 trở lên và sẵn sàng cấu hình môi trường lập trình.",
+      "prompt": "npx @caveman-ai/cli@latest",
+      "expected_output": "Caveman CLI được cài đặt thành công, tự động quét các agent hiện có trên máy (như Claude Code hoặc Gemini CLI).",
+      "validation": "Chạy lại lệnh CLI hoặc kiểm tra thư mục cài đặt plugin trong cấu hình của các agent để xác nhận sự xuất hiện của Caveman.",
+      "handoff": "Plugin đã sẵn sàng để kích hoạt thông qua lệnh hoặc cấu hình trực tiếp trong phiên làm việc của agent."
+    },
+    {
+      "kind": "ai_prompt",
+      "title": "Tinh giản phản hồi với lệnh /caveman",
+      "input": "[INPUT: react_code_snippet] Người dùng cung cấp đoạn mã React gây ra lỗi re-render do truyền tham chiếu object mới liên tục trong mỗi chu kỳ render của component.",
+      "prompt": "[CONTEXT]\nBạn là một coding agent chuyên nghiệp đang áp dụng các bộ quy tắc của Caveman để tinh giản phản hồi, đảm bảo tốc độ tối ưu và giảm thiểu tiêu thụ token mà không làm mất thông tin kỹ thuật cốt lõi.\n\n[INPUT]\n[INPUT: react_code_snippet]\n\n[TASK]\n1. Phân tích đoạn mã React đầu vào để xác định nguyên nhân gây ra lỗi re-render không mong muốn.\n2. Đề xuất giải pháp sử dụng useMemo hoặc các kỹ thuật memoization tương đương để duy trì tham chiếu object.\n3. Trình bày câu trả lời tuân thủ nghiêm ngặt cấu trúc: [Hiện tượng] [Giải pháp] [Nguyên nhân].\n4. Loại bỏ hoàn toàn các câu chào hỏi, lời dẫn dắt lịch sự, giải thích rườm rà hoặc recap lại yêu cầu của người dùng.\n\n[CONSTRAINTS]\n- Tổng số lượng token đầu ra (đếm theo tiktoken o200k) phải được kiểm soát chặt chẽ trong khoảng từ 15 đến 20 token.\n- Không sử dụng bất kỳ lời dẫn dắt nào như 'Dưới đây là giải pháp...' hoặc 'Tôi đề xuất bạn...'.\n- Mã nguồn React phải chuẩn xác về cú pháp và tối ưu hóa theo tiêu chuẩn hiện đại.\n\n[OUTPUT]\nMột đoạn văn bản kỹ thuật cực kỳ súc tích kèm theo đoạn mã sửa lỗi mini (nếu cần).\n\n[QUALITY CHECK]\n- Kiểm tra số lượng token đầu ra bằng bộ đếm tiktoken o200k sau khi hoàn thành.\n- Nếu tổng số token vượt quá 25, hãy thực hiện cắt tỉa các từ không mang nghĩa kỹ thuật cho đến khi đáp ứng đúng giới hạn yêu cầu.\n- Đảm bảo giải pháp useMemo được áp dụng chính xác cho object tham chiếu.",
+      "expected_output": "Một câu trả lời đúng cấu trúc Caveman: 'New object ref each render. Wrap the prop in useMemo.' kèm đoạn mã useMemo tương ứng, với tổng token dưới 25.",
+      "validation": "Sử dụng công cụ tiktoken để đếm số token đầu ra thực tế. Xác nhận rằng giải pháp đề xuất (useMemo) có khả năng xử lý đúng lỗi logic re-render của React.",
+      "handoff": "Kết quả này sẽ được so sánh với các phiên phản hồi không áp dụng Caveman để tính toán tỷ lệ tiết kiệm token cụ thể."
+    },
+    {
+      "kind": "ai_prompt",
+      "title": "Phân tích hiệu năng tinh giản Token",
+      "input": "[INPUT: comparison_data] Một tập dữ liệu chứa: (1) Tổng số token phản hồi từ session mặc định, (2) Tổng số token phản hồi từ session đã áp dụng /caveman hoặc /ultracave, và (3) Các đoạn code kết quả từ cả hai phiên.",
+      "prompt": "[CONTEXT]\nBạn đóng vai trò là chuyên gia phân tích hiệu suất tối ưu hóa AI. Caveman là một công cụ proxy cục bộ giúp rút gọn phản hồi của coding agent thông qua các quy tắc biên tập nội dung, giảm tiêu thụ token mà không làm mất thông tin ngữ cảnh quan trọng.\n\n[INPUT]\n[INPUT: comparison_data]\n\n[TASK]\n1. Tính toán tỷ lệ phần trăm tiết kiệm token giữa phiên mặc định và phiên sử dụng Caveman.\n2. Thực hiện đánh giá đối chiếu (diff) các đoạn code kết quả để xác định xem việc tinh giản có gây ra lỗi logic, thiếu sót khai báo thư viện hay bỏ lỡ các bước thực hiện quan trọng hay không.\n3. Thiết lập bảng so sánh hiệu suất với các cột: Phiên bản, Tổng số Token, Độ chính xác code (Thành công/Lỗi/Cảnh báo), và Tỷ lệ nén.\n4. Đưa ra khuyến nghị dựa trên kết quả: Khi nào người dùng nên ưu tiên dùng /caveman so với /ultracave dựa trên tính phức tạp của mã nguồn được xử lý.\n\n[CONSTRAINTS]\n- Chỉ sử dụng số liệu thực tế được cung cấp trong [INPUT: comparison_data].\n- Không giả định kết quả nếu dữ liệu thiếu hụt hoặc không có log rõ ràng.\n- Bỏ qua các tuyên bố tiếp thị về tiết kiệm chi phí; tập trung vào số lượng token thực tế (tiktoken o200k) và tính toàn vẹn của mã nguồn.\n\n[OUTPUT]\nMột báo cáo phân tích định lượng bao gồm: Bảng so sánh chi tiết, xác nhận trạng thái logic của code, và hướng dẫn cấu hình tối ưu cho các phiên lập trình tiếp theo.\n\n[QUALITY CHECK]\n- Kiểm tra tính nhất quán: Tổng token của phiên Caveman phải nhỏ hơn hoặc bằng phiên mặc định.\n- Xác nhận kết luận về tính toàn vẹn của code phải dựa trên sự đối chiếu 1:1 các lệnh gọi hàm, cấu trúc React (ví dụ: useMemo) và logic xử lý được cung cấp trong INPUT.",
+      "expected_output": "Báo cáo phân tích định lượng bao gồm bảng so sánh hiệu quả token, kết quả kiểm tra logic mã nguồn qua so sánh diff và khuyến nghị cấu hình phù hợp cho lập trình viên.",
+      "validation": "Người dùng so sánh bảng kết quả với log terminal thực tế. Nếu tỷ lệ tiết kiệm token không khớp với dữ liệu đầu vào hoặc đánh giá code bị sai lệch logic, cần thực hiện lại quy trình đếm token thủ công để hiệu chỉnh.",
+      "handoff": "Báo cáo này là tài liệu cơ sở để người dùng chọn chiến lược cấu hình mặc định (Caveman hoặc UltraCave) cho môi trường lập trình của họ."
+    }
+  ]
+}

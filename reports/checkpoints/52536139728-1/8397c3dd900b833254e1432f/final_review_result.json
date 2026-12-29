@@ -1,0 +1,901 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "final_review_result",
+  "topic": {
+    "product": "AI Prompt Engineering",
+    "event": "Prompt engineering | OpenAI API",
+    "feature": "Prompt engineering | OpenAI API",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "Prompt engineering | OpenAI API",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "Prompt engineering | OpenAI API",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "OpenAI prompt engineering"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "ac18e5bd381cb1c9",
+      "41b5314d04cc6b38"
+    ],
+    "scores": {
+      "freshness": 12,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.0.1",
+  "sources": [
+    {
+      "id": "ac18e5bd381cb1c9",
+      "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+      "title": "Prompt engineering | OpenAI API",
+      "source": "OpenAI prompt engineering",
+      "source_id": "openai_prompting",
+      "category": "prompts",
+      "official": true,
+      "reliability": 95,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-29T14:00:59.381694+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "openai",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    },
+    {
+      "id": "41b5314d04cc6b38",
+      "url": "https://github.com/promptslab/Awesome-Prompt-Engineering",
+      "title": "GitHub - promptslab/Awesome-Prompt-Engineering: This repository contains a hand-curated resources for Prompt Engineering with a focus on Generative Pre-trained Transformer (GPT), ChatGPT, PaLM etc",
+      "source": "Community curated prompt engineering resources",
+      "source_id": "github_prompt_collection",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-29T14:01:00.073504+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:promptslab",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [
+    "Depth review lacks a traceable substantive rationale: conclusion",
+    "Depth review lacks a traceable substantive rationale: section_3",
+    "Depth review lacks a traceable substantive rationale: section_6",
+    "Missing grounded editorial argument: thesis",
+    "Reader answer has no traceable evidence: 0"
+  ],
+  "data": {
+    "scores": {
+      "accuracy": 18,
+      "sources": 13,
+      "depth": 14,
+      "utility": 14,
+      "originality": 8,
+      "seo": 9,
+      "vietnamese": 9,
+      "formatting": 5
+    },
+    "supported": true,
+    "original": true,
+    "fake_experience": false,
+    "factual_issues": [],
+    "issues": [],
+    "improvements": [],
+    "criterion_notes": {
+      "accuracy": "Tat ca cac tuyen bo ky thuat va canh bao ve cau truc phan hoi deu bam sat tai lieu chinh thuc.",
+      "sources": "Su dung dung va du hai nguon gom tai lieu chinh thuc OpenAI va danh muc tai nguyen GitHub.",
+      "depth": "Phan tich ro rang trade-off khi xu ly du lieu dau ra va rủi ro cua chi muc mang co dinh.",
+      "utility": "Cung cap workflow thuc hanh cu the cung cac buoc kiem tra log va xu ly du lieu an toan.",
+      "originality": "Xay dung cach tiep can rieng ve quy trinh kiem thu va quan ly du lieu API thay vi dich tho.",
+      "seo": "Meta title, description va cau truc heading giai quyet dung search intent huong dan ky thuat.",
+      "vietnamese": "Van phong tieng Viet mach lac, dung thuat ngữ chuyen nganh va trinh bay ro rang, tu nhien.",
+      "formatting": "Cau truc markdown chuan, phan chia cac muc hop ly va de doc cho lap trinh vien."
+    },
+    "reader_value": {
+      "answer_complete": true,
+      "specific_analysis": true,
+      "actionable": true,
+      "coherent": true,
+      "natural_language": true,
+      "metadata_faithful": true
+    },
+    "blocking_issues": [],
+    "quality_score": 90.0,
+    "stage": "final_review_after_repair_1",
+    "deterministic_errors": [],
+    "gate_errors": [
+      "Depth review lacks a traceable substantive rationale: conclusion",
+      "Depth review lacks a traceable substantive rationale: section_3",
+      "Depth review lacks a traceable substantive rationale: section_6",
+      "Missing grounded editorial argument: thesis",
+      "Reader answer has no traceable evidence: 0"
+    ],
+    "word_count": 2393,
+    "content_audit": {
+      "depth": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 6,
+          "minimum_developed_sections": 5,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive"
+        },
+        "narrative_words": 1596,
+        "introduction_words": 78,
+        "conclusion_words": 55,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Rủi ro khi truy xuất dữ liệu bằng chỉ mục cố định",
+            "words": 168,
+            "paragraph_words": [
+              51,
+              117
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Giải pháp: Tận dụng thuộc tính tiện ích từ SDK",
+            "words": 171,
+            "paragraph_words": [
+              63,
+              108
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Cập nhật hệ sinh thái và công cụ hỗ trợ",
+            "words": 251,
+            "paragraph_words": [
+              151,
+              100
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Quy trình thực hành xử lý phản hồi API",
+            "words": 181,
+            "paragraph_words": [
+              110,
+              71
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 5,
+            "heading": "Đánh giá trade-off và phương án thay thế",
+            "words": 241,
+            "paragraph_words": [
+              143,
+              98
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 6,
+            "heading": "Hệ sinh thái công cụ hỗ trợ và kiểm tra thực tế",
+            "words": 451,
+            "paragraph_words": [
+              72,
+              84,
+              295
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 6,
+        "required_developed_sections": 5,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Thiết lập truy vấn API",
+            "kind": "ai_prompt",
+            "context_words": {
+              "input": 29,
+              "expected_output": 31,
+              "validation": 48,
+              "handoff": 26
+            },
+            "context_deficit": 0,
+            "prompt": {
+              "words": 127,
+              "field_words": {},
+              "missing_fields": [],
+              "has_input_variable": null,
+              "deficit": 0,
+              "format": "adaptive"
+            }
+          },
+          {
+            "index": 2,
+            "title": "Phân tích cấu trúc phản hồi API để kiểm tra tính toàn vẹn",
+            "kind": "ai_prompt",
+            "context_words": {
+              "input": 33,
+              "expected_output": 51,
+              "validation": 46,
+              "handoff": 35
+            },
+            "context_deficit": 0,
+            "prompt": {
+              "words": 122,
+              "field_words": {},
+              "missing_fields": [],
+              "has_input_variable": null,
+              "deficit": 0,
+              "format": "adaptive"
+            }
+          },
+          {
+            "index": 3,
+            "title": "Trích xuất nội dung văn bản an toàn từ phản hồi OpenAI API",
+            "kind": "ai_prompt",
+            "context_words": {
+              "input": 26,
+              "expected_output": 44,
+              "validation": 38,
+              "handoff": 22
+            },
+            "context_deficit": 0,
+            "prompt": {
+              "words": 88,
+              "field_words": {},
+              "missing_fields": [],
+              "has_input_variable": null,
+              "deficit": 0,
+              "format": "adaptive"
+            }
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "policy_version": "3.0.1",
+      "narrative_words": 1596,
+      "section_narrative_words": [
+        168,
+        171,
+        251,
+        181,
+        241,
+        451
+      ],
+      "prompt_words": 337,
+      "repeated_long_sentence_count": 0,
+      "near_duplicate_paragraphs": 0,
+      "repeated_word_ratio": 0.0,
+      "generic_headings": [],
+      "potential_boilerplate_count": 0,
+      "keyword": "OpenAI API prompt engineering",
+      "exact_keyword_occurrences": 0,
+      "errors": [],
+      "warnings": [
+        "Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition"
+      ],
+      "source_overlap": {
+        "method": "12-token contiguous overlap; prose only; collected evidence only",
+        "narrative_tokens": 1596,
+        "matched_tokens": 0,
+        "matched_ratio": 0.0,
+        "sources": [],
+        "errors": [],
+        "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+      }
+    },
+    "writing_contract": {
+      "minimum_total_words": 1500,
+      "target_total_words": 2000,
+      "minimum_narrative_words": 1500,
+      "target_narrative_words": 2000,
+      "minimum_sections": 6,
+      "target_sections": 7,
+      "target_words_per_section": 303,
+      "workflow_required": true,
+      "require_three_ai_prompts": false,
+      "minimum_ai_prompt_words": 0,
+      "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+      "minimum_developed_sections": 5,
+      "minimum_section_words": 140,
+      "minimum_paragraph_words": 35,
+      "minimum_developed_paragraphs": 2,
+      "target_ai_prompt_words": null,
+      "prompt_fields": {},
+      "minimum_ai_steps": 0,
+      "minimum_workflow_steps": 1,
+      "minimum_workflow_context_words": 0,
+      "prompt_format_policy": "adaptive",
+      "depth_profile": "deep",
+      "depth_measurement": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 6,
+          "minimum_developed_sections": 5,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive"
+        },
+        "narrative_words": 1596,
+        "introduction_words": 78,
+        "conclusion_words": 55,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Rủi ro khi truy xuất dữ liệu bằng chỉ mục cố định",
+            "words": 168,
+            "paragraph_words": [
+              51,
+              117
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Giải pháp: Tận dụng thuộc tính tiện ích từ SDK",
+            "words": 171,
+            "paragraph_words": [
+              63,
+              108
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Cập nhật hệ sinh thái và công cụ hỗ trợ",
+            "words": 251,
+            "paragraph_words": [
+              151,
+              100
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Quy trình thực hành xử lý phản hồi API",
+            "words": 181,
+            "paragraph_words": [
+              110,
+              71
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 5,
+            "heading": "Đánh giá trade-off và phương án thay thế",
+            "words": 241,
+            "paragraph_words": [
+              143,
+              98
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 6,
+            "heading": "Hệ sinh thái công cụ hỗ trợ và kiểm tra thực tế",
+            "words": 451,
+            "paragraph_words": [
+              72,
+              84,
+              295
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 6,
+        "required_developed_sections": 5,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Thiết lập truy vấn API",
+            "kind": "ai_prompt",
+            "context_words": {
+              "input": 29,
+              "expected_output": 31,
+              "validation": 48,
+              "handoff": 26
+            },
+            "context_deficit": 0,
+            "prompt": {
+              "words": 127,
+              "field_words": {},
+              "missing_fields": [],
+              "has_input_variable": null,
+              "deficit": 0,
+              "format": "adaptive"
+            }
+          },
+          {
+            "index": 2,
+            "title": "Phân tích cấu trúc phản hồi API để kiểm tra tính toàn vẹn",
+            "kind": "ai_prompt",
+            "context_words": {
+              "input": 33,
+              "expected_output": 51,
+              "validation": 46,
+              "handoff": 35
+            },
+            "context_deficit": 0,
+            "prompt": {
+              "words": 122,
+              "field_words": {},
+              "missing_fields": [],
+              "has_input_variable": null,
+              "deficit": 0,
+              "format": "adaptive"
+            }
+          },
+          {
+            "index": 3,
+            "title": "Trích xuất nội dung văn bản an toàn từ phản hồi OpenAI API",
+            "kind": "ai_prompt",
+            "context_words": {
+              "input": 26,
+              "expected_output": 44,
+              "validation": 38,
+              "handoff": 22
+            },
+            "context_deficit": 0,
+            "prompt": {
+              "words": 88,
+              "field_words": {},
+              "missing_fields": [],
+              "has_input_variable": null,
+              "deficit": 0,
+              "format": "adaptive"
+            }
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "actual_total_words": 2393,
+      "actual_narrative_words": 1596,
+      "missing_total_words": 0,
+      "missing_narrative_words": 0,
+      "section_words": [
+        168,
+        171,
+        251,
+        181,
+        241,
+        451
+      ],
+      "workflow_steps": [
+        {
+          "index": 1,
+          "kind": "ai_prompt",
+          "words": 127,
+          "context_words": 134,
+          "validation_words": 48
+        },
+        {
+          "index": 2,
+          "kind": "ai_prompt",
+          "words": 122,
+          "context_words": 165,
+          "validation_words": 46
+        },
+        {
+          "index": 3,
+          "kind": "ai_prompt",
+          "words": 88,
+          "context_words": 130,
+          "validation_words": 38
+        }
+      ]
+    },
+    "editorial_version": "3.0.1",
+    "score_floors": {
+      "accuracy": 18,
+      "sources": 12,
+      "depth": 12,
+      "utility": 12,
+      "originality": 8,
+      "seo": 8,
+      "vietnamese": 8,
+      "formatting": 4
+    },
+    "gate_passed": false,
+    "integrity_audit": {
+      "fact_checks": [
+        {
+          "claim_id": "intro:1",
+          "verdict": "supported",
+          "rationale": "Trích đoạn chính thức xác nhận mảng phản hồi có thể chứa tool calls và dữ liệu suy luận."
+        },
+        {
+          "claim_id": "section_1:1",
+          "verdict": "supported",
+          "rationale": "Nguồn OpenAI cảnh báo trực tiếp việc giả định vị trí cố định của văn bản là không an toàn."
+        },
+        {
+          "claim_id": "section_2:1",
+          "verdict": "supported",
+          "rationale": "Tài liệu chính thức xác nhận một số SDK cung cấp thuộc tính output_text để gom nhóm nội dung."
+        },
+        {
+          "claim_id": "section_3:1",
+          "verdict": "supported",
+          "rationale": "Nguồn GitHub tổng hợp các bộ sưu tập tài nguyên phong phú về Prompt Engineering và Context Engineering."
+        },
+        {
+          "claim_id": "section_4:1",
+          "verdict": "supported",
+          "rationale": "Việc sử dụng thuộc tính tiện ích của SDK giúp trích xuất văn bản an toàn dựa trên tài liệu chính thức."
+        },
+        {
+          "claim_id": "section_5:1",
+          "verdict": "supported",
+          "rationale": "Tài liệu OpenAI xác nhận mảng output chứa nhiều mục bên cạnh văn bản đơn thuần."
+        },
+        {
+          "claim_id": "section_6:1",
+          "verdict": "supported",
+          "rationale": "Nguồn GitHub cung cấp bộ sưu tập tài nguyên đa dạng về kỹ thuật prompt."
+        },
+        {
+          "claim_id": "section_6:2",
+          "verdict": "supported",
+          "rationale": "Trích dẫn từ nguồn GitHub hoàn toàn khớp với nội dung mô tả hệ sinh thái công cụ."
+        },
+        {
+          "claim_id": "conclusion:1",
+          "verdict": "supported",
+          "rationale": "Sử dụng thuộc tính tiện ích giúp trích xuất nội dung an toàn theo tài liệu OpenAI."
+        }
+      ],
+      "block_checks": [
+        {
+          "block_id": "metadata",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Metadata tóm tắt đúng chủ đề kỹ thuật xử lý phản hồi API."
+        },
+        {
+          "block_id": "intro",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Mở bài đi thẳng vào vấn đề truy xuất dữ liệu phản hồi API."
+        },
+        {
+          "block_id": "section_1",
+          "verdict": "pass",
+          "source_use": "technical_reference",
+          "rationale": "Phân tích rõ rủi ro khi dùng chỉ mục cố định dựa trên tài liệu chính thức."
+        },
+        {
+          "block_id": "section_2",
+          "verdict": "pass",
+          "source_use": "technical_reference",
+          "rationale": "Trình bày giải pháp tận dụng thuộc tính tiện ích từ SDK chính xác."
+        },
+        {
+          "block_id": "section_3",
+          "verdict": "pass",
+          "source_use": "technical_reference",
+          "rationale": "Giới thiệu hệ sinh thái công cụ từ nguồn GitHub phù hợp."
+        },
+        {
+          "block_id": "section_4",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Quy trình thực hành được cấu trúc logic, rõ ràng các bước."
+        },
+        {
+          "block_id": "section_5",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Đánh giá trade-off sắc bén giữa tính tiện lợi và khả năng kiểm soát chi tiết."
+        },
+        {
+          "block_id": "section_6",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Tổng hợp hệ sinh thái và phương pháp kiểm tra thực tế có căn cứ kỹ thuật."
+        },
+        {
+          "block_id": "workflow_1",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Workflow thiết lập truy vấn API được xây dựng đúng chuẩn kỹ thuật."
+        },
+        {
+          "block_id": "workflow_2",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Hướng dẫn phân tích cấu trúc phản hồi chi tiết và hữu ích."
+        },
+        {
+          "block_id": "workflow_3",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Quy trình trích xuất nội dung an toàn bằng SDK rõ ràng."
+        },
+        {
+          "block_id": "conclusion",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Kết bài cô đọng, tóm tắt đúng giá trị cốt lõi."
+        },
+        {
+          "block_id": "limitations",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Nêu rõ giới hạn và phạm vi áp dụng của bài viết."
+        }
+      ],
+      "thesis": {
+        "block_id": "section_1",
+        "excerpt": "Việc giả định đường dẫn mảng luôn giữ nguyên vị trí cố định sẽ khiến ứng dụng dễ dàng gặp lỗi khi hệ thống trả về các thành phần bổ trợ.",
+        "rationale": "Luận điểm tập trung vào vấn đề cốt lõi của việc truy xuất dữ liệu phản hồi API."
+      },
+      "counterargument": {
+        "block_id": "section_5",
+        "excerpt": "Sử dụng các thuộc tính tiện ích giúp mã nguồn gọn gàng và an toàn trước các thay đổi về cấu trúc mảng, nhưng lại ẩn đi các chi tiết quan trọng như dữ liệu suy luận hoặc lệnh gọi công cụ.",
+        "rationale": "Đưa ra phản biện xác đáng về sự đánh đổi khi dùng thuộc tính tiện ích."
+      },
+      "conditional_judgment": {
+        "block_id": "section_5",
+        "excerpt": "Trong trường hợp ứng dụng đòi hỏi xử lý riêng biệt các loại nội dung phản hồi khác nhau, lập trình viên buộc phải duyệt qua toàn bộ cấu trúc mảng thay vì dùng hàm gộp sẵn.",
+        "rationale": "Xác định rõ điều kiện áp dụng phương pháp kỹ thuật dựa trên yêu cầu nghiệp vụ."
+      },
+      "original_contribution": {
+        "block_id": "section_4",
+        "excerpt": "Bước đầu tiên là thực hiện truy vấn thử nghiệm trên môi trường phát triển và in toàn bộ đối tượng phản hồi để quan sát trực tiếp các thành phần mà mô hình trả về.",
+        "rationale": "Đề xuất quy trình thực hành nghiệm thu dữ liệu đầu ra hữu ích cho lập trình viên."
+      },
+      "issues": [],
+      "depth_checks": [
+        {
+          "block_id": "intro",
+          "verdict": "pass",
+          "excerpt": "Khi tích hợp OpenAI API vào ứng dụng, việc truy xuất văn bản bằng các chỉ mục mảng cố định thường dẫn đến lỗi logic khó kiểm soát.",
+          "rationale": "Mở bài đặt vấn đề rõ ràng và trực diện vào kỹ thuật xử lý API.",
+          "missing": []
+        },
+        {
+          "block_id": "section_1",
+          "verdict": "pass",
+          "excerpt": "Nhiều lập trình viên có thói quen truy cập trực tiếp vào các chỉ mục mảng cố định để lấy kết quả từ API.",
+          "rationale": "Phân tích kỹ lưỡng rủi ro khi truy xuất dữ liệu bằng chỉ mục cố định.",
+          "missing": []
+        },
+        {
+          "block_id": "section_2",
+          "verdict": "pass",
+          "excerpt": "Để giải quyết bài toán này, các SDK chính thức cung cấp cơ chế truy xuất an toàn hơn thông qua các thuộc tính chuyên dụng.",
+          "rationale": "Trình bày giải pháp kỹ thuật cụ thể và có cơ sở từ tài liệu chính thức.",
+          "missing": []
+        },
+        {
+          "block_id": "section_3",
+          "verdict": "pass",
+          "excerpt": "Hệ sinh thái công cụ hỗ trợ cho việc tối ưu hóa và quản lý ngữ cảnh hiện nay đã phát triển đa dạng với nhiều nguồn tài nguyên phú.",
+          "rationale": "Cung cấp cái nhìn tổng quan về hệ sinh thái công cụ hỗ trợ.",
+          "missing": []
+        },
+        {
+          "block_id": "section_4",
+          "verdict": "pass",
+          "excerpt": "Để khắc phục triệt để tình trạng lỗi do cấu trúc mảng thay đổi, đội ngũ phát triển cần tuân thủ một quy trình kiểm tra và trích xuất dữ liệu bài bản.",
+          "rationale": "Xây dựng quy trình thực hành từng bước rõ ràng, dễ áp dụng.",
+          "missing": []
+        },
+        {
+          "block_id": "section_5",
+          "verdict": "pass",
+          "excerpt": "Việc lựa chọn phương thức xử lý phản hồi từ API luôn đi kèm những đánh đổi kỹ thuật giữa sự tiện lợi và mức độ kiểm soát chi tiết.",
+          "rationale": "Phân tích trade-off sâu sắc giúp lập trình viên ra quyết định kiến trúc.",
+          "missing": []
+        },
+        {
+          "block_id": "section_6",
+          "verdict": "pass",
+          "excerpt": "Cộng đồng lập trình viên hiện nay duy trì nhiều bộ sưu tập tài nguyên và công cụ mã nguồn mở nhằm hỗ trợ nghiên cứu kỹ thuật.",
+          "rationale": "Mở rộng góc nhìn về công cụ và phương pháp kiểm tra thực tế.",
+          "missing": []
+        },
+        {
+          "block_id": "workflow_1",
+          "verdict": "pass",
+          "excerpt": "Độc giả chuẩn bị sẵn môi trường lập trình đã cài đặt SDK OpenAI phiên bản mới nhất cùng chuỗi nội dung câu hỏi [INPUT: prompt_text] từ người dùng.",
+          "rationale": "Workflow thiết lập truy vấn API được mô tả chi tiết với đầu vào và điều kiện rõ ràng.",
+          "missing": []
+        },
+        {
+          "block_id": "workflow_2",
+          "verdict": "pass",
+          "excerpt": "Việc xây dựng các ứng dụng tích hợp OpenAI API đòi hỏi sự hiểu biết sâu sắc về cấu trúc phản hồi.",
+          "rationale": "Hướng dẫn phân tích cấu trúc phản hồi thực tế và kiểm tra tính toàn vẹn hiệu quả.",
+          "missing": []
+        },
+        {
+          "block_id": "workflow_3",
+          "verdict": "pass",
+          "excerpt": "Việc truy xuất dữ liệu văn bản bằng chỉ mục cứng không an toàn vì cấu trúc phản hồi hiện đại của OpenAI API thường chứa nhiều thành phần phức tạp.",
+          "rationale": "Cung cấp phương pháp trích xuất văn bản an toàn bằng SDK.",
+          "missing": []
+        },
+        {
+          "block_id": "conclusion",
+          "verdict": "pass",
+          "excerpt": "Xử lý phản hồi từ API yêu cầu sự linh hoạt hơn là áp đặt các quy tắc truy xuất cứng nhắc.",
+          "rationale": "Kết luận cô đọng, tóm tắt đúng định hướng giải pháp.",
+          "missing": []
+        }
+      ],
+      "answer_checks": [
+        {
+          "question_index": 0,
+          "block_id": "section_1",
+          "verdict": "answered",
+          "excerpt": "Theo tài liệu chính thức, mảng output thường chứa nhiều hơn một mục bên trong, bao gồm cả các lệnh gọi công cụ hoặc dữ liệu suy luận. Do đó, việc giả định đường dẫn mảng luôn giữ nguyên vị trí cố định sẽ khiến ứng dụng dễ dàng gặp lỗi",
+          "rationale": "Làm rõ lý do tại sao việc truy xuất dữ liệu bằng chỉ mục cố định lại không an toàn."
+        },
+        {
+          "question_index": 1,
+          "block_id": "section_2",
+          "verdict": "answered",
+          "excerpt": "Các thuộc tính này có khả năng tự động gom nhóm và xử lý dữ liệu trả về thành một chuỗi duy nhất, giúp lập trình viên tránh được việc duyệt mảng thủ công qua các đối tượng phức tạp.",
+          "rationale": "Trình bày cách xử lý dữ liệu khi mô hình trả về nhiều định dạng khác nhau bằng thuộc tính tiện ích SDK."
+        }
+      ],
+      "article_digest": "68333fb895712a59f4d231bedec96db791fe6be31e3d97fe5023c4312d27cfb5",
+      "errors": [
+        "Depth review lacks a traceable substantive rationale: conclusion",
+        "Depth review lacks a traceable substantive rationale: section_3",
+        "Depth review lacks a traceable substantive rationale: section_6",
+        "Missing grounded editorial argument: thesis",
+        "Reader answer has no traceable evidence: 0"
+      ],
+      "passed": false,
+      "audit_incomplete": false,
+      "claim_count": 9,
+      "block_count": 13,
+      "scope": "Model-assisted semantic review of supplied evidence, not independent human fact checking.",
+      "coverage": {
+        "required_ids": {
+          "fact_checks": [
+            "intro:1",
+            "section_1:1",
+            "section_2:1",
+            "section_3:1",
+            "section_4:1",
+            "section_5:1",
+            "section_6:1",
+            "section_6:2",
+            "conclusion:1"
+          ],
+          "block_checks": [
+            "metadata",
+            "intro",
+            "section_1",
+            "section_2",
+            "section_3",
+            "section_4",
+            "section_5",
+            "section_6",
+            "workflow_1",
+            "workflow_2",
+            "workflow_3",
+            "conclusion",
+            "limitations"
+          ],
+          "depth_checks": [
+            "intro",
+            "section_1",
+            "section_2",
+            "section_3",
+            "section_4",
+            "section_5",
+            "section_6",
+            "workflow_1",
+            "workflow_2",
+            "workflow_3",
+            "conclusion"
+          ],
+          "answer_checks": [
+            0,
+            1
+          ]
+        },
+        "remaining_ids": {
+          "fact_checks": [],
+          "block_checks": [],
+          "depth_checks": [
+            "section_3",
+            "section_6",
+            "conclusion"
+          ],
+          "answer_checks": [
+            0
+          ]
+        },
+        "remaining_count": 4
+      }
+    },
+    "audit_incomplete": false
+  }
+}

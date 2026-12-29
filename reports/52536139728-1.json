@@ -1,0 +1,4261 @@
+{
+  "application_version": "3.0.3",
+  "run_id": "52536139728-1",
+  "mode": "full",
+  "started_at": "2026-12-29T13:59:46.126080+00:00",
+  "status": "DEFERRED",
+  "sources_checked": 40,
+  "sources_successful": 35,
+  "sources_failed": 5,
+  "discovered_topics": 50,
+  "duplicate_topics": 1,
+  "selected_topics": 22,
+  "rejected_topics": 30,
+  "generated_articles": 0,
+  "quality_gate_results": [
+    {
+      "topic": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+      "score": 96.0,
+      "status": "rejected",
+      "errors": [
+        "Depth review lacks a traceable substantive rationale: conclusion",
+        "Depth review lacks a traceable substantive rationale: section_3",
+        "Depth review lacks a traceable substantive rationale: section_5",
+        "Missing grounded editorial argument: original_contribution",
+        "Reader answer has no traceable evidence: 1"
+      ],
+      "reader_value": {
+        "answer_complete": true,
+        "specific_analysis": true,
+        "actionable": true,
+        "coherent": true,
+        "natural_language": true,
+        "metadata_faithful": true
+      },
+      "editorial_version": "3.0.1",
+      "word_count": 2502,
+      "content_audit": {
+        "depth": {
+          "contract": {
+            "minimum_narrative_words": 1500,
+            "target_narrative_words": 2000,
+            "minimum_sections": 6,
+            "minimum_developed_sections": 5,
+            "minimum_section_words": 140,
+            "minimum_paragraph_words": 35,
+            "minimum_developed_paragraphs": 2,
+            "target_words_per_section": 303,
+            "minimum_ai_prompt_words": 0,
+            "target_ai_prompt_words": null,
+            "prompt_fields": {},
+            "minimum_ai_steps": 0,
+            "workflow_required": true,
+            "minimum_workflow_steps": 1,
+            "minimum_workflow_context_words": 0,
+            "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+            "prompt_format_policy": "adaptive"
+          },
+          "narrative_words": 1508,
+          "introduction_words": 121,
+          "conclusion_words": 85,
+          "sections": [
+            {
+              "index": 1,
+              "heading": "Cơ chế hoạt động của Caveman",
+              "words": 214,
+              "paragraph_words": [
+                103,
+                111
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 2,
+              "heading": "Phân biệt các cấp độ tinh giản Token",
+              "words": 218,
+              "paragraph_words": [
+                103,
+                115
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 3,
+              "heading": "Triển khai cài đặt trong môi trường lập trình",
+              "words": 245,
+              "paragraph_words": [
+                124,
+                121
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 4,
+              "heading": "Quy trình kiểm chứng hiệu quả tối ưu",
+              "words": 202,
+              "paragraph_words": [
+                99,
+                103
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 5,
+              "heading": "Giới hạn và rủi ro tiềm ẩn khi sử dụng",
+              "words": 213,
+              "paragraph_words": [
+                99,
+                114
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 6,
+              "heading": "Khuyến nghị lựa chọn chiến lược",
+              "words": 210,
+              "paragraph_words": [
+                114,
+                96
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            }
+          ],
+          "developed_sections": 6,
+          "required_developed_sections": 5,
+          "thin_section_indices": [],
+          "very_thin_section_indices": [],
+          "workflow_steps": [
+            {
+              "index": 1,
+              "title": "Cài đặt Caveman qua CLI",
+              "kind": "command",
+              "context_words": {
+                "input": 22,
+                "expected_output": 22,
+                "validation": 26,
+                "handoff": 21
+              },
+              "context_deficit": 0,
+              "prompt": null
+            },
+            {
+              "index": 2,
+              "title": "Tinh giản phản hồi với lệnh /caveman",
+              "kind": "ai_prompt",
+              "context_words": {
+                "input": 29,
+                "expected_output": 29,
+                "validation": 33,
+                "handoff": 26
+              },
+              "context_deficit": 0,
+              "prompt": {
+                "words": 277,
+                "field_words": {},
+                "missing_fields": [],
+                "has_input_variable": null,
+                "deficit": 0,
+                "format": "adaptive"
+              }
+            },
+            {
+              "index": 3,
+              "title": "Phân tích hiệu năng tinh giản Token",
+              "kind": "ai_prompt",
+              "context_words": {
+                "input": 42,
+                "expected_output": 36,
+                "validation": 46,
+                "handoff": 28
+              },
+              "context_deficit": 0,
+              "prompt": {
+                "words": 333,
+                "field_words": {},
+                "missing_fields": [],
+                "has_input_variable": null,
+                "deficit": 0,
+                "format": "adaptive"
+              }
+            }
+          ],
+          "deficit": 0,
+          "errors": []
+        },
+        "policy_version": "3.0.1",
+        "narrative_words": 1508,
+        "section_narrative_words": [
+          214,
+          218,
+          245,
+          202,
+          213,
+          210
+        ],
+        "prompt_words": 615,
+        "repeated_long_sentence_count": 0,
+        "near_duplicate_paragraphs": 0,
+        "repeated_word_ratio": 0.0,
+        "generic_headings": [],
+        "potential_boilerplate_count": 0,
+        "keyword": "tối ưu hóa token cho coding agent",
+        "exact_keyword_occurrences": 0,
+        "errors": [],
+        "warnings": [],
+        "source_overlap": {
+          "method": "12-token contiguous overlap; prose only; collected evidence only",
+          "narrative_tokens": 1508,
+          "matched_tokens": 0,
+          "matched_ratio": 0.0,
+          "sources": [],
+          "errors": [],
+          "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+        }
+      },
+      "writing_contract": {
+        "minimum_total_words": 1500,
+        "target_total_words": 2000,
+        "minimum_narrative_words": 1500,
+        "target_narrative_words": 2000,
+        "minimum_sections": 6,
+        "target_sections": 7,
+        "target_words_per_section": 303,
+        "workflow_required": true,
+        "require_three_ai_prompts": false,
+        "minimum_ai_prompt_words": 0,
+        "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+        "minimum_developed_sections": 5,
+        "minimum_section_words": 140,
+        "minimum_paragraph_words": 35,
+        "minimum_developed_paragraphs": 2,
+        "target_ai_prompt_words": null,
+        "prompt_fields": {},
+        "minimum_ai_steps": 0,
+        "minimum_workflow_steps": 1,
+        "minimum_workflow_context_words": 0,
+        "prompt_format_policy": "adaptive",
+        "depth_profile": "deep",
+        "depth_measurement": {
+          "contract": {
+            "minimum_narrative_words": 1500,
+            "target_narrative_words": 2000,
+            "minimum_sections": 6,
+            "minimum_developed_sections": 5,
+            "minimum_section_words": 140,
+            "minimum_paragraph_words": 35,
+            "minimum_developed_paragraphs": 2,
+            "target_words_per_section": 303,
+            "minimum_ai_prompt_words": 0,
+            "target_ai_prompt_words": null,
+            "prompt_fields": {},
+            "minimum_ai_steps": 0,
+            "workflow_required": true,
+            "minimum_workflow_steps": 1,
+            "minimum_workflow_context_words": 0,
+            "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+            "prompt_format_policy": "adaptive"
+          },
+          "narrative_words": 1508,
+          "introduction_words": 121,
+          "conclusion_words": 85,
+          "sections": [
+            {
+              "index": 1,
+              "heading": "Cơ chế hoạt động của Caveman",
+              "words": 214,
+              "paragraph_words": [
+                103,
+                111
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 2,
+              "heading": "Phân biệt các cấp độ tinh giản Token",
+              "words": 218,
+              "paragraph_words": [
+                103,
+                115
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 3,
+              "heading": "Triển khai cài đặt trong môi trường lập trình",
+              "words": 245,
+              "paragraph_words": [
+                124,
+                121
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 4,
+              "heading": "Quy trình kiểm chứng hiệu quả tối ưu",
+              "words": 202,
+              "paragraph_words": [
+                99,
+                103
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 5,
+              "heading": "Giới hạn và rủi ro tiềm ẩn khi sử dụng",
+              "words": 213,
+              "paragraph_words": [
+                99,
+                114
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 6,
+              "heading": "Khuyến nghị lựa chọn chiến lược",
+              "words": 210,
+              "paragraph_words": [
+                114,
+                96
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            }
+          ],
+          "developed_sections": 6,
+          "required_developed_sections": 5,
+          "thin_section_indices": [],
+          "very_thin_section_indices": [],
+          "workflow_steps": [
+            {
+              "index": 1,
+              "title": "Cài đặt Caveman qua CLI",
+              "kind": "command",
+              "context_words": {
+                "input": 22,
+                "expected_output": 22,
+                "validation": 26,
+                "handoff": 21
+              },
+              "context_deficit": 0,
+              "prompt": null
+            },
+            {
+              "index": 2,
+              "title": "Tinh giản phản hồi với lệnh /caveman",
+              "kind": "ai_prompt",
+              "context_words": {
+                "input": 29,
+                "expected_output": 29,
+                "validation": 33,
+                "handoff": 26
+              },
+              "context_deficit": 0,
+              "prompt": {
+                "words": 277,
+                "field_words": {},
+                "missing_fields": [],
+                "has_input_variable": null,
+                "deficit": 0,
+                "format": "adaptive"
+              }
+            },
+            {
+              "index": 3,
+              "title": "Phân tích hiệu năng tinh giản Token",
+              "kind": "ai_prompt",
+              "context_words": {
+                "input": 42,
+                "expected_output": 36,
+                "validation": 46,
+                "handoff": 28
+              },
+              "context_deficit": 0,
+              "prompt": {
+                "words": 333,
+                "field_words": {},
+                "missing_fields": [],
+                "has_input_variable": null,
+                "deficit": 0,
+                "format": "adaptive"
+              }
+            }
+          ],
+          "deficit": 0,
+          "errors": []
+        },
+        "actual_total_words": 2502,
+        "actual_narrative_words": 1508,
+        "missing_total_words": 0,
+        "missing_narrative_words": 0,
+        "section_words": [
+          214,
+          218,
+          245,
+          202,
+          213,
+          210
+        ],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "kind": "command",
+            "words": 5,
+            "context_words": 91,
+            "validation_words": 26
+          },
+          {
+            "index": 2,
+            "kind": "ai_prompt",
+            "words": 277,
+            "context_words": 117,
+            "validation_words": 33
+          },
+          {
+            "index": 3,
+            "kind": "ai_prompt",
+            "words": 333,
+            "context_words": 152,
+            "validation_words": 46
+          }
+        ]
+      },
+      "integrity_passed": false,
+      "audit_incomplete": false,
+      "integrity_coverage": {
+        "required_ids": {
+          "fact_checks": [
+            "intro:1",
+            "section_1:1",
+            "section_2:1",
+            "section_3:1",
+            "section_3:2",
+            "section_4:1",
+            "section_5:1",
+            "section_6:1",
+            "conclusion:1"
+          ],
+          "block_checks": [
+            "metadata",
+            "intro",
+            "section_1",
+            "section_2",
+            "section_3",
+            "section_4",
+            "section_5",
+            "section_6",
+            "workflow_1",
+            "workflow_2",
+            "workflow_3",
+            "conclusion",
+            "limitations"
+          ],
+          "depth_checks": [
+            "intro",
+            "section_1",
+            "section_2",
+            "section_3",
+            "section_4",
+            "section_5",
+            "section_6",
+            "workflow_1",
+            "workflow_2",
+            "workflow_3",
+            "conclusion"
+          ],
+          "answer_checks": [
+            0,
+            1
+          ]
+        },
+        "remaining_ids": {
+          "fact_checks": [],
+          "block_checks": [],
+          "depth_checks": [
+            "section_3",
+            "section_5",
+            "conclusion"
+          ],
+          "answer_checks": [
+            1
+          ]
+        },
+        "remaining_count": 4
+      },
+      "prompt_trial_status": []
+    },
+    {
+      "topic": "Voice Chat with Agents · Cursor",
+      "score": 94.0,
+      "status": "rejected",
+      "errors": [
+        "Depth review must cover every section and workflow step",
+        "Depth review must verify every reader question",
+        "Missing grounded editorial argument: counterargument",
+        "Missing grounded editorial argument: original_contribution"
+      ],
+      "reader_value": {
+        "answer_complete": true,
+        "specific_analysis": true,
+        "actionable": true,
+        "coherent": true,
+        "natural_language": true,
+        "metadata_faithful": true
+      },
+      "editorial_version": "3.0.1",
+      "word_count": 1834,
+      "content_audit": {
+        "depth": {
+          "contract": {
+            "minimum_narrative_words": 1350,
+            "target_narrative_words": 1800,
+            "minimum_sections": 5,
+            "minimum_developed_sections": 4,
+            "minimum_section_words": 135,
+            "minimum_paragraph_words": 35,
+            "minimum_developed_paragraphs": 2,
+            "target_words_per_section": 324,
+            "minimum_ai_prompt_words": 0,
+            "target_ai_prompt_words": null,
+            "prompt_fields": {},
+            "minimum_ai_steps": 0,
+            "workflow_required": false,
+            "minimum_workflow_steps": 1,
+            "minimum_workflow_context_words": 0,
+            "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+            "prompt_format_policy": "adaptive"
+          },
+          "narrative_words": 1518,
+          "introduction_words": 75,
+          "conclusion_words": 95,
+          "sections": [
+            {
+              "index": 1,
+              "heading": "Cơ chế hội thoại hai chiều",
+              "words": 274,
+              "paragraph_words": [
+                122,
+                152
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 2,
+              "heading": "Phân biệt Voice Chat và Dictation trong quy trình làm việc",
+              "words": 285,
+              "paragraph_words": [
+                123,
+                162
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 3,
+              "heading": "Thiết lập bảo mật với Privacy Mode",
+              "words": 254,
+              "paragraph_words": [
+                103,
+                151
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 4,
+              "heading": "Mở rộng khả năng của Agent với hệ sinh thái MCP",
+              "words": 290,
+              "paragraph_words": [
+                108,
+                182
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 5,
+              "heading": "Quy trình thực hành Voice-First Monitoring",
+              "words": 245,
+              "paragraph_words": [
+                77,
+                168
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            }
+          ],
+          "developed_sections": 5,
+          "required_developed_sections": 4,
+          "thin_section_indices": [],
+          "very_thin_section_indices": [],
+          "workflow_steps": [
+            {
+              "index": 1,
+              "title": "Thiết lập phiên hội thoại giọng nói",
+              "kind": "ai_prompt",
+              "context_words": {
+                "input": 11,
+                "expected_output": 22,
+                "validation": 21,
+                "handoff": 13
+              },
+              "context_deficit": 0,
+              "prompt": {
+                "words": 39,
+                "field_words": {},
+                "missing_fields": [],
+                "has_input_variable": null,
+                "deficit": 0,
+                "format": "adaptive"
+              }
+            },
+            {
+              "index": 2,
+              "title": "Truy vấn tiến độ Agent trong nền",
+              "kind": "ai_prompt",
+              "context_words": {
+                "input": 8,
+                "expected_output": 17,
+                "validation": 18,
+                "handoff": 15
+              },
+              "context_deficit": 0,
+              "prompt": {
+                "words": 32,
+                "field_words": {},
+                "missing_fields": [],
+                "has_input_variable": null,
+                "deficit": 0,
+                "format": "adaptive"
+              }
+            },
+            {
+              "index": 3,
+              "title": "Nghiệm thu kết quả qua Voice Chat",
+              "kind": "ai_prompt",
+              "context_words": {
+                "input": 11,
+                "expected_output": 21,
+                "validation": 19,
+                "handoff": 19
+              },
+              "context_deficit": 0,
+              "prompt": {
+                "words": 29,
+                "field_words": {},
+                "missing_fields": [],
+                "has_input_variable": null,
+                "deficit": 0,
+                "format": "adaptive"
+              }
+            }
+          ],
+          "deficit": 0,
+          "errors": []
+        },
+        "policy_version": "3.0.1",
+        "narrative_words": 1518,
+        "section_narrative_words": [
+          274,
+          285,
+          254,
+          290,
+          245
+        ],
+        "prompt_words": 100,
+        "repeated_long_sentence_count": 0,
+        "near_duplicate_paragraphs": 0,
+        "repeated_word_ratio": 0.0,
+        "generic_headings": [],
+        "potential_boilerplate_count": 0,
+        "keyword": "Voice Chat với các Agent trong Cursor",
+        "exact_keyword_occurrences": 1,
+        "errors": [],
+        "warnings": [],
+        "source_overlap": {
+          "method": "12-token contiguous overlap; prose only; collected evidence only",
+          "narrative_tokens": 1518,
+          "matched_tokens": 0,
+          "matched_ratio": 0.0,
+          "sources": [],
+          "errors": [],
+          "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+        }
+      },
+      "writing_contract": {
+        "minimum_total_words": 1350,
+        "target_total_words": 1800,
+        "minimum_narrative_words": 1350,
+        "target_narrative_words": 1800,
+        "minimum_sections": 5,
+        "target_sections": 6,
+        "target_words_per_section": 324,
+        "workflow_required": false,
+        "require_three_ai_prompts": false,
+        "minimum_ai_prompt_words": 0,
+        "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+        "minimum_developed_sections": 4,
+        "minimum_section_words": 135,
+        "minimum_paragraph_words": 35,
+        "minimum_developed_paragraphs": 2,
+        "target_ai_prompt_words": null,
+        "prompt_fields": {},
+        "minimum_ai_steps": 0,
+        "minimum_workflow_steps": 1,
+        "minimum_workflow_context_words": 0,
+        "prompt_format_policy": "adaptive",
+        "depth_profile": "deep",
+        "depth_measurement": {
+          "contract": {
+            "minimum_narrative_words": 1350,
+            "target_narrative_words": 1800,
+            "minimum_sections": 5,
+            "minimum_developed_sections": 4,
+            "minimum_section_words": 135,
+            "minimum_paragraph_words": 35,
+            "minimum_developed_paragraphs": 2,
+            "target_words_per_section": 324,
+            "minimum_ai_prompt_words": 0,
+            "target_ai_prompt_words": null,
+            "prompt_fields": {},
+            "minimum_ai_steps": 0,
+            "workflow_required": false,
+            "minimum_workflow_steps": 1,
+            "minimum_workflow_context_words": 0,
+            "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+            "prompt_format_policy": "adaptive"
+          },
+          "narrative_words": 1518,
+          "introduction_words": 75,
+          "conclusion_words": 95,
+          "sections": [
+            {
+              "index": 1,
+              "heading": "Cơ chế hội thoại hai chiều",
+              "words": 274,
+              "paragraph_words": [
+                122,
+                152
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 2,
+              "heading": "Phân biệt Voice Chat và Dictation trong quy trình làm việc",
+              "words": 285,
+              "paragraph_words": [
+                123,
+                162
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 3,
+              "heading": "Thiết lập bảo mật với Privacy Mode",
+              "words": 254,
+              "paragraph_words": [
+                103,
+                151
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 4,
+              "heading": "Mở rộng khả năng của Agent với hệ sinh thái MCP",
+              "words": 290,
+              "paragraph_words": [
+                108,
+                182
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 5,
+              "heading": "Quy trình thực hành Voice-First Monitoring",
+              "words": 245,
+              "paragraph_words": [
+                77,
+                168
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            }
+          ],
+          "developed_sections": 5,
+          "required_developed_sections": 4,
+          "thin_section_indices": [],
+          "very_thin_section_indices": [],
+          "workflow_steps": [
+            {
+              "index": 1,
+              "title": "Thiết lập phiên hội thoại giọng nói",
+              "kind": "ai_prompt",
+              "context_words": {
+                "input": 11,
+                "expected_output": 22,
+                "validation": 21,
+                "handoff": 13
+              },
+              "context_deficit": 0,
+              "prompt": {
+                "words": 39,
+                "field_words": {},
+                "missing_fields": [],
+                "has_input_variable": null,
+                "deficit": 0,
+                "format": "adaptive"
+              }
+            },
+            {
+              "index": 2,
+              "title": "Truy vấn tiến độ Agent trong nền",
+              "kind": "ai_prompt",
+              "context_words": {
+                "input": 8,
+                "expected_output": 17,
+                "validation": 18,
+                "handoff": 15
+              },
+              "context_deficit": 0,
+              "prompt": {
+                "words": 32,
+                "field_words": {},
+                "missing_fields": [],
+                "has_input_variable": null,
+                "deficit": 0,
+                "format": "adaptive"
+              }
+            },
+            {
+              "index": 3,
+              "title": "Nghiệm thu kết quả qua Voice Chat",
+              "kind": "ai_prompt",
+              "context_words": {
+                "input": 11,
+                "expected_output": 21,
+                "validation": 19,
+                "handoff": 19
+              },
+              "context_deficit": 0,
+              "prompt": {
+                "words": 29,
+                "field_words": {},
+                "missing_fields": [],
+                "has_input_variable": null,
+                "deficit": 0,
+                "format": "adaptive"
+              }
+            }
+          ],
+          "deficit": 0,
+          "errors": []
+        },
+        "actual_total_words": 1834,
+        "actual_narrative_words": 1518,
+        "missing_total_words": 0,
+        "missing_narrative_words": 0,
+        "section_words": [
+          274,
+          285,
+          254,
+          290,
+          245
+        ],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "kind": "ai_prompt",
+            "words": 39,
+            "context_words": 67,
+            "validation_words": 21
+          },
+          {
+            "index": 2,
+            "kind": "ai_prompt",
+            "words": 32,
+            "context_words": 58,
+            "validation_words": 18
+          },
+          {
+            "index": 3,
+            "kind": "ai_prompt",
+            "words": 29,
+            "context_words": 70,
+            "validation_words": 19
+          }
+        ]
+      },
+      "integrity_passed": false,
+      "audit_incomplete": false,
+      "integrity_coverage": {
+        "required_ids": {
+          "fact_checks": [
+            "intro:1",
+            "section_1:1",
+            "section_1:2",
+            "section_2:1",
+            "section_2:2",
+            "section_3:1",
+            "section_4:1",
+            "section_5:1",
+            "conclusion:1"
+          ],
+          "block_checks": [
+            "metadata",
+            "intro",
+            "section_1",
+            "section_2",
+            "section_3",
+            "section_4",
+            "section_5",
+            "workflow_1",
+            "workflow_2",
+            "workflow_3",
+            "conclusion",
+            "limitations"
+          ],
+          "depth_checks": [
+            "intro",
+            "section_1",
+            "section_2",
+            "section_3",
+            "section_4",
+            "section_5",
+            "workflow_1",
+            "workflow_2",
+            "workflow_3",
+            "conclusion"
+          ],
+          "answer_checks": [
+            0,
+            1
+          ]
+        },
+        "remaining_ids": {
+          "fact_checks": [],
+          "block_checks": [],
+          "depth_checks": [
+            "intro",
+            "section_1",
+            "section_2",
+            "section_3",
+            "section_4",
+            "section_5",
+            "workflow_1",
+            "workflow_2",
+            "workflow_3",
+            "conclusion"
+          ],
+          "answer_checks": [
+            0,
+            1
+          ]
+        },
+        "remaining_count": 12
+      },
+      "prompt_trial_status": []
+    },
+    {
+      "topic": "Prompt engineering | OpenAI API",
+      "score": 90.0,
+      "status": "rejected",
+      "errors": [
+        "Depth review lacks a traceable substantive rationale: conclusion",
+        "Depth review lacks a traceable substantive rationale: section_3",
+        "Depth review lacks a traceable substantive rationale: section_6",
+        "Missing grounded editorial argument: thesis",
+        "Reader answer has no traceable evidence: 0"
+      ],
+      "reader_value": {
+        "answer_complete": true,
+        "specific_analysis": true,
+        "actionable": true,
+        "coherent": true,
+        "natural_language": true,
+        "metadata_faithful": true
+      },
+      "editorial_version": "3.0.1",
+      "word_count": 2393,
+      "content_audit": {
+        "depth": {
+          "contract": {
+            "minimum_narrative_words": 1500,
+            "target_narrative_words": 2000,
+            "minimum_sections": 6,
+            "minimum_developed_sections": 5,
+            "minimum_section_words": 140,
+            "minimum_paragraph_words": 35,
+            "minimum_developed_paragraphs": 2,
+            "target_words_per_section": 303,
+            "minimum_ai_prompt_words": 0,
+            "target_ai_prompt_words": null,
+            "prompt_fields": {},
+            "minimum_ai_steps": 0,
+            "workflow_required": true,
+            "minimum_workflow_steps": 1,
+            "minimum_workflow_context_words": 0,
+            "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+            "prompt_format_policy": "adaptive"
+          },
+          "narrative_words": 1596,
+          "introduction_words": 78,
+          "conclusion_words": 55,
+          "sections": [
+            {
+              "index": 1,
+              "heading": "Rủi ro khi truy xuất dữ liệu bằng chỉ mục cố định",
+              "words": 168,
+              "paragraph_words": [
+                51,
+                117
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 2,
+              "heading": "Giải pháp: Tận dụng thuộc tính tiện ích từ SDK",
+              "words": 171,
+              "paragraph_words": [
+                63,
+                108
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 3,
+              "heading": "Cập nhật hệ sinh thái và công cụ hỗ trợ",
+              "words": 251,
+              "paragraph_words": [
+                151,
+                100
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 4,
+              "heading": "Quy trình thực hành xử lý phản hồi API",
+              "words": 181,
+              "paragraph_words": [
+                110,
+                71
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 5,
+              "heading": "Đánh giá trade-off và phương án thay thế",
+              "words": 241,
+              "paragraph_words": [
+                143,
+                98
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 6,
+              "heading": "Hệ sinh thái công cụ hỗ trợ và kiểm tra thực tế",
+              "words": 451,
+              "paragraph_words": [
+                72,
+                84,
+                295
+              ],
+              "developed_paragraphs": 3,
+              "deficit": 0,
+              "developed": true
+            }
+          ],
+          "developed_sections": 6,
+          "required_developed_sections": 5,
+          "thin_section_indices": [],
+          "very_thin_section_indices": [],
+          "workflow_steps": [
+            {
+              "index": 1,
+              "title": "Thiết lập truy vấn API",
+              "kind": "ai_prompt",
+              "context_words": {
+                "input": 29,
+                "expected_output": 31,
+                "validation": 48,
+                "handoff": 26
+              },
+              "context_deficit": 0,
+              "prompt": {
+                "words": 127,
+                "field_words": {},
+                "missing_fields": [],
+                "has_input_variable": null,
+                "deficit": 0,
+                "format": "adaptive"
+              }
+            },
+            {
+              "index": 2,
+              "title": "Phân tích cấu trúc phản hồi API để kiểm tra tính toàn vẹn",
+              "kind": "ai_prompt",
+              "context_words": {
+                "input": 33,
+                "expected_output": 51,
+                "validation": 46,
+                "handoff": 35
+              },
+              "context_deficit": 0,
+              "prompt": {
+                "words": 122,
+                "field_words": {},
+                "missing_fields": [],
+                "has_input_variable": null,
+                "deficit": 0,
+                "format": "adaptive"
+              }
+            },
+            {
+              "index": 3,
+              "title": "Trích xuất nội dung văn bản an toàn từ phản hồi OpenAI API",
+              "kind": "ai_prompt",
+              "context_words": {
+                "input": 26,
+                "expected_output": 44,
+                "validation": 38,
+                "handoff": 22
+              },
+              "context_deficit": 0,
+              "prompt": {
+                "words": 88,
+                "field_words": {},
+                "missing_fields": [],
+                "has_input_variable": null,
+                "deficit": 0,
+                "format": "adaptive"
+              }
+            }
+          ],
+          "deficit": 0,
+          "errors": []
+        },
+        "policy_version": "3.0.1",
+        "narrative_words": 1596,
+        "section_narrative_words": [
+          168,
+          171,
+          251,
+          181,
+          241,
+          451
+        ],
+        "prompt_words": 337,
+        "repeated_long_sentence_count": 0,
+        "near_duplicate_paragraphs": 0,
+        "repeated_word_ratio": 0.0,
+        "generic_headings": [],
+        "potential_boilerplate_count": 0,
+        "keyword": "OpenAI API prompt engineering",
+        "exact_keyword_occurrences": 0,
+        "errors": [],
+        "warnings": [
+          "Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition"
+        ],
+        "source_overlap": {
+          "method": "12-token contiguous overlap; prose only; collected evidence only",
+          "narrative_tokens": 1596,
+          "matched_tokens": 0,
+          "matched_ratio": 0.0,
+          "sources": [],
+          "errors": [],
+          "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+        }
+      },
+      "writing_contract": {
+        "minimum_total_words": 1500,
+        "target_total_words": 2000,
+        "minimum_narrative_words": 1500,
+        "target_narrative_words": 2000,
+        "minimum_sections": 6,
+        "target_sections": 7,
+        "target_words_per_section": 303,
+        "workflow_required": true,
+        "require_three_ai_prompts": false,
+        "minimum_ai_prompt_words": 0,
+        "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+        "minimum_developed_sections": 5,
+        "minimum_section_words": 140,
+        "minimum_paragraph_words": 35,
+        "minimum_developed_paragraphs": 2,
+        "target_ai_prompt_words": null,
+        "prompt_fields": {},
+        "minimum_ai_steps": 0,
+        "minimum_workflow_steps": 1,
+        "minimum_workflow_context_words": 0,
+        "prompt_format_policy": "adaptive",
+        "depth_profile": "deep",
+        "depth_measurement": {
+          "contract": {
+            "minimum_narrative_words": 1500,
+            "target_narrative_words": 2000,
+            "minimum_sections": 6,
+            "minimum_developed_sections": 5,
+            "minimum_section_words": 140,
+            "minimum_paragraph_words": 35,
+            "minimum_developed_paragraphs": 2,
+            "target_words_per_section": 303,
+            "minimum_ai_prompt_words": 0,
+            "target_ai_prompt_words": null,
+            "prompt_fields": {},
+            "minimum_ai_steps": 0,
+            "workflow_required": true,
+            "minimum_workflow_steps": 1,
+            "minimum_workflow_context_words": 0,
+            "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+            "prompt_format_policy": "adaptive"
+          },
+          "narrative_words": 1596,
+          "introduction_words": 78,
+          "conclusion_words": 55,
+          "sections": [
+            {
+              "index": 1,
+              "heading": "Rủi ro khi truy xuất dữ liệu bằng chỉ mục cố định",
+              "words": 168,
+              "paragraph_words": [
+                51,
+                117
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 2,
+              "heading": "Giải pháp: Tận dụng thuộc tính tiện ích từ SDK",
+              "words": 171,
+              "paragraph_words": [
+                63,
+                108
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 3,
+              "heading": "Cập nhật hệ sinh thái và công cụ hỗ trợ",
+              "words": 251,
+              "paragraph_words": [
+                151,
+                100
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 4,
+              "heading": "Quy trình thực hành xử lý phản hồi API",
+              "words": 181,
+              "paragraph_words": [
+                110,
+                71
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 5,
+              "heading": "Đánh giá trade-off và phương án thay thế",
+              "words": 241,
+              "paragraph_words": [
+                143,
+                98
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 6,
+              "heading": "Hệ sinh thái công cụ hỗ trợ và kiểm tra thực tế",
+              "words": 451,
+              "paragraph_words": [
+                72,
+                84,
+                295
+              ],
+              "developed_paragraphs": 3,
+              "deficit": 0,
+              "developed": true
+            }
+          ],
+          "developed_sections": 6,
+          "required_developed_sections": 5,
+          "thin_section_indices": [],
+          "very_thin_section_indices": [],
+          "workflow_steps": [
+            {
+              "index": 1,
+              "title": "Thiết lập truy vấn API",
+              "kind": "ai_prompt",
+              "context_words": {
+                "input": 29,
+                "expected_output": 31,
+                "validation": 48,
+                "handoff": 26
+              },
+              "context_deficit": 0,
+              "prompt": {
+                "words": 127,
+                "field_words": {},
+                "missing_fields": [],
+                "has_input_variable": null,
+                "deficit": 0,
+                "format": "adaptive"
+              }
+            },
+            {
+              "index": 2,
+              "title": "Phân tích cấu trúc phản hồi API để kiểm tra tính toàn vẹn",
+              "kind": "ai_prompt",
+              "context_words": {
+                "input": 33,
+                "expected_output": 51,
+                "validation": 46,
+                "handoff": 35
+              },
+              "context_deficit": 0,
+              "prompt": {
+                "words": 122,
+                "field_words": {},
+                "missing_fields": [],
+                "has_input_variable": null,
+                "deficit": 0,
+                "format": "adaptive"
+              }
+            },
+            {
+              "index": 3,
+              "title": "Trích xuất nội dung văn bản an toàn từ phản hồi OpenAI API",
+              "kind": "ai_prompt",
+              "context_words": {
+                "input": 26,
+                "expected_output": 44,
+                "validation": 38,
+                "handoff": 22
+              },
+              "context_deficit": 0,
+              "prompt": {
+                "words": 88,
+                "field_words": {},
+                "missing_fields": [],
+                "has_input_variable": null,
+                "deficit": 0,
+                "format": "adaptive"
+              }
+            }
+          ],
+          "deficit": 0,
+          "errors": []
+        },
+        "actual_total_words": 2393,
+        "actual_narrative_words": 1596,
+        "missing_total_words": 0,
+        "missing_narrative_words": 0,
+        "section_words": [
+          168,
+          171,
+          251,
+          181,
+          241,
+          451
+        ],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "kind": "ai_prompt",
+            "words": 127,
+            "context_words": 134,
+            "validation_words": 48
+          },
+          {
+            "index": 2,
+            "kind": "ai_prompt",
+            "words": 122,
+            "context_words": 165,
+            "validation_words": 46
+          },
+          {
+            "index": 3,
+            "kind": "ai_prompt",
+            "words": 88,
+            "context_words": 130,
+            "validation_words": 38
+          }
+        ]
+      },
+      "integrity_passed": false,
+      "audit_incomplete": false,
+      "integrity_coverage": {
+        "required_ids": {
+          "fact_checks": [
+            "intro:1",
+            "section_1:1",
+            "section_2:1",
+            "section_3:1",
+            "section_4:1",
+            "section_5:1",
+            "section_6:1",
+            "section_6:2",
+            "conclusion:1"
+          ],
+          "block_checks": [
+            "metadata",
+            "intro",
+            "section_1",
+            "section_2",
+            "section_3",
+            "section_4",
+            "section_5",
+            "section_6",
+            "workflow_1",
+            "workflow_2",
+            "workflow_3",
+            "conclusion",
+            "limitations"
+          ],
+          "depth_checks": [
+            "intro",
+            "section_1",
+            "section_2",
+            "section_3",
+            "section_4",
+            "section_5",
+            "section_6",
+            "workflow_1",
+            "workflow_2",
+            "workflow_3",
+            "conclusion"
+          ],
+          "answer_checks": [
+            0,
+            1
+          ]
+        },
+        "remaining_ids": {
+          "fact_checks": [],
+          "block_checks": [],
+          "depth_checks": [
+            "section_3",
+            "section_6",
+            "conclusion"
+          ],
+          "answer_checks": [
+            0
+          ]
+        },
+        "remaining_count": 4
+      },
+      "prompt_trial_status": []
+    }
+  ],
+  "research_reports": [
+    {
+      "topic": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+      "status": "verified_structure_resumed",
+      "errors": [],
+      "source_count": 1,
+      "independent_publishers": [
+        "github:juliusbrussee"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "7c54fa4f1ed3ec23",
+          "type": "github_repository_stars",
+          "count": 129380,
+          "observed_at": "2026-12-29T14:01:00.967066+00:00",
+          "signal_url": "https://github.com/JuliusBrussee/caveman",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-28T16:39:55+00:00",
+            "comments": 0
+          }
+        }
+      ]
+    },
+    {
+      "topic": "Voice Chat with Agents · Cursor",
+      "status": "verified_structure_resumed",
+      "errors": [],
+      "source_count": 3,
+      "independent_publishers": [
+        "cursor.com",
+        "github:activepieces"
+      ],
+      "official_count": 2,
+      "observed_signals": [
+        {
+          "source_id": "1b992a1e33483678",
+          "type": "github_repository_stars",
+          "count": 26374,
+          "observed_at": "2026-12-29T14:01:02.990624+00:00",
+          "signal_url": "https://github.com/activepieces/activepieces",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T13:39:46+00:00",
+            "comments": 0
+          }
+        }
+      ]
+    },
+    {
+      "topic": "Prompt engineering | OpenAI API",
+      "status": "verified_structure_resumed",
+      "errors": [],
+      "source_count": 2,
+      "independent_publishers": [
+        "github:promptslab",
+        "openai"
+      ],
+      "official_count": 1,
+      "observed_signals": []
+    }
+  ],
+  "topic_decisions": [
+    {
+      "topic_id": "8397c3dd900b833254e1432f",
+      "topic": "Prompt engineering | OpenAI API",
+      "anchor_url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+      "category": "prompts",
+      "resumed": true,
+      "source_count": 2,
+      "independent_publishers": [
+        "github:promptslab",
+        "openai"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "multi_source",
+      "score": 71.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target"
+    },
+    {
+      "topic_id": "4eae987d02c252cc3f742116",
+      "topic": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+      "anchor_url": "https://github.com/JuliusBrussee/caveman",
+      "category": "prompts",
+      "resumed": true,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:juliusbrussee"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "7c54fa4f1ed3ec23",
+          "type": "github_repository_stars",
+          "count": 129380,
+          "observed_at": "2026-12-29T14:01:00.967066+00:00",
+          "signal_url": "https://github.com/JuliusBrussee/caveman",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-28T16:39:55+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 80.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "cd1c4d5df14ed88fd19b2f98",
+      "topic": "Voice Chat with Agents · Cursor",
+      "anchor_url": "https://cursor.com/changelog/voice-chat",
+      "category": "coding",
+      "resumed": true,
+      "source_count": 3,
+      "independent_publishers": [
+        "cursor.com",
+        "github:activepieces"
+      ],
+      "official_count": 2,
+      "observed_signals": [
+        {
+          "source_id": "1b992a1e33483678",
+          "type": "github_repository_stars",
+          "count": 26374,
+          "observed_at": "2026-12-29T14:01:02.990624+00:00",
+          "signal_url": "https://github.com/activepieces/activepieces",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T13:39:46+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "multi_source",
+      "score": 66.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target"
+    },
+    {
+      "topic_id": "82e95bd249f27e9b1bed9900",
+      "topic": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+      "anchor_url": "https://github.com/activepieces/activepieces",
+      "category": "prompts",
+      "resumed": true,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:activepieces"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "1b992a1e33483678",
+          "type": "github_repository_stars",
+          "count": 26374,
+          "observed_at": "2026-12-29T14:01:02.990624+00:00",
+          "signal_url": "https://github.com/activepieces/activepieces",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T13:39:46+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 79.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "62308a6a578d72c251929de9",
+      "topic": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+      "anchor_url": "https://github.com/microsoft/generative-ai-for-beginners",
+      "category": "prompts",
+      "resumed": true,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:microsoft"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "0a41148a11d40ce6",
+          "type": "github_repository_stars",
+          "count": 126215,
+          "observed_at": "2026-12-29T14:01:01.975204+00:00",
+          "signal_url": "https://github.com/microsoft/generative-ai-for-beginners",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-24T03:44:59+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 80.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "ae0e9148d8f8703427bbd930",
+      "topic": "GitHub - blader/humanizer: Agent skill that removes signs of AI-generated writing from text",
+      "anchor_url": "https://github.com/blader/humanizer",
+      "category": "prompts",
+      "resumed": true,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:blader"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "486e448a5c4b7abe",
+          "type": "github_repository_stars",
+          "count": 85619,
+          "observed_at": "2026-12-29T14:01:03.803776+00:00",
+          "signal_url": "https://github.com/blader/humanizer",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-28T16:21:25+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 80.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "4aae1b6dfb5be489948e93d1",
+      "topic": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+      "anchor_url": "https://github.com/f/prompts.chat",
+      "category": "prompts",
+      "resumed": true,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:f"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "710168462d8390c6",
+          "type": "github_repository_stars",
+          "count": 181769,
+          "observed_at": "2026-12-29T14:00:59.888926+00:00",
+          "signal_url": "https://github.com/f/prompts.chat",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T07:07:32+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 80.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "74b48777f858636f16be0c56",
+      "topic": "6 ways to stick to your 2027 resolutions with Search",
+      "anchor_url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+      "category": "platforms",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "google"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 79.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "7fa6b4f6d8ab65ad6d99ef90",
+      "topic": "Dedicated cryptanalysis safeguards for Gemini",
+      "anchor_url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "google"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 77.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "1539c95bee21fce555fa20f9",
+      "topic": "Animating worlds",
+      "anchor_url": "https://openai.com/index/animating-worlds/",
+      "category": "platforms",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "openai"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 79.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "b17bcd30ca3e7d1996ec718b",
+      "topic": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "anchor_url": "https://openai.com/index/chatgpt-financial-services-updates/",
+      "category": "platforms",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "openai"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 79.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "e768fc11f845f17dde326222",
+      "topic": "Prompting best practices",
+      "anchor_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "anthropic"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 74.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target"
+    },
+    {
+      "topic_id": "5a9da68754a2a1eda34a7480",
+      "topic": "Announcements",
+      "anchor_url": "https://www.anthropic.com/news/announcements",
+      "category": "platforms",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "anthropic"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 66.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target"
+    },
+    {
+      "topic_id": "f1be099a91469226fa9f7a3f",
+      "topic": "Multiplayer Agents Everywhere you Work · Cursor",
+      "anchor_url": "https://cursor.com/changelog/multiplayer-slack",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 2,
+      "independent_publishers": [
+        "cursor.com"
+      ],
+      "official_count": 2,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 66.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target"
+    },
+    {
+      "topic_id": "e53849522d790c870f09fe5d",
+      "topic": "Build Live Apps in Cursor · Cursor",
+      "anchor_url": "https://cursor.com/changelog/build-live-apps",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 2,
+      "independent_publishers": [
+        "cursor.com"
+      ],
+      "official_count": 2,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 66.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target"
+    },
+    {
+      "topic_id": "ceb8548d211beba347597294",
+      "topic": "Prompt engineering overview",
+      "anchor_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "anthropic"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 72.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target"
+    },
+    {
+      "topic_id": "baad55c78849eddd1ee79209",
+      "topic": "Release n8n@1.123.113 · n8n-io/n8n",
+      "anchor_url": "https://github.com/n8n-io/n8n/releases/tag/n8n%401.123.113",
+      "category": "prompts",
+      "resumed": false,
+      "status": "rejected",
+      "reason": "insufficient substantive source text"
+    },
+    {
+      "topic_id": "1fa96bc16da7b419656ba224",
+      "topic": "Release n8n@2.50.21 · n8n-io/n8n",
+      "anchor_url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.21",
+      "category": "prompts",
+      "resumed": false,
+      "status": "rejected",
+      "reason": "insufficient substantive source text"
+    },
+    {
+      "topic_id": "e669c9d5dc8a123d17874058",
+      "topic": "Secret scanning adds Anthropic and Baseten detectors",
+      "anchor_url": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github.com"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "84175edb447e850238268bdc",
+      "topic": "Automations cron trigger and more in Copilot for JetBrains",
+      "anchor_url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github.com"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "c3acacabbe1ae697103bfcfd",
+      "topic": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+      "anchor_url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github.com"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "5227deb63313a4b4545aa1e4",
+      "topic": "What if your data analytics agent can learn in between requests?",
+      "anchor_url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 2,
+      "independent_publishers": [
+        "github.com",
+        "github:f"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "710168462d8390c6",
+          "type": "github_repository_stars",
+          "count": 181769,
+          "observed_at": "2026-12-29T14:00:59.888926+00:00",
+          "signal_url": "https://github.com/f/prompts.chat",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T07:07:32+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "943bcadf0ea9a9fe1c01b2c9",
+      "topic": "ReBound: Readout-Aware Boundary Pruning for Efficient Mamba Prefill",
+      "anchor_url": "https://arxiv.org/abs/2612.41482",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "arxiv.org"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "85ac8b2b446ed3444cbe8610",
+      "topic": "Compositional Gender Associations in Language Models",
+      "anchor_url": "https://arxiv.org/abs/2612.41493",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "arxiv.org"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "0bd9f455e68c9228e43adf1c",
+      "topic": "An Exact Positivstellensatz Certificate, Equality Characterization, and Lean 4 Formal Proof of a Cyclic Inequality: A Case Study of Capability-Driven Upgrades to the DMVK Verification Kernel",
+      "anchor_url": "https://arxiv.org/abs/2612.41536",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "arxiv.org"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "be321928a010efc868a5925f",
+      "topic": "Penelope Chess: Two Paths to Victory",
+      "anchor_url": "https://arxiv.org/abs/2612.41516",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "arxiv.org"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "190efdd1a803a9a3d6afa13e",
+      "topic": "Accent Bias in Automatic Speech Recognition for South and Southeast Asian English Speakers",
+      "anchor_url": "https://arxiv.org/abs/2612.41478",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "arxiv.org"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "ddbcd466901f6efabdbb5f7a",
+      "topic": "Prompt Chaining – Nextra",
+      "anchor_url": "https://www.promptingguide.ai/techniques/prompt_chaining",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "dair-ai"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "6d68406be317f97535424c9d",
+      "topic": "Prompting Techniques – Nextra",
+      "anchor_url": "https://www.promptingguide.ai/techniques",
+      "category": "prompts",
+      "resumed": false,
+      "status": "rejected",
+      "reason": "insufficient substantive source text"
+    },
+    {
+      "topic_id": "5dba66a2ced37926a2a2ec48",
+      "topic": "Publishing Git repos with a static site generator",
+      "anchor_url": "https://simonwillison.net/2026/Dec/27/git-repos-static/",
+      "category": "productivity",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "simonwillison.net"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "79534cd42e0210501c2ca3c4",
+      "topic": "Endings and Beginnings",
+      "anchor_url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+      "category": "productivity",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "simonwillison.net"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "c521a12fa333a9946e91f801",
+      "topic": "Paper page - TerraWeld: Persistent 3D Worlds from Imperfect Generated Views",
+      "anchor_url": "https://huggingface.co/papers/2612.42213",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "huggingface.co"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "e678853cf526d8121fc88d56",
+      "topic": "Paper page - Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
+      "anchor_url": "https://huggingface.co/papers/2612.45387",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "huggingface.co"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "56c3388c60bb123035c62c69",
+      "topic": "Paper page - LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex",
+      "anchor_url": "https://huggingface.co/papers/2612.44721",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "huggingface.co"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "4d2b7314d6183cc93d5c26c8",
+      "topic": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+      "anchor_url": "https://github.com/deepseek-ai/deepseek-harness",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:deepseek-ai"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "88cc18d3d58e4bfd",
+          "type": "github_repository_stars",
+          "count": 302123,
+          "observed_at": "2026-12-29T14:01:55.989680+00:00",
+          "signal_url": "https://github.com/deepseek-ai/deepseek-harness",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T13:05:22+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 81.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "topic": "GitHub - n8n-io/n8n: Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+      "anchor_url": "https://github.com/n8n-io/n8n",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:n8n-io"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "3516acb941ae08e8",
+          "type": "github_repository_stars",
+          "count": 215940,
+          "observed_at": "2026-12-29T14:01:25.026856+00:00",
+          "signal_url": "https://github.com/n8n-io/n8n",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T13:54:20+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 78.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "2d13333eca2dbe93a07c6300",
+      "topic": "GitHub - harry0703/MoneyPrinterTurbo: 利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow.",
+      "anchor_url": "https://github.com/harry0703/MoneyPrinterTurbo",
+      "category": "prompts",
+      "resumed": false,
+      "status": "duplicate",
+      "reason": "same topic identity"
+    },
+    {
+      "topic_id": "ae7e69adee932ebc3e8e2110",
+      "topic": "GitHub - affaan-m/ECC: The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+      "anchor_url": "https://github.com/affaan-m/ECC",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:affaan-m"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "1b5ec0fc599e11dd",
+          "type": "github_repository_stars",
+          "count": 331460,
+          "observed_at": "2026-12-29T14:01:26.289349+00:00",
+          "signal_url": "https://github.com/affaan-m/ECC",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T00:17:44+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 83.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "2585aaec9d8feccb73e54f29",
+      "topic": "GitHub - Significant-Gravitas/AutoGPT: AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+      "anchor_url": "https://github.com/Significant-Gravitas/AutoGPT",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:significant-gravitas"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "16c9f5497dae09c1",
+          "type": "github_repository_stars",
+          "count": 188817,
+          "observed_at": "2026-12-29T14:01:54.978432+00:00",
+          "signal_url": "https://github.com/Significant-Gravitas/AutoGPT",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T09:53:26+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 80.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "2b868e2b0648526b93af5942",
+      "topic": "GitHub - labring/FastGPT: FastGPT is a knowledge-based platform built on the LLMs, offers a comprehensive suite of out-of-the-box capabilities such as data processing, RAG retrieval, and visual AI workflow orchestration,",
+      "anchor_url": "https://github.com/labring/FastGPT",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:labring"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "aacca95d6366ac72",
+          "type": "github_repository_stars",
+          "count": 30252,
+          "observed_at": "2026-12-29T14:01:30.305150+00:00",
+          "signal_url": "https://github.com/labring/FastGPT",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T13:31:05+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 77.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "1284af1bd9b538714647009e",
+      "topic": "Free AI Clipping Tool — No Watermark, No Sign-Up (9:16)",
+      "anchor_url": "https://aiclippingtool.org/",
+      "category": "general",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "aiclippingtool.org"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "e887abc17507f0fc",
+          "type": "hacker_news_points",
+          "count": 1,
+          "observed_at": "2026-12-29T14:01:26.629228+00:00",
+          "signal_url": "https://news.ycombinator.com/item?id=51060452",
+          "signal_details": {
+            "fresh_observation": true,
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "5aa6f7f5708ced7122c0a551",
+      "topic": "AI Token Counter for GPT, Claude & Gemini | GetEverydayTools",
+      "anchor_url": "https://geteverydaytools.com/ai/token-counter",
+      "category": "general",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "geteverydaytools.com"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "bd50ce2aaa4e997a",
+          "type": "hacker_news_points",
+          "count": 1,
+          "observed_at": "2026-12-29T14:01:56.270941+00:00",
+          "signal_url": "https://news.ycombinator.com/item?id=51012473",
+          "signal_details": {
+            "fresh_observation": true,
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "192cb8f1c72adcf770cb1329",
+      "topic": "GitHub - promptslab/Awesome-Prompt-Engineering: This repository contains a hand-curated resources for Prompt Engineering with a focus on Generative Pre-trained Transformer (GPT), ChatGPT, PaLM etc",
+      "anchor_url": "https://github.com/promptslab/Awesome-Prompt-Engineering",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:promptslab"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "project_primary_only",
+      "score": 68.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target"
+    },
+    {
+      "topic_id": "34bececfc0313a586ce492e6",
+      "topic": "GitHub - ai-boost/awesome-prompts: Curated prompts, frameworks and papers for LLMs and agents, with an engineering bias. Prompt engineering, context engineering, agent harnesses, red teaming.",
+      "anchor_url": "https://github.com/ai-boost/awesome-prompts",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:ai-boost"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "d6c51939f8e1a82794d78eb9",
+      "topic": "GitHub - coolriversync/mirascope: Mirascope gives developers a Python toolkit for building LLM applications, with prompt templating and structured response parsing that work the same on Windows and Linux.",
+      "anchor_url": "https://github.com/coolriversync/mirascope",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:coolriversync"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "320acdc12c9ae867",
+          "type": "github_repository_stars",
+          "count": 504,
+          "observed_at": "2026-12-29T14:01:53.969066+00:00",
+          "signal_url": "https://github.com/coolriversync/mirascope",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T12:49:50+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "0ca83251bb26eaca94bae4c2",
+      "topic": "GitHub - pixelgood8656/devika: For developers who want a local AI coding agent, Devika runs on Windows and breaks natural language tasks into steps it plans, writes, and executes on your machine.",
+      "anchor_url": "https://github.com/pixelgood8656/devika",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:pixelgood8656"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "aed02780b0ce1945",
+          "type": "github_repository_stars",
+          "count": 509,
+          "observed_at": "2026-12-29T14:01:23.994818+00:00",
+          "signal_url": "https://github.com/pixelgood8656/devika",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T12:52:21+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "891e0c1f976a1ec1b1a4617f",
+      "topic": "GitHub - boristsr/buncha.ai",
+      "anchor_url": "https://github.com/boristsr/buncha.ai",
+      "category": "prompts",
+      "resumed": false,
+      "status": "rejected",
+      "reason": "insufficient substantive source text"
+    },
+    {
+      "topic_id": "2902f008e152b4c4f5cc4e93",
+      "topic": "Workflows in the AI Era: Custom AI IDE Based on Herdr · S.D",
+      "anchor_url": "https://sidelch.pages.dev/custom-ai-ide-based-on-herdr",
+      "category": "prompts",
+      "resumed": false,
+      "status": "rejected",
+      "reason": "insufficient substantive source text"
+    },
+    {
+      "topic_id": "78db844d4b4ba9a6bca9786b",
+      "topic": "RedactLatch — 100% Local AI Privacy Shield & Reversible Secret Redactor",
+      "anchor_url": "https://redactlatch.llmcosthub.com/",
+      "category": "general",
+      "resumed": false,
+      "status": "rejected",
+      "reason": "insufficient substantive source text"
+    },
+    {
+      "topic_id": "625965d8417c3e055809166c",
+      "topic": "Yamori: See How Your Project Works",
+      "anchor_url": "https://try-yamori.dev/",
+      "category": "general",
+      "resumed": false,
+      "status": "rejected",
+      "reason": "insufficient substantive source text"
+    }
+  ],
+  "stage_progress": [
+    {
+      "stage": "prewrite_integrity",
+      "status": "completed",
+      "input_bytes": 30065,
+      "attempts_before": 0,
+      "api_requests": 3,
+      "model": "gemini-3.6-flash"
+    },
+    {
+      "stage": "claim_anchor_repair",
+      "status": "failed",
+      "input_bytes": 16994,
+      "attempts_before": 3,
+      "api_requests": 4
+    },
+    {
+      "stage": "claim_anchor_repair",
+      "status": "completed",
+      "input_bytes": 16994,
+      "attempts_before": 7,
+      "api_requests": 2,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "final_review",
+      "status": "completed",
+      "input_bytes": 68725,
+      "attempts_before": 9,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "integrity_final_review",
+      "status": "completed",
+      "input_bytes": 63742,
+      "attempts_before": 10,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "repair_1",
+      "status": "completed",
+      "input_bytes": 78128,
+      "attempts_before": 11,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "prewrite_integrity",
+      "status": "completed",
+      "input_bytes": 31949,
+      "attempts_before": 12,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "final_review",
+      "status": "completed",
+      "input_bytes": 65288,
+      "attempts_before": 13,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "integrity_final_review",
+      "status": "completed",
+      "input_bytes": 60511,
+      "attempts_before": 14,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "repair_1",
+      "status": "completed",
+      "input_bytes": 75480,
+      "attempts_before": 15,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "final_review_after_repair_1",
+      "status": "completed",
+      "input_bytes": 65217,
+      "attempts_before": 16,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "integrity_final_review_after_repair_1",
+      "status": "completed",
+      "input_bytes": 60425,
+      "attempts_before": 17,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "prewrite_integrity",
+      "status": "completed",
+      "input_bytes": 33450,
+      "attempts_before": 18,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "append_prose_resumed",
+      "status": "completed",
+      "input_bytes": 25437,
+      "attempts_before": 19,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "final_review",
+      "status": "completed",
+      "input_bytes": 76342,
+      "attempts_before": 20,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "integrity_final_review",
+      "status": "completed",
+      "input_bytes": 71325,
+      "attempts_before": 21,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "repair_1",
+      "status": "completed",
+      "input_bytes": 85576,
+      "attempts_before": 22,
+      "api_requests": 1,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "stage": "final_review_after_repair_1",
+      "status": "completed",
+      "input_bytes": 70590,
+      "attempts_before": 23,
+      "api_requests": 1,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "stage": "integrity_final_review_after_repair_1",
+      "status": "completed",
+      "input_bytes": 65561,
+      "attempts_before": 24,
+      "api_requests": 1,
+      "model": "gemini-3.5-flash-lite"
+    }
+  ],
+  "models_used": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.6-flash",
+    "gemini-3.8-flash",
+    "gemini-helium",
+    "gemini-4-hydrogen"
+  ],
+  "model_attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "input_bytes": 30065,
+      "max_output_tokens": 6000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 1.53
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "input_bytes": 30065,
+      "max_output_tokens": 6000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 4.02
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "input_bytes": 30065,
+      "max_output_tokens": 6000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 57.07
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "attempt": 1,
+      "stage": "claim_anchor_repair",
+      "input_bytes": 16994,
+      "max_output_tokens": 2500,
+      "outcome": "ReadTimeout",
+      "duration_seconds": 150.1
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "attempt": 1,
+      "stage": "claim_anchor_repair",
+      "input_bytes": 16994,
+      "max_output_tokens": 2500,
+      "outcome": "HTTP_503",
+      "duration_seconds": 9.38
+    },
+    {
+      "model": "gemini-helium",
+      "attempt": 1,
+      "stage": "claim_anchor_repair",
+      "input_bytes": 16994,
+      "max_output_tokens": 2500,
+      "outcome": "HTTP_503",
+      "duration_seconds": 1.26
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "attempt": 1,
+      "stage": "claim_anchor_repair",
+      "input_bytes": 16994,
+      "max_output_tokens": 2500,
+      "outcome": "HTTP_503",
+      "duration_seconds": 0.5
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "claim_anchor_repair",
+      "input_bytes": 16994,
+      "max_output_tokens": 2500,
+      "outcome": "HTTP_503",
+      "duration_seconds": 1.25
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "claim_anchor_repair",
+      "input_bytes": 16994,
+      "max_output_tokens": 2500,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.2
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "final_review",
+      "input_bytes": 68725,
+      "max_output_tokens": 6000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.48
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "integrity_final_review",
+      "input_bytes": 63742,
+      "max_output_tokens": 10000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 8.44
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "repair_1",
+      "input_bytes": 78128,
+      "max_output_tokens": 16000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 9.11
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "input_bytes": 31949,
+      "max_output_tokens": 6000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.94
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "final_review",
+      "input_bytes": 65288,
+      "max_output_tokens": 6000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.69
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "integrity_final_review",
+      "input_bytes": 60511,
+      "max_output_tokens": 10000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 7.22
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "repair_1",
+      "input_bytes": 75480,
+      "max_output_tokens": 16000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 7.1
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "final_review_after_repair_1",
+      "input_bytes": 65217,
+      "max_output_tokens": 6000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.4
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "integrity_final_review_after_repair_1",
+      "input_bytes": 60425,
+      "max_output_tokens": 10000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.05
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "input_bytes": 33450,
+      "max_output_tokens": 6000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.98
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "append_prose_resumed",
+      "input_bytes": 25437,
+      "max_output_tokens": 2500,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 46.8
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "final_review",
+      "input_bytes": 76342,
+      "max_output_tokens": 6000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.88
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "integrity_final_review",
+      "input_bytes": 71325,
+      "max_output_tokens": 10000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 8.41
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "repair_1",
+      "input_bytes": 85576,
+      "max_output_tokens": 16000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 10.58
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "final_review_after_repair_1",
+      "input_bytes": 70590,
+      "max_output_tokens": 6000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.68
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "integrity_final_review_after_repair_1",
+      "input_bytes": 65561,
+      "max_output_tokens": 10000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 7.55
+    }
+  ],
+  "model_skips": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3-flash-preview",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "api_requests": 25,
+  "token_usage": 256782,
+  "cache_hits": 0,
+  "warnings": [
+    "Some published posts have only summary or permalink coverage; body comparison is limited",
+    "vscode: FetchError: Robots policy unavailable or disallowed: explicit robots exclusion",
+    "ollama: FetchError: Robots policy unavailable or disallowed: explicit robots exclusion",
+    "canva: FetchError: HTTP 403",
+    "microsoft: FetchError: HTTP 404",
+    "v30_hn_tools: FetchError: Network request failed",
+    "openai article fetch skipped: FetchError",
+    "gemini-3.5-flash-lite: bounded attempts exhausted; trying next configured model",
+    "gemini-3.1-flash-lite: bounded attempts exhausted; trying next configured model",
+    "gemini-3.6-flash: bounded attempts exhausted; trying next configured model",
+    "gemini-3.8-flash: bounded attempts exhausted; trying next configured model",
+    "gemini-helium: bounded attempts exhausted; trying next configured model",
+    "gemini-4-hydrogen: bounded attempts exhausted; trying next configured model",
+    "gemini-3.5-flash-lite: bounded attempts exhausted; trying next configured model",
+    "Repair would introduce structural/source blockers; retained complete article"
+  ],
+  "errors": [],
+  "output_paths": [
+    "rejected/2026-12-29/juliusbrussee-caveman/toi-uu-hoa-token-coding-agent-caveman-71051d359e",
+    "rejected/2026-12-29/cursor-changelog/voice-chat-cursor-agent-guide-1f750f227f",
+    "rejected/2026-12-29/ai-prompt-engineering/xu-ly-phan-hoi-openai-api-a7265995fa"
+  ],
+  "ready_output_paths": [],
+  "rejected_output_paths": [
+    "rejected/2026-12-29/juliusbrussee-caveman/toi-uu-hoa-token-coding-agent-caveman-71051d359e",
+    "rejected/2026-12-29/cursor-changelog/voice-chat-cursor-agent-guide-1f750f227f",
+    "rejected/2026-12-29/ai-prompt-engineering/xu-ly-phan-hoi-openai-api-a7265995fa"
+  ],
+  "checkpoint_paths": [
+    "reports/checkpoints/52536139728-1/4eae987d02c252cc3f742116/research_brief.json",
+    "reports/checkpoints/52536139728-1/4eae987d02c252cc3f742116/revision.json",
+    "reports/checkpoints/52536139728-1/4eae987d02c252cc3f742116/prewrite_integrity.json",
+    "reports/checkpoints/52536139728-1/4eae987d02c252cc3f742116/verified_brief.json",
+    "reports/checkpoints/52536139728-1/4eae987d02c252cc3f742116/claim_anchor_repair.json",
+    "reports/checkpoints/52536139728-1/4eae987d02c252cc3f742116/best_revision.json",
+    "reports/checkpoints/52536139728-1/4eae987d02c252cc3f742116/candidate-review.md",
+    "reports/checkpoints/52536139728-1/4eae987d02c252cc3f742116/final_review.json",
+    "reports/checkpoints/52536139728-1/4eae987d02c252cc3f742116/integrity_final_review.json",
+    "reports/checkpoints/52536139728-1/4eae987d02c252cc3f742116/discarded_repair_1.json",
+    "reports/checkpoints/52536139728-1/4eae987d02c252cc3f742116/final_review_result.json",
+    "reports/checkpoints/52536139728-1/cd1c4d5df14ed88fd19b2f98/research_brief.json",
+    "reports/checkpoints/52536139728-1/cd1c4d5df14ed88fd19b2f98/revision.json",
+    "reports/checkpoints/52536139728-1/cd1c4d5df14ed88fd19b2f98/prewrite_integrity.json",
+    "reports/checkpoints/52536139728-1/cd1c4d5df14ed88fd19b2f98/verified_brief.json",
+    "reports/checkpoints/52536139728-1/cd1c4d5df14ed88fd19b2f98/best_revision.json",
+    "reports/checkpoints/52536139728-1/cd1c4d5df14ed88fd19b2f98/candidate-review.md",
+    "reports/checkpoints/52536139728-1/cd1c4d5df14ed88fd19b2f98/final_review.json",
+    "reports/checkpoints/52536139728-1/cd1c4d5df14ed88fd19b2f98/integrity_final_review.json",
+    "reports/checkpoints/52536139728-1/cd1c4d5df14ed88fd19b2f98/final_review_after_repair_1.json",
+    "reports/checkpoints/52536139728-1/cd1c4d5df14ed88fd19b2f98/integrity_final_review_after_repair_1.json",
+    "reports/checkpoints/52536139728-1/cd1c4d5df14ed88fd19b2f98/final_review_result.json",
+    "reports/checkpoints/52536139728-1/8397c3dd900b833254e1432f/research_brief.json",
+    "reports/checkpoints/52536139728-1/8397c3dd900b833254e1432f/revision.json",
+    "reports/checkpoints/52536139728-1/8397c3dd900b833254e1432f/prewrite_integrity.json",
+    "reports/checkpoints/52536139728-1/8397c3dd900b833254e1432f/verified_brief.json",
+    "reports/checkpoints/52536139728-1/8397c3dd900b833254e1432f/best_revision.json",
+    "reports/checkpoints/52536139728-1/8397c3dd900b833254e1432f/candidate-review.md",
+    "reports/checkpoints/52536139728-1/8397c3dd900b833254e1432f/append_prose_resumed.json",
+    "reports/checkpoints/52536139728-1/8397c3dd900b833254e1432f/final_review.json",
+    "reports/checkpoints/52536139728-1/8397c3dd900b833254e1432f/integrity_final_review.json",
+    "reports/checkpoints/52536139728-1/8397c3dd900b833254e1432f/final_review_after_repair_1.json",
+    "reports/checkpoints/52536139728-1/8397c3dd900b833254e1432f/integrity_final_review_after_repair_1.json",
+    "reports/checkpoints/52536139728-1/8397c3dd900b833254e1432f/final_review_result.json"
+  ],
+  "citation_normalizations": [],
+  "completion_attempts": [],
+  "depth_completion_attempts": [],
+  "workflow_completion_attempts": [],
+  "editorial_progress": {
+    "4eae987d02c252cc3f742116": {
+      "stage": "claim_anchor_repair",
+      "narrative_words": 1508,
+      "developed_sections": 6,
+      "remaining_deficit": 0,
+      "remaining_errors": [
+        "Depth review lacks a traceable substantive rationale: conclusion",
+        "Depth review lacks a traceable substantive rationale: section_3",
+        "Depth review lacks a traceable substantive rationale: section_5",
+        "Missing grounded editorial argument: original_contribution",
+        "Reader answer has no traceable evidence: 1"
+      ],
+      "checkpoint": "reports/checkpoints/52536139728-1/4eae987d02c252cc3f742116/best_revision.json",
+      "publishable": false,
+      "preview_path": "reports/checkpoints/52536139728-1/4eae987d02c252cc3f742116/candidate-review.md",
+      "last_quality_score": 96.0,
+      "last_review_stage": "final_review"
+    },
+    "cd1c4d5df14ed88fd19b2f98": {
+      "stage": "repair_1",
+      "narrative_words": 1518,
+      "developed_sections": 5,
+      "remaining_deficit": 0,
+      "remaining_errors": [
+        "Depth review must cover every section and workflow step",
+        "Depth review must verify every reader question",
+        "Missing grounded editorial argument: counterargument",
+        "Missing grounded editorial argument: original_contribution"
+      ],
+      "checkpoint": "reports/checkpoints/52536139728-1/cd1c4d5df14ed88fd19b2f98/best_revision.json",
+      "publishable": false,
+      "preview_path": "reports/checkpoints/52536139728-1/cd1c4d5df14ed88fd19b2f98/candidate-review.md",
+      "last_quality_score": 94.0,
+      "last_review_stage": "final_review_after_repair_1"
+    },
+    "8397c3dd900b833254e1432f": {
+      "stage": "repair_1",
+      "narrative_words": 1596,
+      "developed_sections": 6,
+      "remaining_deficit": 0,
+      "remaining_errors": [
+        "Depth review lacks a traceable substantive rationale: conclusion",
+        "Depth review lacks a traceable substantive rationale: section_3",
+        "Depth review lacks a traceable substantive rationale: section_6",
+        "Missing grounded editorial argument: thesis",
+        "Reader answer has no traceable evidence: 0"
+      ],
+      "checkpoint": "reports/checkpoints/52536139728-1/8397c3dd900b833254e1432f/best_revision.json",
+      "publishable": false,
+      "preview_path": "reports/checkpoints/52536139728-1/8397c3dd900b833254e1432f/candidate-review.md",
+      "last_quality_score": 90.0,
+      "last_review_stage": "final_review_after_repair_1"
+    }
+  },
+  "resumed_checkpoints": [
+    {
+      "topic_id": "4eae987d02c252cc3f742116",
+      "path": "reports/checkpoints/52531799878-1/4eae987d02c252cc3f742116/best_revision.json",
+      "fresh_evidence_validated": false,
+      "local_claim_errors": [
+        "Claim excerpt not present verbatim or outside length bounds",
+        "Claim excerpt not present verbatim or outside length bounds"
+      ]
+    },
+    {
+      "topic_id": "cd1c4d5df14ed88fd19b2f98",
+      "path": "reports/checkpoints/52531799878-1/cd1c4d5df14ed88fd19b2f98/best_revision.json",
+      "fresh_evidence_validated": true,
+      "local_claim_errors": []
+    },
+    {
+      "topic_id": "8397c3dd900b833254e1432f",
+      "path": "reports/checkpoints/52531799878-1/8397c3dd900b833254e1432f/best_revision.json",
+      "fresh_evidence_validated": true,
+      "local_claim_errors": []
+    }
+  ],
+  "reused_workflow_patches": [],
+  "completion_queue": [
+    {
+      "topic_id": "4eae987d02c252cc3f742116",
+      "title": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+      "resumed": true,
+      "starting_deficit": 0,
+      "status": "rejected",
+      "ending_deficit": 0,
+      "disposition": "resume"
+    },
+    {
+      "topic_id": "cd1c4d5df14ed88fd19b2f98",
+      "title": "Voice Chat with Agents · Cursor",
+      "resumed": true,
+      "starting_deficit": 0,
+      "status": "rejected",
+      "ending_deficit": 0,
+      "disposition": "resume"
+    },
+    {
+      "topic_id": "8397c3dd900b833254e1432f",
+      "title": "Prompt engineering | OpenAI API",
+      "resumed": true,
+      "starting_deficit": 199,
+      "status": "rejected",
+      "ending_deficit": 0,
+      "disposition": "resume"
+    }
+  ],
+  "preflight_deferrals": [],
+  "prewrite_integrity": [
+    {
+      "topic_id": "4eae987d02c252cc3f742116",
+      "status": "accepted",
+      "errors": [],
+      "input_findings": 3,
+      "retained_findings": 3,
+      "plan": {
+        "thesis": "Áp dụng Caveman để tối ưu lượng token cho coding agent CLI là giải pháp phù hợp khi trả phí theo token, nhưng không mang lại hiệu quả chi phí cho mô hình tính phí theo lượt truy vấn.",
+        "reader_decision": "Quyết định tích hợp Caveman vào công cụ lập trình terminal dựa trên hình thức tính phí token của nhà cung cấp mô hình AI.",
+        "counterargument": "Việc tinh giản tối đa lời giải thích có thể làm mất đi bối cảnh hướng dẫn chi tiết cho người mới, đồng thời bộ quy tắc rút gọn làm tốn khoảng 1.160 input token ban đầu.",
+        "tradeoff": "Đánh đổi sự giải thích dài dòng lấy tốc độ và tiết kiệm token đầu ra, nhưng phải duy trì môi trường Node.js 22.13+ và chấp nhận giới hạn trên giao diện web.",
+        "original_contribution": "Thiết kế quy trình 4 bước thẩm định hiệu quả tiết kiệm token thực tế trên môi trường terminal cá nhân bằng cách đối chiếu log token trước và sau khi dùng lệnh /caveman.",
+        "verification_method": "Người dùng kiểm tra bằng cách so sánh chỉ số token phản hồi đầu ra ghi nhận trên log terminal của agent trước và sau khi bật chế độ /caveman.",
+        "finding_assessments": [
+          {
+            "finding_index": 0,
+            "verdict": "supported",
+            "safe_statement": "",
+            "boundary": "",
+            "rationale": "Tài liệu GitHub của dự án xác nhận Caveman giúp agent AI viết ngắn gọn hơn và đọc ít hơn trong khi giữ nguyên tính chính xác của mã nguồn."
+          },
+          {
+            "finding_index": 1,
+            "verdict": "supported",
+            "safe_statement": "",
+            "boundary": "",
+            "rationale": "Tài liệu dự án liệt kê rõ ràng các lệnh tinh giản như /caveman (20 token), /ultracave (14 token) và /megacave (13 token)."
+          },
+          {
+            "finding_index": 2,
+            "verdict": "qualified",
+            "safe_statement": "Caveman hoạt động như một skill và proxy cục bộ trên máy tính hỗ trợ các agent lập trình CLI như Claude Code, Gemini CLI hay Codex.",
+            "boundary": "Chỉ áp dụng ổn định cho môi trường terminal cục bộ có Node.js 22.13+; chưa được chứng minh hoạt động hoàn chỉnh trên Claude web hay ứng dụng di động.",
+            "rationale": "Tài liệu nêu rõ công cụ chạy cục bộ với các API key của người dùng, nhưng tác giả thừa nhận chưa kiểm thử end-to-end trên web và mobile."
+          }
+        ],
+        "excluded_claims": [
+          "Tuyên bố Caveman giúp tiết kiệm chi phí cho các nền tảng tính phí theo từng request như GitHub Copilot.",
+          "Coi kết quả tiết kiệm 21% chi phí so với Codex trên Terminal-Bench là số liệu đo lường độc lập ngoài dự án.",
+          "Khẳng định công cụ hoạt động ổn định trên giao diện Claude Web hoặc ứng dụng di động."
+        ]
+      }
+    },
+    {
+      "topic_id": "cd1c4d5df14ed88fd19b2f98",
+      "status": "accepted",
+      "errors": [],
+      "input_findings": 4,
+      "retained_findings": 4,
+      "plan": {
+        "thesis": "Voice Chat trong Cursor thay đổi cách lập trình viên tương tác với AI bằng cách chuyển từ gõ phím sang hội thoại giọng nói thời gian thực, giúp duy trì luồng tư duy mà không làm gián đoạn tiến trình công việc của Agent.",
+        "reader_decision": "Người dùng cần xác định liệu việc giao tiếp bằng giọng nói có thực sự rút ngắn thời gian phản hồi so với giao diện văn bản truyền thống trong quy trình làm việc hiện tại của họ hay không.",
+        "counterargument": "Giao tiếp giọng nói có thể gây nhiễu trong môi trường văn phòng mở hoặc kém chính xác hơn khi truyền đạt các cấu trúc mã phức tạp hoặc thuật ngữ lập trình chuyên sâu.",
+        "tradeoff": "Đánh đổi giữa sự tiện lợi và tốc độ tương tác thời gian thực với khả năng lưu vết dữ liệu chi tiết; Privacy Mode cung cấp tính bảo mật cao hơn (zero data retention) nhưng người dùng cần chủ động kích hoạt.",
+        "original_contribution": "Quy trình kiểm chứng: Thay vì chuyển đổi câu lệnh thủ công, lập trình viên nên thử thách Agent bằng cách yêu cầu tóm tắt các thay đổi trong đoạn code diff thông qua giọng nói ngay khi Agent đang thực thi để đo lường độ trễ và tính chính xác của phản hồi so với văn bản.",
+        "verification_method": "Kiểm tra tính năng bằng cách khởi tạo cuộc gọi thông qua nút waveform trong Agents Window, sau đó quan sát phản hồi bằng giọng nói của Agent so với các ghi chú văn bản thông thường.",
+        "finding_assessments": [
+          {
+            "finding_index": 0,
+            "verdict": "supported",
+            "safe_statement": "Voice Chat trong Cursor tạo ra hội thoại hai chiều, nơi Agent có thể phản hồi trực tiếp bằng âm thanh thay vì chỉ chuyển đổi lời nói thành văn bản.",
+            "boundary": "",
+            "rationale": "Tài liệu Cursor Changelog xác nhận Voice Chat là hội thoại hai chiều, phân biệt rõ với tính năng Dictation chỉ chuyển lời nói thành văn bản."
+          },
+          {
+            "finding_index": 1,
+            "verdict": "supported",
+            "safe_statement": "Người dùng có thể duy trì hội thoại bằng giọng nói trong khi Agent đang thực hiện các tác vụ lập trình.",
+            "boundary": "",
+            "rationale": "Thông tin từ nguồn chính thức xác nhận người dùng có thể tiếp tục trò chuyện trong lúc Agent đang chạy."
+          },
+          {
+            "finding_index": 2,
+            "verdict": "supported",
+            "safe_statement": "Tính năng Privacy Mode trong Voice Chat hỗ trợ chính sách không lưu trữ dữ liệu.",
+            "boundary": "",
+            "rationale": "Cursor Changelog khẳng định việc bật Privacy Mode giúp Voice Chat chạy với zero data retention."
+          },
+          {
+            "finding_index": 3,
+            "verdict": "qualified",
+            "safe_statement": "Hệ sinh thái MCP cho phép kết nối các bộ công cụ thông qua các nền tảng như Claude Desktop, Cursor hoặc Windsurf.",
+            "boundary": "Thông tin về số lượng 280+ bộ công cụ được cung cấp từ tài liệu của Activepieces, không phải từ Cursor.",
+            "rationale": "Việc tích hợp MCP được Activepieces đề cập như một giải pháp dùng chung cho nhiều nền tảng, bao gồm Cursor."
+          }
+        ],
+        "excluded_claims": [
+          "Khẳng định về độ chính xác tuyệt đối của nhận diện giọng nói tiếng Việt trong mọi điều kiện.",
+          "Dự đoán về hiệu suất kinh doanh hoặc số lượng người dùng của Cursor.",
+          "Các thông số kỹ thuật chi tiết về độ trễ mạng trong môi trường thực tế chưa được công bố chính thức.",
+          "Bất kỳ tuyên bố nào coi Voice Chat là phương pháp lập trình ưu việt tuyệt đối so với các cách khác."
+        ]
+      }
+    },
+    {
+      "topic_id": "8397c3dd900b833254e1432f",
+      "status": "accepted",
+      "errors": [],
+      "input_findings": 3,
+      "retained_findings": 3,
+      "plan": {
+        "thesis": "Việc trích xuất dữ liệu từ OpenAI API yêu cầu tư duy hướng đối tượng thay vì truy cập chỉ mục cố định, do cấu trúc phản hồi không đồng nhất và có thể chứa nhiều thành phần phức tạp như tool calls hoặc dữ liệu suy luận.",
+        "reader_decision": "Người dùng cần quyết định giữa việc sử dụng thuộc tính tiện ích (utility properties) của SDK để lấy dữ liệu văn bản nhanh chóng hoặc sử dụng Structured Outputs để ép mô hình trả về dữ liệu có cấu trúc ổn định nhằm phục vụ các logic nghiệp vụ phức tạp.",
+        "counterargument": "Việc dựa vào các thuộc tính tiện ích như output_text trong SDK có thể làm ẩn đi các thông tin quan trọng như dữ liệu từ tool calls hoặc thông số suy luận, gây khó khăn khi ứng dụng cần xử lý nhiều loại phản hồi khác nhau từ mô hình.",
+        "tradeoff": "Sử dụng thuộc tính tiện ích giúp code gọn gàng, dễ bảo trì nhưng giảm khả năng kiểm soát chi tiết cấu trúc dữ liệu; ngược lại, việc duyệt mảng phản hồi thủ công đòi hỏi xử lý lỗi phức tạp hơn nhưng cho phép nắm bắt toàn diện thông tin từ các mô hình hiện đại.",
+        "original_contribution": "Đề xuất quy trình nghiệm thu dữ liệu đầu ra: thay vì truy cập sâu, hãy thực hiện ghi log toàn bộ đối tượng phản hồi trong môi trường phát triển để xác định cấu trúc thực tế trước khi định nghĩa schema hoặc logic trích xuất.",
+        "verification_method": "Người dùng có thể kiểm chứng bằng cách in log đối tượng response đầy đủ khi thực hiện các truy vấn với mô hình có sử dụng tool calls hoặc reasoning để thấy sự khác biệt so với phản hồi văn bản đơn thuần.",
+        "finding_assessments": [
+          {
+            "finding_index": 0,
+            "verdict": "supported",
+            "safe_statement": "Cấu trúc phản hồi từ OpenAI API không chỉ chứa văn bản mà có thể bao gồm các thành phần khác như tool calls hoặc dữ liệu suy luận.",
+            "boundary": "",
+            "rationale": "Tài liệu chính thức xác nhận mảng phản hồi thường có nhiều mục và chứa đa dạng loại dữ liệu tùy thuộc vào yêu cầu và model được sử dụng."
+          },
+          {
+            "finding_index": 1,
+            "verdict": "supported",
+            "safe_statement": "Việc giả định văn bản của model luôn nằm ở vị trí cố định output[0].content[0].text là không an toàn.",
+            "boundary": "",
+            "rationale": "Nguồn chính thức từ OpenAI cảnh báo rõ ràng về việc không an toàn khi truy cập cứng vào các chỉ mục vì cấu trúc phản hồi thay đổi linh hoạt."
+          },
+          {
+            "finding_index": 2,
+            "verdict": "supported",
+            "safe_statement": "Hệ sinh thái công cụ và tài nguyên cho Prompt Engineering rất đa dạng, từ tối ưu hóa tự động đến các framework quản lý.",
+            "boundary": "",
+            "rationale": "Dữ liệu từ GitHub liệt kê một danh mục phong phú các công cụ và phương pháp tiếp cận Prompt Engineering hiện nay."
+          }
+        ],
+        "excluded_claims": [
+          "Khẳng định các kỹ thuật nén prompt là giải pháp tốt nhất cho mọi trường hợp",
+          "Đưa ra các dự đoán về giá thành API",
+          "Đưa ra đánh giá về hiệu năng chi tiết của các model cụ thể mà không có benchmark"
+        ]
+      }
+    }
+  ],
+  "integrity_reviews": [
+    {
+      "topic_id": "4eae987d02c252cc3f742116",
+      "stage": "integrity_final_review",
+      "article_digest": "d1d602fd71fec8a126769f9791a10c7bee907c441a1dea0de0c84de69d349ed4",
+      "passed": false,
+      "audit_incomplete": false,
+      "errors": [
+        "Depth review lacks a traceable substantive rationale: conclusion",
+        "Depth review lacks a traceable substantive rationale: section_3",
+        "Depth review lacks a traceable substantive rationale: section_5",
+        "Missing grounded editorial argument: original_contribution",
+        "Reader answer has no traceable evidence: 1"
+      ],
+      "claim_count": 9,
+      "block_count": 13,
+      "coverage": {
+        "required_ids": {
+          "fact_checks": [
+            "intro:1",
+            "section_1:1",
+            "section_2:1",
+            "section_3:1",
+            "section_3:2",
+            "section_4:1",
+            "section_5:1",
+            "section_6:1",
+            "conclusion:1"
+          ],
+          "block_checks": [
+            "metadata",
+            "intro",
+            "section_1",
+            "section_2",
+            "section_3",
+            "section_4",
+            "section_5",
+            "section_6",
+            "workflow_1",
+            "workflow_2",
+            "workflow_3",
+            "conclusion",
+            "limitations"
+          ],
+          "depth_checks": [
+            "intro",
+            "section_1",
+            "section_2",
+            "section_3",
+            "section_4",
+            "section_5",
+            "section_6",
+            "workflow_1",
+            "workflow_2",
+            "workflow_3",
+            "conclusion"
+          ],
+          "answer_checks": [
+            0,
+            1
+          ]
+        },
+        "remaining_ids": {
+          "fact_checks": [],
+          "block_checks": [],
+          "depth_checks": [
+            "section_3",
+            "section_5",
+            "conclusion"
+          ],
+          "answer_checks": [
+            1
+          ]
+        },
+        "remaining_count": 4
+      }
+    },
+    {
+      "topic_id": "cd1c4d5df14ed88fd19b2f98",
+      "stage": "integrity_final_review",
+      "article_digest": "97e0eef00dfc9e123773526eddf981d8c1647180102ad951fe677bc5fab9a1fc",
+      "passed": false,
+      "audit_incomplete": false,
+      "errors": [
+        "Depth review lacks a traceable substantive rationale: conclusion",
+        "Depth review lacks a traceable substantive rationale: section_1",
+        "Depth review lacks a traceable substantive rationale: section_2",
+        "Depth review lacks a traceable substantive rationale: section_4",
+        "Depth review lacks a traceable substantive rationale: section_5",
+        "Depth review lacks a traceable substantive rationale: workflow_1",
+        "Depth review lacks a traceable substantive rationale: workflow_2",
+        "Depth review lacks a traceable substantive rationale: workflow_3",
+        "Missing grounded editorial argument: original_contribution",
+        "Reader answer has no traceable evidence: 1"
+      ],
+      "claim_count": 9,
+      "block_count": 12,
+      "coverage": {
+        "required_ids": {
+          "fact_checks": [
+            "intro:1",
+            "section_1:1",
+            "section_1:2",
+            "section_2:1",
+            "section_2:2",
+            "section_3:1",
+            "section_4:1",
+            "section_5:1",
+            "conclusion:1"
+          ],
+          "block_checks": [
+            "metadata",
+            "intro",
+            "section_1",
+            "section_2",
+            "section_3",
+            "section_4",
+            "section_5",
+            "workflow_1",
+            "workflow_2",
+            "workflow_3",
+            "conclusion",
+            "limitations"
+          ],
+          "depth_checks": [
+            "intro",
+            "section_1",
+            "section_2",
+            "section_3",
+            "section_4",
+            "section_5",
+            "workflow_1",
+            "workflow_2",
+            "workflow_3",
+            "conclusion"
+          ],
+          "answer_checks": [
+            0,
+            1
+          ]
+        },
+        "remaining_ids": {
+          "fact_checks": [],
+          "block_checks": [],
+          "depth_checks": [
+            "section_1",
+            "section_2",
+            "section_4",
+            "section_5",
+            "workflow_1",
+            "workflow_2",
+            "workflow_3",
+            "conclusion"
+          ],
+          "answer_checks": [
+            1
+          ]
+        },
+        "remaining_count": 9
+      }
+    },
+    {
+      "topic_id": "cd1c4d5df14ed88fd19b2f98",
+      "stage": "integrity_final_review_after_repair_1",
+      "article_digest": "dc405e1fabadda4a09841c7b5e9adbd3414ba38281362d638b3b841f12fe63e2",
+      "passed": false,
+      "audit_incomplete": false,
+      "errors": [
+        "Depth review must cover every section and workflow step",
+        "Depth review must verify every reader question",
+        "Missing grounded editorial argument: counterargument",
+        "Missing grounded editorial argument: original_contribution"
+      ],
+      "claim_count": 9,
+      "block_count": 12,
+      "coverage": {
+        "required_ids": {
+          "fact_checks": [
+            "intro:1",
+            "section_1:1",
+            "section_1:2",
+            "section_2:1",
+            "section_2:2",
+            "section_3:1",
+            "section_4:1",
+            "section_5:1",
+            "conclusion:1"
+          ],
+          "block_checks": [
+            "metadata",
+            "intro",
+            "section_1",
+            "section_2",
+            "section_3",
+            "section_4",
+            "section_5",
+            "workflow_1",
+            "workflow_2",
+            "workflow_3",
+            "conclusion",
+            "limitations"
+          ],
+          "depth_checks": [
+            "intro",
+            "section_1",
+            "section_2",
+            "section_3",
+            "section_4",
+            "section_5",
+            "workflow_1",
+            "workflow_2",
+            "workflow_3",
+            "conclusion"
+          ],
+          "answer_checks": [
+            0,
+            1
+          ]
+        },
+        "remaining_ids": {
+          "fact_checks": [],
+          "block_checks": [],
+          "depth_checks": [
+            "intro",
+            "section_1",
+            "section_2",
+            "section_3",
+            "section_4",
+            "section_5",
+            "workflow_1",
+            "workflow_2",
+            "workflow_3",
+            "conclusion"
+          ],
+          "answer_checks": [
+            0,
+            1
+          ]
+        },
+        "remaining_count": 12
+      }
+    },
+    {
+      "topic_id": "8397c3dd900b833254e1432f",
+      "stage": "integrity_final_review",
+      "article_digest": "2f51a90ae012e04ad36f339b5869672b8d5273aff32b14afc8da35a2ceb8b1f4",
+      "passed": false,
+      "audit_incomplete": false,
+      "errors": [
+        "Depth review lacks a traceable substantive rationale: section_6",
+        "Depth review lacks a traceable substantive rationale: workflow_1",
+        "Depth review lacks a traceable substantive rationale: workflow_3",
+        "Missing grounded editorial argument: counterargument",
+        "Missing grounded editorial argument: thesis"
+      ],
+      "claim_count": 9,
+      "block_count": 13,
+      "coverage": {
+        "required_ids": {
+          "fact_checks": [
+            "intro:1",
+            "section_1:1",
+            "section_2:1",
+            "section_3:1",
+            "section_4:1",
+            "section_5:1",
+            "section_6:1",
+            "section_6:2",
+            "conclusion:1"
+          ],
+          "block_checks": [
+            "metadata",
+            "intro",
+            "section_1",
+            "section_2",
+            "section_3",
+            "section_4",
+            "section_5",
+            "section_6",
+            "workflow_1",
+            "workflow_2",
+            "workflow_3",
+            "conclusion",
+            "limitations"
+          ],
+          "depth_checks": [
+            "intro",
+            "section_1",
+            "section_2",
+            "section_3",
+            "section_4",
+            "section_5",
+            "section_6",
+            "workflow_1",
+            "workflow_2",
+            "workflow_3",
+            "conclusion"
+          ],
+          "answer_checks": [
+            0,
+            1
+          ]
+        },
+        "remaining_ids": {
+          "fact_checks": [],
+          "block_checks": [],
+          "depth_checks": [
+            "section_6",
+            "workflow_1",
+            "workflow_3"
+          ],
+          "answer_checks": []
+        },
+        "remaining_count": 3
+      }
+    },
+    {
+      "topic_id": "8397c3dd900b833254e1432f",
+      "stage": "integrity_final_review_after_repair_1",
+      "article_digest": "68333fb895712a59f4d231bedec96db791fe6be31e3d97fe5023c4312d27cfb5",
+      "passed": false,
+      "audit_incomplete": false,
+      "errors": [
+        "Depth review lacks a traceable substantive rationale: conclusion",
+        "Depth review lacks a traceable substantive rationale: section_3",
+        "Depth review lacks a traceable substantive rationale: section_6",
+        "Missing grounded editorial argument: thesis",
+        "Reader answer has no traceable evidence: 0"
+      ],
+      "claim_count": 9,
+      "block_count": 13,
+      "coverage": {
+        "required_ids": {
+          "fact_checks": [
+            "intro:1",
+            "section_1:1",
+            "section_2:1",
+            "section_3:1",
+            "section_4:1",
+            "section_5:1",
+            "section_6:1",
+            "section_6:2",
+            "conclusion:1"
+          ],
+          "block_checks": [
+            "metadata",
+            "intro",
+            "section_1",
+            "section_2",
+            "section_3",
+            "section_4",
+            "section_5",
+            "section_6",
+            "workflow_1",
+            "workflow_2",
+            "workflow_3",
+            "conclusion",
+            "limitations"
+          ],
+          "depth_checks": [
+            "intro",
+            "section_1",
+            "section_2",
+            "section_3",
+            "section_4",
+            "section_5",
+            "section_6",
+            "workflow_1",
+            "workflow_2",
+            "workflow_3",
+            "conclusion"
+          ],
+          "answer_checks": [
+            0,
+            1
+          ]
+        },
+        "remaining_ids": {
+          "fact_checks": [],
+          "block_checks": [],
+          "depth_checks": [
+            "section_3",
+            "section_6",
+            "conclusion"
+          ],
+          "answer_checks": [
+            0
+          ]
+        },
+        "remaining_count": 4
+      }
+    }
+  ],
+  "editorial_version": "3.0.1",
+  "model_skip_details": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "claim_anchor_repair",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T14:04:20.451359+00:00"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "stage": "claim_anchor_repair",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T14:04:24.499035+00:00"
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "stage": "claim_anchor_repair",
+      "reason": "HTTP_404",
+      "until": "2026-12-30T06:07:41.764233+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "final_review",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T14:08:06.799284+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "integrity_final_review",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T14:08:06.799284+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "repair_1",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T14:08:06.799284+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "prewrite_integrity",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T14:08:06.799284+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "final_review",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T14:08:06.799284+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "integrity_final_review",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T14:08:06.799284+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "repair_1",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T14:08:06.799284+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "final_review_after_repair_1",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T14:08:06.799284+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "integrity_final_review_after_repair_1",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T14:08:06.799284+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "prewrite_integrity",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T14:08:06.799284+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "append_prose_resumed",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T14:08:06.799284+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "final_review",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T14:08:06.799284+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "integrity_final_review",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T14:08:06.799284+00:00"
+    }
+  ],
+  "published_feed": {
+    "enabled": true,
+    "status": "synced",
+    "posts_indexed": 37,
+    "pages": 2,
+    "feed_posts": 37,
+    "full_text_posts": 37,
+    "summary_posts": 0,
+    "sitemap_only_posts": 0,
+    "fallback_posts": 0,
+    "errors": [],
+    "last_complete_sync": "2026-12-29T13:59:50.632561+00:00",
+    "feed_type": "rss",
+    "coverage_note": "Index coverage is limited to fetched public feed pages, available post bodies and sitemap URLs; a successful feed sync does not prove every older post or full body was accessible."
+  },
+  "evidence_collected": 50,
+  "evidence_publishers": 30,
+  "search_trends_sources": [
+    {
+      "region": "VN",
+      "status": "fetched",
+      "items": 10,
+      "source_url": "https://trends.google.com/trending/rss?geo=VN"
+    },
+    {
+      "region": "US",
+      "status": "fetched",
+      "items": 10,
+      "source_url": "https://trends.google.com/trending/rss?geo=US"
+    }
+  ],
+  "trend_observations": [
+    {
+      "source_id": "710168462d8390c6",
+      "url": "https://github.com/f/prompts.chat",
+      "signal_type": "github_repository_stars",
+      "count": 181769,
+      "fresh_observation": true,
+      "activity_at": "2026-12-29T07:07:32+00:00",
+      "comments": 0
+    },
+    {
+      "source_id": "7c54fa4f1ed3ec23",
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "signal_type": "github_repository_stars",
+      "count": 129380,
+      "fresh_observation": true,
+      "activity_at": "2026-12-28T16:39:55+00:00",
+      "comments": 0
+    },
+    {
+      "source_id": "0a41148a11d40ce6",
+      "url": "https://github.com/microsoft/generative-ai-for-beginners",
+      "signal_type": "github_repository_stars",
+      "count": 126215,
+      "fresh_observation": true,
+      "activity_at": "2026-12-24T03:44:59+00:00",
+      "comments": 0
+    },
+    {
+      "source_id": "1b992a1e33483678",
+      "url": "https://github.com/activepieces/activepieces",
+      "signal_type": "github_repository_stars",
+      "count": 26374,
+      "fresh_observation": true,
+      "activity_at": "2026-12-29T13:39:46+00:00",
+      "comments": 0
+    },
+    {
+      "source_id": "486e448a5c4b7abe",
+      "url": "https://github.com/blader/humanizer",
+      "signal_type": "github_repository_stars",
+      "count": 85619,
+      "fresh_observation": true,
+      "activity_at": "2026-12-28T16:21:25+00:00",
+      "comments": 0
+    },
+    {
+      "source_id": "aed02780b0ce1945",
+      "url": "https://github.com/pixelgood8656/devika",
+      "signal_type": "github_repository_stars",
+      "count": 509,
+      "fresh_observation": true,
+      "activity_at": "2026-12-29T12:52:21+00:00",
+      "comments": 0
+    },
+    {
+      "source_id": "3516acb941ae08e8",
+      "url": "https://github.com/n8n-io/n8n",
+      "signal_type": "github_repository_stars",
+      "count": 215940,
+      "fresh_observation": true,
+      "activity_at": "2026-12-29T13:54:20+00:00",
+      "comments": 0
+    },
+    {
+      "source_id": "1b5ec0fc599e11dd",
+      "url": "https://github.com/affaan-m/ECC",
+      "signal_type": "github_repository_stars",
+      "count": 331460,
+      "fresh_observation": true,
+      "activity_at": "2026-12-29T00:17:44+00:00",
+      "comments": 0
+    },
+    {
+      "source_id": "e887abc17507f0fc",
+      "url": "https://aiclippingtool.org/",
+      "signal_type": "hacker_news_points",
+      "count": 1,
+      "fresh_observation": true,
+      "comments": 0
+    },
+    {
+      "source_id": "21ebb38b9b2aee91",
+      "url": "https://redactlatch.llmcosthub.com/",
+      "signal_type": "hacker_news_points",
+      "count": 3,
+      "fresh_observation": true,
+      "comments": 0
+    },
+    {
+      "source_id": "7e16bffae8ad9bdb",
+      "url": "https://github.com/harry0703/MoneyPrinterTurbo",
+      "signal_type": "github_repository_stars",
+      "count": 151281,
+      "fresh_observation": true,
+      "activity_at": "2026-12-29T08:49:26+00:00",
+      "comments": 0
+    },
+    {
+      "source_id": "aacca95d6366ac72",
+      "url": "https://github.com/labring/FastGPT",
+      "signal_type": "github_repository_stars",
+      "count": 30252,
+      "fresh_observation": true,
+      "activity_at": "2026-12-29T13:31:05+00:00",
+      "comments": 0
+    },
+    {
+      "source_id": "c0cee77b871b7013",
+      "url": "https://sidelch.pages.dev/custom-ai-ide-based-on-herdr",
+      "signal_type": "hacker_news_points",
+      "count": 3,
+      "fresh_observation": true,
+      "comments": 0
+    },
+    {
+      "source_id": "320acdc12c9ae867",
+      "url": "https://github.com/coolriversync/mirascope",
+      "signal_type": "github_repository_stars",
+      "count": 504,
+      "fresh_observation": true,
+      "activity_at": "2026-12-29T12:49:50+00:00",
+      "comments": 0
+    },
+    {
+      "source_id": "16c9f5497dae09c1",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT",
+      "signal_type": "github_repository_stars",
+      "count": 188817,
+      "fresh_observation": true,
+      "activity_at": "2026-12-29T09:53:26+00:00",
+      "comments": 0
+    },
+    {
+      "source_id": "88cc18d3d58e4bfd",
+      "url": "https://github.com/deepseek-ai/deepseek-harness",
+      "signal_type": "github_repository_stars",
+      "count": 302123,
+      "fresh_observation": true,
+      "activity_at": "2026-12-29T13:05:22+00:00",
+      "comments": 0
+    },
+    {
+      "source_id": "bd50ce2aaa4e997a",
+      "url": "https://geteverydaytools.com/ai/token-counter",
+      "signal_type": "hacker_news_points",
+      "count": 1,
+      "fresh_observation": true,
+      "comments": 0
+    },
+    {
+      "source_id": "e28eae2afaccea5e",
+      "url": "https://try-yamori.dev/",
+      "signal_type": "hacker_news_points",
+      "count": 2,
+      "fresh_observation": true,
+      "comments": 0
+    },
+    {
+      "source_id": "1b999a054ba33986",
+      "url": "https://github.com/boristsr/buncha.ai",
+      "signal_type": "hacker_news_points",
+      "count": 6,
+      "fresh_observation": true,
+      "comments": 0
+    }
+  ],
+  "trend_limitations": "Public cumulative stars, recent discussion and regional search spikes are proxies; no measured global search volume, installed users, or popularity guarantee. Missing feeds are unknown, not zero demand.",
+  "published_candidates_checked": 54,
+  "qualified_topics": 22,
+  "fresh_discovery_policy": "Refresh all configured sources and compare observed signals; finish recoverable work first unless held.",
+  "completion_candidates": [
+    {
+      "topic_id": "4eae987d02c252cc3f742116",
+      "resumable": true
+    },
+    {
+      "topic_id": "cd1c4d5df14ed88fd19b2f98",
+      "resumable": true
+    },
+    {
+      "topic_id": "8397c3dd900b833254e1432f",
+      "resumable": true
+    },
+    {
+      "topic_id": "62308a6a578d72c251929de9",
+      "resumable": true
+    },
+    {
+      "topic_id": "4aae1b6dfb5be489948e93d1",
+      "resumable": true
+    },
+    {
+      "topic_id": "ae0e9148d8f8703427bbd930",
+      "resumable": true
+    },
+    {
+      "topic_id": "82e95bd249f27e9b1bed9900",
+      "resumable": false
+    },
+    {
+      "topic_id": "ae7e69adee932ebc3e8e2110",
+      "resumable": false
+    },
+    {
+      "topic_id": "4d2b7314d6183cc93d5c26c8",
+      "resumable": false
+    },
+    {
+      "topic_id": "2585aaec9d8feccb73e54f29",
+      "resumable": false
+    },
+    {
+      "topic_id": "74b48777f858636f16be0c56",
+      "resumable": false
+    },
+    {
+      "topic_id": "1539c95bee21fce555fa20f9",
+      "resumable": false
+    },
+    {
+      "topic_id": "b17bcd30ca3e7d1996ec718b",
+      "resumable": false
+    },
+    {
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "resumable": false
+    },
+    {
+      "topic_id": "7fa6b4f6d8ab65ad6d99ef90",
+      "resumable": false
+    },
+    {
+      "topic_id": "2b868e2b0648526b93af5942",
+      "resumable": false
+    },
+    {
+      "topic_id": "e768fc11f845f17dde326222",
+      "resumable": false
+    },
+    {
+      "topic_id": "ceb8548d211beba347597294",
+      "resumable": false
+    },
+    {
+      "topic_id": "192cb8f1c72adcf770cb1329",
+      "resumable": false
+    },
+    {
+      "topic_id": "5a9da68754a2a1eda34a7480",
+      "resumable": false
+    },
+    {
+      "topic_id": "f1be099a91469226fa9f7a3f",
+      "resumable": false
+    },
+    {
+      "topic_id": "e53849522d790c870f09fe5d",
+      "resumable": false
+    }
+  ],
+  "recovery_retries": [
+    {
+      "stage": "claim_anchor_repair",
+      "wave": 1,
+      "wait_seconds": 2.12
+    }
+  ],
+  "claim_anchor_repairs": [
+    {
+      "topic_id": "4eae987d02c252cc3f742116",
+      "requested_indices": [
+        7,
+        8
+      ],
+      "accepted_indices": [
+        7,
+        8
+      ],
+      "remaining_claim_errors": []
+    }
+  ],
+  "prose_append_repairs": [
+    {
+      "topic_id": "8397c3dd900b833254e1432f",
+      "target_indices": [
+        6,
+        1
+      ],
+      "accepted_indices": [
+        6
+      ],
+      "before_words": 1301,
+      "after_words": 1596,
+      "remaining_deficit": 0
+    }
+  ],
+  "budget": {
+    "policy": "provider_per_model",
+    "pacific_day": "2026-12-29",
+    "aggregate_request_cap": null,
+    "per_run_request_cap": null,
+    "accounted_requests": 156,
+    "provider_daily_blocked": false,
+    "next_reset_local": "2026-12-30T15:00:00+07:00",
+    "next_reset_utc": "2026-12-30T08:00:00+00:00",
+    "usage_note": "Local observations since upgrade, not live AI Studio counters; failed attempts may also count at Google. Legacy aggregate reservations are audit only.",
+    "models": [
+      {
+        "model": "gemini-3.5-flash-lite",
+        "rpm": 15,
+        "tpm": 250000,
+        "rpd": 500,
+        "local_attempts": 48,
+        "local_responses": 36,
+        "remaining_rpd_upper_bound": 464,
+        "input_tokens_reported": 291750,
+        "total_tokens_reported": 323241,
+        "provider_daily_blocked": false,
+        "daily_skip_reason": null,
+        "cooldown_until": null
+      },
+      {
+        "model": "gemini-3.1-flash-lite",
+        "rpm": 15,
+        "tpm": 250000,
+        "rpd": 500,
+        "local_attempts": 86,
+        "local_responses": 81,
+        "remaining_rpd_upper_bound": 419,
+        "input_tokens_reported": 764796,
+        "total_tokens_reported": 866847,
+        "provider_daily_blocked": false,
+        "daily_skip_reason": null,
+        "cooldown_until": null
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "rpm": 5,
+        "tpm": 250000,
+        "rpd": 20,
+        "local_attempts": 8,
+        "local_responses": 3,
+        "remaining_rpd_upper_bound": 17,
+        "input_tokens_reported": 28239,
+        "total_tokens_reported": 40167,
+        "provider_daily_blocked": false,
+        "daily_skip_reason": null,
+        "cooldown_until": "2026-12-29T14:07:52.216940+00:00"
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "rpm": 5,
+        "tpm": 250000,
+        "rpd": 20,
+        "local_attempts": 5,
+        "local_responses": 1,
+        "remaining_rpd_upper_bound": 19,
+        "input_tokens_reported": 15149,
+        "total_tokens_reported": 17378,
+        "provider_daily_blocked": false,
+        "daily_skip_reason": null,
+        "cooldown_until": "2026-12-29T14:08:01.614821+00:00"
+      },
+      {
+        "model": "gemini-helium",
+        "rpm": 5,
+        "tpm": 250000,
+        "rpd": 20,
+        "local_attempts": 5,
+        "local_responses": 3,
+        "remaining_rpd_upper_bound": 17,
+        "input_tokens_reported": 24092,
+        "total_tokens_reported": 43632,
+        "provider_daily_blocked": false,
+        "daily_skip_reason": null,
+        "cooldown_until": "2026-12-29T14:08:02.891753+00:00"
+      },
+      {
+        "model": "gemini-4-hydrogen",
+        "rpm": 5,
+        "tpm": 250000,
+        "rpd": 20,
+        "local_attempts": 4,
+        "local_responses": 0,
+        "remaining_rpd_upper_bound": 20,
+        "input_tokens_reported": 0,
+        "total_tokens_reported": 0,
+        "provider_daily_blocked": false,
+        "daily_skip_reason": null,
+        "cooldown_until": "2026-12-29T14:08:03.401320+00:00"
+      },
+      {
+        "model": "gemini-3-flash-preview",
+        "rpm": 5,
+        "tpm": 250000,
+        "rpd": 20,
+        "local_attempts": 0,
+        "local_responses": 0,
+        "remaining_rpd_upper_bound": 20,
+        "input_tokens_reported": 0,
+        "total_tokens_reported": 0,
+        "provider_daily_blocked": false,
+        "daily_skip_reason": null,
+        "cooldown_until": "2026-12-30T06:07:41.764233+00:00"
+      }
+    ]
+  },
+  "pending_topics": 7,
+  "finished_at": "2026-12-29T14:08:30.122890+00:00",
+  "duration_seconds": 524.0
+}
