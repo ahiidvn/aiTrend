@@ -1,0 +1,2101 @@
+{
+  "run_id": "52499500335-1",
+  "mode": "full",
+  "started_at": "2026-12-29T10:18:54.817504+00:00",
+  "status": "DEFERRED",
+  "sources_checked": 40,
+  "sources_successful": 36,
+  "sources_failed": 4,
+  "discovered_topics": 46,
+  "duplicate_topics": 1,
+  "selected_topics": 22,
+  "rejected_topics": 24,
+  "generated_articles": 0,
+  "quality_gate_results": [
+    {
+      "topic": "Voice Chat with Agents · Cursor",
+      "score": 93.0,
+      "status": "rejected",
+      "errors": [
+        "Depth review must cover every section and workflow step",
+        "Depth review must verify every reader question",
+        "Missing block assessment rationale: limitations"
+      ],
+      "reader_value": {
+        "answer_complete": true,
+        "specific_analysis": true,
+        "actionable": true,
+        "coherent": true,
+        "natural_language": true,
+        "metadata_faithful": true
+      },
+      "editorial_version": "3.0",
+      "word_count": 2719,
+      "content_audit": {
+        "depth": {
+          "contract": {
+            "minimum_narrative_words": 1350,
+            "target_narrative_words": 1800,
+            "minimum_sections": 5,
+            "minimum_developed_sections": 4,
+            "minimum_section_words": 135,
+            "minimum_paragraph_words": 35,
+            "minimum_developed_paragraphs": 2,
+            "target_words_per_section": 324,
+            "minimum_ai_prompt_words": 0,
+            "target_ai_prompt_words": null,
+            "prompt_fields": {},
+            "minimum_ai_steps": 0,
+            "workflow_required": false,
+            "minimum_workflow_steps": 1,
+            "minimum_workflow_context_words": 0,
+            "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+            "prompt_format_policy": "adaptive"
+          },
+          "narrative_words": 1450,
+          "introduction_words": 75,
+          "conclusion_words": 58,
+          "sections": [
+            {
+              "index": 1,
+              "heading": "Cơ chế hội thoại hai chiều",
+              "words": 269,
+              "paragraph_words": [
+                128,
+                141
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 2,
+              "heading": "Phân biệt Voice Chat và Dictation trong quy trình làm việc",
+              "words": 316,
+              "paragraph_words": [
+                126,
+                190
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 3,
+              "heading": "Thiết lập bảo mật với Privacy Mode",
+              "words": 237,
+              "paragraph_words": [
+                106,
+                131
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 4,
+              "heading": "Mở rộng khả năng của Agent với hệ sinh thái MCP",
+              "words": 267,
+              "paragraph_words": [
+                110,
+                157
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 5,
+              "heading": "Quy trình thực hành Voice-First Monitoring",
+              "words": 228,
+              "paragraph_words": [
+                77,
+                151
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            }
+          ],
+          "developed_sections": 5,
+          "required_developed_sections": 4,
+          "thin_section_indices": [],
+          "very_thin_section_indices": [],
+          "workflow_steps": [
+            {
+              "index": 1,
+              "title": "Thiết lập phiên hội thoại giọng nói",
+              "kind": "ai_prompt",
+              "context_words": {
+                "input": 35,
+                "expected_output": 35,
+                "validation": 59,
+                "handoff": 22
+              },
+              "context_deficit": 0,
+              "prompt": {
+                "words": 341,
+                "field_words": {},
+                "missing_fields": [],
+                "has_input_variable": null,
+                "deficit": 0,
+                "format": "adaptive"
+              }
+            },
+            {
+              "index": 2,
+              "title": "Truy vấn tiến độ Agent trong nền",
+              "kind": "ai_prompt",
+              "context_words": {
+                "input": 2,
+                "expected_output": 13,
+                "validation": 25,
+                "handoff": 15
+              },
+              "context_deficit": 0,
+              "prompt": {
+                "words": 136,
+                "field_words": {},
+                "missing_fields": [],
+                "has_input_variable": null,
+                "deficit": 0,
+                "format": "adaptive"
+              }
+            },
+            {
+              "index": 3,
+              "title": "Nghiệm thu kết quả qua Voice Chat",
+              "kind": "ai_prompt",
+              "context_words": {
+                "input": 56,
+                "expected_output": 34,
+                "validation": 39,
+                "handoff": 24
+              },
+              "context_deficit": 0,
+              "prompt": {
+                "words": 412,
+                "field_words": {},
+                "missing_fields": [],
+                "has_input_variable": null,
+                "deficit": 0,
+                "format": "adaptive"
+              }
+            }
+          ],
+          "deficit": 0,
+          "errors": []
+        },
+        "policy_version": "3.0",
+        "narrative_words": 1450,
+        "section_narrative_words": [
+          269,
+          316,
+          237,
+          267,
+          228
+        ],
+        "prompt_words": 889,
+        "repeated_long_sentence_count": 0,
+        "near_duplicate_paragraphs": 0,
+        "repeated_word_ratio": 0.0,
+        "generic_headings": [],
+        "potential_boilerplate_count": 0,
+        "keyword": "Voice Chat với các Agent trong Cursor",
+        "exact_keyword_occurrences": 1,
+        "errors": [],
+        "warnings": [],
+        "source_overlap": {
+          "method": "12-token contiguous overlap; prose only; collected evidence only",
+          "narrative_tokens": 1450,
+          "matched_tokens": 0,
+          "matched_ratio": 0.0,
+          "sources": [],
+          "errors": [],
+          "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+        }
+      },
+      "writing_contract": {
+        "minimum_total_words": 1350,
+        "target_total_words": 1800,
+        "minimum_narrative_words": 1350,
+        "target_narrative_words": 1800,
+        "minimum_sections": 5,
+        "target_sections": 6,
+        "target_words_per_section": 324,
+        "workflow_required": false,
+        "require_three_ai_prompts": false,
+        "minimum_ai_prompt_words": 0,
+        "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+        "minimum_developed_sections": 4,
+        "minimum_section_words": 135,
+        "minimum_paragraph_words": 35,
+        "minimum_developed_paragraphs": 2,
+        "target_ai_prompt_words": null,
+        "prompt_fields": {},
+        "minimum_ai_steps": 0,
+        "minimum_workflow_steps": 1,
+        "minimum_workflow_context_words": 0,
+        "prompt_format_policy": "adaptive",
+        "depth_profile": "deep",
+        "depth_measurement": {
+          "contract": {
+            "minimum_narrative_words": 1350,
+            "target_narrative_words": 1800,
+            "minimum_sections": 5,
+            "minimum_developed_sections": 4,
+            "minimum_section_words": 135,
+            "minimum_paragraph_words": 35,
+            "minimum_developed_paragraphs": 2,
+            "target_words_per_section": 324,
+            "minimum_ai_prompt_words": 0,
+            "target_ai_prompt_words": null,
+            "prompt_fields": {},
+            "minimum_ai_steps": 0,
+            "workflow_required": false,
+            "minimum_workflow_steps": 1,
+            "minimum_workflow_context_words": 0,
+            "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+            "prompt_format_policy": "adaptive"
+          },
+          "narrative_words": 1450,
+          "introduction_words": 75,
+          "conclusion_words": 58,
+          "sections": [
+            {
+              "index": 1,
+              "heading": "Cơ chế hội thoại hai chiều",
+              "words": 269,
+              "paragraph_words": [
+                128,
+                141
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 2,
+              "heading": "Phân biệt Voice Chat và Dictation trong quy trình làm việc",
+              "words": 316,
+              "paragraph_words": [
+                126,
+                190
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 3,
+              "heading": "Thiết lập bảo mật với Privacy Mode",
+              "words": 237,
+              "paragraph_words": [
+                106,
+                131
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 4,
+              "heading": "Mở rộng khả năng của Agent với hệ sinh thái MCP",
+              "words": 267,
+              "paragraph_words": [
+                110,
+                157
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 5,
+              "heading": "Quy trình thực hành Voice-First Monitoring",
+              "words": 228,
+              "paragraph_words": [
+                77,
+                151
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            }
+          ],
+          "developed_sections": 5,
+          "required_developed_sections": 4,
+          "thin_section_indices": [],
+          "very_thin_section_indices": [],
+          "workflow_steps": [
+            {
+              "index": 1,
+              "title": "Thiết lập phiên hội thoại giọng nói",
+              "kind": "ai_prompt",
+              "context_words": {
+                "input": 35,
+                "expected_output": 35,
+                "validation": 59,
+                "handoff": 22
+              },
+              "context_deficit": 0,
+              "prompt": {
+                "words": 341,
+                "field_words": {},
+                "missing_fields": [],
+                "has_input_variable": null,
+                "deficit": 0,
+                "format": "adaptive"
+              }
+            },
+            {
+              "index": 2,
+              "title": "Truy vấn tiến độ Agent trong nền",
+              "kind": "ai_prompt",
+              "context_words": {
+                "input": 2,
+                "expected_output": 13,
+                "validation": 25,
+                "handoff": 15
+              },
+              "context_deficit": 0,
+              "prompt": {
+                "words": 136,
+                "field_words": {},
+                "missing_fields": [],
+                "has_input_variable": null,
+                "deficit": 0,
+                "format": "adaptive"
+              }
+            },
+            {
+              "index": 3,
+              "title": "Nghiệm thu kết quả qua Voice Chat",
+              "kind": "ai_prompt",
+              "context_words": {
+                "input": 56,
+                "expected_output": 34,
+                "validation": 39,
+                "handoff": 24
+              },
+              "context_deficit": 0,
+              "prompt": {
+                "words": 412,
+                "field_words": {},
+                "missing_fields": [],
+                "has_input_variable": null,
+                "deficit": 0,
+                "format": "adaptive"
+              }
+            }
+          ],
+          "deficit": 0,
+          "errors": []
+        },
+        "actual_total_words": 2719,
+        "actual_narrative_words": 1450,
+        "missing_total_words": 0,
+        "missing_narrative_words": 0,
+        "section_words": [
+          269,
+          316,
+          237,
+          267,
+          228
+        ],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "kind": "ai_prompt",
+            "words": 341,
+            "context_words": 151,
+            "validation_words": 59
+          },
+          {
+            "index": 2,
+            "kind": "ai_prompt",
+            "words": 136,
+            "context_words": 55,
+            "validation_words": 25
+          },
+          {
+            "index": 3,
+            "kind": "ai_prompt",
+            "words": 412,
+            "context_words": 153,
+            "validation_words": 39
+          }
+        ]
+      },
+      "integrity_passed": false,
+      "prompt_trial_status": []
+    }
+  ],
+  "research_reports": [
+    {
+      "topic": "Voice Chat with Agents · Cursor",
+      "status": "verified_structure_resumed",
+      "errors": [],
+      "source_count": 3,
+      "independent_publishers": [
+        "cursor.com",
+        "github:activepieces"
+      ],
+      "official_count": 2,
+      "observed_signals": [
+        {
+          "source_id": "1b992a1e33483678",
+          "type": "github_repository_stars",
+          "count": 26370,
+          "observed_at": "2026-12-29T10:19:23.781614+00:00",
+          "signal_url": "https://github.com/activepieces/activepieces",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T09:53:07+00:00",
+            "comments": 0
+          }
+        }
+      ]
+    }
+  ],
+  "topic_decisions": [
+    {
+      "topic_id": "82e95bd249f27e9b1bed9900",
+      "topic": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+      "anchor_url": "https://github.com/activepieces/activepieces",
+      "category": "prompts",
+      "resumed": true,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:activepieces"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "1b992a1e33483678",
+          "type": "github_repository_stars",
+          "count": 26370,
+          "observed_at": "2026-12-29T10:19:23.781614+00:00",
+          "signal_url": "https://github.com/activepieces/activepieces",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T09:53:07+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 79.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "4eae987d02c252cc3f742116",
+      "topic": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+      "anchor_url": "https://github.com/JuliusBrussee/caveman",
+      "category": "prompts",
+      "resumed": true,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:juliusbrussee"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "7c54fa4f1ed3ec23",
+          "type": "github_repository_stars",
+          "count": 129339,
+          "observed_at": "2026-12-29T10:19:21.764191+00:00",
+          "signal_url": "https://github.com/JuliusBrussee/caveman",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-28T16:39:55+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 80.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "62308a6a578d72c251929de9",
+      "topic": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+      "anchor_url": "https://github.com/microsoft/generative-ai-for-beginners",
+      "category": "prompts",
+      "resumed": true,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:microsoft"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "0a41148a11d40ce6",
+          "type": "github_repository_stars",
+          "count": 126201,
+          "observed_at": "2026-12-29T10:19:22.904238+00:00",
+          "signal_url": "https://github.com/microsoft/generative-ai-for-beginners",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-24T03:44:59+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 80.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "8397c3dd900b833254e1432f",
+      "topic": "Prompt engineering | OpenAI API",
+      "anchor_url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+      "category": "prompts",
+      "resumed": true,
+      "source_count": 2,
+      "independent_publishers": [
+        "github:promptslab",
+        "openai"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "multi_source",
+      "score": 71.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target"
+    },
+    {
+      "topic_id": "ae0e9148d8f8703427bbd930",
+      "topic": "GitHub - blader/humanizer: Agent skill that removes signs of AI-generated writing from text",
+      "anchor_url": "https://github.com/blader/humanizer",
+      "category": "prompts",
+      "resumed": true,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:blader"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "486e448a5c4b7abe",
+          "type": "github_repository_stars",
+          "count": 85558,
+          "observed_at": "2026-12-29T10:19:24.728064+00:00",
+          "signal_url": "https://github.com/blader/humanizer",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-28T16:21:25+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 80.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "4aae1b6dfb5be489948e93d1",
+      "topic": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+      "anchor_url": "https://github.com/f/prompts.chat",
+      "category": "prompts",
+      "resumed": true,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:f"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "710168462d8390c6",
+          "type": "github_repository_stars",
+          "count": 181759,
+          "observed_at": "2026-12-29T10:19:20.715449+00:00",
+          "signal_url": "https://github.com/f/prompts.chat",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T07:07:32+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 80.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "cd1c4d5df14ed88fd19b2f98",
+      "topic": "Voice Chat with Agents · Cursor",
+      "anchor_url": "https://cursor.com/changelog/voice-chat",
+      "category": "coding",
+      "resumed": true,
+      "source_count": 3,
+      "independent_publishers": [
+        "cursor.com",
+        "github:activepieces"
+      ],
+      "official_count": 2,
+      "observed_signals": [
+        {
+          "source_id": "1b992a1e33483678",
+          "type": "github_repository_stars",
+          "count": 26370,
+          "observed_at": "2026-12-29T10:19:23.781614+00:00",
+          "signal_url": "https://github.com/activepieces/activepieces",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T09:53:07+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "multi_source",
+      "score": 66.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target"
+    },
+    {
+      "topic_id": "74b48777f858636f16be0c56",
+      "topic": "6 ways to stick to your 2027 resolutions with Search",
+      "anchor_url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+      "category": "platforms",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "google"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 79.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "7fa6b4f6d8ab65ad6d99ef90",
+      "topic": "Dedicated cryptanalysis safeguards for Gemini",
+      "anchor_url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "google"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 77.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "1539c95bee21fce555fa20f9",
+      "topic": "Animating worlds",
+      "anchor_url": "https://openai.com/index/animating-worlds/",
+      "category": "platforms",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "openai"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 79.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "b17bcd30ca3e7d1996ec718b",
+      "topic": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "anchor_url": "https://openai.com/index/chatgpt-financial-services-updates/",
+      "category": "platforms",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "openai"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 79.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "e768fc11f845f17dde326222",
+      "topic": "Prompting best practices",
+      "anchor_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "anthropic"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 74.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target"
+    },
+    {
+      "topic_id": "5a9da68754a2a1eda34a7480",
+      "topic": "Announcements",
+      "anchor_url": "https://www.anthropic.com/news/announcements",
+      "category": "platforms",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "anthropic"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 66.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target"
+    },
+    {
+      "topic_id": "f1be099a91469226fa9f7a3f",
+      "topic": "Multiplayer Agents Everywhere you Work · Cursor",
+      "anchor_url": "https://cursor.com/changelog/multiplayer-slack",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 2,
+      "independent_publishers": [
+        "cursor.com"
+      ],
+      "official_count": 2,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 66.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target"
+    },
+    {
+      "topic_id": "e53849522d790c870f09fe5d",
+      "topic": "Build Live Apps in Cursor · Cursor",
+      "anchor_url": "https://cursor.com/changelog/build-live-apps",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 2,
+      "independent_publishers": [
+        "cursor.com"
+      ],
+      "official_count": 2,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 66.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target"
+    },
+    {
+      "topic_id": "ceb8548d211beba347597294",
+      "topic": "Prompt engineering overview",
+      "anchor_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "anthropic"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 72.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target"
+    },
+    {
+      "topic_id": "91a762410f3f174ef3315b12",
+      "topic": "Release n8n@2.50.20 · n8n-io/n8n",
+      "anchor_url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.20",
+      "category": "prompts",
+      "resumed": false,
+      "status": "rejected",
+      "reason": "insufficient substantive source text"
+    },
+    {
+      "topic_id": "baad55c78849eddd1ee79209",
+      "topic": "Release n8n@1.123.113 · n8n-io/n8n",
+      "anchor_url": "https://github.com/n8n-io/n8n/releases/tag/n8n%401.123.113",
+      "category": "prompts",
+      "resumed": false,
+      "status": "rejected",
+      "reason": "insufficient substantive source text"
+    },
+    {
+      "topic_id": "1fa96bc16da7b419656ba224",
+      "topic": "Release n8n@2.50.21 · n8n-io/n8n",
+      "anchor_url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.21",
+      "category": "prompts",
+      "resumed": false,
+      "status": "rejected",
+      "reason": "insufficient substantive source text"
+    },
+    {
+      "topic_id": "e669c9d5dc8a123d17874058",
+      "topic": "Secret scanning adds Anthropic and Baseten detectors",
+      "anchor_url": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 2,
+      "independent_publishers": [
+        "github.com"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "84175edb447e850238268bdc",
+      "topic": "Automations cron trigger and more in Copilot for JetBrains",
+      "anchor_url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github.com"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "0f7ff90e14ecfec69dc3e20f",
+      "topic": "Secret scanning adds CrowdStrike and GoDaddy detectors",
+      "anchor_url": "https://blog.github.com/changelog/2026-12-23-secret-scanning-adds-crowdstrike-and-godaddy-detectors/",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 2,
+      "independent_publishers": [
+        "github.com"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "c3acacabbe1ae697103bfcfd",
+      "topic": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+      "anchor_url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github.com"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "5227deb63313a4b4545aa1e4",
+      "topic": "What if your data analytics agent can learn in between requests?",
+      "anchor_url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 2,
+      "independent_publishers": [
+        "github.com",
+        "github:f"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "710168462d8390c6",
+          "type": "github_repository_stars",
+          "count": 181759,
+          "observed_at": "2026-12-29T10:19:20.715449+00:00",
+          "signal_url": "https://github.com/f/prompts.chat",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T07:07:32+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "ddbcd466901f6efabdbb5f7a",
+      "topic": "Prompt Chaining – Nextra",
+      "anchor_url": "https://www.promptingguide.ai/techniques/prompt_chaining",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "dair-ai"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "6d68406be317f97535424c9d",
+      "topic": "Prompting Techniques – Nextra",
+      "anchor_url": "https://www.promptingguide.ai/techniques",
+      "category": "prompts",
+      "resumed": false,
+      "status": "rejected",
+      "reason": "insufficient substantive source text"
+    },
+    {
+      "topic_id": "5dba66a2ced37926a2a2ec48",
+      "topic": "Publishing Git repos with a static site generator",
+      "anchor_url": "https://simonwillison.net/2026/Dec/27/git-repos-static/",
+      "category": "productivity",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "simonwillison.net"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "79534cd42e0210501c2ca3c4",
+      "topic": "Endings and Beginnings",
+      "anchor_url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+      "category": "productivity",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "simonwillison.net"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "c521a12fa333a9946e91f801",
+      "topic": "Paper page - TerraWeld: Persistent 3D Worlds from Imperfect Generated Views",
+      "anchor_url": "https://huggingface.co/papers/2612.42213",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "huggingface.co"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "e678853cf526d8121fc88d56",
+      "topic": "Paper page - Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
+      "anchor_url": "https://huggingface.co/papers/2612.45387",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "huggingface.co"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "56c3388c60bb123035c62c69",
+      "topic": "Paper page - LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex",
+      "anchor_url": "https://huggingface.co/papers/2612.44721",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "huggingface.co"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "ae7e69adee932ebc3e8e2110",
+      "topic": "GitHub - affaan-m/ECC: The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+      "anchor_url": "https://github.com/affaan-m/ECC",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:affaan-m"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "1b5ec0fc599e11dd",
+          "type": "github_repository_stars",
+          "count": 331353,
+          "observed_at": "2026-12-29T10:19:33.022611+00:00",
+          "signal_url": "https://github.com/affaan-m/ECC",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T00:17:44+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 83.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "topic": "GitHub - n8n-io/n8n: Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+      "anchor_url": "https://github.com/n8n-io/n8n",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:n8n-io"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "3516acb941ae08e8",
+          "type": "github_repository_stars",
+          "count": 215915,
+          "observed_at": "2026-12-29T10:19:31.844899+00:00",
+          "signal_url": "https://github.com/n8n-io/n8n",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T10:18:45+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 78.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "4d2b7314d6183cc93d5c26c8",
+      "topic": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+      "anchor_url": "https://github.com/deepseek-ai/deepseek-harness",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:deepseek-ai"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "88cc18d3d58e4bfd",
+          "type": "github_repository_stars",
+          "count": 302016,
+          "observed_at": "2026-12-29T10:19:42.229288+00:00",
+          "signal_url": "https://github.com/deepseek-ai/deepseek-harness",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-26T16:13:33+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 81.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "2d13333eca2dbe93a07c6300",
+      "topic": "GitHub - harry0703/MoneyPrinterTurbo: 利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow.",
+      "anchor_url": "https://github.com/harry0703/MoneyPrinterTurbo",
+      "category": "prompts",
+      "resumed": false,
+      "status": "duplicate",
+      "reason": "same topic identity"
+    },
+    {
+      "topic_id": "2585aaec9d8feccb73e54f29",
+      "topic": "GitHub - Significant-Gravitas/AutoGPT: AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+      "anchor_url": "https://github.com/Significant-Gravitas/AutoGPT",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:significant-gravitas"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "16c9f5497dae09c1",
+          "type": "github_repository_stars",
+          "count": 188811,
+          "observed_at": "2026-12-29T10:19:41.218991+00:00",
+          "signal_url": "https://github.com/Significant-Gravitas/AutoGPT",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T09:53:26+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 80.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "2b868e2b0648526b93af5942",
+      "topic": "GitHub - labring/FastGPT: FastGPT is a knowledge-based platform built on the LLMs, offers a comprehensive suite of out-of-the-box capabilities such as data processing, RAG retrieval, and visual AI workflow orchestration,",
+      "anchor_url": "https://github.com/labring/FastGPT",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:labring"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "aacca95d6366ac72",
+          "type": "github_repository_stars",
+          "count": 30252,
+          "observed_at": "2026-12-29T10:19:37.967822+00:00",
+          "signal_url": "https://github.com/labring/FastGPT",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T10:11:43+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 77.0,
+      "status": "selected",
+      "reason": "priority"
+    },
+    {
+      "topic_id": "5aa6f7f5708ced7122c0a551",
+      "topic": "AI Token Counter for GPT, Claude & Gemini | GetEverydayTools",
+      "anchor_url": "https://geteverydaytools.com/ai/token-counter",
+      "category": "general",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "geteverydaytools.com"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "bd50ce2aaa4e997a",
+          "type": "hacker_news_points",
+          "count": 1,
+          "observed_at": "2026-12-29T10:19:33.796405+00:00",
+          "signal_url": "https://news.ycombinator.com/item?id=51012473",
+          "signal_details": {
+            "fresh_observation": true,
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "192cb8f1c72adcf770cb1329",
+      "topic": "GitHub - promptslab/Awesome-Prompt-Engineering: This repository contains a hand-curated resources for Prompt Engineering with a focus on Generative Pre-trained Transformer (GPT), ChatGPT, PaLM etc",
+      "anchor_url": "https://github.com/promptslab/Awesome-Prompt-Engineering",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:promptslab"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "project_primary_only",
+      "score": 68.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target"
+    },
+    {
+      "topic_id": "34bececfc0313a586ce492e6",
+      "topic": "GitHub - ai-boost/awesome-prompts: Curated prompts, frameworks and papers for LLMs and agents, with an engineering bias. Prompt engineering, context engineering, agent harnesses, red teaming.",
+      "anchor_url": "https://github.com/ai-boost/awesome-prompts",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:ai-boost"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "0ca83251bb26eaca94bae4c2",
+      "topic": "GitHub - pixelgood8656/devika: For developers who want a local AI coding agent, Devika runs on Windows and breaks natural language tasks into steps it plans, writes, and executes on your machine.",
+      "anchor_url": "https://github.com/pixelgood8656/devika",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:pixelgood8656"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "aed02780b0ce1945",
+          "type": "github_repository_stars",
+          "count": 508,
+          "observed_at": "2026-12-29T10:19:30.700269+00:00",
+          "signal_url": "https://github.com/pixelgood8656/devika",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-28T12:11:14+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "d6c51939f8e1a82794d78eb9",
+      "topic": "GitHub - coolriversync/mirascope: Mirascope gives developers a Python toolkit for building LLM applications, with prompt templating and structured response parsing that work the same on Windows and Linux.",
+      "anchor_url": "https://github.com/coolriversync/mirascope",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:coolriversync"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "320acdc12c9ae867",
+          "type": "github_repository_stars",
+          "count": 493,
+          "observed_at": "2026-12-29T10:19:40.231899+00:00",
+          "signal_url": "https://github.com/coolriversync/mirascope",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-28T12:09:29+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "41bb2871100c0a7fc45bb8bf",
+      "topic": "GitHub - marina-kaya2000/litserve: LitServe is a Python serving engine that wraps ML models in FastAPI and handles batching, streaming, and GPU workers behind one endpoint.",
+      "anchor_url": "https://github.com/marina-kaya2000/litserve",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:marina-kaya2000"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "1bc908dcaf22210a",
+          "type": "github_repository_stars",
+          "count": 483,
+          "observed_at": "2026-12-29T10:19:48.149479+00:00",
+          "signal_url": "https://github.com/marina-kaya2000/litserve",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-28T12:10:47+00:00",
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "891e0c1f976a1ec1b1a4617f",
+      "topic": "GitHub - boristsr/buncha.ai",
+      "anchor_url": "https://github.com/boristsr/buncha.ai",
+      "category": "prompts",
+      "resumed": false,
+      "status": "rejected",
+      "reason": "insufficient substantive source text"
+    },
+    {
+      "topic_id": "2902f008e152b4c4f5cc4e93",
+      "topic": "Workflows in the AI Era: Custom AI IDE Based on Herdr · S.D",
+      "anchor_url": "https://sidelch.pages.dev/custom-ai-ide-based-on-herdr",
+      "category": "prompts",
+      "resumed": false,
+      "status": "rejected",
+      "reason": "insufficient substantive source text"
+    },
+    {
+      "topic_id": "d6e0d8f5bd6185a7fc037e09",
+      "topic": "A first look at Blood's SQLite implementation - DBHub, Minimal Database MCP Server",
+      "anchor_url": "https://dbhub.ai/blog/blood-sqlite-compatibility",
+      "category": "general",
+      "resumed": false,
+      "status": "rejected",
+      "reason": "insufficient substantive source text"
+    }
+  ],
+  "stage_progress": [
+    {
+      "stage": "prewrite_integrity",
+      "status": "completed",
+      "input_bytes": 30810,
+      "attempts_before": 0,
+      "api_requests": 2,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "final_review",
+      "status": "completed",
+      "input_bytes": 70172,
+      "attempts_before": 2,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "integrity_final_review",
+      "status": "completed",
+      "input_bytes": 64770,
+      "attempts_before": 3,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "repair_1",
+      "status": "completed",
+      "input_bytes": 80538,
+      "attempts_before": 4,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "final_review_after_repair_1",
+      "status": "completed",
+      "input_bytes": 70112,
+      "attempts_before": 5,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "stage": "integrity_final_review_after_repair_1",
+      "status": "completed",
+      "input_bytes": 64695,
+      "attempts_before": 6,
+      "api_requests": 1,
+      "model": "gemini-3.1-flash-lite"
+    }
+  ],
+  "models_used": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite"
+  ],
+  "model_attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "input_bytes": 30810,
+      "max_output_tokens": 6000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 1.3
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "input_bytes": 30810,
+      "max_output_tokens": 6000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.47
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "final_review",
+      "input_bytes": 70172,
+      "max_output_tokens": 6000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.65
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "integrity_final_review",
+      "input_bytes": 64770,
+      "max_output_tokens": 10000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 9.89
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "repair_1",
+      "input_bytes": 80538,
+      "max_output_tokens": 16000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 15.13
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "final_review_after_repair_1",
+      "input_bytes": 70112,
+      "max_output_tokens": 6000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.94
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "integrity_final_review_after_repair_1",
+      "input_bytes": 64695,
+      "max_output_tokens": 10000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.74
+    }
+  ],
+  "model_skips": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "api_requests": 7,
+  "token_usage": 90331,
+  "cache_hits": 0,
+  "warnings": [
+    "vscode: FetchError: Robots policy unavailable or disallowed",
+    "ollama: FetchError: Robots policy unavailable or disallowed",
+    "canva: FetchError: HTTP 403",
+    "microsoft: FetchError: HTTP 404",
+    "hn article fetch skipped: FetchError",
+    "openai article fetch skipped: FetchError",
+    "v30_hn_tools article fetch skipped: FetchError",
+    "gemini-3.5-flash-lite: bounded attempts exhausted; trying next configured model"
+  ],
+  "errors": [],
+  "output_paths": [
+    "rejected/2026-12-29/cursor-changelog/voice-chat-cursor-agent-guide-c8b0b4e987"
+  ],
+  "ready_output_paths": [],
+  "rejected_output_paths": [
+    "rejected/2026-12-29/cursor-changelog/voice-chat-cursor-agent-guide-c8b0b4e987"
+  ],
+  "checkpoint_paths": [
+    "reports/checkpoints/52499500335-1/cd1c4d5df14ed88fd19b2f98/research_brief.json",
+    "reports/checkpoints/52499500335-1/cd1c4d5df14ed88fd19b2f98/revision.json",
+    "reports/checkpoints/52499500335-1/cd1c4d5df14ed88fd19b2f98/prewrite_integrity.json",
+    "reports/checkpoints/52499500335-1/cd1c4d5df14ed88fd19b2f98/verified_brief.json",
+    "reports/checkpoints/52499500335-1/cd1c4d5df14ed88fd19b2f98/best_revision.json",
+    "reports/checkpoints/52499500335-1/cd1c4d5df14ed88fd19b2f98/candidate-review.md",
+    "reports/checkpoints/52499500335-1/cd1c4d5df14ed88fd19b2f98/final_review.json",
+    "reports/checkpoints/52499500335-1/cd1c4d5df14ed88fd19b2f98/integrity_final_review.json",
+    "reports/checkpoints/52499500335-1/cd1c4d5df14ed88fd19b2f98/final_review_after_repair_1.json",
+    "reports/checkpoints/52499500335-1/cd1c4d5df14ed88fd19b2f98/integrity_final_review_after_repair_1.json",
+    "reports/checkpoints/52499500335-1/cd1c4d5df14ed88fd19b2f98/final_review_result.json"
+  ],
+  "citation_normalizations": [],
+  "completion_attempts": [],
+  "depth_completion_attempts": [],
+  "workflow_completion_attempts": [],
+  "editorial_progress": {
+    "cd1c4d5df14ed88fd19b2f98": {
+      "stage": "repair_1",
+      "narrative_words": 1450,
+      "developed_sections": 5,
+      "remaining_deficit": 0,
+      "remaining_errors": [
+        "Depth review must cover every section and workflow step",
+        "Depth review must verify every reader question",
+        "Missing block assessment rationale: limitations"
+      ],
+      "checkpoint": "reports/checkpoints/52499500335-1/cd1c4d5df14ed88fd19b2f98/best_revision.json",
+      "publishable": false,
+      "preview_path": "reports/checkpoints/52499500335-1/cd1c4d5df14ed88fd19b2f98/candidate-review.md",
+      "last_quality_score": 93.0,
+      "last_review_stage": "final_review_after_repair_1"
+    }
+  },
+  "resumed_checkpoints": [
+    {
+      "topic_id": "cd1c4d5df14ed88fd19b2f98",
+      "path": "reports/checkpoints/52481767530-1/cd1c4d5df14ed88fd19b2f98/best_revision.json",
+      "fresh_evidence_validated": true,
+      "local_claim_errors": []
+    }
+  ],
+  "reused_workflow_patches": [],
+  "completion_queue": [
+    {
+      "topic_id": "cd1c4d5df14ed88fd19b2f98",
+      "title": "Voice Chat with Agents · Cursor",
+      "resumed": true,
+      "starting_deficit": 0,
+      "status": "rejected",
+      "ending_deficit": 0,
+      "disposition": "resume"
+    }
+  ],
+  "preflight_deferrals": [],
+  "prewrite_integrity": [
+    {
+      "topic_id": "cd1c4d5df14ed88fd19b2f98",
+      "status": "accepted",
+      "errors": [],
+      "input_findings": 4,
+      "retained_findings": 4,
+      "plan": {
+        "thesis": "Voice Chat trong Cursor thay đổi cách lập trình viên tương tác với Agent từ hình thức gõ lệnh thủ công sang đối thoại thời gian thực, giúp duy trì mạch tư duy khi phát triển phần mềm.",
+        "reader_decision": "Độc giả cần quyết định xem việc chuyển từ Dictation (chỉ chuyển lời nói thành văn bản) sang Voice Chat (hội thoại hai chiều) có thực sự giúp giảm tải công việc hiện tại hay không, dựa trên nhu cầu giao tiếp liên tục với AI trong khi nó đang thực thi tác vụ.",
+        "counterargument": "Việc sử dụng Voice Chat liên tục có thể gây xao nhãng hoặc tạo ra sự phụ thuộc vào phản hồi âm thanh trong môi trường làm việc nhóm, thay vì tập trung vào kết quả kiểm tra code trực quan trên màn hình.",
+        "tradeoff": "Người dùng đánh đổi sự yên tĩnh và khả năng kiểm soát văn bản chính xác của bàn phím lấy sự linh hoạt, tốc độ của đối thoại trực tiếp, đồng thời phải cân nhắc vấn đề bảo mật dữ liệu khi sử dụng các chế độ lưu trữ khác nhau.",
+        "original_contribution": "Đề xuất quy trình làm việc 'Voice-to-Code' bao gồm ba bước: (1) Kích hoạt qua nút waveform khi Agent rảnh, (2) Đối thoại song song với quá trình Agent thực thi mã, (3) Xác thực kết quả thông qua tóm tắt âm thanh ngắn gọn thay vì đọc toàn bộ phản hồi văn bản.",
+        "verification_method": "Kiểm chứng bằng cách sử dụng nút waveform trong Agents Window, so sánh trực tiếp phản hồi âm thanh với log văn bản để đánh giá độ chính xác và tính hữu dụng của các tóm tắt tiến độ so với đọc văn bản truyền thống.",
+        "finding_assessments": [
+          {
+            "finding_index": 0,
+            "verdict": "supported",
+            "safe_statement": "Voice Chat trong Cursor là cuộc hội thoại hai chiều, trong đó Agent có khả năng phản hồi trực tiếp bằng giọng nói, khác biệt với tính năng Dictation chỉ thực hiện chuyển đổi lời nói thành văn bản.",
+            "boundary": "",
+            "rationale": "Tài liệu chính thức của Cursor xác nhận rõ ràng sự phân biệt giữa Voice Chat là hội thoại hai chiều và Dictation là chuyển đổi văn bản."
+          },
+          {
+            "finding_index": 1,
+            "verdict": "supported",
+            "safe_statement": "Người dùng có thể duy trì hội thoại bằng giọng nói ngay trong khi Agent đang thực hiện các tác vụ lập trình mà không cần ngắt quãng luồng công việc.",
+            "boundary": "",
+            "rationale": "Tài liệu xác nhận người dùng có thể giữ cuộc hội thoại diễn ra trong khi Agent đang chạy tác vụ."
+          },
+          {
+            "finding_index": 2,
+            "verdict": "supported",
+            "safe_statement": "Chế độ Privacy Mode cho phép vận hành tính năng Voice Chat với chính sách không lưu trữ dữ liệu.",
+            "boundary": "",
+            "rationale": "Thông tin về Privacy Mode và chính sách không lưu trữ dữ liệu được ghi nhận trực tiếp trong tài liệu chính thức."
+          },
+          {
+            "finding_index": 3,
+            "verdict": "qualified",
+            "safe_statement": "Hệ sinh thái MCP cung cấp các công cụ tích hợp cho phép kết nối với nhiều LLM thông qua các nền tảng như Claude Desktop, Cursor hoặc Windsurf.",
+            "boundary": "Thông tin về số lượng bộ công cụ (280+) được lấy từ nguồn Activepieces, không phải từ Cursor.",
+            "rationale": "Nguồn Activepieces xác nhận các bộ công cụ của họ khả dụng với Cursor dưới dạng MCP, tuy nhiên con số cụ thể và phạm vi MCP là dữ liệu từ phía Activepieces."
+          }
+        ],
+        "excluded_claims": [
+          "Dự đoán về hiệu suất kinh doanh hoặc số lượng người dùng Cursor.",
+          "Khẳng định độ chính xác của nhận diện giọng nói đối với tiếng Việt hoặc thuật ngữ kỹ thuật phức tạp trong mọi điều kiện.",
+          "Thông số kỹ thuật cụ thể về độ trễ mạng hoặc độ ổn định hệ thống trong môi trường thực tế.",
+          "Bất kỳ tuyên bố nào về tính ưu việt tuyệt đối của Voice Chat so với các phương pháp lập trình truyền thống."
+        ]
+      }
+    }
+  ],
+  "integrity_reviews": [
+    {
+      "topic_id": "cd1c4d5df14ed88fd19b2f98",
+      "stage": "integrity_final_review",
+      "article_digest": "81920ff42bdacc9b9d3c20b30bbd8a0e2707e79f426024f4433263449879d0bf",
+      "passed": false,
+      "errors": [
+        "Depth review lacks a traceable substantive rationale: conclusion",
+        "Depth review lacks a traceable substantive rationale: intro",
+        "Depth review lacks a traceable substantive rationale: section_1",
+        "Depth review lacks a traceable substantive rationale: section_3",
+        "Depth review lacks a traceable substantive rationale: section_4",
+        "Depth review lacks a traceable substantive rationale: section_5",
+        "Depth review lacks a traceable substantive rationale: workflow_1",
+        "Depth review lacks a traceable substantive rationale: workflow_2",
+        "Depth review lacks a traceable substantive rationale: workflow_3",
+        "Reader answer has no traceable evidence: 0",
+        "Reader answer has no traceable evidence: 1"
+      ],
+      "claim_count": 9,
+      "block_count": 12
+    },
+    {
+      "topic_id": "cd1c4d5df14ed88fd19b2f98",
+      "stage": "integrity_final_review_after_repair_1",
+      "article_digest": "0912e0f9ce8c6ed93b5a046e317878ebad5a41c1ebd96bf0b1300c2208e06ad2",
+      "passed": false,
+      "errors": [
+        "Depth review must cover every section and workflow step",
+        "Depth review must verify every reader question",
+        "Missing block assessment rationale: limitations"
+      ],
+      "claim_count": 9,
+      "block_count": 12
+    }
+  ],
+  "editorial_version": "3.0",
+  "model_skip_details": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "final_review",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T10:21:54.362613+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "integrity_final_review",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T10:21:54.362613+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "repair_1",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T10:21:54.362613+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "final_review_after_repair_1",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T10:21:54.362613+00:00"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "stage": "integrity_final_review_after_repair_1",
+      "reason": "HTTP_503",
+      "until": "2026-12-29T10:21:54.362613+00:00"
+    }
+  ],
+  "evidence_collected": 46,
+  "evidence_publishers": 28,
+  "search_trends_sources": [
+    {
+      "region": "VN",
+      "status": "fetched",
+      "items": 10,
+      "source_url": "https://trends.google.com/trending/rss?geo=VN"
+    },
+    {
+      "region": "US",
+      "status": "fetched",
+      "items": 10,
+      "source_url": "https://trends.google.com/trending/rss?geo=US"
+    }
+  ],
+  "trend_observations": [
+    {
+      "source_id": "710168462d8390c6",
+      "url": "https://github.com/f/prompts.chat",
+      "signal_type": "github_repository_stars",
+      "count": 181759,
+      "fresh_observation": true,
+      "activity_at": "2026-12-29T07:07:32+00:00",
+      "comments": 0
+    },
+    {
+      "source_id": "7c54fa4f1ed3ec23",
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "signal_type": "github_repository_stars",
+      "count": 129339,
+      "fresh_observation": true,
+      "activity_at": "2026-12-28T16:39:55+00:00",
+      "comments": 0
+    },
+    {
+      "source_id": "0a41148a11d40ce6",
+      "url": "https://github.com/microsoft/generative-ai-for-beginners",
+      "signal_type": "github_repository_stars",
+      "count": 126201,
+      "fresh_observation": true,
+      "activity_at": "2026-12-24T03:44:59+00:00",
+      "comments": 0
+    },
+    {
+      "source_id": "1b992a1e33483678",
+      "url": "https://github.com/activepieces/activepieces",
+      "signal_type": "github_repository_stars",
+      "count": 26370,
+      "fresh_observation": true,
+      "activity_at": "2026-12-29T09:53:07+00:00",
+      "comments": 0
+    },
+    {
+      "source_id": "486e448a5c4b7abe",
+      "url": "https://github.com/blader/humanizer",
+      "signal_type": "github_repository_stars",
+      "count": 85558,
+      "fresh_observation": true,
+      "activity_at": "2026-12-28T16:21:25+00:00",
+      "comments": 0
+    },
+    {
+      "source_id": "aed02780b0ce1945",
+      "url": "https://github.com/pixelgood8656/devika",
+      "signal_type": "github_repository_stars",
+      "count": 508,
+      "fresh_observation": true,
+      "activity_at": "2026-12-28T12:11:14+00:00",
+      "comments": 0
+    },
+    {
+      "source_id": "3516acb941ae08e8",
+      "url": "https://github.com/n8n-io/n8n",
+      "signal_type": "github_repository_stars",
+      "count": 215915,
+      "fresh_observation": true,
+      "activity_at": "2026-12-29T10:18:45+00:00",
+      "comments": 0
+    },
+    {
+      "source_id": "1b5ec0fc599e11dd",
+      "url": "https://github.com/affaan-m/ECC",
+      "signal_type": "github_repository_stars",
+      "count": 331353,
+      "fresh_observation": true,
+      "activity_at": "2026-12-29T00:17:44+00:00",
+      "comments": 0
+    },
+    {
+      "source_id": "bd50ce2aaa4e997a",
+      "url": "https://geteverydaytools.com/ai/token-counter",
+      "signal_type": "hacker_news_points",
+      "count": 1,
+      "fresh_observation": true,
+      "comments": 0
+    },
+    {
+      "source_id": "7e16bffae8ad9bdb",
+      "url": "https://github.com/harry0703/MoneyPrinterTurbo",
+      "signal_type": "github_repository_stars",
+      "count": 151254,
+      "fresh_observation": true,
+      "activity_at": "2026-12-29T08:49:26+00:00",
+      "comments": 0
+    },
+    {
+      "source_id": "aacca95d6366ac72",
+      "url": "https://github.com/labring/FastGPT",
+      "signal_type": "github_repository_stars",
+      "count": 30252,
+      "fresh_observation": true,
+      "activity_at": "2026-12-29T10:11:43+00:00",
+      "comments": 0
+    },
+    {
+      "source_id": "c0cee77b871b7013",
+      "url": "https://sidelch.pages.dev/custom-ai-ide-based-on-herdr",
+      "signal_type": "hacker_news_points",
+      "count": 3,
+      "fresh_observation": true,
+      "comments": 0
+    },
+    {
+      "source_id": "320acdc12c9ae867",
+      "url": "https://github.com/coolriversync/mirascope",
+      "signal_type": "github_repository_stars",
+      "count": 493,
+      "fresh_observation": true,
+      "activity_at": "2026-12-28T12:09:29+00:00",
+      "comments": 0
+    },
+    {
+      "source_id": "16c9f5497dae09c1",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT",
+      "signal_type": "github_repository_stars",
+      "count": 188811,
+      "fresh_observation": true,
+      "activity_at": "2026-12-29T09:53:26+00:00",
+      "comments": 0
+    },
+    {
+      "source_id": "88cc18d3d58e4bfd",
+      "url": "https://github.com/deepseek-ai/deepseek-harness",
+      "signal_type": "github_repository_stars",
+      "count": 302016,
+      "fresh_observation": true,
+      "activity_at": "2026-12-26T16:13:33+00:00",
+      "comments": 0
+    },
+    {
+      "source_id": "a7b9d49690741e67",
+      "url": "https://dbhub.ai/blog/blood-sqlite-compatibility",
+      "signal_type": "hacker_news_points",
+      "count": 2,
+      "fresh_observation": true,
+      "comments": 0
+    },
+    {
+      "source_id": "1b999a054ba33986",
+      "url": "https://github.com/boristsr/buncha.ai",
+      "signal_type": "hacker_news_points",
+      "count": 6,
+      "fresh_observation": true,
+      "comments": 0
+    },
+    {
+      "source_id": "1bc908dcaf22210a",
+      "url": "https://github.com/marina-kaya2000/litserve",
+      "signal_type": "github_repository_stars",
+      "count": 483,
+      "fresh_observation": true,
+      "activity_at": "2026-12-28T12:10:47+00:00",
+      "comments": 0
+    }
+  ],
+  "trend_limitations": "Public cumulative stars, recent discussion and regional search spikes are proxies; no measured global search volume, installed users, or popularity guarantee. Missing feeds are unknown, not zero demand.",
+  "qualified_topics": 22,
+  "fresh_discovery_policy": "Refresh all configured sources and compare observed signals; finish recoverable work first unless held.",
+  "completion_candidates": [
+    {
+      "topic_id": "cd1c4d5df14ed88fd19b2f98",
+      "resumable": true
+    },
+    {
+      "topic_id": "4eae987d02c252cc3f742116",
+      "resumable": true
+    },
+    {
+      "topic_id": "8397c3dd900b833254e1432f",
+      "resumable": true
+    },
+    {
+      "topic_id": "62308a6a578d72c251929de9",
+      "resumable": true
+    },
+    {
+      "topic_id": "4aae1b6dfb5be489948e93d1",
+      "resumable": true
+    },
+    {
+      "topic_id": "ae0e9148d8f8703427bbd930",
+      "resumable": true
+    },
+    {
+      "topic_id": "82e95bd249f27e9b1bed9900",
+      "resumable": false
+    },
+    {
+      "topic_id": "ae7e69adee932ebc3e8e2110",
+      "resumable": false
+    },
+    {
+      "topic_id": "4d2b7314d6183cc93d5c26c8",
+      "resumable": false
+    },
+    {
+      "topic_id": "2585aaec9d8feccb73e54f29",
+      "resumable": false
+    },
+    {
+      "topic_id": "74b48777f858636f16be0c56",
+      "resumable": false
+    },
+    {
+      "topic_id": "1539c95bee21fce555fa20f9",
+      "resumable": false
+    },
+    {
+      "topic_id": "b17bcd30ca3e7d1996ec718b",
+      "resumable": false
+    },
+    {
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "resumable": false
+    },
+    {
+      "topic_id": "7fa6b4f6d8ab65ad6d99ef90",
+      "resumable": false
+    },
+    {
+      "topic_id": "2b868e2b0648526b93af5942",
+      "resumable": false
+    },
+    {
+      "topic_id": "e768fc11f845f17dde326222",
+      "resumable": false
+    },
+    {
+      "topic_id": "ceb8548d211beba347597294",
+      "resumable": false
+    },
+    {
+      "topic_id": "192cb8f1c72adcf770cb1329",
+      "resumable": false
+    },
+    {
+      "topic_id": "5a9da68754a2a1eda34a7480",
+      "resumable": false
+    },
+    {
+      "topic_id": "f1be099a91469226fa9f7a3f",
+      "resumable": false
+    },
+    {
+      "topic_id": "e53849522d790c870f09fe5d",
+      "resumable": false
+    }
+  ],
+  "budget": {
+    "policy": "provider_per_model",
+    "pacific_day": "2026-12-29",
+    "aggregate_request_cap": null,
+    "per_run_request_cap": null,
+    "accounted_requests": 98,
+    "provider_daily_blocked": false,
+    "next_reset_local": "2026-12-30T15:00:00+07:00",
+    "next_reset_utc": "2026-12-30T08:00:00+00:00",
+    "usage_note": "Local observations since upgrade, not live AI Studio counters; failed attempts may also count at Google. Legacy aggregate reservations are audit only.",
+    "models": [
+      {
+        "model": "gemini-3.5-flash-lite",
+        "rpm": 15,
+        "tpm": 250000,
+        "rpd": 500,
+        "local_attempts": 29,
+        "local_responses": 22,
+        "remaining_rpd_upper_bound": 478,
+        "input_tokens_reported": 153487,
+        "total_tokens_reported": 168887,
+        "provider_daily_blocked": false,
+        "daily_skip_reason": null,
+        "cooldown_until": "2026-12-29T10:21:54.362613+00:00"
+      },
+      {
+        "model": "gemini-3.1-flash-lite",
+        "rpm": 15,
+        "tpm": 250000,
+        "rpd": 500,
+        "local_attempts": 57,
+        "local_responses": 54,
+        "remaining_rpd_upper_bound": 446,
+        "input_tokens_reported": 470941,
+        "total_tokens_reported": 536147,
+        "provider_daily_blocked": false,
+        "daily_skip_reason": null,
+        "cooldown_until": null
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "rpm": 5,
+        "tpm": 250000,
+        "rpd": 20,
+        "local_attempts": 4,
+        "local_responses": 1,
+        "remaining_rpd_upper_bound": 19,
+        "input_tokens_reported": 5385,
+        "total_tokens_reported": 9073,
+        "provider_daily_blocked": false,
+        "daily_skip_reason": null,
+        "cooldown_until": "2026-12-29T08:44:48.035021+00:00"
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "rpm": 5,
+        "tpm": 250000,
+        "rpd": 20,
+        "local_attempts": 3,
+        "local_responses": 1,
+        "remaining_rpd_upper_bound": 19,
+        "input_tokens_reported": 15149,
+        "total_tokens_reported": 17378,
+        "provider_daily_blocked": false,
+        "daily_skip_reason": null,
+        "cooldown_until": "2026-12-29T08:44:49.688486+00:00"
+      },
+      {
+        "model": "gemini-helium",
+        "rpm": 5,
+        "tpm": 250000,
+        "rpd": 20,
+        "local_attempts": 3,
+        "local_responses": 2,
+        "remaining_rpd_upper_bound": 18,
+        "input_tokens_reported": 16186,
+        "total_tokens_reported": 29726,
+        "provider_daily_blocked": false,
+        "daily_skip_reason": null,
+        "cooldown_until": "2026-12-29T08:45:57.818754+00:00"
+      },
+      {
+        "model": "gemini-4-hydrogen",
+        "rpm": 5,
+        "tpm": 250000,
+        "rpd": 20,
+        "local_attempts": 2,
+        "local_responses": 0,
+        "remaining_rpd_upper_bound": 20,
+        "input_tokens_reported": 0,
+        "total_tokens_reported": 0,
+        "provider_daily_blocked": false,
+        "daily_skip_reason": null,
+        "cooldown_until": "2026-12-29T08:48:27.500324+00:00"
+      },
+      {
+        "model": "gemini-3-flash-preview",
+        "rpm": 5,
+        "tpm": 250000,
+        "rpd": 20,
+        "local_attempts": 0,
+        "local_responses": 0,
+        "remaining_rpd_upper_bound": 20,
+        "input_tokens_reported": 0,
+        "total_tokens_reported": 0,
+        "provider_daily_blocked": false,
+        "daily_skip_reason": null,
+        "cooldown_until": "2026-12-30T06:07:41.764233+00:00"
+      }
+    ]
+  },
+  "pending_topics": 7,
+  "finished_at": "2026-12-29T10:20:36.594535+00:00",
+  "duration_seconds": 101.78
+}

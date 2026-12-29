@@ -1,0 +1,265 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "integrity_final_review_after_repair_1",
+  "topic": {
+    "product": "Cursor Changelog",
+    "event": "Voice Chat with Agents · Cursor",
+    "feature": "Voice Chat with Agents · Cursor",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Voice Chat with Agents · Cursor",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Voice Chat with Agents · Cursor",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Cursor Changelog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "c4d4ae025fb20115",
+      "1b992a1e33483678",
+      "4ed38cca6d136197"
+    ],
+    "scores": {
+      "freshness": 7,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.0",
+  "sources": [
+    {
+      "id": "c4d4ae025fb20115",
+      "url": "https://cursor.com/changelog/voice-chat",
+      "title": "Voice Chat with Agents · Cursor",
+      "source": "Cursor Changelog",
+      "source_id": "cursor",
+      "category": "coding",
+      "official": true,
+      "reliability": 95,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-29T10:19:21.176230+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "cursor.com",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    },
+    {
+      "id": "1b992a1e33483678",
+      "url": "https://github.com/activepieces/activepieces",
+      "title": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+      "source": "GitHub AI workflow projects",
+      "source_id": "github_workflows",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2022-12-03T02:52:46+00:00",
+      "updated": "2026-12-29T10:12:29+00:00",
+      "accessed": "2026-12-29T10:19:23.781614+00:00",
+      "author": "",
+      "signal": 26370,
+      "publisher": "github:activepieces",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/activepieces/activepieces",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2026-12-29T09:53:07+00:00",
+        "comments": 0
+      }
+    },
+    {
+      "id": "4ed38cca6d136197",
+      "url": "https://cursor.com/changelog/multiplayer-slack",
+      "title": "Multiplayer Agents Everywhere you Work · Cursor",
+      "source": "Cursor Changelog",
+      "source_id": "cursor",
+      "category": "coding",
+      "official": true,
+      "reliability": 95,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-29T10:19:20.050536+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "cursor.com",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [
+    "Depth review must cover every section and workflow step",
+    "Depth review must verify every reader question",
+    "Missing block assessment rationale: limitations"
+  ],
+  "data": {
+    "fact_checks": [
+      {
+        "claim_id": "intro:1",
+        "verdict": "supported",
+        "rationale": "The source explicitly describes Voice Chat as a two-way conversation where the agent answers out loud."
+      },
+      {
+        "claim_id": "section_1:1",
+        "verdict": "supported",
+        "rationale": "Source supports the description of Voice Chat as a two-way conversation with auditory response."
+      },
+      {
+        "claim_id": "section_1:2",
+        "verdict": "supported",
+        "rationale": "The source confirms users can maintain the conversation while the agent runs."
+      },
+      {
+        "claim_id": "section_2:1",
+        "verdict": "supported",
+        "rationale": "Source states Voice Chat is a two-way conversation and is distinct from dictation."
+      },
+      {
+        "claim_id": "section_2:2",
+        "verdict": "supported",
+        "rationale": "Source specifies dictation turns speech into text in the chat input."
+      },
+      {
+        "claim_id": "section_3:1",
+        "verdict": "supported",
+        "rationale": "Source confirms Privacy Mode enables zero data retention for voice chat."
+      },
+      {
+        "claim_id": "section_4:1",
+        "verdict": "supported",
+        "rationale": "The source confirms pieces are available as MCP for use with Cursor."
+      },
+      {
+        "claim_id": "section_5:1",
+        "verdict": "supported",
+        "rationale": "Source confirms conversation can continue while the agent runs tasks."
+      },
+      {
+        "claim_id": "conclusion:1",
+        "verdict": "supported",
+        "rationale": "Source explicitly states to update Cursor to try voice chat."
+      }
+    ],
+    "block_checks": [
+      {
+        "block_id": "metadata",
+        "verdict": "pass",
+        "source_use": "original_synthesis",
+        "rationale": "Accurate metadata reflecting content topics."
+      },
+      {
+        "block_id": "intro",
+        "verdict": "pass",
+        "source_use": "original_synthesis",
+        "rationale": "Correctly frames the problem and purpose of Voice Chat."
+      },
+      {
+        "block_id": "section_1",
+        "verdict": "pass",
+        "source_use": "technical_reference",
+        "rationale": "Clear technical description of the interaction mechanism."
+      },
+      {
+        "block_id": "section_2",
+        "verdict": "pass",
+        "source_use": "technical_reference",
+        "rationale": "Accurate distinction between Voice Chat and Dictation."
+      },
+      {
+        "block_id": "section_3",
+        "verdict": "pass",
+        "source_use": "technical_reference",
+        "rationale": "Correct technical explanation of Privacy Mode."
+      },
+      {
+        "block_id": "section_4",
+        "verdict": "pass",
+        "source_use": "technical_reference",
+        "rationale": "Valid contextual information regarding MCP integration."
+      },
+      {
+        "block_id": "section_5",
+        "verdict": "pass",
+        "source_use": "original_synthesis",
+        "rationale": "Provides a logical practical workflow based on features."
+      },
+      {
+        "block_id": "workflow_1",
+        "verdict": "pass",
+        "source_use": "original_synthesis",
+        "rationale": "Workflow steps align with interface descriptions provided in evidence."
+      },
+      {
+        "block_id": "workflow_2",
+        "verdict": "pass",
+        "source_use": "original_synthesis",
+        "rationale": "Practical application of real-time monitoring."
+      },
+      {
+        "block_id": "workflow_3",
+        "verdict": "pass",
+        "source_use": "original_synthesis",
+        "rationale": "Comprehensive checklist for quality control using provided tools."
+      },
+      {
+        "block_id": "conclusion",
+        "verdict": "pass",
+        "source_use": "original_synthesis",
+        "rationale": "Concise summary and next steps."
+      },
+      {
+        "block_id": "limitations",
+        "verdict": "pass",
+        "source_use": "original_synthesis",
+        "rationale": "Accurate assessment of constraints."
+      }
+    ],
+    "thesis": {
+      "block_id": "intro",
+      "excerpt": "Voice Chat với các Agent trong Cursor ra đời nhằm giải quyết vấn đề này bằng cách thiết lập một kênh hội thoại giọng nói hai chiều trực tiếp",
+      "rationale": "Clearly identifies the purpose and value proposition of the feature."
+    },
+    "counterargument": {
+      "block_id": "section_5",
+      "excerpt": "Việc duy trì kết nối giọng nói không thay thế hoàn toàn việc giám sát kỹ thuật, nhưng nó tạo ra một luồng làm việc liên tục",
+      "rationale": "Acknowledges that voice interaction has limits and should not replace technical code verification."
+    },
+    "conditional_judgment": {
+      "block_id": "section_3",
+      "excerpt": "Việc sử dụng chế độ này cần được cân nhắc kỹ lưỡng tùy theo chính sách nội bộ của từng tổ chức.",
+      "rationale": "Provides a sensible condition for using Privacy Mode based on enterprise security requirements."
+    },
+    "original_contribution": {
+      "block_id": "section_5",
+      "excerpt": "quy trình 'Voice-First Monitoring'. Đầu tiên, hãy bắt đầu phiên làm việc bằng cách kích hoạt Voice Chat để yêu cầu Agent tóm tắt các thay đổi",
+      "rationale": "Proposes a structured methodology for applying Voice Chat to development tasks."
+    },
+    "issues": [],
+    "depth_checks": [],
+    "answer_checks": []
+  }
+}
