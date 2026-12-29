@@ -1,0 +1,200 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "completed_draft",
+  "topic": {
+    "product": "Agent applications recently pushed",
+    "event": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "feature": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "category": "coding",
+    "content_type": "How-to Tutorial",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Agent applications recently pushed"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "88cc18d3d58e4bfd"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 12,
+      "utility": 19,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 3
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.0.1",
+  "sources": [
+    {
+      "id": "88cc18d3d58e4bfd",
+      "url": "https://github.com/deepseek-ai/deepseek-harness",
+      "title": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+      "source": "Agent applications recently pushed",
+      "source_id": "v30_agents_recent",
+      "category": "coding",
+      "official": false,
+      "reliability": 75,
+      "published": "2026-08-13T11:56:32+00:00",
+      "updated": "2026-12-29T15:32:16+00:00",
+      "accessed": "2026-12-29T15:34:03.912974+00:00",
+      "author": "",
+      "signal": 302171,
+      "publisher": "github:deepseek-ai",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/deepseek-ai/deepseek-harness",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2026-12-29T13:05:22+00:00",
+        "comments": 0,
+        "star_change": 29,
+        "observation_hours": 1.03
+      }
+    }
+  ],
+  "validation_errors": [
+    "Unapproved URL or HTML in generated content"
+  ],
+  "data": {
+    "title": "Tìm hiểu kiến trúc plugin của DeepSeek Harness",
+    "seo_title": "DeepSeek Harness: Hướng dẫn kiến trúc plugin và thiết lập dự án",
+    "description": "Hướng dẫn thiết lập DeepSeek Harness, khám phá kiến trúc mọi thứ là plugin và những lưu ý quan trọng về tính tương thích trong giai đoạn developer preview.",
+    "slug": "tim-hieu-kien-truc-plugin-deepseek-harness",
+    "category": "coding",
+    "tags": [
+      "DeepSeek Harness",
+      "kiến trúc plugin",
+      "xây dựng agent",
+      "lập trình",
+      "Node.js"
+    ],
+    "summary": "DeepSeek Harness mang đến một cách tiếp cận mới trong việc xây dựng các hệ thống agent với kiến trúc module hóa. Bài viết phân tích cơ chế cốt lõi, quy trình thiết lập môi trường và các rủi ro kỹ thuật mà lập trình viên cần lưu tâm khi làm việc với dự án này.",
+    "introduction": "Trong bối cảnh các hệ thống agent ngày càng trở nên phức tạp, DeepSeek Harness nổi lên như một công cụ hỗ trợ xây dựng tác nhân với triết lý thiết kế module hóa. Điểm khác biệt cốt lõi của dự án này nằm ở cấu trúc \"mọi thứ là plugin\", được vận hành dựa trên framework Cordis. Đối với những lập trình viên đang tìm kiếm nền tảng để tùy biến sâu vào cách thức hoạt động của agent, đây là một điểm đến kỹ thuật đáng quan tâm. Tuy nhiên, việc tiếp cận công cụ này đòi hỏi sự chuẩn bị kỹ lưỡng về môi trường và tâm thế chấp nhận sự thay đổi.",
+    "introduction_claims": [
+      {
+        "claim": "DeepSeek Harness sử dụng kiến trúc mọi thứ là plugin và được vận hành bởi framework Cordis.",
+        "source_id": "88cc18d3d58e4bfd",
+        "excerpt": "It is built on an everything-is-a-plugin architecture and powered by Cordis"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Kiến trúc mọi thứ là plugin và vai trò của Cordis",
+        "markdown": "Cốt lõi của DeepSeek Harness là kiến trúc dựa trên plugin, nơi các thành phần chức năng được tách biệt và có khả năng tương tác linh hoạt. Việc sử dụng Cordis làm nền tảng cho phép hệ thống quản lý các tác nhân phức tạp một cách có hệ thống. Cách tiếp cận này hướng tới việc giúp lập trình viên không chỉ sử dụng các agent có sẵn mà còn có thể mở rộng, bổ sung hoặc thay thế các plugin để tinh chỉnh hành vi của tác nhân theo yêu cầu thực tế của dự án. Thay vì một hệ thống nguyên khối, mỗi thành phần plugin trở thành một khối xây dựng độc lập trong hệ sinh thái của DeepSeek Harness. Các nhà phát triển có thể tận dụng thiết kế này để tách biệt phần logic cốt lõi khỏi các tiện ích mở rộng bên ngoài, từ đó giảm thiểu sự phụ thuộc chéo giữa các module trong quá trình xây dựng ứng dụng tác nhân.\n\nSự hiện diện của Cordis đóng vai trò quyết định trong việc điều phối cách các plugin giao tiếp và hoạt động đồng bộ với nhau. Trong các kịch bản thực tế khi xây dựng hệ thống tác nhân, việc phân rã các tính năng thành những plugin độc lập mang lại ưu thế rõ rệt về khả năng bảo trì và nâng cấp từng phần mà không ảnh hưởng tới toàn bộ hệ thống. Tuy nhiên, việc vận hành một mô hình phân rã sâu như vậy cũng đòi hỏi lập trình viên phải nắm rõ cơ chế quản lý vòng đời plugin của Cordis để tránh các xung đột tiềm ẩn trong quá trình thực thi lệnh.",
+        "claims": [
+          {
+            "claim": "DeepSeek Harness xây dựng trên kiến trúc mọi thứ là plugin và vận hành bởi framework Cordis.",
+            "source_id": "88cc18d3d58e4bfd",
+            "excerpt": "It is built on an everything-is-a-plugin architecture and powered by Cordis"
+          }
+        ]
+      },
+      {
+        "heading": "Lưu ý về giai đoạn Developer Preview và tính ổn định",
+        "markdown": "Trước khi quyết định áp dụng vào bất kỳ quy trình nào, lập trình viên cần nắm vững trạng thái hiện tại của dự án: đây là bản developer preview. Điều này đồng nghĩa với việc hệ thống đang trong quá trình lặp nhanh, dẫn đến những thay đổi có khả năng phá vỡ tính tương thích. Người dùng cần đặc biệt lưu ý rằng các cấu trúc plugin, API hoặc cách cấu hình hiện tại có thể không giữ nguyên trong các bản cập nhật sắp tới. Do đó, việc xây dựng các plugin tùy chỉnh cần đi kèm với kế hoạch bảo trì thường xuyên để thích nghi với sự thay đổi của khung làm việc cốt lõi.\n\nViệc đối mặt với các thay đổi phá vỡ tính tương thích đòi hỏi các đội ngũ phát triển phải xây dựng chiến lược kiểm thử tự động kỹ lưỡng nhằm phát hiện sớm các điểm gãy khi cập nhật phiên bản mới từ repository gốc. Thay vì vội vã đưa các thành phần phụ thuộc vào môi trường sản xuất dài hạn, việc thử nghiệm ở phạm vi hẹp giúp đội ngũ đánh giá chính xác mức độ ảnh hưởng của các vòng lặp phát triển nhanh. Đây là yếu tố cốt lõi khi tiếp cận một dự án mã nguồn mở đang ở giai đoạn tiền phát hành, nơi sự linh hoạt của mã nguồn đi kèm với trách nhiệm tự chịu rủi ro về độ ổn định hệ thống.",
+        "claims": [
+          {
+            "claim": "Dự án đang trong giai đoạn phát triển tiền phát hành và sẽ có các thay đổi làm phá vỡ tính tương thích.",
+            "source_id": "88cc18d3d58e4bfd",
+            "excerpt": "DeepSeek Harness is in developer preview and iterating rapidly. THERE WILL BE COMPATIBILITY-BREAKING CHANGES."
+          }
+        ]
+      },
+      {
+        "heading": "Hai con đường thiết lập môi trường: Nhanh hoặc Sâu",
+        "markdown": "Người dùng có thể lựa chọn hai phương thức triển khai tùy thuộc vào mục đích sử dụng. Đối với việc chỉ muốn khởi chạy giao diện Web UI và khám phá tính năng, lệnh chạy thông qua npx là phương án nhanh nhất: `npx @deepseek-ai/dsh web`. Phương thức này giúp khởi động server cục bộ và mở giao diện tại `http://127.0.0.1:3080` mà không yêu cầu sao chép mã nguồn vào máy cá nhân, rất phù hợp cho nhu cầu dùng thử nhanh.\n\nNgược lại, nếu bạn là người phát triển muốn tùy biến hoặc đóng góp plugin, cách tiếp cận qua repository là yêu cầu bắt buộc. Quá trình này bao gồm các bước clone mã nguồn, cài đặt phụ thuộc bằng `pnpm install`, sau đó thực hiện `pnpm run build` để chuẩn bị các artifacts trước khi chạy. Việc chạy từ nguồn không chỉ giúp lập trình viên kiểm soát tốt hơn các thành phần cấu thành mà còn cho phép debug trực tiếp trên mã nguồn gốc. Lưu ý rằng lệnh `pnpm dsh web` trong trường hợp này sẽ sử dụng các artifacts đã build sẵn mà không cần thực hiện lại quy trình build, giúp tiết kiệm thời gian vận hành hệ thống sau khi đã hoàn tất các thay đổi cần thiết.",
+        "claims": [
+          {
+            "claim": "Người dùng có thể chạy giao diện Web UI qua lệnh npx hoặc từ mã nguồn repository sau khi build.",
+            "source_id": "88cc18d3d58e4bfd",
+            "excerpt": "Run from npm Install Node.js , then run: npx @deepseek-ai/dsh web The command starts the Web UI at http://127.0.0.1:3080"
+          }
+        ]
+      },
+      {
+        "heading": "Quy trình phát triển plugin và kiểm thử cục bộ",
+        "markdown": "Khi xác định mục tiêu phát triển plugin, môi trường phát triển (dev mode) là công cụ hỗ trợ quan trọng nhất. Thay vì build toàn bộ hệ thống mỗi khi thay đổi, bạn có thể sử dụng lệnh `pnpm run dev:web`. Lệnh này cho phép build, phục vụ và tự động rebuild các bundle phía client ngay khi có thay đổi trong mã nguồn trong cùng một terminal, giúp rút ngắn đáng kể vòng lặp phản hồi cho lập trình viên. Việc quan sát các thay đổi thời gian thực cho phép bạn kiểm thử logic plugin mà không cần thực hiện các thao tác build thủ công lặp đi lặp lại.\n\nĐể đảm bảo tính nhất quán với kiến trúc \"mọi thứ là plugin\", bạn cần tuân thủ chặt chẽ các quy chuẩn được định nghĩa trong tài liệu phát triển (development guide) và kiến trúc của hệ thống. Trước khi bắt đầu thay đổi mã nguồn, việc tham chiếu kỹ tệp `AGENTS.md` trong repository là bước không thể bỏ qua. Tài liệu này cung cấp các hướng dẫn về cách cấu trúc một agent tương thích với framework Cordis, đảm bảo rằng plugin của bạn có thể vận hành trơn tru bên trong DeepSeek Harness mà không gây ra xung đột với các thành phần cốt lõi khác.",
+        "claims": [
+          {
+            "claim": "Lệnh pnpm run dev:web cho phép tự động rebuild client bundles ngay khi có thay đổi mã nguồn trong một terminal.",
+            "source_id": "88cc18d3d58e4bfd",
+            "excerpt": "pnpm run dev:web builds, serves, and rebuilds client bundles on source edits in one terminal"
+          }
+        ]
+      },
+      {
+        "heading": "Xác minh kết quả cài đặt và vận hành",
+        "markdown": "Sau khi thực thi các lệnh khởi tạo, việc xác minh môi trường hoạt động đúng là bước cuối cùng trong quá trình thiết lập. Kết quả mong đợi là giao diện Web UI hiển thị thành công tại cổng 3080 mà không phát sinh lỗi trong terminal trong quá trình build artifacts. Nếu bạn đang chạy từ nguồn, hãy đảm bảo lệnh pnpm run build đã hoàn tất để chuẩn bị sẵn các tệp cần thiết. Trường hợp phát sinh vấn đề, hãy kiểm tra lại các phụ thuộc thông qua log lỗi của pnpm để xác định chính xác nguyên nhân.\n\nQuá trình kiểm tra trực tiếp trên cổng mặc định giúp đảm bảo rằng các thành phần client và server đã liên kết chính xác với nhau trong môi trường cục bộ. Lập trình viên nên quan sát kỹ lưỡng các thông báo phản hồi từ tiến trình chạy lệnh để kịp thời phát hiện các thiếu sót về cấu hình hoặc phiên bản Node.js không tương thích. Việc tuân thủ đúng quy trình xác minh này tạo nền tảng vững chắc trước khi tiến hành các bước nghiên cứu sâu hơn về cấu trúc mã nguồn hoặc phát triển plugin tùy biến.",
+        "claims": [
+          {
+            "claim": "Lệnh pnpm run build chuẩn bị các artifacts cho repository trước khi thực thi.",
+            "source_id": "88cc18d3d58e4bfd",
+            "excerpt": "pnpm run build prepares the repository artifacts."
+          }
+        ]
+      },
+      {
+        "heading": "Quy trình thiết lập môi trường phát triển cục bộ",
+        "markdown": "Để bắt đầu làm việc với mã nguồn của DeepSeek Harness, việc thiết lập một môi trường phát triển cục bộ chính xác là điều kiện tiên quyết. Quy trình này bắt đầu bằng việc cài đặt sẵn Node.js trên hệ thống, sau đó tiến hành sao chép mã nguồn trực tiếp từ kho chứa chính thức thông qua các lệnh tiêu chuẩn. Cụ thể, lập trình viên cần thực hiện việc clone repository, di chuyển vào thư mục dự án và cài đặt các gói phụ thuộc cần thiết bằng trình quản lý gói pnpm.\n\nSau khi hoàn tất việc cài đặt các gói phụ thuộc, lệnh build mã nguồn đóng vai trò quan trọng trong việc chuẩn bị các artifacts cần thiết trước khi khởi chạy giao diện web. Thay vì chỉ sử dụng các bản phân phối đóng gói sẵn, việc chạy từ mã nguồn cho phép các nhà phát triển quan sát trực tiếp các thay đổi khi chỉnh sửa tệp tin thông qua các lệnh hỗ trợ phát triển thời gian thực. Điều này giúp tối ưu hóa chu trình thử nghiệm cục bộ, tạo điều kiện thuận lợi cho việc nghiên cứu sâu hơn về cấu trúc plugin bên trong hệ thống.",
+        "claims": [
+          {
+            "claim": "Quy trình chạy từ nguồn bao gồm clone repository, cài đặt pnpm install, chạy pnpm run build và pnpm dsh web.",
+            "source_id": "88cc18d3d58e4bfd",
+            "excerpt": "git clone https://github.com/deepseek-ai/deepseek-harness.git\ncd deepseek-harness\npnpm install\npnpm run build\npnpm dsh web"
+          }
+        ]
+      }
+    ],
+    "conclusion": "DeepSeek Harness là một khung làm việc có tiềm năng lớn nhờ kiến trúc plugin module hóa. Việc tiếp cận công nghệ này nên được xem xét dưới góc độ thử nghiệm và học hỏi, phù hợp với những lập trình viên có khả năng thích nghi nhanh với các thay đổi kỹ thuật. Quyết định triển khai nên cân nhắc dựa trên nhu cầu tùy biến của dự án so với rủi ro bảo trì do tính chất developer preview mang lại.",
+    "conclusion_claims": [
+      {
+        "claim": "DeepSeek Harness đang trong giai đoạn developer preview và sẽ có những thay đổi phá vỡ tính tương thích trong tương lai.",
+        "source_id": "88cc18d3d58e4bfd",
+        "excerpt": "DeepSeek Harness is in developer preview and iterating rapidly. THERE WILL BE COMPATIBILITY-BREAKING CHANGES."
+      }
+    ],
+    "limitations": [
+      "Dự án hiện đang trong giai đoạn developer preview, do đó độ ổn định và tính tương thích ngược không được đảm bảo.",
+      "Bài viết dựa trên tài liệu chính thức từ repository, chưa có các đánh giá độc lập về hiệu năng thực tế của framework Cordis.",
+      "Khả năng mở rộng và tài nguyên hệ thống tối thiểu cần thiết để vận hành hệ thống với nhiều plugin phức tạp chưa được xác định rõ ràng.",
+      "Các thay đổi trong kiến trúc cốt lõi có thể khiến các hướng dẫn hiện tại trở nên lỗi thời nhanh chóng."
+    ],
+    "editorial_notes": [
+      "Cần kiểm tra định kỳ liên kết tài liệu để đảm bảo các bước hướng dẫn vẫn khớp với cập nhật mới nhất từ phía dự án.",
+      "Nhấn mạnh với độc giả về tính chất chưa hoàn thiện của dự án để tránh hiểu lầm đây là sản phẩm đã sẵn sàng cho môi trường production."
+    ],
+    "workflow_steps": [
+      {
+        "kind": "action",
+        "title": "Thiết lập môi trường Node.js",
+        "input": "Cài đặt Node.js trên máy cục bộ",
+        "prompt": "Cài đặt runtime Node.js tương thích với phiên bản mới nhất theo yêu cầu dự án.",
+        "expected_output": "Node.js được cài đặt thành công.",
+        "validation": "Chạy lệnh 'node -v' để kiểm tra phiên bản.",
+        "handoff": "Chuyển sang bước clone mã nguồn hoặc chạy npx."
+      },
+      {
+        "kind": "command",
+        "title": "Khởi chạy Web UI",
+        "input": "Lệnh npx hoặc cấu trúc source code",
+        "prompt": "Sử dụng 'npx @deepseek-ai/dsh web' hoặc thực hiện 'git clone' kèm 'pnpm run build' rồi 'pnpm dsh web'.",
+        "expected_output": "Server web khởi chạy tại địa chỉ 127.0.0.1:3080.",
+        "validation": "Truy cập trình duyệt tại 127.0.0.1:3080.",
+        "handoff": "Tiến hành phát triển hoặc thử nghiệm plugin."
+      }
+    ]
+  }
+}

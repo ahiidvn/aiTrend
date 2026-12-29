@@ -1,0 +1,124 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "deepen_draft",
+  "topic": {
+    "product": "Agent applications recently pushed",
+    "event": "GitHub - affaan-m/ECC: The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+    "feature": "GitHub - affaan-m/ECC: The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - affaan-m/ECC: The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+    "category": "coding",
+    "content_type": "How-to Tutorial",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - affaan-m/ECC: The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Agent applications recently pushed"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "1b5ec0fc599e11dd"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 12,
+      "utility": 19,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.0.1",
+  "sources": [
+    {
+      "id": "1b5ec0fc599e11dd",
+      "url": "https://github.com/affaan-m/ECC",
+      "title": "GitHub - affaan-m/ECC: The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+      "source": "Agent applications recently pushed",
+      "source_id": "v30_agents_recent",
+      "category": "coding",
+      "official": false,
+      "reliability": 75,
+      "published": "2026-01-18T00:51:51+00:00",
+      "updated": "2026-12-29T15:32:14+00:00",
+      "accessed": "2026-12-29T15:33:34.183668+00:00",
+      "author": "",
+      "signal": 331514,
+      "publisher": "github:affaan-m",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/affaan-m/ECC",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2026-12-29T00:17:44+00:00",
+        "comments": 0,
+        "star_change": 44,
+        "observation_hours": 1.03
+      }
+    }
+  ],
+  "validation_errors": [
+    "Repository installation title lacks a concrete executable command"
+  ],
+  "data": {
+    "replacements": [
+      {
+        "index": 1,
+        "section": {
+          "heading": "Các điều kiện tiên quyết trước khi cài đặt",
+          "markdown": "Việc chuẩn bị môi trường kỹ thuật là bước quan trọng nhất để đảm bảo hệ thống ECC hoạt động ổn định. Trước khi thực thi bất kỳ lệnh cài đặt nào, bạn cần đảm bảo máy trạm đã được cập nhật Node.js lên phiên bản 18 hoặc cao hơn. Sự thiếu hụt phiên bản Node.js phù hợp thường là nguyên nhân chính dẫn đến lỗi trong quá trình thực thi các lệnh npx và các tập lệnh (scripts) của hệ thống. Đây là yêu cầu nền tảng vì các công cụ cài đặt được viết để tương thích với các API và môi trường thực thi của Node.js bản 18 trở đi.\n\nĐối với người dùng Claude Code, hệ thống đòi hỏi sự hiện diện bắt buộc của Git và Claude Code phiên bản 2.1 trở lên trên biến môi trường PATH. Các thành phần này không chỉ hỗ trợ quá trình nhận diện hệ thống mà còn giúp các trình hướng dẫn (wizard) tương tác chính xác với cấu trúc thư mục của dự án để thiết lập các plugin cần thiết. Nếu thiếu một trong các điều kiện này, trình hướng dẫn có thể từ chối thiết lập hoặc dẫn đến tình trạng plugin không được tích hợp vào đúng phạm vi mong muốn, khiến các khả năng của ECC như quản lý hook hay quy tắc không được kích hoạt đúng cách.\n\nMột khía cạnh cần lưu ý là tính đồng bộ giữa công cụ và môi trường: nếu bạn đang dùng các phiên bản cũ của Claude Code, việc cài đặt plugin sẽ thất bại do không tương thích với giao diện plugin mà `ecc-universal` hỗ trợ. Do đó, việc kiểm tra bằng `node -v`, `git --version` và `claude --version` trước khi tiến hành cài đặt là bước kiểm chứng quan trọng nhất để loại bỏ các biến số không cần thiết.",
+          "claims": [
+            {
+              "claim": "Gói cài đặt universal yêu cầu môi trường Node.js từ phiên bản 18 trở lên.",
+              "source_id": "1b5ec0fc599e11dd",
+              "excerpt": "The universal package requires Node.js 18 or newer."
+            },
+            {
+              "claim": "Việc thiết lập plugin Claude Code yêu cầu phải có sẵn Git và phiên bản Claude Code 2.1 trở lên.",
+              "source_id": "1b5ec0fc599e11dd",
+              "excerpt": "Claude plugin setup also requires Git and Claude Code 2.1 or newer on PATH"
+            }
+          ]
+        }
+      },
+      {
+        "index": 3,
+        "section": {
+          "heading": "Lưu ý về nguồn cài đặt và bảo mật",
+          "markdown": "Tính toàn vẹn của mã nguồn là yếu tố then chốt khi tích hợp các công cụ hỗ trợ agent vào quy trình làm việc. Dự án ECC khuyến cáo người dùng chỉ nên sử dụng các kênh phân phối chính thức, cụ thể là từ kho lưu trữ GitHub của dự án, các gói npm chính thức (`ecc-universal`, `ecc-agentshield`) hoặc thông qua website dự án `ecc.tools`. Việc tải xuống từ các nguồn mirror không được kiểm duyệt hoặc bản sao từ bên thứ ba có thể tiềm ẩn rủi ro về mã độc và thiếu các bản cập nhật mới nhất từ nhà phát triển, dẫn đến sự không đồng nhất trong tính năng hoặc các lỗi bảo mật nghiêm trọng.\n\nNgoài ra, ECC tích hợp sẵn cơ chế AgentShield để quét các thành phần như quy tắc (rules), tệp tin cấu hình MCP, và các quyền hạn cấp cho agent. Việc xác minh nguồn gốc trước khi cấp quyền truy cập vào thư mục dự án là một quy trình cần thiết để ngăn chặn các cấu hình không an toàn. Điều này giúp bảo vệ các dự án nhạy cảm khỏi việc cấu hình sai có thể bị lợi dụng để trích xuất dữ liệu hoặc thực thi các hành vi không mong muốn từ các agent bên thứ ba. Người dùng nên coi mỗi lần cài đặt là một sự trao quyền, đòi hỏi sự cẩn trọng tối đa với các tệp tin cấu hình được nạp vào môi trường làm việc của mình.",
+          "claims": [
+            {
+              "claim": "Dự án khuyến cáo người dùng chỉ sử dụng các kênh phân phối chính thức để đảm bảo an toàn.",
+              "source_id": "1b5ec0fc599e11dd",
+              "excerpt": "Official sources only. Install ECC only from verified channels"
+            }
+          ]
+        }
+      },
+      {
+        "index": 2,
+        "section": {
+          "heading": "Cài đặt thông qua trình hướng dẫn universal package",
+          "markdown": "Để triển khai hệ thống ECC vào Claude Code, người dùng nên sử dụng trình hướng dẫn cài đặt với câu lệnh `npx ecc-universal@2.2.3 setup`. Thay vì cấu hình thủ công vốn dễ sai sót, công cụ này tự động thực hiện quét các phạm vi cài đặt khả dụng như cấu hình cho người dùng (user), dự án (project) hoặc phạm vi cục bộ (local). Việc sử dụng wizard giúp đảm bảo plugin `ecc@ecc` được định vị và liên kết chính xác, đảm bảo rằng mọi hook và tệp cấu hình được đặt đúng vị trí theo kiến trúc mà dự án mong đợi.\n\nKhi chạy trình hướng dẫn, nó sẽ cung cấp các tùy chọn để bạn chọn phạm vi cấu hình và profile hook phù hợp với nhu cầu của dự án. Một lưu ý kỹ thuật quan trọng là sau khi đã sử dụng trình hướng dẫn, bạn không nên thực hiện cài đặt thủ công đè lên các tệp tin hệ thống. Nếu muốn thay đổi phạm vi hoặc cập nhật profile, bạn chỉ cần chạy lại đúng câu lệnh `setup` này để trình hướng dẫn tự thực hiện các thao tác quản lý, cập nhật hoặc di chuyển plugin `ecc@ecc` một cách an toàn mà không làm mất đi các thiết lập hiện có.\n\nQuy trình này không chỉ đơn thuần là cài đặt mà còn là một bước tiền kiểm tra. Trình hướng dẫn thực hiện khảo sát các thị trường (marketplace) và phạm vi Claude hiện có trước khi thực thi bất kỳ thay đổi nào. Điều này giảm thiểu nguy cơ xung đột giữa các plugin, đồng thời tạo ra một luồng công việc nhất quán cho người dùng khi muốn nâng cấp hoặc tinh chỉnh hệ thống qua các phiên bản mới của ECC trong tương lai.",
+          "claims": [
+            {
+              "claim": "Lệnh npx cung cấp trình hướng dẫn cài đặt giúp cấu hình plugin cho Claude Code.",
+              "source_id": "1b5ec0fc599e11dd",
+              "excerpt": "npx ecc-universal@2.2.3 setup"
+            }
+          ]
+        }
+      }
+    ],
+    "additional_sections": [],
+    "workflow_steps": []
+  }
+}

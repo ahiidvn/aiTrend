@@ -1,0 +1,168 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "research_brief",
+  "topic": {
+    "product": "juliusbrussee/caveman",
+    "event": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "feature": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub prompt engineering projects"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "7c54fa4f1ed3ec23"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 11,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.0.1",
+  "sources": [
+    {
+      "id": "7c54fa4f1ed3ec23",
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "title": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+      "source": "GitHub prompt engineering projects",
+      "source_id": "github_prompts",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2026-04-04T10:03:00+00:00",
+      "updated": "2026-12-29T15:25:50+00:00",
+      "accessed": "2026-12-29T15:33:39.472671+00:00",
+      "author": "",
+      "signal": 129400,
+      "publisher": "github:juliusbrussee",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/JuliusBrussee/caveman",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2026-12-28T16:39:55+00:00",
+        "comments": 0,
+        "star_change": 14,
+        "observation_hours": 1.03
+      }
+    }
+  ],
+  "validation_errors": [
+    "Research evidence excerpt is not grounded"
+  ],
+  "data": {
+    "audience": "Lập trình viên và kỹ sư phần mềm đang sử dụng các AI coding agent trong terminal muốn tối ưu chi phí token và tốc độ phản hồi.",
+    "reader_problem": "Các AI coding agent thường phản hồi quá dài dòng và tải lượng dữ liệu ngữ cảnh không cần thiết, gây lãng phí token và tăng chi phí sử dụng API.",
+    "distinct_angle": "Phân tích quy trình thực hành tích hợp Caveman dựa trên tài liệu dự án, đánh giá rõ ràng lợi ích giảm token và các giới hạn về chi phí quy đổi.",
+    "findings": [
+      {
+        "statement": "Caveman hoạt động như một skill kết hợp proxy cục bộ cho AI coding agent nhằm rút ngắn câu trả lời và thu gọn đầu ra của công cụ mà vẫn giữ nguyên khả năng khôi phục nội dung gốc.",
+        "evidence_ids": [
+          "7c54fa4f1ed3ec23"
+        ],
+        "excerpt": "Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+        "excerpt_source_id": "7c54fa4f1ed3ec23",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Tính năng Read less tự động phân tích câu hỏi và kích hoạt các quy trình tiết kiệm dung lượng an toàn với bộ nhớ tạm theo mặc định.",
+        "evidence_ids": [
+          "7c54fa4f1ed3ec23"
+        ],
+        "excerpt": "Read less reads your question, and runs every cache-safe saving by default.",
+        "excerpt_source_id": "7c54fa4f1ed3ec23",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Công cụ yêu cầu môi trường Node.js phiên bản 22.13 trở lên để tiến hành cài đặt và khởi tạo qua giao diện dòng lệnh.",
+        "evidence_ids": [
+          "7c54fa4f1ed3ec23"
+        ],
+        "excerpt": "Needs Node.js 22.13+.",
+        "excerpt_source_id": "7c54fa4f1ed3ec23",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Nếu người dùng thanh toán chi phí AI theo mô hình theo lượt yêu cầu như GitHub Copilot, việc rút ngắn phản hồi sẽ không giúp tiết kiệm chi phí.",
+        "evidence_ids": [
+          "7c54fa4f1ed3ec23"
+        ],
+        "excerpt": "if you pay per request (GitHub Copilot), shorter answers save nothing.",
+        "excerpt_source_id": "7c54fa4f1ed3ec23",
+        "certainty": "qualified"
+      },
+      {
+        "statement": "Người dùng có thể hủy kích hoạt chế độ Caveman và quay trở lại cấu hình phản hồi tiêu chuẩn bằng câu lệnh dừng.",
+        "evidence_ids": [
+          "7c54fa4f1ed3ec23"
+        ],
+        "excerpt": "Say stop caveman to go back.",
+        "excerpt_source_id": "7c54fa4f1ed3ec23",
+        "certainty": "verified"
+      }
+    ],
+    "uncertainties": [
+      "Tỷ lệ tiết kiệm token thực tế trên các dòng mô hình AI mới chưa được kiểm chứng độc lập bên ngoài báo cáo dự án.",
+      "Tác động của việc cắt giảm từ ngữ đối với độ chính xác của các tác vụ lập trình phức tạp trong môi trường sản xuất thực tế."
+    ],
+    "outline": [
+      "1. Tổng quan về Caveman: Giải pháp rút gọn phản hồi cho AI coding agent",
+      "2. Cơ chế hoạt động của local proxy và kỹ thuật nén văn bản",
+      "3. Tình huống thực hành: Cài đặt và cấu hình Caveman với Node.js 22.13",
+      "4. Đánh giá hiệu quả tiết kiệm token và các trường hợp không có lợi ích chi phí",
+      "5. Quy trình bật/tắt và kiểm tra kết quả trong terminal"
+    ],
+    "practical_examples": [
+      "Chuyển đổi câu giải thích re-render React từ 63 token tiêu chuẩn xuống 20 token dạng Caveman mà vẫn giữ nguyên giải pháp useMemo."
+    ],
+    "editorial_risks": [
+      "Đồng nhất số liệu benchmark nội bộ của repo với kết quả thực tế trên mọi mô hình AI.",
+      "Tự nhận đã thử nghiệm trực tiếp công cụ thay vì phân tích tài liệu kỹ thuật."
+    ],
+    "source_assessment": "Nguồn duy nhất là tài liệu GitHub dự án của JuliusBrussee, cung cấp các thông số kỹ thuật nội bộ và hướng dẫn cài đặt cơ bản nhưng chưa có đối chiếu độc lập.",
+    "workflow_goal": "Cài đặt thành công Caveman CLI để tự động thu gọn phản hồi của AI agent trong terminal và kiểm tra khả năng bật/tắt.",
+    "workflow_plan": [
+      "Kiểm tra yêu cầu môi trường Node.js phiên bản từ 22.13 trở lên.",
+      "Chạy lệnh cài đặt CLI npx @caveman-ai/cli@latest để thiết lập proxy và skill.",
+      "Khởi động agent trong terminal và gán lệnh /caveman để kích hoạt chế độ rút gọn.",
+      "Nhập câu lệnh stop caveman để quay lại cấu hình ban đầu khi cần đối chiếu."
+    ],
+    "trend_assessment": "Tài liệu ghi nhận dự án đạt 129,400 stars trên GitHub nhưng đây là tín hiệu quan sát kho lưu trữ, không phản ánh số lượng người dùng thực tế.",
+    "reader_outcome": "Hiểu rõ cơ chế giảm token của Caveman, biết cách thiết lập qua CLI và xác định được mô hình chi phí phù hợp để áp dụng.",
+    "must_answer": [
+      "Caveman tối ưu hoá lượng token đầu ra và đầu vào của AI agent bằng cơ chế nào?",
+      "Trường hợp nào việc áp dụng Caveman không mang lại hiệu quả về mặt chi phí?"
+    ],
+    "practical_scenario": "Lập trình viên muốn giảm chi phí API khi dùng Claude Code để refactor code nhưng lo ngại AI trả lời quá dài dòng làm tốn context window.",
+    "verification_plan": "Kiểm tra số lượng token tiêu thụ trước và sau khi thêm tiền tố /caveman trong câu lệnh terminal, đồng thời kiểm tra tính chính xác của đoạn code đầu ra.",
+    "excluded_claims": [
+      "Tuyệt đối hóa việc cắt giảm chi phí cho tất cả dịch vụ AI bao gồm cả mô hình trả theo lượt request.",
+      "Khẳng định công cụ hoạt động hoàn hảo trên mọi ứng dụng web mà không cần terminal."
+    ],
+    "seo_primary_keyword": "Caveman AI coding agent",
+    "seo_secondary_keywords": [
+      "tối ưu token AI agent",
+      "tự động rút gọn phản hồi LLM",
+      "giảm chi phí Claude Code"
+    ],
+    "seo_search_intent": "Thao tác thực hành và hướng dẫn kỹ thuật"
+  }
+}
