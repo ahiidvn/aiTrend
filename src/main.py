@@ -19,13 +19,15 @@ from .integrity import prepare_plan, final_integrity, overlap_report
 from .depth import enabled as deep_enabled, measure as measure_depth
 from .published import sync as sync_published, check as check_published
 
+APPLICATION_VERSION='3.0.4'
+
 STATUSES={'SUCCESS','PARTIAL_SUCCESS','NO_QUALIFIED_TOPICS','RATE_LIMITED','QUOTA_EXHAUSTED','CONFIG_ERROR','FAILED','DRY_RUN','DISCOVERY_ONLY','DEFERRED','QUALITY_REJECTED'}
 def report_base(run,mode):
-    return dict(application_version='3.0.3',run_id=run,mode=mode,started_at=stamp(),status='FAILED',sources_checked=0,sources_successful=0,sources_failed=0,discovered_topics=0,duplicate_topics=0,selected_topics=0,rejected_topics=0,generated_articles=0,quality_gate_results=[],research_reports=[],topic_decisions=[],stage_progress=[],models_used=[],model_attempts=[],model_skips=[],api_requests=0,token_usage=0,cache_hits=0,warnings=[],errors=[],output_paths=[],ready_output_paths=[],rejected_output_paths=[],checkpoint_paths=[],citation_normalizations=[],completion_attempts=[],depth_completion_attempts=[],workflow_completion_attempts=[],editorial_progress={},resumed_checkpoints=[],reused_workflow_patches=[],completion_queue=[],preflight_deferrals=[],prewrite_integrity=[],integrity_reviews=[],editorial_version=EDITORIAL_VERSION)
+    return dict(application_version=APPLICATION_VERSION,run_id=run,mode=mode,started_at=stamp(),status='FAILED',sources_checked=0,sources_successful=0,sources_failed=0,discovered_topics=0,duplicate_topics=0,selected_topics=0,rejected_topics=0,generated_articles=0,quality_gate_results=[],research_reports=[],topic_decisions=[],stage_progress=[],models_used=[],model_attempts=[],model_skips=[],api_requests=0,token_usage=0,cache_hits=0,warnings=[],errors=[],output_paths=[],ready_output_paths=[],rejected_output_paths=[],checkpoint_paths=[],citation_normalizations=[],completion_attempts=[],depth_completion_attempts=[],workflow_completion_attempts=[],editorial_progress={},resumed_checkpoints=[],reused_workflow_patches=[],completion_queue=[],preflight_deferrals=[],prewrite_integrity=[],integrity_reviews=[],editorial_version=EDITORIAL_VERSION)
 def prompt(root,*names):
     # Use stage-specific policy to avoid spending context on full writer manuals
     # during verification. The full article and evidence remain available.
-    if names in (('workflow_step',),('legacy_workflow_step',),('adaptive_workflow_step',),('prompt_test_plan',),('prompt_test_run',),('prompt_test_judge',),('integrity_coverage',),('claim_anchor_repair',),('append_prose',)): return (root/'prompts'/f'{names[0]}.md').read_text(encoding='utf-8')
+    if names in (('workflow_step',),('legacy_workflow_step',),('adaptive_workflow_step',),('prompt_test_plan',),('prompt_test_run',),('prompt_test_judge',),('integrity_coverage',),('argument_coverage',),('claim_anchor_repair',),('append_prose',)): return (root/'prompts'/f'{names[0]}.md').read_text(encoding='utf-8')
     shared=('editorial_standard','ahi_editorial_voice')
     if any(n in names for n in ('article_writer','completion')):
         shared+=('content_contracts','editorial_depth')
@@ -461,13 +463,13 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                         key=topic_key(t); stalls=state.data.setdefault('completion_stalls',{})
                         ending=measure_depth(article,t,s)['deficit']; prior=stalls.get(key,{})
                         fingerprint=digest([(e.id,digest(e.text)) for e in evidence])
-                        same=prior.get('fingerprint')==fingerprint and prior.get('version')==EDITORIAL_VERSION
+                        same=prior.get('fingerprint')==fingerprint and prior.get('version')==APPLICATION_VERSION
                         audit_remaining=review.get('integrity_audit',{}).get('coverage',{}).get('remaining_count') if review.get('audit_incomplete') else None
                         previous_remaining=prior.get('audit_remaining')
                         audit_progress=same and isinstance(previous_remaining,int) and isinstance(audit_remaining,int) and audit_remaining<previous_remaining
                         same_kind=(previous_remaining is None)==(audit_remaining is None)
                         count_stalls=(prior.get('count',0) if same and same_kind else 0)+1 if ending>=starting_deficit and not audit_progress else 0
-                        stalls[key]={'count':count_stalls,'fingerprint':fingerprint,'version':EDITORIAL_VERSION,'audit_remaining':audit_remaining}
+                        stalls[key]={'count':count_stalls,'fingerprint':fingerprint,'version':APPLICATION_VERSION,'audit_remaining':audit_remaining}
                         if count_stalls>=2:
                             rejected_hold(state,t,evidence)
                             if s.prompt_format_policy=='adaptive': pending_add(state,t,evidence,'held temporarily; resume after evidence change or hold expiry',s)

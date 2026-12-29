@@ -144,9 +144,22 @@ def final_integrity(root,s,t,a,ev,brief,plan,ai,prompt,bounded_data,checkpoint,s
     adaptive=s.prompt_format_policy=='adaptive'
     if adaptive:
         from .audit_completion import coverage_contract, coverage_targets, review_with_recovery
+        from .precision_repair import article_anchors
+        from .ai import AIError
         payload['coverage_contract']=coverage_contract(manifest,brief,enabled(s))
-        p+='\nReturn exactly one record per ID in coverage_contract. All arrays must be explicitly present; use the given IDs, not inferred numbering.'
-    data=bounded_data(ev,payload,p,s,IntegrityReview)
+        p+='\nReturn exactly one record per ID in the four fact/block/depth/answer arrays of coverage_contract. argument_checks lists the four named top-level argument objects (NOT an additional array). All required arrays must be explicitly present; use the given IDs, not inferred numbering.'
+        # Prefer passage IDs at the FIRST review, not only after a quotation
+        # failure. Retain the full manuscript and fall back to the existing
+        # exact-quote contract if the optional catalog exceeds the input cap.
+        allowed={b['block_id'] for b in manifest['blocks'] if b['block_id'] in ('intro','conclusion') or b['block_id'].startswith(('section_','workflow_'))}
+        anchored={**payload,'article_anchors':article_anchors(manifest['blocks'],allowed)}
+        anchored_prompt=p+'\nWhen article_anchors are supplied, select a matching anchor_id in excerpt for each argument, depth and answer record, instead of retyping a passage. Use only matching block IDs and semantically relevant manuscript passages. If no valid passage supports the judgment, record the substantive negative verdict or issue. Python resolves IDs before validation.'
+        try:
+            data=bounded_data(ev,anchored,anchored_prompt,s,IntegrityReview); p=anchored_prompt
+        except AIError:
+            data=bounded_data(ev,payload,p,s,IntegrityReview)
+    else:
+        data=bounded_data(ev,payload,p,s,IntegrityReview)
     audit_stage=ai.stage
     if adaptive:
         audit,errors,incomplete=review_with_recovery(root,s,t,a,ev,brief,plan,ai,prompt,bounded_data,checkpoint,stage,manifest,p,data,enabled(s))

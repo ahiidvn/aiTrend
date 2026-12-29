@@ -1,0 +1,26 @@
+# v3.0.4 — Mixed integrity completion recovery
+
+## Incident
+
+Run `52536139728-1` (application 3.0.3) ended `DEFERRED`, 0 ready articles, 25 Gemini attempts (18 successful, six HTTP 503, one timeout), 256,782 reported tokens. The published feed synced 37 posts. The three candidates passed the numeric quality threshold and narrative length checks: Caveman 96 / 1508 narrative tokens, Cursor 94 / 1518, OpenAI 90 / 1596. Counts are the application's Unicode word tokens, not linguistic Vietnamese word segmentation.
+
+The existing `coverage_only()` treated any `Missing grounded editorial argument` as a manuscript defect even when no negative factual, block, depth or answer verdict had been recorded. All five reported integrity audits combined invalid/missing records with at least one such argument error, so the targeted coverage recovery was never invoked. Full article repair was attempted instead, wasting review calls and sometimes dropping previously supplied records. A missing or mistranscribed excerpt is not proof that a real argument is absent; equally, a high score is not proof that the argument exists.
+
+## Changes
+
+1. **First-pass exact anchor IDs:** when the optional passage catalog fits the configured input budget, Gemini can select a manuscript anchor ID instead of recopying prose. The entire manuscript remains in the payload. Python resolves only a matching ID/block; otherwise the existing verbatim checks reject the record. Larger inputs fall back to the original quote contract.
+2. **Mixed-record recovery:** the four named editorial arguments are included in the recovery contract. A dedicated `ArgumentPatch` re-evaluates only invalid or duplicate argument records, up to two per call. It must return an explicit grounded/missing/insufficient semantic verdict. A positive selection must reference a real, distinct passage and have a substantive rationale. Original contribution still requires a passing original_synthesis block. Negative judgments become blocking integrity issues, not automatic passes. Existing explicit negative factual/block/depth/answer judgments still require manuscript repair.
+3. **Preserve valid work:** fact/block coverage is repaired first when needed, followed by the argument assessments and small batches of depth/reader-answer records. Every accepted patch is checked against the same article. All final integrity, quality, depth, evidence, originality, duplicate, prompt trial and rendering gates are unchanged. If an audit is incomplete, the article is retained rather than rewritten. If a substantive problem is found, the existing bounded content repair path remains available.
+4. **Durable audit snapshots:** a context-specific checkpoint is saved for both partial and completed audits. Context includes the actual prompt/input, full collected source-text digests and review contract. Reuse requires an exact context match; changes to article, evidence, brief, plan, or instructions require a new review. Numeric run IDs, not checkout timestamps, determine recency. The audit is revalidated on reuse. Application version is used for stall tracking, so old v3.0.3 stall counters do not automatically count against the new recovery mechanism; content policy version remains 3.0.1.
+
+## Install and run
+
+This is an incremental upgrade for an installed v3.0.3 project. Extract at repository root and overwrite only matching source/prompt/test/documentation files. Keep `config/`, `state/` (including `published-posts.json`), `reports/checkpoints/`, `output/` and `rejected/`. Commit the files and run a new Validate project workflow on the updated revision. Do not rerun the old workflow commit.
+
+Start with one article: workflow mode `full`, `max_articles=1`, category `coding`, topic `Voice Chat`, product empty. This is a suggested targeted recovery to avoid spending calls across multiple candidates; the topic filter must match the current candidate. The code still refreshes sources and checks published duplicates. If that candidate is no longer eligible or has a genuine content defect, use `full` with filters empty to allow another eligible candidate.
+
+Check report `application_version: 3.0.4`, `integrity_coverage_repairs`, `integrity_reviews`, `quality_gate_results`, `generated_articles`, `ready_output_paths`. New `argument_checks` is part of `integrity_coverage.remaining_ids`. `integrity_arguments_*` and `integrity_coverage_*` stages identify the recovery. Only `ready_output_paths` is a successful article output, with `article.md` and `article.html`. A rejected or deferred checkpoint is not approved for publication. Blogger publishing remains manual.
+
+## Limitations
+
+No change to model order, Free Tier requirements, provider per-model quota ledger, score thresholds, length/section floors, source policy or prompt-runtime tests. The actual Gemini account and GitHub runner were not available for live execution. The observed failure class is reproduced in local code, but a real article still depends on a valid provider response, current sources, actual semantic quality and all remaining checks. Earlier v3.0.3 audit checkpoints lacked this version's context digest and may require a fresh review. The source dossier/plan may change between runs, in which case exact-context recovery intentionally does not reuse an old approval.

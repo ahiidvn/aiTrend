@@ -1,11 +1,12 @@
-# AI Trend & Blog Intelligence v3.0.3 — Precision Completion Recovery
+# AI Trend & Blog Intelligence v3.0.4 — Mixed Integrity Completion Recovery
 
 Nghiên cứu công nghệ AI và biên tập bài tiếng Việt cho **ahi.id.vn** bằng Gemini Developer API Free Tier trên GitHub Actions. Không cần server, giao diện hay cài đặt local; không tự động xuất bản Blogger. Bài `ready` vẫn cần aHí kiểm tra trước khi đăng.
 
-## Nâng cấp từ v3.0.2
+## Nâng cấp từ v3.0.3
 
-Giải nén ZIP vào thư mục gốc repository v3.0.2, ghi đè các file được cung cấp. Gói không chứa `config/`, `state/`, `output/`, `rejected/` hoặc `reports/`. Giữ nguyên model/quota, cache, checkpoint và bài đã tạo.
+Giải nén ZIP vào thư mục gốc repository v3.0.3, ghi đè các file được cung cấp. Gói không chứa `config/`, `state/`, `output/`, `rejected/` hoặc `reports/`. Giữ nguyên model/quota, cache, checkpoint và bài đã tạo.
 
+- v3.0.4: khôi phục kết hợp bản ghi luận điểm, chiều sâu và câu trả lời; chọn mã đoạn trích ngay từ lượt kiểm duyệt đầu khi đủ ngân sách input. Lưu audit theo ngữ cảnh, không hạ chuẩn chất lượng. Chi tiết: [INTEGRITY-COMPLETION-v3.0.4.md](docs/INTEGRITY-COMPLETION-v3.0.4.md).
 - v3.0.3: kiểm tra bằng mã đoạn trích nguyên văn cho bản ghi integrity, sửa riêng trích dẫn lỗi, bổ sung văn xuôi còn thiếu mà không viết lại đoạn đã đạt. Hỗ trợ robots.txt chuyển hướng và gzip có giới hạn. Chi tiết: [PRECISION-COMPLETION-v3.0.3.md](docs/PRECISION-COMPLETION-v3.0.3.md).
 - RSS/Atom ahi.id.vn được đồng bộ trước chọn chủ đề. Cache riêng `state/published-posts.json`; đối chiếu tiêu đề, slug, link nguồn và độ trùng văn xuôi. Không tốn Gemini request cho kiểm tra này. Nếu feed lỗi, dùng cache/sitemap và cảnh báo độ phủ.
 - `max_articles=1` là mục tiêu một bài ready; với deep/adaptive mặc định thử đến ba ứng viên nếu ứng viên đầu chưa đạt. Sửa riêng workflow khi lỗi integrity thực sự chỉ thuộc bước đó. Không giảm gate hay thử lại verdict tiêu cực để lấy pass.
