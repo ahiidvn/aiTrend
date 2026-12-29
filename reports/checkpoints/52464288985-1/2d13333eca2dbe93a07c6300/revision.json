@@ -1,0 +1,172 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "revision",
+  "topic": {
+    "product": "harry0703/moneyprinterturbo",
+    "event": "GitHub - harry0703/MoneyPrinterTurbo: 利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow.",
+    "feature": "GitHub - harry0703/MoneyPrinterTurbo: 利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - harry0703/MoneyPrinterTurbo: 利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow.",
+    "category": "prompts",
+    "content_type": "Prompt Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - harry0703/MoneyPrinterTurbo: 利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub AI workflow projects"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "7e16bffae8ad9bdb"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 13,
+      "utility": 19,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "2.4",
+  "sources": [
+    {
+      "id": "7e16bffae8ad9bdb",
+      "url": "https://github.com/harry0703/MoneyPrinterTurbo",
+      "title": "GitHub - harry0703/MoneyPrinterTurbo: 利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow.",
+      "source": "GitHub AI workflow projects",
+      "source_id": "github_workflows",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2024-03-11T02:57:34+00:00",
+      "updated": "2026-12-29T03:12:31+00:00",
+      "accessed": "2026-12-29T06:26:47.145413+00:00",
+      "author": "",
+      "signal": 151190,
+      "publisher": "github:harry0703",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/harry0703/MoneyPrinterTurbo"
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "title": "Hướng dẫn cài đặt và cấu hình MoneyPrinterTurbo để tạo video ngắn tự động",
+    "seo_title": "Hướng dẫn cài đặt và sử dụng MoneyPrinterTurbo tạo video AI",
+    "description": "Tìm hiểu cách cài đặt, cấu hình API và vận hành dự án mã nguồn mở MoneyPrinterTurbo để tự động hóa quy trình tạo video ngắn từ từ khóa.",
+    "slug": "huong-dan-cai-dat-moneyprinterturbo",
+    "category": "prompts",
+    "tags": [
+      "MoneyPrinterTurbo",
+      "AI Video",
+      "Workflow",
+      "GitHub"
+    ],
+    "summary": "Bài viết hướng dẫn chi tiết cách thiết lập môi trường, cấu hình dịch vụ API và khởi chạy giao diện WebUI của MoneyPrinterTurbo để tự động tạo kịch bản, ghép tư liệu và sản xuất video ngắn.",
+    "introduction": "MoneyPrinterTurbo là một công cụ mã nguồn mở giúp điều phối các mô hình AI và tự động hóa toàn bộ quy trình tạo video ngắn từ một chủ đề hoặc từ khóa đầu vào. Thay vì xử lý thủ công từng bước từ viết kịch bản, tìm kiếm hình ảnh, ghép phụ đề đến lồng nhạc, công cụ này kết hợp các dịch vụ bên ngoài để hoàn thiện tác phẩm. Bài viết này sẽ làm rõ cách thức triển khai hệ thống, các bước cấu hình môi trường thực tế và những giới hạn kỹ thuật cần lưu ý khi vận hành.",
+    "introduction_claims": [
+      {
+        "claim": "MoneyPrinterTurbo tự động hóa quy trình tạo video ngắn từ chủ đề hoặc từ khóa đầu vào đến khâu ghép kịch bản và tư liệu.",
+        "source_id": "7e16bffae8ad9bdb",
+        "excerpt": "只需提供视频 主题 或 关键词 ，即可自动生成视频脚本"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Tổng quan kiến trúc và cơ chế hoạt động",
+        "markdown": "MoneyPrinterTurbo hoạt động như một bộ điều phối luồng làm việc thay vì là một mô hình AI độc lập. Hệ thống tiếp nhận từ khóa hoặc chủ đề do người dùng cung cấp, sau đó gọi các API bên ngoài để soạn kịch bản, phân tích từ khóa tìm kiếm tư liệu, đồng thời phối hợp với các dịch vụ tạo hình ảnh, giọng đọc và âm nhạc để tổng hợp thành video ngắn hoàn chỉnh.",
+        "claims": [
+          {
+            "claim": "Hệ thống tự động sinh kịch bản và phân tích từ khóa dựa trên chủ đề đầu vào.",
+            "source_id": "7e16bffae8ad9bdb",
+            "excerpt": "只需提供视频 主题 或 关键词 ，即可自动生成视频脚本"
+          }
+        ]
+      },
+      {
+        "heading": "Yêu cầu môi trường và phương thức triển khai",
+        "markdown": "Người dùng có thể cài đặt công cụ thông qua gói Python hoặc sử dụng các công cụ quản lý môi trường truyền thống. Dự án hỗ trợ phiên bản Python từ 3.11 trở lên. Sau khi tải mã nguồn và thiết lập môi trường ảo, quá trình cài đặt sẽ chuẩn bị sẵn các thành phần phụ thuộc cho bước tiếp theo.",
+        "claims": [
+          {
+            "claim": "Dự án hỗ trợ cấu hình môi trường với Python 3.11 hoặc phiên bản cao hơn.",
+            "source_id": "7e16bffae8ad9bdb",
+            "excerpt": "项目支持 Python 3.11 或更高版本"
+          }
+        ]
+      },
+      {
+        "heading": "Cấu hình API Key và dịch vụ bên thứ ba",
+        "markdown": "Do công cụ tích hợp các dịch vụ trực tuyến để xử lý văn bản, hình ảnh và âm thanh, việc khai báo khóa xác thực là bắt buộc trước khi vận hành. Người dùng cần truy cập phần thiết lập cơ bản trên giao diện WebUI để điền API Key tương ứng với nhà cung cấp dịch vụ mô hình ngôn ngữ hoặc kho tư liệu muốn sử dụng.",
+        "claims": [
+          {
+            "claim": "Cần thiết lập API Key trong cài đặt cơ bản của WebUI trước khi sử dụng các dịch vụ trực tuyến.",
+            "source_id": "7e16bffae8ad9bdb",
+            "excerpt": "使用在线模型、素材或语音服务前，请在 WebUI 基础设置中填写相应的 API Key"
+          }
+        ]
+      },
+      {
+        "heading": "Khởi chạy WebUI và quản lý tác vụ",
+        "markdown": "Giao diện quản trị WebUI hỗ trợ mở trực tiếp trên trình duyệt web thông qua các tập lệnh khởi động đi kèm trong mã nguồn. Người dùng có thể tùy chỉnh cổng kết nối hoặc chạy ở chế độ nền nếu thao tác trên máy chủ từ xa, đồng thời theo dõi cấu trúc lưu trữ dữ liệu cục bộ của ứng dụng.",
+        "claims": [
+          {
+            "claim": "Hệ thống hỗ trợ khởi chạy giao diện WebUI tự động mở trình duyệt hoặc cấu hình qua tham số dòng lệnh.",
+            "source_id": "7e16bffae8ad9bdb",
+            "excerpt": "pip install mpt mpt webui WebUI 会自动打开浏览器"
+          }
+        ]
+      }
+    ],
+    "conclusion": "MoneyPrinterTurbo cung cấp một giải pháp tự động hóa hữu ích cho việc sản xuất video ngắn bằng cách kết hợp linh hoạt các API mô hình AI bên ngoài. Việc nắm rõ yêu cầu cài đặt, cấu hình khóa xác thực và các giới hạn vận hành sẽ giúp người dùng khai thác công cụ hiệu quả.",
+    "conclusion_claims": [
+      {
+        "claim": "Công cụ kết hợp các dịch vụ API bên ngoài để tự động hóa toàn bộ quy trình sản xuất video ngắn.",
+        "source_id": "7e16bffae8ad9bdb",
+        "excerpt": "一站式 AI 短视频生成工具"
+      }
+    ],
+    "limitations": [
+      "Bài viết dựa trên phân tích tài liệu mã nguồn chính thức từ dự án, chưa thực hiện kiểm thử độc lập trên mọi môi trường phần cứng.",
+      "Chi phí vận hành và tính sẵn sàng của các mô hình AI phụ thuộc hoàn toàn vào chính sách của từng nhà cung cấp API bên thứ ba."
+    ],
+    "editorial_notes": [
+      "Cần kiểm tra kỹ lưỡng các tham số dòng lệnh và phiên bản Python phụ thuộc khi cập nhật phiên bản mã nguồn mới.",
+      "Đảm bảo người đọc hiểu rõ công cụ này chỉ đóng vai trò điều phối, không bao gồm sẵn các gói API thương mại bên ngoài."
+    ],
+    "workflow_steps": [
+      {
+        "title": "Chuẩn bị môi trường và mã nguồn",
+        "input": "Python 3.11+ đã cài đặt trên hệ thống",
+        "prompt": "git clone https://github.com/harry0703/MoneyPrinterTurbo.git && cd MoneyPrinterTurbo && uv sync --frozen",
+        "expected_output": "Môi trường ảo được thiết lập và các tệp cấu hình ban đầu sẵn sàng",
+        "validation": "Kiểm tra sự tồn tại của tệp cấu hình mặc định trong thư mục dự án",
+        "handoff": "Chuyển sang bước cấu hình API Key và khởi chạy dịch vụ"
+      },
+      {
+        "title": "Cấu hình API Key trên WebUI",
+        "input": "Thông tin khóa API từ các nhà cung cấp dịch vụ mô hình ngôn ngữ hoặc sinh ảnh",
+        "prompt": "Truy cập phần thiết lập cơ bản trên giao diện WebUI sau khi khởi động",
+        "expected_output": "Hệ thống ghi nhận và lưu trữ khóa xác thực hợp lệ vào tệp cấu hình cục bộ",
+        "validation": "Giao diện hiển thị trạng thái đã kết nối thành công với các dịch vụ ngoài",
+        "handoff": "Chuyển sang bước nhập từ khóa và tạo video mẫu"
+      },
+      {
+        "title": "Tạo video ngắn từ từ khóa",
+        "input": "[INPUT: Chủ đề hoặc từ khóa nội dung cần sản xuất video]",
+        "prompt": "Nhập từ khóa vào ô tương ứng trên WebUI, kiểm tra kịch bản tự sinh và kích hoạt tiến trình tổng hợp",
+        "expected_output": "Tệp video ngắn hoàn chỉnh kèm phụ đề và nhạc nền được xuất ra thư mục cục bộ",
+        "validation": "Kiểm tra sự hiện diện của tệp video thành phẩm tại đường dẫn dữ liệu hệ thống",
+        "handoff": "Hoàn thành quy trình tạo video tự động"
+      }
+    ]
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "research_repair",
+  "topic": {
+    "product": "microsoft/generative-ai-for-beginners",
+    "event": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+    "feature": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+    "category": "prompts",
+    "content_type": "Prompt Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub prompt engineering projects"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "0a41148a11d40ce6"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 13,
+      "utility": 19,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "2.4",
+  "sources": [
+    {
+      "id": "0a41148a11d40ce6",
+      "url": "https://github.com/microsoft/generative-ai-for-beginners",
+      "title": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+      "source": "GitHub prompt engineering projects",
+      "source_id": "github_prompts",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2023-06-19T16:28:59+00:00",
+      "updated": "2026-12-29T03:14:36+00:00",
+      "accessed": "2026-12-29T06:26:40.428345+00:00",
+      "author": "",
+      "signal": 126180,
+      "publisher": "github:microsoft",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/microsoft/generative-ai-for-beginners"
+    }
+  ],
+  "validation_errors": [
+    "Research evidence excerpt is not grounded"
+  ],
+  "data": {
+    "audience": "Người mới bắt đầu tìm hiểu về Generative AI có kiến thức cơ bản về lập trình Python hoặc TypeScript.",
+    "reader_problem": "Người học cảm thấy choáng ngợp trước kho tài nguyên AI và cần một lộ trình thực hành bài bản, có cấu trúc để xây dựng ứng dụng thay vì chỉ đọc lý thuyết.",
+    "distinct_angle": "Phân tích cấu trúc bài học 21 ngày như một khung quy trình thực hành (Learn-Build), tập trung vào cách quản lý tài nguyên cục bộ và áp dụng code mẫu có sẵn.",
+    "findings": [
+      {
+        "statement": "Lộ trình bao gồm 21 bài học được phân loại thành nhóm lý thuyết (Learn) và nhóm xây dựng ứng dụng thực tế (Build).",
+        "evidence_ids": [
+          "0a41148a11d40ce6"
+        ],
+        "excerpt": "Lessons are labeled either \"Learn\" lessons explaining a Generative AI concept or \"Build\" lessons",
+        "excerpt_source_id": "0a41148a11d40ce6",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Repository hỗ trợ đa ngôn ngữ bao gồm cả tiếng Việt để người học tiếp cận thuận tiện hơn.",
+        "evidence_ids": [
+          "0a41148a11d40ce6"
+        ],
+        "excerpt": "Vietnamese",
+        "excerpt_source_id": "0a41148a11d40ce6",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Người học được khuyến nghị sử dụng kỹ thuật sparse checkout để giảm dung lượng tải xuống khi sao chép repository về máy.",
+        "evidence_ids": [
+          "0a41148a11d40ce6"
+        ],
+        "excerpt": "To clone without translations, use sparse checkout",
+        "excerpt_source_id": "0a41148a11d40ce6",
+        "certainty": "verified"
+      }
+    ],
+    "uncertainties": [
+      "Sự thay đổi về yêu cầu API hoặc cấu trúc dependency trong các bài học theo thời gian.",
+      "Khả năng tương thích của mã nguồn với các môi trường phát triển tùy chỉnh không được đề cập trong hướng dẫn."
+    ],
+    "outline": [
+      "Cấu trúc khóa học 21 bài và cách lựa chọn lộ trình cá nhân.",
+      "Thiết lập môi trường: Kỹ thuật sparse checkout để tối ưu hóa tài nguyên.",
+      "Phân tích luồng thực hành: Kết nối lý thuyết (Learn) với triển khai (Build).",
+      "Phương pháp tự học và kiểm tra kết quả qua ví dụ có sẵn."
+    ],
+    "practical_examples": [
+      "Thực hiện clone repository bằng lệnh sparse checkout để tránh tải xuống các tệp ngôn ngữ không cần thiết.",
+      "Theo dõi tệp hướng dẫn local trong từng bài học thay vì chỉ dựa vào cấu hình gốc của repository."
+    ],
+    "editorial_risks": [
+      "Thông tin có thể lỗi thời khi các model hoặc framework cập nhật bản mới.",
+      "Người học có thể gặp rào cản về chi phí nếu sử dụng các dịch vụ cloud thương mại được nhắc đến trong các bài học."
+    ],
+    "source_assessment": "Tài liệu từ repository chính thức của Microsoft, đóng vai trò là nguồn tài liệu nền tảng cho khóa học.",
+    "workflow_goal": "Giúp người học thiết lập môi trường phát triển, tối ưu hóa việc tải tài nguyên và hoàn thành các bài thực hành xây dựng ứng dụng.",
+    "workflow_plan": [
+      "Bước 1: Tải repository về máy bằng kỹ thuật sparse checkout để có cấu trúc tệp gọn nhẹ nhất.",
+      "Bước 2: Xác định bài học mục tiêu và đọc tài liệu 'Study Guide' để hiểu lộ trình học.",
+      "Bước 3: Thực hiện theo hướng dẫn dependency và môi trường cục bộ của từng bài học cụ thể.",
+      "Bước 4: Chạy code mẫu trong bài Build và đối chiếu với output dự kiến để xác nhận kết quả."
+    ],
+    "trend_assessment": "Chủ đề học Generative AI qua các dự án mã nguồn mở vẫn duy trì tính evergreen với sự tương tác cao từ cộng đồng.",
+    "reader_outcome": "Người học có thể bắt đầu lộ trình đào tạo một cách có hệ thống, biết cách tối ưu hóa không gian lưu trữ và hoàn thành các bài tập lập trình cơ bản.",
+    "must_answer": [
+      "Khóa học 21 bài của Microsoft cung cấp những gì và làm sao để chọn bài phù hợp?",
+      "Làm cách nào để tải tài liệu bài học về máy một cách nhanh nhất?"
+    ],
+    "practical_scenario": "Người dùng muốn học về xây dựng ứng dụng AI với Python, áp dụng lệnh git sparse checkout và thực hiện bài tập theo hướng dẫn tại thư mục lesson.",
+    "verification_plan": "Độc giả kiểm tra kết quả bằng cách so sánh code thực thi trong terminal với kết quả dự kiến (expected output) trong tài liệu bài học.",
+    "excluded_claims": [
+      "Không khẳng định khóa học đảm bảo kỹ năng xây dựng ứng dụng thương mại hoàn chỉnh.",
+      "Không giả định đây là phương pháp học duy nhất hoặc nhanh nhất cho mọi người dùng."
+    ],
+    "seo_primary_keyword": "hướng dẫn học Generative AI cho người mới bắt đầu",
+    "seo_secondary_keywords": [
+      "lộ trình học Generative AI",
+      "GitHub Microsoft AI course",
+      "tài liệu học AI với Python"
+    ],
+    "seo_search_intent": "Tutorial"
+  }
+}

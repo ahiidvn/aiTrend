@@ -1,0 +1,214 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft",
+  "topic": {
+    "product": "Cursor Changelog",
+    "event": "Voice Chat with Agents · Cursor",
+    "feature": "Voice Chat with Agents · Cursor",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Voice Chat with Agents · Cursor",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Voice Chat with Agents · Cursor",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Cursor Changelog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "c4d4ae025fb20115",
+      "1b992a1e33483678",
+      "4ed38cca6d136197"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 13,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "2.4",
+  "sources": [
+    {
+      "id": "c4d4ae025fb20115",
+      "url": "https://cursor.com/changelog/voice-chat",
+      "title": "Voice Chat with Agents · Cursor",
+      "source": "Cursor Changelog",
+      "source_id": "cursor",
+      "category": "coding",
+      "official": true,
+      "reliability": 95,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-29T06:26:52.583685+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "cursor.com",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": ""
+    },
+    {
+      "id": "1b992a1e33483678",
+      "url": "https://github.com/activepieces/activepieces",
+      "title": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+      "source": "GitHub AI workflow projects",
+      "source_id": "github_workflows",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2022-12-03T02:52:46+00:00",
+      "updated": "2026-12-29T03:03:03+00:00",
+      "accessed": "2026-12-29T06:27:00.436836+00:00",
+      "author": "",
+      "signal": 26363,
+      "publisher": "github:activepieces",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/activepieces/activepieces"
+    },
+    {
+      "id": "4ed38cca6d136197",
+      "url": "https://cursor.com/changelog/multiplayer-slack",
+      "title": "Multiplayer Agents Everywhere you Work · Cursor",
+      "source": "Cursor Changelog",
+      "source_id": "cursor",
+      "category": "coding",
+      "official": true,
+      "reliability": 95,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-29T06:26:43.500130+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "cursor.com",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": ""
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "title": "Voice Chat với các Agent trong Cursor: Tối ưu tương tác thời gian thực",
+    "seo_title": "Voice Chat với các Agent trong Cursor: Hướng dẫn và lưu ý",
+    "description": "Tìm hiểu cách sử dụng tính năng Voice Chat với Agent trong Cursor để duy trì luồng công việc lập trình mà không cần gõ phím hay rời mắt khỏi code.",
+    "slug": "voice-chat-cursor-agent-guide",
+    "category": "coding",
+    "tags": [
+      "Cursor",
+      "AI",
+      "Voice Chat",
+      "Lập trình"
+    ],
+    "summary": "Voice Chat trong Cursor cho phép lập trình viên giao tiếp hai chiều với các Agent thông qua giọng nói, giúp tiết kiệm thời gian và duy trì sự tập trung khi làm việc với AI.",
+    "introduction": "Trong quá trình lập trình cùng AI, việc liên tục chuyển đổi giữa gõ lệnh và đọc phản hồi văn bản thường làm gián đoạn luồng tư duy. Tính năng Voice Chat với các Agent trong Cursor ra đời nhằm giải quyết vấn đề này bằng cách thiết lập một kênh hội thoại giọng nói hai chiều trực tiếp, cho phép bạn trao đổi công việc ngay cả khi Agent đang thực thi tác vụ.",
+    "introduction_claims": [
+      {
+        "claim": "Voice Chat là cuộc hội thoại hai chiều cho phép Agent phản hồi bằng giọng nói.",
+        "source_id": "c4d4ae025fb20115",
+        "excerpt": "Voice chat is a two-way conversation where the agent answers out loud."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Cơ chế hội thoại hai chiều",
+        "markdown": "Khác với các công cụ chuyển đổi giọng nói thành văn bản thông thường, Voice Chat trong Cursor hoạt động như một cuộc hội thoại thực thụ. Khi bắt đầu cuộc gọi thông qua nút waveform trong Agents Window, bạn có thể mô tả yêu cầu hoặc đặt câu hỏi về tiến độ công việc. Agent không chỉ lắng nghe mà còn có khả năng tự đưa ra các cập nhật ngắn gọn về tiến độ công việc ngay trong khi nó đang thực thi mã.",
+        "claims": [
+          {
+            "claim": "Người dùng có thể giữ hội thoại trong khi Agent đang chạy tác vụ lập trình.",
+            "source_id": "c4d4ae025fb20115",
+            "excerpt": "While that agent runs, you can keep the conversation going."
+          }
+        ]
+      },
+      {
+        "heading": "Phân biệt Voice Chat và Dictation",
+        "markdown": "Cần phân biệt rõ giữa Voice Chat và tính năng Dictation (trước đây gọi là Voice Mode). Dictation chỉ tập trung vào việc chuyển đổi lời nói thành văn bản trong khung chat, trong khi Voice Chat là một quy trình tương tác đầy đủ với khả năng nghe, hiểu và phản hồi bằng lời nói từ phía Agent. Cả hai tính năng này có thể được sử dụng cho các mục đích khác nhau tùy thuộc vào việc bạn cần soạn thảo câu lệnh hay cần một phản hồi nhanh chóng từ AI.",
+        "claims": [
+          {
+            "claim": "Voice Chat khác biệt với Dictation vì tính năng này hỗ trợ hội thoại hai chiều và phản hồi bằng giọng nói.",
+            "source_id": "c4d4ae025fb20115",
+            "excerpt": "Voice chat is a two-way conversation where the agent answers out loud."
+          }
+        ]
+      },
+      {
+        "heading": "Thiết lập bảo mật với Privacy Mode",
+        "markdown": "Khi sử dụng tính năng này trong các dự án nhạy cảm, bạn có thể kích hoạt Privacy Mode. Chế độ này được thiết kế để đảm bảo không lưu trữ dữ liệu (zero data retention) trong suốt quá trình tương tác giọng nói, giúp bảo vệ thông tin dự án của bạn.",
+        "claims": [
+          {
+            "claim": "Privacy Mode hỗ trợ Voice Chat hoạt động với chính sách không lưu trữ dữ liệu.",
+            "source_id": "c4d4ae025fb20115",
+            "excerpt": "With Privacy Mode on, voice chat runs with zero data retention."
+          }
+        ]
+      },
+      {
+        "heading": "Mở rộng khả năng của Agent với hệ sinh thái MCP",
+        "markdown": "Bạn có thể tận dụng hệ sinh thái Model Context Protocol (MCP) để cung cấp cho các Agent trong Cursor quyền truy cập vào các công cụ bổ trợ. Với hơn 280 MCP server hiện có, lập trình viên có thể tích hợp thêm các dịch vụ tự động hóa giúp Agent làm việc hiệu quả hơn và thực hiện nhiều tác vụ chuyên sâu hơn ngay trong môi trường Cursor.",
+        "claims": [
+          {
+            "claim": "Hệ sinh thái MCP cho phép tích hợp các công cụ hỗ trợ vào Cursor để tăng cường năng lực cho Agent.",
+            "source_id": "1b992a1e33483678",
+            "excerpt": "All our pieces (280+) are available as MCP that you can use with LLMs on Claude Desktop, Cursor or Windsurf."
+          }
+        ]
+      }
+    ],
+    "conclusion": "Voice Chat là công cụ hữu ích giúp tối ưu hóa sự tập trung và giảm bớt thao tác bàn phím cho lập trình viên. Để bắt đầu, bạn hãy cập nhật Cursor lên phiên bản mới nhất và thử nghiệm trong các tác vụ đơn giản trước khi áp dụng vào quy trình công việc phức tạp.",
+    "conclusion_claims": [
+      {
+        "claim": "Cập nhật Cursor là yêu cầu để trải nghiệm tính năng Voice Chat.",
+        "source_id": "c4d4ae025fb20115",
+        "excerpt": "Update Cursor to try voice chat."
+      }
+    ],
+    "limitations": [
+      "Khả năng xử lý chính xác của giọng nói với thuật ngữ lập trình phức tạp bằng tiếng Việt chưa được đối chiếu độc lập.",
+      "Độ ổn định của kết nối thời gian thực có thể thay đổi tùy thuộc vào điều kiện mạng.",
+      "Các thông tin hướng dẫn dựa trên tài liệu từ Cursor và các dự án liên quan; người dùng nên tự kiểm tra mức độ phù hợp với nhu cầu thực tế."
+    ],
+    "editorial_notes": [
+      "Bài viết tập trung phân tích tính năng dựa trên tài liệu chính thức từ Cursor và thông tin về MCP từ các dự án nguồn mở liên quan.",
+      "Không thực hiện kiểm thử thực tế trên mọi thiết bị, cần lưu ý người dùng kiểm tra cấu hình thiết bị trước khi sử dụng.",
+      "Cần tách biệt giữa các tính năng Cloud Agents phục vụ đa người dùng (multiplayer) và các tính năng hỗ trợ cá nhân như Voice Chat để tránh gây nhầm lẫn về phạm vi áp dụng."
+    ],
+    "workflow_steps": [
+      {
+        "title": "Kích hoạt phiên Voice Chat",
+        "input": "Agent trong trạng thái nhàn rỗi (idle), khung chat trống.",
+        "prompt": "Nhấp vào biểu tượng waveform trong Agents Window tại vị trí thông thường của nút Send.",
+        "expected_output": "Thiết lập kết nối âm thanh và trạng thái sẵn sàng để nghe yêu cầu từ người dùng.",
+        "validation": "Người dùng nhìn thấy giao diện Voice Chat thay vì khung soạn thảo văn bản bình thường.",
+        "handoff": "Tiến hành mô tả yêu cầu hoặc câu hỏi cho Agent."
+      },
+      {
+        "title": "Tương tác giọng nói thời gian thực",
+        "input": "Agent đang thực thi tác vụ lập trình (ví dụ: refactoring code).",
+        "prompt": "Sử dụng giọng nói để đặt câu hỏi: 'Bạn đang xử lý đến đâu?' hoặc 'Tóm tắt các thay đổi trong file vừa sửa'.",
+        "expected_output": "Agent phản hồi bằng giọng nói cung cấp các tiến độ ngắn gọn.",
+        "validation": "Agent phản hồi mà không cần dừng tác vụ đang chạy.",
+        "handoff": "Đưa ra chỉ dẫn hoặc yêu cầu bổ sung nếu cần."
+      },
+      {
+        "title": "Nghiệm thu tiến độ",
+        "input": "Agent thông báo đã hoàn thành tác vụ qua phản hồi giọng nói.",
+        "prompt": "Kiểm tra lại mã nguồn (diff view) để xác nhận các thay đổi so với phản hồi từ Agent.",
+        "expected_output": "Kết quả mã nguồn thực tế khớp với xác nhận từ Agent.",
+        "validation": "Nội dung code được thay đổi đúng logic đã trao đổi qua giọng nói.",
+        "handoff": "Kết thúc phiên voice hoặc tiếp tục lệnh mới."
+      }
+    ]
+  }
+}
