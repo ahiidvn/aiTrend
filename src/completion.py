@@ -330,7 +330,7 @@ def deepen_if_needed(root,s,t,a,ev,brief,ai,history,label,prompt,bounded_data,ch
     return candidate,1
 
 
-def repair_workflow_step(root,s,t,a,ev,brief,ai,history,label,index,prompt,bounded_data,checkpoint,plan=None,attempt=1,runtime_failure=None):
+def repair_workflow_step(root,s,t,a,ev,brief,ai,history,label,index,prompt,bounded_data,checkpoint,plan=None,attempt=1,runtime_failure=None,integrity_feedback=None):
     """Generate just one complete step; a 503 never loses earlier sections/steps."""
     from .depth import measure, FIELDS, adaptive
     from .workflow_format import StructuredStep, MARKER
@@ -345,6 +345,8 @@ def repair_workflow_step(root,s,t,a,ev,brief,ai,history,label,index,prompt,bound
     ai.stage=f'deepen_step_{label}_{index}_{attempt}'
     p=prompt(root,'workflow_step' if adaptive(s) else 'legacy_workflow_step')
     response_schema=WorkflowStep if adaptive(s) else StructuredStep
+    if integrity_feedback:
+        p+='\nFix the concrete negative integrity assessment in integrity_feedback. Supply a changed, usable step with observable validation and a correct handoff. Do not invent UI access, runtime state or product capability.'
     context=_compact_context(t,brief,plan)
     data=bounded_data(ev,{**context,'article_title':a.title,'section_headings':[x.heading for x in a.sections],
         'target_step_index':index,'step_to_replace':old.model_dump() if old else None,
@@ -355,6 +357,7 @@ def repair_workflow_step(root,s,t,a,ev,brief,ai,history,label,index,prompt,bound
         'target_ai_prompt_words':c['target_ai_prompt_words'],'prompt_fields':c['prompt_fields'],'minimum_context_words':{} if adaptive(s) else {'input':12,'expected_output':14,'validation':16,'handoff':8},
         'prompt_format_policy':c.get('prompt_format_policy','legacy_fixed'),
         **({'runtime_failure':runtime_failure} if runtime_failure else {}),
+        **({'integrity_feedback':integrity_feedback} if integrity_feedback else {}),
         'repository_command_missing':'Repository installation title lacks a concrete executable command' in before['errors'],
         'source_policy':source_policy(t,ev,s),'attempt':attempt,
         'previous_attempt':next((x for x in reversed(ai.report.get('workflow_completion_attempts',[])) if x['topic_id']==topic_key(t) and x['index']==index and not x['accepted']),None)},p,s,response_schema)
@@ -373,7 +376,7 @@ def repair_workflow_step(root,s,t,a,ev,brief,ai,history,label,index,prompt,bound
     else: candidate.workflow_steps[index-1]=step
     candidate,changes=normalize_article(candidate,ev,canonicalize=s.prompt_format_policy!='adaptive')
     after=measure(candidate,t,s); new_errors=local_errors(candidate,t,ev,history,s,brief)
-    accepted=bool(valid and (after['deficit']<before['deficit'] or (runtime_failure and old and step.kind==old.kind and step.prompt!=old.prompt and after['deficit']<=before['deficit'])) and not ({error_family(v) for v in new_errors}-{error_family(v) for v in original_errors}))
+    accepted=bool(valid and (after['deficit']<before['deficit'] or (old and step.kind==old.kind and ((runtime_failure and step.prompt!=old.prompt) or (integrity_feedback and step!=old)) and after['deficit']<=before['deficit'])) and not ({error_family(v) for v in new_errors}-{error_family(v) for v in original_errors}))
     ai.report.setdefault('workflow_completion_attempts',[]).append({'topic_id':topic_key(t),'stage':ai.stage,'index':index,'accepted':accepted,'old_kind':old.kind if old else None,'new_kind':step.kind,'before_deficit':before['deficit'],'after_deficit':after['deficit'],'remaining_errors':sorted(new_errors),'patch_valid':valid,'step_measurement':after['workflow_steps'][index-1]})
     checkpoint(root,ai.run_id,t,ev,ai.stage,step,ai.report,sorted(new_errors))
     if not accepted:

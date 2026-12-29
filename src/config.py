@@ -68,6 +68,13 @@ class Settings(BaseModel):
     prompt_format_policy: Literal['adaptive','legacy_fixed'] = 'adaptive'
     prompt_runtime_tests: bool = True
     fresh_discovery: bool = True
+    published_dedup_enabled: bool = True
+    published_require_complete_index: bool = False
+    published_feed_max_pages: int = Field(default=30, ge=1, le=100)
+    published_page_fetch_limit: int = Field(default=15, ge=0, le=100)
+    published_sync_seconds: int = Field(default=120, ge=10, le=600)
+    # Candidate attempts, not Gemini request limits. Legacy tests retain one active candidate.
+    completion_candidate_attempts: int = Field(default=3, ge=1, le=10)
     transient_recovery_rounds: int = Field(default=2, ge=0, le=4)
     transient_wait_seconds: int = Field(default=150, ge=1, le=300)
 

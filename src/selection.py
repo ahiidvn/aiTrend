@@ -103,6 +103,13 @@ def select_candidates(ev,state,s,cats,scoring,args,report):
         d=duplicate(t,state.data['history'])
         if not d and any(anchor.url in h.get('urls',[]) and slug(t.event)==h.get('event_id') for h in state.data['history']): d='source event already covered'
         if d: row.update(status='duplicate',reason=d); report['duplicate_topics']+=1; continue
+        from .published import check
+        published=check(t,getattr(state,'published_posts',[]),report,'selection',anchor.url)
+        if published:
+            row.update(status='duplicate',reason='already published on target blog',published_match=published)
+            report['duplicate_topics']+=1
+            report['published_duplicates_skipped']=report.get('published_duplicates_skipped',0)+1
+            continue
         related_pool=[e for e in ev if related(anchor,e)]
         # Keep anchor first; related sources are independently screened. No unrelated source padding.
         evidence=diverse_evidence(t,seed,[] if resumed and len(seed)==len(t.evidence_ids) else related_pool,s,prevalidated=True)

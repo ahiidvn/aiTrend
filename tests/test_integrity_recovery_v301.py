@@ -122,7 +122,7 @@ def test_existing_negative_not_reaudited_for_pass(case):
 
 @pytest.mark.parametrize('successful',[True,False])
 def test_full_pipeline_audit_only_recovery(root,config,deep_article,brief,evidence,second_evidence,review,monkeypatch,successful):
-    settings=root/'config/settings.yaml'; d=yaml.safe_load(settings.read_text()); d.update(editorial_depth_profile='deep',prompt_format_policy='adaptive',prompt_runtime_tests=True,fresh_discovery=True); settings.write_text(yaml.safe_dump(d))
+    settings=root/'config/settings.yaml'; d=yaml.safe_load(settings.read_text()); d.update(editorial_depth_profile='deep',prompt_format_policy='adaptive',prompt_runtime_tests=True,fresh_discovery=True,completion_candidate_attempts=1); settings.write_text(yaml.safe_dump(d))
     ev=[evidence,second_evidence]; configure(monkeypatch,ev)
     class Fetch:
         def get(self,url): return url,b'<rss><channel></channel></rss>',{}

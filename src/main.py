@@ -17,10 +17,11 @@ from .source_context import build_evidence_context
 from .completion import writing_contract, expand_if_needed, recover_revision, deficit, narrative_targets, workflow_targets, repair_workflow_step, _record_progress, local_errors, error_family, deepen_if_needed
 from .integrity import prepare_plan, final_integrity, overlap_report
 from .depth import enabled as deep_enabled, measure as measure_depth
+from .published import sync as sync_published, check as check_published
 
 STATUSES={'SUCCESS','PARTIAL_SUCCESS','NO_QUALIFIED_TOPICS','RATE_LIMITED','QUOTA_EXHAUSTED','CONFIG_ERROR','FAILED','DRY_RUN','DISCOVERY_ONLY','DEFERRED','QUALITY_REJECTED'}
 def report_base(run,mode):
-    return dict(run_id=run,mode=mode,started_at=stamp(),status='FAILED',sources_checked=0,sources_successful=0,sources_failed=0,discovered_topics=0,duplicate_topics=0,selected_topics=0,rejected_topics=0,generated_articles=0,quality_gate_results=[],research_reports=[],topic_decisions=[],stage_progress=[],models_used=[],model_attempts=[],model_skips=[],api_requests=0,token_usage=0,cache_hits=0,warnings=[],errors=[],output_paths=[],ready_output_paths=[],rejected_output_paths=[],checkpoint_paths=[],citation_normalizations=[],completion_attempts=[],depth_completion_attempts=[],workflow_completion_attempts=[],editorial_progress={},resumed_checkpoints=[],reused_workflow_patches=[],completion_queue=[],preflight_deferrals=[],prewrite_integrity=[],integrity_reviews=[],editorial_version=EDITORIAL_VERSION)
+    return dict(application_version='3.0.2',run_id=run,mode=mode,started_at=stamp(),status='FAILED',sources_checked=0,sources_successful=0,sources_failed=0,discovered_topics=0,duplicate_topics=0,selected_topics=0,rejected_topics=0,generated_articles=0,quality_gate_results=[],research_reports=[],topic_decisions=[],stage_progress=[],models_used=[],model_attempts=[],model_skips=[],api_requests=0,token_usage=0,cache_hits=0,warnings=[],errors=[],output_paths=[],ready_output_paths=[],rejected_output_paths=[],checkpoint_paths=[],citation_normalizations=[],completion_attempts=[],depth_completion_attempts=[],workflow_completion_attempts=[],editorial_progress={},resumed_checkpoints=[],reused_workflow_patches=[],completion_queue=[],preflight_deferrals=[],prewrite_integrity=[],integrity_reviews=[],editorial_version=EDITORIAL_VERSION)
 def prompt(root,*names):
     # Use stage-specific policy to avoid spending context on full writer manuals
     # during verification. The full article and evidence remain available.
@@ -126,6 +127,19 @@ def _revision_preserves_depth(before,after,t,s):
             and new['deficit']<=old['deficit'])
 
 
+def workflow_integrity_targets(result,errors):
+    """Only actual workflow-local judgments qualify; missing coverage alone does not."""
+    from .audit_completion import coverage_only
+    substantive=[e for e in errors if not coverage_only([e])]
+    prefixes=('Depth review found incomplete reasoning or utility: workflow_', 'Integrity block needs revision: workflow_')
+    if not substantive or any(not e.startswith(prefixes) for e in substantive): return {}
+    indices={int(e.rsplit('_',1)[-1]) for e in substantive if e.rsplit('_',1)[-1].isdigit()}
+    audit=result.get('integrity_audit',{})
+    return {i:{'errors':[e for e in substantive if e.endswith('workflow_'+str(i))],
+               'assessments':[r for g in ('block_checks','depth_checks') for r in audit.get(g,[]) if r.get('block_id')=='workflow_'+str(i)]}
+            for i in sorted(indices) if i>0}
+
+
 def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring,resumed=False,plan=None):
     # Spend completion calls on missing prose/steps before asking the reviewer.
     # A restored revision has already passed the draft/revision stages in its
@@ -212,6 +226,15 @@ def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring,resumed=False,plan=
             # Incomplete reviewer records are not defects in the manuscript.
             # Retain the article and resume its audit rather than rewriting it.
             if final.get('audit_incomplete'): break
+            targets=workflow_integrity_targets(final,errs) if s.prompt_format_policy=='adaptive' else {}
+            if targets and all(i<=len(a.workflow_steps) for i in targets):
+                old=a
+                for index,feedback in targets.items():
+                    a,_=repair_workflow_step(root,s,t,a,ev,brief,ai,history,'integrity',index,prompt,bounded_data,checkpoint,plan,attempt+1,integrity_feedback=feedback)
+                if a==old: break
+                final,errs,warns,count=evaluate(root,s,t,a,ev,brief,ai,history,scoring,f'final_review_after_workflow_integrity_{attempt+1}',plan=plan)
+                rounds.append(final)
+                continue
             if s.prompt_format_policy=='adaptive' and final.get('prompt_trials') and all(x.startswith('Prompt trial failed:') for x in errs):
                 old=a
                 for item in final['prompt_trials']:
@@ -304,6 +327,9 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                 result=ai.ask('Trả về ok=true. Không dùng công cụ.',{},Smoke,max_output=1024)
                 report['status']='SUCCESS' if result.ok else 'FAILED'; return
         fetcher=fetcher or Fetcher(s)
+        state.published_posts=sync_published(root,s,fetcher,report)
+        if s.published_require_complete_index and s.published_dedup_enabled and report['published_feed']['status']!='synced':
+            report['status']='DEFERRED'; report['warnings'].append('Complete published index required; skipped editorial generation'); return
         ev=collect(s,sources,fetcher,state,report,args.category,args.product,args.topic,force=s.fresh_discovery or args.mode=='discovery-only')
         report['discovered_topics']=len(ev); state.save()
         if not ev:
@@ -339,10 +365,21 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
             report['fresh_discovery_policy']='Refresh all configured sources and compare observed signals; finish recoverable work first unless held.'
         report['completion_candidates']=[{'topic_id':topic_key(t),'resumable':topic_key(t) in recoverable} for _,t,_ in scored]
         active=0; research_trials=0
+        candidate_limit=max(limit,s.completion_candidate_attempts) if s.prompt_format_policy=='adaptive' else limit
+        def skip_published(t,evidence,stage,article=None):
+            hit=check_published(t,state.published_posts,report,stage,evidence[0].url,article)
+            if hit:
+                report['duplicate_topics']+=1
+                report['published_duplicates_skipped']=report.get('published_duplicates_skipped',0)+1
+                report.setdefault('publication_skips',[]).append({'topic_id':topic_key(t),'stage':stage,**hit})
+                pending_remove(state,t); state.save()
+                return True
+            return False
         for score,t,evidence in scored:
-            if deep_enabled(s) and (active>=limit or research_trials>=max(3,3*limit)): break
+            if deep_enabled(s) and (active>=candidate_limit or research_trials>=max(candidate_limit,3*limit)): break
             if report['generated_articles']>=limit: break
             if duplicate(t,state.data['history']): report['duplicate_topics']+=1; pending_remove(state,t); continue
+            if skip_published(t,evidence,'before_research'): continue
             pending_add(state,t,evidence,'qualified',s)
             state.save()
             research_trials+=1
@@ -377,6 +414,7 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                         report['research_reports'].append({'topic':t.title,'status':'rejected' if brief_errors else 'verified_structure_after_repair','errors':brief_errors,**dossier_info(evidence)})
                     if brief_errors:
                         report['rejected_topics']+=1; rejected_hold(state,t,evidence); pending_remove(state,t); state.save(); continue
+                if restored and skip_published(t,evidence,'restored_draft',article): continue
                 brief,plan,plan_errors=prepare_plan(root,s,t,brief,evidence,ai,prompt,bounded_data,checkpoint)
                 if plan_errors:
                     report['research_reports'].append({'topic':t.title,'status':'prewrite_rejected','errors':plan_errors,**dossier_info(evidence)})
@@ -388,9 +426,13 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                     report.setdefault('citation_normalizations',[]).extend({'topic_id':topic_key(t),'stage':ai.stage,**f} for f in fixes)
                     checkpoint(root,run,t,evidence,'draft',article,report)
                 active+=1
+                if skip_published(t,evidence,'before_review',article): continue
                 starting_deficit=measure_depth(article,t,s)['deficit'] if deep_enabled(s) else 0
                 report['completion_queue'].append({'topic_id':topic_key(t),'title':t.title,'resumed':bool(restored),'starting_deficit':starting_deficit})
                 article,review,errors,warnings,count=repair_and_review(root,s,t,article,evidence,brief,ai,state.data['history'],scoring,resumed=bool(restored),plan=plan)
+                if skip_published(t,evidence,'before_export',article):
+                    report['completion_queue'][-1].update(status='duplicate',disposition='published_skip')
+                    continue
                 overlap=sitemap_overlap(article,sitemap)
                 if overlap:
                     warnings.append('An existing Blogger permalink has the same slug; review whether to update the existing post instead of publishing a new one')
@@ -440,6 +482,8 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                 pending_add(state,t,evidence,'resume interrupted editorial stages',s); state.save(); raise
             except AIError as exc:
                 report['warnings'].append(str(exc)); report['research_reports'].append({'topic':t.title,'status':'processing_failed','errors':[str(exc)]}); pending_add(state,t,evidence,'AI generation/review failure',s)
+        if not report['generated_articles'] and not report['quality_gate_results'] and report.get('published_duplicates_skipped',0) and not any(x.get('status') in ('processing_failed','prewrite_rejected','rejected') for x in report['research_reports']):
+            report['status']='NO_QUALIFIED_TOPICS'; return
         report['status']='SUCCESS' if report['generated_articles'] and not report['sources_failed'] and not any(x['status']=='rejected' for x in report['quality_gate_results']) else 'PARTIAL_SUCCESS' if report['generated_articles'] else 'FAILED' if any(x['status']=='processing_failed' for x in report['research_reports']) else 'DEFERRED' if deep_enabled(s) and any(x.get('disposition')=='resume' for x in report['completion_queue']) else 'QUALITY_REJECTED' if report['quality_gate_results'] or report['research_reports'] else 'FAILED'
     finally:
         state.prune(s); state.save()
@@ -448,7 +492,7 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
 
 def summary(report):
     # No untrusted text in Markdown table / GitHub commands.
-    lines=['# AI Trend & Blog Intelligence '+report.get('editorial_version',EDITORIAL_VERSION),f"Status: **{report['status']}**",'', '| Metric | Value |','|---|---:|']
+    lines=['# AI Trend & Blog Intelligence '+report.get('application_version',report.get('editorial_version',EDITORIAL_VERSION)),f"Status: **{report['status']}**",'', '| Metric | Value |','|---|---:|']
     for k in ('sources_checked','sources_successful','sources_failed','discovered_topics','duplicate_topics','selected_topics','rejected_topics','generated_articles','api_requests','token_usage','cache_hits'): lines.append(f'| {k.replace("_"," ")} | {report[k]} |')
     lines.extend(['','Model(s): '+', '.join(report['models_used']),'','## Editorial quality','| Article | Score | Status |','|---|---:|---|'])
     for i,row in enumerate(report['quality_gate_results'],1): lines.append(f"| {i} | {row['score']} | {row['status']} |")
@@ -456,6 +500,9 @@ def summary(report):
     for stage in report.get('stage_progress',[]): lines.append(f"- {stage.get('stage','unknown')}: {stage.get('status','unknown')}")
     for item in report.get('editorial_progress',{}).values():
         lines.append(f"- Candidate checkpoint: {item.get('narrative_words',0)} narrative words; remaining deficit {item.get('remaining_deficit',0)}; unreviewed until final gate passes.")
+    pub=report.get('published_feed')
+    if pub:
+        lines.extend(['','## Published Blogger index',f"Status: {pub['status']}; posts: {pub['posts_indexed']}; body-text records (may be partial): {pub['full_text_posts']}; summary-only: {pub['summary_posts']}; permalink-only: {pub['sitemap_only_posts']}",f"Published duplicates skipped: {report.get('published_duplicates_skipped',0)}",'See published_duplicate_checks and published_feed in the run JSON.'])
     budget=report.get('budget')
     if budget:
         lines.extend(['','## Gemini provider rate limits (per model)',f"Pacific day: {budget['pacific_day']}", 'No aggregate daily or per-run request cap.',f"Next Pacific midnight in configured timezone: {budget['next_reset_local']}",f"Pending topics: {report.get('pending_topics',0)}",'',budget['usage_note'],'','| Model | RPM | Input TPM | RPD | Local attempts | Local responses | Provider daily block |','|---|---:|---:|---:|---:|---:|---|'])
