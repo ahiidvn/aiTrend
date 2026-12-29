@@ -29,7 +29,7 @@ def test_fixture_ignores_populated_production_state_and_custom_settings(tmp_path
     state = State(test_root)
     assert state.quota()['requests'] == 0 and state.quota()['blocked'] is False
     assert not state.data['history'] and not state.data['pending'] and not state.data['cache']
-    assert load_config(test_root)[0].max_requests_per_day == 24
+    assert not hasattr(load_config(test_root)[0], 'max_requests_per_day')
     assert path.read_bytes() == before
 
 

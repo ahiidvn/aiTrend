@@ -9,6 +9,20 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class ConfigError(Exception): pass
 
+# Accepted in old YAML for upgrade compatibility, but NEVER enforce these
+# old aggregate budgets or read their environment variable overrides.
+RETIRED_QUOTA_SETTINGS = frozenset({
+    'max_requests_per_run', 'max_requests_per_day', 'max_requests_per_minute',
+    'max_input_tokens_per_minute', 'request_interval_seconds',
+})
+
+class ModelRateLimit(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    rpm: int = Field(ge=0)
+    tpm: int = Field(ge=0)
+    rpd: int = Field(ge=0)
+
+
 class Settings(BaseModel):
     model_config = ConfigDict(extra='forbid')
     timezone: str
@@ -20,14 +34,9 @@ class Settings(BaseModel):
     min_topic_score: int = Field(ge=0, le=100)
     min_article_quality_score: int = Field(ge=0, le=100)
     max_candidate_topics: int = Field(ge=1, le=50)
-    max_requests_per_run: int = Field(ge=1, le=100)
-    max_requests_per_day: int = Field(ge=1, le=200)
     max_input_tokens: int = Field(ge=1000, le=100000)
     max_output_tokens: int = Field(ge=1000, le=32000)
-    max_input_tokens_per_minute: int = Field(ge=1000, le=1000000)
-    max_requests_per_minute: int = Field(ge=1, le=60)
     max_retries: int = Field(ge=0, le=4)
-    request_interval_seconds: float = Field(ge=0, le=120)
     max_source_items: int = Field(ge=1, le=50)
     max_fetch_pages: int = Field(ge=1, le=100)
     max_page_bytes: int = Field(ge=10000, le=10000000)
@@ -78,7 +87,8 @@ def load_yaml(root, name):
 def load_config(root=ROOT):
     from .network import canonical_url
     raw=load_yaml(root,'settings')
-    for key in ('max_requests_per_run','max_requests_per_day','max_input_tokens','max_output_tokens','max_retries','request_interval_seconds','max_requests_per_minute','max_input_tokens_per_minute'):
+    for key in RETIRED_QUOTA_SETTINGS: raw.pop(key, None)
+    for key in ('max_input_tokens','max_output_tokens','max_retries'):
         if os.getenv(key.upper(), "").strip(): raw[key]=os.environ[key.upper()].strip()
     settings=Settings.model_validate(raw)
     if settings.auto_publish: raise ConfigError('Auto publishing is outside scope')
@@ -109,6 +119,18 @@ def allowed_models(models, settings, today=None):
         except (ValueError,KeyError,TypeError): raise ConfigError('Model not in reviewed Free Tier allowlist: '+name) from None
         if entry.get('free_text') is not True or age>settings.model_verification_max_age_days or age < -2: raise ConfigError('Model review expired or invalid: '+name+'; review pricing and update config/models.yaml')
         if name not in result: result.append(name)
+    model_rate_limits(models, result)
+    return result
+
+def model_rate_limits(models, ordered):
+    """Exact operator-supplied AI Studio project limits, not global budgets."""
+    result = {}
+    profiles = models.get('rate_limits', {})
+    for name in ordered:
+        try:
+            result[name] = ModelRateLimit.model_validate(profiles[name])
+        except (ValueError, KeyError, TypeError):
+            raise ConfigError('Missing/invalid Gemini rate profile for '+name+' in config/models.yaml; copy the project RPM/TPM/RPD from AI Studio') from None
     return result
 
 def require_live_credentials():

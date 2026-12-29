@@ -46,14 +46,9 @@ jobs:
       MODE: ${{ inputs.mode || 'full' }}
       FREE_TIER_CONFIRMED: ${{ vars.FREE_TIER_CONFIRMED == 'true' || inputs.confirm_free_tier == true }}
       GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
-      MAX_REQUESTS_PER_RUN: ${{ vars.MAX_REQUESTS_PER_RUN }}
-      MAX_REQUESTS_PER_DAY: ${{ vars.MAX_REQUESTS_PER_DAY }}
-      MAX_REQUESTS_PER_MINUTE: ${{ vars.MAX_REQUESTS_PER_MINUTE }}
-      MAX_INPUT_TOKENS_PER_MINUTE: ${{ vars.MAX_INPUT_TOKENS_PER_MINUTE }}
       MAX_INPUT_TOKENS: ${{ vars.MAX_INPUT_TOKENS }}
       MAX_OUTPUT_TOKENS: ${{ vars.MAX_OUTPUT_TOKENS }}
       MAX_RETRIES: ${{ vars.MAX_RETRIES }}
-      REQUEST_INTERVAL_SECONDS: ${{ vars.REQUEST_INTERVAL_SECONDS }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -72,28 +67,8 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m src.main --mode preflight
-      - name: Reserve and persist request budget before live calls
-        id: reserve
-        if: env.MODE == 'full' || env.MODE == 'smoke-test'
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        shell: bash
-        run: |
-          set +e
-          python -m src.main --mode reserve
-          rc=$?
-          set -e
-          if [ "$rc" -eq 3 ]; then
-            echo 'blocked=true' >> "$GITHUB_OUTPUT"
-            echo 'Daily request budget exhausted. No Gemini call made.' >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          if [ "$rc" -ne 0 ]; then exit "$rc"; fi
-          echo 'blocked=false' >> "$GITHUB_OUTPUT"
-          bash .github/commit-results.sh 'Reserve Gemini request budget' state
       - name: Discover, research, write and validate
         id: generate
-        if: steps.reserve.outputs.blocked != 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           INPUT_MAX: ${{ inputs.max_articles }}
@@ -106,7 +81,7 @@ jobs:
           if [ -n "$INPUT_MAX" ]; then args+=(--max-articles "$INPUT_MAX"); fi
           python -m src.main "${args[@]}"
       - name: Commit reports, articles and state
-        if: always() && !cancelled() && env.MODE != 'dry-run' && (steps.generate.outcome != 'skipped' || steps.reserve.outputs.blocked == 'true')
+        if: always() && !cancelled() && env.MODE != 'dry-run' && steps.generate.outcome != 'skipped'
         run: bash .github/commit-results.sh 'Save AI editorial run' state output rejected reports
       - name: Upload execution files (fallback if Git push fails)
         if: always() && !cancelled() && (failure() || env.MODE == 'dry-run')

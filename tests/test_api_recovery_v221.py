@@ -70,7 +70,6 @@ def test_404_and_invalid_json_cooldown_survives_run(root, config, monkeypatch):
     assert saved[first]['reason']=='HTTP_404' and saved[second]['reason']=='invalid_json_or_schema'
     finish_reservation(state,'run')
     s,_,_,_,models=config
-    s.max_requests_per_run=6
     state=State(root); reserve(state,s,'next')
     r=report_base('next','full'); client=Fake(['{"ok":true}']); g=Gemini(s,models,state,'next',r,client=client)
     assert g.ask('other',{},Reply).ok and client.calls[0]['model']==third
@@ -85,47 +84,41 @@ def test_smoke_check_never_returns_cached_success(root,config):
     assert r['cache_hits']==0
 
 
-def test_report_exact_budget_exhaustion_and_rollover(root,config,monkeypatch):
+def test_legacy_24_request_ledger_never_blocks_and_rollover(root,config,monkeypatch):
     t=[datetime(2026,12,29,4,52,tzinfo=timezone.utc)]
     monkeypatch.setattr('src.ai.now',lambda:t[0]); monkeypatch.setattr('src.storage.now',lambda:t[0])
-    s=config[0]; state=State(root)
+    s,*_,models=config; state=State(root)
     q=state.quota(); q['requests']=24; q['reservations']={str(i):{'reserved':n,'used':n,'closed':True} for i,n in enumerate([10,9,5])}; state.save()
     old=state.path.read_bytes()
-    with pytest.raises(QuotaExhausted,match='2026-12-29T15:00:00'):
-        reserve(state,s,'blocked')
+    assert reserve(state,s,'formerly-blocked') is None
     assert state.path.read_bytes()==old
-    b=budget_snapshot(state,s)
-    assert b['pacific_day']=='2026-12-28' and b['configured_daily_remaining']==0
+    b=budget_snapshot(state,s,models=models)
+    assert b['pacific_day']=='2026-12-28' and b['aggregate_request_cap'] is None
     assert b['next_reset_local']=='2026-12-29T15:00:00+07:00'
     t[0]=datetime(2026,12,29,8,1,tzinfo=timezone.utc)
-    assert reserve(state,s,'nextday')==18
     assert state.data['quota']['2026-12-28']['requests']==24
-    assert budget_snapshot(state,s)['pacific_day']=='2026-12-29'
+    assert budget_snapshot(state,s,models=models)['pacific_day']=='2026-12-29'
 
 
-def test_five_failed_attempts_then_next_day_resume(root,config,evidence,second_evidence,brief,long_article,review,monkeypatch):
+def test_five_failed_attempts_then_unused_lite_same_day_output(root,config,evidence,second_evidence,brief,long_article,review,monkeypatch):
     t=[datetime(2026,12,29,4,47,tzinfo=timezone.utc)]
     monkeypatch.setattr('src.ai.now',lambda:t[0]); monkeypatch.setattr('src.storage.now',lambda:t[0])
     ev=[evidence,second_evidence]; configure(monkeypatch,ev)
     state=State(root); state.quota()['requests']=19; state.save()
+    # Repeat the exact old model sequence from the incident before the unused Lite models.
+    monkeypatch.setenv('GEMINI_MODELS','gemini-helium,gemini-4-hydrogen,gemini-3.8-flash,gemini-3.6-flash,gemini-3-flash-preview,gemini-3.5-flash-lite,gemini-3.1-flash-lite')
     r=report_base('incident','full')
-    responses=[ValueError('private provider text'),ApiFailure(504),ApiFailure(503),'{"partial":',ApiFailure(404)]
-    with pytest.raises(RequestBudget):
-        pipeline(root,ARGS,'incident',r,ai_client=Fake(responses),fetcher=object())
-    assert r['api_requests']==5 and r['generated_articles']==0
-    assert r['budget']['configured_daily_remaining']==0 and r['pending_topics']==1
+    responses=[ValueError('private provider text'),ApiFailure(504),ApiFailure(503),'{"partial":',ApiFailure(404),
+        '```json\n'+brief.model_dump_json()+'\n```',long_article.model_dump_json(),review.model_dump_json(),long_article.model_dump_json(),review.model_dump_json()]
+    fake=Fake(responses)
+    pipeline(root,ARGS,'incident',r,ai_client=fake,fetcher=object())
+    assert r['api_requests']==10 and r['generated_articles']==1,r
+    assert r['budget']['aggregate_request_cap'] is None and r['pending_topics']==0
     assert len(State(root).data['model_health'])==5
-    assert not list((root/'output').rglob('article.html'))
+    assert fake.calls[5]['model']=='gemini-3.5-flash-lite'
     assert 'private provider text' not in json.dumps(r)
-    t[0]=datetime(2026,12,29,8,5,tzinfo=timezone.utc)
-    # Operator-selected order; no model priority silently changed by the patch.
-    monkeypatch.setenv('GEMINI_MODELS','gemini-3.5-flash-lite,gemini-3.1-flash-lite')
-    r2=report_base('recovery','full'); client=Fake(['```json\n'+brief.model_dump_json()+'\n```',long_article.model_dump_json(),review.model_dump_json(),long_article.model_dump_json(),review.model_dump_json()])
-    pipeline(root,ARGS,'recovery',r2,ai_client=client,fetcher=object())
-    assert r2['generated_articles']==1 and r2['api_requests']==5,r2
-    assert r2['topic_decisions'][0]['resumed'] and r2['pending_topics']==0
-    dest=root/r2['output_paths'][0]
+    dest=root/r['output_paths'][0]
     assert (dest/'article.md').exists() and (dest/'article.html').exists()
     assert json.loads((dest/'quality-report.json').read_text())['quality_score']>=90
-    assert State(root).data['quota']['2026-12-28']['requests']==24
-    assert 'Next Pacific midnight' in summary(r2)
+    assert State(root).data['quota']['2026-12-28']['requests']==29
+    assert 'Next Pacific midnight' in summary(r)

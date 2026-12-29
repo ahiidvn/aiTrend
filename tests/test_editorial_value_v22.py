@@ -122,7 +122,7 @@ def test_research_context_selects_relevant_later_passage(evidence,topic):
 
 
 def test_bounded_context_remains_inside_budget(root,config,evidence,second_evidence,topic,brief):
-    s=config[0]; s.max_input_tokens=42000; s.max_input_tokens_per_minute=42000
+    s=config[0]; s.max_input_tokens=42000
     ev=[replace(e,text=e.text+' '+('unrelated archived context for testing. '*350)) for e in (evidence,second_evidence)]
     p=prompt(root,'research_brief')
     data=bounded_data(ev,{'topic':topic.model_dump(),'previous_brief':brief.model_dump()},p,s,ResearchBrief)

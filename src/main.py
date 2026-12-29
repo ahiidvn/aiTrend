@@ -5,7 +5,7 @@ from .config import ROOT,load_config,allowed_models,ConfigError,require_live_cre
 from .storage import State,StateError,atomic_json,atomic_text,stamp,digest,slug
 from .network import Fetcher
 from .collect import collect,sitemap_links
-from .ai import Gemini,AIError,QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,reserve,finish_reservation,estimate_tokens,GUARD,budget_snapshot
+from .ai import Gemini,AIError,QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,estimate_tokens,GUARD,budget_snapshot
 from .schemas import TopicBatch,Article,Review,ResearchBrief
 from .research import validate_brief, dossier_info, source_policy
 from .selection import select_candidates
@@ -16,12 +16,12 @@ from .source_context import build_evidence_context
 
 STATUSES={'SUCCESS','PARTIAL_SUCCESS','NO_QUALIFIED_TOPICS','RATE_LIMITED','QUOTA_EXHAUSTED','CONFIG_ERROR','FAILED','DRY_RUN','DISCOVERY_ONLY','DEFERRED','QUALITY_REJECTED'}
 def report_base(run,mode):
-    return dict(run_id=run,mode=mode,started_at=stamp(),status='FAILED',sources_checked=0,sources_successful=0,sources_failed=0,discovered_topics=0,duplicate_topics=0,selected_topics=0,rejected_topics=0,generated_articles=0,quality_gate_results=[],research_reports=[],topic_decisions=[],stage_progress=[],models_used=[],model_attempts=[],model_skips=[],api_requests=0,token_usage=0,cache_hits=0,remaining_request_budget=0,warnings=[],errors=[],output_paths=[])
+    return dict(run_id=run,mode=mode,started_at=stamp(),status='FAILED',sources_checked=0,sources_successful=0,sources_failed=0,discovered_topics=0,duplicate_topics=0,selected_topics=0,rejected_topics=0,generated_articles=0,quality_gate_results=[],research_reports=[],topic_decisions=[],stage_progress=[],models_used=[],model_attempts=[],model_skips=[],api_requests=0,token_usage=0,cache_hits=0,warnings=[],errors=[],output_paths=[])
 def prompt(root,*names):
     shared=('editorial_standard','content_contracts')
     return '\n\n'.join((root/'prompts'/f'{name}.md').read_text(encoding='utf-8') for name in (*shared,*names))
 def bounded_data(evidence,other,prompt_text,s,schema):
-    cap=min(s.max_input_tokens,s.max_input_tokens_per_minute)
+    cap=s.max_input_tokens
     for length in (5000,3500,2500,1500,1000,500):
         data={**other,'evidence':build_evidence_context(evidence,length,other)}
         # Volatile access timestamps must not invalidate cached stages on the next run.
@@ -95,10 +95,6 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
     ai=None
     try:
         if args.mode in ('full','smoke-test'):
-            # Production workflow reserves and pushes before API calls. Test harness may reserve locally.
-            if not any(run in q.get('reservations',{}) for q in state.data['quota'].values()):
-                if ai_client is None: raise ConfigError('Run budget must be reserved and persisted before generation')
-                reserve(state,s,run)
             ai=Gemini(s,models,state,run,report,client=ai_client)
             if args.mode=='smoke-test':
                 from pydantic import BaseModel
@@ -170,23 +166,23 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                 report['warnings'].append(str(exc)); report['research_reports'].append({'topic':t.title,'status':'processing_failed','errors':[str(exc)]}); pending_add(state,t,evidence,'AI generation/review failure',s)
         report['status']='SUCCESS' if report['generated_articles'] and not report['sources_failed'] and not any(x['status']=='rejected' for x in report['quality_gate_results']) else 'PARTIAL_SUCCESS' if report['generated_articles'] else 'FAILED' if any(x['status']=='processing_failed' for x in report['research_reports']) else 'QUALITY_REJECTED' if report['quality_gate_results'] or report['research_reports'] else 'FAILED'
     finally:
-        if ai: report['remaining_request_budget']=ai.remaining()
-        if args.mode in ('full','smoke-test'): finish_reservation(state,run)
         state.prune(s); state.save()
-        report['budget']=budget_snapshot(state,s,run)
+        report['budget']=budget_snapshot(state,s,run,models)
         report['pending_topics']=len(state.data['pending'])
 
 def summary(report):
     # No untrusted text in Markdown table / GitHub commands.
     lines=['# AI Trend & Blog Intelligence',f"Status: **{report['status']}**",'', '| Metric | Value |','|---|---:|']
-    for k in ('sources_checked','sources_successful','sources_failed','discovered_topics','duplicate_topics','selected_topics','rejected_topics','generated_articles','api_requests','token_usage','cache_hits','remaining_request_budget'): lines.append(f'| {k.replace("_"," ")} | {report[k]} |')
+    for k in ('sources_checked','sources_successful','sources_failed','discovered_topics','duplicate_topics','selected_topics','rejected_topics','generated_articles','api_requests','token_usage','cache_hits'): lines.append(f'| {k.replace("_"," ")} | {report[k]} |')
     lines.extend(['','Model(s): '+', '.join(report['models_used']),'','## Editorial quality','| Article | Score | Status |','|---|---:|---|'])
     for i,row in enumerate(report['quality_gate_results'],1): lines.append(f"| {i} | {row['score']} | {row['status']} |")
     lines.extend(['','## Topic selection',f"Eligible: {report.get('qualified_topics',0)}; rejected: {report['rejected_topics']}",'See topic_decisions for each score, source policy and rejection reason.','## Editorial checkpoints'])
     for stage in report.get('stage_progress',[]): lines.append(f"- {stage.get('stage','unknown')}: {stage.get('status','unknown')}")
     budget=report.get('budget')
     if budget:
-        lines.extend(['','## Request budget',f"Pacific day: {budget['pacific_day']}",f"Accounted requests: {budget['accounted_requests']}/{budget['configured_daily_limit']}",f"Remaining configured requests: {budget['configured_daily_remaining']}",f"Next Pacific midnight in configured timezone: {budget['next_reset_local']}",f"Pending topics: {report.get('pending_topics',0)}"] )
+        lines.extend(['','## Gemini provider rate limits (per model)',f"Pacific day: {budget['pacific_day']}", 'No aggregate daily or per-run request cap.',f"Next Pacific midnight in configured timezone: {budget['next_reset_local']}",f"Pending topics: {report.get('pending_topics',0)}",'',budget['usage_note'],'','| Model | RPM | Input TPM | RPD | Local attempts | Local responses | Provider daily block |','|---|---:|---:|---:|---:|---:|---|'])
+        for m in budget['models']:
+            lines.append(f"| {m['model']} | {m['rpm']} | {m['tpm']} | {m['rpd']} | {m['local_attempts']} | {m['local_responses']} | {'yes' if m['provider_daily_blocked'] else 'no'} |")
     lines.extend(['','## Model attempts','| Stage | Model | Outcome | Seconds |','|---|---|---|---:|'])
     for attempt in report.get('model_attempts',[]):
         safe=lambda x: re.sub(r'[^a-zA-Z0-9_.-]','_',str(x))[:100]
@@ -202,15 +198,7 @@ def main(argv=None,root=ROOT):
             s,_,_,_,models=load_config(root); state=State(root)
             allowed_models(models,s)
             if args.mode in ('reserve','preflight'): require_live_credentials()
-            if args.mode=='reserve': reserve(state,s,run)
-            print('Budget reserved' if args.mode=='reserve' else 'Configuration valid: '+', '.join(allowed_models(models,s))); return 0
-        except QuotaExhausted as exc:
-            report=report_base(run,'reserve'); report['status']='QUOTA_EXHAUSTED'; report['finished_at']=stamp(); report['duration_seconds']=0
-            report['budget']=budget_snapshot(state,s,run); report['pending_topics']=len(state.data['pending']); report['warnings'].append(str(exc))
-            atomic_json(root/'reports'/f'{run}.json',report); print(summary(report))
-            if os.getenv('GITHUB_STEP_SUMMARY'):
-                with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as f: f.write(summary(report))
-            return 3
+            print('Legacy reserve mode: no reservation required; using per-model provider limits' if args.mode=='reserve' else 'Configuration valid: '+', '.join(allowed_models(models,s))); return 0
         except Exception as e:
             detail=str(e) if isinstance(e,(ConfigError,StateError)) else 'Check config YAML, required fields and state ('+type(e).__name__+')'
             print('Configuration/state error: '+detail,file=sys.stderr)

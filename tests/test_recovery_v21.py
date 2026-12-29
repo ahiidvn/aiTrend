@@ -7,7 +7,7 @@ from src.main import pipeline,report_base
 from src.selection import select_candidates
 from src.storage import State,now
 from src.research import source_policy
-from src.ai import RequestBudget, Gemini,reserve,finish_reservation
+from src.ai import ProviderUnavailable, Gemini,reserve,finish_reservation
 from test_ai import Fake,ApiFailure,Reply,setup
 
 ARGS=SimpleNamespace(mode='full',category='',product='',topic='',max_articles=1)
@@ -15,9 +15,6 @@ ARGS=SimpleNamespace(mode='full',category='',product='',topic='',max_articles=1)
 def configure(monkeypatch,ev):
     monkeypatch.setattr('src.main.collect',lambda *a,**k:ev)
     monkeypatch.setattr('src.main.sitemap_links',lambda *a:[])
-    monkeypatch.setenv('REQUEST_INTERVAL_SECONDS','0')
-    monkeypatch.setenv('MAX_REQUESTS_PER_MINUTE','60')
-    monkeypatch.setenv('MAX_INPUT_TOKENS_PER_MINUTE','1000000')
 
 def noise(evidence,n):
     return [replace(evidence,id=f'noise{i}',url=f'https://noise{i}.example.org/',title=f'Unrelated short source {i}',text='Only a short teaser with no useful evidence.',official=False,reliability=65,publisher=f'noise{i}') for i in range(n)]
@@ -37,15 +34,21 @@ def test_report_scenario_outputs_after_overload(root,config,evidence,second_evid
     assert (root/r['output_paths'][0]/'article.md').exists() and (root/r['output_paths'][0]/'article.html').exists()
     assert json.loads((root/r['output_paths'][0]/'quality-report.json').read_text())['quality_score']==100
 
-def test_budget_defer_and_resume_cached_stages(root,evidence,second_evidence,brief,long_article,review,monkeypatch):
+def test_provider_interruption_and_resume_cached_stages(root,evidence,second_evidence,brief,long_article,review,monkeypatch):
     ev=[evidence,second_evidence]; configure(monkeypatch,ev)
-    monkeypatch.setenv('MAX_REQUESTS_PER_RUN','2')
+    # Simulate the provider becoming unavailable after two completed stages,
+    # not the removed artificial run budget.
+    ask=Gemini.ask
+    def interrupt(self,*a,**k):
+        if self.stage=='draft_review': raise ProviderUnavailable('Simulated provider interruption')
+        return ask(self,*a,**k)
+    monkeypatch.setattr(Gemini,'ask',interrupt)
     r=report_base('first','full')
-    with pytest.raises(RequestBudget): pipeline(root,ARGS,'first',r,ai_client=Fake([brief.model_dump_json(),long_article.model_dump_json()]),fetcher=object())
+    with pytest.raises(ProviderUnavailable): pipeline(root,ARGS,'first',r,ai_client=Fake([brief.model_dump_json(),long_article.model_dump_json()]),fetcher=object())
     assert r['api_requests']==2 and State(root).data['pending'] and not list((root/'output').rglob('article.html'))
     # Evidence access time changes but content and sources are unchanged.
     configure(monkeypatch,[replace(e,accessed=(now()+timedelta(minutes=1)).isoformat()) for e in ev])
-    monkeypatch.setenv('MAX_REQUESTS_PER_RUN','3')
+    monkeypatch.setattr(Gemini,'ask',ask)
     r2=report_base('second','full'); fake=Fake([review.model_dump_json(),long_article.model_dump_json(),review.model_dump_json()])
     pipeline(root,ARGS,'second',r2,ai_client=fake,fetcher=object())
     assert r2['generated_articles']==1 and r2['api_requests']==3 and r2['cache_hits']==2,r2
@@ -74,7 +77,6 @@ def test_cooldown_persists_across_runs(root,config,monkeypatch):
     ai,fake,state,r=setup(root,config,[ApiFailure(504),'{"ok":true}'])
     assert ai.ask('first',{},Reply).ok and len(fake.calls)==2
     finish_reservation(state,'run'); s,_,_,_,models=config
-    s.request_interval_seconds=0; s.max_requests_per_minute=60; s.max_input_tokens_per_minute=1000000
     state=State(root); reserve(state,s,'next'); r=report_base('next','full'); fake=Fake(['{"ok":true}']); new=Gemini(s,models,state,'next',r,client=fake)
     assert new.ask('next',{},Reply).ok and fake.calls[0]['model']==models['order'][1]
     assert models['order'][0] in r['model_skips']

@@ -1,26 +1,12 @@
-# AI Trend & Blog Intelligence v2.2.1 — Editorial Value & API Recovery
+# AI Trend & Blog Intelligence v2.3 — Provider Quota & Editorial Value
 
 Nền tảng nghiên cứu công nghệ AI và biên tập bài tiếng Việt cho **ahi.id.vn**, vận hành trên GitHub Actions bằng Gemini Developer API Free Tier. Không có server, frontend, database server hay tự động xuất bản Blogger. Đây là công cụ hỗ trợ biên tập; mọi bài đạt ngưỡng vẫn cần con người kiểm tra trước khi đăng.
 
-## Latest update: v2.2.1
+## Latest update: v2.3 — Provider Quota
 
-This cumulative update retains the v2.2 editorial policy and fixes API-response recovery, persistent model cooldown, and request-budget visibility. See [API-RECOVERY-v2.2.1.md](docs/API-RECOVERY-v2.2.1.md) for incident diagnosis, deployment, model-order trial and test results (118/118 passed offline). Preserve production state and configuration. The app's daily budget follows Pacific midnight, not local midnight in Vietnam. A successful workflow invocation does not necessarily mean a completed article; check the execution report.
+Bản nâng cấp trực tiếp từ v2.2.1, sử dụng RPM/TPM/RPD riêng của từng Gemini model theo bảng Free Tier tại AI Studio ngày 29/12/2026 do người dùng cung cấp. Bỏ hoàn toàn giới hạn tổng 24 request/ngày, 18 request/run và bước `reserve` của GitHub Actions. Danh sách model ưu tiên Flash-Lite; toàn bộ pipeline và Quality Gate v2.2 vẫn giữ nguyên. Xem [PROVIDER-QUOTA-v2.3.md](docs/PROVIDER-QUOTA-v2.3.md) để nâng cấp và xem kết quả QA.
 
-## Previous update: v2.2
-
-**Existing v2.1/v2.1.1 repository:** extract the editorial upgrade ZIP into the repository root, preserving your production config, model order, quota, state and output. Includes CI isolation hotfix, shared editorial rules, content-type-specific contracts, grounded research context, mandatory revision, explainable 100-point rubric, eight independent score floors, reader-value hard gates, and SEO/content audits. No new dependencies or mandatory API stages. See [EDITORIAL-v2.2.md](docs/EDITORIAL-v2.2.md) for the exact upgrade procedure, limitations and quality thresholds. See [QA-v2.2.md](docs/QA-v2.2.md) for the latest test results. Earlier v2.1 instructions below remain historical context; the latest upgrade instructions take precedence.
-
-## 1. Nâng cấp v2.0 → v2.1
-
-Hai báo cáo 52439672487-1 và 52442512862-1 ghi nhận 46/45 dữ liệu thu thập, 27/31 nguồn thành công, 0 chủ đề được chọn, 0 bài; 17/19 request thất bại. Chưa đến bước Research Brief, viết hoặc chấm điểm. V2.0 không ghi lý do từng ứng viên nên không thể kết luận chính xác ngưỡng nào đã loại từng chủ đề.
-
-**Khuyến nghị cho repository đang chạy v2.0:** giải nén gói `AI-Trend-Blog-Intelligence-v2.1-upgrade.zip` trực tiếp vào root repository, commit các file thay đổi. Gói upgrade không chứa state, output, rejected, reports, models.yaml hoặc sources.yaml; giữ nguyên lịch sử, quota, nguồn và danh sách model tùy chỉnh. File `config/settings.yaml` được cập nhật: hợp nhất các tùy chỉnh trước khi commit. Giữ `FREE_TIER_CONFIRMED` và `GEMINI_API_KEY`. Nếu có variable `MAX_RETRIES`, đặt 0 hoặc xóa để dùng mặc định. Chạy Validate project rồi `discovery-only` xem `topic_decisions`. Khi ngân sách còn đủ, chạy `full` với `max_articles=1`; không xóa ledger quota hoặc tăng quota tùy tiện. Gói ZIP đầy đủ dùng khi cài mới hoặc khi cần thay thế toàn bộ mã nguồn.
-
-### Khắc phục cũ từ v1
-
-Log `Reserve and persist request budget before live calls` với `FREE_TIER_CONFIRMED:` trống và `GEMINI_API_KEY: ***` thường là lỗi thiếu xác nhận Free Tier. Bản v1 chỉ in tên ngoại lệ; v2 thêm preflight trước khi reserve, thông báo đúng tên biến và cách sửa, không in secret. Những GitHub Variables tùy chọn để trống sẽ dùng YAML mặc định.
-
-**Nếu đang có repository v1:** giải nén ZIP, chép đè `.github/`, `config/`, `prompts/`, `src/`, `tests/`, `docs/`, `README.md`, `.gitignore`, `requirements*.txt`. Giữ nguyên `state/state.json`, `output/`, `rejected/`, `reports/` của repository đang chạy; không ghi đè chúng bằng dữ liệu trống trong ZIP. Sao lưu state trước nâng cấp. Schema state v1 vẫn được đọc; `model_blocks`, `model_health` và `editorial_rejections` được thêm khi cần. Xóa các repository variables `GEMINI_MODEL_PRIMARY` và `GEMINI_MODEL_FALLBACK` cũ (v2 bỏ qua chúng). Nếu đã tùy chỉnh nguồn hoặc ngưỡng, hợp nhất thay đổi của bạn vào YAML v2. Commit lên nhánh mặc định và chạy Validate project. Không chạy đồng thời workflow cũ và mới.
+**Repository hiện có:** giải nén gói nâng cấp vào root repository, ghi đè file có trong ZIP; gói không chứa state, output, rejected, reports, settings.yaml, sources.yaml, categories.yaml hay scoring.yaml. `config/models.yaml` được cập nhật cấu hình quota riêng và thứ tự model; hợp nhất model tùy chỉnh nếu có. Không xóa state, lịch sử hoặc quota cũ. Các khóa quota tổng cũ trong settings/Variables được bỏ qua, có thể xóa để tránh nhầm. Chạy Validate project bằng commit mới, sau đó full; không phải đợi reset giới hạn cũ nếu provider còn quota. Giữ `GEMINI_API_KEY` và `FREE_TIER_CONFIRMED`.
 
 ## 2. Khởi tạo trên GitHub
 
@@ -48,26 +34,30 @@ Log `Reserve and persist request budget before live calls` với `FREE_TIER_CONF
 
 ```yaml
 order:
-- gemini-helium
-- gemini-4-hydrogen
-- gemini-3.8-flash
-- gemini-3.6-flash
-- gemini-3-flash-preview
 - gemini-3.5-flash-lite
 - gemini-3.1-flash-lite
+- gemini-3.6-flash
+- gemini-3.8-flash
+- gemini-helium
+- gemini-4-hydrogen
+- gemini-3-flash-preview
+rate_limits:
+  gemini-3.5-flash-lite: {rpm: 15, tpm: 250000, rpd: 500}
+  gemini-3.1-flash-lite: {rpm: 15, tpm: 250000, rpd: 500}
+  # Xem toàn bộ cấu hình từng model trong config/models.yaml.
 ```
 
-Danh sách theo yêu cầu người dùng. Các bảng Standard pricing được đối chiếu ngày 29/12/2026: 7 model có Free Tier input/output; khả năng truy cập, hỗ trợ structured output và quota thực tế còn tùy project. `allowlist` lưu ngày kiểm tra và link tài liệu. Để đổi thứ tự/chọn một tập con mà không commit code, dùng repository variable `GEMINI_MODELS` (chuỗi phân cách dấu phẩy). Để bổ sung ID mới, xác minh pricing, quyền truy cập và structured generation, thêm vào `allowlist` với `verified_at`, `free_text: true`, đường dẫn pricing/model, rồi cập nhật `order`. Không tự thêm model trả phí; không dùng việc một model xuất hiện trong Models API làm bằng chứng miễn phí. Sau 60 ngày (cấu hình), phải xác minh lại danh sách. Không dùng alias tự động đổi giá mà chưa xác minh.
+`allowlist` lưu ngày xác minh Free Tier và tài liệu. Repository Variable `GEMINI_MODELS` có thể đổi thứ tự/chọn tập con. Khi bổ sung model, xác minh pricing/quyền truy cập, thêm vào `allowlist`, `rate_limits` và `order`. Bảng rate profile lấy từ dashboard project người dùng, không phải số quota trực tiếp được đọc qua API; cập nhật khi AI Studio thay đổi. Model có RPM, TPM hoặc RPD bằng 0 bị bỏ qua. Không dùng model trả phí, không xoay API key, không dùng Google Search Grounding. `gemini-3-flash-preview` đứng cuối do đã trả HTTP 404 ở project trước đây; kiểm tra API model ID nếu tiếp tục 404.
 
-Adapter duyệt danh sách theo thứ tự cho từng request, sau khi kiểm tra cache của tất cả model. HTTP 503/504 chuyển ngay model kế (không lặp 3 lần), ghi cooldown 45 phút vào state; model không tồn tại/không hỗ trợ hoặc lỗi tạm thời sau bounded retries cũng được bỏ qua trong lượt chạy. Timeout client 150 giây. `max_retries` mặc định 0; có thể tùy chỉnh cho các lỗi khác. Nếu 429 nêu rõ quota ngày thuộc model, chặn model đó đến nửa đêm Pacific và chuyển model kế; nếu quota project/chung hoặc không xác định được phạm vi quota ngày thì dừng. 401/403 chung dừng cấu hình; không xoay API key, không tăng tier, không dùng Google Search Grounding hoặc tools trả phí. Tất cả request, retry và model switch chia sẻ một ngân sách ứng dụng; không giả định có thể cộng dồn toàn bộ hạn mức từng model.
+**Quota:** không giới hạn tổng request theo ngày hoặc lượt chạy. Pacing cửa sổ 60 giây riêng từng model dựa trên RPM và input TPM trong rate profile. Đếm số phản hồi thực nhận của từng model theo ngày Pacific để không vượt RPD đã khai báo; các attempt lỗi được lưu riêng, không mặc định coi là quota Google đã tiêu hết. Provider HTTP 429 quyết định khi quota thực tế hết sớm hơn; model-scoped daily quota chặn đúng model, quota chung hoặc daily scope không rõ dừng an toàn. HTTP 429 tạm thời dùng Retry-After/RetryInfo và cooldown tối thiểu một phút. 503/504, 404 và schema invalid sử dụng cơ chế fallback/cooldown của v2.2.1. SDK tự retry bị tắt; retry có giới hạn theo `MAX_RETRIES` (mặc định 0).
 
-`config/settings.yaml` mặc định 18 request/run, 24 request/day, 4 RPM, cách 16 giây, input budget 90.000, TPM budget 100.000, output tối đa 16.000. Input token được ước lượng bảo thủ bằng số byte, không phải token chính thức. Đây là **giới hạn nội bộ**, không phải quota Google; điều chỉnh xuống theo project thực tế. Có thể ghi đè `MAX_REQUESTS_PER_RUN`, `MAX_REQUESTS_PER_DAY`, `MAX_REQUESTS_PER_MINUTE`, `MAX_INPUT_TOKENS_PER_MINUTE`, `MAX_INPUT_TOKENS`, `MAX_OUTPUT_TOKENS`, `MAX_RETRIES`, `REQUEST_INTERVAL_SECONDS`. GitHub Actions đặt trước ngân sách, commit state trước khi gọi thật, hoàn phần chưa dùng sau khi kết thúc; nếu runner bị dừng bất thường giữ reservation bảo thủ. Cache theo model+prompt+schema được kiểm tra trước khi gọi live. Các giai đoạn đã hoàn thành có thể được tái sử dụng khi tiếp tục topic pending nếu nguồn, nội dung, model và cấu hình liên quan vẫn khớp. Khi bằng chứng thay đổi, các giai đoạn liên quan được tính lại. Không bảo đảm phục hồi nếu runner bị hủy trước khi commit state. API key chỉ lấy từ secret, không xuất vào log/article/state.
+Các trường `max_requests_per_run`, `max_requests_per_day`, `max_requests_per_minute`, `max_input_tokens_per_minute`, `request_interval_seconds` cũ được chấp nhận để tương thích nhưng không còn được áp dụng; Variables tương ứng cũng không được đọc. `MAX_INPUT_TOKENS` / `MAX_OUTPUT_TOKENS` là kiểm soát kích thước dữ liệu biên tập trong từng request, không phải quota theo ngày/lượt. GitHub job timeout 50 phút, số bài/run và số vòng sửa vẫn hữu hạn. State quota cũ giữ nguyên lịch sử/reservations; các counter `model_usage` mới ghi nhận từ v2.3. Cache được kiểm tra trước khi gọi live và không tiêu quota. State được ghi an toàn trên runner và commit cuối lượt; nếu runner bị hủy trước khi commit, một phần ghi nhận mới có thể mất, nên Google luôn là nguồn quyết định quota cuối cùng.
 
 ## 4. Pipeline Editorial Research v2.1
 
 ```mermaid
 flowchart TD
- A[Preflight + quota reservation] --> B[31 source configurations]
+ A[Preflight + provider rate profile] --> B[31 source configurations]
  B --> C[Extract paragraphs, dates, origin and signals]
  C --> D[Python evidence-first shortlist / no Gemini calls]
  D --> E[Relevant source dossier / source policy]
@@ -107,10 +97,10 @@ Python chọn chủ đề không gọi Gemini. `min_topic_score: 75` là mốc �
 | Chất lượng nguồn | 15 | 12 |
 | Chiều sâu | 15 | 12 |
 | Giá trị thực tế | 15 | 12 |
-| Tính nguyên bản | 10 | — |
-| SEO/Search Intent | 10 | — |
-| Tiếng Việt | 10 | — |
-| Định dạng | 5 | — |
+| Tính nguyên bản | 10 | 8 |
+| SEO/Search Intent | 10 | 8 |
+| Tiếng Việt | 10 | 8 |
+| Định dạng | 5 | 4 |
 
 Điểm tổng mặc định **90/100**, giữ nguyên các điểm sàn. Chặn bài nếu có unsupported claim, nguồn/excerpt sai, trải nghiệm giả, sao chép hoặc trùng lặp đáng kể, section không đủ, prompt chain thiếu, lỗi metadata/HTML, hoặc dưới điểm sàn. Bài thường tối thiểu 750 từ (đếm xấp xỉ), ưu tiên dài phù hợp loại bài, không viết dài giả tạo. Điểm reviewer là chỉ báo, không phải số liệu Google. Nếu không đủ dữ liệu hoặc budget thì không xuất bài ready. Mặc định tối đa 1 bài/run, không bắt buộc tạo đủ.
 
@@ -140,7 +130,7 @@ Xem `quality-report.md` và `research.json`, kiểm chứng các nguồn gốc, 
 | `FREE_TIER_CONFIRMED is missing or not true` | Kiểm tra Free Tier/no billing; thêm repository Variable đúng tên hoặc tick confirm_free_tier cho manual run. |
 | Missing GEMINI_API_KEY | Tạo repository Secret đúng tên, không đưa key vào Variables/YAML. |
 | Model review expired/invalid | Xem pricing & model documentation, sửa allowlist/ngày xác minh, chạy dry-run. |
-| HTTP 404/503/429 | Xem model_attempts; model pool thử tuần tự trong ngân sách. Quota chung/hết budget dừng; không chạy lại liên tục. |
+| HTTP 404/503/429 | Xem model_attempts; model pool thử tuần tự theo quota từng model. Quota chung thực tế dừng; không chạy lại liên tục. |
 | NO_QUALIFIED_TOPICS | Chạy discovery-only (0 request) và xem topic_decisions từng ứng viên; bổ sung nguồn liên quan; không hạ chất lượng chỉ để đủ số bài. |
 | DEFERRED | Giữ nguyên state, chạy lại vào chu kỳ phù hợp; xem stage_progress để biết đã xong bước nào. |
 | QUALITY_REJECTED | Xem research_reports/quality-report.md, không đăng bản rejected. |
@@ -150,4 +140,4 @@ Xem `quality-report.md` và `research.json`, kiểm chứng các nguồn gốc, 
 
 ## 8. Repo layout & QA
 
-`src/config.py` cấu hình; `network.py` fetch bảo vệ URL; `collect.py` collector; `intelligence.py` scoring/duplicate; `selection.py` evidence-first shortlist và lý do quyết định; `research.py` dossier + brief validation; `schemas.py` schema; `ai.py` model pool/ledger; `editorial.py` validation/export; `main.py` orchestrator; `storage.py` state. `prompts/` tách hướng dẫn từng stage. `tests/` chạy trên CI không gọi Gemini. `docs/QA-REPORT.md` ghi kết quả thực tế và giới hạn. GitHub Actions và Gemini Free Tier đều có quota/điều kiện; không cam kết chi phí bằng 0 khi tài khoản billing enabled hoặc vượt hạn mức GitHub. Bản này không kiểm tra billing tự động và không sử dụng API trả phí làm fallback.
+`src/model_quota.py` quota/pacing theo từng model; `src/config.py` cấu hình; `network.py` fetch bảo vệ URL; `collect.py` collector; `intelligence.py` scoring/duplicate; `selection.py` evidence-first shortlist và lý do quyết định; `research.py` dossier + brief validation; `schemas.py` schema; `ai.py` model pool/ledger; `editorial.py` validation/export; `main.py` orchestrator; `storage.py` state. `prompts/` tách hướng dẫn từng stage. `tests/` chạy trên CI không gọi Gemini. `docs/QA-REPORT.md` ghi kết quả thực tế và giới hạn. GitHub Actions và Gemini Free Tier đều có quota/điều kiện; không cam kết chi phí bằng 0 khi tài khoản billing enabled hoặc vượt hạn mức GitHub. Bản này không kiểm tra billing tự động và không sử dụng API trả phí làm fallback.
