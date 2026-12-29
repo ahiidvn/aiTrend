@@ -7,7 +7,8 @@ from .network import Fetcher
 from .collect import collect,sitemap_links
 from .ai import Gemini,AIError,QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,estimate_tokens,GUARD,budget_snapshot
 from .schemas import TopicBatch,Article,Review,ResearchBrief
-from .research import validate_brief, dossier_info, source_policy
+from .research import validate_brief, dossier_info, source_policy, citation_contract
+from .evidence_ids import normalize_brief, normalize_article
 from .selection import select_candidates
 from .intelligence import score_topic,weighted,QUALITY_MAX,duplicate,rank_evidence,topic_key
 from .editorial import validate_article,export,history_entry,find_internal,sitemap_overlap
@@ -16,20 +17,36 @@ from .source_context import build_evidence_context
 
 STATUSES={'SUCCESS','PARTIAL_SUCCESS','NO_QUALIFIED_TOPICS','RATE_LIMITED','QUOTA_EXHAUSTED','CONFIG_ERROR','FAILED','DRY_RUN','DISCOVERY_ONLY','DEFERRED','QUALITY_REJECTED'}
 def report_base(run,mode):
-    return dict(run_id=run,mode=mode,started_at=stamp(),status='FAILED',sources_checked=0,sources_successful=0,sources_failed=0,discovered_topics=0,duplicate_topics=0,selected_topics=0,rejected_topics=0,generated_articles=0,quality_gate_results=[],research_reports=[],topic_decisions=[],stage_progress=[],models_used=[],model_attempts=[],model_skips=[],api_requests=0,token_usage=0,cache_hits=0,warnings=[],errors=[],output_paths=[])
+    return dict(run_id=run,mode=mode,started_at=stamp(),status='FAILED',sources_checked=0,sources_successful=0,sources_failed=0,discovered_topics=0,duplicate_topics=0,selected_topics=0,rejected_topics=0,generated_articles=0,quality_gate_results=[],research_reports=[],topic_decisions=[],stage_progress=[],models_used=[],model_attempts=[],model_skips=[],api_requests=0,token_usage=0,cache_hits=0,warnings=[],errors=[],output_paths=[],ready_output_paths=[],rejected_output_paths=[],checkpoint_paths=[],citation_normalizations=[],editorial_version=EDITORIAL_VERSION)
 def prompt(root,*names):
     shared=('editorial_standard','content_contracts')
     return '\n\n'.join((root/'prompts'/f'{name}.md').read_text(encoding='utf-8') for name in (*shared,*names))
 def bounded_data(evidence,other,prompt_text,s,schema):
     cap=s.max_input_tokens
-    for length in (5000,3500,2500,1500,1000,500):
+    for length in ((2500,1500,1000,500) if schema is ResearchBrief else (3500,2500,1500,1000,500)):
         data={**other,'evidence':build_evidence_context(evidence,length,other)}
+        if 'topic' in data:
+            from .schemas import Topic
+            data['citation_contract']=citation_contract(Topic.model_validate(data['topic']),evidence,s)
         # Volatile access timestamps must not invalidate cached stages on the next run.
         if 'source_dossier' in data:
             data['source_dossier']={**data['source_dossier'],'observed_signals':[{k:v for k,v in x.items() if k!='observed_at'} for x in data['source_dossier']['observed_signals']]}
         full=GUARD+prompt_text+json.dumps(data,ensure_ascii=False,separators=(',',':'))+json.dumps(schema.model_json_schema(),ensure_ascii=False)
         if estimate_tokens(full)+128<cap: return data
     raise AIError('Research payload too large for configured budget')
+
+def checkpoint(root,run,t,evidence,stage,value,report,errors=None):
+    # Inspectable intermediate data; never treated as a publishable article.
+    # Run / stage values are controlled by the CLI and editorial pipeline.
+    from .storage import safe_path
+    dest=safe_path(root/'reports','checkpoints',slug(run),topic_key(t)) / (stage+'.json')
+    atomic_json(dest,{'status':'unreviewed_checkpoint','stage':stage,'topic':t.model_dump(),
+                      'editorial_version':EDITORIAL_VERSION,'sources':[e.public() for e in evidence],
+                      'validation_errors':errors or [],'data':value.model_dump() if hasattr(value,'model_dump') else value})
+    relative=dest.relative_to(root).as_posix()
+    paths=report.setdefault('checkpoint_paths',[])
+    if relative not in paths: paths.append(relative)
+
 
 def pending_add(state,t,evidence,reason,s):
     key=topic_key(t); rows=state.data['pending']; rows[:]=[p for p in rows if p.get('id')!=key]
@@ -72,7 +89,9 @@ def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring):
     p=prompt(root,'article_writer','editorial_revision')
     data=bounded_data(ev,{'topic':t.model_dump(),'research_brief':brief.model_dump(),'article_to_repair':a.model_dump(),'review':first,'source_policy':source_policy(t,ev,s)},p,s,Article)
     ai.stage='revision'
-    a=ai.ask(p,data,Article)
+    a,fixes=normalize_article(ai.ask(p,data,Article),ev)
+    ai.report.setdefault('citation_normalizations',[]).extend({'topic_id':topic_key(t),'stage':ai.stage,**f} for f in fixes)
+    checkpoint(root,ai.run_id,t,ev,'revision',a,ai.report)
     final,errs,warns,count=evaluate(root,s,t,a,ev,brief,ai,history,scoring,'final_review')
     rounds.append(final)
     for attempt in range(s.max_repairs):
@@ -80,7 +99,9 @@ def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring):
         p=prompt(root,'article_writer','editorial_revision','repair')
         data=bounded_data(ev,{'topic':t.model_dump(),'research_brief':brief.model_dump(),'article_to_repair':a.model_dump(),'review':final,'source_policy':source_policy(t,ev,s)},p,s,Article)
         ai.stage=f'repair_{attempt+1}'
-        a=ai.ask(p,data,Article)
+        a,fixes=normalize_article(ai.ask(p,data,Article),ev)
+        ai.report.setdefault('citation_normalizations',[]).extend({'topic_id':topic_key(t),'stage':ai.stage,**f} for f in fixes)
+        checkpoint(root,ai.run_id,t,ev,ai.stage,a,ai.report)
         final,errs,warns,count=evaluate(root,s,t,a,ev,brief,ai,history,scoring,f'final_review_after_repair_{attempt+1}')
         rounds.append(final)
     result={**final,'source_policy':source_policy(t,ev,s),'review_rounds':rounds,'score_change':round(final['quality_score']-first['quality_score'],1),'required_threshold':s.min_article_quality_score,'research_dossier':dossier_info(ev)}
@@ -126,22 +147,28 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                 policy=source_policy(t,evidence,s)
                 rd={'topic':t.model_dump(),'source_dossier':dossier_info(evidence),'source_policy':policy}
                 ai.stage='research_brief'
-                brief=ai.ask(rp,bounded_data(evidence,rd,rp,s,ResearchBrief),ResearchBrief,max_output=8000)
+                brief,fixes=normalize_brief(ai.ask(rp,bounded_data(evidence,rd,rp,s,ResearchBrief),ResearchBrief,max_output=8000),evidence)
+                report.setdefault('citation_normalizations',[]).extend({'topic_id':topic_key(t),'stage':ai.stage,**f} for f in fixes)
                 brief_errors=validate_brief(brief,t,evidence,s)
+                checkpoint(root,run,t,evidence,ai.stage,brief,report,brief_errors)
                 report['research_reports'].append({'topic':t.title,'status':'rejected' if brief_errors else 'verified_structure','errors':brief_errors,**dossier_info(evidence)})
                 if brief_errors:
                     # One targeted correction instead of abandoning the candidate for a fixable schema/evidence mistake.
                     ai.stage='research_repair'
                     correction={**rd,'previous_brief':brief.model_dump(),'validation_errors':brief_errors}
                     repair_prompt=rp+'\nSửa chính xác các lỗi kiểm tra; không thêm dữ kiện không có trong nguồn.'
-                    brief=ai.ask(repair_prompt,bounded_data(evidence,correction,repair_prompt,s,ResearchBrief),ResearchBrief,max_output=8000)
+                    brief,fixes=normalize_brief(ai.ask(repair_prompt,bounded_data(evidence,correction,repair_prompt,s,ResearchBrief),ResearchBrief,max_output=8000),evidence)
+                    report.setdefault('citation_normalizations',[]).extend({'topic_id':topic_key(t),'stage':ai.stage,**f} for f in fixes)
                     brief_errors=validate_brief(brief,t,evidence,s)
+                    checkpoint(root,run,t,evidence,ai.stage,brief,report,brief_errors)
                     report['research_reports'].append({'topic':t.title,'status':'rejected' if brief_errors else 'verified_structure_after_repair','errors':brief_errors,**dossier_info(evidence)})
                 if brief_errors:
                     report['rejected_topics']+=1; rejected_hold(state,t,evidence); pending_remove(state,t); state.save(); continue
                 data=bounded_data(evidence,{'topic':t.model_dump(),'research_brief':brief.model_dump(),'website':s.target_website,'language':s.language,'source_policy':policy},p,s,Article)
                 ai.stage='draft'
-                article=ai.ask(p,data,Article)
+                article,fixes=normalize_article(ai.ask(p,data,Article),evidence)
+                report.setdefault('citation_normalizations',[]).extend({'topic_id':topic_key(t),'stage':ai.stage,**f} for f in fixes)
+                checkpoint(root,run,t,evidence,'draft',article,report)
                 article,review,errors,warnings,count=repair_and_review(root,s,t,article,evidence,brief,ai,state.data['history'],scoring)
                 overlap=sitemap_overlap(article,sitemap)
                 if overlap:
@@ -154,10 +181,12 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                     errors.append('Render/validation failed: '+type(e).__name__); review['gate_passed']=False; review['gate_errors']=list(errors); status='rejected'; path=export(root,s,t,article,evidence,score,review,errors,warnings,count,[],status,brief=brief)
                 report['output_paths'].append(path); report['quality_gate_results'].append({'topic':t.title,'score':review.get('quality_score',0),'status':status,'errors':errors,'reader_value':review.get('reader_value',{}),'editorial_version':EDITORIAL_VERSION})
                 if status=='ready':
+                    report['ready_output_paths'].append(path)
                     state.data['history'].append(history_entry(t,article,path,evidence,brief)); report['generated_articles']+=1
                     for e in evidence: state.data['processed'][e.url]={'updated':e.updated or e.published,'at':stamp()}
                     pending_remove(state,t)
                 else:
+                    report['rejected_output_paths'].append(path)
                     report['rejected_topics']+=1; rejected_hold(state,t,evidence); pending_remove(state,t)
                 state.prune(s); state.save()
             except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,ConfigError):
@@ -172,7 +201,7 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
 
 def summary(report):
     # No untrusted text in Markdown table / GitHub commands.
-    lines=['# AI Trend & Blog Intelligence',f"Status: **{report['status']}**",'', '| Metric | Value |','|---|---:|']
+    lines=['# AI Trend & Blog Intelligence '+report.get('editorial_version',EDITORIAL_VERSION),f"Status: **{report['status']}**",'', '| Metric | Value |','|---|---:|']
     for k in ('sources_checked','sources_successful','sources_failed','discovered_topics','duplicate_topics','selected_topics','rejected_topics','generated_articles','api_requests','token_usage','cache_hits'): lines.append(f'| {k.replace("_"," ")} | {report[k]} |')
     lines.extend(['','Model(s): '+', '.join(report['models_used']),'','## Editorial quality','| Article | Score | Status |','|---|---:|---|'])
     for i,row in enumerate(report['quality_gate_results'],1): lines.append(f"| {i} | {row['score']} | {row['status']} |")
@@ -187,7 +216,9 @@ def summary(report):
     for attempt in report.get('model_attempts',[]):
         safe=lambda x: re.sub(r'[^a-zA-Z0-9_.-]','_',str(x))[:100]
         lines.append(f"| {safe(attempt.get('stage',''))} | {safe(attempt.get('model',''))} | {safe(attempt.get('response_error',attempt.get('outcome','')))} | {safe(attempt.get('duration_seconds',''))} |")
-    lines.append('Full research evidence, review rounds and output paths are stored in the execution JSON.')
+    if report['mode']=='full' and not report['generated_articles']:
+        lines.append('No ready article generated. See the research reports and checkpoint paths; do not publish unreviewed checkpoints.')
+    lines.extend(['',f"Intermediate checkpoints saved: {len(report.get('checkpoint_paths',[]))} (not publishable)",f"Verified citation ID normalizations: {len(report.get('citation_normalizations',[]))}",'Full research evidence, review rounds and output paths are stored in the execution JSON.'])
     return '\n'.join(lines)+'\n'
 
 def main(argv=None,root=ROOT):

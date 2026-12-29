@@ -1,6 +1,10 @@
-# AI Trend & Blog Intelligence v2.3 — Provider Quota & Editorial Value
+# AI Trend & Blog Intelligence v2.4 — Evidence Recovery & Editorial Quality
 
 Nền tảng nghiên cứu công nghệ AI và biên tập bài tiếng Việt cho **ahi.id.vn**, vận hành trên GitHub Actions bằng Gemini Developer API Free Tier. Không có server, frontend, database server hay tự động xuất bản Blogger. Đây là công cụ hỗ trợ biên tập; mọi bài đạt ngưỡng vẫn cần con người kiểm tra trước khi đăng.
+
+## Latest update: v2.4 — Evidence Recovery
+
+Sửa lỗi hồ sơ nghiên cứu của lượt chạy `52460665439-1`: chỉ dùng document ID trong prompt; chuẩn hóa nhầm ID registry khi đoạn trích xác định được đúng một tài liệu; không tính nguồn chưa có trích đoạn hợp lệ. Phân biệt tài liệu chính thức/README của dự án với nguồn đối chiếu độc lập. Chủ đề repository đủ chiều sâu có thể được viết trong phạm vi tài liệu dự án, bắt buộc công khai giới hạn chưa có đối chiếu độc lập. Không hạ điểm chất lượng 90/100. Các checkpoint chưa kiểm duyệt được lưu dưới `reports/checkpoints/<run>/<topic>/` và kèm trong workflow artifact. Quota từng model vẫn theo v2.3, không có cap tổng. Thời gian cooldown HTTP 503/504 được rút ngắn; HTTP 404 và chặn quota nhà cung cấp vẫn giữ nguyên. Xem [EVIDENCE-RECOVERY-v2.4.md](docs/EVIDENCE-RECOVERY-v2.4.md).
 
 ## Latest update: v2.3 — Provider Quota
 

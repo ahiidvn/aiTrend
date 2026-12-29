@@ -9,7 +9,8 @@ from markdown_it import MarkdownIt
 from .network import canonical_url,FetchError
 from .storage import atomic_text,atomic_json,safe_path,slug,digest,stamp
 from .intelligence import words,similarity,weighted,QUALITY_MAX,duplicate,fingerprint,topic_key
-from .research import is_prompt_topic,independent_sources,dossier_info,source_policy
+from .research import is_prompt_topic,independent_sources,dossier_info,source_policy,coverage_errors,PRIMARY_POLICIES
+from .evidence_ids import grounded
 from .content_audit import EDITORIAL_VERSION
 
 MD=MarkdownIt('commonmark',{'html':False,'linkify':False,'typographer':False}).enable('table')
@@ -25,8 +26,7 @@ def validate_claims(a,evidence):
     if not claims: errors.append('No mapped factual claims')
     for c in claims:
         if c.source_id not in index: errors.append('Unknown claim evidence ID'); continue
-        q=' '.join(c.excerpt.split()); body=' '.join(index[c.source_id].text.split())
-        if len(q)<12 or len(q.split())>20 or q not in body: errors.append('Claim excerpt not present verbatim or outside length bounds')
+        if not grounded(c.excerpt,index[c.source_id]): errors.append('Claim excerpt not present verbatim or outside length bounds')
         if not c.claim.strip(): errors.append('Empty claim')
     return errors
 
@@ -55,12 +55,11 @@ def validate_article(a,t,evidence,history,s=None):
     count=len(words(' '.join(sections_text(a))))
     if count<(s.min_article_words if s else 350): errors.append('Article too short for useful editorial review')
     if s:
-        cited={c.source_id for c in all_claims(a)}
-        policy=source_policy(t,evidence,s); cited_policy=source_policy(t,[e for e in evidence if e.id in cited],s)
-        if policy=='multi_source' and cited_policy!='multi_source': errors.append('Article claims lack independent publisher coverage')
-        if policy=='official_primary_only' and cited_policy=='insufficient': errors.append('Article claims lack official primary-source coverage')
-        if policy=='insufficient': errors.append('Article source policy insufficient')
-        if policy=='official_primary_only' and not any(re.search(r'(chưa|không)[^.]{0,150}độc lập',x,re.I) for x in a.limitations): errors.append('Disclose lack of independent verification in limitations')
+        index={e.id:e for e in evidence}
+        cited={c.source_id for c in all_claims(a) if c.source_id in index and grounded(c.excerpt,index[c.source_id])}
+        policy=source_policy(t,evidence,s)
+        errors.extend(coverage_errors(t,evidence,[e for e in evidence if e.id in cited],s,article=True))
+        if policy in PRIMARY_POLICIES and not any(re.search(r'(chưa|không)[^.]{0,150}độc lập',x,re.I) for x in a.limitations): errors.append('Disclose lack of independent verification in limitations')
         # Stop obvious filler: repeated long paragraphs and near-identical sections.
         paragraphs=[' '.join(words(p)) for section in a.sections for p in section.markdown.split('\n\n') if len(words(p))>=35]
         if len(paragraphs)!=len(set(paragraphs)): errors.append('Repeated paragraphs')
@@ -218,7 +217,7 @@ def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,statu
     try:
         if status=='ready':
             body=assemble(a,t,evidence,internal)
-            if meta['source_policy']=='official_primary_only': body='*Phạm vi xác minh: bài phân tích dựa trên tài liệu chính thức, chưa có đối chiếu độc lập. Các ví dụ đề xuất chưa được thử nghiệm.*\n\n'+body
+            if meta['source_policy'] in PRIMARY_POLICIES: body='*Phạm vi xác minh: bài phân tích dựa trên tài liệu của nhà phát triển hoặc dự án, chưa có đối chiếu độc lập. Các ví dụ đề xuất chưa được thử nghiệm.*\n\n'+body
             front=yaml.safe_dump(meta,allow_unicode=True,sort_keys=False,width=120)
             # H1 is archive title only; Blogger receives body fragment.
             atomic_text(temp/'article.md','---\n'+front+'---\n\n# '+markdown_escape(a.title)+'\n\n'+body)

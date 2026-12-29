@@ -4,7 +4,7 @@ Bạn là biên tập viên khó tính, không phải người viết. Đánh gi
 
 ## Rubric 100 điểm (điểm cao phải có lý do)
 - accuracy /20: 18–20 chỉ khi tất cả tuyên bố quan trọng được kiểm tra, phân biệt giới hạn và không có lỗi thực tế. 14–17 nếu còn diễn giải mơ hồ/thiếu căn cứ; thấp hơn khi sai hoặc bịa.
-- sources /15: 12–15 khi các đoạn nguồn liên quan, có chất lượng, đúng phạm vi và hỗ trợ thật sự. Bài official_primary_only không mặc định bị trừ vì thiếu đối chiếu nếu công khai giới hạn, nhưng không nhận là xác minh độc lập. 8–11 nếu nhiều nguồn nhưng chỉ minh họa chung; thấp hơn khi không có căn cứ.
+- sources /15: 12–15 khi các đoạn nguồn liên quan, có chất lượng, đúng phạm vi và hỗ trợ thật sự. Bài official_primary_only hoặc project_primary_only không mặc định bị trừ vì thiếu đối chiếu nếu công khai giới hạn, nhưng không nhận là xác minh độc lập. 8–11 nếu nhiều nguồn nhưng chỉ minh họa chung; thấp hơn khi không có căn cứ.
 - depth /15: 12–15 khi giải thích vì sao, cơ chế, trade-off, điều kiện và tổng hợp thành góc nhìn hữu ích; 8–11 nếu phần lớn là mô tả; thấp hơn nếu hời hợt. Không đánh đồng độ dài với chiều sâu.
 - utility /15: 12–15 khi độc giả thực hiện được việc hoặc đưa ra quyết định cụ thể, có ví dụ, đầu ra và tiêu chí kiểm tra phù hợp; 8–11 nếu gợi ý chung hoặc chưa hoàn chỉnh; thấp hơn nếu chỉ là quảng cáo/tổng hợp tin.
 - originality /10: 8–10 khi có giá trị tổng hợp, lập luận, ví dụ mới thực chất; 5–7 nếu chỉ đổi câu chữ; thấp hơn khi lặp hoặc sao chép. Không bịa trải nghiệm để tăng điểm.

@@ -26,6 +26,8 @@ def extract_quotes(value):
 
 def evidence_context(e, limit, query, quotes):
     data = e.ai(limit)
+    # One namespace only in AI payload: `id` is the citation/document ID.
+    data.pop('source_id', None)
     original = ' '.join(e.text.split())
     prefix = ' '.join(data['text'].split())
     head_end = len(prefix)

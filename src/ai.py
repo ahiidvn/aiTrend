@@ -96,6 +96,19 @@ class Gemini:
         self.unavailable=set()
         self.stage="unspecified"
         self.health=self.state.data.setdefault("model_health",{})
+        # v2.3 put even transient 503/504 failures in 45-minute global cooldowns.
+        # Shorten those legacy cooldowns without touching 404, rate or daily blocks.
+        changed=False
+        for model,entry in list(self.health.items()):
+            if entry.get('reason') not in {'HTTP_503','HTTP_504','HTTP_502','HTTP_500','HTTP_408','timeout','truncated_output'} or entry.get('policy_version')==2: continue
+            try:
+                old=datetime.fromisoformat(entry['until'])
+                if old.tzinfo is None: continue
+                short=old-timedelta(minutes=max(0,self.s.model_cooldown_minutes-2))
+                entry['until']=min(old,short,now()+timedelta(minutes=2)).isoformat()
+                entry['policy_version']=2; changed=True
+            except (KeyError,ValueError,TypeError): continue
+        if changed: self.state.save()
         self.report.setdefault('model_attempts',[])
         self.report.setdefault('model_skips',[])
         self.report.setdefault('model_skip_details',[])
@@ -117,8 +130,9 @@ class Gemini:
 
     def _cooldown(self,model,reason,minutes=None):
         minutes=self.s.model_cooldown_minutes if minutes is None else minutes
+        if reason in {'HTTP_503','HTTP_504','HTTP_502','HTTP_500','HTTP_408','timeout','truncated_output'}: minutes=min(minutes,2)
         if minutes:
-            self.health[model]={'until':(now()+timedelta(minutes=minutes)).isoformat(),'reason':reason}
+            self.health[model]={'until':(now()+timedelta(minutes=minutes)).isoformat(),'reason':reason,'policy_version':2}
         self.state.save()
 
     def _skip(self,model,reason,until=None):
@@ -207,7 +221,9 @@ class Gemini:
                     if not temporary: done('failed',model); raise AIError(f'Gemini call failed ({type(exc).__name__})') from None
                     # An overloaded or timed-out model should not consume three attempts before rotation.
                     if code in (503,504) or attempt==self.s.max_retries or retry_after(exc)>90:
-                        self.unavailable.add(model); failures.append('rate' if code==429 else 'transient')
+                        # Temporary failures are skipped until their cooldown expires,
+                        # not permanently for the rest of a long editorial run.
+                        failures.append('rate' if code==429 else 'transient')
                         if code==429:
                             self._cooldown(model,'HTTP_429',max(60.,retry_after(exc))/60.)
                         elif code in (503,504,502,500,408) or 'timeout' in type(exc).__name__.lower():

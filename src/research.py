@@ -4,6 +4,7 @@ from dataclasses import replace
 from .intelligence import similarity,words,jaccard,fingerprint
 from .schemas import ResearchBrief
 from .ai import AIError
+from .evidence_ids import grounded, normalized
 
 PROMPT_TYPES={'AI Prompt Guide','Prompt Workflow'}
 def is_prompt_topic(t): return t.category=='prompts' or t.content_type in PROMPT_TYPES
@@ -17,14 +18,55 @@ def publisher(e):
 def independent_sources(evidence): return len({publisher(e) for e in evidence})
 
 PRIMARY_SCOPE={'How-to Tutorial','Technology Explained','AI Prompt Guide','Prompt Workflow','Practical Workflow','Tips & Tricks','Best Practices','Beginner Guide','Advanced Guide'}
+PRIMARY_POLICIES={'official_primary_only','project_primary_only'}
+
+def repository_key(e):
+    """Owner-authored repository landing page, not a third-party GitHub issue/search."""
+    u=urlsplit(e.url); parts=u.path.strip('/').split('/')
+    if u.hostname!='github.com' or len(parts)!=2 or not all(parts): return None
+    if publisher(e).casefold()!='github:'+parts[0].casefold(): return None
+    if parts[0].casefold() in {'topics','search','marketplace','orgs','users','collections','explore','trending'}: return None
+    return '/'.join(parts).casefold()
+
+def anchor_for(t,evidence):
+    return next((e for e in evidence if t.evidence_ids and e.id==t.evidence_ids[0]),None)
+
+def substantial_primary(e):
+    return len(e.text)>=1400 and len(set(words(e.text)))>=80
+
 def source_policy(t,evidence,s):
-    """Multi-source preferred. Narrow primary-source analysis is allowed, never a claim of independent verification."""
-    n=independent_sources(evidence)
+    """A project README can substantiate a scoped guide, not independent claims.
+    Independent coverage remains required for broad or comparative topics."""
+    n=independent_sources(evidence); anchor=anchor_for(t,evidence)
+    scoped=s.allow_primary_source_articles and t.content_type in PRIMARY_SCOPE and t.release_status in ('evergreen','unknown')
+    if scoped and anchor and repository_key(anchor) and anchor.reliability>=75 and substantial_primary(anchor):
+        return 'project_primary_only'
     if n>=s.min_independent_sources and (any(e.official for e in evidence) or n>=max(3,s.min_independent_sources)):
         return 'multi_source'
-    if s.allow_primary_source_articles and t.content_type in PRIMARY_SCOPE and t.release_status in ('evergreen','unknown') and any(e.official and e.reliability>=90 and len(e.text)>=1400 and len(set(words(e.text)))>=80 for e in evidence):
+    if scoped and any(e.official and e.reliability>=90 and substantial_primary(e) for e in evidence):
         return 'official_primary_only'
     return 'insufficient'
+
+def coverage_errors(t,evidence,cited,s,article=False):
+    policy=source_policy(t,evidence,s)
+    used_policy=source_policy(t,cited,s)
+    prefix='Article claims' if article else 'Research brief'
+    if policy=='multi_source' and used_policy!='multi_source':
+        return [prefix+(' lack independent publisher coverage' if article else ' lacks independent source coverage')]
+    if policy=='project_primary_only' and not any(e.id==t.evidence_ids[0] for e in cited):
+        return [prefix+' must cite the primary project repository']
+    if policy=='official_primary_only' and not any(e.official and e.reliability>=90 and substantial_primary(e) for e in cited):
+        return [prefix+(' lack official primary-source coverage' if article else ' must ground findings in substantive official primary source')]
+    if policy=='insufficient': return ['Article source policy insufficient' if article else 'Research requires sufficient relevant sources']
+    return []
+
+def citation_contract(t,evidence,s):
+    policy=source_policy(t,evidence,s)
+    return {'id_field':'id','source_policy':policy,'minimum_independent_publishers':s.min_independent_sources if policy=='multi_source' else 1,
+            'require_primary_repository_id':t.evidence_ids[0] if policy=='project_primary_only' else None,
+            'minimum_independent_publishers_without_official':max(3,s.min_independent_sources) if policy=='multi_source' else None,
+            'require_official_document':policy=='official_primary_only' or (policy=='multi_source' and independent_sources([e for e in evidence if not e.official])<max(3,s.min_independent_sources)),
+            'documents':[{'id':e.id,'publisher':publisher(e),'official':e.official,'primary_project':e.id==t.evidence_ids[0] and bool(repository_key(e)) if t.evidence_ids else False} for e in evidence]}
 
 
 STOP=set('ai new the a an for with and tool tools model models prompt prompts workflow workflows using use to in of on guide how from feature features update release công cụ mới hướng dẫn và cách sử dụng tạo với các một cho'.split())
@@ -60,22 +102,20 @@ def validate_brief(brief,t,evidence,s):
     if len(brief.findings)<3: errors.append('Research brief requires at least three distinct grounded findings')
     statements=set(); excerpts=set()
     for f in brief.findings:
-        normalized=' '.join(words(f.statement))
-        if not normalized or normalized in statements: errors.append('Duplicate or empty research finding')
-        statements.add(normalized)
-        ids=set(f.evidence_ids); used.add(f.excerpt_source_id)
+        statement_key=' '.join(words(f.statement))
+        if not statement_key or statement_key in statements: errors.append('Duplicate or empty research finding')
+        statements.add(statement_key)
+        ids=set(f.evidence_ids)
         if not ids or not ids<=index.keys() or f.excerpt_source_id not in ids:
             errors.append('Research finding references unknown or missing evidence'); continue
-        quote=' '.join(f.excerpt.split()); body=' '.join(index[f.excerpt_source_id].text.split())
-        if len(quote)<12 or len(quote.split())>20 or quote not in body: errors.append('Research evidence excerpt is not grounded')
+        quote=normalized(f.excerpt)
+        if not grounded(f.excerpt,index[f.excerpt_source_id]): errors.append('Research evidence excerpt is not grounded'); continue
+        used.add(f.excerpt_source_id)
         key=(f.excerpt_source_id,quote)
         if key in excerpts: errors.append('Research findings reuse the same evidence excerpt')
         excerpts.add(key)
     used_ev=[index[i] for i in used if i in index]
-    policy=source_policy(t,evidence,s)
-    if policy=='multi_source' and source_policy(t,used_ev,s)!='multi_source': errors.append('Research brief lacks independent source coverage')
-    if policy=='official_primary_only' and source_policy(t,used_ev,s)=='insufficient': errors.append('Research brief must ground findings in substantive official primary source')
-    if policy=='insufficient': errors.append('Research requires sufficient relevant sources')
+    errors.extend(coverage_errors(t,evidence,used_ev,s))
     unique_outline={x.strip().casefold() for x in brief.outline if x.strip()}
     if len(unique_outline)<4 or not brief.reader_problem.strip() or not any(x.strip() for x in brief.practical_examples): errors.append('Research brief lacks editorial structure or practical examples')
     if not all(x.strip() for x in (brief.audience,brief.distinct_angle,brief.reader_outcome,brief.practical_scenario,brief.verification_plan)) or len({x.strip().casefold() for x in brief.must_answer if x.strip()})<2:

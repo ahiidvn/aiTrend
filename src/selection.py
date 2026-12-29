@@ -4,7 +4,7 @@ import re
 from .collect import date_parse
 from .storage import now, slug, digest
 from .schemas import Topic, TopicScores
-from .research import diverse_evidence, source_policy, publisher, dossier_info, tokens
+from .research import diverse_evidence, source_policy, publisher, dossier_info, tokens, repository_key
 from .intelligence import duplicate, weighted, TOPIC_MAX, topic_key, similarity
 from .content_audit import EDITORIAL_VERSION
 
@@ -26,10 +26,12 @@ def matches_filters(e, category, product, topic):
 def related(anchor, other):
     if anchor.id == other.id or not substantive(other): return False
     a=tokens(anchor.title); b=tokens(other.title); body=tokens(other.text[:10000]); overlap=a&b
-    # Generic prompt docs can supply background to an evergreen, cross-tool technique;
-    # they cannot corroborate a particular product launch or popularity claim.
-    if anchor.evergreen and anchor.category == 'prompts' and other.evergreen and other.category == 'prompts':
-        return bool((a|tokens(anchor.text[:3000])) & PROMPT_TERMS and (b|body) & PROMPT_TERMS)
+    repo=repository_key(anchor)
+    if repo:
+        # Broad "prompt / agent" vocabulary does not corroborate a repository.
+        # Require the specific repository name or full slug in another source.
+        name=repo.split('/')[-1]
+        return repo in (other.url+' '+other.title+' '+other.text[:10000]).casefold() or (len(name)>=5 and name in other.title.casefold() and bool(overlap))
     return (len(overlap)>=2 and len(overlap)/max(1,min(len(a),len(b)))>=.35) or (len(a)>=3 and len(a&body)/len(a)>=.7 and bool(overlap))
 
 def make_topic(anchor, args, cats):
@@ -37,7 +39,7 @@ def make_topic(anchor, args, cats):
     if category not in cats: category='general'
     is_prompt=category=='prompts'
     product=args.product or anchor.source
-    if is_prompt and anchor.evergreen and not args.product: product='AI Prompt Engineering'
+    if is_prompt and anchor.evergreen and not args.product: product=repository_key(anchor) or 'AI Prompt Engineering'
     # Source title is the stable event identity; no fabricated release date or status.
     content_type='Prompt Workflow' if is_prompt else 'How-to Tutorial' if anchor.evergreen else 'Technology Explained'
     intent='Tutorial' if is_prompt or anchor.evergreen else 'Informational'
@@ -61,6 +63,10 @@ def select_candidates(ev,state,s,cats,scoring,args,report):
         try: t=Topic.model_validate(p['topic'])
         except ValueError: continue
         available=[byurl[u] for u in p.get('urls',[]) if u in byurl]
+        if available:
+            anchor=next((e for e in available if e.id==t.evidence_ids[0]),None) if t.evidence_ids else None
+            if anchor is None: continue
+            available=[anchor,*[e for e in available if related(anchor,e)]]
         if not available or not any(matches_filters(e,args.category,args.product,args.topic) for e in available): continue
         if args.category and t.category!=args.category: continue
         proposals.append((t,available[0],available,True))
@@ -84,6 +90,7 @@ def select_candidates(ev,state,s,cats,scoring,args,report):
         evidence=diverse_evidence(t,seed,[] if resumed and len(seed)==len(t.evidence_ids) else related_pool,s,prevalidated=True)
         if anchor.id not in {e.id for e in evidence}:
             row.update(status='rejected',reason='anchor missing from research dossier'); report['rejected_topics']+=1; continue
+        t.evidence_ids=[e.id for e in evidence]
         policy=source_policy(t,evidence,s)
         row.update(dossier_info(evidence),source_policy=policy)
         if policy=='insufficient':

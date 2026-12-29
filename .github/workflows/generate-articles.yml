@@ -83,13 +83,14 @@ jobs:
       - name: Commit reports, articles and state
         if: always() && !cancelled() && env.MODE != 'dry-run' && steps.generate.outcome != 'skipped'
         run: bash .github/commit-results.sh 'Save AI editorial run' state output rejected reports
-      - name: Upload execution files (fallback if Git push fails)
-        if: always() && !cancelled() && (failure() || env.MODE == 'dry-run')
+      - name: Upload execution files and editorial checkpoints
+        if: always() && !cancelled() && steps.generate.outcome != 'skipped'
         uses: actions/upload-artifact@v6
         with:
           name: editorial-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             reports/${{ github.run_id }}-${{ github.run_attempt }}.json
+            reports/checkpoints/${{ github.run_id }}-${{ github.run_attempt }}/**
             output/**
             rejected/**
           if-no-files-found: ignore

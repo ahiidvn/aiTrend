@@ -12,3 +12,9 @@ Nếu được cung cấp previous_brief và validation_errors, sửa đúng l�
 
 
 **Định dạng phản hồi:** Trả duy nhất một JSON object hoàn chỉnh, không code fence hoặc lời dẫn. Viết mỗi trường ngắn gọn nhưng đủ căn cứ; ưu tiên 3–6 phát hiện khác biệt, 4–7 mục dàn ý, 2–4 câu hỏi và ví dụ cụ thể. Mỗi trích dẫn là đoạn nguyên văn liên tục tối đa 20 từ, không dịch hoặc ghép đoạn. Không đưa toàn bộ bài viết vào brief. Nếu có mâu thuẫn hoặc thiếu dữ kiện, ghi giới hạn rõ ràng, không bịa để lấp trường.
+
+## Kiểm tra trước khi trả JSON
+- Mỗi finding chỉ ghi MỘT ID trong `evidence_ids`: đúng `evidence[].id` của đoạn `excerpt`. `excerpt_source_id` phải bằng chính ID đó, không phải source registry. Không gán thêm ID để tăng số nguồn.
+- Dựa trên `citation_contract.documents`, kiểm tra số publisher khác nhau thực sự được trích trong findings và điều kiện nguồn chính thức / repository chính. Với bài đa nguồn, chọn 3–5 phát hiện có ý nghĩa từ ít nhất số publisher yêu cầu. Không sao chép trích đoạn giả hoặc ép tài liệu chung nói về tính năng dự án.
+- Giữ đúng thực thể chính của topic, đặc biệt với repository GitHub; không chuyển bài giới thiệu repository thành hướng dẫn API chung không liên quan. Với bài phạm vi nguồn chính, có thể có nhiều phát hiện khác nhau từ chính tài liệu dự án; nêu rõ chưa đối chiếu độc lập.
+- Dùng nguyên văn đoạn liên tục được cung cấp (12 ký tự trở lên, tối đa 20 từ). Chọn excerpt đủ cụ thể để hỗ trợ statement, không chỉ trích tiêu đề. Nếu không đủ, thu hẹp phát hiện và ghi uncertainty.
