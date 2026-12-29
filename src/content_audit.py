@@ -6,7 +6,7 @@ from markdown_it import MarkdownIt
 from bs4 import BeautifulSoup
 from .intelligence import words
 
-EDITORIAL_VERSION = '2.6'
+EDITORIAL_VERSION = '2.7'
 _MD = MarkdownIt('commonmark', {'html': False}).enable('table')
 _VALUE_CHECKS = ('answer_complete', 'specific_analysis', 'actionable', 'coherent',
                  'natural_language', 'metadata_faithful')
@@ -81,7 +81,10 @@ def audit_article(article, topic, settings, brief=None):
         warnings.append('Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition')
     if occurrence >= 8 and occurrence / max(prose_words, 1) > .035:
         warnings.append('High exact phrase repetition; inspect for unnatural keyword stuffing')
-    return {'policy_version': EDITORIAL_VERSION, 'narrative_words': prose_words,
+    from .depth import enabled, measure
+    depth=measure(article,topic,settings) if enabled(settings) else None
+    if depth: errors.extend(depth['errors'])
+    return {'depth':depth,'policy_version': EDITORIAL_VERSION, 'narrative_words': prose_words,
             'section_narrative_words': section_counts, 'prompt_words': prompts,
             'repeated_long_sentence_count': len(repeats), 'near_duplicate_paragraphs': near_duplicate_count, 'repeated_word_ratio': ratio,
             'generic_headings': generic, 'potential_boilerplate_count': filler,

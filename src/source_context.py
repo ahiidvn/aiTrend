@@ -24,13 +24,23 @@ def extract_quotes(value):
     return result
 
 
-def evidence_context(e, limit, query, quotes):
+def evidence_context(e, limit, query, quotes, technical=False):
     data = e.ai(limit)
     # One namespace only in AI payload: `id` is the citation/document ID.
     data.pop('source_id', None)
     original = ' '.join(e.text.split())
     prefix = ' '.join(data['text'].split())
     head_end = len(prefix)
+    if technical:
+        # Keep raw code whitespace from the collected evidence, separately from
+        # normalized quote passages. Do not synthesize commands or config.
+        blocks=e.text.split('\n\n'); ranked_tech=[]
+        for i,block in enumerate(blocks):
+            hit=re.search(r'(?im)^\s*(?:\$\s*)?(?:git\s+clone|(?:python\d*\s+-m\s+)?pip\s+install|uv\s+|conda\s+|docker\s+|npm\s+|pnpm\s+|python\d*\s+|bash\s+|sh\s+|\./\S+|[a-zA-Z_][\w.-]*\s*=\s*[^=])',block)
+            heading=re.search(r'(?i)install|setup|configur|requirements|quick start|deploy|cài đặt|cấu hình',block[:160])
+            if (hit or heading) and 8<=len(block)<=1600:
+                ranked_tech.append((int(bool(hit))*3+int(bool(heading))+len(tokens(block)&query),i))
+        data['technical_passages']=[blocks[i] for _,i in sorted(sorted(ranked_tech,key=lambda x:(-x[0],x[1]))[:5],key=lambda x:x[1])]
     if head_end >= len(original):
         return data
     spans = []
@@ -82,4 +92,5 @@ def build_evidence_context(evidence, limit, other):
                    topic.get('feature',''), topic.get('angle',''), brief.get('reader_problem',''),
                    brief.get('distinct_angle',''), brief.get('seo_primary_keyword',''))))
     quotes = extract_quotes(other)
-    return [evidence_context(e, limit, query, quotes.get(e.id, set())) for e in evidence]
+    technical=topic.get('content_type') in ('How-to Tutorial','Beginner Guide','Advanced Guide','Practical Workflow','Problem & Solution','Best Practices')
+    return [evidence_context(e, limit, query, quotes.get(e.id, set()),technical=technical and limit>=1000) for e in evidence]

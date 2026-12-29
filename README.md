@@ -1,8 +1,14 @@
-# AI Trend & Blog Intelligence v2.6 — aHí Editorial Integrity
+# AI Trend & Blog Intelligence v2.7 — aHí Editorial Depth
 
 Nền tảng nghiên cứu công nghệ AI và biên tập bài tiếng Việt cho **ahi.id.vn**, vận hành trên GitHub Actions bằng Gemini Developer API Free Tier. Không có server, frontend, database server hay tự động xuất bản Blogger. Đây là công cụ hỗ trợ biên tập; mọi bài đạt ngưỡng vẫn cần con người kiểm tra trước khi đăng.
 
-## Latest update: v2.6 — aHí Editorial Integrity
+## Latest update: v2.7 — aHí Editorial Depth
+
+Không chấp nhận bài có các mục chỉ là dàn ý hoặc đoạn tóm tắt. Đếm phần văn xuôi thực sự (không tính heading, bảng, danh sách, code/prompt), áp dụng ngưỡng theo loại bài, phát triển từng mục thiếu và kiểm tra từng câu hỏi độc giả. AI prompt có sáu trường, đầu vào tái sử dụng, nhiệm vụ, ràng buộc, artifact đầu ra và kiểm tra chất lượng. Không đánh tráo lệnh terminal/thao tác GUI thành prompt. Giữ kiểm chứng nguồn, originality, Quality Gate 90/100, bản đối chứng cuối và duyệt thủ công. Số đo không phải chứng nhận chất lượng SEO hay độ đúng tuyệt đối.
+
+**Nâng cấp từ v2.6:** giải nén overlay v2.7 vào root repository. Không xóa config, state, output, reports hoặc rejected; không đổi quota. `editorial_depth_profile=deep` mặc định trong mã nguồn, không cần thêm biến hoặc ghi đè cấu hình. Chạy Validate project bằng commit mới, sau đó full một bài. Xem [EDITORIAL-DEPTH-v2.7.md](docs/EDITORIAL-DEPTH-v2.7.md), [bộ prompt video mẫu](docs/EXAMPLE-VIDEO-WORKFLOW-v2.7.md) và [QA](docs/QA-v2.7.md). Bài đã xuất từ v2.6 không tự cập nhật; ứng dụng giữ chống trùng và lịch sử, không tạo lại bài cũ chỉ vì nâng cấp.
+
+## Previous update: v2.6 — aHí Editorial Integrity
 
 Nâng cấp từ v2.5, thêm hồ sơ phong cách biên tập `prompts/ahi_editorial_voice.md`, đối chứng ý nghĩa của bằng chứng trước khi viết (`prewrite_integrity`) và lượt rà soát riêng sau Quality Gate (`integrity_final_review`). Bài phải thể hiện luận đề, phản đề, khuyến nghị có điều kiện và đóng góp thực hành nguyên bản trong chính văn. Kiểm tra tất cả claim và khối nội dung, từ chối đoạn dịch sát/ghép nguồn, kiểm tra chồng lặp chuỗi từ trên nguồn đã thu thập. Chỉ xuất ready khi tất cả điều kiện đạt, audit khớp digest của bài cuối. Chưa phải xác minh độc lập của con người hay kiểm tra đạo văn toàn Internet. Không bịa trải nghiệm của aHí; giữ yêu cầu duyệt thủ công.
 

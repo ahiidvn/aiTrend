@@ -63,7 +63,7 @@ def extract_page(body,limit):
     blocks=[]
     for node in main.select('h1,h2,h3,h4,p,li,pre,blockquote,table'):
         if node.find_parent(['pre','blockquote','table','li']): continue
-        value=node.get_text(' ',strip=True) if node.name!='pre' else node.get_text('\n',strip=True)
+        value=node.get_text(' ',strip=True) if node.name!='pre' else node.get_text('',strip=False).strip()
         value=' '.join(value.split()) if node.name!='pre' else value
         if value and value not in blocks: blocks.append(value)
     text='\n\n'.join(blocks) if blocks else ' '.join(main.get_text(' ',strip=True).split())

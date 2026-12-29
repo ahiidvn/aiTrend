@@ -31,3 +31,6 @@ min_article_words: 750
 allow_primary_source_articles: true
 model_cooldown_minutes: 45
 gemini_timeout_seconds: 150
+
+# Historical regression tests exercise legacy contracts; v2.7 tests explicitly enable deep.
+editorial_depth_profile: legacy

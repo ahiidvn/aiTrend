@@ -2,6 +2,7 @@ from pathlib import Path
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 import os, re
+from typing import Literal
 import yaml
 from pydantic import BaseModel, Field, ConfigDict
 
@@ -62,6 +63,7 @@ class Settings(BaseModel):
     model_cooldown_minutes: int = Field(default=45, ge=0, le=180)
     gemini_timeout_seconds: int = Field(default=150, ge=30, le=240)
     min_article_words: int = Field(default=750, ge=350, le=2000)
+    editorial_depth_profile: Literal['deep','legacy'] = 'deep'
 
 class Source(BaseModel):
     model_config = ConfigDict(extra='forbid')

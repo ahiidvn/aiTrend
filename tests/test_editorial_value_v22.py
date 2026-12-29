@@ -18,7 +18,7 @@ from test_ai import Fake
 def test_substantial_narrative_no_false_block(config, long_article, topic, brief):
     audit = audit_article(long_article, topic, config[0], brief)
     assert not audit['errors'] and audit['narrative_words'] >= 750
-    assert audit['policy_version'] == '2.6'
+    assert audit['policy_version'] == '2.7'
     assert audit['repeated_long_sentence_count'] == 0
 
 
@@ -178,7 +178,7 @@ def test_reader_value_pipeline_repair_and_report(root,topic,long_article,evidenc
     assert bool(list((root/'output').rglob('article.html')))==pass_final
     result=root/r['output_paths'][0]
     q=json.loads((result/'quality-report.json').read_text())
-    assert q['editorial_version']=='2.6' and q['quality_score']==100
+    assert q['editorial_version']=='2.7' and q['quality_score']==100
     assert q['review']['reader_value']['actionable']==pass_final
     assert q['review']['gate_passed']==pass_final
     assert len(q['review']['review_rounds'])==3
@@ -188,7 +188,7 @@ def test_reader_value_pipeline_repair_and_report(root,topic,long_article,evidenc
     assert 'Kiểm tra bằng mã nguồn' in (result/'quality-report.md').read_text()
     if pass_final:
         metadata=json.loads((result/'metadata.json').read_text())
-        assert metadata['editorial_version']=='2.6' and metadata['primary_keyword']==brief.seo_primary_keyword
+        assert metadata['editorial_version']=='2.7' and metadata['primary_keyword']==brief.seo_primary_keyword
         assert metadata['user_questions']==brief.must_answer and metadata['publication_date'] is None
 
 @pytest.mark.parametrize('dimension,score',[('seo',7),('vietnamese',7),('originality',7),('formatting',3)])

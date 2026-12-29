@@ -30,6 +30,29 @@ def validate_claims(a,evidence):
         if not c.claim.strip(): errors.append('Empty claim')
     return errors
 
+def _code_urls_allowed(text,evidence):
+    allowed=set()
+    for e in evidence:
+        try:
+            u=canonical_url(e.url); allowed.add(u)
+            path=urlsplit(u).path.strip('/')
+            if urlsplit(u).hostname=='github.com' and re.fullmatch(r'[\w.-]+/[\w.-]+',path):
+                allowed.add('https://github.com/'+path.removesuffix('.git')+'.git')
+        except FetchError: continue
+    for raw in re.findall(r'https?://[^\s\"\'<>`]+',text,re.I):
+        try:
+            if canonical_url(raw) not in allowed: return False
+        except FetchError: return False
+    return True
+
+
+def _prose_without_code(text):
+    lines=text.splitlines()
+    for tok in MD.parse(text):
+        if tok.type in ('fence','code_block') and tok.map:
+            for i in range(*tok.map): lines[i]=''
+    return '\n'.join(lines)
+
 def validate_article(a,t,evidence,history,s=None):
     errors=validate_claims(a,evidence); warnings=[]
     if a.category!=t.category: errors.append('Category differs from content plan')
@@ -44,7 +67,7 @@ def validate_article(a,t,evidence,history,s=None):
     for text in [a.introduction,*[s.markdown for s in a.sections],a.conclusion,metadata]:
         if not text.strip(): errors.append('Empty article section'); continue
         if re.search(r'\[(?:TODO|PLACEHOLDER|INSERT|TBD|điền[^\]]*)\]|\{\{[^}]+\}\}|\bLorem ipsum\b',text,re.I): errors.append('Unresolved placeholder')
-        if re.search(r'https?://|\[[^\]]*\]\s*\(|<\s*/?\s*(?:script|iframe|img|div|p|a|h[1-6]|style|form|object|svg)\b',text,re.I): errors.append('Unapproved URL or HTML in generated content')
+        if re.search(r'https?://|\[[^\]]*\]\s*\(|<\s*/?\s*(?:script|iframe|img|div|p|a|h[1-6]|style|form|object|svg)\b',text if text==metadata else _prose_without_code(text),re.I) or not all(_code_urls_allowed(tok.content,evidence) for tok in MD.parse(text) if tok.type in ('fence','code_block')): errors.append('Unapproved URL or HTML in generated content')
         prev_level=2
         for token in MD.parse(text):
             if token.type=='heading_open':
@@ -73,7 +96,7 @@ def validate_article(a,t,evidence,history,s=None):
                 if not all(x.strip() for x in (step.title,step.input,step.prompt,step.expected_output,step.validation,step.handoff)): errors.append('Incomplete prompt workflow step')
                 if step.kind=='ai_prompt' and len(words(step.prompt))<35: errors.append('Prompt step too short to be actionable')
                 if step.kind in ('command','action') and (len(words(step.input))+len(words(step.expected_output))+len(words(step.validation))+len(words(step.handoff))<20 or len(words(step.validation))<4): errors.append('Practical step lacks concrete context or verification')
-                if any('```' in x or '\r' in x or re.search(r'https?://|<\s*/?\s*(?:script|iframe|img|style)\b',x,re.I) for x in (step.title,step.input,step.prompt,step.expected_output,step.validation,step.handoff)): errors.append('Invalid prompt formatting or unsafe URL')
+                if any('```' in x or '\r' in x or re.search(r'https?://|<\s*/?\s*(?:script|iframe|img|style)\b',x,re.I) for x in (step.title,step.input,step.expected_output,step.validation,step.handoff)) or '```' in step.prompt or '\r' in step.prompt or re.search(r'<\s*/?\s*(?:script|iframe|img|style)\b',step.prompt,re.I) or (not _code_urls_allowed(step.prompt,evidence) if step.kind=='command' else bool(re.search(r'https?://',step.prompt,re.I))): errors.append('Invalid prompt formatting or unsafe URL')
                 if '\n' in step.title or len(step.title)>150: errors.append('Invalid workflow step title')
                 key=' '.join(words(step.prompt))
                 if key in seen: errors.append('Repeated workflow prompt')
@@ -87,7 +110,9 @@ def validate_article(a,t,evidence,history,s=None):
     d=duplicate(t,history,a)
     if d: errors.append(d)
     # Detect long copied substrings, excluding mapped excerpts from article body.
-    body_words=words(' '.join(sections_text(a)))
+    # Exact technical commands and code can legitimately reproduce documentation.
+    # Copy detection measures prose and authored AI prompts, not literal CLI syntax.
+    body_words=words(' '.join([*(_prose_without_code(x) for x in [a.introduction,*(v.markdown for v in a.sections),a.conclusion]),*(step.prompt for step in a.workflow_steps if step.kind=='ai_prompt')]))
     grams={' '.join(body_words[i:i+20]) for i in range(max(0,len(body_words)-19))}
     for e in evidence:
         src_words=words(e.text)
@@ -143,7 +168,7 @@ def assemble(a,t,evidence,internal):
         heading='## Bộ prompt nhiều bước: từ ý tưởng đến sản phẩm' if all(step.kind=='ai_prompt' for step in a.workflow_steps) else '## Quy trình thực hành từng bước'
         parts.extend([heading, '*Quy trình minh họa do hệ thống đề xuất, chưa được chạy thử; hãy điều chỉnh theo công cụ và kiểm tra đầu ra từng bước.*'])
         for i,step in enumerate(a.workflow_steps,1):
-            parts.extend([f'### Bước {i}: '+markdown_escape(step.title),'**Đầu vào:** '+markdown_escape(step.input),'```text\n'+step.prompt.strip()+'\n```' if step.kind!='action' else '**Thao tác:** '+markdown_escape(step.prompt),'**Đầu ra mong đợi:** '+markdown_escape(step.expected_output),'**Kiểm tra:** '+markdown_escape(step.validation),'**Chuyển tiếp:** '+markdown_escape(step.handoff)])
+            parts.extend([f'### Bước {i}: '+markdown_escape(step.title),'**Đầu vào:** '+markdown_escape(step.input),('**Prompt AI:**\n\n```text\n'+step.prompt.strip()+'\n```' if step.kind=='ai_prompt' else '**Lệnh thực thi:**\n\n```bash\n'+step.prompt.strip()+'\n```' if step.kind=='command' else '**Thao tác:** '+markdown_escape(step.prompt)),'**Đầu ra mong đợi:** '+markdown_escape(step.expected_output),'**Kiểm tra:** '+markdown_escape(step.validation),'**Chuyển tiếp:** '+markdown_escape(step.handoff)])
     parts.extend(['## Kết luận',a.conclusion.strip()+cite(a.conclusion_claims),'## Giới hạn và lưu ý','\n'.join('- '+markdown_escape(x) for x in a.limitations)])
     if internal:
         parts.extend(['## Bài viết liên quan','\n'.join(f'- [{markdown_escape(urlsplit(u).path.split("/")[-1].replace(".html","").replace("-"," "))}](<{u}>)' for u in internal)])
@@ -191,6 +216,14 @@ def quality_markdown(report):
         value_labels={'answer_complete':'Giải đáp đúng nhu cầu tìm kiếm','specific_analysis':'Phân tích cụ thể, có chiều sâu','actionable':'Ví dụ, thao tác hoặc quyết định có thể áp dụng','coherent':'Mạch bài rõ, các phần không trùng ý','natural_language':'Tiếng Việt tự nhiên','metadata_faithful':'Tiêu đề và mô tả đúng nội dung'}
         for k,label in value_labels.items(): lines.append('- '+label+': **'+('Đạt' if value.get(k) is True else 'Chưa đạt')+'**')
     audit=r.get('content_audit',{})
+    if audit.get('depth'):
+        d=audit['depth']; c=d['contract']; lines.extend(['','## Chiều sâu từng phần (không tính code, prompt, heading, danh sách)',f"- Diễn giải: {d['narrative_words']}/{c['minimum_narrative_words']} đơn vị từ",f"- Mục phát triển đầy đủ: {d['developed_sections']}/{d['required_developed_sections']}",'','| Mục | Từ | Đoạn phát triển |','|---|---:|---:|'])
+        for x in d['sections']: lines.append(f"| {x['index']} | {x['words']} | {x['developed_paragraphs']} |")
+        for x in d['workflow_steps']:
+            if x['prompt'] is not None: lines.append(f"- Prompt {x['index']}: {x['prompt']['words']} từ; trường thiếu/yếu: "+(', '.join(x['prompt']['missing_fields']) or 'không'))
+        for x in d['errors']: lines.append('- Lỗi chặn: '+markdown_escape(x))
+        for x in (r.get('integrity_audit') or {}).get('depth_checks',[]): lines.append('- '+markdown_escape(x['block_id']+': '+x['verdict']+' — '+x['rationale']))
+        for x in (r.get('integrity_audit') or {}).get('answer_checks',[]): lines.append('- Câu hỏi '+str(x['question_index']+1)+': '+markdown_escape(x['verdict']+' — '+x['rationale']))
     if audit:
         lines.extend(['','## Kiểm tra bằng mã nguồn (không phải điểm SEO)',f"- Phiên bản quy tắc: {audit.get('policy_version','—')}",f"- Số từ phần diễn giải, không gồm code/prompt: {audit.get('narrative_words',0)}",f"- Số từ trong bộ prompt: {audit.get('prompt_words',0)}",f"- Số câu dài bị lặp: {audit.get('repeated_long_sentence_count',0)}",f"- Đoạn văn dài gần trùng nhau: {audit.get('near_duplicate_paragraphs',0)}",f"- Tỷ lệ từ lặp trong các câu dài: {audit.get('repeated_word_ratio',0)*100:.1f}%",f"- Từ khóa dự kiến: {markdown_escape(audit.get('keyword',''))}",f"- Số lần xuất hiện cụm từ chính xác: {audit.get('exact_keyword_occurrences',0)} (chỉ để rà soát, không phải mật độ mục tiêu)"])
     voice=r.get('editorial_plan') or {}
@@ -233,8 +266,11 @@ def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,statu
         manifest=article_manifest(a); checked=review.get('integrity_audit') or {}
         if not review.get('gate_passed') or checked.get('passed') is not True or checked.get('errors') or checked.get('article_digest')!=manifest['article_digest']:
             raise ValueError('Ready export requires a passing integrity audit for the exact article')
-        audit=IntegrityReview.model_validate({k:checked.get(k) for k in IntegrityReview.model_fields})
+        audit=IntegrityReview.model_validate({k:checked[k] for k in IntegrityReview.model_fields if k in checked})
         if integrity_errors(audit,manifest): raise ValueError('Final integrity audit is incomplete or has blocking findings')
+        from .depth import enabled, measure, review_errors
+        if enabled(s) and (measure(a,t,s)['errors'] or not brief or review_errors(audit,manifest,brief)):
+            raise ValueError('Ready export requires passing section-level depth and reader-answer checks')
     stamp_value=stamp(); day=datetime.now(ZoneInfo(s.timezone)).date().isoformat()
     product=slug(t.product) or 'ai-product'; article_slug=slug(a.slug or a.title) or topic_key(t)
     base=root/('output' if status=='ready' else 'rejected'); target=safe_path(base,day,product,article_slug)

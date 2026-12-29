@@ -16,12 +16,19 @@ from .content_audit import audit_article,review_value_errors,EDITORIAL_VERSION
 from .source_context import build_evidence_context
 from .completion import writing_contract, expand_if_needed, recover_revision, deficit
 from .integrity import prepare_plan, final_integrity, overlap_report
+from .depth import enabled as deep_enabled, measure as measure_depth
 
 STATUSES={'SUCCESS','PARTIAL_SUCCESS','NO_QUALIFIED_TOPICS','RATE_LIMITED','QUOTA_EXHAUSTED','CONFIG_ERROR','FAILED','DRY_RUN','DISCOVERY_ONLY','DEFERRED','QUALITY_REJECTED'}
 def report_base(run,mode):
-    return dict(run_id=run,mode=mode,started_at=stamp(),status='FAILED',sources_checked=0,sources_successful=0,sources_failed=0,discovered_topics=0,duplicate_topics=0,selected_topics=0,rejected_topics=0,generated_articles=0,quality_gate_results=[],research_reports=[],topic_decisions=[],stage_progress=[],models_used=[],model_attempts=[],model_skips=[],api_requests=0,token_usage=0,cache_hits=0,warnings=[],errors=[],output_paths=[],ready_output_paths=[],rejected_output_paths=[],checkpoint_paths=[],citation_normalizations=[],completion_attempts=[],resumed_checkpoints=[],prewrite_integrity=[],integrity_reviews=[],editorial_version=EDITORIAL_VERSION)
+    return dict(run_id=run,mode=mode,started_at=stamp(),status='FAILED',sources_checked=0,sources_successful=0,sources_failed=0,discovered_topics=0,duplicate_topics=0,selected_topics=0,rejected_topics=0,generated_articles=0,quality_gate_results=[],research_reports=[],topic_decisions=[],stage_progress=[],models_used=[],model_attempts=[],model_skips=[],api_requests=0,token_usage=0,cache_hits=0,warnings=[],errors=[],output_paths=[],ready_output_paths=[],rejected_output_paths=[],checkpoint_paths=[],citation_normalizations=[],completion_attempts=[],depth_completion_attempts=[],resumed_checkpoints=[],prewrite_integrity=[],integrity_reviews=[],editorial_version=EDITORIAL_VERSION)
 def prompt(root,*names):
-    shared=('editorial_standard','content_contracts','ahi_editorial_voice')
+    # Use stage-specific policy to avoid spending context on full writer manuals
+    # during verification. The full article and evidence remain available.
+    shared=('editorial_standard','ahi_editorial_voice')
+    if any(n in names for n in ('article_writer','depth_completion','completion')):
+        shared+=('content_contracts','editorial_depth')
+    elif 'research_brief' in names:
+        shared+=('content_contracts',)
     return '\n\n'.join((root/'prompts'/f'{name}.md').read_text(encoding='utf-8') for name in (*shared,*names))
 def bounded_data(evidence,other,prompt_text,s,schema):
     cap=s.max_input_tokens
@@ -91,6 +98,17 @@ def evaluate(root,s,t,a,ev,brief,ai,history,scoring,stage,plan=None):
         result.update(integrity_audit=integrity,gate_errors=list(errs),gate_passed=not errs)
     return result,errs,warns,count
 
+def revision_feedback(review):
+    """Send actionable feedback rather than the report's repeated full metrics."""
+    out={k:review[k] for k in ('scores','quality_score','criterion_notes','reader_value','issues','improvements','blocking_issues','factual_issues','supported','original','fake_experience','gate_errors','deterministic_errors') if k in review}
+    audit=review.get('integrity_audit')
+    if audit:
+        out['integrity_audit']={k:audit.get(k,[]) for k in ('errors','issues')}
+        for key,passes in (('fact_checks','supported'),('block_checks','pass'),('depth_checks','pass'),('answer_checks','answered')):
+            out['integrity_audit'][key]=[v for v in audit.get(key,[]) if v.get('verdict')!=passes or v.get('missing') or v.get('source_use') in ('derivative','uncertain')]
+    return out
+
+
 def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring,resumed=False,plan=None):
     # Spend completion calls on missing prose/steps before asking the reviewer.
     # A restored revision has already passed the draft/revision stages in its
@@ -98,6 +116,15 @@ def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring,resumed=False,plan=
     remaining=3
     def complete(article,label):
         nonlocal remaining
+        if deep_enabled(s):
+            # Bounded correction rounds, not an API quota. Work on each deficient
+            # section before wasting a final review; stop if no measurable progress.
+            for _ in range(3):
+                before=measure_depth(article,t,s)
+                if not before['errors']: break
+                article,used=expand_if_needed(root,s,t,article,ev,brief,ai,history,label,prompt,bounded_data,checkpoint,plan=plan)
+                if not used or measure_depth(article,t,s)['deficit']>=before['deficit']: break
+            return article
         if remaining<=0: return article
         article,used=expand_if_needed(root,s,t,article,ev,brief,ai,history,label,
                                       prompt,bounded_data,checkpoint,plan=plan)
@@ -109,7 +136,7 @@ def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring,resumed=False,plan=
         first,errs,warns,count=evaluate(root,s,t,a,ev,brief,ai,history,scoring,'draft_review',plan=plan)
         rounds.append(first)
         p=prompt(root,'article_writer','editorial_revision')
-        data=bounded_data(ev,{'topic':t.model_dump(),'research_brief':brief.model_dump(),'article_to_repair':a.model_dump(),'review':first,'writing_contract':writing_contract(a,t,s),'source_policy':source_policy(t,ev,s),**({'editorial_plan':plan.model_dump()} if plan else {})},p,s,Article)
+        data=bounded_data(ev,{'topic':t.model_dump(),'research_brief':brief.model_dump(),'article_to_repair':a.model_dump(),'review':revision_feedback(first),'writing_contract':writing_contract(a,t,s),'source_policy':source_policy(t,ev,s),**({'editorial_plan':plan.model_dump()} if plan else {})},p,s,Article)
         ai.stage='revision'
         a,fixes=normalize_article(ai.ask(p,data,Article),ev)
         ai.report.setdefault('citation_normalizations',[]).extend({'topic_id':topic_key(t),'stage':ai.stage,**f} for f in fixes)
@@ -121,7 +148,7 @@ def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring,resumed=False,plan=
     for attempt in range(s.max_repairs):
         if not errs: break
         p=prompt(root,'article_writer','editorial_revision','repair')
-        data=bounded_data(ev,{'topic':t.model_dump(),'research_brief':brief.model_dump(),'article_to_repair':a.model_dump(),'review':final,'writing_contract':writing_contract(a,t,s),'source_policy':source_policy(t,ev,s),**({'editorial_plan':plan.model_dump()} if plan else {})},p,s,Article)
+        data=bounded_data(ev,{'topic':t.model_dump(),'research_brief':brief.model_dump(),'article_to_repair':a.model_dump(),'review':revision_feedback(final),'writing_contract':writing_contract(a,t,s),'source_policy':source_policy(t,ev,s),**({'editorial_plan':plan.model_dump()} if plan else {})},p,s,Article)
         ai.stage=f'repair_{attempt+1}'
         a,fixes=normalize_article(ai.ask(p,data,Article),ev)
         ai.report.setdefault('citation_normalizations',[]).extend({'topic_id':topic_key(t),'stage':ai.stage,**f} for f in fixes)
@@ -267,7 +294,7 @@ def summary(report):
         lines.append(f"| {safe(attempt.get('stage',''))} | {safe(attempt.get('model',''))} | {safe(attempt.get('response_error',attempt.get('outcome','')))} | {safe(attempt.get('duration_seconds',''))} |")
     if report['mode']=='full' and not report['generated_articles']:
         lines.append('No ready article generated. See the research reports and checkpoint paths; do not publish unreviewed checkpoints.')
-    lines.extend(['',f"Intermediate checkpoints saved: {len(report.get('checkpoint_paths',[]))} (not publishable)",f"Verified citation ID normalizations: {len(report.get('citation_normalizations',[]))}",f"Restored revisions: {len(report.get('resumed_checkpoints',[]))}",f"Targeted completion attempts: {len(report.get('completion_attempts',[]))}",f"Prewrite assessments: {len(report.get('prewrite_integrity',[]))}",f"Final integrity audits: {len(report.get('integrity_reviews',[]))}",'Full research evidence, review rounds and output paths are stored in the execution JSON.'])
+    lines.extend(['',f"Intermediate checkpoints saved: {len(report.get('checkpoint_paths',[]))} (not publishable)",f"Verified citation ID normalizations: {len(report.get('citation_normalizations',[]))}",f"Restored revisions: {len(report.get('resumed_checkpoints',[]))}",f"Targeted completion attempts: {len(report.get('completion_attempts',[]))}",f"Section-level depth completion attempts: {len(report.get('depth_completion_attempts',[]))}",f"Prewrite assessments: {len(report.get('prewrite_integrity',[]))}",f"Final integrity audits: {len(report.get('integrity_reviews',[]))}",'Full research evidence, review rounds and output paths are stored in the execution JSON.'])
     return '\n'.join(lines)+'\n'
 
 def main(argv=None,root=ROOT):

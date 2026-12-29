@@ -107,6 +107,20 @@ class IntegrityIssue(Strict):
     reason:str
     correction:str
 
+class DepthAssessment(Strict):
+    block_id:str
+    verdict:Literal['pass','revise']
+    excerpt:str
+    rationale:str
+    missing:list[str]
+
+class AnswerAssessment(Strict):
+    question_index:int
+    block_id:str
+    verdict:Literal['answered','partial','missing']
+    excerpt:str
+    rationale:str
+
 class IntegrityReview(Strict):
     fact_checks:list[FactAssessment]
     block_checks:list[BlockAssessment]
@@ -115,3 +129,16 @@ class IntegrityReview(Strict):
     conditional_judgment:EditorialAnchor
     original_contribution:EditorialAnchor
     issues:list[IntegrityIssue]
+    depth_checks:list[DepthAssessment]=Field(default_factory=list)
+    answer_checks:list[AnswerAssessment]=Field(default_factory=list)
+
+
+class SectionReplacement(Strict):
+    index:int
+    section:Section
+
+class DepthPatch(Strict):
+    replacements:list[SectionReplacement]
+    additional_sections:list[Section]
+    workflow_steps:list[WorkflowStep]
+

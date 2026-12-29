@@ -6,3 +6,5 @@
 Đối chiếu số đo chính xác trong writing_contract trước khi trả Article. Không được bỏ đoạn đang có nếu điều đó làm bài ngắn hơn ngưỡng. Sửa thiếu độ dài bằng nội dung mới, không dùng cách thay đồng nghĩa. Không yêu cầu tác giả thêm dữ kiện chưa xác minh để tăng số từ.
 
 Nếu review có `integrity_audit`, mọi lỗi tại đó là lỗi chặn dù điểm >=90. Xử lý đúng claim_id/block_id, đối chiếu excerpt và nguồn, không che lỗi bằng đổi tiêu đề hay cách nói. Bản sửa phải còn đủ lập luận độc lập, phản biện, phán đoán có điều kiện và đóng góp gốc. Không thêm dữ kiện hoặc trải nghiệm giả để làm bài dài hơn.
+
+V2.7: ưu tiên phát triển chính các mục chưa đạt, hoàn thiện các câu trả lời còn thiếu và sửa prompt theo six-field contract. Không tự xem một bản sửa ngắn gọn hơn là tốt hơn nếu mất giá trị. Đừng đổi loại bước để né tiêu chuẩn. Khi tiêu đề hứa quá khả năng xác minh, điều chỉnh tiêu đề, mô tả và toàn bộ phạm vi bài tương ứng, không chế lệnh.
