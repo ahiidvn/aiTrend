@@ -1,0 +1,181 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "completed_resumed",
+  "topic": {
+    "product": "f/prompts.chat",
+    "event": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+    "feature": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub prompt engineering projects"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "710168462d8390c6"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 13,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "2.6",
+  "sources": [
+    {
+      "id": "710168462d8390c6",
+      "url": "https://github.com/f/prompts.chat",
+      "title": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+      "source": "GitHub prompt engineering projects",
+      "source_id": "github_prompts",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2022-12-05T13:54:13+00:00",
+      "updated": "2026-12-29T03:11:00+00:00",
+      "accessed": "2026-12-29T07:37:27.321584+00:00",
+      "author": "",
+      "signal": 181739,
+      "publisher": "github:f",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/f/prompts.chat"
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "title": "Hướng dẫn tự host và tích hợp thư viện prompt prompts.chat",
+    "seo_title": "Cách tự host prompts.chat: Thư viện prompt mã nguồn mở cho AI",
+    "description": "Hướng dẫn cách tự host thư viện prompt mã nguồn mở prompts.chat, cấu hình hệ thống và tích hợp trực tiếp vào các công cụ AI thông qua MCP Server.",
+    "slug": "huong-dan-tu-host-prompts-chat",
+    "category": "prompts",
+    "tags": [
+      "prompts.chat",
+      "prompt-engineering",
+      "open-source",
+      "self-host",
+      "mcp-server"
+    ],
+    "summary": "Bài viết hướng dẫn chi tiết cách thiết lập, tự host kho lưu trữ prompt prompts.chat cho tổ chức hoặc cá nhân, cùng phương pháp tích hợp vào các công cụ AI thông qua MCP Server dựa trên tài liệu chính thức.",
+    "introduction": "Prompts.chat là thư viện prompt mã nguồn mở tương thích với nhiều mô hình AI như ChatGPT, Claude, Gemini, Llama và Mistral. Việc tự host thư viện này giúp cá nhân và tổ chức xây dựng một kho lưu trữ prompt riêng tư, toàn quyền kiểm soát cấu hình và xác thực. Bài viết này trình bày quy trình chuẩn bị, cài đặt và tích hợp thư viện vào môi trường làm việc thông qua giao thức MCP Server.",
+    "introduction_claims": [
+      {
+        "claim": "Thư viện prompts.chat là kho lưu trữ prompt mã nguồn mở tương thích với nhiều mô hình AI",
+        "source_id": "710168462d8390c6",
+        "excerpt": "The world's largest open-source prompt library for AI Works with ChatGPT, Claude, Gemini, Llama, Mistral, and more"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Tổng quan về dự án prompts.chat",
+        "markdown": "Dự án vốn được biết đến với tên gọi Awesome ChatGPT Prompts, cung cấp bộ sưu tập các câu lệnh được tinh chỉnh cho nhiều mô hình ngôn ngữ lớn khác nhau. Về mặt pháp lý, mã nguồn và nội dung do trang web tạo ra được phát hành theo giấy phép MIT, trong khi dữ liệu prompt từ cộng đồng được dành cho công chúng theo giấy phép CC0. Ngoài kho lưu trữ câu lệnh, dự án còn tích hợp các bot tự động, hệ thống bot giao việc theo nhóm và tài liệu hướng dẫn kỹ thuật prompt tương tác.",
+        "claims": [
+          {
+            "claim": "Mã nguồn và nội dung trang web sử dụng giấy phép MIT",
+            "source_id": "710168462d8390c6",
+            "excerpt": "Source code and site-authored content is licensed under the MIT License"
+          }
+        ]
+      },
+      {
+        "heading": "Phương pháp cài đặt và tự host thư viện",
+        "markdown": "Để triển khai thư viện prompt riêng tư, người dùng có thể sử dụng phương pháp cài đặt nhanh thông qua lệnh npx hoặc thiết lập thủ công từ kho lưu trữ Git. Lệnh `npx prompts.chat new my-prompt-library` cho phép khởi tạo nhanh cấu trúc dự án. Đối với phương pháp thủ công, sau khi clone kho lưu trữ, người dùng cần thực hiện `npm install` và `npm run setup`. Trình hướng dẫn thiết lập sẽ hỗ trợ cấu hình thương hiệu, chủ đề giao diện, phương thức xác thực (GitHub, Google, hoặc Azure AD) và các tính năng bổ sung. Dự án yêu cầu cơ sở dữ liệu PostgreSQL; đối với môi trường cloud, Neon là dịch vụ được khuyến nghị.",
+        "claims": [
+          {
+            "claim": "Dự án cung cấp lệnh cài đặt nhanh để khởi tạo kho prompt mới",
+            "source_id": "710168462d8390c6",
+            "excerpt": "Quick Start: npx prompts.chat new my-prompt-library cd my-prompt-library"
+          },
+          {
+            "claim": "Cơ sở dữ liệu được khuyến nghị là PostgreSQL",
+            "source_id": "710168462d8390c6",
+            "excerpt": "Recommended database: prompts.chat uses PostgreSQL. For a hosted database, we recommend Neon"
+          }
+        ]
+      },
+      {
+        "heading": "Tích hợp vào công cụ AI qua MCP Server",
+        "markdown": "Một tính năng mạnh mẽ của hệ sinh thái prompts.chat là khả năng kết nối trực tiếp với các công cụ AI thông qua giao thức MCP (Model Context Protocol). Người dùng có thể cấu hình máy chủ MCP bằng cách thêm URL máy chủ vào tệp cấu hình của công cụ AI tương thích. Với kết nối từ xa, người dùng chỉ cần trỏ cấu hình đến đường dẫn API của máy chủ prompts.chat đã triển khai. Việc này giúp truy xuất trực tiếp các câu lệnh chuẩn hóa trong không gian làm việc mà không cần sao chép thủ công.",
+        "claims": [
+          {
+            "claim": "Có thể tích hợp prompts.chat làm MCP server trong các công cụ AI",
+            "source_id": "710168462d8390c6",
+            "excerpt": "Use prompts.chat as an MCP server in your AI tools"
+          }
+        ]
+      },
+      {
+        "heading": "Quản trị và các lưu ý bảo mật",
+        "markdown": "Khi tự vận hành thư viện prompt riêng, người quản trị cần đặc biệt chú ý đến việc bảo mật các khóa API cho các dịch vụ OAuth (GitHub, Google, Azure AD). Việc cấu hình đúng các biến môi trường và phương thức xác thực là yếu tố quyết định để bảo vệ quyền truy cập vào kho dữ liệu nội bộ. Hiện tại, các hướng dẫn này dựa trên tài liệu chính thức từ dự án; người dùng nên thường xuyên kiểm tra kho lưu trữ để cập nhật các bản vá bảo mật và tính năng mới.",
+        "claims": [
+          {
+            "claim": "Trình hướng dẫn thiết lập cấu hình xác thực",
+            "source_id": "710168462d8390c6",
+            "excerpt": "The setup wizard configures branding, theme, authentication (GitHub/Google/Azure AD), and features"
+          }
+        ]
+      }
+    ],
+    "conclusion": "Việc tự host prompts.chat giúp người dùng sở hữu kho thư viện prompt riêng tư với khả năng cấu hình linh hoạt. Người dùng cần đảm bảo môi trường Node.js và cơ sở dữ liệu PostgreSQL đã được cài đặt đúng trước khi chạy các lệnh khởi tạo từ tài liệu chính thức.",
+    "conclusion_claims": [
+      {
+        "claim": "Tự host giúp triển khai thư viện prompt riêng tư với đầy đủ tính năng cấu hình",
+        "source_id": "710168462d8390c6",
+        "excerpt": "Deploy your own private prompt library with custom branding, themes, and authentication"
+      }
+    ],
+    "limitations": [
+      "Bài viết dựa trên tài liệu dự án tại thời điểm khảo sát, chưa bao gồm các đánh giá kiểm thử độc lập ở quy mô lớn.",
+      "Việc cấu hình xác thực OAuth phụ thuộc vào chính sách và hạn mức của các nhà cung cấp bên thứ ba như GitHub, Google hoặc Azure AD."
+    ],
+    "editorial_notes": [
+      "Đảm bảo người đọc nắm rõ yêu cầu môi trường Node.js trước khi bắt đầu.",
+      "Cảnh báo người dùng về việc quản lý các biến môi trường và khóa API an toàn."
+    ],
+    "workflow_steps": [
+      {
+        "kind": "ai_prompt",
+        "title": "Soạn thảo và tối ưu hóa hệ thống câu lệnh cá nhân hóa",
+        "input": "Chủ đề công việc và danh sách yêu cầu đầu vào từ người dùng",
+        "prompt": "Bạn là chuyên gia kỹ nghệ prompt, hãy phân tích chủ đề [INPUT] để xây dựng một tập hợp câu lệnh chi tiết gồm ngữ cảnh rõ ràng, vai trò chuyên gia, các bước thực hiện tuần tự, ràng buộc an toàn, định dạng kết quả đầu ra dạng bảng hoặc markdown, và tiêu chí tự kiểm tra để đảm bảo chất lượng trước khi đưa vào thư viện prompts.chat.",
+        "expected_output": "Một đoạn prompt hoàn chỉnh đáp ứng đủ các tiêu chuẩn kỹ thuật để lưu trữ trong kho cá nhân.",
+        "validation": "Kiểm tra xem prompt đã bao gồm đầy đủ vai trò, ngữ cảnh và ràng buộc định dạng đầu ra hay chưa.",
+        "handoff": "Chuyển sang bước cấu hình và tích hợp vào hệ thống máy chủ."
+      },
+      {
+        "kind": "ai_prompt",
+        "title": "Kiểm tra và đánh giá chất lượng prompt qua mô hình",
+        "input": "Tập hợp câu lệnh vừa được thiết kế từ bước trước",
+        "prompt": "Hãy đóng vai trò là một người phản biện kỹ thuật, đánh giá tập câu lệnh [INPUT] về độ rõ ràng, khả năng sinh lỗi, mức độ tương thích với các mô hình ngôn ngữ lớn như Claude và ChatGPT, đồng thời đề xuất ba điểm cải thiện cụ thể để tối ưu hóa hiệu suất thực thi trong môi trường làm việc thực tế.",
+        "expected_output": "Báo cáo đánh giá chi tiết kèm theo các đề xuất chỉnh sửa câu lệnh cụ thể.",
+        "validation": "Xác nhận các điểm cải thiện có giải quyết được vấn đề tiềm ẩn trong câu lệnh hay không.",
+        "handoff": "Chuyển sang bước đồng bộ và kiểm tra kết nối hệ thống."
+      },
+      {
+        "kind": "ai_prompt",
+        "title": "Xác thực khả năng tích hợp và đồng bộ câu lệnh qua MCP Server",
+        "input": "Cấu hình JSON của máy chủ MCP và danh sách prompt đã hoàn thiện",
+        "prompt": "Dựa trên cấu hình mcpServers được cung cấp trong [INPUT], hãy thực hiện kiểm tra logic giao tiếp giữa công cụ AI và máy chủ prompts.chat, mô phỏng quá trình truy xuất dữ liệu từ xa, kiểm tra độ trễ phản hồi và đưa ra kịch bản xử lý lỗi nếu kết nối bị gián đoạn.",
+        "expected_output": "Kịch bản xác thực kết nối thành công và phương án xử lý sự cố mạng.",
+        "validation": "Đảm bảo cấu hình JSON không có lỗi cú pháp và đường dẫn API phản hồi chính xác.",
+        "handoff": "Hoàn tất quy trình triển khai và sẵn sàng đưa vào vận hành thực tế."
+      }
+    ]
+  }
+}

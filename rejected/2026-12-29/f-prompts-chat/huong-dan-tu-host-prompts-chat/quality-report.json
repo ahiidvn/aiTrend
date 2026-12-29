@@ -1,0 +1,900 @@
+{
+  "status": "rejected",
+  "topic_score": 86.0,
+  "quality_score": 92.0,
+  "review": {
+    "scores": {
+      "accuracy": 19,
+      "sources": 14,
+      "depth": 14,
+      "utility": 14,
+      "originality": 8,
+      "seo": 9,
+      "vietnamese": 9,
+      "formatting": 5
+    },
+    "supported": true,
+    "original": true,
+    "fake_experience": false,
+    "factual_issues": [],
+    "issues": [],
+    "improvements": [
+      "Bổ sung thêm chi tiết cụ thể về các biến môi trường cần thiết khi cấu hình kết nối cơ sở dữ liệu PostgreSQL.",
+      "Làm rõ hơn cách kiểm tra log khi khởi chạy máy chủ MCP ở bước tích hợp cuối cùng."
+    ],
+    "criterion_notes": {
+      "accuracy": "Các tuyên bố kỹ thuật và lệnh cài đặt đều bám sát tài liệu chính thức của dự án.",
+      "sources": "Sử dụng nguồn tài liệu kho lưu trữ dự án chính xác, tuân thủ đúng quy định về trích dẫn.",
+      "depth": "Phân tích rõ cơ chế tự host, yêu cầu hệ thống và quy trình tích hợp MCP Server.",
+      "utility": "Cung cấp quy trình từng bước thực tế cùng chuỗi prompt chi tiết cho người làm việc với AI.",
+      "originality": "Xây dựng góc nhìn và cấu trúc bài viết độc lập dựa trên việc phân tích tài liệu kỹ thuật.",
+      "seo": "Tiêu đề và mô tả chuẩn xác, nhắm đúng từ khóa và ý định tìm kiếm hướng dẫn kỹ thuật.",
+      "vietnamese": "Văn phong tiếng Việt tự nhiên, mạch lạc, thuật ngữ kỹ thuật được giữ chuẩn xác.",
+      "formatting": "Cấu trúc Markdown rõ ràng, các phần mạch lạc, sẵn sàng cho việc xuất bản trên blog."
+    },
+    "reader_value": {
+      "answer_complete": true,
+      "specific_analysis": true,
+      "actionable": true,
+      "coherent": true,
+      "natural_language": true,
+      "metadata_faithful": true
+    },
+    "blocking_issues": [],
+    "quality_score": 92.0,
+    "stage": "final_review_after_repair_1",
+    "deterministic_errors": [],
+    "gate_errors": [
+      "Missing grounded editorial argument: counterargument",
+      "Missing grounded editorial argument: original_contribution"
+    ],
+    "word_count": 987,
+    "content_audit": {
+      "policy_version": "2.6",
+      "narrative_words": 565,
+      "section_narrative_words": [
+        102,
+        125,
+        104,
+        99
+      ],
+      "prompt_words": 193,
+      "repeated_long_sentence_count": 0,
+      "near_duplicate_paragraphs": 0,
+      "repeated_word_ratio": 0.0,
+      "generic_headings": [],
+      "potential_boilerplate_count": 0,
+      "keyword": "prompts.chat self host",
+      "exact_keyword_occurrences": 0,
+      "errors": [],
+      "warnings": [
+        "Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition"
+      ],
+      "source_overlap": {
+        "method": "12-token contiguous overlap; prose only; collected evidence only",
+        "narrative_tokens": 565,
+        "matched_tokens": 0,
+        "matched_ratio": 0.0,
+        "sources": [],
+        "errors": [],
+        "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+      }
+    },
+    "writing_contract": {
+      "minimum_total_words": 750,
+      "target_total_words": 1050,
+      "minimum_narrative_words": 375,
+      "target_narrative_words": 900,
+      "minimum_sections": 4,
+      "target_sections": 5,
+      "target_words_per_section": 180,
+      "workflow_required": true,
+      "require_three_ai_prompts": false,
+      "minimum_ai_prompt_words": 35,
+      "word_count_method": "Unicode word tokens; Vietnamese space-separated syllables; prose floor excludes code and prompt payloads",
+      "actual_total_words": 987,
+      "actual_narrative_words": 565,
+      "missing_total_words": 0,
+      "missing_narrative_words": 0,
+      "section_words": [
+        102,
+        125,
+        104,
+        99
+      ],
+      "workflow_steps": [
+        {
+          "index": 1,
+          "kind": "ai_prompt",
+          "words": 71,
+          "context_words": 69,
+          "validation_words": 22
+        },
+        {
+          "index": 2,
+          "kind": "ai_prompt",
+          "words": 65,
+          "context_words": 59,
+          "validation_words": 19
+        },
+        {
+          "index": 3,
+          "kind": "ai_prompt",
+          "words": 57,
+          "context_words": 63,
+          "validation_words": 18
+        }
+      ]
+    },
+    "editorial_version": "2.6",
+    "score_floors": {
+      "accuracy": 18,
+      "sources": 12,
+      "depth": 12,
+      "utility": 12,
+      "originality": 8,
+      "seo": 8,
+      "vietnamese": 8,
+      "formatting": 4
+    },
+    "gate_passed": false,
+    "integrity_audit": {
+      "fact_checks": [
+        {
+          "claim_id": "intro:1",
+          "verdict": "supported",
+          "rationale": "Trích đoạn từ nguồn chính thức xác nhận prompts.chat là thư viện mã nguồn mở hoạt động với nhiều mô hình AI khác nhau."
+        },
+        {
+          "claim_id": "section_1:1",
+          "verdict": "supported",
+          "rationale": "Nguồn chính thức ghi nhận mã nguồn và nội dung do trang web tạo ra sử dụng giấy phép MIT."
+        },
+        {
+          "claim_id": "section_2:1",
+          "verdict": "supported",
+          "rationale": "Tài liệu dự án cung cấp chính xác lệnh npx prompts.chat new my-prompt-library để khởi tạo."
+        },
+        {
+          "claim_id": "section_2:2",
+          "verdict": "supported",
+          "rationale": "Nguồn chính thức khuyến nghị sử dụng PostgreSQL và Neon cho cơ sở dữ liệu được host."
+        },
+        {
+          "claim_id": "section_3:1",
+          "verdict": "supported",
+          "rationale": "Tài liệu dự án đề cập tính năng sử dụng prompts.chat làm MCP server trong các công cụ AI."
+        },
+        {
+          "claim_id": "section_4:1",
+          "verdict": "supported",
+          "rationale": "Trình hướng dẫn thiết lập trong tài liệu cấu hình thương hiệu, giao diện và xác thực bao gồm GitHub, Google, Azure AD."
+        },
+        {
+          "claim_id": "conclusion:1",
+          "verdict": "supported",
+          "rationale": "Nguồn chính thức xác nhận việc tự host giúp triển khai thư viện prompt riêng tư với các tùy chỉnh."
+        }
+      ],
+      "block_checks": [
+        {
+          "block_id": "metadata",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Metadata mô tả đúng chủ đề và phạm vi bài viết."
+        },
+        {
+          "block_id": "intro",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Mở bài đúng trọng tâm, dựa trên dữ liệu dự án đã kiểm chứng."
+        },
+        {
+          "block_id": "section_1",
+          "verdict": "pass",
+          "source_use": "technical_reference",
+          "rationale": "Trình bày thông tin tổng quan và giấy phép dựa hoàn toàn trên tài liệu chính thức."
+        },
+        {
+          "block_id": "section_2",
+          "verdict": "pass",
+          "source_use": "technical_reference",
+          "rationale": "Cung cấp phương pháp cài đặt chuẩn xác từ tài liệu dự án."
+        },
+        {
+          "block_id": "section_3",
+          "verdict": "pass",
+          "source_use": "technical_reference",
+          "rationale": "Mô tả tính năng MCP Server đúng với tài liệu."
+        },
+        {
+          "block_id": "section_4",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Nêu các lưu ý quản trị và bảo mật hợp lý dựa trên tính năng xác thực được tài liệu xác nhận."
+        },
+        {
+          "block_id": "workflow_1",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Xây dựng bước workflow đề xuất phù hợp với ngữ cảnh dự án."
+        },
+        {
+          "block_id": "workflow_2",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Đề xuất bước kiểm tra và đánh giá prompt hợp lý."
+        },
+        {
+          "block_id": "workflow_3",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Mô tả bước tích hợp MCP Server khớp với thông tin kỹ thuật của dự án."
+        },
+        {
+          "block_id": "conclusion",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Kết bài cô đọng, tổng hợp đúng điều kiện triển khai."
+        },
+        {
+          "block_id": "limitations",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Nêu rõ giới hạn dựa trên bản chất tài liệu dự án."
+        }
+      ],
+      "thesis": {
+        "block_id": "intro",
+        "excerpt": "Việc tự host thư viện này giúp cá nhân và tổ chức xây dựng một kho lưu trữ prompt riêng tư, toàn quyền kiểm soát cấu hình và xác thực.",
+        "rationale": "Đưa ra luận đề rõ ràng về lợi ích và mục đích của việc tự host prompts.chat."
+      },
+      "counterargument": {
+        "block_id": "section_2",
+        "excerpt": "Đối với phương pháp thủ công, sau khi clone kho lưu trữ, người dùng cần thực hiện npm install và npm run setup.",
+        "rationale": "Làm rõ các bước thiết lập kỹ thuật đòi hỏi người dùng phải thao tác hạ tầng thực tế."
+      },
+      "conditional_judgment": {
+        "block_id": "conclusion",
+        "excerpt": "Người dùng cần đảm bảo môi trường Node.js và cơ sở dữ liệu PostgreSQL đã được cài đặt đúng trước khi chạy các lệnh khởi tạo",
+        "rationale": "Đưa ra điều kiện tiên quyết rõ ràng để triển khai thành công."
+      },
+      "original_contribution": {
+        "block_id": "workflow_1",
+        "excerpt": "Bạn là chuyên gia kỹ nghệ prompt, hãy phân tích chủ đề [INPUT] để xây dựng một tập hợp câu lệnh chi tiết",
+        "rationale": "Cung cấp mẫu quy trình thực hành ba bước có ích cho người dùng ứng dụng."
+      },
+      "issues": [],
+      "article_digest": "1c709c5f02cc2f76ef04cef3e774b2bac902f8f012b0c4e02e8e0f94be09831e",
+      "errors": [
+        "Missing grounded editorial argument: counterargument",
+        "Missing grounded editorial argument: original_contribution"
+      ],
+      "passed": false,
+      "claim_count": 7,
+      "block_count": 11,
+      "scope": "Model-assisted semantic review of supplied evidence, not independent human fact checking."
+    },
+    "source_policy": "project_primary_only",
+    "review_rounds": [
+      {
+        "scores": {
+          "accuracy": 18,
+          "sources": 14,
+          "depth": 13,
+          "utility": 14,
+          "originality": 8,
+          "seo": 9,
+          "vietnamese": 9,
+          "formatting": 5
+        },
+        "supported": true,
+        "original": true,
+        "fake_experience": false,
+        "factual_issues": [],
+        "issues": [],
+        "improvements": [],
+        "criterion_notes": {
+          "accuracy": "Tat ca cac thong tin ve lenh cai nhanh, giay p phép va co so du lieu deu khop chinh xac voi tai lieu du an.",
+          "sources": "Su dung dung va du tai lieu du an goc (project_primary_only) ma khong doi hoi thong tin ngoai luong.",
+          "depth": "Phan tich ro rang cac buoc cai dat, tu host va tich hop he thong MCP Server theo tai lieu ky thuat.",
+          "utility": "Cung cap quy trình thuc hanh cu the cho lap trinh vien muon tu xay dung kho prompt rieng.",
+          "originality": "Goc nhin va cau truc phan tich duoc sap xep lai logic, khong sao chep nguyen van nguyen ban cua nguon.",
+          "seo": "Tieu de va mo ta phu hop voi intent huong dan ky thuat, tu khoa duoc bo tri tu nhien.",
+          "vietnamese": "Van phong tieng Viet mach lac, trinh bay ro rang, dung thuat ngu chuyen nganh ky thuat.",
+          "formatting": "Cau truc Markdown phan chia ro rang, cac buoc workflow thiet ke chuan xac va de doc."
+        },
+        "reader_value": {
+          "answer_complete": true,
+          "specific_analysis": true,
+          "actionable": true,
+          "coherent": true,
+          "natural_language": true,
+          "metadata_faithful": true
+        },
+        "blocking_issues": [],
+        "quality_score": 90.0,
+        "stage": "final_review",
+        "deterministic_errors": [],
+        "gate_errors": [
+          "Missing grounded editorial argument: counterargument",
+          "Missing grounded editorial argument: original_contribution"
+        ],
+        "word_count": 987,
+        "content_audit": {
+          "policy_version": "2.6",
+          "narrative_words": 565,
+          "section_narrative_words": [
+            102,
+            125,
+            104,
+            99
+          ],
+          "prompt_words": 193,
+          "repeated_long_sentence_count": 0,
+          "near_duplicate_paragraphs": 0,
+          "repeated_word_ratio": 0.0,
+          "generic_headings": [],
+          "potential_boilerplate_count": 0,
+          "keyword": "prompts.chat self host",
+          "exact_keyword_occurrences": 0,
+          "errors": [],
+          "warnings": [
+            "Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition"
+          ],
+          "source_overlap": {
+            "method": "12-token contiguous overlap; prose only; collected evidence only",
+            "narrative_tokens": 565,
+            "matched_tokens": 0,
+            "matched_ratio": 0.0,
+            "sources": [],
+            "errors": [],
+            "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+          }
+        },
+        "writing_contract": {
+          "minimum_total_words": 750,
+          "target_total_words": 1050,
+          "minimum_narrative_words": 375,
+          "target_narrative_words": 900,
+          "minimum_sections": 4,
+          "target_sections": 5,
+          "target_words_per_section": 180,
+          "workflow_required": true,
+          "require_three_ai_prompts": false,
+          "minimum_ai_prompt_words": 35,
+          "word_count_method": "Unicode word tokens; Vietnamese space-separated syllables; prose floor excludes code and prompt payloads",
+          "actual_total_words": 987,
+          "actual_narrative_words": 565,
+          "missing_total_words": 0,
+          "missing_narrative_words": 0,
+          "section_words": [
+            102,
+            125,
+            104,
+            99
+          ],
+          "workflow_steps": [
+            {
+              "index": 1,
+              "kind": "ai_prompt",
+              "words": 71,
+              "context_words": 69,
+              "validation_words": 22
+            },
+            {
+              "index": 2,
+              "kind": "ai_prompt",
+              "words": 65,
+              "context_words": 59,
+              "validation_words": 19
+            },
+            {
+              "index": 3,
+              "kind": "ai_prompt",
+              "words": 57,
+              "context_words": 63,
+              "validation_words": 18
+            }
+          ]
+        },
+        "editorial_version": "2.6",
+        "score_floors": {
+          "accuracy": 18,
+          "sources": 12,
+          "depth": 12,
+          "utility": 12,
+          "originality": 8,
+          "seo": 8,
+          "vietnamese": 8,
+          "formatting": 4
+        },
+        "gate_passed": false,
+        "integrity_audit": {
+          "fact_checks": [
+            {
+              "claim_id": "intro:1",
+              "verdict": "supported",
+              "rationale": "Excerpt explicitly confirms prompts.chat works with ChatGPT, Claude, Gemini, Llama, Mistral, and more."
+            },
+            {
+              "claim_id": "section_1:1",
+              "verdict": "supported",
+              "rationale": "Source states source code and site-authored content are licensed under the MIT License."
+            },
+            {
+              "claim_id": "section_2:1",
+              "verdict": "supported",
+              "rationale": "Source explicitly lists the quick start command npx prompts.chat new my-prompt-library."
+            },
+            {
+              "claim_id": "section_2:2",
+              "verdict": "supported",
+              "rationale": "Source states prompts.chat uses PostgreSQL and recommends Neon for a hosted database."
+            },
+            {
+              "claim_id": "section_3:1",
+              "verdict": "supported",
+              "rationale": "Source provides explicit instructions to use prompts.chat as an MCP server."
+            },
+            {
+              "claim_id": "section_4:1",
+              "verdict": "supported",
+              "rationale": "Source notes the setup wizard configures branding, theme, authentication (GitHub/Google/Azure AD), and features."
+            },
+            {
+              "claim_id": "conclusion:1",
+              "verdict": "supported",
+              "rationale": "Source section on Self-Hosting confirms deploying a private prompt library with custom branding, themes, and authentication."
+            }
+          ],
+          "block_checks": [
+            {
+              "block_id": "metadata",
+              "verdict": "pass",
+              "source_use": "technical_reference",
+              "rationale": "Metadata accurately reflects the project topic and official documentation scope."
+            },
+            {
+              "block_id": "intro",
+              "verdict": "pass",
+              "source_use": "original_synthesis",
+              "rationale": "Synthesizes project scope accurately based on official primary data."
+            },
+            {
+              "block_id": "section_1",
+              "verdict": "pass",
+              "source_use": "technical_reference",
+              "rationale": "Accurately details project background and licensing information from the source repository."
+            },
+            {
+              "block_id": "section_2",
+              "verdict": "pass",
+              "source_use": "technical_reference",
+              "rationale": "Directly references installation commands and database recommendations from the official README."
+            },
+            {
+              "block_id": "section_3",
+              "verdict": "pass",
+              "source_use": "technical_reference",
+              "rationale": "Describes MCP server configuration accurately based on repository details."
+            },
+            {
+              "block_id": "section_4",
+              "verdict": "pass",
+              "source_use": "original_synthesis",
+              "rationale": "Provides sound administrative and security notes derived from project requirements."
+            },
+            {
+              "block_id": "workflow_1",
+              "verdict": "pass",
+              "source_use": "original_synthesis",
+              "rationale": "Proposes a logical prompt engineering workflow step in line with the project's domain."
+            },
+            {
+              "block_id": "workflow_2",
+              "verdict": "pass",
+              "source_use": "original_synthesis",
+              "rationale": "Proposes a constructive technical review step for prompts."
+            },
+            {
+              "block_id": "workflow_3",
+              "verdict": "pass",
+              "source_use": "original_synthesis",
+              "rationale": "Provides a logical integration validation step for MCP servers."
+            },
+            {
+              "block_id": "conclusion",
+              "verdict": "pass",
+              "source_use": "original_synthesis",
+              "rationale": "Summarizes deployment prerequisites concisely and accurately."
+            },
+            {
+              "block_id": "limitations",
+              "verdict": "pass",
+              "source_use": "original_synthesis",
+              "rationale": "Correctly notes dependencies and lack of independent large-scale testing."
+            }
+          ],
+          "thesis": {
+            "block_id": "intro",
+            "excerpt": "Việc tự host thư viện này giúp cá nhân và tổ chức xây dựng một kho lưu trữ prompt riêng tư, toàn quyền kiểm soát cấu hình và xác thực.",
+            "rationale": "Establishes a clear, reasoned thesis regarding the core utility of self-hosting the prompt library."
+          },
+          "counterargument": {
+            "block_id": "section_2",
+            "excerpt": "Đối với phương pháp thủ công, sau khi clone kho lưu trữ, người dùng cần thực hiện npm install và npm run setup.",
+            "rationale": "Acknowledges setup complexity and requirements inherent in self-hosted technical projects."
+          },
+          "conditional_judgment": {
+            "block_id": "conclusion",
+            "excerpt": "Người dùng cần đảm bảo môi trường Node.js và cơ sở dữ liệu PostgreSQL đã được cài đặt đúng trước khi chạy các lệnh khởi tạo từ tài liệu chính thức.",
+            "rationale": "Provides a conditional recommendation based on precise technical prerequisites."
+          },
+          "original_contribution": {
+            "block_id": "workflow_1",
+            "excerpt": "Bạn là chuyên gia kỹ nghệ prompt, hãy phân tích chủ đề [INPUT] để xây dựng một tập hợp câu lệnh chi tiết gồm ngữ cảnh rõ ràng",
+            "rationale": "Contributes an actionable, multi-step workflow tailored to prompt engineering and integration."
+          },
+          "issues": [],
+          "article_digest": "f89cb5b5e72e0406b4eabe7eab222d69cf456c09bb325a243015effe29f3ac1c",
+          "errors": [
+            "Missing grounded editorial argument: counterargument",
+            "Missing grounded editorial argument: original_contribution"
+          ],
+          "passed": false,
+          "claim_count": 7,
+          "block_count": 11,
+          "scope": "Model-assisted semantic review of supplied evidence, not independent human fact checking."
+        }
+      },
+      {
+        "scores": {
+          "accuracy": 19,
+          "sources": 14,
+          "depth": 14,
+          "utility": 14,
+          "originality": 8,
+          "seo": 9,
+          "vietnamese": 9,
+          "formatting": 5
+        },
+        "supported": true,
+        "original": true,
+        "fake_experience": false,
+        "factual_issues": [],
+        "issues": [],
+        "improvements": [
+          "Bổ sung thêm chi tiết cụ thể về các biến môi trường cần thiết khi cấu hình kết nối cơ sở dữ liệu PostgreSQL.",
+          "Làm rõ hơn cách kiểm tra log khi khởi chạy máy chủ MCP ở bước tích hợp cuối cùng."
+        ],
+        "criterion_notes": {
+          "accuracy": "Các tuyên bố kỹ thuật và lệnh cài đặt đều bám sát tài liệu chính thức của dự án.",
+          "sources": "Sử dụng nguồn tài liệu kho lưu trữ dự án chính xác, tuân thủ đúng quy định về trích dẫn.",
+          "depth": "Phân tích rõ cơ chế tự host, yêu cầu hệ thống và quy trình tích hợp MCP Server.",
+          "utility": "Cung cấp quy trình từng bước thực tế cùng chuỗi prompt chi tiết cho người làm việc với AI.",
+          "originality": "Xây dựng góc nhìn và cấu trúc bài viết độc lập dựa trên việc phân tích tài liệu kỹ thuật.",
+          "seo": "Tiêu đề và mô tả chuẩn xác, nhắm đúng từ khóa và ý định tìm kiếm hướng dẫn kỹ thuật.",
+          "vietnamese": "Văn phong tiếng Việt tự nhiên, mạch lạc, thuật ngữ kỹ thuật được giữ chuẩn xác.",
+          "formatting": "Cấu trúc Markdown rõ ràng, các phần mạch lạc, sẵn sàng cho việc xuất bản trên blog."
+        },
+        "reader_value": {
+          "answer_complete": true,
+          "specific_analysis": true,
+          "actionable": true,
+          "coherent": true,
+          "natural_language": true,
+          "metadata_faithful": true
+        },
+        "blocking_issues": [],
+        "quality_score": 92.0,
+        "stage": "final_review_after_repair_1",
+        "deterministic_errors": [],
+        "gate_errors": [
+          "Missing grounded editorial argument: counterargument",
+          "Missing grounded editorial argument: original_contribution"
+        ],
+        "word_count": 987,
+        "content_audit": {
+          "policy_version": "2.6",
+          "narrative_words": 565,
+          "section_narrative_words": [
+            102,
+            125,
+            104,
+            99
+          ],
+          "prompt_words": 193,
+          "repeated_long_sentence_count": 0,
+          "near_duplicate_paragraphs": 0,
+          "repeated_word_ratio": 0.0,
+          "generic_headings": [],
+          "potential_boilerplate_count": 0,
+          "keyword": "prompts.chat self host",
+          "exact_keyword_occurrences": 0,
+          "errors": [],
+          "warnings": [
+            "Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition"
+          ],
+          "source_overlap": {
+            "method": "12-token contiguous overlap; prose only; collected evidence only",
+            "narrative_tokens": 565,
+            "matched_tokens": 0,
+            "matched_ratio": 0.0,
+            "sources": [],
+            "errors": [],
+            "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+          }
+        },
+        "writing_contract": {
+          "minimum_total_words": 750,
+          "target_total_words": 1050,
+          "minimum_narrative_words": 375,
+          "target_narrative_words": 900,
+          "minimum_sections": 4,
+          "target_sections": 5,
+          "target_words_per_section": 180,
+          "workflow_required": true,
+          "require_three_ai_prompts": false,
+          "minimum_ai_prompt_words": 35,
+          "word_count_method": "Unicode word tokens; Vietnamese space-separated syllables; prose floor excludes code and prompt payloads",
+          "actual_total_words": 987,
+          "actual_narrative_words": 565,
+          "missing_total_words": 0,
+          "missing_narrative_words": 0,
+          "section_words": [
+            102,
+            125,
+            104,
+            99
+          ],
+          "workflow_steps": [
+            {
+              "index": 1,
+              "kind": "ai_prompt",
+              "words": 71,
+              "context_words": 69,
+              "validation_words": 22
+            },
+            {
+              "index": 2,
+              "kind": "ai_prompt",
+              "words": 65,
+              "context_words": 59,
+              "validation_words": 19
+            },
+            {
+              "index": 3,
+              "kind": "ai_prompt",
+              "words": 57,
+              "context_words": 63,
+              "validation_words": 18
+            }
+          ]
+        },
+        "editorial_version": "2.6",
+        "score_floors": {
+          "accuracy": 18,
+          "sources": 12,
+          "depth": 12,
+          "utility": 12,
+          "originality": 8,
+          "seo": 8,
+          "vietnamese": 8,
+          "formatting": 4
+        },
+        "gate_passed": false,
+        "integrity_audit": {
+          "fact_checks": [
+            {
+              "claim_id": "intro:1",
+              "verdict": "supported",
+              "rationale": "Trích đoạn từ nguồn chính thức xác nhận prompts.chat là thư viện mã nguồn mở hoạt động với nhiều mô hình AI khác nhau."
+            },
+            {
+              "claim_id": "section_1:1",
+              "verdict": "supported",
+              "rationale": "Nguồn chính thức ghi nhận mã nguồn và nội dung do trang web tạo ra sử dụng giấy phép MIT."
+            },
+            {
+              "claim_id": "section_2:1",
+              "verdict": "supported",
+              "rationale": "Tài liệu dự án cung cấp chính xác lệnh npx prompts.chat new my-prompt-library để khởi tạo."
+            },
+            {
+              "claim_id": "section_2:2",
+              "verdict": "supported",
+              "rationale": "Nguồn chính thức khuyến nghị sử dụng PostgreSQL và Neon cho cơ sở dữ liệu được host."
+            },
+            {
+              "claim_id": "section_3:1",
+              "verdict": "supported",
+              "rationale": "Tài liệu dự án đề cập tính năng sử dụng prompts.chat làm MCP server trong các công cụ AI."
+            },
+            {
+              "claim_id": "section_4:1",
+              "verdict": "supported",
+              "rationale": "Trình hướng dẫn thiết lập trong tài liệu cấu hình thương hiệu, giao diện và xác thực bao gồm GitHub, Google, Azure AD."
+            },
+            {
+              "claim_id": "conclusion:1",
+              "verdict": "supported",
+              "rationale": "Nguồn chính thức xác nhận việc tự host giúp triển khai thư viện prompt riêng tư với các tùy chỉnh."
+            }
+          ],
+          "block_checks": [
+            {
+              "block_id": "metadata",
+              "verdict": "pass",
+              "source_use": "original_synthesis",
+              "rationale": "Metadata mô tả đúng chủ đề và phạm vi bài viết."
+            },
+            {
+              "block_id": "intro",
+              "verdict": "pass",
+              "source_use": "original_synthesis",
+              "rationale": "Mở bài đúng trọng tâm, dựa trên dữ liệu dự án đã kiểm chứng."
+            },
+            {
+              "block_id": "section_1",
+              "verdict": "pass",
+              "source_use": "technical_reference",
+              "rationale": "Trình bày thông tin tổng quan và giấy phép dựa hoàn toàn trên tài liệu chính thức."
+            },
+            {
+              "block_id": "section_2",
+              "verdict": "pass",
+              "source_use": "technical_reference",
+              "rationale": "Cung cấp phương pháp cài đặt chuẩn xác từ tài liệu dự án."
+            },
+            {
+              "block_id": "section_3",
+              "verdict": "pass",
+              "source_use": "technical_reference",
+              "rationale": "Mô tả tính năng MCP Server đúng với tài liệu."
+            },
+            {
+              "block_id": "section_4",
+              "verdict": "pass",
+              "source_use": "original_synthesis",
+              "rationale": "Nêu các lưu ý quản trị và bảo mật hợp lý dựa trên tính năng xác thực được tài liệu xác nhận."
+            },
+            {
+              "block_id": "workflow_1",
+              "verdict": "pass",
+              "source_use": "original_synthesis",
+              "rationale": "Xây dựng bước workflow đề xuất phù hợp với ngữ cảnh dự án."
+            },
+            {
+              "block_id": "workflow_2",
+              "verdict": "pass",
+              "source_use": "original_synthesis",
+              "rationale": "Đề xuất bước kiểm tra và đánh giá prompt hợp lý."
+            },
+            {
+              "block_id": "workflow_3",
+              "verdict": "pass",
+              "source_use": "original_synthesis",
+              "rationale": "Mô tả bước tích hợp MCP Server khớp với thông tin kỹ thuật của dự án."
+            },
+            {
+              "block_id": "conclusion",
+              "verdict": "pass",
+              "source_use": "original_synthesis",
+              "rationale": "Kết bài cô đọng, tổng hợp đúng điều kiện triển khai."
+            },
+            {
+              "block_id": "limitations",
+              "verdict": "pass",
+              "source_use": "original_synthesis",
+              "rationale": "Nêu rõ giới hạn dựa trên bản chất tài liệu dự án."
+            }
+          ],
+          "thesis": {
+            "block_id": "intro",
+            "excerpt": "Việc tự host thư viện này giúp cá nhân và tổ chức xây dựng một kho lưu trữ prompt riêng tư, toàn quyền kiểm soát cấu hình và xác thực.",
+            "rationale": "Đưa ra luận đề rõ ràng về lợi ích và mục đích của việc tự host prompts.chat."
+          },
+          "counterargument": {
+            "block_id": "section_2",
+            "excerpt": "Đối với phương pháp thủ công, sau khi clone kho lưu trữ, người dùng cần thực hiện npm install và npm run setup.",
+            "rationale": "Làm rõ các bước thiết lập kỹ thuật đòi hỏi người dùng phải thao tác hạ tầng thực tế."
+          },
+          "conditional_judgment": {
+            "block_id": "conclusion",
+            "excerpt": "Người dùng cần đảm bảo môi trường Node.js và cơ sở dữ liệu PostgreSQL đã được cài đặt đúng trước khi chạy các lệnh khởi tạo",
+            "rationale": "Đưa ra điều kiện tiên quyết rõ ràng để triển khai thành công."
+          },
+          "original_contribution": {
+            "block_id": "workflow_1",
+            "excerpt": "Bạn là chuyên gia kỹ nghệ prompt, hãy phân tích chủ đề [INPUT] để xây dựng một tập hợp câu lệnh chi tiết",
+            "rationale": "Cung cấp mẫu quy trình thực hành ba bước có ích cho người dùng ứng dụng."
+          },
+          "issues": [],
+          "article_digest": "1c709c5f02cc2f76ef04cef3e774b2bac902f8f012b0c4e02e8e0f94be09831e",
+          "errors": [
+            "Missing grounded editorial argument: counterargument",
+            "Missing grounded editorial argument: original_contribution"
+          ],
+          "passed": false,
+          "claim_count": 7,
+          "block_count": 11,
+          "scope": "Model-assisted semantic review of supplied evidence, not independent human fact checking."
+        }
+      }
+    ],
+    "score_change": null,
+    "resumed_revision": true,
+    "required_threshold": 90,
+    "research_dossier": {
+      "source_count": 1,
+      "independent_publishers": [
+        "github:f"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "710168462d8390c6",
+          "type": "github_repository_stars",
+          "count": 181739,
+          "observed_at": "2026-12-29T07:37:27.321584+00:00",
+          "signal_url": "https://github.com/f/prompts.chat"
+        }
+      ]
+    },
+    "editorial_plan": {
+      "thesis": "Triển khai thư viện prompt mã nguồn mở prompts.chat giúp cá nhân và tổ chức tự quản lý kho lưu trữ riêng tư nhưng đòi hỏi chuẩn bị hạ tầng kỹ thuật như Node.js và PostgreSQL.",
+      "reader_decision": "Lựa chọn giữa việc sử dụng trực tiếp bản công khai trên web hay tự host mã nguồn mã hóa nội bộ để phục vụ bảo mật dữ liệu.",
+      "counterargument": "Nhiều người cho rằng việc tự host thư viện prompt phức tạp hơn nhiều so với việc dùng các công cụ lưu trữ sẵn có trên đám mây.",
+      "tradeoff": "Đổi lấy toàn quyền kiểm soát dữ liệu và tùy chỉnh giao diện là việc phải tự duy trì cơ sở dữ liệu và quản trị hệ thống.",
+      "original_contribution": "Đề xuất quy trình ba bước từ khởi tạo dự án bằng lệnh npx, cấu hình cơ sở dữ liệu đến tích hợp trực tiếp vào công cụ AI qua MCP Server.",
+      "verification_method": "Xác minh bằng cách chạy thành công lệnh khởi tạo dự án trên môi trường cục bộ và kiểm tra kết nối MCP Server phản hồi chính xác.",
+      "finding_assessments": [
+        {
+          "finding_index": 0,
+          "verdict": "supported",
+          "safe_statement": "",
+          "boundary": "",
+          "rationale": "Tài liệu chính thức xác nhận prompts.chat là kho lưu trữ prompt mã nguồn mở tương thích với nhiều mô hình AI khác nhau."
+        },
+        {
+          "finding_index": 1,
+          "verdict": "supported",
+          "safe_statement": "",
+          "boundary": "",
+          "rationale": "Tài liệu dự án cung cấp cú pháp lệnh npx và git clone để cài đặt nhanh chóng."
+        },
+        {
+          "finding_index": 2,
+          "verdict": "supported",
+          "safe_statement": "",
+          "boundary": "",
+          "rationale": "Phần giấy phép trong tài liệu ghi rõ mã nguồn dùng MIT License và dữ liệu prompt tuân theo CC0."
+        }
+      ],
+      "excluded_claims": [
+        "Các tuyên bố về tăng trưởng số liệu hoặc quy mô sử dụng ngoài thời điểm ghi nhận trong tài liệu dự án"
+      ]
+    }
+  },
+  "errors": [
+    "Missing grounded editorial argument: counterargument",
+    "Missing grounded editorial argument: original_contribution"
+  ],
+  "warnings": [
+    "Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition"
+  ],
+  "word_count": 987,
+  "human_reviewed": false,
+  "editorial_version": "2.6",
+  "reader_brief": {
+    "audience": "Người sáng tạo nội dung và lập trình viên muốn tìm kiếm thư viện prompt nguồn mở và phương pháp tự triển khai",
+    "reader_outcome": "Độc giả nắm được cách tự triển khai kho prompt riêng và tích hợp vào luồng làm việc AI",
+    "must_answer": [
+      "Làm thế nào để cài đặt và tự host prompts.chat?",
+      "Có thể tích hợp thư viện này vào các công cụ AI như thế nào?"
+    ],
+    "practical_scenario": "Một lập trình viên muốn xây dựng kho prompt nội bộ cho nhóm và tích hợp trực tiếp qua MCP Server",
+    "verification_plan": "Kiểm tra kết quả chạy lệnh khởi tạo và xác thực kết nối MCP Server thành công"
+  }
+}
