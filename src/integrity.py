@@ -140,12 +140,26 @@ def final_integrity(root,s,t,a,ev,brief,plan,ai,prompt,bounded_data,checkpoint,s
     from .depth import enabled, measure, review_errors
     manifest=article_manifest(a)
     p=prompt(root,'final_integrity'); ai.stage='integrity_'+stage
-    data=bounded_data(ev,{'topic':t.model_dump(),'research_brief':brief.model_dump(),'editorial_plan':plan.model_dump(),**manifest,**({'depth_measurement':measure(a,t,s)} if enabled(s) else {})},p,s,IntegrityReview)
-    audit=ai.ask(p,data,IntegrityReview,max_output=10000)
-    errors=integrity_errors(audit,manifest)
-    if enabled(s): errors.extend(review_errors(audit,manifest,brief))
-    errors=sorted(set(errors))
+    payload={'topic':t.model_dump(),'research_brief':brief.model_dump(),'editorial_plan':plan.model_dump(),**manifest,**({'depth_measurement':measure(a,t,s)} if enabled(s) else {})}
+    adaptive=s.prompt_format_policy=='adaptive'
+    if adaptive:
+        from .audit_completion import coverage_contract, coverage_targets, review_with_recovery
+        payload['coverage_contract']=coverage_contract(manifest,brief,enabled(s))
+        p+='\nReturn exactly one record per ID in coverage_contract. All arrays must be explicitly present; use the given IDs, not inferred numbering.'
+    data=bounded_data(ev,payload,p,s,IntegrityReview)
+    audit_stage=ai.stage
+    if adaptive:
+        audit,errors,incomplete=review_with_recovery(root,s,t,a,ev,brief,plan,ai,prompt,bounded_data,checkpoint,stage,manifest,p,data,enabled(s))
+    else:
+        audit=ai.ask(p,data,IntegrityReview,max_output=10000)
+        errors=integrity_errors(audit,manifest)
+        if enabled(s): errors.extend(review_errors(audit,manifest,brief))
+        errors=sorted(set(errors)); incomplete=False
+    ai.stage=audit_stage
     checkpoint(root,ai.run_id,t,ev,ai.stage,audit,ai.report,errors)
-    result={**audit.model_dump(),'article_digest':manifest['article_digest'],'errors':errors,'passed':not errors,'claim_count':len(manifest['claims']),'block_count':len(manifest['blocks']), 'scope':'Model-assisted semantic review of supplied evidence, not independent human fact checking.'}
-    ai.report.setdefault('integrity_reviews',[]).append({'topic_id':topic_key(t),'stage':ai.stage,'article_digest':manifest['article_digest'],'passed':not errors,'errors':errors,'claim_count':result['claim_count'],'block_count':result['block_count']})
+    result={**audit.model_dump(),'article_digest':manifest['article_digest'],'errors':errors,'passed':not errors,'audit_incomplete':incomplete,'claim_count':len(manifest['claims']),'block_count':len(manifest['blocks']), 'scope':'Model-assisted semantic review of supplied evidence, not independent human fact checking.'}
+    if adaptive:
+        required=coverage_contract(manifest,brief,enabled(s)); remaining=coverage_targets(audit,manifest,brief,enabled(s))
+        result['coverage']={'required_ids':required,'remaining_ids':remaining,'remaining_count':sum(len(v) for v in remaining.values())}
+    ai.report.setdefault('integrity_reviews',[]).append({'topic_id':topic_key(t),'stage':ai.stage,'article_digest':manifest['article_digest'],'passed':not errors,'audit_incomplete':incomplete,'errors':errors,'claim_count':result['claim_count'],'block_count':result['block_count'],**({'coverage':result['coverage']} if adaptive else {})})
     return result,errors

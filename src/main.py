@@ -24,7 +24,7 @@ def report_base(run,mode):
 def prompt(root,*names):
     # Use stage-specific policy to avoid spending context on full writer manuals
     # during verification. The full article and evidence remain available.
-    if names in (('workflow_step',),('legacy_workflow_step',),('adaptive_workflow_step',),('prompt_test_plan',),('prompt_test_run',),('prompt_test_judge',)): return (root/'prompts'/f'{names[0]}.md').read_text(encoding='utf-8')
+    if names in (('workflow_step',),('legacy_workflow_step',),('adaptive_workflow_step',),('prompt_test_plan',),('prompt_test_run',),('prompt_test_judge',),('integrity_coverage',)): return (root/'prompts'/f'{names[0]}.md').read_text(encoding='utf-8')
     shared=('editorial_standard','ahi_editorial_voice')
     if any(n in names for n in ('article_writer','completion')):
         shared+=('content_contracts','editorial_depth')
@@ -96,7 +96,7 @@ def evaluate(root,s,t,a,ev,brief,ai,history,scoring,stage,plan=None):
         checkpoint(root,ai.run_id,t,ev,stage,review,ai.report)
         integrity,issues=final_integrity(root,s,t,a,ev,brief,plan,ai,prompt,bounded_data,checkpoint,stage)
         errs.extend(issues)
-        result.update(integrity_audit=integrity,gate_errors=list(errs),gate_passed=not errs)
+        result.update(integrity_audit=integrity,audit_incomplete=integrity.get('audit_incomplete',False),gate_errors=list(errs),gate_passed=not errs)
         if not errs and s.prompt_runtime_tests and s.prompt_format_policy=='adaptive':
             from .prompt_trials import test_article_prompts
             trials,trial_errors=test_article_prompts(root,s,t,a,ev,ai,checkpoint)
@@ -209,6 +209,9 @@ def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring,resumed=False,plan=
         rounds.append(final)
         for attempt in range(s.max_repairs):
             if not errs: break
+            # Incomplete reviewer records are not defects in the manuscript.
+            # Retain the article and resume its audit rather than rewriting it.
+            if final.get('audit_incomplete'): break
             if s.prompt_format_policy=='adaptive' and final.get('prompt_trials') and all(x.startswith('Prompt trial failed:') for x in errs):
                 old=a
                 for item in final['prompt_trials']:
@@ -397,7 +400,7 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                 try: path=export(root,s,t,article,evidence,score,review,errors,warnings,count,internal,status,brief=brief)
                 except (ValueError,FileExistsError) as e:
                     errors.append('Render/validation failed: '+type(e).__name__); review['gate_passed']=False; review['gate_errors']=list(errors); status='rejected'; path=export(root,s,t,article,evidence,score,review,errors,warnings,count,[],status,brief=brief)
-                report['output_paths'].append(path); report['quality_gate_results'].append({'topic':t.title,'score':review.get('quality_score',0),'status':status,'errors':errors,'reader_value':review.get('reader_value',{}),'editorial_version':EDITORIAL_VERSION,'word_count':count,'content_audit':review.get('content_audit',{}),'writing_contract':writing_contract(article,t,s),'integrity_passed':review.get('integrity_audit',{}).get('passed',False),'prompt_trial_status':[{'index':x['index'],'status':x['status']} for x in review.get('prompt_trials',[])]})
+                report['output_paths'].append(path); report['quality_gate_results'].append({'topic':t.title,'score':review.get('quality_score',0),'status':status,'errors':errors,'reader_value':review.get('reader_value',{}),'editorial_version':EDITORIAL_VERSION,'word_count':count,'content_audit':review.get('content_audit',{}),'writing_contract':writing_contract(article,t,s),'integrity_passed':review.get('integrity_audit',{}).get('passed',False),'audit_incomplete':review.get('audit_incomplete',False),'integrity_coverage':review.get('integrity_audit',{}).get('coverage',{}),'prompt_trial_status':[{'index':x['index'],'status':x['status']} for x in review.get('prompt_trials',[])]})
                 report['completion_queue'][-1].update(status=status,ending_deficit=measure_depth(article,t,s)['deficit'] if deep_enabled(s) else 0)
                 if status=='ready':
                     report['ready_output_paths'].append(path)
@@ -414,8 +417,12 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                         ending=measure_depth(article,t,s)['deficit']; prior=stalls.get(key,{})
                         fingerprint=digest([(e.id,digest(e.text)) for e in evidence])
                         same=prior.get('fingerprint')==fingerprint and prior.get('version')==EDITORIAL_VERSION
-                        count_stalls=(prior.get('count',0) if same else 0)+1 if ending>=starting_deficit else 0
-                        stalls[key]={'count':count_stalls,'fingerprint':fingerprint,'version':EDITORIAL_VERSION}
+                        audit_remaining=review.get('integrity_audit',{}).get('coverage',{}).get('remaining_count') if review.get('audit_incomplete') else None
+                        previous_remaining=prior.get('audit_remaining')
+                        audit_progress=same and isinstance(previous_remaining,int) and isinstance(audit_remaining,int) and audit_remaining<previous_remaining
+                        same_kind=(previous_remaining is None)==(audit_remaining is None)
+                        count_stalls=(prior.get('count',0) if same and same_kind else 0)+1 if ending>=starting_deficit and not audit_progress else 0
+                        stalls[key]={'count':count_stalls,'fingerprint':fingerprint,'version':EDITORIAL_VERSION,'audit_remaining':audit_remaining}
                         if count_stalls>=2:
                             rejected_hold(state,t,evidence)
                             if s.prompt_format_policy=='adaptive': pending_add(state,t,evidence,'held temporarily; resume after evidence change or hold expiry',s)
@@ -423,7 +430,7 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                             stalls.pop(key,None)
                             report['completion_queue'][-1]['disposition']='hold_24h_no_progress'
                         else:
-                            pending_add(state,t,evidence,'resume unfinished editorial candidate',s)
+                            pending_add(state,t,evidence,'resume incomplete integrity review' if review.get('audit_incomplete') else 'resume unfinished editorial candidate',s)
                             state.data.get('editorial_rejections',{}).pop(key,None)
                             report['completion_queue'][-1]['disposition']='resume'
                     else:
