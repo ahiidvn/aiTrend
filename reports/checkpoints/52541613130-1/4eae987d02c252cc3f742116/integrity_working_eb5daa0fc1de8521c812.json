@@ -1,0 +1,317 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "integrity_working_eb5daa0fc1de8521c812",
+  "topic": {
+    "product": "juliusbrussee/caveman",
+    "event": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "feature": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub prompt engineering projects"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "7c54fa4f1ed3ec23"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 11,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.0.1",
+  "sources": [
+    {
+      "id": "7c54fa4f1ed3ec23",
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "title": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+      "source": "GitHub prompt engineering projects",
+      "source_id": "github_prompts",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2026-04-04T10:03:00+00:00",
+      "updated": "2026-12-29T14:28:22+00:00",
+      "accessed": "2026-12-29T14:30:48.907683+00:00",
+      "author": "",
+      "signal": 129386,
+      "publisher": "github:juliusbrussee",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/JuliusBrussee/caveman",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2026-12-28T16:39:55+00:00",
+        "comments": 0,
+        "star_change": 15,
+        "observation_hours": 0.93
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "context_digest": "eb5daa0fc1de8521c812172e82bc39a0c09c549a3a29c1bbe6e85905ba407e9b",
+    "audit": {
+      "fact_checks": [
+        {
+          "claim_id": "intro:1",
+          "verdict": "supported",
+          "rationale": "Excerpt 'Caveman make your AI agent say less and read less. Code stay exact.' từ nguồn chứng minh trực tiếp rằng Caveman giúp rút gọn câu trả lời nhưng giữ nguyên mã nguồn."
+        },
+        {
+          "claim_id": "section_1:1",
+          "verdict": "supported",
+          "rationale": "Trích đoạn 'Every reply follows the same structure. Rule What it means Answer first [thing] [action] [reason]' xác nhận cấu trúc phản hồi cố định để tối ưu nội dung."
+        },
+        {
+          "claim_id": "section_2:1",
+          "verdict": "supported",
+          "rationale": "Nguồn tài liệu liệt kê rõ các mức nén token tương ứng với lệnh /caveman và /ultracave trong phần 'Pick your club'."
+        },
+        {
+          "claim_id": "section_3:1",
+          "verdict": "supported",
+          "rationale": "Trích đoạn 'One command. Mac, Linux, Windows. Caveman find your agents and your logins' xác nhận tính năng tự động phát hiện và cài đặt CLI."
+        },
+        {
+          "claim_id": "section_3:2",
+          "verdict": "supported",
+          "rationale": "Nguồn trích xuất các lệnh cài đặt cụ thể cho Claude Code plugin và Gemini CLI extension."
+        },
+        {
+          "claim_id": "section_4:1",
+          "verdict": "supported",
+          "rationale": "Nguồn cung cấp ví dụ so sánh phản hồi từ 63 token xuống còn 20 token khi bật chế độ Caveman."
+        },
+        {
+          "claim_id": "section_5:1",
+          "verdict": "supported",
+          "rationale": "Tài liệu dự án ghi rõ 'The rules cost about 1,160 tokens of input' hỗ trợ luận điểm về chi phí prompt overhead."
+        },
+        {
+          "claim_id": "section_6:1",
+          "verdict": "supported",
+          "rationale": "Nguồn khẳng định mục tiêu tối ưu token và chi phí bằng thông điệp 'why many token when few do trick. Caveman make your AI agent say less'."
+        },
+        {
+          "claim_id": "conclusion:1",
+          "verdict": "supported",
+          "rationale": "Luận điểm kết luận phù hợp với tuyên bố gốc của tài liệu về việc tinh giản câu trả lời để tiết kiệm chi phí mà không đổi mã nguồn."
+        }
+      ],
+      "block_checks": [
+        {
+          "block_id": "metadata",
+          "verdict": "pass",
+          "source_use": "technical_reference",
+          "rationale": "Metadata tóm tắt chính xác chủ đề bài viết, không đưa ra lời hứa quá đà hoặc thông tin sai lệch."
+        },
+        {
+          "block_id": "intro",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Phần mở đầu đặt đúng vấn đề rào cản token và giới thiệu tổng quan giải pháp proxy Caveman một cách tự nhiên."
+        },
+        {
+          "block_id": "section_1",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Giải thích nguyên lý proxy và tiêu chuẩn ASD-STE100 dựa trên dữ kiện nguồn mà không dịch sát hay bịa đặt tính năng."
+        },
+        {
+          "block_id": "section_2",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Phân tích rõ sự đánh đổi giữa các cấp nén /caveman và /ultracave dựa trên dữ liệu kỹ thuật có trong repository."
+        },
+        {
+          "block_id": "section_3",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Mô tả quy trình cài đặt CLI và plugin chính xác theo tài liệu dự án mà không suy diễn ngoài phạm vi terminal."
+        },
+        {
+          "block_id": "section_4",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Đưa ra ví dụ đối chiếu token thực tế minh bạch và phương pháp kiểm tra minh bạch qua log terminal."
+        },
+        {
+          "block_id": "section_5",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Nêu rõ các giới hạn về chi phí token khởi tạo (1.160 token) và tính minh bạch của các số liệu benchmark tự đo."
+        },
+        {
+          "block_id": "section_6",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Đưa ra lời khuyên chiến lược theo bối cảnh sử dụng thực tế và mô hình thanh toán mà không thần thánh hóa công cụ."
+        },
+        {
+          "block_id": "workflow_1",
+          "verdict": "pass",
+          "source_use": "technical_reference",
+          "rationale": "Quy trình lệnh CLI có cấu trúc chuẩn xác, có điều kiện tiên quyết và bước kiểm tra dấu hiệu thành công."
+        },
+        {
+          "block_id": "workflow_2",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Prompt AI xây dựng thực tế, đầy đủ các trường đầu vào, ngữ cảnh, nhiệm vụ, ràng buộc và tiêu chí nghiệm thu."
+        },
+        {
+          "block_id": "workflow_3",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Prompt phân tích hiệu năng cung cấp phương pháp đối chiếu diff code và tính toán token chính xác."
+        },
+        {
+          "block_id": "conclusion",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Kết luận cô đọng, nhấn mạnh việc người dùng cần tự kiểm chứng hiệu quả thực tế."
+        },
+        {
+          "block_id": "limitations",
+          "verdict": "pass",
+          "source_use": "technical_reference",
+          "rationale": "Ghi nhận đầy đủ các hạn chế và việc thiếu đối chiếu độc lập theo yêu cầu biên tập."
+        }
+      ],
+      "thesis": {
+        "block_id": "intro",
+        "excerpt": "Caveman xuất hiện như một lớp proxy cục bộ, áp dụng các bộ quy tắc biên tập nội dung dựa trên tiêu chuẩn hàng không ASD-STE100 để cô đọng phản hồi AI.",
+        "rationale": "Xác định rõ luận đề trung tâm về giải pháp proxy nén token bằng quy tắc biên tập."
+      },
+      "counterargument": {
+        "block_id": "section_6",
+        "excerpt": "Nếu nền tảng của bạn tính phí theo lượt yêu cầu (request-based) thay vì số lượng token, thì việc giảm độ dài câu trả lời có thể không mang lại lợi ích kinh tế trực tiếp.",
+        "rationale": "Phản biện công bằng chỉ ra trường hợp mô hình tính phí theo request sẽ không thu được lợi ích kinh tế từ việc giảm token."
+      },
+      "conditional_judgment": {
+        "block_id": "section_6",
+        "excerpt": "Đối với người dùng thường xuyên thực hiện các tác vụ lập trình lặp đi lặp lại hoặc các tác vụ refactor code, việc tiết kiệm token từ các câu trả lời ngắn gọn là một lợi thế lớn",
+        "rationale": "Đưa ra khuyến nghị có điều kiện dựa trên bản chất tác vụ lập trình cụ thể."
+      },
+      "original_contribution": {
+        "block_id": "section_4",
+        "excerpt": "Người dùng có thể kiểm chứng thông qua việc theo dõi nhật ký (log) của agent trong terminal. Việc quan sát sự khác biệt về độ dài phản hồi giữa các lệnh như `/caveman` hay `/ultracave` sẽ giúp tìm ra điểm cân bằng tối ưu",
+        "rationale": "Đóng góp phương pháp kiểm chứng độc lập bằng cách so sánh nhật ký terminal trong môi trường thực tế."
+      },
+      "issues": [],
+      "depth_checks": [
+        {
+          "block_id": "intro",
+          "verdict": "pass",
+          "excerpt": "Khi làm việc với các coding agent như Claude Code, Gemini CLI hay các công cụ hỗ trợ lập trình khác, người dùng thường đối mặt với vấn đề phản hồi dài dòng dẫn đến lãng phí token",
+          "rationale": "Đặt vấn đề cụ thể về chi phí token và độ trễ, dẫn dắt tự nhiên vào giải pháp Caveman.",
+          "missing": []
+        },
+        {
+          "block_id": "section_1",
+          "verdict": "pass",
+          "excerpt": "Mọi câu trả lời được cấu trúc theo định dạng '[thing] [action] [reason]', lược bỏ hoàn toàn các thành phần rườm rà như lời chào, lời dẫn dắt hay việc nhắc lại yêu cầu của người dùng.",
+          "rationale": "Phân tích kỹ lưỡng cơ chế nén phản hồi và lý do giữ nguyên tính toàn vẹn của mã nguồn.",
+          "missing": []
+        },
+        {
+          "block_id": "section_2",
+          "verdict": "pass",
+          "excerpt": "Để linh hoạt theo yêu cầu công việc, Caveman cung cấp các tùy chọn tinh giản (được dự án gọi là 'Rocks') với cường độ cắt giảm khác nhau.",
+          "rationale": "So sánh và phân tích sự đánh đổi chi tiết giữa các cấp độ tinh giản token.",
+          "missing": []
+        },
+        {
+          "block_id": "section_3",
+          "verdict": "pass",
+          "excerpt": "Công cụ được thiết kế để tự động tìm kiếm các coding agent đã cài đặt và thông tin xác thực hiện có trong hệ thống, giúp người dùng bỏ qua các bước cấu hình thủ công",
+          "rationale": "Trình bày cụ thể quy trình tích hợp qua CLI và cách thức hỗ trợ plugin.",
+          "missing": []
+        },
+        {
+          "block_id": "section_4",
+          "verdict": "pass",
+          "excerpt": "Ví dụ, khi sửa lỗi React component, phản hồi thông thường của agent có thể tiêu tốn 63 token, trong khi việc kích hoạt các quy tắc tinh giản có thể rút gọn nội dung này xuống còn 20 token",
+          "rationale": "Minh họa bằng số liệu thực tế và hướng dẫn chi tiết quy trình nghiệm thu qua log terminal.",
+          "missing": []
+        },
+        {
+          "block_id": "section_5",
+          "verdict": "pass",
+          "excerpt": "Các bộ quy tắc tinh giản nội dung đòi hỏi khoảng 1.160 token đầu vào cho mỗi phiên làm việc để thiết lập cấu trúc phản hồi.",
+          "rationale": "Chỉ ra các điểm giới hạn kỹ thuật minh bạch như chi phí prompt overhead 1.160 token.",
+          "missing": []
+        },
+        {
+          "block_id": "section_6",
+          "verdict": "pass",
+          "excerpt": "Đối với người dùng thường xuyên thực hiện các tác vụ lập trình lặp đi lặp lại hoặc các tác vụ refactor code, việc tiết kiệm token từ các câu trả lời ngắn gọn là một lợi thế lớn",
+          "rationale": "Cung cấp khung ra quyết định rõ ràng dựa trên mô hình giá và loại hình tác vụ.",
+          "missing": []
+        },
+        {
+          "block_id": "workflow_1",
+          "verdict": "pass",
+          "excerpt": "Chạy lại lệnh CLI hoặc kiểm tra thư mục cài đặt plugin trong cấu hình của các agent để xác nhận sự xuất hiện của Caveman.",
+          "rationale": "Bước thực hành có lệnh CLI rõ ràng, tiền đề và tiêu chí xác nhận thành công.",
+          "missing": []
+        },
+        {
+          "block_id": "workflow_2",
+          "verdict": "pass",
+          "excerpt": "Tổng số lượng token đầu ra (đếm theo tiktoken o200k) phải được kiểm soát chặt chẽ trong khoảng từ 15 đến 20 token.",
+          "rationale": "Prompt AI thiết kế đầy đủ ngữ cảnh, ràng buộc kỹ thuật cụ thể và quy trình kiểm tra chất lượng.",
+          "missing": []
+        },
+        {
+          "block_id": "workflow_3",
+          "verdict": "pass",
+          "excerpt": "Thực hiện đánh giá đối chiếu (diff) các đoạn code kết quả để xác định xem việc tinh giản có gây ra lỗi logic, thiếu sót khai báo thư viện hay bỏ lỡ các bước thực hiện quan trọng hay không.",
+          "rationale": "Prompt phân tích hiệu năng tập trung vào đối chiếu diff code và đếm token minh bạch.",
+          "missing": []
+        },
+        {
+          "block_id": "conclusion",
+          "verdict": "pass",
+          "excerpt": "Bằng cách áp dụng các bộ quy tắc biên tập nội dung, công cụ này giúp giảm đáng kể lượng token tiêu thụ mà không làm ảnh hưởng đến mã nguồn.",
+          "rationale": "Tóm tắt phán đoán có điều kiện và khuyến nghị hành động kiểm chứng tiếp theo.",
+          "missing": []
+        }
+      ],
+      "answer_checks": [
+        {
+          "question_index": 0,
+          "block_id": "section_1",
+          "verdict": "answered",
+          "excerpt": "Thay vì cố gắng can thiệp trực tiếp vào tư duy của mô hình, Caveman áp dụng các quy tắc biên tập nghiêm ngặt. Mọi câu trả lời được cấu trúc theo định dạng '[thing] [action] [reason]', lược bỏ hoàn toàn các thành phần rườm rà",
+          "rationale": "Đoạn văn trả lời trực tiếp cơ chế nén phản hồi mà vẫn bảo toàn mã nguồn bằng cấu trúc biên tập ASD-STE100."
+        },
+        {
+          "question_index": 1,
+          "block_id": "section_4",
+          "verdict": "answered",
+          "excerpt": "Người dùng có thể kiểm chứng thông qua việc theo dõi nhật ký (log) của agent trong terminal. Việc quan sát sự khác biệt về độ dài phản hồi giữa các lệnh như `/caveman` hay `/ultracave` sẽ giúp tìm ra điểm cân bằng tối ưu",
+          "rationale": "Phần này hướng dẫn chính xác cách kiểm tra hiệu quả thực tế bằng việc xem log terminal và so sánh số token."
+        }
+      ]
+    }
+  }
+}

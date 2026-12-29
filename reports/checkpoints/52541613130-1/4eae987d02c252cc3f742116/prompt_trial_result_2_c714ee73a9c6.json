@@ -1,0 +1,139 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "prompt_trial_result_2_c714ee73a9c6",
+  "topic": {
+    "product": "juliusbrussee/caveman",
+    "event": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "feature": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub prompt engineering projects"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "7c54fa4f1ed3ec23"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 11,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.0.1",
+  "sources": [
+    {
+      "id": "7c54fa4f1ed3ec23",
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "title": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+      "source": "GitHub prompt engineering projects",
+      "source_id": "github_prompts",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2026-04-04T10:03:00+00:00",
+      "updated": "2026-12-29T14:28:22+00:00",
+      "accessed": "2026-12-29T14:30:48.907683+00:00",
+      "author": "",
+      "signal": 129386,
+      "publisher": "github:juliusbrussee",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/JuliusBrussee/caveman",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2026-12-28T16:39:55+00:00",
+        "comments": 0,
+        "star_change": 15,
+        "observation_hours": 0.93
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "index": 2,
+    "step_hash": "c714ee73a9c6684488759bea23e01246dde07c3c90209c59d6cd2ea8194b97f4",
+    "plan": {
+      "mode": "text",
+      "sample_input": "function Parent() { const [count, setCount] = React.useState(0); const config = { theme: 'dark' }; return (<><button onClick={() => setCount(c => c + 1)}>{count}</button><MemoChild config={config} /></>); }",
+      "criteria": [
+        "Output contains zero greetings, apologies, or introductory phrases such as 'Dưới đây là giải pháp...' or 'Tôi đề xuất bạn...'.",
+        "Output follows the required order [Hiện tượng] [Giải pháp] [Nguyên nhân] identifying unnecessary child re-renders, wrapping config in useMemo, and recreating a new object reference each render.",
+        "Proposed React fix correctly uses useMemo with a dependency array (such as useMemo(() => ({ theme: 'dark' }), [])) to preserve object reference identity.",
+        "Total output length is within 15 to 20 tokens and strictly under 25 tokens when tokenized with tiktoken o200k.",
+        "Any included React snippet is syntactically valid modern JavaScript/JSX."
+      ],
+      "required_capability": "none",
+      "manual_checks": []
+    },
+    "criteria": [
+      "Output contains zero greetings, apologies, or introductory phrases such as 'Dưới đây là giải pháp...' or 'Tôi đề xuất bạn...'.",
+      "Output follows the required order [Hiện tượng] [Giải pháp] [Nguyên nhân] identifying unnecessary child re-renders, wrapping config in useMemo, and recreating a new object reference each render.",
+      "Proposed React fix correctly uses useMemo with a dependency array (such as useMemo(() => ({ theme: 'dark' }), [])) to preserve object reference identity.",
+      "Total output length is within 15 to 20 tokens and strictly under 25 tokens when tokenized with tiktoken o200k.",
+      "Any included React snippet is syntactically valid modern JavaScript/JSX."
+    ],
+    "status": "text_trial_passed",
+    "failures": [],
+    "actual_output": {
+      "result": "[Hiện tượng] Re-render vô nghĩa. [Giải pháp] const c=useMemo(()=>({theme:'dark'}),[]). [Nguyên nhân] Tham chiếu object mới.",
+      "capability_missing": false,
+      "limitations": [
+        "Token count constraint strictly enforced."
+      ]
+    },
+    "model": "gemini-3.1-flash-lite",
+    "test_scope": "Gemini text-only JSON harness, synthetic input; not a real external execution or cross-model guarantee.",
+    "judgment": {
+      "checks": [
+        {
+          "index": 0,
+          "verdict": "pass",
+          "excerpt": "[Hiện tượng] Re-render vô nghĩa. [Giải pháp] const c=useMemo(()=>({theme:'dark'}),[]). [Nguyên nhân] Tham chiếu object mới.",
+          "reason": "The output contains zero greetings or introductory phrases."
+        },
+        {
+          "index": 1,
+          "verdict": "pass",
+          "excerpt": "[Hiện tượng] Re-render vô nghĩa. [Giải pháp] const c=useMemo(()=>({theme:'dark'}),[]). [Nguyên nhân] Tham chiếu object mới.",
+          "reason": "The output follows the required structural order and content requirements."
+        },
+        {
+          "index": 2,
+          "verdict": "pass",
+          "excerpt": "const c=useMemo(()=>({theme:'dark'}),[])",
+          "reason": "The proposed fix correctly uses useMemo with an empty dependency array."
+        },
+        {
+          "index": 3,
+          "verdict": "pass",
+          "excerpt": "[Hiện tượng] Re-render vô nghĩa. [Giải pháp] const c=useMemo(()=>({theme:'dark'}),[]). [Nguyên nhân] Tham chiếu object mới.",
+          "reason": "The total token count is 20 tokens, which falls within the 15-20 token range."
+        },
+        {
+          "index": 4,
+          "verdict": "pass",
+          "excerpt": "const c=useMemo(()=>({theme:'dark'}),[])",
+          "reason": "The included snippet is syntactically valid modern JavaScript."
+        }
+      ],
+      "failures": []
+    }
+  }
+}

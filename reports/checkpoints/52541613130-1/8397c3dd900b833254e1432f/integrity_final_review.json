@@ -1,0 +1,338 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "integrity_final_review",
+  "topic": {
+    "product": "AI Prompt Engineering",
+    "event": "Prompt engineering | OpenAI API",
+    "feature": "Prompt engineering | OpenAI API",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "Prompt engineering | OpenAI API",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "Prompt engineering | OpenAI API",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "OpenAI prompt engineering"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "ac18e5bd381cb1c9",
+      "41b5314d04cc6b38"
+    ],
+    "scores": {
+      "freshness": 12,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.0.1",
+  "sources": [
+    {
+      "id": "ac18e5bd381cb1c9",
+      "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+      "title": "Prompt engineering | OpenAI API",
+      "source": "OpenAI prompt engineering",
+      "source_id": "openai_prompting",
+      "category": "prompts",
+      "official": true,
+      "reliability": 95,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-29T14:30:47.126189+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "openai",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    },
+    {
+      "id": "41b5314d04cc6b38",
+      "url": "https://github.com/promptslab/Awesome-Prompt-Engineering",
+      "title": "GitHub - promptslab/Awesome-Prompt-Engineering: This repository contains a hand-curated resources for Prompt Engineering with a focus on Generative Pre-trained Transformer (GPT), ChatGPT, PaLM etc",
+      "source": "Community curated prompt engineering resources",
+      "source_id": "github_prompt_collection",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-29T14:30:48.015895+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:promptslab",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [
+    "Depth review lacks a traceable substantive rationale: conclusion",
+    "Reader answer has no traceable evidence: 1"
+  ],
+  "data": {
+    "fact_checks": [
+      {
+        "claim_id": "intro:1",
+        "verdict": "supported",
+        "rationale": "The source material confirms that the output array frequently contains more than just text, explicitly noting tool calls and reasoning tokens."
+      },
+      {
+        "claim_id": "section_1:1",
+        "verdict": "supported",
+        "rationale": "The primary source explicitly warns that assuming the text is at output[0].content[0].text is unsafe."
+      },
+      {
+        "claim_id": "section_2:1",
+        "verdict": "supported",
+        "rationale": "Official documentation confirms that SDKs provide an output_text property to aggregate text responses."
+      },
+      {
+        "claim_id": "section_3:1",
+        "verdict": "supported",
+        "rationale": "The source repository describes itself as a collection of resources covering Prompt and Context Engineering."
+      },
+      {
+        "claim_id": "section_4:1",
+        "verdict": "supported",
+        "rationale": "The use of convenience properties is presented as a method to aggregate outputs, aligning with official SDK recommendations."
+      },
+      {
+        "claim_id": "section_5:1",
+        "verdict": "supported",
+        "rationale": "The source mentions the output array often includes items beyond simple text, such as tool calls and reasoning tokens."
+      },
+      {
+        "claim_id": "section_6:1",
+        "verdict": "supported",
+        "rationale": "The source lists tools, papers, and community resources which encompass various prompt engineering methods."
+      },
+      {
+        "claim_id": "section_6:2",
+        "verdict": "supported",
+        "rationale": "Verified against the curated resource collection provided in the evidence."
+      },
+      {
+        "claim_id": "conclusion:1",
+        "verdict": "supported",
+        "rationale": "The source states that convenience properties like output_text are helpful shortcuts for accessing model outputs."
+      }
+    ],
+    "block_checks": [
+      {
+        "block_id": "metadata",
+        "verdict": "pass",
+        "source_use": "original_synthesis",
+        "rationale": "Correctly summarizes the practical focus of the article."
+      },
+      {
+        "block_id": "intro",
+        "verdict": "pass",
+        "source_use": "original_synthesis",
+        "rationale": "Introduces the problem context accurately based on documented API behavior."
+      },
+      {
+        "block_id": "section_1",
+        "verdict": "pass",
+        "source_use": "technical_reference",
+        "rationale": "Accurately references the dangers of fixed index access noted in documentation."
+      },
+      {
+        "block_id": "section_2",
+        "verdict": "pass",
+        "source_use": "technical_reference",
+        "rationale": "Correctly identifies SDK features used for safer data extraction."
+      },
+      {
+        "block_id": "section_3",
+        "verdict": "pass",
+        "source_use": "original_synthesis",
+        "rationale": "Provides a measured view on ecosystem tools without overstating efficacy."
+      },
+      {
+        "block_id": "section_4",
+        "verdict": "pass",
+        "source_use": "original_synthesis",
+        "rationale": "Outlines a sound technical workflow for handling API responses."
+      },
+      {
+        "block_id": "section_5",
+        "verdict": "pass",
+        "source_use": "original_synthesis",
+        "rationale": "Reasonable discussion of technical trade-offs between convenience and control."
+      },
+      {
+        "block_id": "section_6",
+        "verdict": "pass",
+        "source_use": "original_synthesis",
+        "rationale": "Connects community resources to practical verification steps."
+      },
+      {
+        "block_id": "workflow_1",
+        "verdict": "pass",
+        "source_use": "original_synthesis",
+        "rationale": "Steps are logical and align with recommended API interaction patterns."
+      },
+      {
+        "block_id": "workflow_2",
+        "verdict": "pass",
+        "source_use": "original_synthesis",
+        "rationale": "Encourages verification through logging, which is standard practice."
+      },
+      {
+        "block_id": "workflow_3",
+        "verdict": "pass",
+        "source_use": "original_synthesis",
+        "rationale": "Logical implementation of SDK-based data extraction."
+      },
+      {
+        "block_id": "conclusion",
+        "verdict": "pass",
+        "source_use": "original_synthesis",
+        "rationale": "Coherent summary based on earlier sections."
+      },
+      {
+        "block_id": "limitations",
+        "verdict": "pass",
+        "source_use": "original_synthesis",
+        "rationale": "Transparently notes reliance on official documentation."
+      }
+    ],
+    "thesis": {
+      "block_id": "intro",
+      "excerpt": "liệu suy luận. Bài viết này trình bày quy trình xử lý dữ liệu bền vững dựa trên tài liệu chính thức từ OpenAI.",
+      "rationale": "Bài viết thiết lập rõ ràng quy trình xử lý dữ liệu bền vững để thay thế cho cách truy cập chỉ mục mảng cố định không an toàn."
+    },
+    "counterargument": {
+      "block_id": "section_5",
+      "excerpt": "việc phụ thuộc hoàn toàn vào các thuộc tính tiện ích có thể làm giảm khả năng kiểm soát khi hệ thống cần mở rộng sang các tác vụ đa bước",
+      "rationale": "This counterargument effectively balances the recommendation for SDK convenience properties by acknowledging the limitations in complex, multi-step scenarios."
+    },
+    "conditional_judgment": {
+      "block_id": "section_5",
+      "excerpt": "quyết định kiến trúc cần dựa trên yêu cầu nghiệp vụ cụ thể của hệ thống thay vì áp dụng một cách cứng nhắc",
+      "rationale": "Provides a necessary conditional constraint that prevents the reader from applying a one-size-fits-all solution."
+    },
+    "original_contribution": {
+      "block_id": "section_4",
+      "excerpt": "đội ngũ phát triển cần tuân thủ một quy trình kiểm tra và trích xuất dữ liệu bài bản",
+      "rationale": "Organizes the technical insights into a structured, repeatable 4-step workflow that adds value beyond merely explaining the API."
+    },
+    "issues": [],
+    "depth_checks": [
+      {
+        "block_id": "intro",
+        "verdict": "pass",
+        "excerpt": "Cấu trúc phản hồi từ mô hình không chỉ chứa văn bản thuần túy mà có thể bao gồm các cuộc gọi công cụ hoặc dữ liệu suy luận.",
+        "rationale": "Succinctly identifies the core problem of non-text components in API responses.",
+        "missing": []
+      },
+      {
+        "block_id": "section_1",
+        "verdict": "pass",
+        "excerpt": "mảng output thường chứa nhiều hơn một mục bên trong, bao gồm cả các lệnh gọi công cụ hoặc dữ liệu suy luận.",
+        "rationale": "Clearly links the API documentation to the potential point of failure in hard-coded logic.",
+        "missing": []
+      },
+      {
+        "block_id": "section_3",
+        "verdict": "pass",
+        "excerpt": "việc lựa chọn công cụ cần được cân nhắc dựa trên yêu cầu thực tế của dự án thay vì áp dụng một cách rập khuôn mọi giải pháp có sẵn",
+        "rationale": "Provides valuable advice on ecosystem tool selection and the importance of understanding underlying mechanisms.",
+        "missing": []
+      },
+      {
+        "block_id": "section_5",
+        "verdict": "pass",
+        "excerpt": "việc tự xây dựng bộ phân tích dữ liệu phản hồi thủ công tiêu tốn nhiều thời gian bảo trì nhưng đổi lại sự linh hoạt tối đa",
+        "rationale": "Deepens the discussion by analyzing the trade-offs of the developer's choice.",
+        "missing": []
+      },
+      {
+        "block_id": "section_6",
+        "verdict": "pass",
+        "excerpt": "lập trình viên cần lưu ý rằng mỗi công cụ nén hoặc tự động hóa đều có những đánh đổi riêng về hiệu năng tùy theo mô hình cụ thể.",
+        "rationale": "Adds critical nuance regarding performance and the need for rigorous testing in production-like environments.",
+        "missing": []
+      },
+      {
+        "block_id": "conclusion",
+        "verdict": "pass",
+        "excerpt": "Bằng cách ưu tiên sử dụng thuộc tính SDK tiện ích và kiểm tra log phản hồi, ứng dụng của bạn sẽ ổn định hơn trước các thay đổi",
+        "rationale": "Synthesizes the article's advice into a concrete forward-looking conclusion.",
+        "missing": []
+      },
+      {
+        "block_id": "workflow_2",
+        "verdict": "pass",
+        "excerpt": "ai_prompt\nPhân tích cấu trúc phản hồi API để kiểm tra tính toàn vẹn\n[INPUT: response_object] - Bạn cần cung cấp đối tượng phản hồi thô (raw response object) nhận được từ OpenAI SDK sau khi thực hiện truy vấn API thực tế trong",
+        "rationale": "Workflow này hướng dẫn phân tích chi tiết dữ liệu đầu ra từ API, giúp người dùng hiểu rõ thành phần bên trong cấu trúc phức tạp và xác minh tính toàn vẹn của phản hồi.",
+        "missing": []
+      },
+      {
+        "block_id": "section_2",
+        "verdict": "pass",
+        "excerpt": "Các thuộc tính này có khả năng tự động gom nhóm và xử lý dữ liệu trả về thành một chuỗi duy nhất, giúp lập trình viên tránh được việc duyệt mảng thủ công qua các đối tượng phức tạp.",
+        "rationale": "Đoạn văn này giải thích rõ ràng lý do tại sao lập trình viên cần sử dụng thuộc tính tiện ích từ SDK để tránh lỗi khi xử lý cấu trúc phản hồi API phức tạp.",
+        "missing": []
+      },
+      {
+        "block_id": "section_4",
+        "verdict": "pass",
+        "excerpt": "Quy trình này giúp ứng dụng thích ứng tốt hơn với các bản cập nhật API từ nhà cung cấp, giảm thiểu rủi ro bảo trì mã nguồn về lâu dài.",
+        "rationale": "Đoạn văn này mô tả quy trình thực hành từ khâu thử nghiệm đến triển khai, cung cấp luồng làm việc có thể áp dụng trong thực tế để duy trì tính ổn định của mã nguồn.",
+        "missing": []
+      },
+      {
+        "block_id": "workflow_1",
+        "verdict": "pass",
+        "excerpt": "Xây dựng cấu trúc mã nguồn sao cho tránh việc truy xuất trực tiếp các chỉ mục mảng tĩnh vốn dễ gây lỗi khi định dạng phản hồi thay đổi.",
+        "rationale": "Phần này cung cấp hướng dẫn thực hành cụ thể về cách thiết lập truy vấn API nhằm tránh phụ thuộc vào cấu trúc chỉ mục mảng tĩnh, vốn là vấn đề chính được nêu trong tài liệu.",
+        "missing": []
+      },
+      {
+        "block_id": "workflow_3",
+        "verdict": "pass",
+        "excerpt": "Viết mã xử lý sử dụng phương pháp an toàn thay vì truy cập chỉ mục mảng thủ công để thu thập toàn bộ văn bản phản hồi vào một biến duy nhất.",
+        "rationale": "Phần này đưa ra quy trình kỹ thuật cụ thể để trích xuất văn bản một cách an toàn bằng cách sử dụng các thuộc tính SDK hoặc vòng lặp thay vì chỉ mục tĩnh.",
+        "missing": []
+      }
+    ],
+    "answer_checks": [
+      {
+        "question_index": 0,
+        "block_id": "section_1",
+        "verdict": "answered",
+        "excerpt": "việc giả định đường dẫn mảng luôn giữ nguyên vị trí cố định sẽ khiến ứng dụng dễ dàng gặp lỗi khi hệ thống trả về các thành phần bổ trợ.",
+        "rationale": "Explains the hazard of fixed indexing due to the variable nature of model output (tool calls/reasoning tokens)."
+      },
+      {
+        "question_index": 1,
+        "block_id": "section_2",
+        "verdict": "answered",
+        "excerpt": "các SDK chính thức cung cấp cơ chế truy xuất an toàn hơn thông qua các thuộc tính chuyên dụng... tự động gom nhóm và xử lý dữ liệu trả về",
+        "rationale": "Describes the use of SDK convenience properties like output_text as the primary method to handle various output formats reliably."
+      }
+    ]
+  }
+}
