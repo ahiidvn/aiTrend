@@ -1,0 +1,213 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "revision",
+  "topic": {
+    "product": "AI Prompt Engineering",
+    "event": "Prompt engineering | OpenAI API",
+    "feature": "Prompt engineering | OpenAI API",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "Prompt engineering | OpenAI API",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "Prompt engineering | OpenAI API",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "OpenAI prompt engineering"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "ac18e5bd381cb1c9",
+      "41b5314d04cc6b38"
+    ],
+    "scores": {
+      "freshness": 12,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.0.1",
+  "sources": [
+    {
+      "id": "ac18e5bd381cb1c9",
+      "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+      "title": "Prompt engineering | OpenAI API",
+      "source": "OpenAI prompt engineering",
+      "source_id": "openai_prompting",
+      "category": "prompts",
+      "official": true,
+      "reliability": 95,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-29T13:35:00.039630+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "openai",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    },
+    {
+      "id": "41b5314d04cc6b38",
+      "url": "https://github.com/promptslab/Awesome-Prompt-Engineering",
+      "title": "GitHub - promptslab/Awesome-Prompt-Engineering: This repository contains a hand-curated resources for Prompt Engineering with a focus on Generative Pre-trained Transformer (GPT), ChatGPT, PaLM etc",
+      "source": "Community curated prompt engineering resources",
+      "source_id": "github_prompt_collection",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-29T13:35:00.890815+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:promptslab",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "title": "Kỹ thuật xử lý phản hồi từ OpenAI API an toàn và hiệu quả cho lập trình viên",
+    "seo_title": "Xử lý phản hồi OpenAI API: Kỹ thuật truy xuất an toàn",
+    "description": "Nắm vững cách xử lý dữ liệu phản hồi từ OpenAI API. Tìm hiểu lý do không nên dùng chỉ mục cố định và cách dùng SDK để ứng dụng ổn định hơn.",
+    "slug": "xu-ly-phan-hoi-openai-api",
+    "category": "prompts",
+    "tags": [
+      "OpenAI API",
+      "Prompt Engineering",
+      "API Development"
+    ],
+    "summary": "Bài viết hướng dẫn lập trình viên cách xử lý dữ liệu phản hồi từ OpenAI API một cách an toàn, tránh lỗi logic khi cấu trúc dữ liệu thay đổi do sự xuất hiện của công cụ hoặc dữ liệu suy luận.",
+    "introduction": "Khi tích hợp OpenAI API vào ứng dụng, việc truy xuất văn bản bằng các chỉ mục mảng cố định thường dẫn đến lỗi logic khó kiểm soát. Cấu trúc phản hồi từ mô hình không chỉ chứa văn bản thuần túy mà có thể bao gồm các cuộc gọi công cụ hoặc dữ liệu suy luận. Bài viết này trình bày quy trình xử lý dữ liệu bền vững dựa trên tài liệu chính thức từ OpenAI.",
+    "introduction_claims": [
+      {
+        "claim": "Cấu trúc phản hồi của OpenAI API chứa nhiều thành phần như công cụ gọi hoặc dữ liệu suy luận.",
+        "source_id": "ac18e5bd381cb1c9",
+        "excerpt": "The output array often has more than one item in it! It can contain tool calls"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Rủi ro khi truy xuất dữ liệu bằng chỉ mục cố định",
+        "markdown": "Nhiều lập trình viên có thói quen truy cập trực tiếp vào các chỉ mục mảng cố định để lấy kết quả. Đây là phương pháp không an toàn vì cấu trúc phản hồi thực tế từ mô hình thường phức tạp hơn một giá trị đơn lẻ. Theo tài liệu chính thức, mảng output thường chứa nhiều hơn một mục bên trong, bao gồm cả các lệnh gọi công cụ hoặc dữ liệu suy luận. Do đó, việc giả định đường dẫn mảng luôn giữ nguyên vị trí cố định sẽ khiến ứng dụng dễ dàng gặp lỗi khi hệ thống trả về các thành phần bổ trợ. Phản đề cho thấy việc truy cập thủ công có thể đơn giản trong các thử nghiệm nhỏ nhưng không đủ độ bền vững cho môi trường sản xuất. Độc giả nên nhận thức rõ giới hạn này để tránh các lỗi logic tiềm ẩn khi tích hợp các mô hình ngôn ngữ lớn hiện đại.",
+        "claims": [
+          {
+            "claim": "Không nên giả định rằng dữ liệu văn bản của model luôn nằm ở vị trí cố định output[0].content[0].text.",
+            "source_id": "ac18e5bd381cb1c9",
+            "excerpt": "It is not safe to assume that the model’s text output is present at output[0].content[0].text"
+          }
+        ]
+      },
+      {
+        "heading": "Giải pháp: Tận dụng thuộc tính tiện ích từ SDK",
+        "markdown": "Khi làm việc với các hệ thống ngôn ngữ lớn, việc trích xuất văn bản thủ công qua các chỉ mục mảng phức tạp dễ dẫn đến lỗi phát sinh khi cấu trúc phản hồi thay đổi. Để giải quyết bài toán này, các SDK chính thức cung cấp cơ chế truy xuất an toàn hơn thông qua các thuộc tính chuyên dụng. Các thuộc tính này có khả năng tự động gom nhóm và xử lý dữ liệu trả về thành một chuỗi duy nhất, giúp lập trình viên tránh được việc duyệt mảng thủ công qua các đối tượng phức tạp. Một số SDK chính thức bao gồm thuộc tính output_text trên các phản hồi của mô hình nhằm tạo sự thuận tiện tối đa trong quá trình lập trình. Việc áp dụng phương pháp này giúp mã nguồn gọn gàng hơn, giảm thiểu các điểm gãy tiềm ẩn khi mô hình trả về thêm các thông tin bổ trợ như token suy luận hoặc lệnh gọi công cụ.",
+        "claims": [
+          {
+            "claim": "Các SDK chính thức bao gồm thuộc tính output_text trên phản hồi để gom nhóm nội dung thuận tiện.",
+            "source_id": "ac18e5bd381cb1c9",
+            "excerpt": "Some of our official SDKs include an output_text property on model responses for convenience"
+          }
+        ]
+      },
+      {
+        "heading": "Cập nhật hệ sinh thái và công cụ hỗ trợ",
+        "markdown": "Hệ sinh thái công cụ hỗ trợ cho việc tối ưu hóa và quản lý ngữ cảnh hiện nay đã phát triển đa dạng với nhiều nguồn tài nguyên phong phú dành cho nhà phát triển. Từ các thư viện mã nguồn mở cho đến các framework chuyên dụng, cộng đồng lập trình viên có thể tiếp cận nhiều tài liệu hữu ích để nâng cao chất lượng tích hợp. Nền tảng tài nguyên này bao gồm các bộ sưu tập được tuyển chọn thủ công, giúp người làm kỹ thuật dễ dàng tìm kiếm các phương pháp tiếp cận phù hợp cho bài toán xử lý ngữ cảnh và tối ưu hóa mô hình. Tuy nhiên, việc lựa chọn công cụ cần được cân nhắc dựa trên yêu cầu thực tế của dự án thay vì áp dụng một cách rập khuôn mọi giải pháp có sẵn trên thị trường.\n\nSự gia tăng của các thư viện mã nguồn mở và bộ công cụ quản lý prompt mang lại nhiều lựa chọn nhưng cũng đặt ra bài toán về độ tương thích. Khi các mô hình ngôn ngữ lớn ngày càng phức tạp, việc tích hợp các framework quản lý ngữ cảnh đòi hỏi đội ngũ phát triển phải hiểu rõ cơ chế bên dưới thay vì chỉ sử dụng các gói tiện ích bề ngoài. Các tài nguyên cộng đồng đóng vai trò tham khảo quan trọng để xây dựng quy chuẩn riêng cho từng hệ thống phần mềm.",
+        "claims": [
+          {
+            "claim": "Hệ sinh thái công cụ hỗ trợ prompt engineering hiện nay rất đa dạng, bao gồm các phương pháp từ tối ưu hóa đến nén prompt.",
+            "source_id": "41b5314d04cc6b38",
+            "excerpt": "A hand-curated collection of resources for Prompt Engineering and Context Engineering"
+          }
+        ]
+      },
+      {
+        "heading": "Quy trình thực hành xử lý phản hồi API",
+        "markdown": "Để khắc phục triệt để tình trạng lỗi do cấu trúc mảng thay đổi, đội ngũ phát triển cần tuân thủ một quy trình kiểm tra và trích xuất dữ liệu bài bản. Bước đầu tiên là thực hiện truy vấn thử nghiệm trên môi trường phát triển và in toàn bộ đối tượng phản hồi để quan sát trực tiếp các thành phần mà mô hình trả về. Tiếp theo, thay vì bóc tách thủ công từng chỉ mục mảng, lập trình viên nên tận dụng các thuộc tính tiện ích được cung cấp sẵn trong SDK chính thức để lấy nội dung văn bản một cách an toàn.\n\nQuy trình này giúp ứng dụng thích ứng tốt hơn với các bản cập nhật API từ nhà cung cấp, giảm thiểu rủi ro bảo trì mã nguồn về lâu dài. Phương án kiểm thử này đồng thời tạo nền tảng vững chắc trước khi đưa hệ thống vào vận hành chính thức, đảm bảo các thành phần phụ trợ không bị gián đoạn khi định dạng dữ liệu thay đổi.",
+        "claims": [
+          {
+            "claim": "Sử dụng thuộc tính tiện ích của SDK giúp việc truy xuất nội dung văn bản từ model an toàn hơn.",
+            "source_id": "ac18e5bd381cb1c9",
+            "excerpt": "Some of our official SDKs include an output_text property on model responses for convenience"
+          }
+        ]
+      },
+      {
+        "heading": "Đánh giá trade-off và phương án thay thế",
+        "markdown": "Việc lựa chọn phương thức xử lý phản hồi từ API luôn đi kèm những đánh đổi kỹ thuật giữa sự tiện lợi và mức độ kiểm soát chi tiết. Sử dụng các thuộc tính tiện ích giúp mã nguồn gọn gàng và an toàn trước các thay đổi về cấu trúc mảng, nhưng lại ẩn đi các chi tiết quan trọng như dữ liệu suy luận hoặc lệnh gọi công cụ. Trong trường hợp ứng dụng đòi hỏi xử lý riêng biệt các loại nội dung phản hồi khác nhau, lập trình viên buộc phải duyệt qua toàn bộ cấu trúc mảng thay vì dùng hàm gộp sẵn. Do đó, quyết định kiến trúc cần dựa trên yêu cầu nghiệp vụ cụ thể của hệ thống thay vì áp dụng một cách cứng nhắc cho mọi tình huống phát triển phần mềm.\n\nXét về mặt vận hành, việc phụ thuộc hoàn toàn vào các thuộc tính tiện ích có thể làm giảm khả năng kiểm soát khi hệ thống cần mở rộng sang các tác vụ đa bước phức tạp. Ngược lại, việc tự xây dựng bộ phân tích dữ liệu phản hồi thủ công tiêu tốn nhiều thời gian bảo trì nhưng đổi lại sự linh hoạt tối đa trong việc bóc tách từng token suy luận. Đội ngũ kỹ thuật cần cân nhắc kỹ lưỡng dựa trên quy mô dự án và năng lực bảo trì dài hạn.",
+        "claims": [
+          {
+            "claim": "Cấu trúc phản hồi có thể chứa nhiều thành phần phức tạp bên cạnh văn bản thuần túy.",
+            "source_id": "ac18e5bd381cb1c9",
+            "excerpt": "The output array often has more than one item in it!"
+          }
+        ]
+      }
+    ],
+    "conclusion": "Xử lý phản hồi từ API yêu cầu sự linh hoạt hơn là áp đặt các quy tắc truy xuất cứng nhắc. Bằng cách ưu tiên sử dụng thuộc tính SDK tiện ích và kiểm tra log phản hồi, ứng dụng của bạn sẽ ổn định hơn trước các thay đổi từ phía mô hình.",
+    "conclusion_claims": [
+      {
+        "claim": "Sử dụng thuộc tính tiện ích của SDK giúp việc truy xuất nội dung văn bản từ model an toàn hơn.",
+        "source_id": "ac18e5bd381cb1c9",
+        "excerpt": "Some of our official SDKs include an output_text property on model responses for convenience"
+      }
+    ],
+    "limitations": [
+      "Bài viết dựa trên tài liệu chính thức của OpenAI và tài nguyên cộng đồng, chưa thực hiện kiểm chứng độc lập trên mọi phiên bản SDK cũ.",
+      "Các kỹ thuật tối ưu hóa prompt là tài liệu tham khảo, hiệu quả thực tế cần được kiểm thử trong bối cảnh cụ thể của ứng dụng."
+    ],
+    "editorial_notes": [
+      "Phân biệt rõ giữa dữ liệu từ các API như Responses API và Chat Completions API khi viết code xử lý.",
+      "Đảm bảo các mã nguồn minh họa tuân thủ tài liệu API cập nhật nhất."
+    ],
+    "workflow_steps": [
+      {
+        "kind": "ai_prompt",
+        "title": "Thiết lập truy vấn API",
+        "input": "Độc giả chuẩn bị sẵn môi trường lập trình đã cài đặt SDK OpenAI phiên bản mới nhất cùng chuỗi nội dung câu hỏi [INPUT: prompt_text] từ người dùng.",
+        "prompt": "[CONTEXT]\nBạn là trợ lý lập trình chuyên xử lý giao tiếp với OpenAI API. Mô hình hiện đại trả về cấu trúc mảng phản hồi phức tạp chứa nhiều thành phần như đoạn mã, dữ liệu suy luận hoặc lệnh gọi công cụ, không chỉ là văn bản đơn thuần.\n\n[INPUT]\nNhận dữ liệu đầu vào từ biến [INPUT: prompt_text] để xây dựng yêu cầu API hoàn chỉnh và chính xác trong môi trường ứng dụng thực tế.\n\n[TASK]\nThực hiện gọi API sử dụng phương thức client.responses.create với tên model và trường input đã định nghĩa. Xây dựng cấu trúc mã nguồn sao cho tránh việc truy xuất trực tiếp các chỉ mục mảng tĩnh vốn dễ gây lỗi khi định dạng phản hồi thay đổi. Thay vào đó, hãy chuẩn bị logic để trích xuất dữ liệu một cách an toàn bằng các thuộc tính tiện ích được hỗ trợ trong SDK chính thức thay vì giả định vị trí mảng.\n\n[CONSTRAINTS]\nKhông giả định rằng văn bản luôn nằm ở vị trí cố định trong mảng phản hồi. Xử lý các tình huống thiếu dữ liệu, biến thể phản hồi chứa token suy luận hoặc lệnh gọi công cụ mà không làm sập ứng dụng. Tuân thủ phạm vi kỹ thuật của OpenAI API.\n\n[OUTPUT]\nĐối tượng mã nguồn hoàn chỉnh thực hiện cuộc gọi API, bao gồm đoạn khởi tạo client và phương thức thực thi trả về đối tượng phản hồi thô kèm theo hướng dẫn trích xuất an toàn.\n\n[QUALITY CHECK]\nĐảm bảo mã nguồn không dùng chỉ mục tĩnh, trả về kết quả phản hồi HTTP thành công mà không gây ngoại lệ tràn mảng khi mô hình trả về nhiều hơn một phần tử kết quả. Kiểm tra kỹ lưỡng console log trước khi đưa vào sản xuất.",
+        "expected_output": "Đối tượng Response object chứa thông tin phản hồi từ API cùng đoạn mã nguồn đã cấu hình đúng tham số model và phương thức gọi không dùng chỉ mục tĩnh.",
+        "validation": "Xác nhận mã phản hồi HTTP 200 từ API và kiểm tra kỹ mã nguồn không chứa bất kỳ lệnh truy xuất mảng cứng nhắc nào. Nếu phát hiện lỗi cấu trúc, lập tức bổ sung log kiểm tra toàn bộ đối tượng trước khi xử lý tiếp.",
+        "handoff": "Dữ liệu phản hồi thô ban đầu cùng đoạn mã gọi API chuẩn bị sẵn sàng cho bước kiểm tra cấu trúc phản hồi tiếp theo."
+      },
+      {
+        "kind": "ai_prompt",
+        "title": "Phân tích cấu trúc phản hồi API để kiểm tra tính toàn vẹn",
+        "input": "[INPUT: response_object] - Bạn cần cung cấp đối tượng phản hồi thô (raw response object) nhận được từ OpenAI SDK sau khi thực hiện truy vấn API thực tế trong ứng dụng của bạn.",
+        "prompt": "[CONTEXT]\nViệc xây dựng các ứng dụng tích hợp OpenAI API đòi hỏi sự hiểu biết sâu sắc về cấu trúc phản hồi. Các mô hình hiện đại thường trả về kết quả dưới dạng mảng phức tạp, không chỉ chứa văn bản đơn thuần mà còn bao gồm các thông tin về reasoning tokens, cấu trúc tool calls hoặc các metadata bổ trợ. Việc truy xuất dữ liệu bằng các chỉ mục cố định (ví dụ: output[0].content[0].text) là cách tiếp cận không an toàn, dễ dẫn đến lỗi crash khi mô hình thay đổi định dạng phản hồi hoặc trả về các thành phần ngoài dự kiến.\n\n[INPUT: response_object]\nNgười dùng cung cấp đối tượng phản hồi thô đã thu thập từ môi trường phát triển của ứng dụng để làm dữ liệu phân tích.\n\n[TASK]\nHãy thực hiện phân tích cấu trúc phản hồi theo quy trình sau:\n1. Ghi log toàn bộ cấu trúc của đối tượng response để quan sát các thuộc tính có sẵn.\n2. Kiểm tra sự hiện diện của các thuộc tính cốt lõi như 'id', 'type', 'role', và nội dung bên trong mảng 'content'.\n3. Phân biệt rõ các thành phần như 'tool_calls' hoặc 'reasoning' nếu chúng xuất hiện trong phản hồi.\n4. Đối chiếu cấu trúc thực tế với sơ đồ logic hiển thị hiện tại để tìm các điểm gây xung đột hoặc lỗi hiển thị tiềm ẩn.\n5. Đề xuất các phương án truy xuất dữ liệu thay thế an toàn hơn việc sử dụng chỉ mục mảng cứng.\n\n[CONSTRAINTS]\nKhông được tự ý truy xuất giá trị qua chỉ mục mảng tĩnh. Tuyệt đối không giả định cấu trúc cố định cho mọi phản hồi. Chỉ tập trung vào việc đọc và xác nhận cấu trúc dữ liệu thực tế dựa trên log. Nếu dữ liệu phản hồi quá lớn, yêu cầu trích xuất một mẫu đại diện (sample) để phân tích thay vì toàn bộ object.\n\n[OUTPUT]\nCung cấp một báo cáo chi tiết gồm: danh sách các khóa (keys) chính, kiểu dữ liệu của các trường quan trọng, các thành phần ngoại lai (tool_calls/reasoning), và khuyến nghị cụ thể để thay đổi logic hiển thị trong giao diện người dùng.\n\n[QUALITY CHECK]\nQuy trình kiểm tra phải đáp ứng:\n- Xác nhận sự tồn tại của ít nhất 3 thành phần (ví dụ: message, tool_calls, reasoning) nếu có trong log.\n- Nếu cấu trúc log thiếu thuộc tính cơ bản như 'content', quy trình dừng lại để yêu cầu người dùng kiểm tra phiên bản SDK.\n- Kết quả phân tích phải chỉ rõ sự thay đổi cần thiết trong mã nguồn để tránh lỗi chỉ mục.",
+        "expected_output": "Một bản báo cáo chi tiết liệt kê các trường dữ liệu quan trọng như 'id', 'type', 'content', và các thành phần bổ trợ như 'tool_calls' hoặc 'reasoning', kèm theo phân tích về cách các thành phần này ảnh hưởng đến việc hiển thị văn bản trong ứng dụng của bạn.",
+        "validation": "So sánh danh sách các trường trong log với cấu trúc JSON mẫu của OpenAI SDK. Nếu không tìm thấy trường 'content' hoặc log không hiển thị rõ định dạng mảng, yêu cầu người dùng kiểm tra lại phiên bản SDK và cấu hình gọi API để đảm bảo không có sai sót trong quá trình kết nối.",
+        "handoff": "Cấu trúc phản hồi đã được xác minh qua log và bản báo cáo phân tích, là đầu vào cần thiết để triển khai logic trích xuất văn bản an toàn ở bước tiếp theo."
+      },
+      {
+        "kind": "ai_prompt",
+        "title": "Trích xuất nội dung văn bản an toàn từ phản hồi OpenAI API",
+        "input": "[INPUT: api_response_object] - Đối tượng phản hồi thô nhận được từ OpenAI API SDK, bao gồm các cấu trúc lồng nhau như tool_calls, reasoning_tokens, và content arrays.",
+        "prompt": "[CONTEXT]\nViệc truy xuất dữ liệu văn bản bằng chỉ mục cứng (ví dụ: output[0].content[0].text) không an toàn vì cấu trúc phản hồi hiện đại của OpenAI API thường chứa nhiều thành phần phức tạp như công cụ gọi, thông báo suy luận, hoặc các khối nội dung thay đổi theo cấu hình model. Việc giả định vị trí cố định dễ dẫn đến lỗi vỡ logic ứng dụng khi API cập nhật hoặc model thay đổi loại đầu ra.\n\n[INPUT: api_response_object]\nNgười dùng cung cấp biến chứa đối tượng phản hồi từ thư viện SDK chính thức của OpenAI (ví dụ: client.responses.create).\n\n[TASK]\n1. Phân tích đối tượng đầu vào để xác định sự hiện diện của các thuộc tính tiện ích (utility properties) do SDK cung cấp (như output_text).\n2. Viết mã xử lý sử dụng phương pháp an toàn thay vì truy cập chỉ mục mảng thủ công.\n3. Nếu SDK hỗ trợ, ưu tiên sử dụng hàm getter có sẵn (như .output_text hoặc .OutputText()) để gộp toàn bộ nội dung văn bản.\n4. Trong trường hợp SDK không hỗ trợ, viết logic vòng lặp duyệt qua các phần tử của mảng content, kiểm tra kiểu dữ liệu của từng item và chỉ trích xuất các phần tử có thuộc tính 'text' hoặc 'output_text'.\n5. Đảm bảo mã nguồn trả về một chuỗi văn bản thuần nhất (clean string) đã được gộp từ các mảnh dữ liệu hợp lệ.\n\n[CONSTRAINTS]\n- Không được sử dụng chỉ mục mảng cứng (Hard-coded index) như [0] hoặc [1] để truy cập nội dung.\n- Phải ưu tiên sử dụng tài liệu hướng dẫn về thuộc tính SDK đã xác minh.\n- Nếu API trả về tool_calls hoặc reasoning_tokens, cần đảm bảo logic trích xuất loại bỏ các trường này khỏi chuỗi hiển thị cuối cùng.\n- Không được giả định bất kỳ phiên bản SDK cụ thể nào nếu không có khai báo trước.\n\n[OUTPUT]\nĐoạn mã xử lý (Code snippet) bằng ngôn ngữ được chỉ định, cùng với một đoạn chú giải (comment) giải thích lý do tại sao phương pháp này an toàn hơn so với việc truy cập trực tiếp bằng chỉ mục mảng.\n\n[QUALITY CHECK]\n- Kiểm tra logic: Đoạn mã có kiểm tra sự tồn tại của trường dữ liệu trước khi truy cập không?\n- Độ an toàn: Có sử dụng phương thức gộp nội dung (aggregate) thay vì chọn một chỉ mục duy nhất không?\n- Khả năng phục hồi: Nếu đầu vào không chứa trường text, mã có trả về chuỗi rỗng thay vì ném ra ngoại lệ (exception) không?",
+        "expected_output": "Một đoạn mã nguồn (thường là JavaScript/TypeScript hoặc Python) sử dụng thuộc tính .output_text hoặc phương thức lọc vòng lặp an toàn để thu thập toàn bộ văn bản phản hồi vào một biến duy nhất, đảm bảo tính ổn định bất kể cấu trúc nội dung lồng nhau.",
+        "validation": "So sánh chuỗi văn bản nhận được với nội dung hiển thị kỳ vọng. Nếu chuỗi bị thiếu dữ liệu hoặc chứa mã JSON/tool_calls thô, cần kiểm tra lại logic lọc kiểu phần tử trong vòng lặp và đảm bảo đã loại bỏ các trường không phải văn bản.",
+        "handoff": "Chuỗi văn bản sạch đã được trích xuất an toàn, sẵn sàng để đưa vào luồng hiển thị giao diện người dùng (UI rendering)."
+      }
+    ]
+  }
+}

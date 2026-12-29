@@ -1,0 +1,161 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "prewrite_integrity",
+  "topic": {
+    "product": "Cursor Changelog",
+    "event": "Voice Chat with Agents · Cursor",
+    "feature": "Voice Chat with Agents · Cursor",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Voice Chat with Agents · Cursor",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Voice Chat with Agents · Cursor",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Cursor Changelog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "c4d4ae025fb20115",
+      "1b992a1e33483678",
+      "4ed38cca6d136197"
+    ],
+    "scores": {
+      "freshness": 7,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.0.1",
+  "sources": [
+    {
+      "id": "c4d4ae025fb20115",
+      "url": "https://cursor.com/changelog/voice-chat",
+      "title": "Voice Chat with Agents · Cursor",
+      "source": "Cursor Changelog",
+      "source_id": "cursor",
+      "category": "coding",
+      "official": true,
+      "reliability": 95,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-29T13:35:01.115560+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "cursor.com",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    },
+    {
+      "id": "1b992a1e33483678",
+      "url": "https://github.com/activepieces/activepieces",
+      "title": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+      "source": "GitHub AI workflow projects",
+      "source_id": "github_workflows",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2022-12-03T02:52:46+00:00",
+      "updated": "2026-12-29T12:47:04+00:00",
+      "accessed": "2026-12-29T13:35:03.867352+00:00",
+      "author": "",
+      "signal": 26374,
+      "publisher": "github:activepieces",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/activepieces/activepieces",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2026-12-29T13:28:27+00:00",
+        "comments": 0,
+        "star_change": 4,
+        "observation_hours": 3.27
+      }
+    },
+    {
+      "id": "4ed38cca6d136197",
+      "url": "https://cursor.com/changelog/multiplayer-slack",
+      "title": "Multiplayer Agents Everywhere you Work · Cursor",
+      "source": "Cursor Changelog",
+      "source_id": "cursor",
+      "category": "coding",
+      "official": true,
+      "reliability": 95,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-29T13:34:59.702360+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "cursor.com",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "thesis": "Tính năng Voice Chat trong Cursor chuyển đổi tương tác với AI thành một cuộc hội thoại thời gian thực, giúp lập trình viên giữ vững luồng tư duy mà không phải liên tục chuyển đổi giữa gõ phím và đọc văn bản.",
+    "reader_decision": "Lập trình viên cần quyết định xem có nên tích hợp Voice Chat vào quy trình làm việc hằng ngày để tối ưu hóa việc giám sát Agent hay tiếp tục gắn bó với phương thức chat văn bản và Dictation truyền thống.",
+    "counterargument": "Việc sử dụng giọng nói trong môi trường lập trình có thể gây xao lãng cho đồng nghiệp xung quanh và gặp khó khăn trong việc truyền đạt chính xác các đoạn mã nguồn hoặc ký tự đặc biệt.",
+    "tradeoff": "Voice Chat mang lại sự liền mạch và tốc độ trao đổi thời gian thực, nhưng đổi lại người dùng phải chấp nhận rủi ro về độ chính xác khi truyền đạt cú pháp lập trình bằng lời nói và phụ thuộc vào kết nối ổn định.",
+    "original_contribution": "Bài viết thiết kế một quy trình làm việc ba bước để kết hợp Voice Chat với Agent khi refactor mã nguồn, kèm theo checklist nghiệm thu để xác định thời điểm nên dùng giọng nói thay vì gõ phím.",
+    "verification_method": "Độc giả có thể tự kiểm tra bằng cách kích hoạt nút waveform trong cửa sổ Agent của Cursor, thực hiện một câu hỏi ngắn và so sánh tốc độ phản hồi bằng giọng nói với việc đọc lịch sử chat văn bản.",
+    "finding_assessments": [
+      {
+        "finding_index": 0,
+        "verdict": "supported",
+        "safe_statement": "",
+        "boundary": "",
+        "rationale": "Nguồn chính thức từ Cursor xác nhận Voice Chat là cuộc hội thoại hai chiều, Agent trả lời bằng giọng nói thay vì chỉ chuyển đổi lời nói thành văn bản."
+      },
+      {
+        "finding_index": 1,
+        "verdict": "supported",
+        "safe_statement": "",
+        "boundary": "",
+        "rationale": "Tài liệu ghi rõ người dùng có thể tiếp tục trò chuyện trong lúc Agent đang thực thi các tác vụ lập trình."
+      },
+      {
+        "finding_index": 2,
+        "verdict": "supported",
+        "safe_statement": "",
+        "boundary": "",
+        "rationale": "Tài liệu Cursor xác nhận khi bật Privacy Mode, voice chat chạy với chính sách không lưu trữ dữ liệu."
+      },
+      {
+        "finding_index": 3,
+        "verdict": "qualified",
+        "safe_statement": "Hệ sinh thái MCP cho phép kết nối các bộ công cụ thông qua các nền tảng được ghi nhận trong tài liệu nguồn.",
+        "boundary": "Chỉ áp dụng trong phạm vi hệ sinh thái tích hợp được tài liệu Activepieces ghi nhận, không đại diện cho toàn bộ tính năng gốc của Cursor.",
+        "rationale": "Thông tin về số lượng 280+ công cụ và hệ sinh thái MCP đến từ tài liệu GitHub của Activepieces, cần phân biệt rõ với tài liệu chính thức của Cursor."
+      }
+    ],
+    "excluded_claims": [
+      "Dự đoán về hiệu suất kinh doanh hoặc số lượng người dùng Cursor.",
+      "Các thông số kỹ thuật về độ trễ mạng hoặc độ ổn định hệ thống trong môi trường thực tế.",
+      "Khẳng định độ chính xác tuyệt đối của nhận diện giọng nói đối với tiếng Việt hoặc thuật ngữ kỹ thuật phức tạp trong mọi điều kiện.",
+      "Bất kỳ tuyên bố nào về tính ưu việt tuyệt đối của Voice Chat so với các phương pháp lập trình truyền thống."
+    ]
+  }
+}

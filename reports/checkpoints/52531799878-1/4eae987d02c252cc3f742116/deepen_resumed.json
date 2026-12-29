@@ -1,0 +1,96 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "deepen_resumed",
+  "topic": {
+    "product": "juliusbrussee/caveman",
+    "event": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "feature": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub prompt engineering projects"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "7c54fa4f1ed3ec23"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 12,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.0.1",
+  "sources": [
+    {
+      "id": "7c54fa4f1ed3ec23",
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "title": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+      "source": "GitHub prompt engineering projects",
+      "source_id": "github_prompts",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2026-04-04T10:03:00+00:00",
+      "updated": "2026-12-29T13:27:49+00:00",
+      "accessed": "2026-12-29T13:35:01.739807+00:00",
+      "author": "",
+      "signal": 129371,
+      "publisher": "github:juliusbrussee",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/JuliusBrussee/caveman",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2026-12-28T16:39:55+00:00",
+        "comments": 0,
+        "star_change": 32,
+        "observation_hours": 3.27
+      }
+    }
+  ],
+  "validation_errors": [
+    "Claim excerpt not present verbatim or outside length bounds"
+  ],
+  "data": {
+    "replacements": [
+      {
+        "index": 3,
+        "section": {
+          "heading": "Triển khai cài đặt trong môi trường lập trình",
+          "markdown": "Việc tích hợp Caveman vào luồng làm việc khá thuận tiện thông qua CLI, tương thích tốt trên các hệ điều hành phổ biến như macOS, Linux và Windows. Lập trình viên có thể khởi tạo nhanh bằng câu lệnh `npx @caveman-ai/cli@latest`. Công cụ được thiết kế để tự động tìm kiếm các coding agent đã cài đặt và thông tin xác thực hiện có trong hệ thống, giúp người dùng bỏ qua các bước cấu hình thủ công phức tạp cho từng phần mềm riêng lẻ. Sau khi khởi chạy, Caveman tự động thiết lập làm lớp proxy cục bộ, chạy trên máy người dùng cùng với các khóa API hoặc tài khoản đã đăng nhập (như Claude Pro/Max).\n\nĐối với các agent cụ thể như Claude Code hay Gemini CLI, công cụ hỗ trợ cơ chế tích hợp tự động thông qua các lệnh quản lý plugin, ví dụ: `claude plugin marketplace add JuliusBrussee/caveman` cho Claude Code hoặc `gemini extensions install` cho Gemini CLI. Cách tiếp cận này biến việc tối ưu hóa token thành một tiến trình ngầm định, duy trì sự ổn định của luồng lập trình mà không cần thay đổi thói quen sử dụng hàng ngày. Nếu người dùng chỉ muốn sử dụng kỹ năng tinh giản nội dung mà không qua proxy, công cụ cũng cung cấp tùy chọn cài đặt độc lập để áp dụng quy tắc biên tập theo yêu cầu.",
+          "claims": [
+            {
+              "claim": "Caveman hỗ trợ cài đặt qua CLI và tích hợp tự động vào nhiều coding agent.",
+              "source_id": "7c54fa4f1ed3ec23",
+              "excerpt": "One command. Mac, Linux, Windows. Caveman find your agents and your logins"
+            },
+            {
+              "claim": "Công cụ có thể được cài đặt như một plugin cho các môi trường như Claude Code hoặc Gemini CLI.",
+              "source_id": "7c54fa4f1ed3ec23",
+              "excerpt": "claude plugin marketplace add JuliusBrussee/caveman && claude plugin install caveman@caveman # Gemini CLI gemini extensions install"
+            }
+          ]
+        }
+      }
+    ],
+    "additional_sections": [],
+    "workflow_steps": []
+  }
+}

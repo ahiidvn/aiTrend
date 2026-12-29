@@ -1,0 +1,105 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "prewrite_integrity",
+  "topic": {
+    "product": "juliusbrussee/caveman",
+    "event": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "feature": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub prompt engineering projects"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "7c54fa4f1ed3ec23"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 12,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.0.1",
+  "sources": [
+    {
+      "id": "7c54fa4f1ed3ec23",
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "title": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+      "source": "GitHub prompt engineering projects",
+      "source_id": "github_prompts",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2026-04-04T10:03:00+00:00",
+      "updated": "2026-12-29T13:27:49+00:00",
+      "accessed": "2026-12-29T13:35:01.739807+00:00",
+      "author": "",
+      "signal": 129371,
+      "publisher": "github:juliusbrussee",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/JuliusBrussee/caveman",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2026-12-28T16:39:55+00:00",
+        "comments": 0,
+        "star_change": 32,
+        "observation_hours": 3.27
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "thesis": "Công cụ Caveman tinh giản token cho coding agent bằng cách áp dụng các quy tắc cấu trúc câu trả lời và proxy cục bộ, giúp cắt giảm độ dài nội dung mà không làm mất tính chính xác của mã nguồn.",
+    "reader_decision": "Người dùng cần quyết định xem liệu chi phí tiết kiệm được từ việc giảm token có xứng đáng với rủi ro mất mát ngữ cảnh hay không, đồng thời cân nhắc khả năng tương thích với môi trường CLI hiện tại.",
+    "counterargument": "Việc tự động rút gọn nội dung (read less) có thể vô tình loại bỏ các thông tin ngữ cảnh quan trọng nếu các quy tắc tinh giản không được cấu hình phù hợp với độ phức tạp của dự án.",
+    "tradeoff": "Tiết kiệm token và giảm chi phí vận hành đổi lại bằng sự thay đổi trong cấu trúc phản hồi của agent, đồng thời người dùng phải đối mặt với khả năng chưa được kiểm thử toàn diện trên một số nền tảng không phải CLI (như Web hoặc di động).",
+    "original_contribution": "Quy trình thực hành thiết lập Caveman, bao gồm cài đặt CLI, tích hợp plugin vào các môi trường như Claude Code hoặc Gemini CLI, và phương pháp kiểm tra so sánh token đầu ra giữa các lệnh như /caveman và /ultracave để tìm điểm cân bằng phù hợp.",
+    "verification_method": "Độc giả có thể kiểm chứng hiệu quả bằng cách so sánh trực tiếp số lượng token của các câu trả lời từ agent trong Terminal trước và sau khi kích hoạt Caveman thông qua log hệ thống hoặc công cụ đếm token.",
+    "finding_assessments": [
+      {
+        "finding_index": 0,
+        "verdict": "supported",
+        "safe_statement": "Caveman giúp AI agent phản hồi ngắn gọn hơn bằng cách áp dụng các quy tắc tinh giản mà vẫn duy trì tính chính xác của mã nguồn.",
+        "boundary": "",
+        "rationale": "Nguồn xác nhận cơ chế 'Say less' và 'Read less' giúp agent phản hồi ngắn gọn nhưng vẫn đảm bảo code chính xác."
+      },
+      {
+        "finding_index": 1,
+        "verdict": "supported",
+        "safe_statement": "Caveman cung cấp các chế độ tinh giản như /caveman, /ultracave và /megacave để tùy chỉnh mức độ tóm tắt nội dung.",
+        "boundary": "",
+        "rationale": "Repository liệt kê rõ ràng các lệnh này cùng với ví dụ về sự khác biệt trong kết quả đầu ra."
+      },
+      {
+        "finding_index": 2,
+        "verdict": "qualified",
+        "safe_statement": "Caveman hoạt động như một proxy cục bộ hỗ trợ nhiều coding agent.",
+        "boundary": "Tác giả chỉ rõ chưa kiểm thử toàn diện trên Claude web, ứng dụng di động hoặc môi trường không phải terminal.",
+        "rationale": "Nguồn xác nhận hoạt động trên máy người dùng nhưng đồng thời cảnh báo về việc chưa kiểm thử trên web hoặc app di động."
+      }
+    ],
+    "excluded_claims": [
+      "Các khẳng định cụ thể về việc tiết kiệm 21% chi phí so với các đối thủ như Codex hay các số liệu benchmark riêng lẻ vì đó là kết quả tự đo lường của dự án.",
+      "Khẳng định công cụ hoạt động hoàn hảo trên mọi nền tảng web hoặc ứng dụng di động.",
+      "Khẳng định tính ổn định tuyệt đối khi sử dụng với Claude plugin trên môi trường Web."
+    ]
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "prewrite_integrity",
+  "topic": {
+    "product": "AI Prompt Engineering",
+    "event": "Prompt engineering | OpenAI API",
+    "feature": "Prompt engineering | OpenAI API",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "Prompt engineering | OpenAI API",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "Prompt engineering | OpenAI API",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "OpenAI prompt engineering"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "ac18e5bd381cb1c9",
+      "41b5314d04cc6b38"
+    ],
+    "scores": {
+      "freshness": 12,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.0.1",
+  "sources": [
+    {
+      "id": "ac18e5bd381cb1c9",
+      "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+      "title": "Prompt engineering | OpenAI API",
+      "source": "OpenAI prompt engineering",
+      "source_id": "openai_prompting",
+      "category": "prompts",
+      "official": true,
+      "reliability": 95,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-29T13:35:00.039630+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "openai",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    },
+    {
+      "id": "41b5314d04cc6b38",
+      "url": "https://github.com/promptslab/Awesome-Prompt-Engineering",
+      "title": "GitHub - promptslab/Awesome-Prompt-Engineering: This repository contains a hand-curated resources for Prompt Engineering with a focus on Generative Pre-trained Transformer (GPT), ChatGPT, PaLM etc",
+      "source": "Community curated prompt engineering resources",
+      "source_id": "github_prompt_collection",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-29T13:35:00.890815+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:promptslab",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "thesis": "Lap trinh vien xay dung ung dung OpenAI API can xu ly du lieu dau ra dua tren cau truc doi tuong thuc te thay vi gia dinh vi tri chi muc co dinh, vi phan hoi co the chua tool call hoac token suy luan.",
+    "reader_decision": "Quyet định có nên thay đổi cách truy xuất dữ liệu từ các chỉ mục mảng cứng nhắc sang sử dụng các thuộc tính SDK tiện ích hoặc kiểm tra log cấu trúc phản hồi hay không.",
+    "counterargument": "Việc truy xuất trực tiếp qua chỉ mục tĩnh như output[0] vẫn hoạt động trong các trường hợp đơn giản không kích hoạt tool call hay suy luận.",
+    "tradeoff": "Dùng chỉ mục cố định tiết kiệm code ngắn hạn nhưng dễ gây lỗi runtime khi mô hình trả về cấu trúc phức tạp; dùng thuộc tính tiện ích an toàn hơn nhưng đòi hỏi cập nhật theo SDK.",
+    "original_contribution": "Xây dựng quy trình 4 bước kiểm tra cấu trúc phản hồi API và sử dụng thuộc tính SDK thay vì phỏng đoán vị trí mảng.",
+    "verification_method": "In log toàn bộ đối tượng phản hồi bằng lệnh console hoặc print trước khi viết logic phân tích dữ liệu trên các mô hình khác nhau.",
+    "finding_assessments": [
+      {
+        "finding_index": 0,
+        "verdict": "supported",
+        "safe_statement": "",
+        "boundary": "",
+        "rationale": "Tai lieu OpenAI xac nhan mang dau ra co the chua nhieu thanh phần nhu cong cu gọi hoac du lieu suy luan."
+      },
+      {
+        "finding_index": 1,
+        "verdict": "supported",
+        "safe_statement": "",
+        "boundary": "",
+        "rationale": "Tài liệu OpenAI nêu rõ việc giả định dữ liệu văn bản nằm ở output[0].content[0].text là không an toàn."
+      },
+      {
+        "finding_index": 2,
+        "verdict": "supported",
+        "safe_statement": "",
+        "boundary": "",
+        "rationale": "Nguồn GitHub liệt kê bộ sưu tập tài nguyên phong phú về prompt engineering và context engineering."
+      }
+    ],
+    "excluded_claims": [
+      "Khẳng định các kỹ thuật nén prompt là tốt nhất cho mọi trường hợp",
+      "Dự đoán chi tiết về giá hoặc hiệu năng của API"
+    ]
+  }
+}
