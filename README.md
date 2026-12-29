@@ -1,8 +1,18 @@
-# AI Trend & Blog Intelligence v2.4 — Evidence Recovery & Editorial Quality
+# AI Trend & Blog Intelligence v2.6 — aHí Editorial Integrity
 
 Nền tảng nghiên cứu công nghệ AI và biên tập bài tiếng Việt cho **ahi.id.vn**, vận hành trên GitHub Actions bằng Gemini Developer API Free Tier. Không có server, frontend, database server hay tự động xuất bản Blogger. Đây là công cụ hỗ trợ biên tập; mọi bài đạt ngưỡng vẫn cần con người kiểm tra trước khi đăng.
 
-## Latest update: v2.4 — Evidence Recovery
+## Latest update: v2.6 — aHí Editorial Integrity
+
+Nâng cấp từ v2.5, thêm hồ sơ phong cách biên tập `prompts/ahi_editorial_voice.md`, đối chứng ý nghĩa của bằng chứng trước khi viết (`prewrite_integrity`) và lượt rà soát riêng sau Quality Gate (`integrity_final_review`). Bài phải thể hiện luận đề, phản đề, khuyến nghị có điều kiện và đóng góp thực hành nguyên bản trong chính văn. Kiểm tra tất cả claim và khối nội dung, từ chối đoạn dịch sát/ghép nguồn, kiểm tra chồng lặp chuỗi từ trên nguồn đã thu thập. Chỉ xuất ready khi tất cả điều kiện đạt, audit khớp digest của bài cuối. Chưa phải xác minh độc lập của con người hay kiểm tra đạo văn toàn Internet. Không bịa trải nghiệm của aHí; giữ yêu cầu duyệt thủ công.
+
+**Nâng cấp:** giải nén overlay v2.6 vào root repository v2.5, ghi đè file có trong gói; không xóa state/config/output/rejected/reports. Không cần thay đổi API key hoặc quota. Xem [EDITORIAL-INTEGRITY-v2.6.md](docs/EDITORIAL-INTEGRITY-v2.6.md). Một bài mới cần thêm 2 lượt Gemini trong trường hợp không cache/retry/repair; checkpoint cũ được đối chứng lại và không dùng điểm cũ để xuất bản.
+
+## Previous update: v2.5 — Article Completion
+
+Lượt chạy `52464288985-1` đã sinh bản nháp nhưng không có bài ready: lỗi thiếu độ dài và quy tắc 35 từ áp dụng nhầm cho thao tác kỹ thuật. v2.5 đưa số đo cụ thể vào prompt, bổ sung nội dung theo phần thiếu, phân biệt prompt AI với command/action, và ưu tiên phục hồi revision có bằng chứng còn hợp lệ trước khi nghiên cứu chủ đề mới. Vẫn giữ Quality Gate 90/100, các điểm sàn, kiểm chứng nguồn, quota từng model và yêu cầu final review. Xem [COMPLETION-v2.5.md](docs/COMPLETION-v2.5.md) để cập nhật và kiểm tra kết quả.
+
+## Previous update: v2.4 — Evidence Recovery
 
 Sửa lỗi hồ sơ nghiên cứu của lượt chạy `52460665439-1`: chỉ dùng document ID trong prompt; chuẩn hóa nhầm ID registry khi đoạn trích xác định được đúng một tài liệu; không tính nguồn chưa có trích đoạn hợp lệ. Phân biệt tài liệu chính thức/README của dự án với nguồn đối chiếu độc lập. Chủ đề repository đủ chiều sâu có thể được viết trong phạm vi tài liệu dự án, bắt buộc công khai giới hạn chưa có đối chiếu độc lập. Không hạ điểm chất lượng 90/100. Các checkpoint chưa kiểm duyệt được lưu dưới `reports/checkpoints/<run>/<topic>/` và kèm trong workflow artifact. Quota từng model vẫn theo v2.3, không có cap tổng. Thời gian cooldown HTTP 503/504 được rút ngắn; HTTP 404 và chặn quota nhà cung cấp vẫn giữ nguyên. Xem [EVIDENCE-RECOVERY-v2.4.md](docs/EVIDENCE-RECOVERY-v2.4.md).
 

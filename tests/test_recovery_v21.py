@@ -21,6 +21,10 @@ def noise(evidence,n):
 
 @pytest.mark.parametrize('total',[45,46])
 def test_report_scenario_outputs_after_overload(root,config,evidence,second_evidence,brief,long_article,review,monkeypatch,total):
+    clock=[now()]
+    monkeypatch.setattr('src.ai.now',lambda:clock[0])
+    monkeypatch.setattr('src.storage.now',lambda:clock[0])
+    monkeypatch.setattr('src.ai.time.sleep',lambda seconds:clock.__setitem__(0,clock[0]+timedelta(seconds=seconds)))
     # Counts and failure types match the user's run reports; source content/AI responses are synthetic.
     ev=[evidence,second_evidence]+noise(evidence,total-2)
     configure(monkeypatch,ev)
@@ -28,7 +32,7 @@ def test_report_scenario_outputs_after_overload(root,config,evidence,second_evid
     r=report_base('incident','full'); fake=Fake(responses)
     pipeline(root,ARGS,'incident',r,ai_client=fake,fetcher=object())
     assert r['discovered_topics']==total and r['selected_topics']>=1 and r['generated_articles']==1,r
-    assert r['api_requests']==8 and r['stage_progress'][0]['stage']=='research_brief'
+    assert r['api_requests']==10 and r['stage_progress'][0]['stage']=='research_brief'
     assert sum(x['status']=='rejected' for x in r['topic_decisions'])==total-2
     assert len(State(root).data['model_health'])==3
     assert (root/r['output_paths'][0]/'article.md').exists() and (root/r['output_paths'][0]/'article.html').exists()
@@ -45,13 +49,13 @@ def test_provider_interruption_and_resume_cached_stages(root,evidence,second_evi
     monkeypatch.setattr(Gemini,'ask',interrupt)
     r=report_base('first','full')
     with pytest.raises(ProviderUnavailable): pipeline(root,ARGS,'first',r,ai_client=Fake([brief.model_dump_json(),long_article.model_dump_json()]),fetcher=object())
-    assert r['api_requests']==2 and State(root).data['pending'] and not list((root/'output').rglob('article.html'))
+    assert r['api_requests']==3 and State(root).data['pending'] and not list((root/'output').rglob('article.html'))
     # Evidence access time changes but content and sources are unchanged.
     configure(monkeypatch,[replace(e,accessed=(now()+timedelta(minutes=1)).isoformat()) for e in ev])
     monkeypatch.setattr(Gemini,'ask',ask)
     r2=report_base('second','full'); fake=Fake([review.model_dump_json(),long_article.model_dump_json(),review.model_dump_json()])
     pipeline(root,ARGS,'second',r2,ai_client=fake,fetcher=object())
-    assert r2['generated_articles']==1 and r2['api_requests']==3 and r2['cache_hits']==2,r2
+    assert r2['generated_articles']==1 and r2['api_requests']==4 and r2['cache_hits']==3,r2
     assert r2['topic_decisions'][0]['resumed'] and not State(root).data['pending']
 
 def test_primary_scope_is_not_independent_verification(root,config,evidence,topic):
@@ -105,5 +109,5 @@ def test_research_brief_repair_before_reject(root,evidence,second_evidence,brief
     configure(monkeypatch,[evidence,second_evidence]); invalid=brief.model_copy(deep=True); invalid.findings[0].excerpt='Invented excerpt not present in the original source.'
     fake=Fake([invalid.model_dump_json(),brief.model_dump_json(),long_article.model_dump_json(),review.model_dump_json(),long_article.model_dump_json(),review.model_dump_json()]); r=report_base('research-repair','full')
     pipeline(root,ARGS,'research-repair',r,ai_client=fake,fetcher=object())
-    assert r['generated_articles']==1 and r['api_requests']==6
+    assert r['generated_articles']==1 and r['api_requests']==8
     assert [x['stage'] for x in r['stage_progress']][:2]==['research_brief','research_repair']

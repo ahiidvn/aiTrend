@@ -9,7 +9,7 @@ from markdown_it import MarkdownIt
 from .network import canonical_url,FetchError
 from .storage import atomic_text,atomic_json,safe_path,slug,digest,stamp
 from .intelligence import words,similarity,weighted,QUALITY_MAX,duplicate,fingerprint,topic_key
-from .research import is_prompt_topic,independent_sources,dossier_info,source_policy,coverage_errors,PRIMARY_POLICIES
+from .research import PROMPT_TYPES,is_prompt_topic,independent_sources,dossier_info,source_policy,coverage_errors,PRIMARY_POLICIES
 from .evidence_ids import grounded
 from .content_audit import EDITORIAL_VERSION
 
@@ -65,12 +65,14 @@ def validate_article(a,t,evidence,history,s=None):
         if len(paragraphs)!=len(set(paragraphs)): errors.append('Repeated paragraphs')
         for i,x in enumerate(a.sections):
             if any(similarity(x.markdown,y.markdown)>.94 for y in a.sections[:i]): errors.append('Near-identical sections')
-        if is_prompt_topic(t):
-            if len(a.workflow_steps)<3: errors.append('Prompt workflow requires at least three complete steps')
+        if is_prompt_topic(t) or a.workflow_steps:
+            if is_prompt_topic(t) and len(a.workflow_steps)<3: errors.append('Prompt workflow requires at least three complete steps')
+            if t.content_type in PROMPT_TYPES and sum(step.kind=='ai_prompt' for step in a.workflow_steps)<3: errors.append('AI prompt guide requires at least three AI prompt steps')
             seen=set()
             for step in a.workflow_steps:
                 if not all(x.strip() for x in (step.title,step.input,step.prompt,step.expected_output,step.validation,step.handoff)): errors.append('Incomplete prompt workflow step')
-                if len(words(step.prompt))<35: errors.append('Prompt step too short to be actionable')
+                if step.kind=='ai_prompt' and len(words(step.prompt))<35: errors.append('Prompt step too short to be actionable')
+                if step.kind in ('command','action') and (len(words(step.input))+len(words(step.expected_output))+len(words(step.validation))+len(words(step.handoff))<20 or len(words(step.validation))<4): errors.append('Practical step lacks concrete context or verification')
                 if any('```' in x or '\r' in x or re.search(r'https?://|<\s*/?\s*(?:script|iframe|img|style)\b',x,re.I) for x in (step.title,step.input,step.prompt,step.expected_output,step.validation,step.handoff)): errors.append('Invalid prompt formatting or unsafe URL')
                 if '\n' in step.title or len(step.title)>150: errors.append('Invalid workflow step title')
                 key=' '.join(words(step.prompt))
@@ -138,9 +140,10 @@ def assemble(a,t,evidence,internal):
     parts=[a.introduction.strip()+cite(a.introduction_claims)]
     for s in a.sections: parts.extend(['## '+markdown_escape(s.heading),s.markdown.strip()+cite(s.claims)])
     if a.workflow_steps:
-        parts.extend(['## Bộ prompt nhiều bước: từ ý tưởng đến sản phẩm', '*Quy trình minh họa do hệ thống đề xuất, chưa được chạy thử; hãy điều chỉnh theo công cụ và kiểm tra đầu ra từng bước.*'])
+        heading='## Bộ prompt nhiều bước: từ ý tưởng đến sản phẩm' if all(step.kind=='ai_prompt' for step in a.workflow_steps) else '## Quy trình thực hành từng bước'
+        parts.extend([heading, '*Quy trình minh họa do hệ thống đề xuất, chưa được chạy thử; hãy điều chỉnh theo công cụ và kiểm tra đầu ra từng bước.*'])
         for i,step in enumerate(a.workflow_steps,1):
-            parts.extend([f'### Bước {i}: '+markdown_escape(step.title),'**Đầu vào:** '+markdown_escape(step.input),'```text\n'+step.prompt.strip()+'\n```','**Đầu ra mong đợi:** '+markdown_escape(step.expected_output),'**Kiểm tra:** '+markdown_escape(step.validation),'**Chuyển tiếp:** '+markdown_escape(step.handoff)])
+            parts.extend([f'### Bước {i}: '+markdown_escape(step.title),'**Đầu vào:** '+markdown_escape(step.input),'```text\n'+step.prompt.strip()+'\n```' if step.kind!='action' else '**Thao tác:** '+markdown_escape(step.prompt),'**Đầu ra mong đợi:** '+markdown_escape(step.expected_output),'**Kiểm tra:** '+markdown_escape(step.validation),'**Chuyển tiếp:** '+markdown_escape(step.handoff)])
     parts.extend(['## Kết luận',a.conclusion.strip()+cite(a.conclusion_claims),'## Giới hạn và lưu ý','\n'.join('- '+markdown_escape(x) for x in a.limitations)])
     if internal:
         parts.extend(['## Bài viết liên quan','\n'.join(f'- [{markdown_escape(urlsplit(u).path.split("/")[-1].replace(".html","").replace("-"," "))}](<{u}>)' for u in internal)])
@@ -190,6 +193,26 @@ def quality_markdown(report):
     audit=r.get('content_audit',{})
     if audit:
         lines.extend(['','## Kiểm tra bằng mã nguồn (không phải điểm SEO)',f"- Phiên bản quy tắc: {audit.get('policy_version','—')}",f"- Số từ phần diễn giải, không gồm code/prompt: {audit.get('narrative_words',0)}",f"- Số từ trong bộ prompt: {audit.get('prompt_words',0)}",f"- Số câu dài bị lặp: {audit.get('repeated_long_sentence_count',0)}",f"- Đoạn văn dài gần trùng nhau: {audit.get('near_duplicate_paragraphs',0)}",f"- Tỷ lệ từ lặp trong các câu dài: {audit.get('repeated_word_ratio',0)*100:.1f}%",f"- Từ khóa dự kiến: {markdown_escape(audit.get('keyword',''))}",f"- Số lần xuất hiện cụm từ chính xác: {audit.get('exact_keyword_occurrences',0)} (chỉ để rà soát, không phải mật độ mục tiêu)"])
+    voice=r.get('editorial_plan') or {}
+    if voice:
+        lines.extend(['','## Lập luận biên tập aHí'])
+        for k,label in [('thesis','Luận đề'),('reader_decision','Quyết định của độc giả'),('counterargument','Phản đề'),('tradeoff','Đánh đổi'),('original_contribution','Đóng góp riêng'),('verification_method','Cách kiểm chứng')]:
+            lines.append('- **'+label+':** '+markdown_escape(voice.get(k,'')))
+        assessments=voice.get('finding_assessments',[])
+        lines.extend(['','## Đối chứng trước khi viết',f"- Phát hiện được đánh giá: {len(assessments)}",f"- Phát hiện không đủ căn cứ: {sum(x.get('verdict')=='unsupported' for x in assessments)}",f"- Phát hiện phải thu hẹp: {sum(x.get('verdict')=='qualified' for x in assessments)}"])
+        for x in assessments:
+            lines.append('- Finding '+str(x.get('finding_index'))+' — '+markdown_escape(x.get('verdict',''))+': '+markdown_escape(x.get('rationale','')))
+    integrity=r.get('integrity_audit') or {}
+    if integrity:
+        lines.extend(['','## Đối chứng nội dung cuối',f"- Kết quả: {'Đạt' if integrity.get('passed') else 'Không đạt'}",f"- Tuyên bố được rà soát: {integrity.get('claim_count',len(integrity.get('fact_checks',[])))}",f"- Khối nội dung được rà soát: {integrity.get('block_count',len(integrity.get('block_checks',[])))}",'- Đây là đánh giá ngữ nghĩa bằng AI trong phạm vi nguồn đã thu thập; không phải xác minh độc lập của con người.'])
+        for k,label in [('thesis','Luận đề'),('counterargument','Phản biện'),('conditional_judgment','Kết luận có điều kiện'),('original_contribution','Giá trị nguyên bản')]:
+            x=integrity.get(k,{})
+            lines.append('- **'+label+':** '+markdown_escape(x.get('excerpt',''))+' — '+markdown_escape(x.get('rationale','')))
+        for x in integrity.get('issues',[]):
+            lines.append('- '+markdown_escape(x.get('block_id',''))+': '+markdown_escape(x.get('reason',''))+'; cách sửa: '+markdown_escape(x.get('correction','')))
+    overlap=audit.get('source_overlap',{})
+    if overlap:
+        lines.extend(['','## Trùng lặp với hồ sơ nguồn',f"- Tỷ lệ từ trùng trong văn xuôi: {overlap.get('matched_ratio',0)*100:.1f}%",'- Phép đo chuỗi từ, không phát hiện toàn bộ bản dịch, diễn giải hoặc trang Internet chưa thu thập.'])
     plan=report.get('reader_brief') or {}
     if plan:
         lines.extend(['','## Mục tiêu biên tập', '- Đối tượng: '+markdown_escape(plan.get('audience','')), '- Kết quả độc giả cần đạt: '+markdown_escape(plan.get('reader_outcome','')), '- Tình huống minh họa: '+markdown_escape(plan.get('practical_scenario','')), '- Cách kiểm tra: '+markdown_escape(plan.get('verification_plan','')), '', 'Câu hỏi phải giải đáp:'])
@@ -203,7 +226,15 @@ def quality_markdown(report):
     return '\n'.join(lines)+'\n'
 
 def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,status='ready',brief=None):
-    if status=='ready' and errors: raise ValueError('Cannot export an article with blocking quality errors as ready')
+    if status=='ready':
+        if errors: raise ValueError('Cannot export an article with blocking quality errors as ready')
+        from .integrity import article_manifest, integrity_errors
+        from .schemas import IntegrityReview
+        manifest=article_manifest(a); checked=review.get('integrity_audit') or {}
+        if not review.get('gate_passed') or checked.get('passed') is not True or checked.get('errors') or checked.get('article_digest')!=manifest['article_digest']:
+            raise ValueError('Ready export requires a passing integrity audit for the exact article')
+        audit=IntegrityReview.model_validate({k:checked.get(k) for k in IntegrityReview.model_fields})
+        if integrity_errors(audit,manifest): raise ValueError('Final integrity audit is incomplete or has blocking findings')
     stamp_value=stamp(); day=datetime.now(ZoneInfo(s.timezone)).date().isoformat()
     product=slug(t.product) or 'ai-product'; article_slug=slug(a.slug or a.title) or topic_key(t)
     base=root/('output' if status=='ready' else 'rejected'); target=safe_path(base,day,product,article_slug)
@@ -212,7 +243,7 @@ def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,statu
     if target.exists(): raise FileExistsError('Output already exists; refusing overwrite')
     target.parent.mkdir(parents=True,exist_ok=True)
     temp=Path(tempfile.mkdtemp(prefix='.article-',dir=target.parent))
-    meta={'title':a.title,'seo_title':a.seo_title,'slug':article_slug,'description':a.description,'category':a.category,'tags':a.tags,'blogger_labels':a.tags,'primary_keyword':(brief.seo_primary_keyword if brief and brief.seo_primary_keyword else t.primary_keyword),'secondary_keywords':(brief.seo_secondary_keywords if brief and brief.seo_secondary_keywords else t.secondary_keywords),'semantic_keywords':t.semantic_keywords,'long_tail_keywords':t.long_tail_keywords,'related_entities':t.related_entities,'user_questions':brief.must_answer if brief else t.user_questions,'search_intent':(brief.seo_search_intent if brief and brief.seo_search_intent else t.search_intent),'content_type':t.content_type,'product_name':t.product,'product_id':product,'topic_id':topic_key(t),'event':t.event,'event_date':t.event_date or None,'release_status':t.release_status,'summary':a.summary,'generated_at':stamp_value,'publication_date':None,'last_verified_at':stamp_value,'sources':[e.url for e in evidence],'cited_sources':[e.url for e in evidence if e.id in {c.source_id for c in all_claims(a)}],'suggested_internal_links':internal,'source_policy':review.get('source_policy',source_policy(t,evidence,s)),'editorial_status':'awaiting_human_review' if status=='ready' else 'rejected','ai_assisted':True,'editorial_version':EDITORIAL_VERSION}
+    meta={'title':a.title,'seo_title':a.seo_title,'slug':article_slug,'description':a.description,'category':a.category,'tags':a.tags,'blogger_labels':a.tags,'primary_keyword':(brief.seo_primary_keyword if brief and brief.seo_primary_keyword else t.primary_keyword),'secondary_keywords':(brief.seo_secondary_keywords if brief and brief.seo_secondary_keywords else t.secondary_keywords),'semantic_keywords':t.semantic_keywords,'long_tail_keywords':t.long_tail_keywords,'related_entities':t.related_entities,'user_questions':brief.must_answer if brief else t.user_questions,'search_intent':(brief.seo_search_intent if brief and brief.seo_search_intent else t.search_intent),'content_type':t.content_type,'product_name':t.product,'product_id':product,'topic_id':topic_key(t),'event':t.event,'event_date':t.event_date or None,'release_status':t.release_status,'summary':a.summary,'generated_at':stamp_value,'publication_date':None,'last_verified_at':stamp_value,'sources':[e.url for e in evidence],'cited_sources':[e.url for e in evidence if e.id in {c.source_id for c in all_claims(a)}],'suggested_internal_links':internal,'source_policy':review.get('source_policy',source_policy(t,evidence,s)),'editorial_status':'awaiting_human_review' if status=='ready' else 'rejected','ai_assisted':True,'editorial_version':EDITORIAL_VERSION,'integrity_review_passed':bool((review.get('integrity_audit') or {}).get('passed'))}
     report={'status':status,'topic_score':score,'quality_score':review.get('quality_score',0),'review':review,'errors':errors,'warnings':warnings,'word_count':count,'human_reviewed':False,'editorial_version':EDITORIAL_VERSION,'reader_brief':{k:getattr(brief,k) for k in ('audience','reader_outcome','must_answer','practical_scenario','verification_plan')} if brief else None}
     try:
         if status=='ready':
@@ -225,7 +256,7 @@ def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,statu
         else:
             atomic_json(temp/'draft.json',a.model_dump())
         atomic_json(temp/'metadata.json',meta)
-        atomic_json(temp/'research.json',{'topic':t.model_dump(),'claims':[c.model_dump() for c in all_claims(a)],'limitations':a.limitations,'editorial_notes':a.editorial_notes,'research_brief':brief.model_dump() if brief else None,'dossier':dossier_info(evidence),'workflow_steps':[x.model_dump() for x in a.workflow_steps]})
+        atomic_json(temp/'research.json',{'topic':t.model_dump(),'claims':[c.model_dump() for c in all_claims(a)],'limitations':a.limitations,'editorial_notes':a.editorial_notes,'research_brief':brief.model_dump() if brief else None,'editorial_plan':review.get('editorial_plan'),'dossier':dossier_info(evidence),'workflow_steps':[x.model_dump() for x in a.workflow_steps]})
         atomic_json(temp/'sources.json',[e.public() for e in evidence]); atomic_json(temp/'quality-report.json',report); atomic_text(temp/'quality-report.md',quality_markdown(report))
         os.replace(temp,target)
     finally:

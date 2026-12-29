@@ -127,15 +127,15 @@ def test_full_pipeline_repairs_identity_locally_and_exports(root,evidence,second
     r=report_base('v24-replay','full')
     fake=Fake([brief.model_dump_json(),long_article.model_dump_json(),review.model_dump_json(),long_article.model_dump_json(),review.model_dump_json()])
     pipeline(root,ARGS,'v24-replay',r,ai_client=fake,fetcher=object())
-    assert r['generated_articles']==1 and r['api_requests']==5,r
-    assert r['stage_progress'][1]['stage']=='draft'  # no wasted research repair
+    assert r['generated_articles']==1 and r['api_requests']==7,r
+    assert r['stage_progress'][2]['stage']=='draft'  # no wasted research repair
     assert len(r['citation_normalizations'])==5
     assert r['ready_output_paths'] and not r['rejected_output_paths']
     path=root/r['ready_output_paths'][0]
     assert (path/'article.md').exists() and (path/'article.html').exists()
     assert json.loads((path/'quality-report.json').read_text())['quality_score']==100
     assert all((root/p).is_file() for p in r['checkpoint_paths'])
-    assert State(root).quota()['requests']==44
+    assert State(root).quota()['requests']==46
 
 
 def test_failed_review_leaves_unreviewed_draft_checkpoint(root,evidence,second_evidence,brief,long_article,monkeypatch):

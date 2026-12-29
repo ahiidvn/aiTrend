@@ -34,6 +34,18 @@ def related(anchor, other):
         return repo in (other.url+' '+other.title+' '+other.text[:10000]).casefold() or (len(name)>=5 and name in other.title.casefold() and bool(overlap))
     return (len(overlap)>=2 and len(overlap)/max(1,min(len(a),len(b)))>=.35) or (len(a)>=3 and len(a&body)/len(a)>=.7 and bool(overlap))
 
+def content_type_for(anchor,category):
+    if category=='prompts':
+        # A category is not a content type. Repository installation and API
+        # tutorials are practical workflows; actual prompting techniques use AI prompts.
+        if repository_key(anchor) or re.search(r'\bapi\b',anchor.title,re.I):
+            return 'Practical Workflow'
+        if re.search(r'prompt(?:ing|s)?[ -]+(?:chaining|techniques|strategies|best practices|engineering)|\bprompt chaining\b',anchor.title,re.I):
+            return 'Prompt Workflow'
+        return 'Practical Workflow'
+    return 'How-to Tutorial' if anchor.evergreen else 'Technology Explained'
+
+
 def make_topic(anchor, args, cats):
     category=args.category or anchor.category
     if category not in cats: category='general'
@@ -41,7 +53,7 @@ def make_topic(anchor, args, cats):
     product=args.product or anchor.source
     if is_prompt and anchor.evergreen and not args.product: product=repository_key(anchor) or 'AI Prompt Engineering'
     # Source title is the stable event identity; no fabricated release date or status.
-    content_type='Prompt Workflow' if is_prompt else 'How-to Tutorial' if anchor.evergreen else 'Technology Explained'
+    content_type=content_type_for(anchor,category)
     intent='Tutorial' if is_prompt or anchor.evergreen else 'Informational'
     event=anchor.title.strip()[:220]
     return Topic(product=product,event=event,feature=event,event_date='',release_status='evergreen' if anchor.evergreen else 'unknown',title=event,category=category,content_type=content_type,search_intent=intent,primary_keyword=args.topic or event,secondary_keywords=[],semantic_keywords=[],long_tail_keywords=[],related_entities=[anchor.source],user_questions=['Có thể áp dụng vào việc gì và cần kiểm tra điều gì?'],angle='Quy trình thực hành và giới hạn có căn cứ' if intent=='Tutorial' else 'Phân tích thông tin nguồn, giá trị thực tế và giới hạn',evidence_ids=[anchor.id],scores=TopicScores(freshness=0,trend=0,utility=0,search_intent=0,reliability=0,originality=0,depth=0),rationale='Evidence-first: editorial relevance estimate, not measured search volume.')
@@ -69,6 +81,9 @@ def select_candidates(ev,state,s,cats,scoring,args,report):
             available=[anchor,*[e for e in available if related(anchor,e)]]
         if not available or not any(matches_filters(e,args.category,args.product,args.topic) for e in available): continue
         if args.category and t.category!=args.category: continue
+        # Migrate old evidence-first topics without changing their identity.
+        if t.rationale.startswith('Evidence-first:') and t.category=='prompts':
+            t.content_type=content_type_for(available[0],t.category)
         proposals.append((t,available[0],available,True))
     for anchor in sorted(ev,key=lambda e:(e.official, e.reliability, bool(e.signal),e.updated or e.published or '',len(e.text)),reverse=True):
         if not matches_filters(anchor,args.category,args.product,args.topic): continue

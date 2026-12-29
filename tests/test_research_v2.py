@@ -1,3 +1,4 @@
+from integrity_fixtures import render_review
 from dataclasses import replace
 import json
 from bs4 import BeautifulSoup
@@ -37,7 +38,7 @@ def test_prompt_workflow_blogger(root,config,topic,long_article,evidence,second_
     for title,task in [('Lập kế hoạch','Phân tích câu hỏi và tạo dàn ý'),('Viết nháp','Viết bản nháp theo dàn ý'),('Nghiệm thu','Đối chiếu bản nháp với nguồn và sửa lỗi')]:
         a.workflow_steps.append(WorkflowStep(title=title,input='Kết quả bước trước hoặc dữ liệu được cung cấp',prompt=task+'. Dùng dữ liệu [INPUT: tài liệu] để thực hiện công việc; không phỏng đoán thông tin còn thiếu. Trình bày kết quả thành các mục dễ kiểm tra. Nêu tiêu chí đánh giá, ghi lại những giới hạn và cung cấp nội dung có thể chuyển sang bước sau.',expected_output='Tài liệu có cấu trúc',validation='Đối chiếu các tiêu chí của nhiệm vụ',handoff='Chuyển tài liệu sang bước tiếp theo hoặc nghiệm thu'))
     assert not validate_article(a,t,[evidence,second_evidence],[],s=s)[0]
-    path=export(root,s,t,a,[evidence,second_evidence],90,{'quality_score':95},[],[],len(words(a.introduction)),[],brief=brief)
+    path=export(root,s,t,a,[evidence,second_evidence],90,render_review(a,{'quality_score':95}),[],[],len(words(a.introduction)),[],brief=brief)
     soup=BeautifulSoup((root/path/'article.html').read_text(),'html.parser')
     assert len(soup.find_all('pre'))==3 and '[INPUT: tài liệu]' in soup.get_text()
     assert len(json.loads((root/path/'research.json').read_text())['workflow_steps'])==3
@@ -68,6 +69,6 @@ def test_quality_floor_even_high_total(config,topic,long_article,evidence,second
 
 def test_quality_report_readable(root,config,topic,article,evidence,review):
     review_data={**review.model_dump(),'quality_score':100,'required_threshold':90,'review_rounds':[{'stage':'draft_review','quality_score':91,'deterministic_errors':[]},{'stage':'final_review','quality_score':100,'deterministic_errors':[]}],'research_dossier':dossier_info([evidence])}
-    path=export(root,config[0],topic,article,[evidence],91,review_data,[],[],800,[])
+    path=export(root,config[0],topic,article,[evidence],91,render_review(article,review_data),[],[],800,[])
     report=(root/path/'quality-report.md').read_text()
     assert '100/100' in report and 'draft' in report and 'final' in report and 'Độ chính xác' in report

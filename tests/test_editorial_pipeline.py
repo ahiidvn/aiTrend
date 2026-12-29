@@ -1,3 +1,4 @@
+from integrity_fixtures import render_review
 import json,re
 from types import SimpleNamespace
 import pytest,yaml
@@ -29,7 +30,7 @@ def test_fake_excerpt(topic,article,evidence):
 def test_unknown_source(topic,article,evidence):
     article.introduction_claims[0].source_id='made-up'; assert validate_article(article,topic,[evidence],[])[0]
 def test_markdown_html(root,config,topic,article,evidence,review):
-    p=export(root,config[0],topic,article,[evidence],91,{'quality_score':95},[],[],500,[])
+    p=export(root,config[0],topic,article,[evidence],91,render_review(article,{'quality_score':95}),[],[],500,[])
     d=root/p; md=(d/'article.md').read_text(); fragment=(d/'article.html').read_text(); soup=BeautifulSoup(fragment,'html.parser')
     assert md.startswith('---\n') and yaml.safe_load(md.split('---',2)[1])['editorial_status']=='awaiting_human_review'
     assert not soup.find(['h1','script','head','body','html']) and soup.find('h2') and soup.find('a')['href']==evidence.url
@@ -54,8 +55,8 @@ def test_full_pipeline(root,config,topic,long_article,evidence,second_evidence,b
     monkeypatch.setenv("MAX_REQUESTS_PER_MINUTE","60"); monkeypatch.setenv("MAX_INPUT_TOKENS_PER_MINUTE","1000000")
     monkeypatch.setattr('src.main.collect',lambda *a,**k:[evidence,second_evidence]); monkeypatch.setattr('src.main.sitemap_links',lambda *a:[]); monkeypatch.setattr('src.ai.time.sleep',lambda x:None); monkeypatch.setenv('REQUEST_INTERVAL_SECONDS','0')
     fake=Fake([brief.model_dump_json(),article.model_dump_json(),review.model_dump_json(),article.model_dump_json(),review.model_dump_json()]); args=SimpleNamespace(mode='full',category='',product='',topic='',max_articles=1); r=report_base('integration','full')
-    pipeline(root,args,'integration',r,ai_client=fake,fetcher=object()); assert r['generated_articles']==1,r; assert r['status']=='SUCCESS' and len(fake.calls)==5
-    assert (root/r['output_paths'][0]/'article.html').exists(); assert len(json.loads((root/r['output_paths'][0]/'quality-report.json').read_text())['review']['review_rounds'])==2; assert State(root).data['history'] and State(root).quota()['requests']==5
+    pipeline(root,args,'integration',r,ai_client=fake,fetcher=object()); assert r['generated_articles']==1,r; assert r['status']=='SUCCESS' and len(fake.calls)==7
+    assert (root/r['output_paths'][0]/'article.html').exists(); assert len(json.loads((root/r['output_paths'][0]/'quality-report.json').read_text())['review']['review_rounds'])==2; assert State(root).data['history'] and State(root).quota()['requests']==7
     # Replay same topic: no second article and no repeat writing request.
     r2=report_base('integration2','full'); pipeline(root,args,'integration2',r2,ai_client=Fake([]),fetcher=object()); assert r2['duplicate_topics']>=1 and r2['generated_articles']==0
 

@@ -12,6 +12,7 @@ class Claim(Strict):
 class Section(Strict):
     heading:str; markdown:str; claims:list[Claim]
 class WorkflowStep(Strict):
+    kind:Literal['ai_prompt','command','action']='ai_prompt'
     title:str
     input:str
     prompt:str
@@ -21,6 +22,10 @@ class WorkflowStep(Strict):
 
 class Article(Strict):
     title:str; seo_title:str; description:str; slug:str; category:str; tags:list[str]; summary:str; introduction:str; introduction_claims:list[Claim]; sections:list[Section]; conclusion:str; conclusion_claims:list[Claim]; limitations:list[str]; editorial_notes:list[str]; workflow_steps:list[WorkflowStep]=Field(default_factory=list)
+class Expansion(Strict):
+    sections:list[Section]
+    workflow_steps:list[WorkflowStep]
+
 class QualityScores(Strict):
     accuracy:int=Field(ge=0,le=20); sources:int=Field(ge=0,le=15); depth:int=Field(ge=0,le=15); utility:int=Field(ge=0,le=15); originality:int=Field(ge=0,le=10); seo:int=Field(ge=0,le=10); vietnamese:int=Field(ge=0,le=10); formatting:int=Field(ge=0,le=5)
 class CriterionNotes(Strict):
@@ -61,3 +66,52 @@ class ResearchBrief(Strict):
     seo_primary_keyword:str
     seo_secondary_keywords:list[str]
     seo_search_intent:str
+
+# v2.6 uses separate schemas, preserving legacy checkpoints and score schemas.
+class FindingAssessment(Strict):
+    finding_index:int
+    verdict:Literal['supported','qualified','unsupported']
+    safe_statement:str
+    boundary:str
+    rationale:str
+
+class EditorialPlan(Strict):
+    thesis:str
+    reader_decision:str
+    counterargument:str
+    tradeoff:str
+    original_contribution:str
+    verification_method:str
+    finding_assessments:list[FindingAssessment]
+    excluded_claims:list[str]
+
+class FactAssessment(Strict):
+    claim_id:str
+    verdict:Literal['supported','unsupported','overstated','uncertain']
+    rationale:str
+
+class BlockAssessment(Strict):
+    block_id:str
+    verdict:Literal['pass','revise']
+    source_use:Literal['original_synthesis','technical_reference','derivative','uncertain']
+    rationale:str
+
+class EditorialAnchor(Strict):
+    block_id:str
+    excerpt:str
+    rationale:str
+
+class IntegrityIssue(Strict):
+    block_id:str
+    excerpt:str
+    reason:str
+    correction:str
+
+class IntegrityReview(Strict):
+    fact_checks:list[FactAssessment]
+    block_checks:list[BlockAssessment]
+    thesis:EditorialAnchor
+    counterargument:EditorialAnchor
+    conditional_judgment:EditorialAnchor
+    original_contribution:EditorialAnchor
+    issues:list[IntegrityIssue]

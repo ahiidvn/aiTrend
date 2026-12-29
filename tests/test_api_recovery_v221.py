@@ -112,7 +112,7 @@ def test_five_failed_attempts_then_unused_lite_same_day_output(root,config,evide
         '```json\n'+brief.model_dump_json()+'\n```',long_article.model_dump_json(),review.model_dump_json(),long_article.model_dump_json(),review.model_dump_json()]
     fake=Fake(responses)
     pipeline(root,ARGS,'incident',r,ai_client=fake,fetcher=object())
-    assert r['api_requests']==10 and r['generated_articles']==1,r
+    assert r['api_requests']==12 and r['generated_articles']==1,r
     assert r['budget']['aggregate_request_cap'] is None and r['pending_topics']==0
     assert len(State(root).data['model_health'])==5
     assert fake.calls[5]['model']=='gemini-3.5-flash-lite'
@@ -120,5 +120,5 @@ def test_five_failed_attempts_then_unused_lite_same_day_output(root,config,evide
     dest=root/r['output_paths'][0]
     assert (dest/'article.md').exists() and (dest/'article.html').exists()
     assert json.loads((dest/'quality-report.json').read_text())['quality_score']>=90
-    assert State(root).data['quota']['2026-12-28']['requests']==29
+    assert State(root).data['quota']['2026-12-28']['requests']==31
     assert 'Next Pacific midnight' in summary(r)

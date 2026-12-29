@@ -13,9 +13,16 @@ class Reply(BaseModel): ok:bool
 class ApiFailure(Exception):
     def __init__(self,code,msg='error'): super().__init__(msg); self.code=code
 class Fake:
-    def __init__(self,results): self.results=iter(results); self.models=self; self.calls=[]
+    def __init__(self,results,plan_reply=None,integrity_reply=None): self.results=iter(results); self.models=self; self.calls=[]; self.plan_reply=plan_reply; self.integrity_reply=integrity_reply
     def generate_content(self,**kw):
-        self.calls.append(kw); item=next(self.results)
+        self.calls.append(kw)
+        props=kw['config'].get('response_json_schema',{}).get('properties',{})
+        if 'finding_assessments' in props or 'fact_checks' in props:
+            from integrity_fixtures import mock_plan,mock_integrity
+            payload=json.loads(kw['contents'].rsplit('\nDATA_JSON:\n',1)[1])
+            fn=(self.plan_reply or mock_plan) if 'finding_assessments' in props else (self.integrity_reply or mock_integrity)
+            item=json.dumps(fn(payload),ensure_ascii=False)
+        else: item=next(self.results)
         if isinstance(item,Exception): raise item
         return SimpleNamespace(text=item,usage_metadata=SimpleNamespace(total_token_count=10,prompt_token_count=5))
 
