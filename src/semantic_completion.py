@@ -16,6 +16,7 @@ def reviewed_targets(review,article):
     def add(block):
         if block not in found: found.append(block)
     for x in audit.get('issues',[]): add(x.get('block_id'))
+    for x in review.get('strict_release',{}).get('issues',[]): add(x.get('block_id'))
     for x in audit.get('fact_checks',[]):
         if x.get('verdict')!='supported': add(str(x.get('claim_id','')).split(':',1)[0])
     for group in ('block_checks','depth_checks','answer_checks'):

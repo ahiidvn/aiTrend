@@ -17,7 +17,11 @@ class Fake:
     def generate_content(self,**kw):
         self.calls.append(kw)
         props=kw['config'].get('response_json_schema',{}).get('properties',{})
-        if 'finding_assessments' in props or 'fact_checks' in props:
+        if {'units','gates','seo'} <= set(props):
+            from strict_release_fixtures import synthetic_release
+            payload=json.loads(kw['contents'].rsplit('\nDATA_JSON:\n',1)[1])
+            item=json.dumps(synthetic_release(payload),ensure_ascii=False)
+        elif 'finding_assessments' in props or 'fact_checks' in props:
             from integrity_fixtures import mock_plan,mock_integrity
             payload=json.loads(kw['contents'].rsplit('\nDATA_JSON:\n',1)[1])
             fn=(self.plan_reply or mock_plan) if 'finding_assessments' in props else (self.integrity_reply or mock_integrity)

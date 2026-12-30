@@ -156,6 +156,9 @@ def validate_article(a,t,evidence,history,s=None,*,raw_errors=False):
 
     from .publication import publication_checks
     from .config import fresh_only
+    if s and fresh_only(s) and s.prompt_format_policy=='adaptive':
+        from .strict_release import local_issues
+        errors.extend(f"Strict local {x['code']} at {x['block_id']}: {x['reason']}" for x in local_issues(a))
     errors.extend(publication_checks(a,evidence,strict_commands=bool(s and s.prompt_format_policy=='adaptive' and fresh_only(s)),product=t.product)['errors'])
 
     ranges={'Product Introduction':(1200,2000),'New Feature Analysis':(800,1500),'AI News Analysis':(800,1500),'How-to Tutorial':(1500,2500),'In-depth Review':(1800,3000),'Advanced Guide':(1500,3000)}
@@ -211,6 +214,56 @@ def find_internal(t,links,fetcher,article=None,brief=None):
         if len(results)>=3: break
     return results
 
+def verify_internal_links(t,links,related,fetcher,s,article,brief,report):
+    """Only publish current, reachable Blogger posts with a real relevant title.
+
+    Cached RSS rows and sitemap slugs are candidate hints, not proof of a live
+    link. Failed/irrelevant links are omitted rather than forcing a draft fail.
+    """
+    from .collect import extract_page
+    from .research import tokens
+    from .publication import fold
+    host=urlsplit(s.target_website).hostname
+    stop=set('ai cong nghe cach huong dan su dung tao voi cho cac moi va la the nao mot nhung blog bai viet'.split())
+    def terms(value): return {x for x in tokens(fold(value)) if x not in stop}
+    query=terms(' '.join([t.product,article.title,article.summary,brief.seo_primary_keyword,*brief.seo_secondary_keywords]))
+    def candidate(url):
+        try:
+            u=canonical_url(url); parts=urlsplit(u)
+            return u if parts.hostname==host and re.fullmatch(r'/\d{4}/\d{2}/[^/]+\.html',parts.path) and _post_slug(u)!=article.slug else None
+        except (FetchError,ValueError,TypeError): return None
+    hints=[]
+    for u in related:
+        valid=candidate(u)
+        if valid and valid not in hints: hints.append(valid)
+    scored=[]
+    for u in links:
+        valid=candidate(u)
+        if not valid: continue
+        key=terms(_post_slug(valid).replace('-',' ')); common=query&key
+        if len(common)>=2: scored.append((len(common)/max(1,len(key)),valid))
+    for _,u in sorted(scored,reverse=True):
+        if u not in hints: hints.append(u)
+    result=[]
+    for u in hints[:8]:
+        row={'url':u,'status':'omitted'}
+        try:
+            final,body,_=fetcher.get(u); valid=candidate(final)
+            if not valid: raise FetchError('Redirect is not a target-site post')
+            page=extract_page(body,min(s.max_source_chars,5000)); title=page['title'].strip()
+            if not title or len(title)<8 or len(page['text'])<180: raise FetchError('No substantive post title/body')
+            actual=terms(title); body_terms=terms(page['text'])
+            if len(actual&query)<2 or not (actual&body_terms&query): raise FetchError('Post relevance not established from its title and body')
+            if slug(title)==_post_slug(valid) and title.casefold()==_post_slug(valid).replace('-',' '): raise FetchError('Raw slug anchor is not a verified editorial title')
+            if valid not in {x['url'] for x in result}:
+                result.append({'url':valid,'title':title,'verified_at':stamp(),'body_digest':digest(page['text'])})
+            row.update(status='verified',title=title,final_url=valid)
+        except (FetchError,ValueError,TypeError,AttributeError) as exc: row['reason']=str(exc)
+        finally: report.setdefault('internal_link_checks',[]).append(row)
+        if len(result)>=3: break
+    return result
+
+
 def fenced_literal(text,language):
     # A fence longer than any embedded run of backticks preserves arbitrary
     # Markdown/XML prompt content as literal text, never executable HTML.
@@ -218,34 +271,40 @@ def fenced_literal(text,language):
     return fence+language+'\n'+text.strip()+'\n'+fence
 
 
-def reference_ids(a,evidence,risk_checks=()):
+def reference_ids(a,evidence,risk_checks=(),strict_release=None):
     from .publication import command_evidence
     # Keep the claim-to-source map in research.json and all audits. Footer
     # includes each actually mapped source plus documented CLI evidence once.
     ids=[c.source_id for c in all_claims(a)]
     ids.extend(sid for row in command_evidence(a,evidence) for sid in row['source_ids'])
     ids.extend(x['source_id'] for x in risk_checks or [] if x.get('verdict')=='supported' and x.get('source_id') in {e.id for e in evidence})
+    valid={e.id for e in evidence}
+    if strict_release and strict_release.get('passed'):
+        for batch in strict_release.get('batches',[]):
+            ids.extend(c['source_id'] for u in batch['units'] for c in u['claims'] if c['verdict']=='supported' and c['source_id'] in valid)
+            ids.extend(g['source_id'] for g in batch['gates'] if g['verdict']=='pass' and g['source_id'] in valid)
+            ids.extend(f['source_id'] for f in batch.get('features',[]) if f['verdict']=='pass' and f['source_id'] in valid)
     return list(dict.fromkeys(ids))
 
 
-def assemble(a,t,evidence,internal,trial_rows=None,risk_checks=()):
-    index={e.id:e for e in evidence}; ids=reference_ids(a,evidence,risk_checks)
+def assemble(a,t,evidence,internal,trial_rows=None,risk_checks=(),strict_release=None):
+    index={e.id:e for e in evidence}; ids=reference_ids(a,evidence,risk_checks,strict_release)
     from .technical_qa import shell_language
     parts=[a.introduction.strip()]
     for s in a.sections: parts.extend(['## '+markdown_escape(s.heading),s.markdown.strip()])
     if a.workflow_steps:
         heading=('## Prompt thực hành' if len(a.workflow_steps)==1 else '## Bộ prompt thực hành') if all(step.kind=='ai_prompt' for step in a.workflow_steps) else '## Quy trình thực hành từng bước'
-        parts.extend([heading, '*Các bước dưới đây là hướng dẫn đề xuất, chưa được chạy thử trên môi trường thực. Hãy kiểm tra kết quả thực tế trước khi chuyển bước.*'])
+        parts.extend([heading, '*Đây là hướng dẫn minh họa, chưa được chạy thử trên công cụ đích.*'])
         for i,step in enumerate(a.workflow_steps,1):
             parts.extend([f'### Bước {i}: '+markdown_escape(step.title),'**Đầu vào:** '+markdown_escape(step.input),('**Prompt AI:**\n\n'+fenced_literal(step.prompt,'text') if step.kind=='ai_prompt' else '**Lệnh thực thi:**\n\n'+fenced_literal(step.prompt,shell_language(step.prompt)) if step.kind=='command' else '**Thao tác:** '+markdown_escape(step.prompt)),'**Đầu ra mong đợi:** '+markdown_escape(step.expected_output),'**Kiểm tra:** '+markdown_escape(step.validation),'**Chuyển tiếp:** '+markdown_escape(step.handoff)])
         if trial_rows:
             passed=[str(r['index']) for r in trial_rows if r['status']=='text_trial_passed']
-            external=[str(r['index']) for r in trial_rows if r['status']=='external_not_tested']
             if passed: parts.append('*Prompt ở bước '+', '.join(passed)+' đã được thử với dữ liệu mẫu bằng Gemini; chưa kiểm chứng trên mọi công cụ.*')
-            if external: parts.append('*Bước '+', '.join(external)+': cần kiểm tra trực tiếp trên công cụ đích; chưa thực thi bên ngoài hệ thống.*')
+            # The preceding disclosure already covers external-only steps.
     parts.extend(['## Kết luận',a.conclusion.strip(),'## Giới hạn và lưu ý','\n'.join('- '+markdown_escape(x) for x in a.limitations)])
-    if internal:
-        parts.extend(['## Bài viết liên quan','\n'.join(f'- [{markdown_escape(urlsplit(u).path.split("/")[-1].replace(".html","").replace("-"," "))}](<{u}>)' for u in internal)])
+    links=[x for x in internal if isinstance(x,dict) and x.get('title') and x.get('url')]
+    if links:
+        parts.extend(['## Bài viết liên quan','\n'.join(f"- [{markdown_escape(x['title'])}](<{x['url']}>)" for x in links)])
     parts.append('*Bài viết có sử dụng AI hỗ trợ biên tập.*')
     parts.append('## Nguồn tham khảo')
     for i in ids:
@@ -295,6 +354,13 @@ def quality_markdown(report):
     if r.get('publication_qa'):
         lines.extend(['','## Nghiệm thu xuất bản (không bù trừ bằng điểm số)'])
         for k,x in r['publication_qa'].items(): lines.append('- '+markdown_escape(k+': '+x['verdict']+' — '+x['block_id']+' — '+x['reason']))
+    strict=r.get('strict_release') or {}
+    if strict:
+        lines.extend(['','## Kiểm tra phát hành độc lập v3.2.5', '- Kết quả: '+('Đạt' if strict.get('passed') else 'Không đạt'), '- Đơn vị văn bản: '+str(strict.get('unit_count',0)), '- Bản kiểm tra gắn với digest bài và nguồn; không thay thế kiểm duyệt con người.'])
+        for batch in strict.get('batches',[]):
+            for g in batch.get('gates',[]): lines.append('- '+markdown_escape(g['gate_id']+': '+g['verdict']+' — '+g['reason']))
+            for f in batch.get('features',[]): lines.append('- '+markdown_escape(f['name']+' — Việt Nam: '+f['vietnam']+' — '+f['verdict']))
+        for x in strict.get('issues',[]): lines.append('- Lỗi chặn: '+markdown_escape(x['code']+' — '+x['block_id']+' — '+x['reason']))
     audit=r.get('content_audit',{})
     if audit.get('publication_checks'):
         lines.extend(['','## Kiểm tra kỹ thuật tĩnh','- Không thực thi công cụ hay câu lệnh của bài.'])
@@ -373,6 +439,10 @@ def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,statu
                 raise ValueError('Final article fails non-compensatory publication QA decisions')
             if (review.get('content_audit',{}).get('current_scan_overlap',{}).get('errors') or validate_article(a,t,evidence,[],s=s)[0] or audit_article(a,t,s,brief)['errors'] or overlap_report(a,evidence)['errors']):
                 raise ValueError('Final article has deterministic content blockers')
+            from .strict_release import validate_record
+            blockers=validate_record(review.get('strict_release'),a,t,brief,evidence)
+            if blockers:
+                raise ValueError('Independent release audit failed: '+', '.join(x['code'] for x in blockers))
         from .integrity import article_manifest, integrity_errors
         from .schemas import IntegrityReview
         manifest=article_manifest(a); checked=review.get('integrity_audit') or {}
@@ -387,6 +457,9 @@ def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,statu
             from .prompt_trials import validate_trial_records
             if validate_trial_records(a,review.get('prompt_trials',[])):
                 raise ValueError('Ready export requires passing text trials or documented external checks for the exact AI steps')
+    internal=[x for x in internal if isinstance(x,dict) and x.get('title') and x.get('url') and x.get('verified_at') and x.get('body_digest') and urlsplit(x['url']).hostname==urlsplit(s.target_website).hostname]
+    link_urls=[x['url'] for x in internal]
+    strict=review.get('strict_release') or {}
     stamp_value=stamp(); day=datetime.now(ZoneInfo(s.timezone)).date().isoformat()
     product=slug(t.product) or 'ai-product'; article_slug=slug(a.slug or a.title) or topic_key(t)
     base=root/('output' if status=='ready' else 'rejected'); target=safe_path(base,day,product,article_slug)
@@ -395,7 +468,7 @@ def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,statu
     if target.exists(): raise FileExistsError('Output already exists; refusing overwrite')
     target.parent.mkdir(parents=True,exist_ok=True)
     temp=Path(tempfile.mkdtemp(prefix='.article-',dir=target.parent))
-    meta={'title':a.title,'seo_title':a.seo_title,'slug':article_slug,'description':a.description,'category':a.category,'tags':a.tags,'blogger_labels':a.tags,'primary_keyword':(brief.seo_primary_keyword if brief and brief.seo_primary_keyword else t.primary_keyword),'secondary_keywords':(brief.seo_secondary_keywords if brief and brief.seo_secondary_keywords else t.secondary_keywords),'semantic_keywords':t.semantic_keywords,'long_tail_keywords':t.long_tail_keywords,'related_entities':t.related_entities,'user_questions':brief.must_answer if brief else t.user_questions,'search_intent':(brief.seo_search_intent if brief and brief.seo_search_intent else t.search_intent),'content_type':t.content_type,'product_name':t.product,'product_id':product,'topic_id':topic_key(t),'event':t.event,'event_date':t.event_date or None,'release_status':t.release_status,'summary':a.summary,'generated_at':stamp_value,'publication_date':None,'last_verified_at':stamp_value,'sources':[e.url for e in evidence],'cited_sources':[e.url for e in evidence if e.id in set(reference_ids(a,evidence,review.get('risk_checks',[])))],'suggested_internal_links':internal,'source_policy':review.get('source_policy',source_policy(t,evidence,s)),'editorial_status':'awaiting_human_review' if status=='ready' else 'rejected','ai_assisted':True,'editorial_version':EDITORIAL_VERSION,'integrity_review_passed':bool((review.get('integrity_audit') or {}).get('passed'))}
+    meta={'title':a.title,'seo_title':a.seo_title,'slug':article_slug,'description':a.description,'category':a.category,'tags':a.tags,'blogger_labels':a.tags,'primary_keyword':(brief.seo_primary_keyword if brief and brief.seo_primary_keyword else t.primary_keyword),'secondary_keywords':(brief.seo_secondary_keywords if brief and brief.seo_secondary_keywords else t.secondary_keywords),'semantic_keywords':t.semantic_keywords,'long_tail_keywords':t.long_tail_keywords,'related_entities':t.related_entities,'user_questions':brief.must_answer if brief else t.user_questions,'search_intent':(brief.seo_search_intent if brief and brief.seo_search_intent else t.search_intent),'content_type':t.content_type,'product_name':t.product,'product_id':product,'topic_id':topic_key(t),'event':t.event,'event_date':t.event_date or None,'release_status':t.release_status,'summary':a.summary,'generated_at':stamp_value,'publication_date':None,'last_verified_at':strict.get('verified_at') if status=='ready' else None,'sources':[e.url for e in evidence],'cited_sources':[e.url for e in evidence if e.id in set(reference_ids(a,evidence,review.get('risk_checks',[]),strict))],'suggested_internal_links':link_urls,'source_policy':review.get('source_policy',source_policy(t,evidence,s)),'editorial_status':'awaiting_human_review' if status=='ready' else 'rejected','ai_assisted':True,'editorial_version':EDITORIAL_VERSION,'integrity_review_passed':bool(status=='ready' and (review.get('integrity_audit') or {}).get('passed'))}
     if fresh_only(s) and evidence:
         from .trends import editorial_discovery_class
         label,reason=editorial_discovery_class(evidence[0],s)
@@ -405,19 +478,40 @@ def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,statu
     if fresh_only(s):
         from .lifecycle import blogger_labels
         meta['blogger_labels']=blogger_labels(a.category,a.tags)
-    meta['risk_review_passed']=bool(status=='ready' and review.get('publication_qa'))
+    from .schemas import Review
+    from .evidence_release import errors as risk_errors
+    from .release_qa import required as release_required, errors as release_errors
+    q=None
+    if status=='ready' and release_required(s):
+        q=Review.model_validate({k:review[k] for k in Review.model_fields if k in review})
+    strict_ok=status=='ready' and strict.get('passed') is True
+    meta['risk_review_passed']=bool(strict_ok and q and not risk_errors(q,a,evidence))
     meta['release_state']='machine_accepted' if status=='ready' else 'machine_rejected'
-    meta['publication_qa_passed']=bool(status=='ready' and review.get('publication_qa') and all(x.get('verdict')=='pass' for x in review['publication_qa'].values()))
+    meta['publication_qa_passed']=bool(strict_ok and q and not release_errors(q,a,evidence,review.get('content_audit',{}).get('related_posts',[])))
+    meta['generation_status']='completed'
+    meta['quality_gate_status']='passed' if status=='ready' else 'failed'
+    meta['output_validation_status']='passed' if status=='ready' else 'not_applicable'
+    meta['human_approval_status']='pending' if status=='ready' else 'not_eligible'
+    meta['publication_state']='unconfirmed'
+    profile=next((b.get('seo') for b in strict.get('batches',[]) if b.get('seo')),None)
+    if strict_ok and profile:
+        for k in ('semantic_keywords','long_tail_keywords','related_entities','product_name','topic_kind'):
+            meta[k]=profile[k]
+    meta['strict_release_policy']=strict.get('policy')
+    meta['strict_release_audit_passed']=strict_ok
+    meta['article_digest']=digest(a.model_dump())
+    meta['evidence_digest']=strict.get('evidence_digest')
+    meta['verified_internal_links']=internal
     report={'status':status,'topic_score':score,'quality_score':review.get('quality_score',0),'review':review,'errors':errors,'warnings':warnings,'word_count':count,'human_reviewed':False,'editorial_version':EDITORIAL_VERSION,'reader_brief':{k:getattr(brief,k) for k in ('audience','reader_outcome','must_answer','practical_scenario','verification_plan')} if brief else None}
     if review.get('prompt_trials') is not None:
         meta['prompt_trial_status']=[{'index':x['index'],'status':x['status'],'model':x.get('model')} for x in review['prompt_trials']]
     try:
         if status=='ready':
-            body=assemble(a,t,evidence,internal,review.get('prompt_trials'),review.get('risk_checks',[]))
+            body=assemble(a,t,evidence,internal,review.get('prompt_trials'),review.get('risk_checks',[]),strict)
             front=yaml.safe_dump(meta,allow_unicode=True,sort_keys=False,width=120)
             # H1 is archive title only; Blogger receives body fragment.
             atomic_text(temp/'article.md','---\n'+front+'---\n\n# '+markdown_escape(a.title)+'\n\n'+body)
-            atomic_text(temp/'article.html',render_html(body,{e.url for e in evidence}|set(internal)))
+            atomic_text(temp/'article.html',render_html(body,{e.url for e in evidence}|set(link_urls)))
         else:
             atomic_json(temp/'draft.json',a.model_dump())
         if review.get('prompt_trials') is not None:

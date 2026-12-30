@@ -20,7 +20,7 @@ from .depth import enabled as deep_enabled, measure as measure_depth
 from .published import sync as sync_published, check as check_published
 from .release_qa import required as release_qa_required, contract as release_qa_contract, errors as release_qa_errors, risk_diagnostics
 
-APPLICATION_VERSION='3.2.4'
+APPLICATION_VERSION='3.2.5'
 
 STATUSES={'SUCCESS','PARTIAL_SUCCESS','NO_QUALIFIED_TOPICS','RATE_LIMITED','QUOTA_EXHAUSTED','CONFIG_ERROR','FAILED','DRY_RUN','DISCOVERY_ONLY','DEFERRED','QUALITY_REJECTED'}
 def report_base(run,mode):
@@ -137,6 +137,13 @@ def evaluate(root,s,t,a,ev,brief,ai,history,scoring,stage,plan=None):
         if getattr(review.scores,dimension)<minimum: errs.append(f'{dimension} score below mandatory floor {minimum}')
     result={**review.model_dump(),'quality_article_digest':digest(a.model_dump()),'quality_score':q,'stage':stage,'deterministic_errors':code_errors,'gate_errors':list(errs),'word_count':count,'content_audit':audit,'writing_contract':writing_contract(a,t,s),'editorial_version':EDITORIAL_VERSION,'score_floors':floors,'gate_passed':not errs}
     if plan is not None and stage.startswith('final_review') and not errs:
+        if strict_qa:
+            from .strict_release import run_audit
+            release,release_errors=run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint)
+            errs.extend(release_errors)
+            result.update(strict_release=release,gate_errors=list(errs),gate_passed=not errs,audit_incomplete=any(x['code']=='RELEASE_AUDIT_INCOMPLETE' for x in release['issues']))
+            if errs:
+                return result,errs,warns,count
         checkpoint(root,ai.run_id,t,ev,stage,review,ai.report)
         # Stabilize the text-only runtime examples before the expensive final
         # integrity review. A failing prompt may change its workflow block;
@@ -168,6 +175,8 @@ def revision_feedback(review):
         out['related_posts']=review.get('content_audit',{}).get('related_posts',[])
     if review.get('prompt_trials'):
         out['prompt_trials']=[{k:x[k] for k in ('index','status','failures','criteria') if k in x} for x in review['prompt_trials'] if x['status']=='failed']
+    if review.get('strict_release'):
+        out['strict_release_issues']=review['strict_release'].get('issues',[])
     audit=review.get('integrity_audit')
     if audit:
         out['integrity_audit']={k:audit.get(k,[]) for k in ('errors','issues')}
@@ -406,6 +415,9 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
     s,sources,cats,scoring,models=load_config(root); state=State(root,write=args.mode!='dry-run')
     if args.category and args.category not in cats: raise ConfigError('Unknown category: '+args.category)
     if args.max_articles is not None and not 1<=args.max_articles<=10: raise ConfigError('Max articles must be 1–10')
+    if args.mode=='full' and ai_client is None:
+        from .strict_release import enforce_live_policy
+        enforce_live_policy(s)
     if args.mode=='dry-run':
         allowed_models(models,s); report['status']='DRY_RUN'; report['warnings'].append('Configuration/state checked; no network, AI, or repository writes'); return
     ai=None
@@ -592,20 +604,22 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                 if overlap:
                     warnings.append('An existing Blogger permalink has the same slug; review whether to update the existing post instead of publishing a new one')
                     review['existing_permalink_candidates']=overlap
-                internal=find_internal(t,sitemap,fetcher,article,brief) if not errors else []
+                internal=[]
                 if not errors and s.internal_links:
-                    internal=list(dict.fromkeys([x['url'] for x in review.get('content_audit',{}).get('related_posts',[])]+internal))[:5]
+                    from .editorial import verify_internal_links
+                    related=[x['url'] for x in review.get('content_audit',{}).get('related_posts',[])]
+                    internal=verify_internal_links(t,sitemap,related,fetcher,s,article,brief,report)
                 status='rejected' if errors else 'ready'
                 try: path=export(root,s,t,article,evidence,score,review,errors,warnings,count,internal,status,brief=brief)
                 except (ValueError,FileExistsError) as e:
-                    errors.append('Render/validation failed: '+type(e).__name__); review['gate_passed']=False; review['gate_errors']=list(errors); status='rejected'; path=export(root,s,t,article,evidence,score,review,errors,warnings,count,[],status,brief=brief)
-                report['output_paths'].append(path); report['quality_gate_results'].append({'topic':t.title,'score':review.get('quality_score',0),'status':status,'errors':errors,'reader_value':review.get('reader_value',{}),'publication_qa':review.get('publication_qa'),'risk_checks':review.get('risk_checks',[]),'related_checks':review.get('related_checks',[]),'quality_article_digest':review.get('quality_article_digest'),'integrity_details':{k:v for k,v in review.get('integrity_audit',{}).items() if k in ('article_digest','passed','errors','fact_checks','block_checks','depth_checks','answer_checks','issues','coverage','thesis','counterargument','conditional_judgment','original_contribution')},'editorial_version':EDITORIAL_VERSION,'word_count':count,'content_audit':review.get('content_audit',{}),'writing_contract':writing_contract(article,t,s),'integrity_passed':review.get('integrity_audit',{}).get('passed',False),'audit_incomplete':review.get('audit_incomplete',False),'integrity_coverage':review.get('integrity_audit',{}).get('coverage',{}),'prompt_trial_status':[{'index':x['index'],'status':x['status']} for x in review.get('prompt_trials',[])]})
+                    errors.append('Render/validation failed: '+str(e)); review['gate_passed']=False; review['gate_errors']=list(errors); status='rejected'; path=export(root,s,t,article,evidence,score,review,errors,warnings,count,[],status,brief=brief)
+                report['output_paths'].append(path); report['quality_gate_results'].append({'topic':t.title,'score':review.get('quality_score',0),'status':status,'errors':errors,'reader_value':review.get('reader_value',{}),'publication_qa':review.get('publication_qa'),'strict_release':{k:v for k,v in review.get('strict_release',{}).items() if k!='batches'},'risk_checks':review.get('risk_checks',[]),'related_checks':review.get('related_checks',[]),'quality_article_digest':review.get('quality_article_digest'),'integrity_details':{k:v for k,v in review.get('integrity_audit',{}).items() if k in ('article_digest','passed','errors','fact_checks','block_checks','depth_checks','answer_checks','issues','coverage','thesis','counterargument','conditional_judgment','original_contribution')},'editorial_version':EDITORIAL_VERSION,'word_count':count,'content_audit':review.get('content_audit',{}),'writing_contract':writing_contract(article,t,s),'integrity_passed':review.get('integrity_audit',{}).get('passed',False),'audit_incomplete':review.get('audit_incomplete',False),'integrity_coverage':review.get('integrity_audit',{}).get('coverage',{}),'prompt_trial_status':[{'index':x['index'],'status':x['status']} for x in review.get('prompt_trials',[])]})
                 report['completion_queue'][-1].update(status=status,ending_deficit=measure_depth(article,t,s)['deficit'] if deep_enabled(s) else 0)
                 from .lifecycle import record_attempt
                 record_attempt(state,t,article,path,status,run)
                 if status=='ready':
                     report['ready_output_paths'].append(path)
-                    if topic_key(t) in report['editorial_progress']: report['editorial_progress'][topic_key(t)].update(publishable=True,ready_path=path,last_quality_score=review.get('quality_score',0),remaining_errors=[])
+                    if topic_key(t) in report['editorial_progress']: report['editorial_progress'][topic_key(t)].update(publishable=False,machine_accepted=True,human_approval_status='pending',ready_path=path,last_quality_score=review.get('quality_score',0),remaining_errors=[])
                     state.data['history'].append(history_entry(t,article,path,evidence,brief)); report['generated_articles']+=1
                     for e in evidence: state.data['processed'][e.url]={'updated':e.updated or e.published,'at':stamp()}
                     pending_remove(state,t)
@@ -651,10 +665,13 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                         entry.update(status='processing_failed',disposition='archived_not_queued' if clean_run else 'resume',failed_stage=stage,failure_type=type(exc).__name__); break
                 pending_add(state,t,evidence,'AI generation/review failure',s)
         report['candidate_budget'].update(manuscripts_attempted=active,research_attempted=research_trials,goal_met=report['generated_articles']>=limit)
+        report['generation_metrics']={'attempted_manuscripts':active,'machine_accepted':report['generated_articles'],'acceptance_rate':round(report['generated_articles']/max(1,active),4),'quality_bypass_allowed':False,'human_approved':None,'publication_state':'unconfirmed'}
         if not report['generated_articles'] and not report['quality_gate_results'] and report.get('published_duplicates_skipped',0) and not any(x.get('status') in ('processing_failed','prewrite_rejected','rejected') for x in report['research_reports']):
             report['status']='NO_QUALIFIED_TOPICS'; return
         report['status']='SUCCESS' if report['generated_articles'] and not report['sources_failed'] and not any(x['status']=='rejected' for x in report['quality_gate_results']) and not any(x['status']=='processing_failed' for x in report['research_reports']) else 'PARTIAL_SUCCESS' if report['generated_articles'] else 'FAILED' if any(x['status']=='processing_failed' for x in report['research_reports']) else 'DEFERRED' if deep_enabled(s) and any(x.get('disposition')=='resume' for x in report['completion_queue']) else 'QUALITY_REJECTED' if report['quality_gate_results'] or report['research_reports'] else 'FAILED'
     finally:
+        if 'active' in locals():
+            report['generation_metrics']={'attempted_manuscripts':active,'machine_accepted':report['generated_articles'],'acceptance_rate':round(report['generated_articles']/max(1,active),4),'quality_bypass_allowed':False,'human_approved':None,'publication_state':'unconfirmed'}
         state.prune(s); state.save()
         report['budget']=budget_snapshot(state,s,run,models)
         report['pending_topics']=len(state.data['pending'])

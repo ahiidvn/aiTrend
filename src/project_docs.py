@@ -4,7 +4,7 @@ No model-supplied URLs, git checkout, source imports or third-party execution.
 Supplemental docs remain the same publisher and never create independent votes.
 """
 from dataclasses import replace
-from urllib.parse import urlsplit,urljoin,unquote
+from urllib.parse import urlsplit,urljoin,unquote,parse_qsl
 from bs4 import BeautifulSoup
 from .network import canonical_url,FetchError
 from .storage import digest,stamp
@@ -35,8 +35,8 @@ def official_doc(anchor,url):
         google_family=lambda h: any(h==r or h.endswith('.'+r) for r in ('google','google.com','google.dev','googleblog.com'))
         same=same or (google_family(host) and google_family(dest))
         if dest=='github.com': return False
-        if not same or u.scheme!='https' or u.username or u.password or u.query or len(u.path)<5 or any(x in ('..','.') for x in unquote(u.path).split('/')): return False
-        return bool(re.search(r'(?:docs?|developer|pricing|model|gemini|release|announc|update|launch|introduc|safety|access|availability|lyria|nano-banana|api|guide|security|changelog|reference)',dest+u.path,re.I)) and not re.search(r'\.(?:zip|exe|png|jpg|pdf|mp4|tar|gz)$',u.path,re.I)
+        if not same or u.scheme!='https' or u.username or u.password or any(k not in ('hl','co') for k,_ in parse_qsl(u.query)) or len(u.path)<5 or any(x in ('..','.') for x in unquote(u.path).split('/')): return False
+        return bool(re.search(r'(?:docs?|support|help|/answer/|privacy|permission|developer|pricing|model|gemini|release|announc|update|launch|introduc|safety|access|availability|lyria|nano-banana|api|guide|security|changelog|reference)',dest+u.path,re.I)) and not re.search(r'\.(?:zip|exe|png|jpg|pdf|mp4|tar|gz)$',u.path,re.I)
     except (ValueError,TypeError): return False
 
 
@@ -61,12 +61,34 @@ def supplement(topic,evidence,fetcher,s,report):
     anchor=evidence[0]; repo=urlsplit(anchor.url).hostname=='github.com' and len(urlsplit(anchor.url).path.strip('/').split('/'))==2
     links=getattr(anchor,'technical_links',[])
     allowed=lambda u:same_repo_doc(anchor.url,u) if repo else anchor.official and official_doc(anchor.url,u)
+    # Verified stable documentation entry points; fetch current content every run.
+    # These are scoped source seeds, not stored facts or discovered trend topics.
+    # Additional vendor pages can be collected through the same verified-link path.
+    links=list(links); seeds=[]
+    if anchor.official and (urlsplit(anchor.url).hostname or '').endswith(('.google','.google.com')):
+        subject=(anchor.title+' '+anchor.text[:18000]).casefold()
+        if 'ai mode' in subject and ('search' in subject or '/search/' in anchor.url):
+            seeds=['https://support.google.com/websearch/answer/16011537?hl=en']
+            if any(x in subject for x in ('personal intelligence','calendar','wallet','connected apps','connect your')):
+                seeds.insert(0,'https://support.google.com/websearch/answer/16859283?hl=en')
+            if 'canvas' in subject: seeds.insert(0,'https://support.google.com/websearch/answer/16562967?hl=en')
+            if 'connected apps' in subject: seeds.append('https://support.google.com/websearch/answer/17265703?hl=en')
+            links=list(dict.fromkeys(seeds+links))
     if not links: return evidence
     result=list(evidence); checked=0; rows=report.setdefault('project_document_checks',[])
+    # Reserve room for explicit high-value feature documentation before generic
+    # same-topic articles exhaust the dossier. Only replace redundant publisher
+    # material after a real document was fetched, never remove the anchor.
+    from .research import publisher
     from .collect import extract_page
     from .intelligence import topic_key
     for url in links:
-        if checked>=(2 if repo else 4) or len(result)>=s.max_research_sources: break
+        if checked>=(2 if repo else 6): break
+        replace_index=None
+        if len(result)>=s.max_research_sources:
+            if url not in seeds: continue
+            replace_index=next((i for i in range(len(result)-1,0,-1) if publisher(result[i])==publisher(anchor) and not result[i].signal_details.get('supplemental_official_doc')),None)
+            if replace_index is None: continue
         if not allowed(url) or url in {e.url for e in result}: continue
         checked+=1
         row={'topic_id':topic_key(topic),'url':url,'status':'unavailable'}
@@ -78,8 +100,11 @@ def supplement(topic,evidence,fetcher,s,report):
             # No scraping claims from a navigation-only blob page.
             if len(page['text'])<180 or len(set(page['text'].split()))<25: row['status']='insufficient_text'; continue
             if page['text']==anchor.text or any(page['text']==x.text for x in result): row['status']='duplicate'; continue
-            doc=replace(anchor,id=digest(final)[:16],url=final,title=page['title'] or url.rsplit('/',1)[-1],text=page['text'],published=page['published'],updated=page['updated'],accessed=stamp(),signal=0,signal_type='',signal_url='',signal_details={'fresh_observation':True,'supplemental_project_doc':repo,'supplemental_official_doc':not repo},technical_links=[])
-            result.append(doc); row.update(status='fetched',source_id=doc.id)
+            doc=replace(anchor,id=digest(final)[:16],url=final,title=page['title'] or url.rsplit('/',1)[-1],text=page['text'],published=page['published'],updated=page['updated'],accessed=stamp(),signal=0,signal_type='',signal_url='',signal_details={'fresh_observation':True,'supplemental_project_doc':repo,'supplemental_official_doc':not repo,'document_role':'project_documentation' if repo else 'official_support' if 'support.' in (urlsplit(final).hostname or '') else 'official_documentation'},technical_links=[])
+            if replace_index is not None:
+                row['replaced_source_id']=result[replace_index].id; result[replace_index]=doc
+            else: result.append(doc)
+            row.update(status='fetched',source_id=doc.id)
         except Exception as exc:
             row['reason']=type(exc).__name__
         finally: rows.append(row)

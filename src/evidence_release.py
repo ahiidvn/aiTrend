@@ -12,13 +12,13 @@ from .evidence_ids import normalized
 
 # Keep access restrictions, measurement conditions and exact version names in
 # the review context, even when they appear far below a page's introduction.
-RESTRICTION = re.compile(r'\b(?:only available|available only|available exclusively|access is limited|access is restricted|exclusive(?:ly)? to|restricted to|limited to|invitation[- ]only|invite[- ]only|approved (?:partners|organizations|customers)|select (?:partners|customers|organizations)|not (?:yet )?(?:generally |publicly )?available|not supported)\b', re.I)
-SOURCE_RISK = re.compile(r'\b(?:benchmark|compared (?:with|to)|up to|on (?:our|the) .*?benchmark|output tokens?|input tokens?|pricing|per million|free tier|preview|early access|roll(?:ed|ing)? out|waitlist|availability|retention|data residency|first model|layers?|stems?)\b|\d+(?:[.,]\d+)?\s*[%×]|\b\d+(?:[.,]\d+)?\s*(?:x|times)\b', re.I)
+RESTRICTION = re.compile(r'\b(?:only available|available only|available exclusively|access is limited|access is restricted|exclusive(?:ly)? to|restricted to|limited to|invitation[- ]only|invite[- ]only|approved (?:partners|organizations|customers)|select (?:partners|customers|organizations)|not (?:yet )?(?:generally |publicly )?available|not supported|available in english to users in the us|available to users 18 and above|available in the u\.s\.|available in the us|available in select countries)\b', re.I)
+SOURCE_RISK = re.compile(r'\b(?:benchmark|compared (?:with|to)|up to|on (?:our|the) .*?benchmark|output tokens?|input tokens?|pricing|per million|free tier|preview|early access|roll(?:ed|ing)? out|waitlist|availability|retention|data residency|personal data|personal account|permission|consent|disconnect|personalization|countries|territories|languages|age limits|first model|layers?|stems?)\b|\d+(?:[.,]\d+)?\s*[%×]|\b\d+(?:[.,]\d+)?\s*(?:x|times)\b', re.I)
 # Not every mention of AI or cost is a fact. Target concrete measurable or
 # capability/availability assertions, and actions that depend on those claims.
 METRIC = re.compile(r'\d+(?:[.,]\d+)?\s*(?:%|×|x\b|lan\b|usd\b|dollar\b|ms\b|token\b)')
 CAPABILITY = re.compile(r'\b(?:mo hinh dau tien|lan dau tien|da (?:ra mat|phat hanh|mo truy cap)|ngang bang|vuot troi|vuot qua|khong (?:lam giam|anh huong|can (?:upscale|cai dat|tra phi|key|api)|mat|luu|gui)|mien phi|chi phi thap hon|tiet kiem chi phi|giam dang ke do tre|co lap|tach lop|phan tach stem|phan doan bai hat|ho tro.*(?:chinh sua|tach track)|cho phep.*(?:chinh sua|tach|co lap|truy cap)|bao dam|dam bao|tuyet doi)\b')
-ACCESS = re.compile(r'\b(?:thu nghiem|kiem chung|kiem thu|chay|su dung|(?<!ung )dung|tich hop|trien khai|truy cap|bat dau)\b')
+ACCESS = re.compile(r'\b(?:thu nghiem|kiem chung|kiem thu|chay|su dung|(?<!ung )dung|tich hop|trien khai|truy cap|bat dau|ket noi|tao lich|them lich|cap nhat lich)\b')
 QUALIFIED = re.compile(r'\b(?:chi (?:danh cho|co|khi|voi|trong|duoc|ap dung)|duoc phe duyet|duoc moi|neu (?:co quyen|duoc|da co|tai khoan|mo hinh)|chua (?:mo|co|xac minh|kha dung|pho bien)|khong (?:the|nen|duoc)|doi tac duoc (?:phe duyet|chap thuan)|gioi han quyen truy cap|duoc cap quyen|co quyen truy cap)\b')
 NAMED = re.compile(r'(?<![\w])(?:[A-Z][A-Za-z0-9.-]*)(?:[ \t]+(?:[A-Z][A-Za-z0-9.-]*|\d+(?:\.\d+)*)){1,3}\b')
 
@@ -52,10 +52,21 @@ def restrictions(evidence):
             # Only explicit named subjects in the same sentence; never infer
             # a restriction for every product listed in a multi-product page.
             names=list(NAMED.finditer(p[:m.start()]))
-            if not names: continue
-            entity=names[-1].group().strip()
-            if len(entity)>70 or entity.casefold() in {'google ai studio','ai studio','api key','api keys','github actions'}: continue
-            out.append({'entity':entity,'source_id':e.id,'passage':p[:1400]})
+            if not names:
+                # Single proper-name feature in an explicit availability sentence.
+                single=re.search(r'\b([A-Z][A-Za-z0-9-]{3,})\s+(?:is\s+|are\s+)?$',p[:m.start()])
+                if single and single.group(1) not in {'This','That','Users','Feature','Access','Currently','Available'}:
+                    out.append({'entity':single.group(1),'source_id':e.id,'passage':p[:1400]})
+                continue
+            selected=[names[-1]]
+            for prior in reversed(names[:-1]):
+                bridge=p[prior.end():selected[0].start()]
+                if not re.fullmatch(r'\s*(?:,|and|or|,\s*and)\s*',bridge,re.I): break
+                selected.insert(0,prior)
+            for match in selected:
+                entity=match.group().strip()
+                if len(entity)>70 or entity.casefold() in {'google ai studio','ai studio','api key','api keys','github actions'}: continue
+                out.append({'entity':entity,'source_id':e.id,'passage':p[:1400]})
     return out
 
 
@@ -80,7 +91,16 @@ def availability_issues(blocks,evidence):
                 nearby=[v]
                 for j in (i-1,i+1):
                     if 0<=j<len(seq) and mentions(fold(seq[j])): nearby.append(fold(seq[j]))
-                if any(QUALIFIED.search(x) for x in nearby): continue
+                source=fold(r['passage']); context=' '.join(nearby)
+                us=bool(re.search(r'\b(?:the us|the u\.s\.|united states)\b',source))
+                english=bool(re.search(r'\b(?:in english|english only|english to users)\b',source))
+                if us or english:
+                    # Account consent is not a substitute for a geography or
+                    # language restriction. Require the matching condition.
+                    us_ok=not us or bool(re.search(r'\b(?:hoa ky|my|us|u\.s\.|united states)\b',context))
+                    lang_ok=not english or bool(re.search(r'\b(?:tieng anh|english)\b',context))
+                    if us_ok and lang_ok and QUALIFIED.search(context): continue
+                elif any(QUALIFIED.search(x) for x in nearby): continue
                 ident=(key,p,r['entity'])
                 if ident in seen: continue
                 seen.add(ident)
