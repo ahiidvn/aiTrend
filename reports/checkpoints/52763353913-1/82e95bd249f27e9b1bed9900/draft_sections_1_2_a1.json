@@ -1,0 +1,100 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_sections_1_2_a1",
+  "topic": {
+    "product": "activepieces/activepieces",
+    "event": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+    "feature": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub AI workflow projects"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "1b992a1e33483678"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 10,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.5",
+  "sources": [
+    {
+      "id": "1b992a1e33483678",
+      "url": "https://github.com/activepieces/activepieces",
+      "title": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+      "source": "GitHub AI workflow projects",
+      "source_id": "github_workflows",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2022-12-03T02:52:46+00:00",
+      "updated": "2026-12-30T13:44:56+00:00",
+      "accessed": "2026-12-30T13:51:24.647252+00:00",
+      "author": "",
+      "signal": 26394,
+      "publisher": "github:activepieces",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/activepieces/activepieces",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2026-12-30T13:43:53+00:00",
+        "comments": 0,
+        "star_change": 11,
+        "observation_hours": 4.94
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "sections": [
+      {
+        "index": 1,
+        "markdown": "Việc lựa chọn TypeScript làm ngôn ngữ nền tảng cho hệ thống tích hợp không đơn thuần là một quyết định kỹ thuật ngẫu nhiên, mà nó phản ánh tư duy thiết kế tập trung vào sự kiểm soát và tính an toàn của mã nguồn. Trong khi các công cụ no-code truyền thống thường giới hạn người dùng trong các khối chức năng đóng gói sẵn, Activepieces cho phép bạn khai thác sức mạnh của hệ sinh thái npm để xây dựng các \"piece\" tùy chỉnh. Việc viết tích hợp bằng TypeScript giúp nhà phát triển hưởng lợi từ cơ chế kiểm tra kiểu dữ liệu (type-safe), giảm thiểu sai sót khi định nghĩa cấu trúc dữ liệu đầu vào và đầu ra cho các API phức tạp.\n\nĐiều mình quan tâm là khả năng mở rộng thông qua các gói npm. Vì tất cả các piece đều là những gói mã nguồn mở được xuất bản trực tiếp lên npmjs.com, bạn không bị phụ thuộc vào tiến độ phát triển của nhà cung cấp chính. Nếu nhu cầu thực tế của quy trình tự động hóa vượt quá những gì có sẵn, bạn có thể tự tay phát triển logic xử lý riêng, kiểm thử cục bộ với tính năng hot reloading, và tích hợp chúng vào luồng công việc như một thành phần chính thống. Đây là ranh giới giữa việc chỉ sử dụng công cụ và việc làm chủ hoàn toàn quy trình vận hành dựa trên mã nguồn mà bạn nắm giữ.",
+        "claims": [
+          {
+            "claim": "Các thành phần tích hợp (pieces) trong Activepieces là mã nguồn mở và được xuất bản dưới dạng gói npm.",
+            "source_id": "1b992a1e33483678",
+            "excerpt": "All pieces are open source and available on npmjs.com"
+          },
+          {
+            "claim": "Pieces được viết bằng TypeScript, cung cấp khả năng tùy chỉnh đầy đủ với trải nghiệm lập trình tốt, bao gồm cả tính năng hot reloading.",
+            "source_id": "1b992a1e33483678",
+            "excerpt": "Pieces are written in Typescript : Pieces are npm packages in TypeScript, offering full customization with the best developer experience, including hot reloading for local piece development on your machine."
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "markdown": "Khi AI agent không chỉ dừng lại ở việc chat, mà bắt đầu thực thi các thao tác thực tế, vai trò của chuẩn giao tiếp trở nên quan trọng hơn bao giờ hết. Activepieces giải quyết bài toán kết nối bằng cách tận dụng Model Context Protocol (MCP), biến các tích hợp sẵn có thành các MCP server có khả năng giao tiếp trực tiếp với các mô hình ngôn ngữ lớn (LLM). Thay vì phải lập trình lại logic cho từng môi trường AI, việc phát triển một piece trên framework của Activepieces đồng nghĩa với việc bạn đang tự động mở rộng khả năng tiếp cận của các LLM như Claude Desktop, Cursor hay Windsurf vào hệ thống của mình.\n\nKiến trúc này tạo ra một vòng lặp phản hồi hiệu quả: bạn xây dựng logic xử lý dữ liệu một lần trong Activepieces, và ngay lập tức có thể điều khiển các luồng đó thông qua giao diện AI yêu thích. Với hơn 280 piece hiện có đã hỗ trợ chuẩn MCP, người dùng không chỉ tiết kiệm được thời gian thiết lập mà còn tận dụng được khả năng suy luận của AI để điều phối các quy trình tự động phức tạp, vốn trước đây cần nhiều bước cấu hình thủ công hơn.",
+        "claims": [
+          {
+            "claim": "Tất cả các piece (hơn 280) của Activepieces đều có sẵn dưới dạng MCP server để sử dụng với các LLM như Claude Desktop, Cursor hoặc Windsurf.",
+            "source_id": "1b992a1e33483678",
+            "excerpt": "All our pieces (280+) are available as MCP that you can use with LLMs on Claude Desktop, Cursor or Windsurf."
+          }
+        ]
+      }
+    ]
+  }
+}

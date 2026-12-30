@@ -1,0 +1,1686 @@
+{
+  "status": "rejected",
+  "topic_score": 86.0,
+  "quality_score": 87.0,
+  "review": {
+    "scores": {
+      "accuracy": 19,
+      "sources": 13,
+      "depth": 12,
+      "utility": 13,
+      "originality": 8,
+      "seo": 8,
+      "vietnamese": 9,
+      "formatting": 5
+    },
+    "supported": true,
+    "original": true,
+    "fake_experience": false,
+    "factual_issues": [],
+    "issues": [],
+    "improvements": [
+      "Có thể bổ sung ví dụ cấu hình Docker Compose khi triển khai thực tế sản xuất dài hạn."
+    ],
+    "criterion_notes": {
+      "accuracy": "Mọi tuyên bố kỹ thuật và quy định bản quyền đều chính xác tuyệt đối theo tài liệu gốc của dự án.",
+      "sources": "Sử dụng nguồn tài liệu chính thức từ repository n8n-io/n8n đúng mục đích và đúng phạm vi.",
+      "depth": "Giải thích chi tiết cơ chế triển khai Docker, vai trò của volume n8n_data và phân tích ranh giới bản quyền.",
+      "utility": "Cung cấp lệnh Docker chính xác, quy trình kiểm tra cổng 5678 và phương pháp rà soát tệp tin .ee hữu ích.",
+      "originality": "Đóng góp góc nhìn kiểm tra nghiệm thu bản quyền thực tế thay vì chỉ dịch lại tài liệu README.",
+      "seo": "Mô tả và tiêu đề tối ưu đúng intent hướng dẫn triển khai n8n Docker, từ khóa phân bổ tự nhiên.",
+      "vietnamese": "Giọng văn tự nhiên, góc nhìn biên tập sắc sảo, thuật ngữ kỹ thuật chuẩn xác và mạch lạc.",
+      "formatting": "Cấu trúc bài viết rõ ràng, khối mã lệnh và quy trình workflow được định dạng chuẩn Blogger-ready."
+    },
+    "reader_value": {
+      "answer_complete": true,
+      "specific_analysis": true,
+      "actionable": true,
+      "coherent": true,
+      "natural_language": true,
+      "metadata_faithful": true
+    },
+    "blocking_issues": [],
+    "publication_qa": {
+      "technical_accuracy": {
+        "verdict": "pass",
+        "block_id": "section_1",
+        "reason": "Các lệnh Docker và cấu hình cổng/volume hoàn toàn chính xác theo tài liệu chính thức của n8n."
+      },
+      "reader_journey": {
+        "verdict": "pass",
+        "block_id": "workflow_2",
+        "reason": "Mạch hướng dẫn từ tạo volume, chạy container đến kiểm tra giao diện trên cổng 5678 liền mạch và dễ thực hiện."
+      },
+      "data_and_cost": {
+        "verdict": "pass",
+        "block_id": "section_1",
+        "reason": "Phân định rõ việc lưu trữ dữ liệu local qua volume Docker và lưu ý cờ --rm cho môi trường thử nghiệm."
+      },
+      "scope_and_title": {
+        "verdict": "pass",
+        "block_id": "metadata",
+        "reason": "Tiêu đề và mô tả phản ảnh đúng phạm vi triển khai Docker và phân biệt ranh giới bản quyền Enterprise."
+      },
+      "editorial_contribution": {
+        "verdict": "pass",
+        "block_id": "section_4",
+        "reason": "Bài viết đề xuất góc nhìn nghiệm thu thực tế thông qua việc rà soát thư mục tệp .ee thay vì chỉ lặp lại lý thuyết bản quyền."
+      },
+      "voice_and_density": {
+        "verdict": "pass",
+        "block_id": "section_3",
+        "reason": "Giọng văn tự nhiên, có chính kiến biên tập, phân tích rõ lý do và ranh giới vận hành mà không giả lập trải nghiệm cá nhân."
+      }
+    },
+    "risk_checks": [
+      {
+        "risk_id": "metadata:ca6f34d592d9",
+        "verdict": "editorial",
+        "source_id": "",
+        "excerpt": "",
+        "rationale": "Nhận định tóm tắt nội dung định hướng bài viết, không chứa tuyên bố dữ kiện khách quan mới.",
+        "correction": ""
+      },
+      {
+        "risk_id": "section_2:9f43a985ad97",
+        "verdict": "editorial",
+        "source_id": "",
+        "excerpt": "",
+        "rationale": "Lời khuyên vận hành về việc điều chỉnh cấu hình khi phát hiện tệp .ee, dựa trên nguyên tắc tuân thủ bản quyền.",
+        "correction": ""
+      },
+      {
+        "risk_id": "section_3:983d062d93e8",
+        "verdict": "supported",
+        "source_id": "6c98f24f0b1d3b0b",
+        "excerpt": "Source code files that contain \".ee.\" in their filename or \".ee\" in their dirname are NOT licensed under the Sustainable Use License.",
+        "rationale": "Xác minh từ tệp LICENSE.md về phạm vi cấp phép Sustainable Use License.",
+        "correction": ""
+      },
+      {
+        "risk_id": "section_4:9dacbc1772be",
+        "verdict": "supported",
+        "source_id": "6c98f24f0b1d3b0b",
+        "excerpt": "Source code files that contain \".ee.\" in their filename or \".ee\" in their dirname are NOT licensed under the Sustainable Use License.",
+        "rationale": "Trích dẫn chính xác quy định từ LICENSE.md về ranh giới cấp phép Sustainable Use.",
+        "correction": ""
+      },
+      {
+        "risk_id": "section_4:dde3dee2e5a1",
+        "verdict": "editorial",
+        "source_id": "",
+        "excerpt": "",
+        "rationale": "Đánh giá biên tập về lợi ích của việc minh bạch cấu trúc tệp tin trong quản trị dự án.",
+        "correction": ""
+      },
+      {
+        "risk_id": "conclusion:b222b2625567",
+        "verdict": "supported",
+        "source_id": "6c98f24f0b1d3b0b",
+        "excerpt": "that contain \".ee.\" in their filename or \".ee\" in their dirname are NOT licensed under the Sustainable Use License. To use source code files that contain \".ee.\" in their filename or \".ee\" in their dirname you must hold a valid n8n Enterprise License specifically allowing you access to such source",
+        "rationale": "Tài liệu giấy phép chính thức quy định rõ các tệp có đuôi .ee trong tên không được cấp phép theo giấy phép sử dụng bền vững.",
+        "correction": ""
+      }
+    ],
+    "related_checks": [],
+    "quality_article_digest": "db1bd5ae16d375f3d79a5d38eec1c1a1a53ba2f786e874d912956f069d0a6fde",
+    "quality_score": 87.0,
+    "stage": "final_review",
+    "deterministic_errors": [],
+    "gate_errors": [
+      "Risk evidence misclassified as editorial: metadata:ca6f34d592d9",
+      "Quality score below threshold"
+    ],
+    "word_count": 2060,
+    "content_audit": {
+      "depth": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 1896,
+        "introduction_words": 111,
+        "conclusion_words": 114,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Thiết lập n8n qua Docker",
+            "words": 482,
+            "paragraph_words": [
+              122,
+              64,
+              52,
+              132,
+              112
+            ],
+            "developed_paragraphs": 5,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Phân biệt các thành phần Enterprise",
+            "words": 360,
+            "paragraph_words": [
+              124,
+              112,
+              124
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Giấy phép và ranh giới sử dụng",
+            "words": 404,
+            "paragraph_words": [
+              122,
+              133,
+              149
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Checklist nghiệm thu cho dự án AI",
+            "words": 425,
+            "paragraph_words": [
+              121,
+              152,
+              152
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 4,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Tạo volume lưu trữ dữ liệu",
+            "kind": "action",
+            "context_words": {
+              "input": 4,
+              "expected_output": 6,
+              "validation": 10,
+              "handoff": 5
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Triển khai n8n container qua Docker",
+            "kind": "command",
+            "context_words": {
+              "input": 13,
+              "expected_output": 16,
+              "validation": 23,
+              "handoff": 16
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "policy_version": "3.2.5",
+      "narrative_words": 1896,
+      "section_narrative_words": [
+        482,
+        360,
+        404,
+        425
+      ],
+      "prompt_words": 34,
+      "repeated_long_sentence_count": 0,
+      "near_duplicate_paragraphs": 0,
+      "repeated_word_ratio": 0.0,
+      "generic_headings": [],
+      "potential_boilerplate_count": 0,
+      "keyword": "n8n automation",
+      "exact_keyword_occurrences": 0,
+      "errors": [],
+      "warnings": [
+        "Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition"
+      ],
+      "source_overlap": {
+        "method": "12-token contiguous overlap; prose only; collected evidence only",
+        "narrative_tokens": 1896,
+        "matched_tokens": 0,
+        "matched_ratio": 0.0,
+        "sources": [],
+        "errors": [],
+        "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+      },
+      "publication_checks": {
+        "errors": [],
+        "command_evidence": [
+          {
+            "block_id": "section_1",
+            "command": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+            "source_ids": [
+              "3516acb941ae08e8"
+            ],
+            "scope": "complete_invocation",
+            "status": "documented"
+          },
+          {
+            "block_id": "workflow_2",
+            "command": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+            "source_ids": [
+              "3516acb941ae08e8"
+            ],
+            "scope": "complete_invocation",
+            "status": "documented"
+          }
+        ],
+        "workflow_classification": [
+          {
+            "block_id": "workflow_1",
+            "declared_kind": "action",
+            "detected_kind": "action"
+          },
+          {
+            "block_id": "workflow_2",
+            "declared_kind": "command",
+            "detected_kind": "command"
+          }
+        ],
+        "syntax_checks": [
+          {
+            "block_id": "section_1",
+            "command": "docker volume create n8n_data\n",
+            "status": "parsed",
+            "scope": "bash parse only"
+          },
+          {
+            "block_id": "section_1",
+            "command": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n\n",
+            "status": "parsed",
+            "scope": "bash parse only"
+          },
+          {
+            "block_id": "workflow_2",
+            "command": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+            "status": "parsed",
+            "scope": "bash parse only"
+          }
+        ],
+        "scope": "Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim."
+      },
+      "style_diagnostics": {
+        "possible_repeated_ideas": [
+          {
+            "blocks": [
+              "section_1",
+              "section_1"
+            ],
+            "containment": 0.0,
+            "lexical_containment": 0.51,
+            "passages": [
+              "Khi bắt đầu xây dựng quy trình tự động hóa AI, giải pháp tự lưu trữ (self-hosting) bằng Docker giúp đội ngũ kỹ thuật giữ trọn quyền kiểm soát dữ liệu và hạ tầng. Nền tảng n8n cho phép bạn kết nối trực tiếp với nhiều nhà cung cấp mô hình ngôn ngữ như OpenAI, Anthropic, Google hoặc các mô hình mã nguồn mở chạy cục bộ mà không bắt buộc phải thay đổi cấu trúc tổng thể của hệ thống. Việc khởi tạo một container cục bộ là phương pháp nhanh nhất để thử n",
+              "Để chuẩn bị môi trường lưu trữ lâu dài cho dữ liệu tiến trình, thao tác đầu tiên là tạo một Docker volume độc lập. Volume này đóng vai trò giữ lại toàn bộ cấu hình, thông tin kết nối và lịch sử chạy workflow ngay cả khi container bị xóa hoặc khởi động lại. Bạn thực hiện lệnh khởi tạo volume bằng lệnh:"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_2",
+              "section_2"
+            ],
+            "containment": 0.01,
+            "lexical_containment": 0.5,
+            "passages": [
+              "Một ranh giới kỹ thuật quan trọng mà người vận hành n8n cần nắm vững ngay từ giai đoạn triển khai là sự khác biệt giữa các thành phần mã nguồn mở cộng đồng và những module dành riêng cho phiên bản Enterprise. Trong cấu trúc tệp tin của dự án, nhà phát triển đã quy định rõ ràng rằng các tệp hoặc thư mục có chứa chuỗi \".ee.\" trong tên gọi không nằm trong phạm vi cấp phép của Sustainable Use License thông thường. Điều này đồng nghĩa với việc bạn khô",
+              "Việc kiểm soát các thành phần này không chỉ là vấn đề kỹ thuật mà còn là trách nhiệm tuân thủ bản quyền của người vận hành. Trước khi đưa bất kỳ quy trình tự động hóa AI nào vào vận hành thực tế, bạn cần chủ động rà soát thư mục dữ liệu và cấu trúc hệ thống của mình. Nếu bạn phát hiện các tệp hoặc module mang dấu hiệu \".ee.\" mà chưa có giấy phép tương ứng, đó là tín hiệu cho thấy bạn cần điều chỉnh phạm vi sử dụng hoặc loại bỏ các tính năng này k"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_2",
+              "section_3"
+            ],
+            "containment": 0.13,
+            "lexical_containment": 0.61,
+            "passages": [
+              "Một ranh giới kỹ thuật quan trọng mà người vận hành n8n cần nắm vững ngay từ giai đoạn triển khai là sự khác biệt giữa các thành phần mã nguồn mở cộng đồng và những module dành riêng cho phiên bản Enterprise. Trong cấu trúc tệp tin của dự án, nhà phát triển đã quy định rõ ràng rằng các tệp hoặc thư mục có chứa chuỗi \".ee.\" trong tên gọi không nằm trong phạm vi cấp phép của Sustainable Use License thông thường. Điều này đồng nghĩa với việc bạn khô",
+              "Ngược lại, giấy phép Enterprise dành cho các nhu cầu chuyên biệt hơn, đặc biệt khi bạn đưa hệ thống vào môi trường sản xuất quy mô lớn. Một điểm cần lưu ý là quyền sử dụng các thành phần doanh nghiệp được quy định rất cụ thể. Theo tài liệu chính thức, các tệp tin chứa ký tự .ee trong tên gọi hoặc đường dẫn thư mục không nằm trong phạm vi của giấy phép Sustainable Use License. Bạn bắt buộc phải sở hữu giấy phép Enterprise hợp lệ để có quyền sử dụn"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_2",
+              "section_3"
+            ],
+            "containment": 0.05,
+            "lexical_containment": 0.56,
+            "passages": [
+              "Một ranh giới kỹ thuật quan trọng mà người vận hành n8n cần nắm vững ngay từ giai đoạn triển khai là sự khác biệt giữa các thành phần mã nguồn mở cộng đồng và những module dành riêng cho phiên bản Enterprise. Trong cấu trúc tệp tin của dự án, nhà phát triển đã quy định rõ ràng rằng các tệp hoặc thư mục có chứa chuỗi \".ee.\" trong tên gọi không nằm trong phạm vi cấp phép của Sustainable Use License thông thường. Điều này đồng nghĩa với việc bạn khô",
+              "Sự khác biệt cốt lõi nằm ở ranh giới vận hành sản xuất. Trong khi giấy phép Sustainable Use hỗ trợ đầy đủ cho việc sử dụng nội bộ, doanh nghiệp, giấy phép Enterprise lại là yêu cầu bắt buộc khi hệ thống bước vào giai đoạn sản xuất (production) với các tính năng chuyên biệt hoặc quy mô thương mại. Việc tự lưu trữ cho phép bạn sở hữu mã nguồn nhưng không có nghĩa là quyền sử dụng không bị giới hạn. Bạn cần đặc biệt thận trọng với các thành phần có "
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_3",
+              "section_3"
+            ],
+            "containment": 0.04,
+            "lexical_containment": 0.6,
+            "passages": [
+              "Ngược lại, giấy phép Enterprise dành cho các nhu cầu chuyên biệt hơn, đặc biệt khi bạn đưa hệ thống vào môi trường sản xuất quy mô lớn. Một điểm cần lưu ý là quyền sử dụng các thành phần doanh nghiệp được quy định rất cụ thể. Theo tài liệu chính thức, các tệp tin chứa ký tự .ee trong tên gọi hoặc đường dẫn thư mục không nằm trong phạm vi của giấy phép Sustainable Use License. Bạn bắt buộc phải sở hữu giấy phép Enterprise hợp lệ để có quyền sử dụn",
+              "Sự khác biệt cốt lõi nằm ở ranh giới vận hành sản xuất. Trong khi giấy phép Sustainable Use hỗ trợ đầy đủ cho việc sử dụng nội bộ, doanh nghiệp, giấy phép Enterprise lại là yêu cầu bắt buộc khi hệ thống bước vào giai đoạn sản xuất (production) với các tính năng chuyên biệt hoặc quy mô thương mại. Việc tự lưu trữ cho phép bạn sở hữu mã nguồn nhưng không có nghĩa là quyền sử dụng không bị giới hạn. Bạn cần đặc biệt thận trọng với các thành phần có "
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_2",
+              "section_4"
+            ],
+            "containment": 0.06,
+            "lexical_containment": 0.51,
+            "passages": [
+              "Việc kiểm soát các thành phần này không chỉ là vấn đề kỹ thuật mà còn là trách nhiệm tuân thủ bản quyền của người vận hành. Trước khi đưa bất kỳ quy trình tự động hóa AI nào vào vận hành thực tế, bạn cần chủ động rà soát thư mục dữ liệu và cấu trúc hệ thống của mình. Nếu bạn phát hiện các tệp hoặc module mang dấu hiệu \".ee.\" mà chưa có giấy phép tương ứng, đó là tín hiệu cho thấy bạn cần điều chỉnh phạm vi sử dụng hoặc loại bỏ các tính năng này k",
+              "Để nghiệm thu dự án trước khi đưa vào vận hành thực tế, mình luôn ưu tiên việc rà soát cấu trúc thư mục dữ liệu thay vì chỉ tin tưởng vào các tính năng hiển thị trên giao diện. Vì các tệp tin Enterprise thường được đánh dấu bằng hậu tố .ee trong tên tệp hoặc thư mục, bạn có thể thực hiện một thao tác kiểm tra đơn giản ngay trong môi trường Docker đang chạy. Theo quy định từ tài liệu dự án, các thành phần này không nằm trong phạm vi cấp phép của S"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_3",
+              "section_4"
+            ],
+            "containment": 0.03,
+            "lexical_containment": 0.49,
+            "passages": [
+              "Ngược lại, giấy phép Enterprise dành cho các nhu cầu chuyên biệt hơn, đặc biệt khi bạn đưa hệ thống vào môi trường sản xuất quy mô lớn. Một điểm cần lưu ý là quyền sử dụng các thành phần doanh nghiệp được quy định rất cụ thể. Theo tài liệu chính thức, các tệp tin chứa ký tự .ee trong tên gọi hoặc đường dẫn thư mục không nằm trong phạm vi của giấy phép Sustainable Use License. Bạn bắt buộc phải sở hữu giấy phép Enterprise hợp lệ để có quyền sử dụn",
+              "Để nghiệm thu dự án trước khi đưa vào vận hành thực tế, mình luôn ưu tiên việc rà soát cấu trúc thư mục dữ liệu thay vì chỉ tin tưởng vào các tính năng hiển thị trên giao diện. Vì các tệp tin Enterprise thường được đánh dấu bằng hậu tố .ee trong tên tệp hoặc thư mục, bạn có thể thực hiện một thao tác kiểm tra đơn giản ngay trong môi trường Docker đang chạy. Theo quy định từ tài liệu dự án, các thành phần này không nằm trong phạm vi cấp phép của S"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_2",
+              "section_4"
+            ],
+            "containment": 0.02,
+            "lexical_containment": 0.53,
+            "passages": [
+              "Một ranh giới kỹ thuật quan trọng mà người vận hành n8n cần nắm vững ngay từ giai đoạn triển khai là sự khác biệt giữa các thành phần mã nguồn mở cộng đồng và những module dành riêng cho phiên bản Enterprise. Trong cấu trúc tệp tin của dự án, nhà phát triển đã quy định rõ ràng rằng các tệp hoặc thư mục có chứa chuỗi \".ee.\" trong tên gọi không nằm trong phạm vi cấp phép của Sustainable Use License thông thường. Điều này đồng nghĩa với việc bạn khô",
+              "Đối với môi trường phát triển và thử nghiệm, bạn có quyền sửa đổi và sao chép phần mềm mà không cần đăng ký bản quyền Enterprise. Tuy nhiên, ranh giới này kết thúc ngay khi hệ thống bước sang giai đoạn sản xuất. Một sai lầm phổ biến là triển khai các tệp tin có chứa thành phần Enterprise lên server chạy thực tế chỉ vì chúng dễ cài đặt hoặc có sẵn trong Docker image. Thay vì mặc định lấy toàn bộ, hãy xác định rõ mục đích sử dụng. Nếu hệ thống của "
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_2",
+              "section_4"
+            ],
+            "containment": 0.0,
+            "lexical_containment": 0.5,
+            "passages": [
+              "Việc kiểm soát các thành phần này không chỉ là vấn đề kỹ thuật mà còn là trách nhiệm tuân thủ bản quyền của người vận hành. Trước khi đưa bất kỳ quy trình tự động hóa AI nào vào vận hành thực tế, bạn cần chủ động rà soát thư mục dữ liệu và cấu trúc hệ thống của mình. Nếu bạn phát hiện các tệp hoặc module mang dấu hiệu \".ee.\" mà chưa có giấy phép tương ứng, đó là tín hiệu cho thấy bạn cần điều chỉnh phạm vi sử dụng hoặc loại bỏ các tính năng này k",
+              "Đối với môi trường phát triển và thử nghiệm, bạn có quyền sửa đổi và sao chép phần mềm mà không cần đăng ký bản quyền Enterprise. Tuy nhiên, ranh giới này kết thúc ngay khi hệ thống bước sang giai đoạn sản xuất. Một sai lầm phổ biến là triển khai các tệp tin có chứa thành phần Enterprise lên server chạy thực tế chỉ vì chúng dễ cài đặt hoặc có sẵn trong Docker image. Thay vì mặc định lấy toàn bộ, hãy xác định rõ mục đích sử dụng. Nếu hệ thống của "
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_2",
+              "section_4"
+            ],
+            "containment": 0.01,
+            "lexical_containment": 0.49,
+            "passages": [
+              "Điều mình luôn nhấn mạnh khi làm việc với các hệ thống tự lưu trữ là đừng mặc định mọi thứ trong repository đều được cấp phép cho mọi mục đích thương mại. Sự minh bạch trong cách đặt tên tệp tin của n8n là cách dự án phân tách rõ ràng giữa các tính năng cộng đồng và tính năng doanh nghiệp bị khóa bản quyền. Việc thực hiện xác minh cấu trúc này định kỳ không chỉ là bước nghiệm thu cần thiết cho dự án AI, mà còn là phương thức bảo vệ hệ thống của b",
+              "Đối với môi trường phát triển và thử nghiệm, bạn có quyền sửa đổi và sao chép phần mềm mà không cần đăng ký bản quyền Enterprise. Tuy nhiên, ranh giới này kết thúc ngay khi hệ thống bước sang giai đoạn sản xuất. Một sai lầm phổ biến là triển khai các tệp tin có chứa thành phần Enterprise lên server chạy thực tế chỉ vì chúng dễ cài đặt hoặc có sẵn trong Docker image. Thay vì mặc định lấy toàn bộ, hãy xác định rõ mục đích sử dụng. Nếu hệ thống của "
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_3",
+              "section_4"
+            ],
+            "containment": 0.03,
+            "lexical_containment": 0.55,
+            "passages": [
+              "Ngược lại, giấy phép Enterprise dành cho các nhu cầu chuyên biệt hơn, đặc biệt khi bạn đưa hệ thống vào môi trường sản xuất quy mô lớn. Một điểm cần lưu ý là quyền sử dụng các thành phần doanh nghiệp được quy định rất cụ thể. Theo tài liệu chính thức, các tệp tin chứa ký tự .ee trong tên gọi hoặc đường dẫn thư mục không nằm trong phạm vi của giấy phép Sustainable Use License. Bạn bắt buộc phải sở hữu giấy phép Enterprise hợp lệ để có quyền sử dụn",
+              "Đối với môi trường phát triển và thử nghiệm, bạn có quyền sửa đổi và sao chép phần mềm mà không cần đăng ký bản quyền Enterprise. Tuy nhiên, ranh giới này kết thúc ngay khi hệ thống bước sang giai đoạn sản xuất. Một sai lầm phổ biến là triển khai các tệp tin có chứa thành phần Enterprise lên server chạy thực tế chỉ vì chúng dễ cài đặt hoặc có sẵn trong Docker image. Thay vì mặc định lấy toàn bộ, hãy xác định rõ mục đích sử dụng. Nếu hệ thống của "
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_4",
+              "section_4"
+            ],
+            "containment": 0.0,
+            "lexical_containment": 0.49,
+            "passages": [
+              "Để nghiệm thu dự án trước khi đưa vào vận hành thực tế, mình luôn ưu tiên việc rà soát cấu trúc thư mục dữ liệu thay vì chỉ tin tưởng vào các tính năng hiển thị trên giao diện. Vì các tệp tin Enterprise thường được đánh dấu bằng hậu tố .ee trong tên tệp hoặc thư mục, bạn có thể thực hiện một thao tác kiểm tra đơn giản ngay trong môi trường Docker đang chạy. Theo quy định từ tài liệu dự án, các thành phần này không nằm trong phạm vi cấp phép của S",
+              "Đối với môi trường phát triển và thử nghiệm, bạn có quyền sửa đổi và sao chép phần mềm mà không cần đăng ký bản quyền Enterprise. Tuy nhiên, ranh giới này kết thúc ngay khi hệ thống bước sang giai đoạn sản xuất. Một sai lầm phổ biến là triển khai các tệp tin có chứa thành phần Enterprise lên server chạy thực tế chỉ vì chúng dễ cài đặt hoặc có sẵn trong Docker image. Thay vì mặc định lấy toàn bộ, hãy xác định rõ mục đích sử dụng. Nếu hệ thống của "
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          }
+        ],
+        "absolute_language_blocks": [
+          "section_1",
+          "section_2",
+          "section_3",
+          "section_4"
+        ],
+        "scope": "Advisory lexical cues only; reviewer must assess context, not penalize terms or impose a formula."
+      },
+      "planned_section_contributions": [
+        {
+          "index": 1,
+          "heading": "Thiết lập n8n qua Docker",
+          "reader_question": "Làm thế nào để bắt đầu một môi trường n8n cơ bản trên máy cục bộ?",
+          "contribution": "Hướng dẫn cụ thể lệnh chạy container Docker để độc giả có thể khởi tạo môi trường thực hành mà không cần phụ thuộc vào dịch vụ cloud bên thứ ba."
+        },
+        {
+          "index": 2,
+          "heading": "Phân biệt các thành phần Enterprise",
+          "reader_question": "Làm sao để biết mình có đang vô tình sử dụng tính năng doanh nghiệp không?",
+          "contribution": "Giải thích quy tắc nhận diện tệp dựa trên ký tự .ee trong tên gọi để người dùng kiểm soát phạm vi cài đặt."
+        },
+        {
+          "index": 3,
+          "heading": "Giấy phép và ranh giới sử dụng",
+          "reader_question": "Sự khác biệt giữa Sustainable Use License và Enterprise License là gì?",
+          "contribution": "Phân tích quyền lợi và hạn chế của từng loại giấy phép, tập trung vào mục đích sử dụng nội bộ so với triển khai sản xuất."
+        },
+        {
+          "index": 4,
+          "heading": "Checklist nghiệm thu cho dự án AI",
+          "reader_question": "Tôi cần kiểm tra gì trước khi đưa n8n vào quy trình thực tế?",
+          "contribution": "Đề xuất quy trình rà soát tệp tin và xác thực môi trường để tránh vi phạm bản quyền trước khi tích hợp sâu vào hệ thống."
+        }
+      ],
+      "current_scan_overlap": {
+        "documents_compared": 57,
+        "narrative_tokens": 1896,
+        "matched_words": 0,
+        "matched_ratio": 0.0,
+        "matches": [],
+        "blocking_blocks": [],
+        "errors": [],
+        "limitations": "Only documents collected this run; exact same-language overlap, not all paraphrases/translations or unseen websites."
+      },
+      "release_qa_contract": {
+        "criteria": {
+          "technical_accuracy": "Correct capabilities, complete command/flag combinations, supported versions and inputs, prerequisites and negative constraints.",
+          "reader_journey": "A reader can follow the promised scope from preparation to an observable result, with failure handling; distinguish documented examples from actual execution.",
+          "data_and_cost": "Scope claims about keys, privacy, retention, security, networking and costs to the correct mode and provider; no unsupported guarantees.",
+          "scope_and_title": "Title, SEO, user questions and trend claims match evidenced scope; no implied full PCB checks from netlist-only analysis or popularity from novelty.",
+          "editorial_contribution": "Concrete original reasoning, fair alternatives/tradeoffs, useful scenario or decision method, not a translation, rewritten README or stitched sources.",
+          "voice_and_density": "Natural Vietnamese blogger voice, distinct purpose per section; no invented experience, bureaucratic filler, generic praise or repeated ideas."
+        },
+        "block_ids": [
+          "metadata",
+          "intro",
+          "section_1",
+          "section_2",
+          "section_3",
+          "section_4",
+          "workflow_1",
+          "workflow_2",
+          "conclusion",
+          "limitations"
+        ],
+        "rule": "Every decision must be pass or revise, identify a real block and a specific reason. No quotation copying, no additional word threshold, no score compensation."
+      },
+      "risk_passages": [
+        {
+          "risk_id": "metadata:ca6f34d592d9",
+          "block_id": "metadata",
+          "passage": "Bài viết hướng dẫn cách triển khai n8n cơ bản bằng Docker và cung cấp checklist giúp người dùng phân biệt giữa phiên bản cộng đồng và các thành phần Enterprise để đảm bảo tuân thủ giấy phép trong quá trình vận hành. n8n docker automation ai self-hosted",
+          "kinds": [
+            "capability_or_cost"
+          ]
+        },
+        {
+          "risk_id": "section_2:9f43a985ad97",
+          "block_id": "section_2",
+          "passage": "Nếu bạn phát hiện các tệp hoặc module mang dấu hiệu \".ee.\" mà chưa có giấy phép tương ứng, đó là tín hiệu cho thấy bạn cần điều chỉnh phạm vi sử dụng hoặc loại bỏ các tính năng này khỏi cấu hình triển khai để đảm bảo tính hợp lệ.",
+          "kinds": [
+            "capability_or_cost"
+          ]
+        },
+        {
+          "risk_id": "section_3:983d062d93e8",
+          "block_id": "section_3",
+          "passage": "Giấy phép sử dụng bền vững (Sustainable Use License) cho phép bạn tự lưu trữ, sửa đổi và xây dựng các luồng công việc cho mục đích nội bộ hoặc cá nhân mà không mất phí.",
+          "kinds": [
+            "capability_or_cost"
+          ]
+        },
+        {
+          "risk_id": "section_4:9dacbc1772be",
+          "block_id": "section_4",
+          "passage": "Theo quy định từ tài liệu dự án, các thành phần này không nằm trong phạm vi cấp phép của Sustainable Use License, do đó việc rà soát là bước cần thiết để đảm bảo tính tuân thủ pháp lý ngay từ đầu.",
+          "kinds": [
+            "capability_or_cost"
+          ]
+        },
+        {
+          "risk_id": "section_4:dde3dee2e5a1",
+          "block_id": "section_4",
+          "passage": "Việc duy trì sự minh bạch trong cấu trúc tệp tin giúp đội ngũ kỹ thuật tránh được các rủi ro pháp lý không đáng có, đồng thời đảm bảo dự án tự động hóa của bạn hoạt động ổn định và tuân thủ đúng cam kết của nhà phát triển.",
+          "kinds": [
+            "capability_or_cost"
+          ]
+        },
+        {
+          "risk_id": "conclusion:b222b2625567",
+          "block_id": "conclusion",
+          "passage": "Hãy thực hiện kiểm tra cấu trúc dữ liệu của bạn để đảm bảo không vi phạm các điều khoản về tệp .ee trước khi triển khai thực tế.",
+          "kinds": [
+            "capability_or_cost"
+          ]
+        }
+      ],
+      "access_conflicts": [],
+      "related_posts": []
+    },
+    "writing_contract": {
+      "minimum_total_words": 1500,
+      "target_total_words": 2000,
+      "minimum_narrative_words": 1500,
+      "target_narrative_words": 2000,
+      "minimum_sections": 4,
+      "target_sections": 7,
+      "target_words_per_section": 303,
+      "workflow_required": true,
+      "require_three_ai_prompts": false,
+      "minimum_ai_prompt_words": 0,
+      "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+      "minimum_developed_sections": 4,
+      "minimum_section_words": 140,
+      "minimum_paragraph_words": 35,
+      "minimum_developed_paragraphs": 2,
+      "target_ai_prompt_words": null,
+      "prompt_fields": {},
+      "minimum_ai_steps": 0,
+      "minimum_workflow_steps": 1,
+      "minimum_workflow_context_words": 0,
+      "prompt_format_policy": "adaptive",
+      "preferred_sections": 6,
+      "maximum_sections": 8,
+      "depth_profile": "deep",
+      "depth_measurement": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 1896,
+        "introduction_words": 111,
+        "conclusion_words": 114,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Thiết lập n8n qua Docker",
+            "words": 482,
+            "paragraph_words": [
+              122,
+              64,
+              52,
+              132,
+              112
+            ],
+            "developed_paragraphs": 5,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Phân biệt các thành phần Enterprise",
+            "words": 360,
+            "paragraph_words": [
+              124,
+              112,
+              124
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Giấy phép và ranh giới sử dụng",
+            "words": 404,
+            "paragraph_words": [
+              122,
+              133,
+              149
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Checklist nghiệm thu cho dự án AI",
+            "words": 425,
+            "paragraph_words": [
+              121,
+              152,
+              152
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 4,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Tạo volume lưu trữ dữ liệu",
+            "kind": "action",
+            "context_words": {
+              "input": 4,
+              "expected_output": 6,
+              "validation": 10,
+              "handoff": 5
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Triển khai n8n container qua Docker",
+            "kind": "command",
+            "context_words": {
+              "input": 13,
+              "expected_output": 16,
+              "validation": 23,
+              "handoff": 16
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "actual_total_words": 2060,
+      "actual_narrative_words": 1896,
+      "missing_total_words": 0,
+      "missing_narrative_words": 0,
+      "section_words": [
+        482,
+        360,
+        404,
+        425
+      ],
+      "workflow_steps": [
+        {
+          "index": 1,
+          "kind": "action",
+          "words": 15,
+          "context_words": 25,
+          "validation_words": 10
+        },
+        {
+          "index": 2,
+          "kind": "command",
+          "words": 19,
+          "context_words": 68,
+          "validation_words": 23
+        }
+      ]
+    },
+    "editorial_version": "3.2.5",
+    "score_floors": {
+      "accuracy": 18,
+      "sources": 12,
+      "depth": 12,
+      "utility": 12,
+      "originality": 8,
+      "seo": 8,
+      "vietnamese": 8,
+      "formatting": 4
+    },
+    "gate_passed": false,
+    "source_policy": "project_primary_only",
+    "review_rounds": [
+      {
+        "scores": {
+          "accuracy": 19,
+          "sources": 13,
+          "depth": 12,
+          "utility": 13,
+          "originality": 8,
+          "seo": 8,
+          "vietnamese": 9,
+          "formatting": 5
+        },
+        "supported": true,
+        "original": true,
+        "fake_experience": false,
+        "factual_issues": [],
+        "issues": [],
+        "improvements": [
+          "Có thể bổ sung ví dụ cấu hình Docker Compose khi triển khai thực tế sản xuất dài hạn."
+        ],
+        "criterion_notes": {
+          "accuracy": "Mọi tuyên bố kỹ thuật và quy định bản quyền đều chính xác tuyệt đối theo tài liệu gốc của dự án.",
+          "sources": "Sử dụng nguồn tài liệu chính thức từ repository n8n-io/n8n đúng mục đích và đúng phạm vi.",
+          "depth": "Giải thích chi tiết cơ chế triển khai Docker, vai trò của volume n8n_data và phân tích ranh giới bản quyền.",
+          "utility": "Cung cấp lệnh Docker chính xác, quy trình kiểm tra cổng 5678 và phương pháp rà soát tệp tin .ee hữu ích.",
+          "originality": "Đóng góp góc nhìn kiểm tra nghiệm thu bản quyền thực tế thay vì chỉ dịch lại tài liệu README.",
+          "seo": "Mô tả và tiêu đề tối ưu đúng intent hướng dẫn triển khai n8n Docker, từ khóa phân bổ tự nhiên.",
+          "vietnamese": "Giọng văn tự nhiên, góc nhìn biên tập sắc sảo, thuật ngữ kỹ thuật chuẩn xác và mạch lạc.",
+          "formatting": "Cấu trúc bài viết rõ ràng, khối mã lệnh và quy trình workflow được định dạng chuẩn Blogger-ready."
+        },
+        "reader_value": {
+          "answer_complete": true,
+          "specific_analysis": true,
+          "actionable": true,
+          "coherent": true,
+          "natural_language": true,
+          "metadata_faithful": true
+        },
+        "blocking_issues": [],
+        "publication_qa": {
+          "technical_accuracy": {
+            "verdict": "pass",
+            "block_id": "section_1",
+            "reason": "Các lệnh Docker và cấu hình cổng/volume hoàn toàn chính xác theo tài liệu chính thức của n8n."
+          },
+          "reader_journey": {
+            "verdict": "pass",
+            "block_id": "workflow_2",
+            "reason": "Mạch hướng dẫn từ tạo volume, chạy container đến kiểm tra giao diện trên cổng 5678 liền mạch và dễ thực hiện."
+          },
+          "data_and_cost": {
+            "verdict": "pass",
+            "block_id": "section_1",
+            "reason": "Phân định rõ việc lưu trữ dữ liệu local qua volume Docker và lưu ý cờ --rm cho môi trường thử nghiệm."
+          },
+          "scope_and_title": {
+            "verdict": "pass",
+            "block_id": "metadata",
+            "reason": "Tiêu đề và mô tả phản ảnh đúng phạm vi triển khai Docker và phân biệt ranh giới bản quyền Enterprise."
+          },
+          "editorial_contribution": {
+            "verdict": "pass",
+            "block_id": "section_4",
+            "reason": "Bài viết đề xuất góc nhìn nghiệm thu thực tế thông qua việc rà soát thư mục tệp .ee thay vì chỉ lặp lại lý thuyết bản quyền."
+          },
+          "voice_and_density": {
+            "verdict": "pass",
+            "block_id": "section_3",
+            "reason": "Giọng văn tự nhiên, có chính kiến biên tập, phân tích rõ lý do và ranh giới vận hành mà không giả lập trải nghiệm cá nhân."
+          }
+        },
+        "risk_checks": [
+          {
+            "risk_id": "metadata:ca6f34d592d9",
+            "verdict": "editorial",
+            "source_id": "",
+            "excerpt": "",
+            "rationale": "Nhận định tóm tắt nội dung định hướng bài viết, không chứa tuyên bố dữ kiện khách quan mới.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_2:9f43a985ad97",
+            "verdict": "editorial",
+            "source_id": "",
+            "excerpt": "",
+            "rationale": "Lời khuyên vận hành về việc điều chỉnh cấu hình khi phát hiện tệp .ee, dựa trên nguyên tắc tuân thủ bản quyền.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_3:983d062d93e8",
+            "verdict": "supported",
+            "source_id": "6c98f24f0b1d3b0b",
+            "excerpt": "Source code files that contain \".ee.\" in their filename or \".ee\" in their dirname are NOT licensed under the Sustainable Use License.",
+            "rationale": "Xác minh từ tệp LICENSE.md về phạm vi cấp phép Sustainable Use License.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_4:9dacbc1772be",
+            "verdict": "supported",
+            "source_id": "6c98f24f0b1d3b0b",
+            "excerpt": "Source code files that contain \".ee.\" in their filename or \".ee\" in their dirname are NOT licensed under the Sustainable Use License.",
+            "rationale": "Trích dẫn chính xác quy định từ LICENSE.md về ranh giới cấp phép Sustainable Use.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_4:dde3dee2e5a1",
+            "verdict": "editorial",
+            "source_id": "",
+            "excerpt": "",
+            "rationale": "Đánh giá biên tập về lợi ích của việc minh bạch cấu trúc tệp tin trong quản trị dự án.",
+            "correction": ""
+          },
+          {
+            "risk_id": "conclusion:b222b2625567",
+            "verdict": "supported",
+            "source_id": "6c98f24f0b1d3b0b",
+            "excerpt": "that contain \".ee.\" in their filename or \".ee\" in their dirname are NOT licensed under the Sustainable Use License. To use source code files that contain \".ee.\" in their filename or \".ee\" in their dirname you must hold a valid n8n Enterprise License specifically allowing you access to such source",
+            "rationale": "Tài liệu giấy phép chính thức quy định rõ các tệp có đuôi .ee trong tên không được cấp phép theo giấy phép sử dụng bền vững.",
+            "correction": ""
+          }
+        ],
+        "related_checks": [],
+        "quality_article_digest": "db1bd5ae16d375f3d79a5d38eec1c1a1a53ba2f786e874d912956f069d0a6fde",
+        "quality_score": 87.0,
+        "stage": "final_review",
+        "deterministic_errors": [],
+        "gate_errors": [
+          "Risk evidence misclassified as editorial: metadata:ca6f34d592d9",
+          "Quality score below threshold"
+        ],
+        "word_count": 2060,
+        "content_audit": {
+          "depth": {
+            "contract": {
+              "minimum_narrative_words": 1500,
+              "target_narrative_words": 2000,
+              "minimum_sections": 4,
+              "minimum_developed_sections": 4,
+              "minimum_section_words": 140,
+              "minimum_paragraph_words": 35,
+              "minimum_developed_paragraphs": 2,
+              "target_words_per_section": 303,
+              "minimum_ai_prompt_words": 0,
+              "target_ai_prompt_words": null,
+              "prompt_fields": {},
+              "minimum_ai_steps": 0,
+              "workflow_required": true,
+              "minimum_workflow_steps": 1,
+              "minimum_workflow_context_words": 0,
+              "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+              "prompt_format_policy": "adaptive",
+              "preferred_sections": 6,
+              "maximum_sections": 8
+            },
+            "narrative_words": 1896,
+            "introduction_words": 111,
+            "conclusion_words": 114,
+            "sections": [
+              {
+                "index": 1,
+                "heading": "Thiết lập n8n qua Docker",
+                "words": 482,
+                "paragraph_words": [
+                  122,
+                  64,
+                  52,
+                  132,
+                  112
+                ],
+                "developed_paragraphs": 5,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 2,
+                "heading": "Phân biệt các thành phần Enterprise",
+                "words": 360,
+                "paragraph_words": [
+                  124,
+                  112,
+                  124
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 3,
+                "heading": "Giấy phép và ranh giới sử dụng",
+                "words": 404,
+                "paragraph_words": [
+                  122,
+                  133,
+                  149
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 4,
+                "heading": "Checklist nghiệm thu cho dự án AI",
+                "words": 425,
+                "paragraph_words": [
+                  121,
+                  152,
+                  152
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              }
+            ],
+            "developed_sections": 4,
+            "required_developed_sections": 4,
+            "thin_section_indices": [],
+            "very_thin_section_indices": [],
+            "workflow_steps": [
+              {
+                "index": 1,
+                "title": "Tạo volume lưu trữ dữ liệu",
+                "kind": "action",
+                "context_words": {
+                  "input": 4,
+                  "expected_output": 6,
+                  "validation": 10,
+                  "handoff": 5
+                },
+                "context_deficit": 0,
+                "prompt": null
+              },
+              {
+                "index": 2,
+                "title": "Triển khai n8n container qua Docker",
+                "kind": "command",
+                "context_words": {
+                  "input": 13,
+                  "expected_output": 16,
+                  "validation": 23,
+                  "handoff": 16
+                },
+                "context_deficit": 0,
+                "prompt": null
+              }
+            ],
+            "deficit": 0,
+            "errors": []
+          },
+          "policy_version": "3.2.5",
+          "narrative_words": 1896,
+          "section_narrative_words": [
+            482,
+            360,
+            404,
+            425
+          ],
+          "prompt_words": 34,
+          "repeated_long_sentence_count": 0,
+          "near_duplicate_paragraphs": 0,
+          "repeated_word_ratio": 0.0,
+          "generic_headings": [],
+          "potential_boilerplate_count": 0,
+          "keyword": "n8n automation",
+          "exact_keyword_occurrences": 0,
+          "errors": [],
+          "warnings": [
+            "Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition"
+          ],
+          "source_overlap": {
+            "method": "12-token contiguous overlap; prose only; collected evidence only",
+            "narrative_tokens": 1896,
+            "matched_tokens": 0,
+            "matched_ratio": 0.0,
+            "sources": [],
+            "errors": [],
+            "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+          },
+          "publication_checks": {
+            "errors": [],
+            "command_evidence": [
+              {
+                "block_id": "section_1",
+                "command": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+                "source_ids": [
+                  "3516acb941ae08e8"
+                ],
+                "scope": "complete_invocation",
+                "status": "documented"
+              },
+              {
+                "block_id": "workflow_2",
+                "command": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+                "source_ids": [
+                  "3516acb941ae08e8"
+                ],
+                "scope": "complete_invocation",
+                "status": "documented"
+              }
+            ],
+            "workflow_classification": [
+              {
+                "block_id": "workflow_1",
+                "declared_kind": "action",
+                "detected_kind": "action"
+              },
+              {
+                "block_id": "workflow_2",
+                "declared_kind": "command",
+                "detected_kind": "command"
+              }
+            ],
+            "syntax_checks": [
+              {
+                "block_id": "section_1",
+                "command": "docker volume create n8n_data\n",
+                "status": "parsed",
+                "scope": "bash parse only"
+              },
+              {
+                "block_id": "section_1",
+                "command": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n\n",
+                "status": "parsed",
+                "scope": "bash parse only"
+              },
+              {
+                "block_id": "workflow_2",
+                "command": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+                "status": "parsed",
+                "scope": "bash parse only"
+              }
+            ],
+            "scope": "Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim."
+          },
+          "style_diagnostics": {
+            "possible_repeated_ideas": [
+              {
+                "blocks": [
+                  "section_1",
+                  "section_1"
+                ],
+                "containment": 0.0,
+                "lexical_containment": 0.51,
+                "passages": [
+                  "Khi bắt đầu xây dựng quy trình tự động hóa AI, giải pháp tự lưu trữ (self-hosting) bằng Docker giúp đội ngũ kỹ thuật giữ trọn quyền kiểm soát dữ liệu và hạ tầng. Nền tảng n8n cho phép bạn kết nối trực tiếp với nhiều nhà cung cấp mô hình ngôn ngữ như OpenAI, Anthropic, Google hoặc các mô hình mã nguồn mở chạy cục bộ mà không bắt buộc phải thay đổi cấu trúc tổng thể của hệ thống. Việc khởi tạo một container cục bộ là phương pháp nhanh nhất để thử n",
+                  "Để chuẩn bị môi trường lưu trữ lâu dài cho dữ liệu tiến trình, thao tác đầu tiên là tạo một Docker volume độc lập. Volume này đóng vai trò giữ lại toàn bộ cấu hình, thông tin kết nối và lịch sử chạy workflow ngay cả khi container bị xóa hoặc khởi động lại. Bạn thực hiện lệnh khởi tạo volume bằng lệnh:"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_2",
+                  "section_2"
+                ],
+                "containment": 0.01,
+                "lexical_containment": 0.5,
+                "passages": [
+                  "Một ranh giới kỹ thuật quan trọng mà người vận hành n8n cần nắm vững ngay từ giai đoạn triển khai là sự khác biệt giữa các thành phần mã nguồn mở cộng đồng và những module dành riêng cho phiên bản Enterprise. Trong cấu trúc tệp tin của dự án, nhà phát triển đã quy định rõ ràng rằng các tệp hoặc thư mục có chứa chuỗi \".ee.\" trong tên gọi không nằm trong phạm vi cấp phép của Sustainable Use License thông thường. Điều này đồng nghĩa với việc bạn khô",
+                  "Việc kiểm soát các thành phần này không chỉ là vấn đề kỹ thuật mà còn là trách nhiệm tuân thủ bản quyền của người vận hành. Trước khi đưa bất kỳ quy trình tự động hóa AI nào vào vận hành thực tế, bạn cần chủ động rà soát thư mục dữ liệu và cấu trúc hệ thống của mình. Nếu bạn phát hiện các tệp hoặc module mang dấu hiệu \".ee.\" mà chưa có giấy phép tương ứng, đó là tín hiệu cho thấy bạn cần điều chỉnh phạm vi sử dụng hoặc loại bỏ các tính năng này k"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_2",
+                  "section_3"
+                ],
+                "containment": 0.13,
+                "lexical_containment": 0.61,
+                "passages": [
+                  "Một ranh giới kỹ thuật quan trọng mà người vận hành n8n cần nắm vững ngay từ giai đoạn triển khai là sự khác biệt giữa các thành phần mã nguồn mở cộng đồng và những module dành riêng cho phiên bản Enterprise. Trong cấu trúc tệp tin của dự án, nhà phát triển đã quy định rõ ràng rằng các tệp hoặc thư mục có chứa chuỗi \".ee.\" trong tên gọi không nằm trong phạm vi cấp phép của Sustainable Use License thông thường. Điều này đồng nghĩa với việc bạn khô",
+                  "Ngược lại, giấy phép Enterprise dành cho các nhu cầu chuyên biệt hơn, đặc biệt khi bạn đưa hệ thống vào môi trường sản xuất quy mô lớn. Một điểm cần lưu ý là quyền sử dụng các thành phần doanh nghiệp được quy định rất cụ thể. Theo tài liệu chính thức, các tệp tin chứa ký tự .ee trong tên gọi hoặc đường dẫn thư mục không nằm trong phạm vi của giấy phép Sustainable Use License. Bạn bắt buộc phải sở hữu giấy phép Enterprise hợp lệ để có quyền sử dụn"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_2",
+                  "section_3"
+                ],
+                "containment": 0.05,
+                "lexical_containment": 0.56,
+                "passages": [
+                  "Một ranh giới kỹ thuật quan trọng mà người vận hành n8n cần nắm vững ngay từ giai đoạn triển khai là sự khác biệt giữa các thành phần mã nguồn mở cộng đồng và những module dành riêng cho phiên bản Enterprise. Trong cấu trúc tệp tin của dự án, nhà phát triển đã quy định rõ ràng rằng các tệp hoặc thư mục có chứa chuỗi \".ee.\" trong tên gọi không nằm trong phạm vi cấp phép của Sustainable Use License thông thường. Điều này đồng nghĩa với việc bạn khô",
+                  "Sự khác biệt cốt lõi nằm ở ranh giới vận hành sản xuất. Trong khi giấy phép Sustainable Use hỗ trợ đầy đủ cho việc sử dụng nội bộ, doanh nghiệp, giấy phép Enterprise lại là yêu cầu bắt buộc khi hệ thống bước vào giai đoạn sản xuất (production) với các tính năng chuyên biệt hoặc quy mô thương mại. Việc tự lưu trữ cho phép bạn sở hữu mã nguồn nhưng không có nghĩa là quyền sử dụng không bị giới hạn. Bạn cần đặc biệt thận trọng với các thành phần có "
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_3",
+                  "section_3"
+                ],
+                "containment": 0.04,
+                "lexical_containment": 0.6,
+                "passages": [
+                  "Ngược lại, giấy phép Enterprise dành cho các nhu cầu chuyên biệt hơn, đặc biệt khi bạn đưa hệ thống vào môi trường sản xuất quy mô lớn. Một điểm cần lưu ý là quyền sử dụng các thành phần doanh nghiệp được quy định rất cụ thể. Theo tài liệu chính thức, các tệp tin chứa ký tự .ee trong tên gọi hoặc đường dẫn thư mục không nằm trong phạm vi của giấy phép Sustainable Use License. Bạn bắt buộc phải sở hữu giấy phép Enterprise hợp lệ để có quyền sử dụn",
+                  "Sự khác biệt cốt lõi nằm ở ranh giới vận hành sản xuất. Trong khi giấy phép Sustainable Use hỗ trợ đầy đủ cho việc sử dụng nội bộ, doanh nghiệp, giấy phép Enterprise lại là yêu cầu bắt buộc khi hệ thống bước vào giai đoạn sản xuất (production) với các tính năng chuyên biệt hoặc quy mô thương mại. Việc tự lưu trữ cho phép bạn sở hữu mã nguồn nhưng không có nghĩa là quyền sử dụng không bị giới hạn. Bạn cần đặc biệt thận trọng với các thành phần có "
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_2",
+                  "section_4"
+                ],
+                "containment": 0.06,
+                "lexical_containment": 0.51,
+                "passages": [
+                  "Việc kiểm soát các thành phần này không chỉ là vấn đề kỹ thuật mà còn là trách nhiệm tuân thủ bản quyền của người vận hành. Trước khi đưa bất kỳ quy trình tự động hóa AI nào vào vận hành thực tế, bạn cần chủ động rà soát thư mục dữ liệu và cấu trúc hệ thống của mình. Nếu bạn phát hiện các tệp hoặc module mang dấu hiệu \".ee.\" mà chưa có giấy phép tương ứng, đó là tín hiệu cho thấy bạn cần điều chỉnh phạm vi sử dụng hoặc loại bỏ các tính năng này k",
+                  "Để nghiệm thu dự án trước khi đưa vào vận hành thực tế, mình luôn ưu tiên việc rà soát cấu trúc thư mục dữ liệu thay vì chỉ tin tưởng vào các tính năng hiển thị trên giao diện. Vì các tệp tin Enterprise thường được đánh dấu bằng hậu tố .ee trong tên tệp hoặc thư mục, bạn có thể thực hiện một thao tác kiểm tra đơn giản ngay trong môi trường Docker đang chạy. Theo quy định từ tài liệu dự án, các thành phần này không nằm trong phạm vi cấp phép của S"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_3",
+                  "section_4"
+                ],
+                "containment": 0.03,
+                "lexical_containment": 0.49,
+                "passages": [
+                  "Ngược lại, giấy phép Enterprise dành cho các nhu cầu chuyên biệt hơn, đặc biệt khi bạn đưa hệ thống vào môi trường sản xuất quy mô lớn. Một điểm cần lưu ý là quyền sử dụng các thành phần doanh nghiệp được quy định rất cụ thể. Theo tài liệu chính thức, các tệp tin chứa ký tự .ee trong tên gọi hoặc đường dẫn thư mục không nằm trong phạm vi của giấy phép Sustainable Use License. Bạn bắt buộc phải sở hữu giấy phép Enterprise hợp lệ để có quyền sử dụn",
+                  "Để nghiệm thu dự án trước khi đưa vào vận hành thực tế, mình luôn ưu tiên việc rà soát cấu trúc thư mục dữ liệu thay vì chỉ tin tưởng vào các tính năng hiển thị trên giao diện. Vì các tệp tin Enterprise thường được đánh dấu bằng hậu tố .ee trong tên tệp hoặc thư mục, bạn có thể thực hiện một thao tác kiểm tra đơn giản ngay trong môi trường Docker đang chạy. Theo quy định từ tài liệu dự án, các thành phần này không nằm trong phạm vi cấp phép của S"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_2",
+                  "section_4"
+                ],
+                "containment": 0.02,
+                "lexical_containment": 0.53,
+                "passages": [
+                  "Một ranh giới kỹ thuật quan trọng mà người vận hành n8n cần nắm vững ngay từ giai đoạn triển khai là sự khác biệt giữa các thành phần mã nguồn mở cộng đồng và những module dành riêng cho phiên bản Enterprise. Trong cấu trúc tệp tin của dự án, nhà phát triển đã quy định rõ ràng rằng các tệp hoặc thư mục có chứa chuỗi \".ee.\" trong tên gọi không nằm trong phạm vi cấp phép của Sustainable Use License thông thường. Điều này đồng nghĩa với việc bạn khô",
+                  "Đối với môi trường phát triển và thử nghiệm, bạn có quyền sửa đổi và sao chép phần mềm mà không cần đăng ký bản quyền Enterprise. Tuy nhiên, ranh giới này kết thúc ngay khi hệ thống bước sang giai đoạn sản xuất. Một sai lầm phổ biến là triển khai các tệp tin có chứa thành phần Enterprise lên server chạy thực tế chỉ vì chúng dễ cài đặt hoặc có sẵn trong Docker image. Thay vì mặc định lấy toàn bộ, hãy xác định rõ mục đích sử dụng. Nếu hệ thống của "
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_2",
+                  "section_4"
+                ],
+                "containment": 0.0,
+                "lexical_containment": 0.5,
+                "passages": [
+                  "Việc kiểm soát các thành phần này không chỉ là vấn đề kỹ thuật mà còn là trách nhiệm tuân thủ bản quyền của người vận hành. Trước khi đưa bất kỳ quy trình tự động hóa AI nào vào vận hành thực tế, bạn cần chủ động rà soát thư mục dữ liệu và cấu trúc hệ thống của mình. Nếu bạn phát hiện các tệp hoặc module mang dấu hiệu \".ee.\" mà chưa có giấy phép tương ứng, đó là tín hiệu cho thấy bạn cần điều chỉnh phạm vi sử dụng hoặc loại bỏ các tính năng này k",
+                  "Đối với môi trường phát triển và thử nghiệm, bạn có quyền sửa đổi và sao chép phần mềm mà không cần đăng ký bản quyền Enterprise. Tuy nhiên, ranh giới này kết thúc ngay khi hệ thống bước sang giai đoạn sản xuất. Một sai lầm phổ biến là triển khai các tệp tin có chứa thành phần Enterprise lên server chạy thực tế chỉ vì chúng dễ cài đặt hoặc có sẵn trong Docker image. Thay vì mặc định lấy toàn bộ, hãy xác định rõ mục đích sử dụng. Nếu hệ thống của "
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_2",
+                  "section_4"
+                ],
+                "containment": 0.01,
+                "lexical_containment": 0.49,
+                "passages": [
+                  "Điều mình luôn nhấn mạnh khi làm việc với các hệ thống tự lưu trữ là đừng mặc định mọi thứ trong repository đều được cấp phép cho mọi mục đích thương mại. Sự minh bạch trong cách đặt tên tệp tin của n8n là cách dự án phân tách rõ ràng giữa các tính năng cộng đồng và tính năng doanh nghiệp bị khóa bản quyền. Việc thực hiện xác minh cấu trúc này định kỳ không chỉ là bước nghiệm thu cần thiết cho dự án AI, mà còn là phương thức bảo vệ hệ thống của b",
+                  "Đối với môi trường phát triển và thử nghiệm, bạn có quyền sửa đổi và sao chép phần mềm mà không cần đăng ký bản quyền Enterprise. Tuy nhiên, ranh giới này kết thúc ngay khi hệ thống bước sang giai đoạn sản xuất. Một sai lầm phổ biến là triển khai các tệp tin có chứa thành phần Enterprise lên server chạy thực tế chỉ vì chúng dễ cài đặt hoặc có sẵn trong Docker image. Thay vì mặc định lấy toàn bộ, hãy xác định rõ mục đích sử dụng. Nếu hệ thống của "
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_3",
+                  "section_4"
+                ],
+                "containment": 0.03,
+                "lexical_containment": 0.55,
+                "passages": [
+                  "Ngược lại, giấy phép Enterprise dành cho các nhu cầu chuyên biệt hơn, đặc biệt khi bạn đưa hệ thống vào môi trường sản xuất quy mô lớn. Một điểm cần lưu ý là quyền sử dụng các thành phần doanh nghiệp được quy định rất cụ thể. Theo tài liệu chính thức, các tệp tin chứa ký tự .ee trong tên gọi hoặc đường dẫn thư mục không nằm trong phạm vi của giấy phép Sustainable Use License. Bạn bắt buộc phải sở hữu giấy phép Enterprise hợp lệ để có quyền sử dụn",
+                  "Đối với môi trường phát triển và thử nghiệm, bạn có quyền sửa đổi và sao chép phần mềm mà không cần đăng ký bản quyền Enterprise. Tuy nhiên, ranh giới này kết thúc ngay khi hệ thống bước sang giai đoạn sản xuất. Một sai lầm phổ biến là triển khai các tệp tin có chứa thành phần Enterprise lên server chạy thực tế chỉ vì chúng dễ cài đặt hoặc có sẵn trong Docker image. Thay vì mặc định lấy toàn bộ, hãy xác định rõ mục đích sử dụng. Nếu hệ thống của "
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_4",
+                  "section_4"
+                ],
+                "containment": 0.0,
+                "lexical_containment": 0.49,
+                "passages": [
+                  "Để nghiệm thu dự án trước khi đưa vào vận hành thực tế, mình luôn ưu tiên việc rà soát cấu trúc thư mục dữ liệu thay vì chỉ tin tưởng vào các tính năng hiển thị trên giao diện. Vì các tệp tin Enterprise thường được đánh dấu bằng hậu tố .ee trong tên tệp hoặc thư mục, bạn có thể thực hiện một thao tác kiểm tra đơn giản ngay trong môi trường Docker đang chạy. Theo quy định từ tài liệu dự án, các thành phần này không nằm trong phạm vi cấp phép của S",
+                  "Đối với môi trường phát triển và thử nghiệm, bạn có quyền sửa đổi và sao chép phần mềm mà không cần đăng ký bản quyền Enterprise. Tuy nhiên, ranh giới này kết thúc ngay khi hệ thống bước sang giai đoạn sản xuất. Một sai lầm phổ biến là triển khai các tệp tin có chứa thành phần Enterprise lên server chạy thực tế chỉ vì chúng dễ cài đặt hoặc có sẵn trong Docker image. Thay vì mặc định lấy toàn bộ, hãy xác định rõ mục đích sử dụng. Nếu hệ thống của "
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              }
+            ],
+            "absolute_language_blocks": [
+              "section_1",
+              "section_2",
+              "section_3",
+              "section_4"
+            ],
+            "scope": "Advisory lexical cues only; reviewer must assess context, not penalize terms or impose a formula."
+          },
+          "planned_section_contributions": [
+            {
+              "index": 1,
+              "heading": "Thiết lập n8n qua Docker",
+              "reader_question": "Làm thế nào để bắt đầu một môi trường n8n cơ bản trên máy cục bộ?",
+              "contribution": "Hướng dẫn cụ thể lệnh chạy container Docker để độc giả có thể khởi tạo môi trường thực hành mà không cần phụ thuộc vào dịch vụ cloud bên thứ ba."
+            },
+            {
+              "index": 2,
+              "heading": "Phân biệt các thành phần Enterprise",
+              "reader_question": "Làm sao để biết mình có đang vô tình sử dụng tính năng doanh nghiệp không?",
+              "contribution": "Giải thích quy tắc nhận diện tệp dựa trên ký tự .ee trong tên gọi để người dùng kiểm soát phạm vi cài đặt."
+            },
+            {
+              "index": 3,
+              "heading": "Giấy phép và ranh giới sử dụng",
+              "reader_question": "Sự khác biệt giữa Sustainable Use License và Enterprise License là gì?",
+              "contribution": "Phân tích quyền lợi và hạn chế của từng loại giấy phép, tập trung vào mục đích sử dụng nội bộ so với triển khai sản xuất."
+            },
+            {
+              "index": 4,
+              "heading": "Checklist nghiệm thu cho dự án AI",
+              "reader_question": "Tôi cần kiểm tra gì trước khi đưa n8n vào quy trình thực tế?",
+              "contribution": "Đề xuất quy trình rà soát tệp tin và xác thực môi trường để tránh vi phạm bản quyền trước khi tích hợp sâu vào hệ thống."
+            }
+          ],
+          "current_scan_overlap": {
+            "documents_compared": 57,
+            "narrative_tokens": 1896,
+            "matched_words": 0,
+            "matched_ratio": 0.0,
+            "matches": [],
+            "blocking_blocks": [],
+            "errors": [],
+            "limitations": "Only documents collected this run; exact same-language overlap, not all paraphrases/translations or unseen websites."
+          },
+          "release_qa_contract": {
+            "criteria": {
+              "technical_accuracy": "Correct capabilities, complete command/flag combinations, supported versions and inputs, prerequisites and negative constraints.",
+              "reader_journey": "A reader can follow the promised scope from preparation to an observable result, with failure handling; distinguish documented examples from actual execution.",
+              "data_and_cost": "Scope claims about keys, privacy, retention, security, networking and costs to the correct mode and provider; no unsupported guarantees.",
+              "scope_and_title": "Title, SEO, user questions and trend claims match evidenced scope; no implied full PCB checks from netlist-only analysis or popularity from novelty.",
+              "editorial_contribution": "Concrete original reasoning, fair alternatives/tradeoffs, useful scenario or decision method, not a translation, rewritten README or stitched sources.",
+              "voice_and_density": "Natural Vietnamese blogger voice, distinct purpose per section; no invented experience, bureaucratic filler, generic praise or repeated ideas."
+            },
+            "block_ids": [
+              "metadata",
+              "intro",
+              "section_1",
+              "section_2",
+              "section_3",
+              "section_4",
+              "workflow_1",
+              "workflow_2",
+              "conclusion",
+              "limitations"
+            ],
+            "rule": "Every decision must be pass or revise, identify a real block and a specific reason. No quotation copying, no additional word threshold, no score compensation."
+          },
+          "risk_passages": [
+            {
+              "risk_id": "metadata:ca6f34d592d9",
+              "block_id": "metadata",
+              "passage": "Bài viết hướng dẫn cách triển khai n8n cơ bản bằng Docker và cung cấp checklist giúp người dùng phân biệt giữa phiên bản cộng đồng và các thành phần Enterprise để đảm bảo tuân thủ giấy phép trong quá trình vận hành. n8n docker automation ai self-hosted",
+              "kinds": [
+                "capability_or_cost"
+              ]
+            },
+            {
+              "risk_id": "section_2:9f43a985ad97",
+              "block_id": "section_2",
+              "passage": "Nếu bạn phát hiện các tệp hoặc module mang dấu hiệu \".ee.\" mà chưa có giấy phép tương ứng, đó là tín hiệu cho thấy bạn cần điều chỉnh phạm vi sử dụng hoặc loại bỏ các tính năng này khỏi cấu hình triển khai để đảm bảo tính hợp lệ.",
+              "kinds": [
+                "capability_or_cost"
+              ]
+            },
+            {
+              "risk_id": "section_3:983d062d93e8",
+              "block_id": "section_3",
+              "passage": "Giấy phép sử dụng bền vững (Sustainable Use License) cho phép bạn tự lưu trữ, sửa đổi và xây dựng các luồng công việc cho mục đích nội bộ hoặc cá nhân mà không mất phí.",
+              "kinds": [
+                "capability_or_cost"
+              ]
+            },
+            {
+              "risk_id": "section_4:9dacbc1772be",
+              "block_id": "section_4",
+              "passage": "Theo quy định từ tài liệu dự án, các thành phần này không nằm trong phạm vi cấp phép của Sustainable Use License, do đó việc rà soát là bước cần thiết để đảm bảo tính tuân thủ pháp lý ngay từ đầu.",
+              "kinds": [
+                "capability_or_cost"
+              ]
+            },
+            {
+              "risk_id": "section_4:dde3dee2e5a1",
+              "block_id": "section_4",
+              "passage": "Việc duy trì sự minh bạch trong cấu trúc tệp tin giúp đội ngũ kỹ thuật tránh được các rủi ro pháp lý không đáng có, đồng thời đảm bảo dự án tự động hóa của bạn hoạt động ổn định và tuân thủ đúng cam kết của nhà phát triển.",
+              "kinds": [
+                "capability_or_cost"
+              ]
+            },
+            {
+              "risk_id": "conclusion:b222b2625567",
+              "block_id": "conclusion",
+              "passage": "Hãy thực hiện kiểm tra cấu trúc dữ liệu của bạn để đảm bảo không vi phạm các điều khoản về tệp .ee trước khi triển khai thực tế.",
+              "kinds": [
+                "capability_or_cost"
+              ]
+            }
+          ],
+          "access_conflicts": [],
+          "related_posts": []
+        },
+        "writing_contract": {
+          "minimum_total_words": 1500,
+          "target_total_words": 2000,
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "target_sections": 7,
+          "target_words_per_section": 303,
+          "workflow_required": true,
+          "require_three_ai_prompts": false,
+          "minimum_ai_prompt_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8,
+          "depth_profile": "deep",
+          "depth_measurement": {
+            "contract": {
+              "minimum_narrative_words": 1500,
+              "target_narrative_words": 2000,
+              "minimum_sections": 4,
+              "minimum_developed_sections": 4,
+              "minimum_section_words": 140,
+              "minimum_paragraph_words": 35,
+              "minimum_developed_paragraphs": 2,
+              "target_words_per_section": 303,
+              "minimum_ai_prompt_words": 0,
+              "target_ai_prompt_words": null,
+              "prompt_fields": {},
+              "minimum_ai_steps": 0,
+              "workflow_required": true,
+              "minimum_workflow_steps": 1,
+              "minimum_workflow_context_words": 0,
+              "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+              "prompt_format_policy": "adaptive",
+              "preferred_sections": 6,
+              "maximum_sections": 8
+            },
+            "narrative_words": 1896,
+            "introduction_words": 111,
+            "conclusion_words": 114,
+            "sections": [
+              {
+                "index": 1,
+                "heading": "Thiết lập n8n qua Docker",
+                "words": 482,
+                "paragraph_words": [
+                  122,
+                  64,
+                  52,
+                  132,
+                  112
+                ],
+                "developed_paragraphs": 5,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 2,
+                "heading": "Phân biệt các thành phần Enterprise",
+                "words": 360,
+                "paragraph_words": [
+                  124,
+                  112,
+                  124
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 3,
+                "heading": "Giấy phép và ranh giới sử dụng",
+                "words": 404,
+                "paragraph_words": [
+                  122,
+                  133,
+                  149
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 4,
+                "heading": "Checklist nghiệm thu cho dự án AI",
+                "words": 425,
+                "paragraph_words": [
+                  121,
+                  152,
+                  152
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              }
+            ],
+            "developed_sections": 4,
+            "required_developed_sections": 4,
+            "thin_section_indices": [],
+            "very_thin_section_indices": [],
+            "workflow_steps": [
+              {
+                "index": 1,
+                "title": "Tạo volume lưu trữ dữ liệu",
+                "kind": "action",
+                "context_words": {
+                  "input": 4,
+                  "expected_output": 6,
+                  "validation": 10,
+                  "handoff": 5
+                },
+                "context_deficit": 0,
+                "prompt": null
+              },
+              {
+                "index": 2,
+                "title": "Triển khai n8n container qua Docker",
+                "kind": "command",
+                "context_words": {
+                  "input": 13,
+                  "expected_output": 16,
+                  "validation": 23,
+                  "handoff": 16
+                },
+                "context_deficit": 0,
+                "prompt": null
+              }
+            ],
+            "deficit": 0,
+            "errors": []
+          },
+          "actual_total_words": 2060,
+          "actual_narrative_words": 1896,
+          "missing_total_words": 0,
+          "missing_narrative_words": 0,
+          "section_words": [
+            482,
+            360,
+            404,
+            425
+          ],
+          "workflow_steps": [
+            {
+              "index": 1,
+              "kind": "action",
+              "words": 15,
+              "context_words": 25,
+              "validation_words": 10
+            },
+            {
+              "index": 2,
+              "kind": "command",
+              "words": 19,
+              "context_words": 68,
+              "validation_words": 23
+            }
+          ]
+        },
+        "editorial_version": "3.2.5",
+        "score_floors": {
+          "accuracy": 18,
+          "sources": 12,
+          "depth": 12,
+          "utility": 12,
+          "originality": 8,
+          "seo": 8,
+          "vietnamese": 8,
+          "formatting": 4
+        },
+        "gate_passed": false
+      }
+    ],
+    "score_change": null,
+    "resumed_revision": false,
+    "required_threshold": 90,
+    "research_dossier": {
+      "source_count": 4,
+      "independent_publishers": [
+        "github:n8n-io"
+      ],
+      "official_count": 1,
+      "observed_signals": [
+        {
+          "source_id": "3516acb941ae08e8",
+          "type": "github_repository_stars",
+          "count": 216040,
+          "observed_at": "2026-12-30T13:50:50.057005+00:00",
+          "signal_url": "https://github.com/n8n-io/n8n",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-30T13:49:01+00:00",
+            "comments": 0,
+            "star_change": 23,
+            "observation_hours": 4.94
+          }
+        }
+      ]
+    },
+    "editorial_plan": {
+      "thesis": "Việc triển khai n8n cho quy trình tự động hóa AI đòi hỏi người vận hành hiểu rõ sự khác biệt giữa phiên bản cộng đồng và các thành phần Enterprise, nhằm đảm bảo tuân thủ giấy phép ngay từ bước thiết lập môi trường.",
+      "reader_decision": "Người đọc cần quyết định giữa việc sử dụng phiên bản mã nguồn mở cho mục đích nội bộ/cá nhân hoặc mua giấy phép Enterprise nếu cần các tính năng chuyên biệt hoặc triển khai sản xuất quy mô lớn.",
+      "counterargument": "Một số người lập luận rằng việc tự lưu trữ n8n qua Docker là cách tiết kiệm nhất, tuy nhiên sự tiết kiệm này có thể đi kèm rủi ro nếu vô tình sử dụng các module bị khóa bản quyền mà không có giấy phép hợp lệ.",
+      "tradeoff": "Sự linh hoạt trong việc kết nối nhiều nhà cung cấp mô hình AI (OpenAI, Anthropic, v.v.) được đánh đổi bằng trách nhiệm của người dùng trong việc quản lý cấu hình và tuân thủ các điều khoản bản quyền đặc thù của dự án n8n.",
+      "original_contribution": "Thiết kế checklist 'Nghiệm thu bản quyền n8n': xác định các tệp .ee trong cấu trúc thư mục, kiểm tra môi trường triển khai (prod/dev) trước khi tích hợp vào hệ thống AI để tránh vi phạm giấy phép không đáng có.",
+      "verification_method": "Xác minh bằng cách chạy lệnh docker run, truy cập cổng 5678 để kiểm tra các nút (nodes) có sẵn và kiểm tra định kỳ thư mục dữ liệu để đảm bảo không tồn tại các thành phần thuộc Enterprise nếu chưa có license tương ứng.",
+      "finding_assessments": [
+        {
+          "finding_index": 0,
+          "verdict": "supported",
+          "safe_statement": "n8n cung cấp khả năng tích hợp linh hoạt với nhiều nhà cung cấp mô hình AI như OpenAI, Anthropic, Google hoặc các mô hình mã nguồn mở mà không cần thay đổi kiến trúc hệ thống.",
+          "boundary": "",
+          "rationale": "Tài liệu chính thức xác nhận khả năng kết nối và tính linh hoạt của nền tảng với các nhà cung cấp AI khác nhau."
+        },
+        {
+          "finding_index": 1,
+          "verdict": "supported",
+          "safe_statement": "Các tệp tin có chứa .ee trong tên tệp hoặc thư mục không thuộc phạm vi cấp phép của Sustainable Use License và yêu cầu giấy phép Enterprise hợp lệ để sử dụng.",
+          "boundary": "",
+          "rationale": "Quy định bản quyền được nêu rõ trong LICENSE.md của dự án."
+        },
+        {
+          "finding_index": 2,
+          "verdict": "supported",
+          "safe_statement": "Người dùng có thể triển khai n8n bằng Docker thông qua lệnh run tiêu chuẩn và truy cập giao diện tại cổng 5678.",
+          "boundary": "",
+          "rationale": "Hướng dẫn triển khai cơ bản bằng Docker được cung cấp trực tiếp trong tài liệu GitHub chính thức."
+        }
+      ],
+      "excluded_claims": [
+        "Không khẳng định n8n miễn phí cho mọi mục đích thương mại.",
+        "Không đưa ra cam kết về hiệu suất hoặc tính bảo mật tuyệt đối khi tự lưu trữ.",
+        "Không liệt kê chi tiết mọi giới hạn tính năng của phiên bản Enterprise.",
+        "Không xác nhận khả năng chịu tải thực tế khi tự lưu trữ vì thiếu benchmark độc lập."
+      ],
+      "scope_revisions": [
+        {
+          "field": "reader_outcome",
+          "text": "Độc giả hiểu rõ ranh giới giữa phiên bản cộng đồng và các thành phần Enterprise để đưa ra lựa chọn triển khai phù hợp với quy mô thực tế."
+        },
+        {
+          "field": "practical_scenario",
+          "text": "Thiết lập n8n bằng Docker trong môi trường phát triển để kiểm tra khả năng tích hợp AI, lưu ý kiểm soát các thành phần Enterprise trong cấu trúc dữ liệu."
+        }
+      ]
+    }
+  },
+  "errors": [
+    "Risk evidence misclassified as editorial: metadata:ca6f34d592d9",
+    "Quality score below threshold"
+  ],
+  "warnings": [
+    "SEO title outside editorial target 50–65 characters",
+    "Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition"
+  ],
+  "word_count": 2060,
+  "human_reviewed": false,
+  "editorial_version": "3.2.5",
+  "reader_brief": {
+    "audience": "Lập trình viên và người vận hành hệ thống muốn tự động hóa quy trình làm việc bằng AI.",
+    "reader_outcome": "Độc giả hiểu rõ ranh giới giữa phiên bản cộng đồng và các thành phần Enterprise để đưa ra lựa chọn triển khai phù hợp với quy mô thực tế.",
+    "must_answer": [
+      "Làm sao để triển khai n8n tại chỗ một cách an toàn?",
+      "Phân biệt quyền sử dụng giữa giấy phép Sustainable Use và Enterprise như thế nào?"
+    ],
+    "practical_scenario": "Thiết lập n8n bằng Docker trong môi trường phát triển để kiểm tra khả năng tích hợp AI, lưu ý kiểm soát các thành phần Enterprise trong cấu trúc dữ liệu.",
+    "verification_plan": "Kiểm tra bằng cách chạy lệnh Docker, truy cập giao diện tại cổng 5678 và xác minh các nodes có sẵn trong trình chỉnh sửa trực quan."
+  }
+}

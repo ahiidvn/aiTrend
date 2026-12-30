@@ -1,0 +1,844 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_result",
+  "topic": {
+    "product": "juliusbrussee/caveman",
+    "event": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "feature": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub prompt engineering projects"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "7c54fa4f1ed3ec23",
+      "6dea08ebda2edf28",
+      "8ef2df7e976ab07c"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 12,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.5",
+  "sources": [
+    {
+      "id": "7c54fa4f1ed3ec23",
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "title": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+      "source": "GitHub prompt engineering projects",
+      "source_id": "github_prompts",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2026-04-04T10:03:00+00:00",
+      "updated": "2026-12-30T13:37:39+00:00",
+      "accessed": "2026-12-30T13:50:55.493950+00:00",
+      "author": "",
+      "signal": 129556,
+      "publisher": "github:juliusbrussee",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/JuliusBrussee/caveman",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2026-12-29T21:35:16+00:00",
+        "comments": 0,
+        "star_change": 33,
+        "observation_hours": 4.94
+      },
+      "technical_links": [
+        "https://github.com/JuliusBrussee/caveman/blob/main/INSTALL.md",
+        "https://github.com/JuliusBrussee/caveman/blob/main/SECURITY.md",
+        "https://github.com/JuliusBrussee/caveman/blob/main/evals/README.md",
+        "https://github.com/JuliusBrussee/caveman/blob/main/benchmarks/trim2-bench/README.md",
+        "https://github.com/JuliusBrussee/caveman/blob/main/skills/caveman-compress/README.md",
+        "https://github.com/JuliusBrussee/caveman/blob/main/packages/middleware/typescript/README.md",
+        "https://github.com/JuliusBrussee/caveman/blob/main/packages/middleware/python/README.md",
+        "https://github.com/JuliusBrussee/caveman/blob/main/docs/README.md",
+        "https://github.com/JuliusBrussee/caveman/blob/main/docs/blog/caveman-5.md",
+        "https://github.com/JuliusBrussee/caveman/blob/main/docs/HONEST-NUMBERS.md",
+        "https://github.com/JuliusBrussee/caveman/blob/main/benchmarks/trim2-bench/results/claude-REPORT.md",
+        "https://github.com/JuliusBrussee/caveman/blob/main/benchmarks/trim2-bench/results/offline-REPORT.md"
+      ]
+    },
+    {
+      "id": "6dea08ebda2edf28",
+      "url": "https://github.com/JuliusBrussee/caveman/blob/main/INSTALL.md",
+      "title": "caveman/INSTALL.md at main · JuliusBrussee/caveman",
+      "source": "GitHub prompt engineering projects",
+      "source_id": "github_prompts",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-30T14:10:52.817521+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:juliusbrussee",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true,
+        "supplemental_official_doc": false,
+        "document_role": "project_documentation"
+      }
+    },
+    {
+      "id": "8ef2df7e976ab07c",
+      "url": "https://github.com/JuliusBrussee/caveman/blob/main/SECURITY.md",
+      "title": "caveman/SECURITY.md at main · JuliusBrussee/caveman",
+      "source": "GitHub prompt engineering projects",
+      "source_id": "github_prompts",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-30T14:10:53.839582+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:juliusbrussee",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true,
+        "supplemental_official_doc": false,
+        "document_role": "project_documentation"
+      }
+    }
+  ],
+  "validation_errors": [
+    "UNIT_COVERAGE metadata: Missing, duplicate or unknown manuscript unit decisions.",
+    "CLAIM_SOURCE_ANCHOR intro: Supporting evidence is missing or not a contiguous source span.",
+    "UNMAPPED_CAPABILITY_SENTENCE section_4: Explicit material assertion has no matching claim excerpt.",
+    "CLAIM_SOURCE_ANCHOR section_4: Supporting evidence is missing or not a contiguous source span.",
+    "UNMAPPED_CAPABILITY_SENTENCE section_4: Explicit material assertion has no matching claim excerpt.",
+    "UNIT_REVISION section_5: The manuscript describes the plaintext storage behavior without mentioning the distinction for bin-v2.0.0 and newer runtimes.",
+    "UNMAPPED_CAPABILITY_SENTENCE section_5: Explicit material assertion has no matching claim excerpt.",
+    "CLAIM_SOURCE_ANCHOR section_6: Supporting evidence is missing or not a contiguous source span.",
+    "CLAIM_ARTICLE_ANCHOR workflow_1: Claim excerpt does not occur in the reviewed unit.",
+    "CLAIM_ARTICLE_ANCHOR workflow_2: Claim excerpt does not occur in the reviewed unit.",
+    "UNMAPPED_CAPABILITY_SENTENCE conclusion: Explicit material assertion has no matching claim excerpt.",
+    "UNMAPPED_CAPABILITY_SENTENCE limitations: Explicit material assertion has no matching claim excerpt.",
+    "GATE_FEATURE_SCOPE section_3: The article attributes the cost savings to general prompt caching mechanics while omitting that these specific benefits are dependent on the usage of Anthropic's caching features, not a universal product capability of Caveman. Additionally, it fails to specify that some features (e.g., Caveman Cloud) have different data privacy implications and network requirements.",
+    "GATE_SOURCE_ANCHOR section_3: Gate feature_scope lacks grounded documentation.",
+    "GATE_ARTICLE_ANCHOR section_5: Gate privacy lacks a traceable manuscript passage and rationale.",
+    "GATE_PRIVACY section_5: The article describes the storage of plaintext data in ccr.db as a general current behavior, but official documentation notes that this applies specifically to versions before bin-v2.0.0. Newer versions use a middleware store where session deletion handles data removal.",
+    "GATE_ARTICLE_ANCHOR section_2: Gate source_coverage lacks a traceable manuscript passage and rationale.",
+    "GATE_ARTICLE_ANCHOR workflow_1: Gate reader_intent lacks a traceable manuscript passage and rationale.",
+    "GATE_READER_INTENT workflow_1: While the requirement is accurate, the workflow lacks a fallback path for users who cannot or do not wish to upgrade their system-wide Node.js (e.g., using nvm or bun as mentioned in installer documentation).",
+    "GATE_SOURCE_ANCHOR section_3: Gate information_gain lacks grounded documentation.",
+    "GATE_SOURCE_ANCHOR metadata: Gate editorial_quality lacks grounded documentation.",
+    "GATE_ARTICLE_ANCHOR section_4: Gate practical_validation lacks a traceable manuscript passage and rationale.",
+    "GATE_PRACTICAL_VALIDATION section_4: The article recommends an npx command, but the official installation guide emphasizes a shell script installation as the primary method to ensure pinned releases and proper wiring of hooks.",
+    "GATE_SOURCE_ANCHOR metadata: Gate topic_and_seo lacks grounded documentation.",
+    "FEATURE_SCOPE_SOURCE section_3: Feature Warm Cache has no exact supporting documentation.",
+    "FEATURE_SCOPE_ANCHOR section_2: Feature trim-2 has no exact manuscript passage or adequate rationale.",
+    "SEO_PROFILE_COVERAGE metadata: Exactly one independently reviewed SEO profile is required."
+  ],
+  "data": {
+    "policy": "strict-release-3.2.5",
+    "article_digest": "cc80405637400420bc8f1e34fb7e0777caea00dc52780c352cc3df4b5d976b83",
+    "topic_digest": "2107e3e05a8d4d0093168c9603e115279b6b8928cfc39a3c7ef2d1a4118cc74a",
+    "brief_digest": "f1c68b932ca3548425315600df2f1adc2674a878546d1d83acfc8d99e589498a",
+    "evidence_digest": "6ad41be5e637bdb0b4967db12a30768897c04e3c0055fbf52b8945528f4ed3ba",
+    "verified_at": "2026-12-30T14:21:25.775564+00:00",
+    "passed": false,
+    "issues": [
+      {
+        "code": "UNIT_COVERAGE",
+        "block_id": "metadata",
+        "reason": "Missing, duplicate or unknown manuscript unit decisions.",
+        "correction": ""
+      },
+      {
+        "code": "CLAIM_SOURCE_ANCHOR",
+        "block_id": "intro",
+        "reason": "Supporting evidence is missing or not a contiguous source span.",
+        "correction": ""
+      },
+      {
+        "code": "UNMAPPED_CAPABILITY_SENTENCE",
+        "block_id": "section_4",
+        "reason": "Explicit material assertion has no matching claim excerpt.",
+        "correction": "Việc cài đặt Caveman đòi hỏi sự chuẩn bị kỹ lưỡng về môi trường để đảm bảo các hook tự động hoạt động chính xác."
+      },
+      {
+        "code": "CLAIM_SOURCE_ANCHOR",
+        "block_id": "section_4",
+        "reason": "Supporting evidence is missing or not a contiguous source span.",
+        "correction": ""
+      },
+      {
+        "code": "UNMAPPED_CAPABILITY_SENTENCE",
+        "block_id": "section_4",
+        "reason": "Explicit material assertion has no matching claim excerpt.",
+        "correction": "Cách tiếp cận này giúp bạn kiểm soát hoàn toàn việc Caveman được tích hợp vào workflow hiện có thay vì để nó tự động thiết lập mọi thứ mà không qua kiểm duyệt."
+      },
+      {
+        "code": "UNIT_REVISION",
+        "block_id": "section_5",
+        "reason": "The manuscript describes the plaintext storage behavior without mentioning the distinction for bin-v2.0.0 and newer runtimes.",
+        "correction": "Specify that the behavior regarding ccr.db is associated with versions prior to bin-v2.0.0."
+      },
+      {
+        "code": "UNMAPPED_CAPABILITY_SENTENCE",
+        "block_id": "section_5",
+        "reason": "Explicit material assertion has no matching claim excerpt.",
+        "correction": "Một điểm cần lưu ý đặc biệt là hệ thống không tự động xóa các dữ liệu này khi phiên làm việc kết thúc hoặc hết hạn; tệp `ccr.db` sẽ tiếp tục tồn tại trừ khi người dùng chủ động thực hiện thao tác xóa."
+      },
+      {
+        "code": "CLAIM_SOURCE_ANCHOR",
+        "block_id": "section_6",
+        "reason": "Supporting evidence is missing or not a contiguous source span.",
+        "correction": ""
+      },
+      {
+        "code": "CLAIM_ARTICLE_ANCHOR",
+        "block_id": "workflow_1",
+        "reason": "Claim excerpt does not occur in the reviewed unit.",
+        "correction": ""
+      },
+      {
+        "code": "CLAIM_ARTICLE_ANCHOR",
+        "block_id": "workflow_2",
+        "reason": "Claim excerpt does not occur in the reviewed unit.",
+        "correction": ""
+      },
+      {
+        "code": "UNMAPPED_CAPABILITY_SENTENCE",
+        "block_id": "conclusion",
+        "reason": "Explicit material assertion has no matching claim excerpt.",
+        "correction": "Thay vì phó mặc hoàn toàn cho các tuyên bố tiết kiệm tự động, việc chủ động kiểm tra các chỉ số trên bảng điều khiển của nhà cung cấp dịch vụ vẫn là phương pháp đáng tin cậy nhất để nghiệm thu giá trị thực tế."
+      },
+      {
+        "code": "UNMAPPED_CAPABILITY_SENTENCE",
+        "block_id": "limitations",
+        "reason": "Explicit material assertion has no matching claim excerpt.",
+        "correction": "Công cụ yêu cầu môi trường Node.js phiên bản 22.13 trở lên để chạy các tính năng CLI và cấu hình tự động."
+      },
+      {
+        "code": "GATE_FEATURE_SCOPE",
+        "block_id": "section_3",
+        "reason": "The article attributes the cost savings to general prompt caching mechanics while omitting that these specific benefits are dependent on the usage of Anthropic's caching features, not a universal product capability of Caveman. Additionally, it fails to specify that some features (e.g., Caveman Cloud) have different data privacy implications and network requirements.",
+        "correction": "Clarify that the 0.1x read price benefit is specific to Anthropic's prompt cache integration and Caveman's management of that cache, not a standalone feature of the tool itself. Explicitly state the dependency on Anthropic's infrastructure."
+      },
+      {
+        "code": "GATE_SOURCE_ANCHOR",
+        "block_id": "section_3",
+        "reason": "Gate feature_scope lacks grounded documentation.",
+        "correction": ""
+      },
+      {
+        "code": "GATE_ARTICLE_ANCHOR",
+        "block_id": "section_5",
+        "reason": "Gate privacy lacks a traceable manuscript passage and rationale.",
+        "correction": ""
+      },
+      {
+        "code": "GATE_PRIVACY",
+        "block_id": "section_5",
+        "reason": "The article describes the storage of plaintext data in ccr.db as a general current behavior, but official documentation notes that this applies specifically to versions before bin-v2.0.0. Newer versions use a middleware store where session deletion handles data removal.",
+        "correction": "Update the description of data retention to distinguish between legacy versions using ccr.db and newer versions using middleware stores with automated deletion capabilities."
+      },
+      {
+        "code": "GATE_ARTICLE_ANCHOR",
+        "block_id": "section_2",
+        "reason": "Gate source_coverage lacks a traceable manuscript passage and rationale.",
+        "correction": ""
+      },
+      {
+        "code": "GATE_ARTICLE_ANCHOR",
+        "block_id": "workflow_1",
+        "reason": "Gate reader_intent lacks a traceable manuscript passage and rationale.",
+        "correction": ""
+      },
+      {
+        "code": "GATE_READER_INTENT",
+        "block_id": "workflow_1",
+        "reason": "While the requirement is accurate, the workflow lacks a fallback path for users who cannot or do not wish to upgrade their system-wide Node.js (e.g., using nvm or bun as mentioned in installer documentation).",
+        "correction": "Add a suggestion for using version managers (like nvm) or alternative installers (Bun) for users who cannot upgrade their system Node.js version."
+      },
+      {
+        "code": "GATE_SOURCE_ANCHOR",
+        "block_id": "section_3",
+        "reason": "Gate information_gain lacks grounded documentation.",
+        "correction": ""
+      },
+      {
+        "code": "GATE_SOURCE_ANCHOR",
+        "block_id": "metadata",
+        "reason": "Gate editorial_quality lacks grounded documentation.",
+        "correction": ""
+      },
+      {
+        "code": "GATE_ARTICLE_ANCHOR",
+        "block_id": "section_4",
+        "reason": "Gate practical_validation lacks a traceable manuscript passage and rationale.",
+        "correction": ""
+      },
+      {
+        "code": "GATE_PRACTICAL_VALIDATION",
+        "block_id": "section_4",
+        "reason": "The article recommends an npx command, but the official installation guide emphasizes a shell script installation as the primary method to ensure pinned releases and proper wiring of hooks.",
+        "correction": "Update the installation recommendation to align with the repository's primary installation script (curl/bash) for better reliability and dependency management."
+      },
+      {
+        "code": "GATE_SOURCE_ANCHOR",
+        "block_id": "metadata",
+        "reason": "Gate topic_and_seo lacks grounded documentation.",
+        "correction": ""
+      },
+      {
+        "code": "FEATURE_SCOPE_SOURCE",
+        "block_id": "section_3",
+        "reason": "Feature Warm Cache has no exact supporting documentation.",
+        "correction": ""
+      },
+      {
+        "code": "FEATURE_SCOPE_ANCHOR",
+        "block_id": "section_2",
+        "reason": "Feature trim-2 has no exact manuscript passage or adequate rationale.",
+        "correction": ""
+      },
+      {
+        "code": "SEO_PROFILE_COVERAGE",
+        "block_id": "metadata",
+        "reason": "Exactly one independently reviewed SEO profile is required.",
+        "correction": ""
+      }
+    ],
+    "batches": [
+      {
+        "units": [
+          {
+            "unit_id": "intro:1",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Công cụ Caveman ra đời như một lớp trung gian local nhằm giải quyết bài toán này bằng cách thu gọn dữ liệu trước khi gửi đến mô hình ngôn ngữ lớn (LLM).",
+                "kind": "capability",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "7c54fa4f1ed3ec23",
+                "source_excerpt": "Caveman make your AI agent say less and read less. ... trim-2 keeps only the lines your ask needs",
+                "reason": "Documented as a local proxy capability for reducing token count.",
+                "correction": "none"
+              }
+            ],
+            "reason": "The claim accurately describes the tool's core utility as a local middleware for token reduction.",
+            "correction": "none"
+          },
+          {
+            "unit_id": "section_2:1",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "công cụ này áp dụng bộ lọc để giữ lại đúng những dòng dữ liệu cần thiết cho câu hỏi hiện tại của lập trình viên.",
+                "kind": "capability",
+                "operation": "analyze",
+                "verdict": "supported",
+                "source_id": "7c54fa4f1ed3ec23",
+                "source_excerpt": "trim-2 A 3.6 MB local model inside caveman reads your ask and keeps only the lines of each tool result that answer it.",
+                "reason": "The trim-2 mechanism specifically filters tool results to relevant lines.",
+                "correction": "none"
+              }
+            ],
+            "reason": "The description matches the documented 'trim-2' filter logic.",
+            "correction": "none"
+          },
+          {
+            "unit_id": "section_3:2",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "mức phí đọc chỉ bằng 0,1 lần so với chi phí thông thường. Ngược lại, các kết quả công cụ mới được tạo ra sẽ phải chi trả mức phí cache-write là 1,25 lần.",
+                "kind": "capability",
+                "operation": "read",
+                "verdict": "supported",
+                "source_id": "7c54fa4f1ed3ec23",
+                "source_excerpt": "the system prompt and tools stay warm in Anthropic's prompt cache on both sides (0.1× read price), while fresh tool outputs pay 1.25× cache-write pricing.",
+                "reason": "The document explicitly states these cache pricing multipliers.",
+                "correction": "none"
+              }
+            ],
+            "reason": "Data cited matches the specific cache pricing documentation provided.",
+            "correction": "none"
+          }
+        ],
+        "gates": [],
+        "seo": {
+          "product_name": "Caveman",
+          "topic_kind": "practical_guide",
+          "semantic_keywords": [
+            "token optimization",
+            "coding agent cost",
+            "local proxy",
+            "prompt caching"
+          ],
+          "long_tail_keywords": [
+            "how to reduce LLM API costs for coding agents",
+            "Caveman tool token compression"
+          ],
+          "related_entities": [
+            "Anthropic Claude",
+            "GitHub prompt engineering projects"
+          ],
+          "rationale": "The manuscript provides a technical workflow for reducing API costs using Caveman's local token compression proxy."
+        },
+        "features": [
+          {
+            "name": "trim-2 compression",
+            "block_id": "section_2",
+            "article_excerpt": "áp dụng bộ lọc để giữ lại đúng những dòng dữ liệu cần thiết",
+            "source_id": "7c54fa4f1ed3ec23",
+            "source_excerpt": "trim-2 keeps only the lines your ask needs",
+            "vietnam": "supported",
+            "geography": "Global (Local machine installation)",
+            "language": "English CLI/Documentation",
+            "account": "None required for local processing",
+            "rollout": "General Availability",
+            "prerequisites": "Node.js 22.13+",
+            "data_access": "Local storage only",
+            "alternative": "None specified",
+            "verdict": "pass",
+            "reason": "Documented core feature with clear technical prerequisites."
+          },
+          {
+            "name": "Warm Cache",
+            "block_id": "section_3",
+            "article_excerpt": "công cụ này duy trì trạng thái prompt cache của Anthropic bằng các yêu cầu kiểm tra (ping) định kỳ",
+            "source_id": "7c54fa4f1ed3ec23",
+            "source_excerpt": "keeps Anthropic's prompt cache warm while the agent pauses",
+            "vietnam": "supported",
+            "geography": "Global (Local machine installation)",
+            "language": "English",
+            "account": "Anthropic API credentials",
+            "rollout": "General Availability",
+            "prerequisites": "Configured agent environment",
+            "data_access": "Memory buffer (no persisted session IDs)",
+            "alternative": "Manual intervention",
+            "verdict": "pass",
+            "reason": "Feature documented as keeping Anthropic prompt caches warm."
+          }
+        ]
+      },
+      {
+        "units": [
+          {
+            "unit_id": "section_4:1",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Công cụ yêu cầu Node.js phiên bản 22.13 trở lên để chạy CLI nén và điều hướng.",
+                "kind": "availability",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "7c54fa4f1ed3ec23",
+                "source_excerpt": "Needs Node.js 22.13+.",
+                "reason": "The requirement for Node.js 22.13+ is explicitly stated in the primary documentation.",
+                "correction": "None required."
+              },
+              {
+                "article_excerpt": "Trước khi cài đặt, mình thường dùng lệnh `npx @caveman-ai/cli@latest` để CLI tự động phát hiện các agent hiện có trên máy",
+                "kind": "capability",
+                "operation": "plan",
+                "verdict": "supported",
+                "source_id": "7c54fa4f1ed3ec23",
+                "source_excerpt": "npx @caveman-ai/cli@latest ... Caveman find your agents and your logins, show what it change.",
+                "reason": "The CLI command and its ability to detect agents are documented.",
+                "correction": "None required."
+              }
+            ],
+            "reason": "The installation prerequisites and command usage are accurate based on project documentation.",
+            "correction": "None required."
+          },
+          {
+            "unit_id": "section_4:2",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "luôn ưu tiên sử dụng cờ `--dry-run` để tránh xung đột",
+                "kind": "capability",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "6dea08ebda2edf28",
+                "source_excerpt": "Want to preview before installing? Use --dry-run",
+                "reason": "The --dry-run flag is documented as a way to preview changes.",
+                "correction": "None required."
+              },
+              {
+                "article_excerpt": "Với các máy không có Node.js cài sẵn, trình cài đặt có hỗ trợ thử nghiệm qua Bun",
+                "kind": "capability",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "6dea08ebda2edf28",
+                "source_excerpt": "The installer source supports Bun when Node.js is absent.",
+                "reason": "Official documentation mentions experimental support for Bun.",
+                "correction": "None required."
+              }
+            ],
+            "reason": "The claims about --dry-run and Bun support are consistent with the installer docs.",
+            "correction": "None required."
+          },
+          {
+            "unit_id": "section_4:3",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "kiểm tra danh sách các agent được công cụ nhận diện thông qua bảng điều khiển hoặc lệnh `npx -y github:JuliusBrussee/caveman -- --list`",
+                "kind": "capability",
+                "operation": "read",
+                "verdict": "supported",
+                "source_id": "6dea08ebda2edf28",
+                "source_excerpt": "npx -y github:JuliusBrussee/caveman -- --list",
+                "reason": "The list command is officially supported for agent detection.",
+                "correction": "None required."
+              }
+            ],
+            "reason": "The command for agent verification is accurate.",
+            "correction": "None required."
+          },
+          {
+            "unit_id": "section_5:1",
+            "verdict": "revise",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "mọi dữ liệu gốc từ các phiên làm việc được ghi vào tệp `~/.caveman/ccr.db` dưới dạng văn bản thuần (plaintext)",
+                "kind": "privacy",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "8ef2df7e976ab07c",
+                "source_excerpt": "Lifecycle before runtime bin-v2.0.0 : originals go into the shared recovery store ( ~/.caveman/ccr.db ) in plaintext",
+                "reason": "The claim is supported, but it describes the lifecycle only for versions before bin-v2.0.0. Newer runtimes use a middleware store.",
+                "correction": "Clarify that the plaintext storage in ccr.db applies specifically to versions before bin-v2.0.0."
+              }
+            ],
+            "reason": "The manuscript describes the plaintext storage behavior without mentioning the distinction for bin-v2.0.0 and newer runtimes.",
+            "correction": "Specify that the behavior regarding ccr.db is associated with versions prior to bin-v2.0.0."
+          },
+          {
+            "unit_id": "section_5:2",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "việc quản lý tệp tin trên máy tính vẫn là trách nhiệm của lập trình viên.",
+                "kind": "privacy",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "8ef2df7e976ab07c",
+                "source_excerpt": "Delete the recovery store yourself when you need the originals gone.",
+                "reason": "Documentation emphasizes user responsibility for data cleanup.",
+                "correction": "None required."
+              }
+            ],
+            "reason": "The claim accurately reflects the user's responsibility for manual data management.",
+            "correction": "None required."
+          },
+          {
+            "unit_id": "section_6:1",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "không nên chỉ dựa vào các thông báo giảm token từ chính công cụ này. Thay vào đó, hãy thực hiện kiểm chứng trực tiếp bằng cách so sánh lượng token tiêu thụ trên bảng điều khiển của nhà cung cấp API",
+                "kind": "other",
+                "operation": "analyze",
+                "verdict": "supported",
+                "source_id": "7c54fa4f1ed3ec23",
+                "source_excerpt": "Measured build, benchmark settings on, not the shipped app... How we measured",
+                "reason": "The documentation suggests that benchmarking methodology is the primary way to verify performance.",
+                "correction": "None required."
+              }
+            ],
+            "reason": "The editorial advice to verify usage through API dashboards is sound.",
+            "correction": "None required."
+          },
+          {
+            "unit_id": "section_6:2",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Caveman có thể không mang lại lợi ích về chi phí do cơ chế nén sẽ giữ nguyên toàn bộ dữ liệu để bảo đảm tính chính xác",
+                "kind": "capability",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "7c54fa4f1ed3ec23",
+                "source_excerpt": "Fail-closed control: full-file review (1) 1/1 43,993 → 43,998 $0.0205 → $0.0210 -2.5%",
+                "reason": "Evidence shows that full-file review does not yield cost savings.",
+                "correction": "None required."
+              }
+            ],
+            "reason": "The limitation regarding full-file review is supported by provided benchmark evidence.",
+            "correction": "None required."
+          },
+          {
+            "unit_id": "workflow_1:1",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "node -v ... v22.13.0 hoặc phiên bản cao hơn.",
+                "kind": "availability",
+                "operation": "read",
+                "verdict": "supported",
+                "source_id": "7c54fa4f1ed3ec23",
+                "source_excerpt": "Needs Node.js 22.13+.",
+                "reason": "The version requirement matches official docs.",
+                "correction": "None required."
+              }
+            ],
+            "reason": "The version check steps are accurate.",
+            "correction": "None required."
+          }
+        ],
+        "gates": [],
+        "seo": null,
+        "features": []
+      },
+      {
+        "units": [
+          {
+            "unit_id": "workflow_2:1",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Cài đặt Caveman qua npx để cấu hình tự động trên hệ thống. npx @caveman-ai/cli@latest",
+                "kind": "capability",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "7c54fa4f1ed3ec23",
+                "source_excerpt": "npx @caveman-ai/cli@latest",
+                "reason": "Lệnh cài đặt CLI được hỗ trợ trực tiếp từ kho lưu trữ dự án.",
+                "correction": "none"
+              },
+              {
+                "article_excerpt": "yêu cầu Node.js 22.13+",
+                "kind": "capability",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "7c54fa4f1ed3ec23",
+                "source_excerpt": "Needs Node.js 22.13+.",
+                "reason": "Yêu cầu kỹ thuật Node.js phiên bản 22.13 trở lên được nêu rõ trong tài liệu.",
+                "correction": "none"
+              }
+            ],
+            "reason": "Thông tin về quy trình cài đặt và yêu cầu hệ thống Node.js được trích dẫn chính xác từ tài liệu của dự án.",
+            "correction": "none"
+          },
+          {
+            "unit_id": "conclusion:1",
+            "verdict": "pass",
+            "classification": "mixed",
+            "claims": [
+              {
+                "article_excerpt": "cắt giảm chi phí API và hạn chế tình trạng dư thừa token",
+                "kind": "capability",
+                "operation": "analyze",
+                "verdict": "supported",
+                "source_id": "7c54fa4f1ed3ec23",
+                "source_excerpt": "42.9% cheaper whole Claude Code sessions 32 coding & ops tasks",
+                "reason": "Dữ liệu cho thấy giảm chi phí và token khi sử dụng các kỹ thuật nén của Caveman.",
+                "correction": "none"
+              }
+            ],
+            "reason": "Kết luận phản ánh đúng mục tiêu của công cụ trong việc tối ưu hóa token và chi phí, đồng thời khuyến nghị người dùng quản lý dữ liệu cá nhân là hợp lý.",
+            "correction": "none"
+          },
+          {
+            "unit_id": "limitations:1",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Dữ liệu gốc của các phiên làm việc được lưu trữ dưới dạng văn bản thuần (plaintext) trong tệp ccr.db cục bộ",
+                "kind": "privacy",
+                "operation": "read",
+                "verdict": "supported",
+                "source_id": "8ef2df7e976ab07c",
+                "source_excerpt": "originals go into the shared recovery store ( ~/.caveman/ccr.db ) in plaintext",
+                "reason": "Tài liệu bảo mật xác nhận việc lưu trữ dữ liệu gốc dưới dạng plaintext trong tệp ccr.db.",
+                "correction": "none"
+              }
+            ],
+            "reason": "Mô tả về các hạn chế kỹ thuật, yêu cầu Node.js và chính sách lưu trữ dữ liệu của công cụ là chính xác theo tài liệu bảo mật và kỹ thuật được cung cấp.",
+            "correction": "none"
+          }
+        ],
+        "gates": [],
+        "seo": null,
+        "features": []
+      },
+      {
+        "units": [],
+        "gates": [
+          {
+            "gate_id": "feature_scope",
+            "verdict": "revise",
+            "block_id": "section_3",
+            "article_excerpt": "Cụ thể, khi các thành phần này nằm trong prompt cache của Anthropic, mức phí đọc chỉ bằng 0,1 lần so với chi phí thông thường.",
+            "source_id": "7c54fa4f1ed3ec23",
+            "source_excerpt": "Why cost drops 42.9% when total input tokens drop 16.3% ... the system prompt and tools stay warm in Anthropic's prompt cache on both sides (0.1× read price), while fresh tool outputs pay 1.25× cache-write pricing.",
+            "reason": "The article attributes the cost savings to general prompt caching mechanics while omitting that these specific benefits are dependent on the usage of Anthropic's caching features, not a universal product capability of Caveman. Additionally, it fails to specify that some features (e.g., Caveman Cloud) have different data privacy implications and network requirements.",
+            "correction": "Clarify that the 0.1x read price benefit is specific to Anthropic's prompt cache integration and Caveman's management of that cache, not a standalone feature of the tool itself. Explicitly state the dependency on Anthropic's infrastructure."
+          },
+          {
+            "gate_id": "privacy",
+            "verdict": "revise",
+            "block_id": "section_5",
+            "article_excerpt": "Mọi dữ liệu gốc từ các phiên làm việc được ghi vào tệp ~/.caveman/ccr.db dưới dạng văn bản thuần (plaintext). Một điểm cần lưu ý đặc biệt là hệ thống không tự động xóa các dữ liệu này khi phiên làm việc kết thúc hoặc hết hạn",
+            "source_id": "8ef2df7e976ab07c",
+            "source_excerpt": "Lifecycle before runtime bin-v2.0.0 : originals go into the shared recovery store ( ~/.caveman/ccr.db ) in plaintext and are not deleted when a session is deleted or expires; retention ( retention_seconds , default 24 hours) covers scope metadata only.",
+            "reason": "The article describes the storage of plaintext data in ccr.db as a general current behavior, but official documentation notes that this applies specifically to versions before bin-v2.0.0. Newer versions use a middleware store where session deletion handles data removal.",
+            "correction": "Update the description of data retention to distinguish between legacy versions using ccr.db and newer versions using middleware stores with automated deletion capabilities."
+          },
+          {
+            "gate_id": "source_coverage",
+            "verdict": "pass",
+            "block_id": "section_2",
+            "article_excerpt": "Cơ chế này đảm bảo mã nguồn và các tệp cấu hình quan trọng vẫn được giữ nguyên tính toàn vẹn (verbatim). Khi quá trình nén không chứng minh được sự cắt giảm hiệu quả về mặt dung lượng, hệ thống sẽ để dữ liệu đi qua mà không can thiệp.",
+            "source_id": "7c54fa4f1ed3ec23",
+            "source_excerpt": "Code, UI, SQL, HCL, and diffs keep edit targets intact and pass through verbatim when trimming isn't clearly smaller.",
+            "reason": "The claim is supported by the repository's technical documentation regarding the 'trim-2' mechanism's behavior when compression is ineffective.",
+            "correction": "None required."
+          },
+          {
+            "gate_id": "reader_intent",
+            "verdict": "revise",
+            "block_id": "workflow_1",
+            "article_excerpt": "Kiểm tra phiên bản môi trường Node.js. Xác thực phiên bản Node.js hiện tại trên hệ thống để đảm bảo đáp ứng yêu cầu tối thiểu cho Caveman. node -v v22.13.0 hoặc phiên bản cao hơn.",
+            "source_id": "7c54fa4f1ed3ec23",
+            "source_excerpt": "Needs Node.js 22.13+.",
+            "reason": "While the requirement is accurate, the workflow lacks a fallback path for users who cannot or do not wish to upgrade their system-wide Node.js (e.g., using nvm or bun as mentioned in installer documentation).",
+            "correction": "Add a suggestion for using version managers (like nvm) or alternative installers (Bun) for users who cannot upgrade their system Node.js version."
+          },
+          {
+            "gate_id": "information_gain",
+            "verdict": "pass",
+            "block_id": "section_3",
+            "article_excerpt": "Cụ thể, khi các thành phần này nằm trong prompt cache của Anthropic, mức phí đọc chỉ bằng 0,1 lần so với chi phí thông thường.",
+            "source_id": "7c54fa4f1ed3ec23",
+            "source_excerpt": "Why cost drops 42.9% when total input tokens drop 16.3% ... the system prompt and tools stay warm in Anthropic's prompt cache on both sides (0.1× read price)",
+            "reason": "Provides a clear explanation of how Caveman interacts with prompt caching to reduce costs, adding value beyond generic marketing.",
+            "correction": "None required."
+          },
+          {
+            "gate_id": "editorial_quality",
+            "verdict": "pass",
+            "block_id": "metadata",
+            "article_excerpt": "Phân tích kỹ thuật cơ chế nén dữ liệu cục bộ, quản lý cache và các rủi ro bảo mật khi sử dụng công cụ Caveman",
+            "source_id": "7c54fa4f1ed3ec23",
+            "source_excerpt": "Why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+            "reason": "The tone is professional, technical, and accurately reflects the project's purpose as an independent editorial analysis.",
+            "correction": "None required."
+          },
+          {
+            "gate_id": "practical_validation",
+            "verdict": "revise",
+            "block_id": "section_4",
+            "article_excerpt": "Trước khi cài đặt, mình thường dùng lệnh npx @caveman-ai/cli@latest để CLI tự động phát hiện các agent hiện có trên máy",
+            "source_id": "6dea08ebda2edf28",
+            "source_excerpt": "curl -fsSL https://raw.githubusercontent.com/JuliusBrussee/caveman/v5.1.0/install.sh | bash",
+            "reason": "The article recommends an npx command, but the official installation guide emphasizes a shell script installation as the primary method to ensure pinned releases and proper wiring of hooks.",
+            "correction": "Update the installation recommendation to align with the repository's primary installation script (curl/bash) for better reliability and dependency management."
+          },
+          {
+            "gate_id": "topic_and_seo",
+            "verdict": "pass",
+            "block_id": "metadata",
+            "article_excerpt": "Tối ưu hóa chi phí coding agent với Caveman: Cơ chế nén dữ liệu và giới hạn thực tế",
+            "source_id": "7c54fa4f1ed3ec23",
+            "source_excerpt": "Why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+            "reason": "The topic and SEO profile are well-grounded in the provided evidence. The content acts as a technical explainer/practical guide for the mentioned tool.",
+            "correction": "None required."
+          }
+        ],
+        "seo": {
+          "product_name": "Caveman",
+          "topic_kind": "technical_explainer",
+          "semantic_keywords": [
+            "coding agent",
+            "token optimization",
+            "API cost reduction",
+            "prompt caching"
+          ],
+          "long_tail_keywords": [
+            "how to reduce LLM token usage",
+            "Claude Code cost optimization",
+            "local proxy for AI agents"
+          ],
+          "related_entities": [
+            "Anthropic Claude",
+            "GitHub prompt engineering projects",
+            "Node.js"
+          ],
+          "rationale": "The article functions as a technical explainer aimed at developers using AI coding agents. It focuses on the practical application, configuration, and security considerations of the Caveman tool to manage API costs efficiently."
+        },
+        "features": [
+          {
+            "name": "trim-2",
+            "block_id": "section_2",
+            "article_excerpt": "Cơ chế nén cục bộ (trim-2) thực thi trước khi yêu cầu được truyền qua network.",
+            "source_id": "7c54fa4f1ed3ec23",
+            "source_excerpt": "A 3.6 MB local model inside caveman reads your ask and keeps only the lines of each tool result that answer it.",
+            "vietnam": "supported",
+            "geography": "Global",
+            "language": "English (UI), Code",
+            "account": "None required",
+            "rollout": "General Availability",
+            "prerequisites": "Node.js 22.13+",
+            "data_access": "Local processing of tool outputs",
+            "alternative": "Manual context window management or prompt engineering",
+            "verdict": "pass",
+            "reason": "Documented as a core technical component of the Caveman tool."
+          }
+        ]
+      }
+    ],
+    "unit_count": 19,
+    "mandatory_gates": [
+      "feature_scope",
+      "privacy",
+      "source_coverage",
+      "reader_intent",
+      "information_gain",
+      "editorial_quality",
+      "practical_validation",
+      "topic_and_seo"
+    ]
+  }
+}
