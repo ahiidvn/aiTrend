@@ -8,6 +8,7 @@ from .completion import _compact_context, _record_progress, local_errors
 from .ai import AIError, QuotaExhausted, RateLimited, RequestBudget, ProviderUnavailable
 from .intelligence import topic_key
 from .depth import measure
+import re
 
 
 def reviewed_targets(review,article):
@@ -21,6 +22,10 @@ def reviewed_targets(review,article):
         for x in audit.get(group,[]):
             if x.get('verdict') not in ('pass','answered') or x.get('source_use') in ('derivative','uncertain') or x.get('missing'):
                 add(x.get('block_id'))
+    for block in review.get('content_audit',{}).get('current_scan_overlap',{}).get('blocking_blocks',[]): add(block)
+    for note in [*review.get('blocking_issues',[]),*review.get('factual_issues',[])]:
+        for m in re.finditer(r'\b(section|workflow)[_ ](\d+)\b|\b(intro|conclusion|metadata|limitations)\b',str(note),re.I):
+            add(m.group(1).lower()+'_'+m.group(2) if m.group(1) else m.group(3).lower())
     valid={'metadata','intro','conclusion','limitations',*[f'section_{i}' for i in range(1,len(article.sections)+1)],*[f'workflow_{i}' for i in range(1,len(article.workflow_steps)+1)]}
     found=[x for x in found if x in valid]
     # A title may need to be narrowed alongside a corrected factual block.

@@ -68,6 +68,7 @@ def improves(before,after):
 
 def format_only(a,t):
     """No factual rewriting, truncation, quote replacement or deletion."""
+    from .publication import strip_citation_lines
     b=a.model_copy(deep=True)
     b.category=t.category
     if not b.slug or slug(b.slug)!=b.slug:
@@ -75,10 +76,10 @@ def format_only(a,t):
     for k in ('title','seo_title','description','summary'):
         setattr(b,k,' '.join(getattr(b,k).split()))
     for k in ('introduction','conclusion'):
-        setattr(b,k,getattr(b,k).replace('\r\n','\n').replace('\r','\n'))
+        setattr(b,k,strip_citation_lines(getattr(b,k).replace('\r\n','\n').replace('\r','\n')))
     for x in b.sections:
         x.heading=' '.join(x.heading.split())
-        x.markdown=x.markdown.replace('\r\n','\n').replace('\r','\n')
+        x.markdown=strip_citation_lines(x.markdown.replace('\r\n','\n').replace('\r','\n'))
     for x in b.workflow_steps:
         x.title=' '.join(x.title.split())
         for k in ('input','prompt','expected_output','validation','handoff'):
@@ -100,7 +101,8 @@ def _edits(a,patch,before):
         add(f'section_{x.index}','section',x)
     for x in patch.steps:
         if not 1<=x.index<=len(a.workflow_steps): raise ValueError('Workflow target out of range')
-        if a.workflow_steps[x.index-1].kind=='ai_prompt' and x.step.kind!='ai_prompt':
+        from .publication import simulation_misuse
+        if a.workflow_steps[x.index-1].kind=='ai_prompt' and x.step.kind!='ai_prompt' and not simulation_misuse(a.workflow_steps[x.index-1]):
             raise ValueError('A real AI prompt cannot be relabelled to bypass testing')
         add(f'workflow_{x.index}','step',x)
     depth=before['depth']; errs=set(depth['errors'])

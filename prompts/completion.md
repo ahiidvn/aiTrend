@@ -5,3 +5,6 @@ Bạn nhận `article_to_expand`, `writing_contract`, `deterministic_errors` và
 `workflow_steps`: dùng đúng kind, đầu vào/đầu ra/validation/handoff phù hợp. Không áp đặt số bước, độ dài hoặc sáu trường bên trong prompt trong adaptive policy; chỉ bổ sung bước có giá trị thực, không tự nhận đã chạy.
 
 Ưu tiên phần bổ sung mà `editorial_plan` còn thiếu: phản đề, trade-off, tiêu chí lựa chọn, thử nghiệm đề xuất hoặc quy trình nghiệm thu riêng. Không chèn nội dung chỉ để đạt số từ; không dùng lại dữ kiện đã bị loại trước khi viết.
+
+**v3.2.1:** Bổ sung ý mới thay vì diễn đạt lặp hoặc dịch nguồn; giọng blog tự nhiên, có lựa chọn và lý lẽ, không bịa trải nghiệm. Không tạo log/kết quả chạy giả để xác nhận thao tác thật. Lệnh sản phẩm phải có đúng cú pháp/phiên bản/target trong tài liệu. Giữ claim nội bộ, không viết Nguồn đối chiếu, citation [n] hoặc danh mục nguồn trong từng mục.
+

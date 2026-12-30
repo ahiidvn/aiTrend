@@ -137,6 +137,10 @@ def validate_article(a,t,evidence,history,s=None,*,raw_errors=False):
                 seen.add(key)
             # A non-workflow article can omit workflow steps; a workflow must render cleanly.
 
+    from .publication import publication_checks
+    from .config import fresh_only
+    errors.extend(publication_checks(a,evidence,strict_commands=bool(s and s.prompt_format_policy=='adaptive' and fresh_only(s)))['errors'])
+
     ranges={'Product Introduction':(1200,2000),'New Feature Analysis':(800,1500),'AI News Analysis':(800,1500),'How-to Tutorial':(1500,2500),'In-depth Review':(1800,3000),'Advanced Guide':(1500,3000)}
     low,high=ranges.get(t.content_type,(600,2500))
     if not low<=count<=high: warnings.append(f'Word count {count} outside editorial guideline {low}–{high}; not a hard SEO requirement')
@@ -197,36 +201,44 @@ def fenced_literal(text,language):
     return fence+language+'\n'+text.strip()+'\n'+fence
 
 
+def reference_ids(a,evidence):
+    from .publication import command_evidence
+    # Keep the claim-to-source map in research.json and all audits. Footer
+    # includes each actually mapped source plus documented CLI evidence once.
+    ids=[c.source_id for c in all_claims(a)]
+    ids.extend(sid for row in command_evidence(a,evidence) for sid in row['source_ids'])
+    return list(dict.fromkeys(ids))
+
+
 def assemble(a,t,evidence,internal,trial_rows=None):
-    index={e.id:e for e in evidence}; ids=list(dict.fromkeys(c.source_id for c in all_claims(a)))
-    number={i:n+1 for n,i in enumerate(ids)}
-    def cite(claims):
-        nums=sorted({number[c.source_id] for c in claims if c.source_id in number})
-        return '\n\n*Nguồn đối chiếu: '+', '.join(f'[{n}](<{index[ids[n-1]].url}>)' for n in nums)+'.*' if nums else ''
-    parts=[a.introduction.strip()+cite(a.introduction_claims)]
-    for s in a.sections: parts.extend(['## '+markdown_escape(s.heading),s.markdown.strip()+cite(s.claims)])
+    index={e.id:e for e in evidence}; ids=reference_ids(a,evidence)
+    parts=[a.introduction.strip()]
+    for s in a.sections: parts.extend(['## '+markdown_escape(s.heading),s.markdown.strip()])
     if a.workflow_steps:
         heading=('## Prompt thực hành' if len(a.workflow_steps)==1 else '## Bộ prompt thực hành') if all(step.kind=='ai_prompt' for step in a.workflow_steps) else '## Quy trình thực hành từng bước'
-        parts.extend([heading, '*Quy trình đề xuất; toàn bộ quy trình chưa được chạy thử trên môi trường thực. Khả năng áp dụng phụ thuộc vào công cụ, dữ liệu và quyền truy cập. Kiểm tra đầu ra từng bước. Thử nghiệm văn bản (nếu có) được ghi riêng trong báo cáo chất lượng.*'])
+        parts.extend([heading, '*Các bước dưới đây là hướng dẫn đề xuất, chưa được chạy thử trên môi trường thực. Hãy kiểm tra kết quả thực tế trước khi chuyển bước.*'])
         for i,step in enumerate(a.workflow_steps,1):
             parts.extend([f'### Bước {i}: '+markdown_escape(step.title),'**Đầu vào:** '+markdown_escape(step.input),('**Prompt AI:**\n\n'+fenced_literal(step.prompt,'text') if step.kind=='ai_prompt' else '**Lệnh thực thi:**\n\n'+fenced_literal(step.prompt,'bash') if step.kind=='command' else '**Thao tác:** '+markdown_escape(step.prompt)),'**Đầu ra mong đợi:** '+markdown_escape(step.expected_output),'**Kiểm tra:** '+markdown_escape(step.validation),'**Chuyển tiếp:** '+markdown_escape(step.handoff)])
         if trial_rows:
             passed=[str(r['index']) for r in trial_rows if r['status']=='text_trial_passed']
             external=[str(r['index']) for r in trial_rows if r['status']=='external_not_tested']
-            if passed: parts.append('*Bước '+', '.join(passed)+': đã có lượt thử văn bản bằng Gemini với dữ liệu giả lập và đánh giá kết quả. Không xác nhận chạy mã, thao tác công cụ hoặc tương thích với mọi mô hình.*')
+            if passed: parts.append('*Prompt ở bước '+', '.join(passed)+' đã được thử với dữ liệu mẫu bằng Gemini; chưa kiểm chứng trên mọi công cụ.*')
             if external: parts.append('*Bước '+', '.join(external)+': cần kiểm tra trực tiếp trên công cụ đích; chưa thực thi bên ngoài hệ thống.*')
-    parts.extend(['## Kết luận',a.conclusion.strip()+cite(a.conclusion_claims),'## Giới hạn và lưu ý','\n'.join('- '+markdown_escape(x) for x in a.limitations)])
+    parts.extend(['## Kết luận',a.conclusion.strip(),'## Giới hạn và lưu ý','\n'.join('- '+markdown_escape(x) for x in a.limitations)])
     if internal:
         parts.extend(['## Bài viết liên quan','\n'.join(f'- [{markdown_escape(urlsplit(u).path.split("/")[-1].replace(".html","").replace("-"," "))}](<{u}>)' for u in internal)])
+    parts.append('*Bài viết có sử dụng AI hỗ trợ biên tập.*')
     parts.append('## Nguồn tham khảo')
     for i in ids:
         e=index[i]
-        dates=[]
-        if e.published: dates.append('xuất bản '+markdown_escape(e.published[:10]))
-        if e.updated and e.updated!=e.published: dates.append('cập nhật '+markdown_escape(e.updated[:10]))
-        dates.append('truy cập '+markdown_escape(e.accessed[:10]))
-        parts.append(f'- [{number[i]}] [{markdown_escape(e.title)}](<{e.url}>) — {markdown_escape(e.source)}; '+ '; '.join(dates)+'.')
-    parts.append('*Bài viết được hỗ trợ bởi AI từ các nguồn công khai; cần kiểm duyệt trước khi xuất bản.*')
+        # A discovery registry name is not a publisher; a repository creation
+        # date is not an article publication date. Use a reader-friendly title
+        # and the actual retrieval date instead of unverified publication dates.
+        title=e.title
+        path=urlsplit(e.url).path.strip('/')
+        if urlsplit(e.url).hostname=='github.com' and re.fullmatch(r'[\w.-]+/[\w.-]+',path):
+            title=path+' — Tài liệu dự án'
+        parts.append(f'- [{markdown_escape(title)}](<{e.url}>) — truy cập {markdown_escape(e.accessed[:10])}.')
     return '\n\n'.join(parts)+'\n'
 
 def render_html(body,allowed_links):
@@ -331,7 +343,7 @@ def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,statu
             computed=weighted(q.scores,load_yaml(root,'scoring')['quality'],QUALITY_MAX)
             if computed!=review.get('quality_score') or computed<s.min_article_quality_score or any(getattr(q.scores,k)<v for k,v in floors.items()) or not q.supported or not q.original or q.fake_experience or q.factual_issues or review_value_errors(q):
                 raise ValueError('Quality review fails mandatory score or semantic gates')
-            if validate_article(a,t,evidence,[],s=s)[0] or audit_article(a,t,s,brief)['errors'] or overlap_report(a,evidence)['errors']:
+            if (review.get('content_audit',{}).get('current_scan_overlap',{}).get('errors') or validate_article(a,t,evidence,[],s=s)[0] or audit_article(a,t,s,brief)['errors'] or overlap_report(a,evidence)['errors']):
                 raise ValueError('Final article has deterministic content blockers')
         from .integrity import article_manifest, integrity_errors
         from .schemas import IntegrityReview
@@ -355,14 +367,13 @@ def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,statu
     if target.exists(): raise FileExistsError('Output already exists; refusing overwrite')
     target.parent.mkdir(parents=True,exist_ok=True)
     temp=Path(tempfile.mkdtemp(prefix='.article-',dir=target.parent))
-    meta={'title':a.title,'seo_title':a.seo_title,'slug':article_slug,'description':a.description,'category':a.category,'tags':a.tags,'blogger_labels':a.tags,'primary_keyword':(brief.seo_primary_keyword if brief and brief.seo_primary_keyword else t.primary_keyword),'secondary_keywords':(brief.seo_secondary_keywords if brief and brief.seo_secondary_keywords else t.secondary_keywords),'semantic_keywords':t.semantic_keywords,'long_tail_keywords':t.long_tail_keywords,'related_entities':t.related_entities,'user_questions':brief.must_answer if brief else t.user_questions,'search_intent':(brief.seo_search_intent if brief and brief.seo_search_intent else t.search_intent),'content_type':t.content_type,'product_name':t.product,'product_id':product,'topic_id':topic_key(t),'event':t.event,'event_date':t.event_date or None,'release_status':t.release_status,'summary':a.summary,'generated_at':stamp_value,'publication_date':None,'last_verified_at':stamp_value,'sources':[e.url for e in evidence],'cited_sources':[e.url for e in evidence if e.id in {c.source_id for c in all_claims(a)}],'suggested_internal_links':internal,'source_policy':review.get('source_policy',source_policy(t,evidence,s)),'editorial_status':'awaiting_human_review' if status=='ready' else 'rejected','ai_assisted':True,'editorial_version':EDITORIAL_VERSION,'integrity_review_passed':bool((review.get('integrity_audit') or {}).get('passed'))}
+    meta={'title':a.title,'seo_title':a.seo_title,'slug':article_slug,'description':a.description,'category':a.category,'tags':a.tags,'blogger_labels':a.tags,'primary_keyword':(brief.seo_primary_keyword if brief and brief.seo_primary_keyword else t.primary_keyword),'secondary_keywords':(brief.seo_secondary_keywords if brief and brief.seo_secondary_keywords else t.secondary_keywords),'semantic_keywords':t.semantic_keywords,'long_tail_keywords':t.long_tail_keywords,'related_entities':t.related_entities,'user_questions':brief.must_answer if brief else t.user_questions,'search_intent':(brief.seo_search_intent if brief and brief.seo_search_intent else t.search_intent),'content_type':t.content_type,'product_name':t.product,'product_id':product,'topic_id':topic_key(t),'event':t.event,'event_date':t.event_date or None,'release_status':t.release_status,'summary':a.summary,'generated_at':stamp_value,'publication_date':None,'last_verified_at':stamp_value,'sources':[e.url for e in evidence],'cited_sources':[e.url for e in evidence if e.id in set(reference_ids(a,evidence))],'suggested_internal_links':internal,'source_policy':review.get('source_policy',source_policy(t,evidence,s)),'editorial_status':'awaiting_human_review' if status=='ready' else 'rejected','ai_assisted':True,'editorial_version':EDITORIAL_VERSION,'integrity_review_passed':bool((review.get('integrity_audit') or {}).get('passed'))}
     report={'status':status,'topic_score':score,'quality_score':review.get('quality_score',0),'review':review,'errors':errors,'warnings':warnings,'word_count':count,'human_reviewed':False,'editorial_version':EDITORIAL_VERSION,'reader_brief':{k:getattr(brief,k) for k in ('audience','reader_outcome','must_answer','practical_scenario','verification_plan')} if brief else None}
     if review.get('prompt_trials') is not None:
         meta['prompt_trial_status']=[{'index':x['index'],'status':x['status'],'model':x.get('model')} for x in review['prompt_trials']]
     try:
         if status=='ready':
             body=assemble(a,t,evidence,internal,review.get('prompt_trials'))
-            if meta['source_policy'] in PRIMARY_POLICIES: body='*Phạm vi xác minh: bài phân tích dựa trên tài liệu của nhà phát triển hoặc dự án, chưa có đối chiếu độc lập. Các ví dụ thực hiện trên sản phẩm cần được xác minh trực tiếp.*\n\n'+body
             front=yaml.safe_dump(meta,allow_unicode=True,sort_keys=False,width=120)
             # H1 is archive title only; Blogger receives body fragment.
             atomic_text(temp/'article.md','---\n'+front+'---\n\n# '+markdown_escape(a.title)+'\n\n'+body)

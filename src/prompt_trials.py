@@ -12,6 +12,7 @@ from .storage import digest
 from .intelligence import words,topic_key
 from .evidence_ids import normalized
 from .ai import AIError
+from .publication import simulation_misuse
 
 
 class TrialPlan(Strict):
@@ -59,6 +60,13 @@ def test_article_prompts(root,s,t,article,ev,ai,checkpoint):
             previous=None
             continue
         identity=digest(step.model_dump()); suffix=str(index)+'_'+identity[:12]
+        if simulation_misuse(step):
+            row={'index':index,'step_hash':identity,'status':'failed','failures':['Synthetic execution evidence cannot authorize real actions']}
+            errors.append(f'Prompt trial failed: workflow_{index}')
+            records.append(row); previous=None
+            ai.report.setdefault('prompt_trial_results',[]).append({'topic_id':topic_key(t),**row})
+            checkpoint(root,ai.run_id,t,ev,'prompt_trial_result_'+suffix,row,ai.report,row['failures'])
+            continue
         payload={'topic':t.title,'step':step.model_dump(),'previous_trial_output':previous,'test_harness':'text only; no tools; synthetic inputs'}
         plan=ask('prompt_trial_plan_'+suffix,payload,TrialPlan,'prompt_test_plan',2000)
         row={'index':index,'step_hash':identity,'plan':plan.model_dump(),'criteria':plan.criteria,'status':'failed','failures':[]}
@@ -104,7 +112,7 @@ def test_article_prompts(root,s,t,article,ev,ai,checkpoint):
 
 def validate_trial_records(article,records):
     expected={i:digest(step.model_dump()) for i,step in enumerate(article.workflow_steps,1) if step.kind=='ai_prompt'}
-    errors=[]
+    errors=[f'Prompt trial invalid for step {i}: synthetic execution evidence' for i,step in enumerate(article.workflow_steps,1) if simulation_misuse(step)]
     if not isinstance(records,list) or any(not isinstance(x,dict) for x in records) or Counter(x.get('index') for x in records)!=Counter(expected.keys()):
         return ['Prompt test records do not cover every AI step']
     for row in records:

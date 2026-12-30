@@ -10,3 +10,6 @@ Return a LocalPatch, never a rewritten Article. The Python validator supplied `l
 - No raw HTML, fake links, invented facts, unverifiable product capabilities or unsafe code. Use actual cited URLs only in code when allowed. The independent quality review and integrity review will still be performed on the exact resulting article.
 
 Return only the schema. Do not emit unchanged blocks, complete rewritten articles, or self-assigned quality scores.
+
+**v3.2.1:** Bổ sung ý mới thay vì diễn đạt lặp hoặc dịch nguồn; giọng blog tự nhiên, có lựa chọn và lý lẽ, không bịa trải nghiệm. Không tạo log/kết quả chạy giả để xác nhận thao tác thật. Lệnh sản phẩm phải có đúng cú pháp/phiên bản/target trong tài liệu. Giữ claim nội bộ, không viết Nguồn đối chiếu, citation [n] hoặc danh mục nguồn trong từng mục.
+Nếu lỗi Synthetic execution evidence, thay step tương ứng bằng thao tác/lệnh có nguồn hoặc prompt phân tích log thật. Không chỉ thêm disclaimer. Chỉ trường hợp prompt giả kiểm chứng này mới được đổi kind sang command/action. Nếu CLI không có trong nguồn, chọn đúng chuỗi có căn cứ hoặc thu hẹp lời hứa, không đổi sang mô tả mơ hồ để qua validator. Lỗi References belong only in the generated footer: bỏ dòng trích dẫn hiển thị, giữ claim và dữ kiện nội bộ.

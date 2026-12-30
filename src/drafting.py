@@ -75,6 +75,7 @@ def section_rank(section, contract, target):
 def draft_article(root,s,t,ev,brief,plan,ai,prompt,bounded_data,checkpoint):
     from .completion import writing_contract
     from .editorial import _allowed_markdown_content
+    from .publication import strip_citation_lines, citation_artifacts
     import re
     contract=profile(t,s)
     payload={'topic':t.model_dump(),'research_brief':brief.model_dump(),'editorial_plan':plan.model_dump(),
@@ -139,12 +140,13 @@ def draft_article(root,s,t,ev,brief,plan,ai,prompt,bounded_data,checkpoint):
         for item in response.sections:
             i=item.index
             if i not in ids or seen[i]!=1: continue
-            section=Section(heading=section_plans[i-1].heading,markdown=item.markdown.strip(),claims=item.claims)
+            section=Section(heading=section_plans[i-1].heading,markdown=strip_citation_lines(item.markdown.strip()),claims=item.claims)
             partial=article.model_copy(deep=True); partial.sections=[section]
             section=normalize_article(partial,ev,canonicalize=False)[0].sections[0]
             reasons=[]
             m=section_metrics(section.markdown,contract)
             if not m['words']: reasons.append('No narrative prose')
+            if citation_artifacts(section.markdown): reasons.append('References belong only in the generated footer')
             if not _allowed_markdown_content(section.markdown,ev,adaptive=True): reasons.append('Unapproved URL or HTML in section')
             if any(c.source_id not in index or not grounded(c.excerpt,index[c.source_id]) or not c.claim.strip() for c in section.claims):
                 reasons.append('One or more factual claims lack exact source evidence')
@@ -171,6 +173,7 @@ def draft_article(root,s,t,ev,brief,plan,ai,prompt,bounded_data,checkpoint):
         ai.report.setdefault('drafting_fallbacks',[]).append({'topic_id':topic_key(t),'reason':['No usable section batch']})
         return fallback()
     final=snapshot()
+    ai.report.setdefault('section_plans',{})[topic_key(t)]=[{'index':i,**x.model_dump()} for i,x in enumerate(section_plans,1)]
     ai.report.setdefault('drafting_contracts',[]).append({'topic_id':topic_key(t),'strategy':'section_first','planned_sections':count,'written_sections':len(final.sections),'complete_sections':sum(complete(i) for i in accepted),'minimum_words_per_slot':minimum,'target_words_per_slot':target})
     ai.stage='draft_assembled'
     return final

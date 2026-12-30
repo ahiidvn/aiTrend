@@ -19,7 +19,7 @@ from .integrity import prepare_plan, final_integrity, overlap_report
 from .depth import enabled as deep_enabled, measure as measure_depth
 from .published import sync as sync_published, check as check_published
 
-APPLICATION_VERSION='3.2.0'
+APPLICATION_VERSION='3.2.1'
 
 STATUSES={'SUCCESS','PARTIAL_SUCCESS','NO_QUALIFIED_TOPICS','RATE_LIMITED','QUOTA_EXHAUSTED','CONFIG_ERROR','FAILED','DRY_RUN','DISCOVERY_ONLY','DEFERRED','QUALITY_REJECTED'}
 def report_base(run,mode):
@@ -80,7 +80,15 @@ def evaluate(root,s,t,a,ev,brief,ai,history,scoring,stage,plan=None):
     audit=audit_article(a,t,s,brief)
     overlap=overlap_report(a,ev)
     audit['source_overlap']=overlap
-    errs=list(dict.fromkeys([*errs,*audit['errors'],*overlap['errors']]))
+    from .publication import publication_checks, style_diagnostics, scan_overlap
+    audit['publication_checks']=publication_checks(a,ev,strict_commands=s.prompt_format_policy=='adaptive' and fresh_only(s))
+    audit['style_diagnostics']=style_diagnostics(a)
+    planned=getattr(ai,'report',{}).get('section_plans',{}).get(topic_key(t))
+    if planned: audit['planned_section_contributions']=planned
+    corpus=getattr(ai,'current_scan_evidence',None)
+    if corpus is not None:
+        audit['current_scan_overlap']=scan_overlap(a,corpus)
+    errs=list(dict.fromkeys([*errs,*audit['errors'],*overlap['errors'],*audit.get('current_scan_overlap',{}).get('errors',[])]))
     warns=list(dict.fromkeys([*warns,*audit['warnings']]))
     p=prompt(root,'quality_review')
     ai.stage=stage
@@ -408,6 +416,7 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
             from .trends import refresh_signals
             ev=refresh_signals(ev,state,fetcher,report,s)
             candidates=rank_evidence(ev,s.max_candidate_topics)
+        if ai is not None: ai.current_scan_evidence=ev  # current-run comparison only, never a source-map extension
         scored=select_candidates(ev,state,s,cats,scoring,args,report)
         if args.mode=='discovery-only':
             report['discovery']=[e.public() for e in candidates]; report['selected_topics']=len(scored); report['status']='DISCOVERY_ONLY'; return

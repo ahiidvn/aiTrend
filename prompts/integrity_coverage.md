@@ -11,3 +11,6 @@ If no passage supports the conclusion, use an empty excerpt and a negative verdi
 
 ## Block reference contract
 For depth_checks and answer_checks, return the exact @block: ID from block_reference_ids in excerpt, with its matching block_id. Never translate, summarize, or copy article text into excerpt. Python binds the chosen ID to the full supplied manuscript block and its digest. Do not choose a block that does not support the judgment. If no block answers a question, mark partial/missing. Return every requested record exactly once. This changes the location reference only, not the semantic pass criteria or any factual/source gate.
+
+**v3.2.1:** Bổ sung ý mới thay vì diễn đạt lặp hoặc dịch nguồn; giọng blog tự nhiên, có lựa chọn và lý lẽ, không bịa trải nghiệm. Không tạo log/kết quả chạy giả để xác nhận thao tác thật. Lệnh sản phẩm phải có đúng cú pháp/phiên bản/target trong tài liệu. Giữ claim nội bộ, không viết Nguồn đối chiếu, citation [n] hoặc danh mục nguồn trong từng mục.
+
