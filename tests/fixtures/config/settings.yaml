@@ -43,3 +43,6 @@ transient_recovery_rounds: 0
 
 # Historical resume tests use the explicit legacy policy.
 editorial_run_policy: legacy_resume
+
+# Historical fixture responses use the original full-Article schema.
+draft_generation_policy: whole_article

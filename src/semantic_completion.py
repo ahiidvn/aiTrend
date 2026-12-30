@@ -1,0 +1,71 @@
+"""Current-run semantic correction. Do not let a full rewrite erase good sections.
+
+A patch is a candidate change, not approval. The caller must rerun the complete
+quality, runtime and integrity checks on the changed article before export.
+"""
+from .local_completion import LocalPatch, _edits, _apply, diagnostics
+from .completion import _compact_context, _record_progress, local_errors
+from .ai import AIError, QuotaExhausted, RateLimited, RequestBudget, ProviderUnavailable
+from .intelligence import topic_key
+from .depth import measure
+
+
+def reviewed_targets(review,article):
+    audit=review.get('integrity_audit') or {}; found=[]
+    def add(block):
+        if block not in found: found.append(block)
+    for x in audit.get('issues',[]): add(x.get('block_id'))
+    for x in audit.get('fact_checks',[]):
+        if x.get('verdict')!='supported': add(str(x.get('claim_id','')).split(':',1)[0])
+    for group in ('block_checks','depth_checks','answer_checks'):
+        for x in audit.get(group,[]):
+            if x.get('verdict') not in ('pass','answered') or x.get('source_use') in ('derivative','uncertain') or x.get('missing'):
+                add(x.get('block_id'))
+    valid={'metadata','intro','conclusion','limitations',*[f'section_{i}' for i in range(1,len(article.sections)+1)],*[f'workflow_{i}' for i in range(1,len(article.workflow_steps)+1)]}
+    found=[x for x in found if x in valid]
+    # A title may need to be narrowed alongside a corrected factual block.
+    if found and 'metadata' not in found: found.append('metadata')
+    return found
+
+
+def semantic_patch(root,s,t,a,ev,brief,plan,ai,history,review,feedback,prompt,bounded_data,checkpoint,attempt):
+    allowed=reviewed_targets(review,a); ai.stage=f'semantic_block_patch_{attempt}'
+    p=prompt(root,'semantic_patch')
+    payload={**_compact_context(t,brief,plan),'article':a.model_dump(),'review_feedback':feedback,
+             'explicit_targets':allowed,'maximum_changed_blocks':3,'writing_contract':measure(a,t,s)['contract'],
+             'attempt':attempt}
+    try:
+        patch=ai.ask(p,bounded_data(ev,payload,p,s,LocalPatch),LocalPatch,max_output=6500)
+    except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable): raise
+    except AIError:
+        ai.report.setdefault('semantic_patch_attempts',[]).append({'topic_id':topic_key(t),'stage':ai.stage,'accepted':False,'reason':'AI patch request failed'})
+        return a
+    reason=''; candidate=a; keys=[]
+    try:
+        before=diagnostics(a,t,ev,history,s,brief)
+        ops=_edits(a,patch,before)
+        if patch.additional_sections or patch.additional_steps: raise ValueError('Semantic patch cannot add structural slots')
+        groups=[]
+        for key,kind,_ in ops:
+            group='metadata' if key in ('title','seo_title','slug','description','summary','tags') else key
+            if group=='editorial_notes': raise ValueError('Editorial notes do not correct reader-facing content')
+            groups.append(group)
+        if not ops or len(set(groups))>3: raise ValueError('Patch must change one to three reader-facing blocks')
+        if allowed and not set(groups)<=set(allowed): raise ValueError('Patch changes a block outside explicit review feedback')
+        proposed=_apply(a,ops,ev)
+        if proposed==a: raise ValueError('No content change')
+        if local_errors(proposed,t,ev,history,s,brief): raise ValueError('Patch introduces deterministic content blockers')
+        old,new=before['depth'],measure(proposed,t,s)
+        if new['narrative_words']<min(old['narrative_words'],old['contract']['minimum_narrative_words']) or new['developed_sections']<min(old['developed_sections'],old['required_developed_sections']) or new['deficit']>old['deficit']:
+            raise ValueError('Patch loses required editorial depth')
+        candidate=proposed; keys=list(dict.fromkeys(groups))
+    except ValueError as exc:
+        reason=str(exc)
+    checkpoint(root,ai.run_id,t,ev,ai.stage,patch,ai.report,[reason] if reason else [])
+    ai.report.setdefault('semantic_patch_attempts',[]).append({'topic_id':topic_key(t),'stage':ai.stage,'accepted':candidate!=a,'changed_blocks':keys,'reason':reason})
+    if candidate!=a:
+        _record_progress(root,s,t,candidate,ev,brief,ai,history,checkpoint)
+    else:
+        discard=getattr(ai,'discard_last_cached_response',None)
+        if discard: discard()
+    return candidate

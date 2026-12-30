@@ -30,7 +30,7 @@ def validate_claims(a,evidence):
         if not c.claim.strip(): errors.append('Empty claim')
     return errors
 
-def _code_urls_allowed(text,evidence):
+def _code_urls_allowed(text,evidence,*,allow_loopback=False):
     allowed=set()
     for e in evidence:
         try:
@@ -41,8 +41,13 @@ def _code_urls_allowed(text,evidence):
         except FetchError: continue
     for raw in re.findall(r'https?://[^\s\"\'<>`]+',text,re.I):
         try:
+            if allow_loopback:
+                u=urlsplit(raw)
+                if u.hostname in ('localhost','127.0.0.1','::1') and u.scheme in ('http','https') and not u.username and not u.password and '\\' not in raw:
+                    # Only a literal code example; network.Fetcher still rejects loopback.
+                    if u.port is None or 1<=u.port<=65535: continue
             if canonical_url(raw) not in allowed: return False
-        except FetchError: return False
+        except (FetchError,ValueError): return False
     return True
 
 
@@ -53,7 +58,24 @@ def _prose_without_code(text):
             for i in range(*tok.map): lines[i]=''
     return '\n'.join(lines)
 
-def validate_article(a,t,evidence,history,s=None):
+def _allowed_markdown_content(text,evidence,*,adaptive=False):
+    """Validate links separately from displayed code. Never fetch literal code URLs."""
+    visible=[]
+    for token in MD.parse(text):
+        if token.type in ('fence','code_block'):
+            if not _code_urls_allowed(token.content,evidence,allow_loopback=adaptive): return False
+        elif token.type=='inline':
+            for child in token.children or []:
+                if child.type=='code_inline':
+                    if not _code_urls_allowed(child.content,evidence,allow_loopback=adaptive): return False
+                elif child.type in ('link_open','image','html_inline'):
+                    return False
+                else:
+                    visible.append(child.content if child.type not in ('softbreak','hardbreak') else ' ')
+    return not re.search(r'https?://|\[[^\]]*\]\s*\(|<\s*/?\s*(?:script|iframe|img|div|p|a|h[1-6]|style|form|object|svg)\b',''.join(visible),re.I)
+
+
+def validate_article(a,t,evidence,history,s=None,*,raw_errors=False):
     errors=validate_claims(a,evidence); warnings=[]
     if a.category!=t.category: errors.append('Category differs from content plan')
     if len(a.sections)<(4 if s else 3) or len({s.heading.casefold().strip() for s in a.sections})!=len(a.sections): errors.append('Insufficient or duplicate headings')
@@ -67,7 +89,10 @@ def validate_article(a,t,evidence,history,s=None):
     for text in [a.introduction,*[s.markdown for s in a.sections],a.conclusion,metadata]:
         if not text.strip(): errors.append('Empty article section'); continue
         if re.search(r'\[(?:TODO|PLACEHOLDER|INSERT|TBD|điền[^\]]*)\]|\{\{[^}]+\}\}|\bLorem ipsum\b',text,re.I): errors.append('Unresolved placeholder')
-        if re.search(r'https?://|\[[^\]]*\]\s*\(|<\s*/?\s*(?:script|iframe|img|div|p|a|h[1-6]|style|form|object|svg)\b',text if text==metadata else _prose_without_code(text),re.I) or not all(_code_urls_allowed(tok.content,evidence) for tok in MD.parse(text) if tok.type in ('fence','code_block')): errors.append('Unapproved URL or HTML in generated content')
+        adaptive_markdown=bool(s and s.prompt_format_policy=='adaptive' and text!=metadata)
+        if adaptive_markdown:
+            if not _allowed_markdown_content(text,evidence,adaptive=True): errors.append('Unapproved URL or HTML in generated content')
+        elif re.search(r'https?://|\[[^\]]*\]\s*\(|<\s*/?\s*(?:script|iframe|img|div|p|a|h[1-6]|style|form|object|svg)\b',text if text==metadata else _prose_without_code(text),re.I) or not all(_code_urls_allowed(tok.content,evidence) for tok in MD.parse(text) if tok.type in ('fence','code_block')): errors.append('Unapproved URL or HTML in generated content')
         prev_level=2
         for token in MD.parse(text):
             if token.type=='heading_open':
@@ -100,7 +125,7 @@ def validate_article(a,t,evidence,history,s=None):
                 if not flexible and step.kind in ('command','action') and (len(words(step.input))+len(words(step.expected_output))+len(words(step.validation))+len(words(step.handoff))<20 or len(words(step.validation))<4): errors.append('Practical step lacks concrete context or verification')
                 if flexible:
                     outside=(step.title,step.input,step.expected_output,step.validation,step.handoff)
-                    if any('```' in x or '\r' in x or re.search(r'https?://|<\s*/?\s*(?:script|iframe|img|style)\b',x,re.I) for x in outside) or '\r' in step.prompt or not _code_urls_allowed(step.prompt,evidence):
+                    if any('```' in x or '\r' in x or re.search(r'https?://|<\s*/?\s*(?:script|iframe|img|style)\b',x,re.I) for x in outside) or '\r' in step.prompt or not _code_urls_allowed(step.prompt,evidence,allow_loopback=True):
                         errors.append('Invalid prompt formatting or unsafe URL')
                     if step.kind=='action' and ('```' in step.prompt or re.search(r'<\s*/?\s*(?:script|iframe|img|style)\b|https?://',step.prompt,re.I)):
                         errors.append('Invalid prompt formatting or unsafe URL')
@@ -126,7 +151,7 @@ def validate_article(a,t,evidence,history,s=None):
     for e in evidence:
         src_words=words(e.text)
         if any(' '.join(src_words[i:i+20]) in grams for i in range(max(0,len(src_words)-19))): errors.append('Long verbatim source overlap'); break
-    return sorted(set(errors)),warnings,count
+    return (errors if raw_errors else sorted(set(errors))),warnings,count
 
 def _post_slug(url):
     return slug(urlsplit(url).path.rsplit('/',1)[-1].removesuffix('.html'))
@@ -288,6 +313,26 @@ def quality_markdown(report):
 def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,status='ready',brief=None):
     if status=='ready':
         if errors: raise ValueError('Cannot export an article with blocking quality errors as ready')
+        from .depth import enabled
+        from .config import fresh_only
+        if enabled(s) and fresh_only(s) and s.prompt_format_policy=='adaptive':
+            # Defence in depth: export must not trust a stale or manually set
+            # gate flag. Recheck deterministic rules and the exact score record.
+            from .content_audit import audit_article, review_value_errors
+            from .integrity import overlap_report
+            from .schemas import Review
+            from .config import load_yaml
+            if review.get('quality_article_digest')!=digest(a.model_dump()):
+                raise ValueError('Quality review does not cover the exact final article')
+            q=Review.model_validate({k:review[k] for k in Review.model_fields if k in review})
+            floors={'accuracy':s.min_accuracy_score,'sources':s.min_source_score,'depth':s.min_depth_score,
+                    'utility':s.min_utility_score,'originality':s.min_originality_score,'seo':s.min_seo_score,
+                    'vietnamese':s.min_vietnamese_score,'formatting':s.min_formatting_score}
+            computed=weighted(q.scores,load_yaml(root,'scoring')['quality'],QUALITY_MAX)
+            if computed!=review.get('quality_score') or computed<s.min_article_quality_score or any(getattr(q.scores,k)<v for k,v in floors.items()) or not q.supported or not q.original or q.fake_experience or q.factual_issues or review_value_errors(q):
+                raise ValueError('Quality review fails mandatory score or semantic gates')
+            if validate_article(a,t,evidence,[],s=s)[0] or audit_article(a,t,s,brief)['errors'] or overlap_report(a,evidence)['errors']:
+                raise ValueError('Final article has deterministic content blockers')
         from .integrity import article_manifest, integrity_errors
         from .schemas import IntegrityReview
         manifest=article_manifest(a); checked=review.get('integrity_audit') or {}

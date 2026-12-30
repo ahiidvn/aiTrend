@@ -4,7 +4,7 @@ Never concatenate disjoint spans into a fabricated quote. Model receives the hea
 and additional passages separately; full evidence stays available to validators.
 """
 import re
-from .research import tokens
+from .research import tokens, repository_key
 
 
 def extract_quotes(value):
@@ -36,7 +36,7 @@ def evidence_context(e, limit, query, quotes, technical=False):
         # normalized quote passages. Do not synthesize commands or config.
         blocks=e.text.split('\n\n'); ranked_tech=[]
         for i,block in enumerate(blocks):
-            hit=re.search(r'(?im)^\s*(?:\$\s*)?(?:git\s+clone|(?:python\d*\s+-m\s+)?pip\s+install|uv\s+|conda\s+|docker\s+|npm\s+|pnpm\s+|python\d*\s+|bash\s+|sh\s+|\./\S+|[a-zA-Z_][\w.-]*\s*=\s*[^=])',block)
+            hit=re.search(r'(?im)^\s*(?:\$\s*)?(?:/plugin\s+(?:install|marketplace\s+add)|npx\s+|pipx\s+|winget\s+|uvx\s+|bunx\s+|git\s+clone|(?:python\d*\s+-m\s+)?pip\s+install|uv\s+|conda\s+|docker\s+|npm\s+|pnpm\s+|python\d*\s+|bash\s+|sh\s+|\./\S+|[a-zA-Z_][\w.-]*\s*=\s*[^=])',block)
             heading=re.search(r'(?i)install|setup|configur|requirements|quick start|deploy|cài đặt|cấu hình',block[:160])
             if (hit or heading) and 8<=len(block)<=1600:
                 ranked_tech.append((int(bool(hit))*3+int(bool(heading))+len(tokens(block)&query),i))
@@ -93,4 +93,4 @@ def build_evidence_context(evidence, limit, other):
                    brief.get('distinct_angle',''), brief.get('seo_primary_keyword',''))))
     quotes = extract_quotes(other)
     technical=topic.get('content_type') in ('How-to Tutorial','Beginner Guide','Advanced Guide','Practical Workflow','Problem & Solution','Best Practices')
-    return [evidence_context(e, limit, query, quotes.get(e.id, set()),technical=technical and limit>=1000) for e in evidence]
+    return [evidence_context(e, limit, query, quotes.get(e.id, set()),technical=(technical or bool(repository_key(e))) and limit>=1000) for e in evidence]

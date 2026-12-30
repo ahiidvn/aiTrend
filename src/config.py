@@ -66,6 +66,7 @@ class Settings(BaseModel):
     editorial_depth_profile: Literal['deep','legacy'] = 'deep'
     # Legacy policy is retained only for compatibility with historical tests.
     prompt_format_policy: Literal['adaptive','legacy_fixed'] = 'adaptive'
+    draft_generation_policy: Literal['section_first','whole_article'] = 'section_first'
     prompt_runtime_tests: bool = True
     fresh_discovery: bool = True
     # Fresh discovery is independent of editorial recovery. Production starts

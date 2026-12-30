@@ -218,7 +218,11 @@ def workflow_targets(a,measurement):
     if 'Repository installation title lacks a concrete executable command' in measurement['errors']:
         # A real command may be added when its source supports it; the full
         # installation section still needs semantic review.
-        if len(a.workflow_steps)+1 not in targets: targets.append(len(a.workflow_steps)+1)
+        if c.get('prompt_format_policy')=='adaptive':
+            existing=next((i for i,x in enumerate(a.workflow_steps,1) if x.kind=='command'),None)
+            target=existing or len(a.workflow_steps)+1
+            if target not in targets: targets.append(target)
+        elif len(a.workflow_steps)+1 not in targets: targets.append(len(a.workflow_steps)+1)
     return targets
 
 
@@ -244,7 +248,12 @@ def _record_progress(root,s,t,a,ev,brief,ai,history,checkpoint):
     progress={'stage':ai.stage,'narrative_words':m['narrative_words'],'developed_sections':m['developed_sections'],'remaining_deficit':m['deficit'],'remaining_errors':errs,'checkpoint':(directory/'best_revision.json').relative_to(root).as_posix(),'publishable':False}
     # Inspectable Markdown is deliberately outside output/. Never export HTML
     # here or label the candidate ready. Skip previews with unsafe markup/links.
-    unsafe=any('Unapproved' in x or 'placeholder' in x.lower() for x in errs)
+    unsafe=any('Unapproved' in x or 'placeholder' in x.lower() or 'unsafe URL' in x or 'Unknown claim evidence ID' in x or 'Claim excerpt not present' in x for x in errs)
+    if unsafe:
+        preview=directory/'candidate-review.md'
+        if preview.exists(): preview.unlink()
+        previous=preview.relative_to(root).as_posix()
+        ai.report['checkpoint_paths']=[x for x in ai.report['checkpoint_paths'] if x!=previous]
     if not unsafe:
         preview=directory/'candidate-review.md'
         body=assemble(a,t,ev,[])

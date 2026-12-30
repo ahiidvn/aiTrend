@@ -85,14 +85,28 @@ def prompt_metrics(text,contract):
     return {'words':count,'field_words':counts,'missing_fields':missing,'has_input_variable':has_variable,'deficit':gap}
 
 
-def _repo_install(t,a):
+def _repo_install(t,a,flexible=False):
     name=t.product+' '+t.event
-    return ('github - ' in name.lower() or bool(re.search(r'\b[\w.-]+/[\w.-]+\b',t.product))) and bool(re.search(r'cài\s+đặt|self[- ]host|triển\s+khai',a.title+' '+a.seo_title,re.I))
+    # Merely deploying a workflow does not necessarily mean installing its
+    # repository. Explicit installation/self-host titles still need a command.
+    intent=r'cài\s+đặt|cài\s+được|cách\s+cài|self[- ]host|install(?:ation|ing)?\b'
+    if not flexible: intent+=r'|triển\s+khai'
+    return ('github - ' in name.lower() or bool(re.search(r'\b[\w.-]+/[\w.-]+\b',t.product))) and bool(re.search(intent,a.title+' '+a.seo_title,re.I))
 
 
 def _has_command(a):
-    command=re.compile(r'(?im)^\s*(?:\$\s*)?(?:git\s+clone|(?:python\d*\s+-m\s+)?pip\s+install|uv\s+(?:sync|run|pip)|conda\s+create|docker(?:\s+compose|-compose)\s+|npm\s+(?:install|ci|run)|pnpm\s+|yarn\s+|\.\.?[/\\]\S+|(?:bash|sh|pwsh|powershell|python\d*)\s+\S+)')
-    return any(command.search(x.prompt) for x in a.workflow_steps if x.kind=='command') or any(command.search(token.content) for sec in a.sections for token in MD.parse(sec.markdown) if token.type in ('fence','code_block'))
+    # Recognize common documented CLI forms (including package runners,
+    # Windows and agent CLIs). This is a syntax hint, never source verification.
+    # Semantic review still checks that the command is real and appropriate.
+    command=re.compile(r'(?im)^\s*(?:(?:\$|PS(?:\s+[^>\n]+)?>|>)\s*)?(?:'
+        r'(?:git|npx|npm|pnpm|yarn|bunx|bun|deno|pipx|pip3?|uv|uvx|conda|mamba|micromamba|docker|docker-compose|podman|kubectl|helm|curl|wget|brew|winget|choco|scoop|apt(?:-get)?|dnf|pacman|gh|claude|codex|gemini|opencode|aider|caveman|make|node|bash|sh|zsh|pwsh|powershell|python(?:3(?:\.\d+)?)?|py|Invoke-WebRequest|Invoke-Expression|irm|iwr|go|cargo|dotnet|sudo)\s+\S+|'
+        r'\.\.?[/\\]\S+|/(?:plugin|skill|extensions?)\s+(?:install|add|enable|marketplace\s+add)\s+\S+)')
+    if any(command.search(x.prompt) for x in a.workflow_steps if x.kind=='command'): return True
+    for sec in a.sections:
+        for token in MD.parse(sec.markdown):
+            if token.type in ('fence','code_block') and command.search(token.content): return True
+            if token.type=='inline' and any(c.type=='code_inline' and command.search(c.content) for c in token.children or []): return True
+    return False
 
 
 def measure(a,t,s):
@@ -106,7 +120,16 @@ def measure(a,t,s):
     # Every section must add an explanation; a minority may be shorter support sections.
     very_thin=[x['index'] for x in sec if x['words']<max(55,c['minimum_section_words']//2)]
     if very_thin: errors.append('Section reduced to a summary or outline')
-    deficit=max(0,c['minimum_narrative_words']-prose)+120*max(0,c['minimum_sections']-len(sec))+sum(x['deficit'] for x in sec)+60*max(0,needed-developed)
+    if adaptive(s):
+        # Count only mandatory gaps. A permitted short supporting section is
+        # not a failed gate and must not cause a subsequent valid edit to stall.
+        missing_developed=max(0,needed-developed)
+        weak_gaps=sorted(x['deficit'] for x in sec if not x['developed'])
+        section_gap=(sum(weak_gaps) if missing_developed else 0)+60*missing_developed
+        section_gap+=sum(max(0,max(55,c['minimum_section_words']//2)-x['words']) for x in sec)
+    else:
+        section_gap=sum(x['deficit'] for x in sec)+60*max(0,needed-developed)
+    deficit=max(0,c['minimum_narrative_words']-prose)+120*max(0,c['minimum_sections']-len(sec))+section_gap
     step_metrics=[]
     if c['workflow_required'] and len(a.workflow_steps)<c['minimum_workflow_steps']:
         errors.append('Workflow missing concrete stages'); deficit+=120*(c['minimum_workflow_steps']-len(a.workflow_steps))
@@ -122,7 +145,7 @@ def measure(a,t,s):
         if context_gap: errors.append('Workflow step lacks concrete input, output, validation or handoff')
         step_metrics.append({'index':i,'title':x.title,'kind':x.kind,'context_words':ctx,'context_deficit':context_gap,'prompt':p})
         deficit+=context_gap+(p['deficit'] if p else 0)
-    if _repo_install(t,a) and not _has_command(a):
+    if _repo_install(t,a,adaptive(s)) and not _has_command(a):
         errors.append('Repository installation title lacks a concrete executable command'); deficit+=160
     return {'contract':c,'narrative_words':prose,'introduction_words':intro,'conclusion_words':conclusion,'sections':sec,'developed_sections':developed,'required_developed_sections':needed,'thin_section_indices':thin,'very_thin_section_indices':very_thin,'workflow_steps':step_metrics,'deficit':deficit,'errors':sorted(set(errors))}
 

@@ -107,6 +107,7 @@ def items_for(source,fetcher,s):
 def publisher_for(source,url,row):
     u=urlsplit(url); host=(u.hostname or '').removeprefix('www.')
     if host=='github.com': return 'github:'+u.path.strip('/').split('/')[0].lower()
+    if host in ('github.blog','blog.github.com'): return 'github'
     for suffix,org in [('openai.com','openai'),('google.com','google'),('google.dev','google'),('deepmind.google','google'),('claude.com','anthropic'),('anthropic.com','anthropic'),('microsoft.com','microsoft'),('aistudio.google.com','google')]:
         if host==suffix or host.endswith('.'+suffix): return org
     origin=(urlsplit(source.url).hostname or '').removeprefix('www.')
@@ -118,6 +119,8 @@ def is_official(source,url):
         return urlsplit(url).hostname=='github.com' and urlsplit(url).path.split('/')[1:3]==urlsplit(source.url).path.split('/')[1:3]
     host=(urlsplit(url).hostname or '').removeprefix('www.')
     origin=(urlsplit(source.url).hostname or '').removeprefix('www.')
+    # Recognize the exact official blog alias, not arbitrary github.com subdomains.
+    if origin in ('github.blog','blog.github.com') and host in ('github.blog','blog.github.com'): return True
     return host==origin or (bool(source.publisher) and publisher_for(source,url,{})==source.publisher and publisher_for(source,source.url,{})==source.publisher)
 
 def collect(s,sources,fetcher,state,report,category='',target='',topic='',force=False):

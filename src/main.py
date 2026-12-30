@@ -19,15 +19,17 @@ from .integrity import prepare_plan, final_integrity, overlap_report
 from .depth import enabled as deep_enabled, measure as measure_depth
 from .published import sync as sync_published, check as check_published
 
-APPLICATION_VERSION='3.1.0'
+APPLICATION_VERSION='3.2.0'
 
 STATUSES={'SUCCESS','PARTIAL_SUCCESS','NO_QUALIFIED_TOPICS','RATE_LIMITED','QUOTA_EXHAUSTED','CONFIG_ERROR','FAILED','DRY_RUN','DISCOVERY_ONLY','DEFERRED','QUALITY_REJECTED'}
 def report_base(run,mode):
     return dict(application_version=APPLICATION_VERSION,run_id=run,mode=mode,started_at=stamp(),status='FAILED',sources_checked=0,sources_successful=0,sources_failed=0,discovered_topics=0,duplicate_topics=0,selected_topics=0,rejected_topics=0,generated_articles=0,quality_gate_results=[],research_reports=[],topic_decisions=[],stage_progress=[],models_used=[],model_attempts=[],model_skips=[],api_requests=0,token_usage=0,cache_hits=0,warnings=[],errors=[],output_paths=[],ready_output_paths=[],rejected_output_paths=[],checkpoint_paths=[],citation_normalizations=[],completion_attempts=[],depth_completion_attempts=[],workflow_completion_attempts=[],editorial_progress={},resumed_checkpoints=[],reused_workflow_patches=[],completion_queue=[],preflight_deferrals=[],prewrite_integrity=[],integrity_reviews=[],editorial_version=EDITORIAL_VERSION)
 def prompt(root,*names):
+    if names in (('draft_blueprint',),('draft_sections',),('semantic_patch',)):
+        return '\n\n'.join((root/'prompts'/f'{name}.md').read_text(encoding='utf-8') for name in ('ahi_editorial_voice',*names))
     # Use stage-specific policy to avoid spending context on full writer manuals
     # during verification. The full article and evidence remain available.
-    if names in (('workflow_step',),('legacy_workflow_step',),('adaptive_workflow_step',),('prompt_test_plan',),('prompt_test_run',),('prompt_test_judge',),('integrity_coverage',),('argument_coverage',),('claim_anchor_repair',),('append_prose',)): return (root/'prompts'/f'{names[0]}.md').read_text(encoding='utf-8')
+    if names in (('workflow_step',),('legacy_workflow_step',),('adaptive_workflow_step',),('prompt_test_plan',),('prompt_test_run',),('prompt_test_judge',),('integrity_coverage',),('argument_coverage',),('claim_anchor_repair',),('append_prose',),('local_completion',)): return (root/'prompts'/f'{names[0]}.md').read_text(encoding='utf-8')
     shared=('editorial_standard','ahi_editorial_voice')
     if any(n in names for n in ('article_writer','completion')):
         shared+=('content_contracts','editorial_depth')
@@ -82,7 +84,12 @@ def evaluate(root,s,t,a,ev,brief,ai,history,scoring,stage,plan=None):
     warns=list(dict.fromkeys([*warns,*audit['warnings']]))
     p=prompt(root,'quality_review')
     ai.stage=stage
-    data=bounded_data(ev,{'stage':stage,'topic':t.model_dump(),'research_brief':brief.model_dump(),'article':a.model_dump(),'deterministic_errors':errs,'content_audit':audit,'writing_contract':writing_contract(a,t,s),'source_policy':source_policy(t,ev,s),**({'editorial_plan':plan.model_dump()} if plan else {})},p,s,Review)
+    contract=writing_contract(a,t,s)
+    if fresh_only(s) and s.prompt_format_policy=='adaptive' and s.draft_generation_policy=='section_first':
+        # content_audit already contains the complete depth measurement. Do
+        # not send the same table twice to the semantic reviewer.
+        contract={k:v for k,v in contract.items() if k!='depth_measurement'}
+    data=bounded_data(ev,{'stage':stage,'topic':t.model_dump(),'research_brief':brief.model_dump(),'article':a.model_dump(),'deterministic_errors':errs,'content_audit':audit,'writing_contract':contract,'source_policy':source_policy(t,ev,s),**({'editorial_plan':plan.model_dump()} if plan else {})},p,s,Review)
     code_errors=list(errs)
     review=ai.ask(p,data,Review,max_output=6000)
     q=weighted(review.scores,scoring['quality'],QUALITY_MAX)
@@ -95,7 +102,7 @@ def evaluate(root,s,t,a,ev,brief,ai,history,scoring,stage,plan=None):
     floors={'accuracy':s.min_accuracy_score,'sources':s.min_source_score,'depth':s.min_depth_score,'utility':s.min_utility_score,'originality':s.min_originality_score,'seo':s.min_seo_score,'vietnamese':s.min_vietnamese_score,'formatting':s.min_formatting_score}
     for dimension,minimum in floors.items():
         if getattr(review.scores,dimension)<minimum: errs.append(f'{dimension} score below mandatory floor {minimum}')
-    result={**review.model_dump(),'quality_score':q,'stage':stage,'deterministic_errors':code_errors,'gate_errors':list(errs),'word_count':count,'content_audit':audit,'writing_contract':writing_contract(a,t,s),'editorial_version':EDITORIAL_VERSION,'score_floors':floors,'gate_passed':not errs}
+    result={**review.model_dump(),'quality_article_digest':digest(a.model_dump()),'quality_score':q,'stage':stage,'deterministic_errors':code_errors,'gate_errors':list(errs),'word_count':count,'content_audit':audit,'writing_contract':writing_contract(a,t,s),'editorial_version':EDITORIAL_VERSION,'score_floors':floors,'gate_passed':not errs}
     if plan is not None and stage.startswith('final_review') and not errs:
         checkpoint(root,ai.run_id,t,ev,stage,review,ai.report)
         # Stabilize the text-only runtime examples before the expensive final
@@ -169,7 +176,12 @@ def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring,resumed=False,plan=
                 before=measure_depth(article,t,s)
                 indices,additional=narrative_targets(before)
                 if not indices and not additional: break
-                article,used=deepen_if_needed(root,s,t,article,ev,brief,ai,history,label,prompt,bounded_data,checkpoint,plan=plan,focus=stalled,attempt=attempt)
+                try:
+                    article,used=deepen_if_needed(root,s,t,article,ev,brief,ai,history,label,prompt,bounded_data,checkpoint,plan=plan,focus=stalled,attempt=attempt)
+                except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable): raise
+                except AIError:
+                    ai.report['warnings'].append('Prose repair response failed; retaining current-run manuscript')
+                    used=1
                 improved=measure_depth(article,t,s)['deficit']<before['deficit']
                 if not used or (stalled and not improved): break
                 stalled=not improved
@@ -186,7 +198,11 @@ def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring,resumed=False,plan=
                 targets=[i for i in workflow_targets(article,before) if attempts.get(i,0)<2]
                 if not targets: break
                 index=targets[0]; attempts[index]=attempts.get(index,0)+1
-                article,_=repair_workflow_step(root,s,t,article,ev,brief,ai,history,label,index,prompt,bounded_data,checkpoint,plan,attempts[index])
+                try:
+                    article,_=repair_workflow_step(root,s,t,article,ev,brief,ai,history,label,index,prompt,bounded_data,checkpoint,plan,attempts[index])
+                except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable): raise
+                except AIError:
+                    ai.report['warnings'].append('Workflow repair response failed; retaining current-run manuscript')
             return article
         if remaining<=0: return article
         article,used=expand_if_needed(root,s,t,article,ev,brief,ai,history,label,
@@ -200,7 +216,10 @@ def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring,resumed=False,plan=
         a,_=normalize_article(a,ev,canonicalize=s.prompt_format_policy!='adaptive')
         if s.prompt_format_policy=='adaptive' and s.max_repairs and validate_claims(a,ev):
             from .precision_repair import repair_claims
-            a=repair_claims(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint)
+            try:
+                a=repair_claims(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint)
+            except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable): raise
+            except AIError: ai.report['warnings'].append('Citation patch request failed; continuing current-run local repair')
         a=complete(a,'resumed' if resumed else 'draft')
         def local_result(article):
             errors=sorted(local_errors(article,t,ev,history,s,brief))
@@ -213,7 +232,11 @@ def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring,resumed=False,plan=
         final,errs,warns,count=local_result(a)
         # Structural deficits are recoverable. Never spend review tokens on a
         # candidate that cannot pass the code gate in its current revision.
-        if not measure_depth(a,t,s)['errors'] and errs and s.max_repairs:
+        if errs and fresh_only(s) and s.prompt_format_policy=='adaptive':
+            from .local_completion import complete_local
+            a=complete_local(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint,plan)
+            final,errs,warns,count=local_result(a)
+        elif not measure_depth(a,t,s)['errors'] and errs and s.max_repairs:
             p=prompt(root,'article_writer','editorial_revision','repair')
             ai.stage='local_blocker_repair'
             data=bounded_data(ev,{'topic':t.model_dump(),'research_brief':brief.model_dump(),'article_to_repair':a.model_dump(),'review':{'gate_errors':errs,'deterministic_errors':errs},'writing_contract':writing_contract(a,t,s),'source_policy':source_policy(t,ev,s),**({'editorial_plan':plan.model_dump()} if plan else {})},p,s,Article)
@@ -257,6 +280,14 @@ def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring,resumed=False,plan=
                     a,_=repair_workflow_step(root,s,t,a,ev,brief,ai,history,'runtime',item['index'],prompt,bounded_data,checkpoint,plan,attempt+1,runtime_failure=feedback)
                 if a==old: break
                 final,errs,warns,count=evaluate(root,s,t,a,ev,brief,ai,history,scoring,f'final_review_after_trial_repair_{attempt+1}',plan=plan)
+                rounds.append(final)
+                continue
+            if fresh_only(s) and s.prompt_format_policy=='adaptive' and s.draft_generation_policy=='section_first':
+                from .semantic_completion import semantic_patch
+                candidate=semantic_patch(root,s,t,a,ev,brief,plan,ai,history,final,revision_feedback(final),prompt,bounded_data,checkpoint,attempt+1)
+                if candidate==a: continue
+                a=candidate
+                final,errs,warns,count=evaluate(root,s,t,a,ev,brief,ai,history,scoring,f'final_review_after_semantic_patch_{attempt+1}',plan=plan)
                 rounds.append(final)
                 continue
             p=prompt(root,'article_writer','editorial_revision','repair')
@@ -333,6 +364,18 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
     ai=None
     clean_run=fresh_only(s)
     report['editorial_run_policy']=s.editorial_run_policy
+    report['draft_generation_policy']=s.draft_generation_policy
+    report['github_event_sha']=os.getenv('GITHUB_SHA','')
+    report['git_ref']=os.getenv('GITHUB_REF','')
+    # The event SHA can differ from a checkout of the current default branch.
+    # Report only the actual checked-out commit when Git is available.
+    import subprocess
+    try:
+        head=subprocess.run(['git','rev-parse','HEAD'],cwd=root,capture_output=True,text=True,timeout=5,check=True).stdout.strip()
+        report['git_sha']=head if re.fullmatch(r'[0-9a-f]{40,64}',head) else ''
+    except (OSError,subprocess.SubprocessError): report['git_sha']=''
+    expected=os.getenv('AI_TREND_EXPECTED_VERSION','').strip()
+    if expected and expected!=APPLICATION_VERSION: raise ConfigError('Application version mismatch: expected '+expected+'; running '+APPLICATION_VERSION)
     if clean_run and args.mode in ('full','discovery-only'):
         report['previous_work_ignored']={'pending_topics':len(state.data['pending']),'persistent_ai_cache_entries':len(state.data['cache']),'historical_stall_records':len(state.data.get('completion_stalls',{}))}
         # Preserve historical reports, cache, model ledger and published index.
@@ -391,11 +434,20 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
             hint=remaining if isinstance(remaining,int) and not isinstance(remaining,bool) and remaining>=0 else 10000
             return (0,deficit(writing_contract(saved[1],candidate,s)),hint)
         if not clean_run: scored=sorted(scored,key=completion_priority)
+        elif s.draft_generation_policy=='section_first' and s.prompt_format_policy=='adaptive':
+            from .selection import diversify_attempts
+            scored=diversify_attempts(scored,report['topic_decisions'])
+            execution_rank={topic_key(item[1]):i for i,item in enumerate(scored,1)}
+            for row in report['topic_decisions']:
+                if row['topic_id'] in execution_rank: row['execution_rank']=execution_rank[row['topic_id']]
+            report['candidate_attempt_policy']='Highest current rank first; early alternative evidence class from current attention or recent activity when available.'
         if s.fresh_discovery and not clean_run:
             report['fresh_discovery_policy']='Refresh all configured sources and compare observed signals; finish recoverable work first unless held.'
         report['completion_candidates']=[{'topic_id':topic_key(t),'resumable':topic_key(t) in recoverable} for _,t,_ in scored]
         active=0; research_trials=0
         candidate_limit=max(limit,s.completion_candidate_attempts) if s.prompt_format_policy=='adaptive' else limit
+        research_limit=max(candidate_limit,3*limit)*(2 if clean_run else 1)
+        report['candidate_budget']={'manuscripts':candidate_limit,'research_candidates':research_limit}
         def skip_published(t,evidence,stage,article=None):
             hit=check_published(t,state.published_posts,report,stage,evidence[0].url,article)
             if hit:
@@ -406,7 +458,7 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                 return True
             return False
         for score,t,evidence in scored:
-            if deep_enabled(s) and (active>=candidate_limit or research_trials>=max(candidate_limit,3*limit)): break
+            if deep_enabled(s) and (active>=candidate_limit or research_trials>=research_limit): break
             if report['generated_articles']>=limit: break
             if duplicate(t,state.data['history']): report['duplicate_topics']+=1; pending_remove(state,t); continue
             if skip_published(t,evidence,'before_research'): continue
@@ -450,9 +502,14 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                     report['research_reports'].append({'topic':t.title,'status':'prewrite_rejected','errors':plan_errors,**dossier_info(evidence)})
                     report['rejected_topics']+=1; rejected_hold(state,t,evidence); pending_remove(state,t); state.save(); continue
                 if not restored:
-                    data=bounded_data(evidence,{'topic':t.model_dump(),'research_brief':brief.model_dump(),'editorial_plan':plan.model_dump(),'website':s.target_website,'language':s.language,'writing_contract':writing_contract(None,t,s),'source_policy':source_policy(t,evidence,s)},p,s,Article)
-                    ai.stage='draft'
-                    article,fixes=normalize_article(ai.ask(p,data,Article),evidence,canonicalize=s.prompt_format_policy!='adaptive')
+                    if clean_run and deep_enabled(s) and s.prompt_format_policy=='adaptive' and s.draft_generation_policy=='section_first':
+                        from .drafting import draft_article
+                        raw=draft_article(root,s,t,evidence,brief,plan,ai,prompt,bounded_data,checkpoint)
+                    else:
+                        data=bounded_data(evidence,{'topic':t.model_dump(),'research_brief':brief.model_dump(),'editorial_plan':plan.model_dump(),'website':s.target_website,'language':s.language,'writing_contract':writing_contract(None,t,s),'source_policy':source_policy(t,evidence,s)},p,s,Article)
+                        ai.stage='draft'
+                        raw=ai.ask(p,data,Article)
+                    article,fixes=normalize_article(raw,evidence,canonicalize=s.prompt_format_policy!='adaptive')
                     report.setdefault('citation_normalizations',[]).extend({'topic_id':topic_key(t),'stage':ai.stage,**f} for f in fixes)
                     checkpoint(root,run,t,evidence,'draft',article,report)
                 active+=1
@@ -526,8 +583,30 @@ def summary(report):
     # No untrusted text in Markdown table / GitHub commands.
     lines=['# AI Trend & Blog Intelligence '+report.get('application_version',report.get('editorial_version',EDITORIAL_VERSION)),f"Status: **{report['status']}**",'', '| Metric | Value |','|---|---:|']
     for k in ('sources_checked','sources_successful','sources_failed','discovered_topics','duplicate_topics','selected_topics','rejected_topics','generated_articles','api_requests','token_usage','cache_hits'): lines.append(f'| {k.replace("_"," ")} | {report[k]} |')
+    if report.get('git_sha'): lines.extend(['', 'Commit: '+re.sub(r'[^a-fA-F0-9]','',report['git_sha'])[:64]])
+    if report.get('draft_generation_policy'): lines.append('Draft generation: '+report['draft_generation_policy'])
     lines.extend(['','Model(s): '+', '.join(report['models_used']),'','## Editorial quality','| Article | Score | Status |','|---|---:|---|'])
-    for i,row in enumerate(report['quality_gate_results'],1): lines.append(f"| {i} | {row['score']} | {row['status']} |")
+    for i,row in enumerate(report['quality_gate_results'],1):
+        score='Not reviewed' if row['score'] is None else row['score']
+        lines.append(f"| {i} | {score} | {row['status']} |")
+    # Exact validator diagnostics are useful in Actions without downloading a
+    # large JSON report. Escape control characters/Markdown/HTML in all text.
+    from html import escape
+    def safe_detail(value):
+        return escape(re.sub(r'[\x00-\x1f\x7f`|]+',' ',str(value)).replace('::',': :')[:350],quote=True)
+    rejected=[(i,row) for i,row in enumerate(report['quality_gate_results'],1) if row.get('status')=='rejected']
+    if rejected:
+        lines.extend(['','## Article rejection details'])
+        for i,row in rejected:
+            phase='Local preflight (AI review not called)' if row.get('score') is None else 'Quality / integrity / runtime / export gate'
+            lines.append(f"- Article {i}: {safe_detail(row.get('topic',''))} — {phase}")
+            for error in row.get('errors',[]): lines.append('  - '+safe_detail(error))
+    research_rejected=[row for row in report.get('research_reports',[]) if row.get('status') in ('rejected','prewrite_rejected','processing_failed')]
+    if research_rejected:
+        lines.extend(['','## Research/prewrite diagnostics (including repaired attempts)'])
+        for row in research_rejected:
+            lines.append('- '+safe_detail(row.get('topic','')))
+            for error in row.get('errors',[]): lines.append('  - '+safe_detail(error))
     lines.extend(['','## Topic selection',f"Eligible: {report.get('qualified_topics',0)}; rejected: {report['rejected_topics']}",'See topic_decisions for each score, source policy and rejection reason.','## Editorial checkpoints'])
     for stage in report.get('stage_progress',[]): lines.append(f"- {stage.get('stage','unknown')}: {stage.get('status','unknown')}")
     for item in report.get('editorial_progress',{}).values():
@@ -556,6 +635,8 @@ def main(argv=None,root=ROOT):
     run=re.sub(r'[^a-zA-Z0-9_-]','-',os.getenv('GITHUB_RUN_ID','test')+'-'+os.getenv('GITHUB_RUN_ATTEMPT','1'))[:100]
     if args.mode in ('reserve','validate','preflight'):
         try:
+            expected=os.getenv('AI_TREND_EXPECTED_VERSION','').strip()
+            if expected and expected!=APPLICATION_VERSION: raise ConfigError('Application version mismatch: expected '+expected+'; running '+APPLICATION_VERSION)
             s,_,_,_,models=load_config(root); state=State(root)
             allowed_models(models,s)
             if args.mode in ('reserve','preflight'): require_live_credentials()

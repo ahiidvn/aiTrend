@@ -6,7 +6,7 @@ from markdown_it import MarkdownIt
 from bs4 import BeautifulSoup
 from .intelligence import words
 
-EDITORIAL_VERSION = '3.0.1'
+EDITORIAL_VERSION = '3.2.0'
 _MD = MarkdownIt('commonmark', {'html': False}).enable('table')
 _VALUE_CHECKS = ('answer_complete', 'specific_analysis', 'actionable', 'coherent',
                  'natural_language', 'metadata_faithful')
@@ -25,11 +25,13 @@ def narrative_blocks(markdown):
 
 
 def audit_article(article, topic, settings, brief=None):
+    from .depth import enabled, adaptive, paragraphs
+    measure_blocks=paragraphs if enabled(settings) and adaptive(settings) else narrative_blocks
     blocks = [p for text in (article.introduction, *(x.markdown for x in article.sections),
-                              article.conclusion) for p in narrative_blocks(text)]
+                              article.conclusion) for p in measure_blocks(text)]
     prose = ' '.join(blocks)
     prose_words = len(words(prose))
-    section_counts = [sum(len(words(p)) for p in narrative_blocks(x.markdown)) for x in article.sections]
+    section_counts = [sum(len(words(p)) for p in measure_blocks(x.markdown)) for x in article.sections]
     prompts = sum(len(words(x.prompt)) for x in article.workflow_steps)
     sentences = [normalize(x) for block in blocks for x in re.split(r'(?<=[.!?])\s+|\n+', block)]
     long_sentences = [x for x in sentences if len(x.split()) >= 14]

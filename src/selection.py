@@ -33,6 +33,11 @@ def related(anchor, other):
         # Require the specific repository name or full slug in another source.
         name=repo.split('/')[-1]
         return repo in (other.url+' '+other.title+' '+other.text[:10000]).casefold() or (len(name)>=5 and name in other.title.casefold() and bool(overlap))
+    # A generic agent/workflow description is not corroboration of another product.
+    # Require explicit repository identity if the supporting document is a repo.
+    other_repo=repository_key(other)
+    if other_repo and other_repo not in (anchor.url+' '+anchor.title+' '+anchor.text[:10000]).casefold():
+        return False
     return (len(overlap)>=2 and len(overlap)/max(1,min(len(a),len(b)))>=.35) or (len(a)>=3 and len(a&body)/len(a)>=.7 and bool(overlap))
 
 def content_type_for(anchor,category):
@@ -51,7 +56,7 @@ def make_topic(anchor, args, cats):
     category=args.category or anchor.category
     if category not in cats: category='general'
     is_prompt=category=='prompts'
-    product=args.product or anchor.source
+    product=args.product or repository_key(anchor) or anchor.source
     if is_prompt and anchor.evergreen and not args.product: product=repository_key(anchor) or 'AI Prompt Engineering'
     # Source title is the stable event identity; no fabricated release date or status.
     content_type=content_type_for(anchor,category)
@@ -154,3 +159,23 @@ def select_candidates(ev,state,s,cats,scoring,args,report):
         result.append((score,t,evidence))
     report['qualified_topics']=len(result)
     return result
+
+
+def diversify_attempts(scored, decisions):
+    """Keep hottest first; reserve an early alternative with different evidence.
+
+    This changes the *attempt order*, never discovery eligibility or source
+    standards. Use only current-attention/recent-activity alternatives when
+    the first topic is current. No stale candidate is brought back.
+    """
+    if len(scored)<2: return scored
+    rows={x['topic_id']:x for x in decisions}
+    def evidence_kind(item):
+        _,t,ev=item
+        row=rows.get(topic_key(t),{})
+        return ('repository' if repository_key(ev[0]) else 'official' if ev[0].official else 'other', row.get('source_policy'))
+    first=scored[0]; first_row=rows.get(topic_key(first[1]),{})
+    band=first_row.get('current_signal_band')
+    acceptable={'current_attention','recent_activity'} if band in ('current_attention','recent_activity') else {'current_attention','recent_activity','established','unconfirmed'}
+    index=next((i for i,item in enumerate(scored[1:],1) if evidence_kind(item)!=evidence_kind(first) and rows.get(topic_key(item[1]),{}).get('current_signal_band') in acceptable),None)
+    return [first,scored[index],*scored[1:index],*scored[index+1:]] if index is not None else scored
