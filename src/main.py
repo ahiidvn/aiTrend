@@ -2,10 +2,10 @@ import argparse, json, os, sys, re, time
 from datetime import datetime
 from pathlib import Path
 from .config import ROOT,load_config,allowed_models,ConfigError,require_live_credentials,fresh_only
-from .storage import State,StateError,atomic_json,atomic_text,stamp,digest,slug
+from .storage import State,StateError,atomic_json,atomic_text,stamp,digest,slug,now
 from .network import Fetcher
 from .collect import collect,sitemap_links
-from .ai import Gemini,AIError,QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,PayloadTooLarge,estimate_tokens,GUARD,budget_snapshot
+from .ai import Gemini,AIError,QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,PayloadTooLarge,OutputTruncated,estimate_tokens,GUARD,budget_snapshot
 from .schemas import TopicBatch,Article,Review,ReleaseReview,ResearchBrief,Expansion
 from .research import validate_brief, dossier_info, source_policy, citation_contract
 from .evidence_ids import normalize_brief, normalize_article
@@ -20,11 +20,20 @@ from .depth import enabled as deep_enabled, measure as measure_depth
 from .published import sync as sync_published, check as check_published
 from .release_qa import required as release_qa_required, contract as release_qa_contract, errors as release_qa_errors, risk_diagnostics
 
-APPLICATION_VERSION='3.2.6'
+APPLICATION_VERSION='3.2.7'
 
 STATUSES={'SUCCESS','PARTIAL_SUCCESS','NO_QUALIFIED_TOPICS','RATE_LIMITED','QUOTA_EXHAUSTED','CONFIG_ERROR','FAILED','DRY_RUN','DISCOVERY_ONLY','DEFERRED','QUALITY_REJECTED'}
 def report_base(run,mode):
     return dict(application_version=APPLICATION_VERSION,run_id=run,mode=mode,started_at=stamp(),status='FAILED',sources_checked=0,sources_successful=0,sources_failed=0,discovered_topics=0,duplicate_topics=0,selected_topics=0,rejected_topics=0,generated_articles=0,quality_gate_results=[],research_reports=[],topic_decisions=[],stage_progress=[],models_used=[],model_attempts=[],model_skips=[],api_requests=0,token_usage=0,cache_hits=0,warnings=[],errors=[],output_paths=[],ready_output_paths=[],rejected_output_paths=[],checkpoint_paths=[],citation_normalizations=[],completion_attempts=[],depth_completion_attempts=[],workflow_completion_attempts=[],editorial_progress={},resumed_checkpoints=[],reused_workflow_patches=[],completion_queue=[],preflight_deferrals=[],prewrite_integrity=[],integrity_reviews=[],editorial_version=EDITORIAL_VERSION)
+def stage_costs(attempts):
+    from .ai import stage_family
+    rows={}
+    for x in attempts:
+        r=rows.setdefault(stage_family(x.get('stage','unknown')),{'requests':0,'successes':0,'contract_failures':0,'seconds':0.,'input_bytes':0,'reported_tokens':0})
+        r['requests']+=1;r['successes']+=x.get('outcome')=='success';r['contract_failures']+=x.get('contract_valid') is False
+        r['seconds']=round(r['seconds']+x.get('duration_seconds',0),2);r['input_bytes']+=x.get('input_bytes',0);r['reported_tokens']+=x.get('reported_tokens',0)
+    return rows
+
 def generation_metrics(report,active):
     """Keep manuscript quality, audit reliability and provider efficiency separate."""
     audits=report.get('strict_release_audits',[])
@@ -39,6 +48,10 @@ def generation_metrics(report,active):
             'audit_recovery_responses':sum(r.get('wave',0)>0 and 'returned' in r for x in audits for r in x.get('recovery',[])),
             'model_transport_successes':sum(x.get('outcome')=='success' for x in attempts),
             'model_contract_failures':sum(x.get('contract_valid') is False for x in attempts),
+            'candidate_deferrals':len(report.get('candidate_deferrals',[])),
+            'provider_failed_seconds':round(sum(x.get('duration_seconds',0) for x in attempts if x.get('outcome')!='success'),2),
+            'recovery_wait_seconds':round(sum(x.get('wait_seconds',0) for x in report.get('recovery_retries',[])),2),
+            'stage_costs':stage_costs(attempts),
             'source_overlap_rejections':sum('Long verbatim source overlap' in x.get('errors',[]) for x in report.get('quality_gate_results',[])),
             'api_requests_per_ready_article':round(calls/ready,2) if ready else None,
             'tokens_per_ready_article':round(report['token_usage']/ready,2) if ready else None}
@@ -83,6 +96,7 @@ def pending_remove(state,t):
     state.data['pending']=[p for p in state.data['pending'] if p.get('id')!=topic_key(t)]
 
 def evaluate(root,s,t,a,ev,brief,ai,history,scoring,stage,plan=None):
+    getattr(ai,'report',{}).setdefault('current_review_digests',{})[topic_key(t)]=digest(a.model_dump())
     errs,warns,count=validate_article(a,t,ev,history,s=s)
     audit=audit_article(a,t,s,brief)
     overlap=overlap_report(a,ev)
@@ -119,7 +133,8 @@ def evaluate(root,s,t,a,ev,brief,ai,history,scoring,stage,plan=None):
     split=False
     try:
         data=bounded_data(ev,payload,p,s,response_schema)
-    except PayloadTooLarge as exc:
+        review=ai.ask(p,data,response_schema,max_output=6500 if strict_qa else 6000)
+    except (PayloadTooLarge,OutputTruncated) as exc:
         if not strict_qa: raise
         # Keep the entire article, negative diagnostics and related records.
         # Risk assessments can be returned independently in smaller batches.
@@ -128,10 +143,26 @@ def evaluate(root,s,t,a,ev,brief,ai,history,scoring,stage,plan=None):
         payload=compact_projection(payload)
         payload['content_audit']={**payload['content_audit'],'risk_passages':[],'risk_review_deferred':True}
         p=prompt(root,'quality_review')+'\nOversize transport fallback: assess the ENTIRE article and all publication criteria as usual. Risk records are requested in separate evidence batches; return risk_checks=[] in this call. No automatic release approval. Report unsupported facts and negative findings even though risk records are deferred.'
-        ai.report.setdefault('payload_recovery',[]).append({'topic_id':topic_key(t),'stage':stage,'strategy':'split_risk_records','required_bytes':exc.required_bytes,'cap_bytes':exc.cap_bytes,'risk_count':len(audit['risk_passages'])})
+        ai.report.setdefault('payload_recovery',[]).append({'topic_id':topic_key(t),'stage':stage,'strategy':'split_risk_records','required_bytes':getattr(exc,'required_bytes',None),'cap_bytes':getattr(exc,'cap_bytes',None),'trigger':type(exc).__name__,'risk_count':len(audit['risk_passages'])})
         data=bounded_data(ev,payload,p,s,response_schema)
+        ai.stage=stage+'_core'
+        try:
+            review=ai.ask(p,data,response_schema,max_output=6500)
+        except OutputTruncated:
+            # The remaining output can still be too large for a full reviewer.
+            # Split only the response contract, not the manuscript or evidence.
+            from .schemas import QualityScoreResponse,PublicationDecisionsResponse
+            qprompt=p+'\nReturn ONLY scores, reader value and factual/editorial issues. Read the entire article. Do not return publication or risk records.'
+            ai.stage=stage+'_scores'
+            qresponse=ai.ask(qprompt,bounded_data(ev,payload,qprompt,s,QualityScoreResponse),QualityScoreResponse,max_output=4500)
+            checkpoint(root,ai.run_id,t,ev,ai.stage,qresponse,ai.report)
+            pprompt=p+'\nReturn ONLY six publication_qa and all related_checks. Read the entire article, including all deterministic and negative findings. No scores or risk records.'
+            ai.stage=stage+'_publication'
+            pub=ai.ask(pprompt,bounded_data(ev,payload,pprompt,s,PublicationDecisionsResponse),PublicationDecisionsResponse,max_output=4500)
+            checkpoint(root,ai.run_id,t,ev,ai.stage,pub,ai.report)
+            review=ReleaseReview.model_validate({**qresponse.model_dump(),**pub.model_dump(),'risk_checks':[]})
+            ai.report.setdefault('payload_recovery',[]).append({'topic_id':topic_key(t),'stage':stage,'strategy':'split_scores_publication_risks','trigger':'OutputTruncated'})
     code_errors=list(errs)
-    review=ai.ask(p,data,response_schema,max_output=6500 if strict_qa else 6000)
     if strict_qa:
         from .evidence_release import bind_passages,errors as risk_errors
         review=bind_passages(review.model_copy(deep=True),ev)
@@ -156,6 +187,9 @@ def evaluate(root,s,t,a,ev,brief,ai,history,scoring,stage,plan=None):
     for dimension,minimum in floors.items():
         if getattr(review.scores,dimension)<minimum: errs.append(f'{dimension} score below mandatory floor {minimum}')
     result={**review.model_dump(),'quality_article_digest':digest(a.model_dump()),'quality_score':q,'stage':stage,'deterministic_errors':code_errors,'gate_errors':list(errs),'word_count':count,'content_audit':audit,'writing_contract':writing_contract(a,t,s),'editorial_version':EDITORIAL_VERSION,'score_floors':floors,'gate_passed':not errs}
+    if plan is not None and stage.startswith('final_review'):
+        ai.report.setdefault('latest_quality_reviews',{})[topic_key(t)]={'score':q,'article_digest':result['quality_article_digest'],'stage':stage,'gate_errors':list(errs),'score_floors':floors}
+        checkpoint(root,ai.run_id,t,ev,'quality_core_result',result,ai.report,list(errs))
     if plan is not None and stage.startswith('final_review') and not errs:
         if strict_qa:
             from .strict_release import run_audit
@@ -536,7 +570,7 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
             execution_rank={topic_key(item[1]):i for i,item in enumerate(scored,1)}
             for row in report['topic_decisions']:
                 if row['topic_id'] in execution_rank: row['execution_rank']=execution_rank[row['topic_id']]
-            report['candidate_attempt_policy']='Highest current rank first; early alternative evidence class from current attention or recent activity when available.'
+            report['candidate_attempt_policy']='Preserve current signal band and hot-trend priority; within band use bounded evidence feasibility, then early alternative evidence class.'
         if s.fresh_discovery and not clean_run:
             report['fresh_discovery_policy']='Refresh all configured sources and compare observed signals; finish recoverable work first unless held.'
         report['completion_candidates']=[{'topic_id':topic_key(t),'resumable':topic_key(t) in recoverable} for _,t,_ in scored]
@@ -688,7 +722,19 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                     else:
                         rejected_hold(state,t,evidence); pending_remove(state,t)
                 state.prune(s); state.save()
-            except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,ConfigError):
+            except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,ConfigError) as exc:
+                if clean_run:
+                    record_deferral(report,t,exc,ai)
+                    state.save()
+                    # No rotation across shared limits. One bounded switch to
+                    # a different current candidate after stage recovery.
+                    if isinstance(exc,(ProviderUnavailable,RateLimited)) and getattr(ai,'deadline',None) is not None and not (getattr(ai,'shared_rate_until',None) and ai.shared_rate_until>now()) and report.get('provider_candidate_switches',0)<1:
+                        delay=ai.next_available_delay()
+                        if delay is not None and delay<=s.transient_wait_seconds and ai.remaining_seconds()>delay+180 and research_trials<research_limit and active<candidate_limit:
+                            report['provider_candidate_switches']=report.get('provider_candidate_switches',0)+1
+                            report.setdefault('candidate_recovery',[]).append({'topic_id':topic_key(t),'action':'switch_current_candidate','wait_seconds':round(delay,2)})
+                            if delay: ai._wait(delay+.25)
+                            continue
                 pending_add(state,t,evidence,'resume interrupted editorial stages',s); state.save(); raise
             except AIError as exc:
                 stage=getattr(ai,'stage','unspecified')
@@ -703,13 +749,34 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
         report['generation_metrics']=generation_metrics(report,active)
         if not report['generated_articles'] and not report['quality_gate_results'] and report.get('published_duplicates_skipped',0) and not any(x.get('status') in ('processing_failed','prewrite_rejected','rejected') for x in report['research_reports']):
             report['status']='NO_QUALIFIED_TOPICS'; return
-        report['status']='SUCCESS' if report['generated_articles'] and not report['sources_failed'] and not any(x['status']=='rejected' for x in report['quality_gate_results']) and not any(x['status']=='processing_failed' for x in report['research_reports']) else 'PARTIAL_SUCCESS' if report['generated_articles'] else 'FAILED' if any(x['status']=='processing_failed' for x in report['research_reports']) else 'DEFERRED' if deep_enabled(s) and any(x.get('disposition')=='resume' for x in report['completion_queue']) else 'QUALITY_REJECTED' if report['quality_gate_results'] or report['research_reports'] else 'FAILED'
+        report['status']='SUCCESS' if report['generated_articles'] and not report['sources_failed'] and not any(x['status']!='ready' for x in report['quality_gate_results']) and not any(x['status']=='processing_failed' for x in report['research_reports']) else 'PARTIAL_SUCCESS' if report['generated_articles'] else 'FAILED' if any(x['status']=='processing_failed' for x in report['research_reports']) else 'DEFERRED' if report.get('candidate_deferrals') or (deep_enabled(s) and any(x.get('disposition')=='resume' for x in report['completion_queue'])) else 'QUALITY_REJECTED' if report['quality_gate_results'] or report['research_reports'] else 'FAILED'
     finally:
         if 'active' in locals():
             report['generation_metrics']=generation_metrics(report,active)
+            if 'candidate_budget' in report: report['candidate_budget'].update(manuscripts_attempted=active,research_attempted=research_trials,goal_met=report['generated_articles']>=limit)
         state.prune(s); state.save()
         report['budget']=budget_snapshot(state,s,run,models)
         report['pending_topics']=len(state.data['pending'])
+
+def record_deferral(report,t,exc,ai):
+    key=topic_key(t); stage=getattr(ai,'stage','unspecified')
+    audit=next((x for x in reversed(report.get('strict_release_audits',[])) if x.get('topic_id')==key),{})
+    stage=audit.get('interrupted_stage') or stage
+    core=report.get('latest_quality_reviews',{}).get(key,{})
+    current=report.get('current_review_digests',{}).get(key)
+    if current and core.get('article_digest')!=current: core={}
+    if current and audit.get('article_digest')!=current: audit={};stage=getattr(ai,'stage','unspecified')
+    status='deferred_runtime' if isinstance(exc,RequestBudget) else 'deferred_quota' if isinstance(exc,QuotaExhausted) else 'deferred_config' if isinstance(exc,ConfigError) else 'deferred_provider'
+    issues=[f"Strict release {x['code']} at {x['block_id']}: {x['reason']}" for x in audit.get('issues',[])]
+    errors=list(dict.fromkeys([*core.get('gate_errors',[]),*issues,str(exc)]))
+    row={'topic_id':key,'topic':t.title,'score':core.get('score'),'status':status,'stage':stage,'errors':errors,'failure_type':type(exc).__name__,'audit_incomplete':True,'quality_article_digest':core.get('article_digest'),'strict_release':{k:v for k,v in audit.items() if k!='batches'},'editorial_version':EDITORIAL_VERSION}
+    report.setdefault('quality_gate_results',[]).append(row)
+    report.setdefault('candidate_deferrals',[]).append({'topic_id':key,'stage':stage,'status':status,'failure_type':type(exc).__name__,'disposition':'archived_not_queued'})
+    for entry in reversed(report.get('completion_queue',[])):
+        if entry['topic_id']==key:
+            entry.update(status=status,disposition='archived_not_queued',failed_stage=stage,failure_type=type(exc).__name__);break
+    report.setdefault('editorial_progress',{}).setdefault(key,{}).update(publishable=False,stage=stage,last_review_stage=stage,last_quality_score=core.get('score'),remaining_errors=errors,status=status,audit_incomplete=True)
+
 
 def summary(report):
     # No untrusted text in Markdown table / GitHub commands.
@@ -733,6 +800,7 @@ def summary(report):
             phase='Local preflight (AI review not called)' if row.get('score') is None else 'Quality / integrity / runtime / export gate'
             lines.append(f"- Article {i}: {safe_detail(row.get('topic',''))} — {phase}")
             for error in row.get('errors',[]): lines.append('  - '+safe_detail(error))
+    for row in report.get('candidate_deferrals',[]): lines.append('- Deferred candidate '+safe_detail(row.get('topic_id',''))+': '+safe_detail(row.get('stage',''))+' / '+safe_detail(row.get('failure_type','')))
     research_rejected=[row for row in report.get('research_reports',[]) if row.get('status') in ('rejected','prewrite_rejected','processing_failed')]
     if research_rejected:
         lines.extend(['','## Research/prewrite diagnostics (including repaired attempts)'])

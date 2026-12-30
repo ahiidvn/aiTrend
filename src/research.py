@@ -110,6 +110,11 @@ def validate_brief(brief,t,evidence,s):
             errors.append('Research finding references unknown or missing evidence'); continue
         quote=normalized(f.excerpt)
         if not grounded(f.excerpt,index[f.excerpt_source_id]): errors.append('Research evidence excerpt is not grounded'); continue
+        from .config import fresh_only
+        if fresh_only(s):
+            from .claim_evidence import missing_quantities
+            missing=missing_quantities(f.statement,f.excerpt)
+            if missing: errors.append('Research finding quantity not supported by its cited passage: '+', '.join(missing))
         used.add(f.excerpt_source_id)
         key=(f.excerpt_source_id,quote)
         if key in excerpts: errors.append('Research findings reuse the same evidence excerpt')

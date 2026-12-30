@@ -63,6 +63,25 @@ class Review(Strict):
     risk_checks:list[RiskDecision]=Field(default_factory=list)
     related_checks:list[RelatedDecision]=Field(default_factory=list)
 
+class QualityScoreResponse(Strict):
+    scores:QualityScores
+    supported:bool
+    original:bool
+    fake_experience:bool
+    factual_issues:list[str]
+    issues:list[str]
+    improvements:list[str]
+    criterion_notes:CriterionNotes
+    reader_value:ReaderValue
+    blocking_issues:list[str]
+
+class PublicationDecisionsResponse(Strict):
+    publication_qa:PublicationQA
+    related_checks:list[RelatedDecision]
+
+class PrewriteNovelty(Strict):
+    related_checks:list[RelatedDecision]
+
 class ReleaseReview(Review):
     publication_qa:PublicationQA
     risk_checks:list[RiskDecision]

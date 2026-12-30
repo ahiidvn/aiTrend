@@ -4,7 +4,7 @@ import math
 import re
 from .schemas import Article, Expansion, ResearchBrief, Topic
 from .intelligence import words, topic_key
-from .storage import slug
+from .storage import digest,slug
 from .content_audit import audit_article
 from .editorial import sections_text, validate_article, validate_claims
 from .research import PROMPT_TYPES, is_prompt_topic, validate_brief, source_policy
@@ -245,7 +245,7 @@ def _record_progress(root,s,t,a,ev,brief,ai,history,checkpoint):
     from .storage import safe_path, atomic_text
     from .editorial import assemble, markdown_escape
     directory=safe_path(root/'reports','checkpoints',slug(ai.run_id),topic_key(t))
-    progress={'stage':ai.stage,'narrative_words':m['narrative_words'],'developed_sections':m['developed_sections'],'remaining_deficit':m['deficit'],'remaining_errors':errs,'checkpoint':(directory/'best_revision.json').relative_to(root).as_posix(),'publishable':False}
+    progress={'stage':ai.stage,'article_digest':digest(a.model_dump()),'narrative_words':m['narrative_words'],'developed_sections':m['developed_sections'],'remaining_deficit':m['deficit'],'remaining_errors':errs,'checkpoint':(directory/'best_revision.json').relative_to(root).as_posix(),'publishable':False}
     # Inspectable Markdown is deliberately outside output/. Never export HTML
     # here or label the candidate ready. Skip previews with unsafe markup/links.
     unsafe=any('Unapproved' in x or 'placeholder' in x.lower() or 'unsafe URL' in x or 'Unknown claim evidence ID' in x or 'Claim excerpt not present' in x for x in errs)

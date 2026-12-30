@@ -74,6 +74,19 @@ def rank_topic(t,ev,s,weights):
         t.scores.freshness,t.scores.trend=rank_signals(ev[0],ev,s)
     return weighted(t.scores,weights,TOPIC_MAX)
 
+def editorial_feasibility(t,ev,related_count=0):
+    """Heuristic for scheduling, not a score or automatic approval of content."""
+    anchor=ev[0]; title=anchor.title.casefold(); text=anchor.text[:16000]
+    recap=bool(re.search(r'\b(?:recap|announcements|roundup|updates|year in review|latest .* news)\b',title))
+    numeric=len(re.findall(r'\d+(?:[.,]\d+)?\s*(?:%|×|x\b|minutes?|hours?|usd|tokens?\b)',text,re.I))
+    high_risk=len(re.findall(r'\b(?:benchmark|pricing|preview|restricted|partners|privacy|sensitive data|rollout|availability)\b',text,re.I))
+    # Favor concrete documentation and a bounded scope, without displacing a
+    # stronger current signal band or using this to reject any topic.
+    support=min(35,len(text)//300)+min(20,8*len(ev))+int(bool(anchor.official or repository_key(anchor)))*15
+    complexity=min(30,(18 if recap else 0)+min(12,numeric*2)+min(12,high_risk))
+    score=max(0,min(100,40+support-complexity-min(12,related_count*4)))
+    return {'score':score,'multi_feature_recap':recap,'numeric_cues':numeric,'restriction_cues':high_risk,'related_post_count':related_count,'policy':'scheduling_only_not_quality'}
+
 def select_candidates(ev,state,s,cats,scoring,args,report):
     ranked=[]; seen=set(); decisions=report.setdefault('topic_decisions',[])
     byid={e.id:e for e in ev}; byurl={e.url:e for e in ev}
@@ -141,6 +154,8 @@ def select_candidates(ev,state,s,cats,scoring,args,report):
             from .trends import current_signal_band, editorial_discovery_class
             band,reason=current_signal_band(anchor,s)
             discovery_class,class_reason=editorial_discovery_class(anchor,s)
+            from .published import research_related
+            row['editorial_feasibility']=editorial_feasibility(t,evidence,len(research_related(t,evidence,getattr(state,'published_posts',[]))))
             row.update(current_signal_band=band,current_signal_reason=reason,editorial_discovery_class=discovery_class,editorial_discovery_reason=class_reason,discovery_origin='current_scan')
         ranked.append((resumed,score,t,evidence,row))
     if clean_run:
@@ -178,6 +193,15 @@ def diversify_attempts(scored, decisions):
     """
     if len(scored)<2: return scored
     rows={x['topic_id']:x for x in decisions}
+    # Preserve discovery order across different signal bands. Within the same
+    # band, add at most six points of feasibility to topic rank. Existing hot
+    # trends cannot be displaced by stale or evergreen material.
+    if any('editorial_feasibility' in rows.get(topic_key(t),{}) for _,t,_ in scored):
+        from .trends import SIGNAL_BANDS
+        def priority(item):
+            score,t,_=item; row=rows.get(topic_key(t),{})
+            return (row.get('editorial_discovery_class')=='hot_trend',SIGNAL_BANDS.get(row.get('current_signal_band'),0),score+.06*row.get('editorial_feasibility',{}).get('score',0))
+        scored=sorted(scored,key=priority,reverse=True)
     def evidence_kind(item):
         _,t,ev=item
         row=rows.get(topic_key(t),{})

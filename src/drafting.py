@@ -220,7 +220,7 @@ def draft_article(root,s,t,ev,brief,plan,ai,prompt,bounded_data,checkpoint):
     final=snapshot()
     plans=[{'index':i,**x.model_dump()} for i,x in enumerate(section_plans,1)]
     ai.report.setdefault('section_plans',{})[topic_key(t)]=plans
-    ai.report.setdefault('drafting_contracts',[]).append({'topic_id':topic_key(t),'strategy':'section_first','planned_sections':count,'written_sections':len(final.sections),'written_slot_ids':sorted(accepted),'missing_slot_ids':[i for i in range(1,count+1) if i not in accepted],'complete_sections':sum(complete(i) for i in accepted),'minimum_words_per_slot':minimum,'target_words_per_slot':target})
+    ai.report.setdefault('drafting_contracts',[]).append({'topic_id':topic_key(t),'strategy':'section_first','planned_sections':count,'written_sections':len(final.sections),'written_slot_ids':sorted(accepted),'missing_slot_ids':[i for i in range(1,count+1) if i not in accepted],'complete_sections':sum(complete(i) for i in accepted),'developed_sections':sum(section_metrics(sec.markdown,contract)['developed'] for sec in accepted.values()),'slot_target_is_advisory_after_global_depth':True,'global_depth_deficit':measure(final,t,s)['deficit'],'global_depth_errors':measure(final,t,s)['errors'],'minimum_words_per_slot':minimum,'target_words_per_slot':target})
     if not accepted:
         ai.report.setdefault('drafting_fallbacks',[]).append({'topic_id':topic_key(t),'reason':['No usable section batch after targeted claim/slot repair']})
         return fallback()

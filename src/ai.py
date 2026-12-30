@@ -36,15 +36,20 @@ def routed_models(models,attempts,stage):
     if len(attempts)<3: return list(models)
     family=stage_family(stage)
     def rank(m):
-        all_rows=[x for x in attempts if x.get('model')==m and x.get('outcome')]
+        # Separate transport from schema/record reliability. A model with no
+        # observations is an exploration candidate, not a preferred reviewer.
+        all_rows=[x for x in attempts if x.get('model')==m and x.get('outcome')][-30:]
         same=[x for x in all_rows if stage_family(x.get('stage',''))==family]
-        # Prefer task-local history once available, with a small global prior.
-        rows=same if len(same)>=2 else all_rows
-        # Semantic contract failure is recorded separately from transport.
-        valid=sum(x['outcome']=='success' and x.get('contract_valid') is not False for x in rows)
-        rate=(valid+1)/(len(rows)+2)
-        avg=sum(x.get('duration_seconds',0) for x in rows)/max(1,len(rows))
-        return (-rate,avg if rows else 10,models.index(m))
+        good=sum(x['outcome']=='success' for x in all_rows)
+        transport=(good+1)/(len(all_rows)+2)
+        valid=[x for x in same if x.get('contract_valid') is not None]
+        contracts=(sum(x['contract_valid'] is True for x in valid)+2)/(len(valid)+3)
+        local=(sum(x['outcome']=='success' for x in same)+2*transport)/(len(same)+2)
+        avg=sum(x.get('duration_seconds',0) for x in all_rows)/max(1,len(all_rows))
+        # Reliable observed transport is preferred; unknown models still remain
+        # available as fallback, rather than being permanently blacklisted.
+        tier=0 if good else 1 if not all_rows else 2
+        return (tier,-(.6*transport+.25*local+.15*contracts),avg if all_rows else 10,models.index(m))
     return sorted(models,key=rank)
 
 
@@ -130,6 +135,7 @@ class Gemini:
             client=genai.Client(api_key=key,http_options=types.HttpOptions(timeout=s.gemini_timeout_seconds*1000,retry_options=types.HttpRetryOptions(attempts=1)))
         self.client=client
         self.deadline=None
+        self.shared_rate_until=None
         # Cache only within this client/execution in fresh-only mode. Never
         # read an old editorial response even if prompts and evidence match.
         self.cache={} if fresh_only(s) else self.state.data['cache']
@@ -204,25 +210,64 @@ class Gemini:
             self.state.save()
             self.last_cache_key=None
 
+    def availability(self,model,n=0):
+        """Return (eligible, delay, reason), keeping permanent and transient separate."""
+        at=now(); q=quota.day_row(self.state,at)
+        if self.shared_rate_until and self.shared_rate_until>at: return True,(self.shared_rate_until-at).total_seconds(),'shared_rate_limit'
+        if q.get('blocked'): return False,0.,'shared_daily_quota'
+        reason=quota.daily_reason(q,model,self.limits[model])
+        if reason: return False,0.,reason
+        if n>self.limits[model].tpm: return False,0.,'input_exceeds_model_tpm'
+        if model in self.unavailable: return False,0.,'unavailable_in_run'
+        health=self.health.get(model,{})
+        try: delay=max(0.,(datetime.fromisoformat(health['until'])-at).total_seconds())
+        except (KeyError,ValueError,TypeError): delay=0.
+        reason=health.get('reason','cooldown')
+        if delay and reason in ('HTTP_404','HTTP_403','HTTP_400','schema_rejected'):
+            return False,delay,reason
+        wait=quota.wait_seconds(quota.windows(self.state,model,at),self.limits[model],n,at)
+        return True,max(delay,wait),reason if delay else 'local_rate_window' if wait else 'available'
+
+    def next_available_delay(self,n=0):
+        eligible=[delay for m in self.models for ok,delay,_ in [self.availability(m,n)] if ok]
+        return min(eligible) if eligible else None
+
     def ask(self,prompt,data,schema,max_output=None):
-        # Retry the same stage, not the whole article. Each sweep obeys the
-        # provider rate ledger and preserves all prior completed checkpoints.
-        for wave in range(self.s.transient_recovery_rounds+1):
+        # A normal retry sweep may be shorter than the cooldown of every model.
+        # In a fresh deadline-bound run allow bounded recovery epochs for the
+        # exact stage (not a restart of the manuscript). Never wait for reset of
+        # daily quota, unsupported models, or beyond the runner reserve.
+        regular=self.s.transient_recovery_rounds
+        extended=bool(fresh_only(self.s) and self.deadline is not None and regular>0)
+        extra=3 if extended else 0
+        wait_total=0.; max_wait_total=min(360.,max(0.,self.remaining_seconds()-90)) if extended else float('inf')
+        for wave in range(regular+extra+1):
             self._retryable=False; self._retry_wait=None
             try:
                 return self._ask_once(prompt,data,schema,max_output)
             except (ProviderUnavailable,RateLimited):
-                if wave>=self.s.transient_recovery_rounds or not self._retryable: raise
+                if wave>=regular+extra or not self._retryable: raise
                 delay=self._retry_wait
                 if delay is None or delay>self.s.transient_wait_seconds: raise
+                if wave>=regular and not (self.shared_rate_until and self.shared_rate_until>now()):
+                    proven={x.get('model') for x in self.report['model_attempts'] if x.get('outcome')=='success'}
+                    reliable=[d for m in self.models if m in proven for ok,d,_ in [self.availability(m)] if ok]
+                    if reliable and min(reliable)<=self.s.transient_wait_seconds: delay=max(delay,min(reliable))
                 delay=max(1.,delay)+random.random()
-                self.report.setdefault('recovery_retries',[]).append({'stage':self.stage,'wave':wave+1,'wait_seconds':round(delay,2)})
+                # An extended epoch waits for a genuine availability window,
+                # with enough time for a call and the final report.
+                if wave>=regular and (not extended or wait_total+delay>max_wait_total or self.remaining_seconds()<=delay+90): raise
+                wait_total+=delay
+                self.report.setdefault('recovery_retries',[]).append({'stage':self.stage,'wave':wave+1,'wait_seconds':round(delay,2),'kind':'deadline_recovery' if wave>=regular else 'normal_retry','remaining_seconds':round(self.remaining_seconds(),2) if self.deadline is not None else None})
                 self.state.save(); self._wait(delay)
 
     def _ask_once(self,prompt,data,schema,max_output=None):
         self.last_cache_key=None
         self.last_was_live=False
         self.ensure_time(5)
+        if self.shared_rate_until and self.shared_rate_until>now():
+            self._retryable=True; self._retry_wait=(self.shared_rate_until-now()).total_seconds()
+            raise RateLimited('Provider reported a shared rate limit; wait before any model call')
         payload=json.dumps(data,ensure_ascii=False,separators=(',',':'))
         guard=GUARD
         if self.stage.startswith('prompt_trial_run_'):
@@ -251,7 +296,13 @@ class Gemini:
                     result=schema.model_validate(cached['data']); self.last_cache_key=key; self.report['cache_hits']+=1; done('cached',model); return result
                 except (ValidationError,KeyError): self.cache.pop(key,None)
         ordered=routed_models(self.models,self.report['model_attempts'],self.stage) if fresh_only(self.s) else self.models
-        if list(ordered)!=list(self.models): self.report.setdefault('model_routing',[]).append({'stage':self.stage,'order':list(ordered)})
+        if fresh_only(self.s):
+            # Filter cooldown/permanent entries before ranking live calls. Keep
+            # the skip loop for provenance and re-evaluation of quota windows.
+            availability={m:self.availability(m,n) for m in ordered}
+            ordered=sorted(ordered,key=lambda m:(not availability[m][0],availability[m][1]>0,availability[m][1]))
+            self.report.setdefault('model_routing',[]).append({'stage':self.stage,'order':[m for m in ordered if availability[m][0] and availability[m][1]<=0], 'deferred':[{'model':m,'delay_seconds':round(v[1],2),'reason':v[2]} for m,v in availability.items() if not v[0] or v[1]>0]})
+        elif list(ordered)!=list(self.models): self.report.setdefault('model_routing',[]).append({'stage':self.stage,'order':list(ordered)})
         for model in ordered:
             q=quota.day_row(self.state,now())
             if q.get('blocked'):
@@ -268,6 +319,10 @@ class Gemini:
             except (ValueError,TypeError): until=None
             if until and until.tzinfo and until>now():
                 self._skip(model,health.get('reason','cooldown'),health.get('until')); failures.append('cooldown'); continue
+            if fresh_only(self.s):
+                ok,delay,reason=self.availability(model,n)
+                if ok and delay>0 and any(self.availability(other,n)[:2]==(True,0.) for other in ordered[ordered.index(model)+1:]):
+                    self._skip(model,reason); failures.append('cooldown'); continue
             key=keys[model]
             for attempt in range(self.s.max_retries+1):
                 try: q,model_usage,minute_entry=self._charge(model,n)
@@ -288,7 +343,9 @@ class Gemini:
                         config['http_options']=types.HttpOptions(timeout=timeout*1000,retry_options=types.HttpRetryOptions(attempts=1))
                     response=self.client.models.generate_content(model=model,contents=prompt_text,config=config)
                     usage=getattr(response,'usage_metadata',None)
-                    self.report['token_usage']+=quota.record_response(self.state,q,model_usage,minute_entry,usage)
+                    reported=quota.record_response(self.state,q,model_usage,minute_entry,usage)
+                    self.report['token_usage']+=reported
+                    self.report['model_attempts'][-1]['reported_tokens']=reported
                     result=read_response(response,schema,self.report['model_attempts'][-1])
                     self.report['model_attempts'][-1].update(outcome='success',duration_seconds=round(time.monotonic()-started,2))
                     self.health.pop(model,None)
@@ -307,7 +364,7 @@ class Gemini:
                         # Report only field paths/types, never raw response or secret values.
                         self.report['model_attempts'][-1]['validation_errors']=[{'field':'.'.join(str(x) for x in err['loc']),'type':err['type']} for err in exc.errors(include_input=False,include_context=False,include_url=False)[:8]]
                     if isinstance(exc,ResponseError): self.report['model_attempts'][-1]['response_error']=exc.reason
-                    if isinstance(exc,ResponseError) and exc.reason=='truncated_output' and self.stage.startswith(('strict_release_','draft_claim_records_')) and fresh_only(self.s):
+                    if isinstance(exc,ResponseError) and exc.reason=='truncated_output' and self.stage.startswith(('strict_release_','draft_claim_records_','final_review','risk_record_repair_')) and fresh_only(self.s):
                         # Rebatch at the caller, not across the full model pool.
                         done('failed',model); raise OutputTruncated('Structured response truncated; split the requested records') from None
                     detail=provider_error_text(exc)
@@ -317,7 +374,7 @@ class Gemini:
                             q.setdefault('model_blocks',{})[model]='daily quota'; self.state.save(); failures.append('daily_model'); break
                         q['blocked']=True; self.state.save(); done('deferred',model); raise QuotaExhausted('Provider reported daily quota exhaustion (shared or unclear scope)') from None
                     if code==429 and shared_quota_error(detail):
-                        self._retryable=True; self._retry_wait=max(60.,retry_after(exc));
+                        self._retryable=True; self._retry_wait=max(60.,retry_after(exc)); self.shared_rate_until=now()+timedelta(seconds=self._retry_wait);
                         done('deferred',model); raise RateLimited('Provider reported a shared rate limit; do not rotate models to bypass it') from None
                     if code==401: done('failed',model); raise ConfigError('Gemini API authentication failed (HTTP 401)') from None
                     if code==403 and not (model.lower() in detail and any(x in detail for x in ('model','not available','not supported','access'))): done('failed',model); raise ConfigError('Gemini API authorization or eligibility failed (HTTP 403)') from None
@@ -343,19 +400,12 @@ class Gemini:
                     self._wait(max(retry_after(exc),2**(attempt+1)+random.random()))
         # Permanent model/schema failures and explicit daily exhaustion are not
         # retryable. A temporary cooldown can be revisited after its expiry.
-        delays=[]
-        for m in self.models:
-            q=quota.day_row(self.state,now())
-            if m in self.unavailable or quota.daily_reason(q,m,self.limits[m]) or n>self.limits[m].tpm: continue
-            health=self.health.get(m,{})
-            try: delay=max(0.,(datetime.fromisoformat(health['until'])-now()).total_seconds())
-            except (KeyError,ValueError,TypeError): delay=0.
-            delays.append(delay)
+        delays=[delay for m in self.models for ok,delay,_ in [self.availability(m,n)] if ok]
         if delays and any(x in ('transient','rate','cooldown') for x in failures):
             self._retryable=True; self._retry_wait=max(2.,min(delays))
         done('deferred' if failures and all(x in ('cooldown','rate','daily_model','unavailable') for x in failures) else 'failed')
         if failures and all(x=='daily_model' for x in failures): raise QuotaExhausted('Configured models exhausted their explicit model quotas')
         if failures and all(x in ('rate','daily_model','unavailable','cooldown') for x in failures) and any(x in ('rate','cooldown') for x in failures): raise RateLimited('No available model within configured rate limits')
         if self.models and all(quota.daily_reason(quota.day_row(self.state,now()),m,self.limits[m]) for m in self.models): raise QuotaExhausted('All configured models blocked for current Pacific day')
-        raise ProviderUnavailable('No configured model returned a valid response; preserve editorial progress and retry after recovery')
+        raise ProviderUnavailable('No configured model returned a valid response; current-run recovery exhausted; checkpoint retained for inspection')
 

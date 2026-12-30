@@ -67,7 +67,9 @@ def supplement(topic,evidence,fetcher,s,report):
     links=list(links); seeds=[]
     if anchor.official and (urlsplit(anchor.url).hostname or '').endswith(('.google','.google.com')):
         subject=(anchor.title+' '+anchor.text[:18000]).casefold()
-        if 'ai mode' in subject and ('search' in subject or '/search/' in anchor.url):
+        # Do not expand generic multi-product recaps into unrelated Search docs.
+        focus=(anchor.title+' '+topic.product+' '+topic.feature+' '+topic.event).casefold()
+        if 'ai mode' in subject and ('ai mode' in focus or '/search/' in anchor.url):
             seeds=['https://support.google.com/websearch/answer/16011537?hl=en']
             if any(x in subject for x in ('personal intelligence','calendar','wallet','connected apps','connect your')):
                 seeds.insert(0,'https://support.google.com/websearch/answer/16859283?hl=en')

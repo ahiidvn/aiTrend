@@ -131,7 +131,10 @@ def overlap_report(article,evidence):
 
 def prepare_plan(root,s,t,brief,ev,ai,prompt,bounded_data,checkpoint):
     p=prompt(root,'prewrite_integrity'); ai.stage='prewrite_integrity'
-    payload={'topic':t.model_dump(),'research_brief':brief.model_dump()}
+    from .config import fresh_only
+    from .published import research_related,related_review_errors
+    related=research_related(t,ev,getattr(ai,'published_posts',[])) if fresh_only(s) and s.prompt_format_policy=='adaptive' else []
+    payload={'topic':t.model_dump(),'research_brief':brief.model_dump(), 'published_related':related}
     data=bounded_data(ev,payload,p,s,EditorialPlan)
     plan=ai.ask(p,data,EditorialPlan,max_output=6000)
     approved,errors=verify_plan(plan,brief,t,ev,s)
@@ -151,6 +154,19 @@ def prepare_plan(root,s,t,brief,ev,ai,prompt,bounded_data,checkpoint):
             except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable): raise
             except AIError: pass
             errors.extend('Prewrite access restriction omitted: '+x['block_id'] for x in conflicts)
+    # Related-post novelty is assessed before spending tokens on a full draft.
+    # Old posts are comparison material only, never a factual source. This
+    # deliberately runs only for detected related posts, not every candidate.
+    if related and not errors:
+        from .schemas import PrewriteNovelty
+        np=(root/'prompts'/'prewrite_novelty.md').read_text(encoding='utf-8')
+        ai.stage='prewrite_novelty'
+        novelty=ai.ask(np,bounded_data(ev,{'topic':t.model_dump(),'research_brief':approved.model_dump(),'editorial_plan':plan.model_dump(),'published_related':related},np,s,PrewriteNovelty),PrewriteNovelty,max_output=3000)
+        novelty_errors=related_review_errors(novelty,related)
+        checkpoint(root,ai.run_id,t,ev,ai.stage,novelty,ai.report,novelty_errors)
+        ai.report.setdefault('prewrite_novelty',[]).append({'topic_id':topic_key(t),'related_count':len(related),'checks':novelty.model_dump(),'errors':novelty_errors})
+        errors.extend(novelty_errors)
+        ai.stage='prewrite_integrity'
     checkpoint(root,ai.run_id,t,ev,ai.stage,plan,ai.report,errors)
     ai.report.setdefault('prewrite_integrity',[]).append({'topic_id':topic_key(t),'status':'rejected' if errors else 'accepted','errors':errors,'input_findings':len(brief.findings),'retained_findings':len(approved.findings),'plan':plan.model_dump()})
     if not errors: checkpoint(root,ai.run_id,t,ev,'verified_brief',approved,ai.report)

@@ -136,6 +136,7 @@ def collect(s,sources,fetcher,state,report,category='',target='',topic='',force=
     force=force or clean_run
     pending_rows=[] if clean_run else state.data['pending']
     candidates=[]; cutoff=now()-timedelta(days=s.discovery_lookback_days); pending_urls={u for p in pending_rows for u in p.get('urls',[])}
+    fallback_groups=set(); alternate=next((x for x in sources if x.enabled and x.type=='hn'),None)
     for source in sorted(sources,key=lambda x:-x.priority):
         if not source.enabled or (category and source.category!=category and source.category!='general'): continue
         cached=state.data['sources'].get(source.id,{}); last=date_parse(cached.get('at'))
@@ -159,6 +160,27 @@ def collect(s,sources,fetcher,state,report,category='',target='',topic='',force=
                 candidates.append((source,{**row,'fresh_observation':fresh},u))
         except Exception as e:
             report['sources_failed']+=1; report['warnings'].append(f'{source.id}: {type(e).__name__}: {str(e)[:120] if isinstance(e,FetchError) else "source parse failed"}')
+            # An inaccessible GitHub search feed is not evidence of no trends.
+            # Use a distinct enabled public discovery channel, NOT a proxy for
+            # the blocked resource. It must pass normal robots, URL, date and
+            # substantive evidence checks; the original failure stays visible.
+            if clean_run and alternate and source.type=='github' and source.category not in fallback_groups and len(fallback_groups)<3:
+                fallback_groups.add(source.category)
+                query={'prompts':'AI prompt engineering workflow','coding':'AI coding agent open source','emerging':'AI open source agent','platforms':'AI tools release'}.get(source.category,'AI open source tools')
+                alt=alternate.model_copy(update={'category':source.category,'query':query,'official':False,'evergreen':False})
+                record={'failed_source':source.id,'alternate_source':alt.id,'query':query,'status':'failed','items':0}
+                try:
+                    found=items_for(alt,fetcher,s)
+                    for row in found:
+                        try: u=canonical_url(row['url'])
+                        except (KeyError,FetchError): continue
+                        recent=date_parse(row.get('published'))
+                        if not recent or recent<cutoff or recent>now()+timedelta(days=1): continue
+                        candidates.append((alt,{**row,'fresh_observation':True,'fallback_for':source.id},u));record['items']+=1
+                    record['status']='discovery_recovered' if record['items'] else 'no_current_candidates'
+                except Exception as failure: record['failure_type']=type(failure).__name__
+                report.setdefault('source_fallbacks',[]).append(record)
+
     # Retry pending evidence even if it has already fallen out of an RSS feed.
     registry={source.id:source for source in sources if source.enabled}
     for pending in pending_rows:
@@ -190,7 +212,7 @@ def collect(s,sources,fetcher,state,report,category='',target='',topic='',force=
             if recent and recent>now()+timedelta(days=1): continue
             if recent and recent<cutoff and u not in pending_urls and not (target or topic or source.evergreen): continue
             if any(e.url==final for e in evidence): continue
-            evidence.append(Evidence(digest(final)[:16],final,page['title'] or row['title'],source.name,source.id,source.category,is_official(source,final),source.reliability,published,updated,now().isoformat(),page['author'] or row.get('author',''),page['text'],int(row.get('signal') or 0),publisher_for(source,final,row),row.get('signal_type',''),source.evergreen,row.get('signal_url',''),({k:v for k,v in {'fresh_observation':bool(row.get('fresh_observation')),'activity_at':row.get('activity_at'),'comments':row.get('comments',0)}.items() if v is not None} if clean_run or getattr(s,'fresh_discovery',False) else {})))
+            evidence.append(Evidence(digest(final)[:16],final,page['title'] or row['title'],source.name,source.id,source.category,is_official(source,final),source.reliability,published,updated,now().isoformat(),page['author'] or row.get('author',''),page['text'],int(row.get('signal') or 0),publisher_for(source,final,row),row.get('signal_type',''),source.evergreen,row.get('signal_url',''),({k:v for k,v in {'fresh_observation':bool(row.get('fresh_observation')),'activity_at':row.get('activity_at'),'comments':row.get('comments',0),'fallback_for':row.get('fallback_for')}.items() if v is not None} if clean_run or getattr(s,'fresh_discovery',False) else {})))
             if clean_run:
                 from .project_docs import linked_docs
                 evidence[-1].technical_links=linked_docs(body,final,official=evidence[-1].official)

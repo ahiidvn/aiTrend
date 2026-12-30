@@ -49,7 +49,8 @@ def prepare(data,evidence,rows,prompt,s,schema,size):
         # Reserve about half of optional room for source anchors.
         available=max(0,s.max_input_tokens-128-size(prompt,data,schema))
         # Do not fill the whole context window merely to enumerate anchors.
-        cap=min(8000,available//2) if field.startswith('article') else min(12000,available)
+        scoped=data.get('context_policy')=='unit_scoped_exact_passages'
+        cap=min(3500 if scoped else 8000,available//2) if field.startswith('article') else min(6000 if scoped else 12000,available)
         import json
         used=0
         for x in candidates:

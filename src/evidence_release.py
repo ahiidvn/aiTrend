@@ -181,6 +181,9 @@ def errors(review,article,evidence):
             numbers={n.replace(',','.') for n in re.findall(r'\d+(?:[.,]\d+)?',q)}
             nums={re.match(r'\d+(?:\.\d+)?',n).group() for n in nums}
             if not nums<=numbers: out.append('Risk metric absent from cited context: '+x.risk_id)
+            else:
+                from .claim_evidence import missing_quantities
+                if missing_quantities(row['passage'],q): out.append('Risk metric unit missing from cited context: '+x.risk_id)
             # A real token count is not, by itself, a measured price or latency
             # result. Keep this narrow to the observed benchmark failure class.
             passage=fold(row['passage']); quote=fold(q)

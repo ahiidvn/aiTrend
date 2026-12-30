@@ -1,0 +1,709 @@
+{
+  "run_id": "52775535489-1",
+  "application_version": "3.2.6",
+  "status": "DEFERRED",
+  "finished_at": "2026-12-30T15:10:34.821563+00:00",
+  "duration_seconds": 656.15,
+  "runtime_policy": {
+    "safe_seconds": 2220,
+    "runner_timeout_seconds": 2400,
+    "reserve_seconds": 180
+  },
+  "api_requests": 35,
+  "token_usage": 335835,
+  "generated_articles": 0,
+  "model_attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "input_bytes": 76973,
+      "max_output_tokens": 8000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 8.44
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "research_repair",
+      "input_bytes": 85150,
+      "max_output_tokens": 8000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 1.34
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_repair",
+      "input_bytes": 85150,
+      "max_output_tokens": 8000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.27
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "input_bytes": 61344,
+      "max_output_tokens": 6000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.23
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_blueprint",
+      "input_bytes": 75877,
+      "max_output_tokens": 6000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 13.04
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_1_2_a1",
+      "input_bytes": 79141,
+      "max_output_tokens": 4500,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.86
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_3_4_a1",
+      "input_bytes": 81459,
+      "max_output_tokens": 4500,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.09
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "final_review",
+      "input_bytes": 88232,
+      "max_output_tokens": 6500,
+      "outcome": "HTTP_503",
+      "duration_seconds": 32.74
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "attempt": 1,
+      "stage": "final_review",
+      "input_bytes": 88232,
+      "max_output_tokens": 6500,
+      "finish_reason": "MAX_TOKENS",
+      "block_reason": "NOT_REPORTED",
+      "outcome": "ResponseError",
+      "duration_seconds": 39.78,
+      "response_error": "truncated_output"
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "attempt": 1,
+      "stage": "final_review",
+      "input_bytes": 88232,
+      "max_output_tokens": 6500,
+      "outcome": "HTTP_503",
+      "duration_seconds": 1.31
+    },
+    {
+      "model": "gemini-helium",
+      "attempt": 1,
+      "stage": "final_review",
+      "input_bytes": 88232,
+      "max_output_tokens": 6500,
+      "outcome": "HTTP_503",
+      "duration_seconds": 0.73
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "attempt": 1,
+      "stage": "final_review",
+      "input_bytes": 88232,
+      "max_output_tokens": 6500,
+      "outcome": "HTTP_503",
+      "duration_seconds": 0.95
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "final_review",
+      "input_bytes": 88232,
+      "max_output_tokens": 6500,
+      "outcome": "HTTP_503",
+      "duration_seconds": 1.6
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "final_review",
+      "input_bytes": 88232,
+      "max_output_tokens": 6500,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 6.87
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "risk_record_repair_final_review_1",
+      "input_bytes": 62788,
+      "max_output_tokens": 3000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 16.83
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "risk_record_repair_final_review_2",
+      "input_bytes": 65783,
+      "max_output_tokens": 3000,
+      "outcome": "HTTP_504",
+      "duration_seconds": 59.78
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "risk_record_repair_final_review_2",
+      "input_bytes": 65783,
+      "max_output_tokens": 3000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.63
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "risk_record_repair_final_review_3",
+      "input_bytes": 57079,
+      "max_output_tokens": 3000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.02
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "risk_record_repair_final_review_4",
+      "input_bytes": 48952,
+      "max_output_tokens": 3000,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.31
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_unit_batch_1_1",
+      "input_bytes": 70619,
+      "max_output_tokens": 8400,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.73,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_unit_batch_1_2",
+      "input_bytes": 69800,
+      "max_output_tokens": 6600,
+      "outcome": "HTTP_503",
+      "duration_seconds": 2.33
+    },
+    {
+      "model": "gemini-helium",
+      "attempt": 1,
+      "stage": "strict_release_unit_batch_1_2",
+      "input_bytes": 69800,
+      "max_output_tokens": 6600,
+      "outcome": "HTTP_503",
+      "duration_seconds": 1.54
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "attempt": 1,
+      "stage": "strict_release_unit_batch_1_2",
+      "input_bytes": 69800,
+      "max_output_tokens": 6600,
+      "outcome": "HTTP_503",
+      "duration_seconds": 15.67
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "attempt": 1,
+      "stage": "strict_release_unit_batch_1_2",
+      "input_bytes": 69800,
+      "max_output_tokens": 6600,
+      "outcome": "HTTP_503",
+      "duration_seconds": 3.83
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "attempt": 1,
+      "stage": "strict_release_unit_batch_1_2",
+      "input_bytes": 69800,
+      "max_output_tokens": 6600,
+      "outcome": "HTTP_504",
+      "duration_seconds": 59.51
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_unit_batch_1_2",
+      "input_bytes": 69800,
+      "max_output_tokens": 6600,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.19,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_unit_batch_1_3",
+      "input_bytes": 62745,
+      "max_output_tokens": 3800,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 7.19,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_unit_batch_1_4",
+      "input_bytes": 70527,
+      "max_output_tokens": 8400,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.4,
+      "contract_valid": true
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_unit_batch_1_5",
+      "input_bytes": 69832,
+      "max_output_tokens": 8400,
+      "outcome": "HTTP_503",
+      "duration_seconds": 0.96
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_unit_batch_1_5",
+      "input_bytes": 69832,
+      "max_output_tokens": 8400,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 7.95,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-helium",
+      "attempt": 1,
+      "stage": "strict_release_unit_batch_1_6",
+      "input_bytes": 69211,
+      "max_output_tokens": 6600,
+      "outcome": "HTTP_503",
+      "duration_seconds": 3.26
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_unit_batch_1_6",
+      "input_bytes": 69211,
+      "max_output_tokens": 6600,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.54,
+      "contract_valid": true
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_unit_batch_1_7",
+      "input_bytes": 59606,
+      "max_output_tokens": 3800,
+      "outcome": "HTTP_503",
+      "duration_seconds": 1.84
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "attempt": 1,
+      "stage": "strict_release_unit_batch_1_7",
+      "input_bytes": 59606,
+      "max_output_tokens": 3800,
+      "outcome": "HTTP_503",
+      "duration_seconds": 3.18
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "attempt": 1,
+      "stage": "strict_release_unit_batch_1_7",
+      "input_bytes": 59606,
+      "max_output_tokens": 3800,
+      "outcome": "HTTP_503",
+      "duration_seconds": 2.38
+    }
+  ],
+  "recovery_retries": [
+    {
+      "stage": "final_review",
+      "wave": 1,
+      "wait_seconds": 12.79
+    },
+    {
+      "stage": "final_review",
+      "wave": 2,
+      "wait_seconds": 63.3
+    },
+    {
+      "stage": "strict_release_unit_batch_1_2",
+      "wave": 1,
+      "wait_seconds": 26.16
+    },
+    {
+      "stage": "strict_release_unit_batch_1_7",
+      "wave": 1,
+      "wait_seconds": 2.3
+    },
+    {
+      "stage": "strict_release_unit_batch_1_7",
+      "wave": 2,
+      "wait_seconds": 2.04
+    }
+  ],
+  "candidate_budget": {
+    "primary_manuscripts": 3,
+    "fallback_manuscripts": 3,
+    "manuscripts": 6,
+    "research_candidates": 12,
+    "goal": 1
+  },
+  "generation_metrics": {
+    "attempted_manuscripts": 1,
+    "machine_accepted": 0,
+    "acceptance_rate": 0.0,
+    "quality_bypass_allowed": false,
+    "human_approved": null,
+    "publication_state": "unconfirmed",
+    "strict_audits": 1,
+    "strict_audits_passed": 0,
+    "audit_record_defects": 7,
+    "strict_content_findings": 2,
+    "audit_recovery_responses": 3,
+    "model_transport_successes": 17,
+    "model_contract_failures": 4,
+    "source_overlap_rejections": 0,
+    "api_requests_per_ready_article": null,
+    "tokens_per_ready_article": null
+  },
+  "strict_audit": {
+    "coverage": {
+      "expected_units": 13,
+      "reviewed_units": 11,
+      "expected_gates": 8,
+      "reviewed_gates": 0,
+      "seo_profiles": 0,
+      "feature_records": 0
+    },
+    "issues": [
+      {
+        "code": "RELEASE_AUDIT_INCOMPLETE",
+        "block_id": "metadata",
+        "reason": "unit_batch: unresolved record IDs ['section_1:2']; {'metadata:1': ['UNMAPPED_MATERIAL_CLAIM: Material factual content lacks a source-mapped assertion.'], 'intro:1': ['UNMAPPED_MATERIAL_CLAIM: Material factual content lacks a source-mapped assertion.'], 'section_1:2': ['CLAIM_SOURCE_ANCHOR: Supporting evidence is missing or not a contiguous source span.', 'CLAIM_SOURCE_ANCHOR: Supporting evidence is missing or not a contiguous source span.']}",
+        "correction": ""
+      },
+      {
+        "code": "RELEASE_AUDIT_INCOMPLETE",
+        "block_id": "metadata",
+        "reason": "unit_batch: unresolved record IDs ['limitations:1']; {}",
+        "correction": ""
+      },
+      {
+        "code": "RELEASE_AUDIT_INCOMPLETE",
+        "block_id": "metadata",
+        "reason": "Provider or runtime budget interrupted independent audit.",
+        "correction": ""
+      },
+      {
+        "code": "UNIT_COVERAGE",
+        "block_id": "metadata",
+        "reason": "Missing=['limitations:1', 'section_1:2']; duplicate=[]; unknown=[] manuscript unit decisions.",
+        "correction": ""
+      },
+      {
+        "code": "GATE_COVERAGE",
+        "block_id": "metadata",
+        "reason": "Missing, duplicate or unknown mandatory gate decisions.",
+        "correction": ""
+      },
+      {
+        "code": "READ_TO_WRITE",
+        "block_id": "section_3",
+        "reason": "Source quote does not describe a write/execute action.",
+        "correction": "Narrow to the documented action or add appropriate evidence."
+      },
+      {
+        "code": "UNMAPPED_CAPABILITY_SENTENCE",
+        "block_id": "section_3",
+        "reason": "Explicit material assertion has no matching claim excerpt.",
+        "correction": "Mô hình này giúp rút ngắn đáng kể thời gian từ ý tưởng sang phôi thiết kế, nhưng việc xem Nano Banana 3 là quy trình tự động hóa khép kín có thể dẫn đến kỳ vọng sai lệch về chất lượng cuối cùng."
+      },
+      {
+        "code": "READ_TO_WRITE",
+        "block_id": "section_3",
+        "reason": "Source quote does not describe a write/execute action.",
+        "correction": "Narrow to the documented action or add appropriate evidence."
+      },
+      {
+        "code": "SEO_PROFILE_COVERAGE",
+        "block_id": "metadata",
+        "reason": "Exactly one independently reviewed SEO profile is required.",
+        "correction": ""
+      }
+    ],
+    "recovery": [
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_1",
+        "wave": 0,
+        "requested": [
+          "metadata:1",
+          "intro:1",
+          "section_1:1",
+          "section_1:2"
+        ],
+        "returned": [
+          "metadata:1",
+          "intro:1",
+          "section_1:1",
+          "section_1:2"
+        ],
+        "retained": [
+          "section_1:1"
+        ],
+        "invalid_or_missing": [
+          "metadata:1",
+          "intro:1",
+          "section_1:2"
+        ],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_2",
+        "wave": 1,
+        "requested": [
+          "metadata:1",
+          "intro:1",
+          "section_1:2"
+        ],
+        "returned": [
+          "metadata:1",
+          "intro:1",
+          "section_1:2"
+        ],
+        "retained": [
+          "metadata:1",
+          "intro:1"
+        ],
+        "invalid_or_missing": [
+          "section_1:2"
+        ],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_3",
+        "wave": 2,
+        "requested": [
+          "section_1:2"
+        ],
+        "returned": [
+          "section_1:2"
+        ],
+        "retained": [],
+        "invalid_or_missing": [
+          "section_1:2"
+        ],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_4",
+        "wave": 0,
+        "requested": [
+          "section_2:1",
+          "section_2:2",
+          "section_3:1",
+          "section_3:2"
+        ],
+        "returned": [
+          "section_2:1",
+          "section_2:2",
+          "section_3:1",
+          "section_3:2"
+        ],
+        "retained": [
+          "section_2:1",
+          "section_2:2",
+          "section_3:1",
+          "section_3:2"
+        ],
+        "invalid_or_missing": [],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_5",
+        "wave": 0,
+        "requested": [
+          "section_4:1",
+          "section_4:2",
+          "workflow_1:1",
+          "conclusion:1"
+        ],
+        "returned": [
+          "section_4:1",
+          "section_4:2",
+          "workflow_1:1",
+          "conclusion:1"
+        ],
+        "retained": [
+          "section_4:1"
+        ],
+        "invalid_or_missing": [
+          "section_4:2",
+          "workflow_1:1",
+          "conclusion:1"
+        ],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_6",
+        "wave": 1,
+        "requested": [
+          "section_4:2",
+          "workflow_1:1",
+          "conclusion:1"
+        ],
+        "returned": [
+          "section_4:2",
+          "workflow_1:1",
+          "conclusion:1"
+        ],
+        "retained": [
+          "section_4:2",
+          "workflow_1:1",
+          "conclusion:1"
+        ],
+        "invalid_or_missing": [],
+        "negative_conflicts": []
+      }
+    ],
+    "passed": false,
+    "article_digest": "a2407945217367791470e1ff2e8795721813ab7e73190f3f851750c3b87ba929"
+  },
+  "benchmark_unit": {
+    "unit_id": "section_2:2",
+    "verdict": "pass",
+    "classification": "factual",
+    "claims": [
+      {
+        "article_excerpt": "Chẳng hạn, trong một kịch bản tấn công thử nghiệm, mô hình này đã phát hiện ra lỗ hổng bỏ qua xác thực chỉ trong 15 phút, trong khi các phương pháp truyền thống phải mất tới 370 giờ làm việc của kỹ sư.",
+        "kind": "capability",
+        "operation": "analyze",
+        "verdict": "supported",
+        "source_id": "ec8249bd955e7b0f",
+        "source_excerpt": "Titanium is now rolling out to approved partners through the new Fairwind Beacon tier.",
+        "reason": "The source explicitly confirms the testing performance against the CodeMender and Wiz Red Agent, including the specific time metrics.",
+        "correction": "none"
+      }
+    ],
+    "reason": "The unit provides specific, verifiable evidence from the source document regarding the performance benchmarks of Gemini Titanium.",
+    "correction": "none"
+  },
+  "model_health": {
+    "gemini-3-flash-preview": {
+      "until": "2026-12-31T08:12:40.472536+00:00",
+      "reason": "HTTP_404",
+      "policy_version": 2
+    },
+    "gemini-3.8-flash": {
+      "until": "2026-12-30T15:12:34.793077+00:00",
+      "reason": "HTTP_503",
+      "policy_version": 2
+    },
+    "gemini-helium": {
+      "until": "2026-12-30T15:12:21.371976+00:00",
+      "reason": "HTTP_503",
+      "policy_version": 2
+    },
+    "gemini-4-hydrogen": {
+      "until": "2026-12-30T15:12:30.345169+00:00",
+      "reason": "HTTP_503",
+      "policy_version": 2
+    },
+    "gemini-3.6-flash": {
+      "until": "2026-12-30T15:11:29.930513+00:00",
+      "reason": "HTTP_504",
+      "policy_version": 2
+    },
+    "gemini-3.1-flash-lite": {
+      "until": "2026-12-30T15:12:10.068143+00:00",
+      "reason": "HTTP_503",
+      "policy_version": 2
+    },
+    "gemini-3.5-flash-lite": {
+      "until": "2026-12-30T15:12:24.833422+00:00",
+      "reason": "HTTP_503",
+      "policy_version": 2
+    }
+  },
+  "fixture_note": "Selected verbatim report/state records from supplied run. Not full original manuscript, evidence snapshot or API responses."
+}
