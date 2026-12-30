@@ -1,0 +1,416 @@
+{
+  "status": "rejected",
+  "topic_score": 86.0,
+  "quality_score": null,
+  "review": {
+    "stage": "local_preflight",
+    "quality_score": null,
+    "gate_passed": false,
+    "gate_errors": [
+      "Deep editorial prose insufficient",
+      "Too many underdeveloped sections",
+      "workflow_1: Command step lacks a recognizable executable invocation"
+    ],
+    "deterministic_errors": [
+      "Deep editorial prose insufficient",
+      "Too many underdeveloped sections",
+      "workflow_1: Command step lacks a recognizable executable invocation"
+    ],
+    "content_audit": {
+      "depth": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": false,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 1291,
+        "introduction_words": 196,
+        "conclusion_words": 119,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Cơ chế 'Mọi thứ là Plugin' qua framework Cordis",
+            "words": 352,
+            "paragraph_words": [
+              185,
+              167
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Vận hành hệ thống: Profile và Bundle",
+            "words": 200,
+            "paragraph_words": [
+              200
+            ],
+            "developed_paragraphs": 1,
+            "deficit": 40,
+            "developed": false
+          },
+          {
+            "index": 3,
+            "heading": "Giới hạn và rủi ro trong giai đoạn Developer Preview",
+            "words": 237,
+            "paragraph_words": [
+              110,
+              127
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Quy trình nghiệm thu cấu hình cho người dùng",
+            "words": 187,
+            "paragraph_words": [
+              98,
+              89
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 3,
+        "required_developed_sections": 4,
+        "thin_section_indices": [
+          2
+        ],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Kiểm tra cấu hình thực tế",
+            "kind": "command",
+            "context_words": {
+              "input": 5,
+              "expected_output": 19,
+              "validation": 26,
+              "handoff": 23
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 309,
+        "errors": [
+          "Deep editorial prose insufficient",
+          "Too many underdeveloped sections"
+        ]
+      },
+      "policy_version": "3.2.3",
+      "narrative_words": 1291,
+      "section_narrative_words": [
+        352,
+        200,
+        237,
+        187
+      ],
+      "prompt_words": 9,
+      "repeated_long_sentence_count": 0,
+      "near_duplicate_paragraphs": 0,
+      "repeated_word_ratio": 0.0,
+      "generic_headings": [],
+      "potential_boilerplate_count": 0,
+      "keyword": "DeepSeek Harness",
+      "exact_keyword_occurrences": 4,
+      "errors": [
+        "Deep editorial prose insufficient",
+        "Too many underdeveloped sections"
+      ],
+      "warnings": [],
+      "source_overlap": {
+        "method": "12-token contiguous overlap; prose only; collected evidence only",
+        "narrative_tokens": 1291,
+        "matched_tokens": 0,
+        "matched_ratio": 0.0,
+        "sources": [],
+        "errors": [],
+        "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+      },
+      "publication_checks": {
+        "errors": [
+          "workflow_1: Command step lacks a recognizable executable invocation"
+        ],
+        "command_evidence": [],
+        "workflow_classification": [
+          {
+            "block_id": "workflow_1",
+            "declared_kind": "command",
+            "detected_kind": "command"
+          }
+        ],
+        "syntax_checks": [
+          {
+            "block_id": "workflow_1",
+            "command": "Sử dụng lệnh để dump cấu hình hệ thống.",
+            "status": "parsed",
+            "scope": "bash parse only"
+          }
+        ],
+        "scope": "Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim."
+      },
+      "format_locations": []
+    },
+    "writing_contract": {
+      "minimum_total_words": 1500,
+      "target_total_words": 2000,
+      "minimum_narrative_words": 1500,
+      "target_narrative_words": 2000,
+      "minimum_sections": 4,
+      "target_sections": 7,
+      "target_words_per_section": 303,
+      "workflow_required": false,
+      "require_three_ai_prompts": false,
+      "minimum_ai_prompt_words": 0,
+      "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+      "minimum_developed_sections": 4,
+      "minimum_section_words": 140,
+      "minimum_paragraph_words": 35,
+      "minimum_developed_paragraphs": 2,
+      "target_ai_prompt_words": null,
+      "prompt_fields": {},
+      "minimum_ai_steps": 0,
+      "minimum_workflow_steps": 1,
+      "minimum_workflow_context_words": 0,
+      "prompt_format_policy": "adaptive",
+      "preferred_sections": 6,
+      "maximum_sections": 8,
+      "depth_profile": "deep",
+      "depth_measurement": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": false,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 1291,
+        "introduction_words": 196,
+        "conclusion_words": 119,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Cơ chế 'Mọi thứ là Plugin' qua framework Cordis",
+            "words": 352,
+            "paragraph_words": [
+              185,
+              167
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Vận hành hệ thống: Profile và Bundle",
+            "words": 200,
+            "paragraph_words": [
+              200
+            ],
+            "developed_paragraphs": 1,
+            "deficit": 40,
+            "developed": false
+          },
+          {
+            "index": 3,
+            "heading": "Giới hạn và rủi ro trong giai đoạn Developer Preview",
+            "words": 237,
+            "paragraph_words": [
+              110,
+              127
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Quy trình nghiệm thu cấu hình cho người dùng",
+            "words": 187,
+            "paragraph_words": [
+              98,
+              89
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 3,
+        "required_developed_sections": 4,
+        "thin_section_indices": [
+          2
+        ],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Kiểm tra cấu hình thực tế",
+            "kind": "command",
+            "context_words": {
+              "input": 5,
+              "expected_output": 19,
+              "validation": 26,
+              "handoff": 23
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 309,
+        "errors": [
+          "Deep editorial prose insufficient",
+          "Too many underdeveloped sections"
+        ]
+      },
+      "actual_total_words": 1379,
+      "actual_narrative_words": 1291,
+      "missing_total_words": 121,
+      "missing_narrative_words": 209,
+      "section_words": [
+        352,
+        200,
+        237,
+        187
+      ],
+      "workflow_steps": [
+        {
+          "index": 1,
+          "kind": "command",
+          "words": 9,
+          "context_words": 73,
+          "validation_words": 26
+        }
+      ]
+    },
+    "editorial_version": "3.2.3",
+    "review_skipped": true,
+    "source_policy": "project_primary_only",
+    "review_rounds": [],
+    "score_change": null,
+    "resumed_revision": false,
+    "required_threshold": 90,
+    "research_dossier": {
+      "source_count": 3,
+      "independent_publishers": [
+        "github:deepseek-ai"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "88cc18d3d58e4bfd",
+          "type": "github_repository_stars",
+          "count": 302622,
+          "observed_at": "2026-12-30T08:00:36.630137+00:00",
+          "signal_url": "https://github.com/deepseek-ai/deepseek-harness",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T13:05:22+00:00",
+            "comments": 0,
+            "star_change": 28,
+            "observation_hours": 0.64
+          }
+        }
+      ]
+    },
+    "editorial_plan": {
+      "thesis": "DeepSeek Harness vận hành dựa trên kiến trúc plugin hóa toàn diện thông qua framework Cordis, yêu cầu người phát triển phải nắm vững cơ chế xếp lớp (layering) để tùy biến hệ thống thay vì can thiệp trực tiếp vào mã nguồn lõi.",
+      "reader_decision": "Người dùng cần quyết định xem có sẵn sàng chấp nhận các thay đổi phá vỡ tính tương thích (breaking changes) của một dự án đang trong giai đoạn preview hay không trước khi tích hợp vào quy trình làm việc.",
+      "counterargument": "Kiến trúc plugin hóa linh hoạt cũng đi kèm với độ phức tạp cao trong việc quản lý thứ tự các lớp (layer precedence), gây khó khăn cho việc gỡ lỗi nếu người dùng không hiểu rõ cách các bundle và profile tương tác với nhau.",
+      "tradeoff": "Người dùng được hưởng lợi từ khả năng mở rộng không giới hạn mà không cần can thiệp vào lõi, nhưng phải đánh đổi bằng việc đối mặt với rủi ro mất ổn định và sự thay đổi cấu trúc nhanh chóng do dự án đang ở giai đoạn phát triển sớm.",
+      "original_contribution": "Đề xuất quy trình nghiệm thu cấu hình bằng cách sử dụng lệnh dump cấu hình để đối chiếu giữa mong muốn của người dùng và thứ tự thực tế mà hệ thống đã nạp, đồng thời thiết lập checklist kiểm tra tính hợp lệ của tệp patch trước khi khởi động lại hệ thống.",
+      "verification_method": "Sử dụng lệnh 'dsh --profile <tên> --dump-config' để xác nhận cây plugin hiện tại, sau đó đối chiếu kết quả đầu ra với các thay đổi đã thực hiện trong tệp 'cordis.patch.yml'.",
+      "finding_assessments": [
+        {
+          "finding_index": 0,
+          "verdict": "supported",
+          "safe_statement": "DeepSeek Harness được xây dựng trên kiến trúc plugin hóa toàn diện và sử dụng framework Cordis.",
+          "boundary": "",
+          "rationale": "Nguồn tài liệu chính thức từ repository xác nhận hệ thống được xây dựng trên kiến trúc 'everything-is-a-plugin' và điều khiển bởi Cordis."
+        },
+        {
+          "finding_index": 1,
+          "verdict": "supported",
+          "safe_statement": "Hệ thống vận hành thông qua việc tổng hợp các lớp plugin theo thứ tự xác định tại thời điểm khởi động.",
+          "boundary": "",
+          "rationale": "Tài liệu kỹ thuật khẳng định dsh vận hành như một cây plugin được cấu tạo từ các lớp (layers) có thứ tự."
+        },
+        {
+          "finding_index": 2,
+          "verdict": "supported",
+          "safe_statement": "Dự án hiện đang trong giai đoạn xem trước cho nhà phát triển và sẽ có các thay đổi phá vỡ tính tương thích.",
+          "boundary": "Dự án đang trong giai đoạn developer preview.",
+          "rationale": "Cảnh báo về tính tương thích được ghi rõ trực tiếp trong tài liệu dự án."
+        }
+      ],
+      "excluded_claims": [
+        "Khả năng ổn định cho ứng dụng doanh nghiệp",
+        "Khả năng tương thích ngược với các phiên bản plugin cũ",
+        "Hiệu năng hoặc benchmark hệ thống",
+        "Số liệu về mức độ phổ biến hay người dùng thực tế"
+      ],
+      "scope_revisions": [
+        {
+          "field": "practical_scenario",
+          "text": "Người dùng muốn tùy chỉnh adapter mô hình. Đầu vào: tệp cordis.patch.yml tự tạo. Kết quả mong đợi: Hệ thống nạp cấu hình mới vào cây plugin sau khi khởi động lại."
+        }
+      ]
+    }
+  },
+  "errors": [
+    "Deep editorial prose insufficient",
+    "Too many underdeveloped sections",
+    "workflow_1: Command step lacks a recognizable executable invocation"
+  ],
+  "warnings": [
+    "Word count 1379 outside editorial guideline 1500–2500; not a hard SEO requirement"
+  ],
+  "word_count": 1379,
+  "human_reviewed": false,
+  "editorial_version": "3.2.3",
+  "reader_brief": {
+    "audience": "Các nhà phát triển phần mềm và người làm việc với hệ thống tác nhân (agent) muốn tìm hiểu về cơ chế hoạt động của DeepSeek Harness.",
+    "reader_outcome": "Độc giả nắm rõ cách khởi động, kiểm tra cấu hình hệ thống và hiểu tư duy plugin để mở rộng chức năng thay vì tìm cách vá lỗi trực tiếp vào lõi.",
+    "must_answer": [
+      "Kiến trúc 'mọi thứ là plugin' hoạt động như thế nào trong thực tế?",
+      "Làm sao để biết chính xác những thành phần nào đang được load khi hệ thống khởi động?"
+    ],
+    "practical_scenario": "Người dùng muốn tùy chỉnh adapter mô hình. Đầu vào: tệp cordis.patch.yml tự tạo. Kết quả mong đợi: Hệ thống nạp cấu hình mới vào cây plugin sau khi khởi động lại.",
+    "verification_plan": "Độc giả chạy lệnh `dsh --profile <tên> --dump-config` để xác nhận thứ tự xếp lớp plugin. Thành công nếu cấu hình phản ánh đúng các thay đổi đã thực hiện trong tệp patch."
+  }
+}

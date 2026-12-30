@@ -1,0 +1,320 @@
+{
+  "topic": {
+    "product": "juliusbrussee/caveman",
+    "event": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "feature": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub prompt engineering projects"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "7c54fa4f1ed3ec23",
+      "6dea08ebda2edf28",
+      "8ef2df7e976ab07c"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 10,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "claims": [
+    {
+      "claim": "Caveman nén dữ liệu bằng cách giữ lại các dòng cần thiết, ghi chú phần bị gấp và thu gọn kết quả cũ khi việc này tiết kiệm chi phí.",
+      "source_id": "7c54fa4f1ed3ec23",
+      "excerpt": "trim-2 keeps only the lines your ask needs, annotates what was folded, and folds old tool output"
+    },
+    {
+      "claim": "Caveman giúp giảm chi phí bằng cách tận dụng việc duy trì hệ thống prompt và công cụ trong bộ nhớ đệm của Anthropic.",
+      "source_id": "7c54fa4f1ed3ec23",
+      "excerpt": "the system prompt and tools stay warm in Anthropic's prompt cache on both sides (0.1× read price)"
+    },
+    {
+      "claim": "Caveman nén dữ liệu bằng cách giữ lại các dòng cần thiết, ghi chú phần bị gấp và thu gọn kết quả cũ khi việc này tiết kiệm chi phí so với việc gửi lại toàn bộ.",
+      "source_id": "7c54fa4f1ed3ec23",
+      "excerpt": "trim-2 keeps only the lines your ask needs, annotates what was folded, and folds old tool output"
+    },
+    {
+      "claim": "Công cụ duy trì trạng thái của prompt cache phía nhà cung cấp để tận dụng mức giá đọc cache thấp hơn.",
+      "source_id": "7c54fa4f1ed3ec23",
+      "excerpt": "the system prompt and tools stay warm in Anthropic's prompt cache on both sides (0.1× read price)"
+    },
+    {
+      "claim": "Công cụ này có thể tự động phát hiện các coding agent phổ biến trên máy tính và cài đặt các hook hoặc plugin cần thiết để kích hoạt chế độ làm việc tối giản.",
+      "source_id": "6dea08ebda2edf28",
+      "excerpt": "Auto-detects every supported agent installed on your machine (Claude Code, Cursor, Codex, etc.)"
+    },
+    {
+      "claim": "Người dùng cần lưu ý về quyền riêng tư vì Caveman lưu trữ dữ liệu gốc trong cửa hàng khôi phục cục bộ (recovery store) dưới định dạng văn bản thô nếu không chủ động xóa.",
+      "source_id": "8ef2df7e976ab07c",
+      "excerpt": "originals go into the shared recovery store ( ~/.caveman/ccr.db ) in plaintext and are not deleted"
+    },
+    {
+      "claim": "Caveman tự động nhận diện các agent được hỗ trợ trên máy để tích hợp.",
+      "source_id": "6dea08ebda2edf28",
+      "excerpt": "Auto-detects every supported agent installed on your machine (Claude Code, Cursor, Codex, etc.)"
+    },
+    {
+      "claim": "Dữ liệu gốc được lưu vào cửa hàng khôi phục cục bộ dưới dạng văn bản thô và không tự động xóa.",
+      "source_id": "8ef2df7e976ab07c",
+      "excerpt": "originals go into the shared recovery store ( ~/.caveman/ccr.db ) in plaintext and are not deleted"
+    },
+    {
+      "claim": "Caveman theo dõi các khoảng thời gian nghỉ của agent trong `~/.caveman/cache-warm-gaps.json` để quản lý bộ nhớ đệm.",
+      "source_id": "8ef2df7e976ab07c",
+      "excerpt": "it keeps counts of how long your agents pause in ~/.caveman/cache-warm-gaps.json"
+    },
+    {
+      "claim": "Cơ chế `trim-2` giúp giữ lại các dòng thiết yếu và gấp các kết quả cũ, giúp giảm lượng token đầu vào.",
+      "source_id": "7c54fa4f1ed3ec23",
+      "excerpt": "trim-2 keeps only the lines your ask needs, annotates what was folded, and folds old tool output"
+    },
+    {
+      "claim": "Công cụ theo dõi thời gian nghỉ của agent trong tệp cache-warm-gaps.json để tối ưu bộ nhớ đệm.",
+      "source_id": "8ef2df7e976ab07c",
+      "excerpt": "it keeps counts of how long your agents pause in ~/.caveman/cache-warm-gaps.json"
+    },
+    {
+      "claim": "Cơ chế trim-2 chỉ giữ lại các dòng cần thiết từ kết quả công cụ để giảm input token.",
+      "source_id": "7c54fa4f1ed3ec23",
+      "excerpt": "trim-2 keeps only the lines your ask needs, annotates what was folded, and folds old tool output"
+    },
+    {
+      "claim": "Cơ chế nén có thể gặp hạn chế nếu mô hình không tổng hợp chính xác ngữ cảnh bị cắt giảm.",
+      "source_id": "7c54fa4f1ed3ec23",
+      "excerpt": "trim-2 keeps only the lines your ask needs, annotates what was folded, and folds old tool output"
+    },
+    {
+      "claim": "trim-2 giữ lại các dòng thiết yếu và gấp kết quả cũ nhưng có thể gây thiếu sót trong tác vụ phức tạp.",
+      "source_id": "7c54fa4f1ed3ec23",
+      "excerpt": "trim-2 keeps only the lines your ask needs, annotates what was folded, and folds old tool output"
+    },
+    {
+      "claim": "Người dùng cần chủ động xóa tệp cửa hàng dữ liệu cục bộ để đảm bảo an toàn thông tin.",
+      "source_id": "8ef2df7e976ab07c",
+      "excerpt": "metadata only. Delete the recovery store yourself when you need the originals gone. Lifecycle from runtime bin-v2.0.0 : originals live"
+    },
+    {
+      "claim": "Mức tiết kiệm chi phí có thể đạt tới 42.9% cho các phiên làm việc của Claude Code khi sử dụng các kỹ thuật tối ưu hóa của Caveman.",
+      "source_id": "7c54fa4f1ed3ec23",
+      "excerpt": "42.9% cheaper whole Claude Code sessions 32 coding & ops tasks , Sonnet 5.5, 32 of 32 passed"
+    }
+  ],
+  "limitations": [
+    "Các số liệu tiết kiệm chi phí là dữ liệu tự công bố từ dự án và chưa có đánh giá độc lập hoàn toàn.",
+    "Khả năng tương thích dài hạn với các bản cập nhật mới của các công cụ như Cursor hoặc Claude Code phụ thuộc vào việc bảo trì của dự án.",
+    "Việc nén dữ liệu có thể loại bỏ thông tin nếu quá trình cắt tỉa không thực sự khớp với nhu cầu ngữ cảnh của mô hình trong các tác vụ phức tạp."
+  ],
+  "editorial_notes": [
+    "Bài viết tập trung vào quy trình kỹ thuật và phân tích cơ chế, tránh việc đưa ra các khẳng định tuyệt đối về hiệu quả tiết kiệm chi phí.",
+    "Cần nhấn mạnh rõ ranh giới giữa việc sử dụng công cụ nén tự động và trách nhiệm bảo mật thủ công của người dùng."
+  ],
+  "research_brief": {
+    "audience": "Lập trình viên đang vận hành các coding agent (Claude Code, Cursor, Codex) và muốn tối ưu hóa chi phí API cũng như độ trễ bằng cách giảm lượng token thừa trong giao tiếp với mô hình.",
+    "reader_problem": "Các coding agent thường gửi lại toàn bộ lịch sử tool output dài dòng trong mỗi lượt trao đổi, gây lãng phí lớn về token đầu vào và chi phí API mà không cải thiện chất lượng phản hồi.",
+    "distinct_angle": "Phân tích quy trình giảm tải token của Caveman (local proxy) từ góc độ kỹ thuật: cách nó cắt tỉa tool output, duy trì prompt cache và rủi ro bảo mật dữ liệu cục bộ.",
+    "findings": [
+      {
+        "statement": "Caveman giảm chi phí vận hành bằng cách chỉ giữ lại các dòng dữ liệu cần thiết từ kết quả tool, giúp giảm đáng kể lượng input tokens gửi đến nhà cung cấp AI.",
+        "evidence_ids": [
+          "7c54fa4f1ed3ec23"
+        ],
+        "excerpt": "trim-2 keeps only the lines your ask needs, annotates what was folded, and folds old tool output",
+        "excerpt_source_id": "7c54fa4f1ed3ec23",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Cơ chế của Caveman tận dụng việc tối ưu hóa prompt cache của Anthropic để giảm chi phí mà không làm gián đoạn ngữ cảnh của tác nhân.",
+        "evidence_ids": [
+          "7c54fa4f1ed3ec23"
+        ],
+        "excerpt": "the system prompt and tools stay warm in Anthropic's prompt cache on both sides (0.1× read price)",
+        "excerpt_source_id": "7c54fa4f1ed3ec23",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Công cụ này có thể tự động phát hiện các coding agent phổ biến trên máy tính và cài đặt các hook hoặc plugin cần thiết để kích hoạt chế độ làm việc tối giản.",
+        "evidence_ids": [
+          "6dea08ebda2edf28"
+        ],
+        "excerpt": "Auto-detects every supported agent installed on your machine (Claude Code, Cursor, Codex, etc.)",
+        "excerpt_source_id": "6dea08ebda2edf28",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Người dùng cần lưu ý về quyền riêng tư vì Caveman lưu trữ dữ liệu gốc trong cửa hàng khôi phục cục bộ (recovery store) dưới định dạng văn bản thô nếu không chủ động xóa.",
+        "evidence_ids": [
+          "8ef2df7e976ab07c"
+        ],
+        "excerpt": "originals go into the shared recovery store ( ~/.caveman/ccr.db ) in plaintext and are not deleted",
+        "excerpt_source_id": "8ef2df7e976ab07c",
+        "certainty": "verified"
+      }
+    ],
+    "uncertainties": [
+      "Khả năng tương thích và ổn định với các phiên bản mới của Claude Code hoặc Cursor trong tương lai chưa được đảm bảo.",
+      "Mức độ ảnh hưởng thực tế đến độ chính xác của agent khi nén các output quan trọng vẫn phụ thuộc vào chất lượng mô hình."
+    ],
+    "outline": [
+      "Vì sao coding agent ngốn nhiều token và cơ chế nén của Caveman",
+      "Cách cài đặt tự động cho các coding agent phổ biến",
+      "Phân tích cơ chế nén trim-2 và tối ưu cache",
+      "Cảnh báo bảo mật: Quản lý dữ liệu trong recovery store",
+      "Cách kiểm tra hiệu quả nén bằng log và stats"
+    ],
+    "practical_examples": [
+      "Sử dụng lệnh npx để cài đặt nhanh Caveman vào môi trường coding agent hiện tại.",
+      "Kiểm tra tệp tin cache-warm-gaps.json để xác định hiệu quả giữ ấm prompt cache.",
+      "Thao tác thủ công để xóa tệp ccr.db khi cần đảm bảo dữ liệu gốc không còn lưu trữ cục bộ."
+    ],
+    "editorial_risks": [
+      "Người đọc có thể nhầm lẫn giữa tính năng proxy tự động và kỹ thuật prompt engineering thủ công.",
+      "Rủi ro dữ liệu nhạy cảm bị lưu lại trong tệp tin ẩn của Caveman nếu người dùng không nắm rõ cơ chế lưu trữ."
+    ],
+    "source_assessment": "Các tài liệu từ repository GitHub chính thức cung cấp hướng dẫn cài đặt và giải thích cơ chế kỹ thuật cụ thể. Tuy nhiên, các số liệu về chi phí tiết kiệm là số liệu tự công bố từ dự án, chưa có đối chiếu độc lập hoàn toàn.",
+    "workflow_goal": "Tối ưu hóa token đầu vào cho coding agent để giảm chi phí API mà vẫn giữ nguyên tính chính xác của phản hồi.",
+    "workflow_plan": [
+      "Kiểm tra các coding agent đã cài đặt trên máy tính.",
+      "Chạy lệnh cài đặt Caveman thông qua script shell hoặc PowerShell.",
+      "Kích hoạt các hook hoặc plugin cụ thể theo hướng dẫn cho agent đang dùng.",
+      "Giám sát việc cắt giảm token thông qua các bảng thống kê và stats của Caveman.",
+      "Định kỳ dọn dẹp cửa hàng lưu trữ cục bộ để đảm bảo an toàn dữ liệu."
+    ],
+    "trend_assessment": "Dự án đang thu hút sự chú ý trong cộng đồng lập trình viên vì mục tiêu thực tế là giảm chi phí vận hành agent; thuộc nhóm quan tâm hiện tại.",
+    "reader_outcome": "Độc giả hiểu cách giảm chi phí vận hành coding agent và biết cách quản lý rủi ro bảo mật liên quan đến tệp tin lưu trữ cục bộ của công cụ này.",
+    "must_answer": [
+      "Caveman thực sự làm gì để giảm chi phí token?",
+      "Làm sao để đảm bảo dữ liệu cục bộ không bị lộ qua cửa hàng lưu trữ của Caveman?",
+      "Caveman có can thiệp vào mã nguồn dự án hay chỉ can thiệp vào luồng trao đổi với AI?"
+    ],
+    "practical_scenario": "Lập trình viên đang chạy các tác vụ agent kéo dài (long-running) thường xuyên bị gửi lại toàn bộ output cũ, gây lãng phí token đầu vào.",
+    "verification_plan": "Người dùng so sánh lượng token tiêu thụ từ dashboard nhà cung cấp API và kiểm tra tệp stats cục bộ; định kỳ xóa tệp ccr.db để quản lý dữ liệu.",
+    "excluded_claims": [
+      "Caveman đảm bảo tiết kiệm chi phí 100% trong mọi trường hợp.",
+      "Caveman an toàn tuyệt đối vì chạy cục bộ (cần lưu ý tệp lưu trữ cục bộ có rủi ro).",
+      "Caveman an toàn tuyệt đối vì chạy cục bộ (cần lưu ý tệp lưu trữ có rủi ro bảo mật).",
+      "Mức tiết kiệm chi phí là số liệu tuyệt đối áp dụng cho mọi người dùng."
+    ],
+    "seo_primary_keyword": "Caveman coding agent",
+    "seo_secondary_keywords": [
+      "tối ưu hóa token coding agent",
+      "giảm chi phí Claude Code",
+      "nén tool output cho AI"
+    ],
+    "seo_search_intent": "Tutorial"
+  },
+  "editorial_plan": {
+    "thesis": "Caveman giúp lập trình viên tối ưu hóa chi phí và độ trễ cho coding agent bằng cách áp dụng proxy cục bộ để nén kết quả từ công cụ (tool output) và quản lý bộ nhớ đệm, thay vì để agent gửi toàn bộ lịch sử phản hồi trong mỗi lượt trao đổi.",
+    "reader_decision": "Người dùng cần quyết định xem việc giảm chi phí API thông qua nén dữ liệu cục bộ có xứng đáng với rủi ro bảo mật tiềm ẩn từ tệp lưu trữ cục bộ (`ccr.db`) hay không.",
+    "counterargument": "Việc nén dữ liệu có thể loại bỏ các thông tin ngữ cảnh quan trọng nếu mô hình không đủ khả năng tổng hợp chính xác, hoặc gây ra lỗi trong các tác vụ yêu cầu độ chính xác tuyệt đối của tệp nguồn.",
+    "tradeoff": "Bạn đánh đổi giữa việc tiết kiệm chi phí token đầu vào (input tokens) với việc phải tự quản lý, định kỳ dọn dẹp cửa hàng dữ liệu cục bộ để tránh rò rỉ thông tin nhạy cảm.",
+    "original_contribution": "Quy trình kiểm chứng hiệu quả thông qua việc so sánh log sử dụng trước/sau khi cài đặt và thiết lập lịch trình xóa tệp `~/.caveman/ccr.db` thủ công để đảm bảo an toàn thay vì tin tưởng vào cơ chế tự động của hệ thống.",
+    "verification_method": "Độc giả có thể giám sát hiệu quả nén bằng cách quan sát sự thay đổi trong log của nhà cung cấp API và tệp stats của Caveman, đồng thời kiểm tra tệp `cache-warm-gaps.json` để xác nhận hiệu quả giữ ấm prompt cache.",
+    "finding_assessments": [
+      {
+        "finding_index": 0,
+        "verdict": "supported",
+        "safe_statement": "Caveman nén dữ liệu bằng cách giữ lại các dòng cần thiết, ghi chú phần bị gấp và thu gọn kết quả cũ khi việc này tiết kiệm chi phí so với việc gửi lại toàn bộ.",
+        "boundary": "",
+        "rationale": "Nguồn xác nhận cơ chế trim-2 giúp thu gọn kết quả của công cụ và chỉ giữ lại các dòng thiết yếu dựa trên yêu cầu."
+      },
+      {
+        "finding_index": 1,
+        "verdict": "supported",
+        "safe_statement": "Công cụ duy trì trạng thái của prompt cache phía nhà cung cấp để tận dụng mức giá đọc cache thấp hơn.",
+        "boundary": "",
+        "rationale": "Cơ chế này giúp giảm số lượng cache writes và chi phí liên quan khi giao tiếp với Anthropic."
+      },
+      {
+        "finding_index": 2,
+        "verdict": "supported",
+        "safe_statement": "Caveman hỗ trợ cài đặt tự động bằng cách phát hiện các coding agent phổ biến trên hệ thống.",
+        "boundary": "",
+        "rationale": "Tài liệu cài đặt cung cấp script để tự động hóa việc cấu hình cho các agent như Claude Code, Cursor và Codex."
+      },
+      {
+        "finding_index": 3,
+        "verdict": "supported",
+        "safe_statement": "Dữ liệu gốc được lưu trữ cục bộ tại `~/.caveman/ccr.db` dưới dạng văn bản thô và không tự động bị xóa sau khi phiên làm việc kết thúc.",
+        "boundary": "Người dùng cần chủ động xóa tệp này để bảo mật.",
+        "rationale": "Tài liệu bảo mật xác nhận tệp `ccr.db` lưu trữ văn bản thô và khuyến cáo người dùng tự quản lý việc xóa dữ liệu."
+      }
+    ],
+    "excluded_claims": [
+      "Caveman đảm bảo tiết kiệm chi phí 100% trong mọi trường hợp.",
+      "Caveman an toàn tuyệt đối vì chạy cục bộ (cần lưu ý tệp lưu trữ có rủi ro bảo mật).",
+      "Mức tiết kiệm chi phí là số liệu tuyệt đối áp dụng cho mọi người dùng."
+    ],
+    "scope_revisions": [
+      {
+        "field": "practical_scenario",
+        "text": "Lập trình viên đang chạy các tác vụ agent kéo dài (long-running) thường xuyên bị gửi lại toàn bộ output cũ, gây lãng phí token đầu vào."
+      },
+      {
+        "field": "verification_plan",
+        "text": "Người dùng so sánh lượng token tiêu thụ từ dashboard nhà cung cấp API và kiểm tra tệp stats cục bộ; định kỳ xóa tệp ccr.db để quản lý dữ liệu."
+      }
+    ]
+  },
+  "dossier": {
+    "source_count": 3,
+    "independent_publishers": [
+      "github:juliusbrussee"
+    ],
+    "official_count": 0,
+    "observed_signals": [
+      {
+        "source_id": "7c54fa4f1ed3ec23",
+        "type": "github_repository_stars",
+        "count": 129511,
+        "observed_at": "2026-12-30T08:00:15.067637+00:00",
+        "signal_url": "https://github.com/JuliusBrussee/caveman",
+        "signal_details": {
+          "fresh_observation": true,
+          "activity_at": "2026-12-29T21:35:16+00:00",
+          "comments": 0,
+          "star_change": 8,
+          "observation_hours": 0.64
+        }
+      }
+    ]
+  },
+  "workflow_steps": [
+    {
+      "kind": "command",
+      "title": "Cài đặt Caveman",
+      "input": "Người dùng cần Node.js 22.13+",
+      "prompt": "Sử dụng script cài đặt tự động từ nguồn chính thức.",
+      "expected_output": "Caveman được cấu hình và tích hợp vào các coding agent có trên hệ thống.",
+      "validation": "Kiểm tra xem các hook hoặc plugin đã được thiết lập cho agent mong muốn chưa.",
+      "handoff": "Tiến hành giám sát quá trình sử dụng."
+    },
+    {
+      "kind": "action",
+      "title": "Quản lý tệp dữ liệu cục bộ",
+      "input": "Tệp ~/.caveman/ccr.db",
+      "prompt": "Định kỳ thực hiện xóa tệp lưu trữ gốc để đảm bảo dữ liệu không bị tồn đọng.",
+      "expected_output": "Dữ liệu gốc được dọn dẹp hoàn toàn khỏi máy tính.",
+      "validation": "Kiểm tra sự tồn tại của tệp ccr.db sau khi dọn dẹp.",
+      "handoff": "Kết thúc quy trình bảo mật."
+    }
+  ]
+}

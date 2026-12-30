@@ -1,0 +1,470 @@
+{
+  "status": "rejected",
+  "topic_score": 83.0,
+  "quality_score": null,
+  "review": {
+    "stage": "local_preflight",
+    "quality_score": null,
+    "gate_passed": false,
+    "gate_errors": [
+      "workflow_1: Command step lacks a recognizable executable invocation"
+    ],
+    "deterministic_errors": [
+      "workflow_1: Command step lacks a recognizable executable invocation"
+    ],
+    "content_audit": {
+      "depth": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 1561,
+        "introduction_words": 95,
+        "conclusion_words": 85,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Cơ chế nén trim-2 và tối ưu hóa prompt cache",
+            "words": 313,
+            "paragraph_words": [
+              172,
+              141
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Triển khai tự động cho coding agent",
+            "words": 347,
+            "paragraph_words": [
+              90,
+              119,
+              138
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Kiểm chứng hiệu quả và quản lý tệp tin",
+            "words": 416,
+            "paragraph_words": [
+              109,
+              189,
+              118
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Đánh đổi kỹ thuật và giới hạn cần biết",
+            "words": 305,
+            "paragraph_words": [
+              88,
+              107,
+              110
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 4,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Cài đặt Caveman",
+            "kind": "command",
+            "context_words": {
+              "input": 7,
+              "expected_output": 15,
+              "validation": 16,
+              "handoff": 8
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Quản lý tệp dữ liệu cục bộ",
+            "kind": "action",
+            "context_words": {
+              "input": 4,
+              "expected_output": 11,
+              "validation": 13,
+              "handoff": 6
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "policy_version": "3.2.3",
+      "narrative_words": 1561,
+      "section_narrative_words": [
+        313,
+        347,
+        416,
+        305
+      ],
+      "prompt_words": 29,
+      "repeated_long_sentence_count": 0,
+      "near_duplicate_paragraphs": 0,
+      "repeated_word_ratio": 0.0,
+      "generic_headings": [],
+      "potential_boilerplate_count": 0,
+      "keyword": "Caveman coding agent",
+      "exact_keyword_occurrences": 0,
+      "errors": [],
+      "warnings": [
+        "Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition"
+      ],
+      "source_overlap": {
+        "method": "12-token contiguous overlap; prose only; collected evidence only",
+        "narrative_tokens": 1561,
+        "matched_tokens": 37,
+        "matched_ratio": 0.0237,
+        "sources": [
+          {
+            "source_id": "7c54fa4f1ed3ec23",
+            "matched_words": 37
+          }
+        ],
+        "errors": [],
+        "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+      },
+      "publication_checks": {
+        "errors": [
+          "workflow_1: Command step lacks a recognizable executable invocation"
+        ],
+        "command_evidence": [
+          {
+            "block_id": "section_3",
+            "command": "caveman setup",
+            "source_ids": [],
+            "scope": "mention",
+            "status": "unconfirmed"
+          }
+        ],
+        "workflow_classification": [
+          {
+            "block_id": "workflow_1",
+            "declared_kind": "command",
+            "detected_kind": "command"
+          },
+          {
+            "block_id": "workflow_2",
+            "declared_kind": "action",
+            "detected_kind": "action"
+          }
+        ],
+        "syntax_checks": [
+          {
+            "block_id": "workflow_1",
+            "command": "Sử dụng script cài đặt tự động từ nguồn chính thức.",
+            "status": "parsed",
+            "scope": "bash parse only"
+          }
+        ],
+        "scope": "Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim."
+      },
+      "format_locations": []
+    },
+    "writing_contract": {
+      "minimum_total_words": 1500,
+      "target_total_words": 2000,
+      "minimum_narrative_words": 1500,
+      "target_narrative_words": 2000,
+      "minimum_sections": 4,
+      "target_sections": 7,
+      "target_words_per_section": 303,
+      "workflow_required": true,
+      "require_three_ai_prompts": false,
+      "minimum_ai_prompt_words": 0,
+      "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+      "minimum_developed_sections": 4,
+      "minimum_section_words": 140,
+      "minimum_paragraph_words": 35,
+      "minimum_developed_paragraphs": 2,
+      "target_ai_prompt_words": null,
+      "prompt_fields": {},
+      "minimum_ai_steps": 0,
+      "minimum_workflow_steps": 1,
+      "minimum_workflow_context_words": 0,
+      "prompt_format_policy": "adaptive",
+      "preferred_sections": 6,
+      "maximum_sections": 8,
+      "depth_profile": "deep",
+      "depth_measurement": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 1561,
+        "introduction_words": 95,
+        "conclusion_words": 85,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Cơ chế nén trim-2 và tối ưu hóa prompt cache",
+            "words": 313,
+            "paragraph_words": [
+              172,
+              141
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Triển khai tự động cho coding agent",
+            "words": 347,
+            "paragraph_words": [
+              90,
+              119,
+              138
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Kiểm chứng hiệu quả và quản lý tệp tin",
+            "words": 416,
+            "paragraph_words": [
+              109,
+              189,
+              118
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Đánh đổi kỹ thuật và giới hạn cần biết",
+            "words": 305,
+            "paragraph_words": [
+              88,
+              107,
+              110
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 4,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Cài đặt Caveman",
+            "kind": "command",
+            "context_words": {
+              "input": 7,
+              "expected_output": 15,
+              "validation": 16,
+              "handoff": 8
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Quản lý tệp dữ liệu cục bộ",
+            "kind": "action",
+            "context_words": {
+              "input": 4,
+              "expected_output": 11,
+              "validation": 13,
+              "handoff": 6
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "actual_total_words": 1680,
+      "actual_narrative_words": 1561,
+      "missing_total_words": 0,
+      "missing_narrative_words": 0,
+      "section_words": [
+        313,
+        347,
+        416,
+        305
+      ],
+      "workflow_steps": [
+        {
+          "index": 1,
+          "kind": "command",
+          "words": 11,
+          "context_words": 46,
+          "validation_words": 16
+        },
+        {
+          "index": 2,
+          "kind": "action",
+          "words": 18,
+          "context_words": 34,
+          "validation_words": 13
+        }
+      ]
+    },
+    "editorial_version": "3.2.3",
+    "review_skipped": true,
+    "source_policy": "project_primary_only",
+    "review_rounds": [],
+    "score_change": null,
+    "resumed_revision": false,
+    "required_threshold": 90,
+    "research_dossier": {
+      "source_count": 3,
+      "independent_publishers": [
+        "github:juliusbrussee"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "7c54fa4f1ed3ec23",
+          "type": "github_repository_stars",
+          "count": 129511,
+          "observed_at": "2026-12-30T08:00:15.067637+00:00",
+          "signal_url": "https://github.com/JuliusBrussee/caveman",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T21:35:16+00:00",
+            "comments": 0,
+            "star_change": 8,
+            "observation_hours": 0.64
+          }
+        }
+      ]
+    },
+    "editorial_plan": {
+      "thesis": "Caveman giúp lập trình viên tối ưu hóa chi phí và độ trễ cho coding agent bằng cách áp dụng proxy cục bộ để nén kết quả từ công cụ (tool output) và quản lý bộ nhớ đệm, thay vì để agent gửi toàn bộ lịch sử phản hồi trong mỗi lượt trao đổi.",
+      "reader_decision": "Người dùng cần quyết định xem việc giảm chi phí API thông qua nén dữ liệu cục bộ có xứng đáng với rủi ro bảo mật tiềm ẩn từ tệp lưu trữ cục bộ (`ccr.db`) hay không.",
+      "counterargument": "Việc nén dữ liệu có thể loại bỏ các thông tin ngữ cảnh quan trọng nếu mô hình không đủ khả năng tổng hợp chính xác, hoặc gây ra lỗi trong các tác vụ yêu cầu độ chính xác tuyệt đối của tệp nguồn.",
+      "tradeoff": "Bạn đánh đổi giữa việc tiết kiệm chi phí token đầu vào (input tokens) với việc phải tự quản lý, định kỳ dọn dẹp cửa hàng dữ liệu cục bộ để tránh rò rỉ thông tin nhạy cảm.",
+      "original_contribution": "Quy trình kiểm chứng hiệu quả thông qua việc so sánh log sử dụng trước/sau khi cài đặt và thiết lập lịch trình xóa tệp `~/.caveman/ccr.db` thủ công để đảm bảo an toàn thay vì tin tưởng vào cơ chế tự động của hệ thống.",
+      "verification_method": "Độc giả có thể giám sát hiệu quả nén bằng cách quan sát sự thay đổi trong log của nhà cung cấp API và tệp stats của Caveman, đồng thời kiểm tra tệp `cache-warm-gaps.json` để xác nhận hiệu quả giữ ấm prompt cache.",
+      "finding_assessments": [
+        {
+          "finding_index": 0,
+          "verdict": "supported",
+          "safe_statement": "Caveman nén dữ liệu bằng cách giữ lại các dòng cần thiết, ghi chú phần bị gấp và thu gọn kết quả cũ khi việc này tiết kiệm chi phí so với việc gửi lại toàn bộ.",
+          "boundary": "",
+          "rationale": "Nguồn xác nhận cơ chế trim-2 giúp thu gọn kết quả của công cụ và chỉ giữ lại các dòng thiết yếu dựa trên yêu cầu."
+        },
+        {
+          "finding_index": 1,
+          "verdict": "supported",
+          "safe_statement": "Công cụ duy trì trạng thái của prompt cache phía nhà cung cấp để tận dụng mức giá đọc cache thấp hơn.",
+          "boundary": "",
+          "rationale": "Cơ chế này giúp giảm số lượng cache writes và chi phí liên quan khi giao tiếp với Anthropic."
+        },
+        {
+          "finding_index": 2,
+          "verdict": "supported",
+          "safe_statement": "Caveman hỗ trợ cài đặt tự động bằng cách phát hiện các coding agent phổ biến trên hệ thống.",
+          "boundary": "",
+          "rationale": "Tài liệu cài đặt cung cấp script để tự động hóa việc cấu hình cho các agent như Claude Code, Cursor và Codex."
+        },
+        {
+          "finding_index": 3,
+          "verdict": "supported",
+          "safe_statement": "Dữ liệu gốc được lưu trữ cục bộ tại `~/.caveman/ccr.db` dưới dạng văn bản thô và không tự động bị xóa sau khi phiên làm việc kết thúc.",
+          "boundary": "Người dùng cần chủ động xóa tệp này để bảo mật.",
+          "rationale": "Tài liệu bảo mật xác nhận tệp `ccr.db` lưu trữ văn bản thô và khuyến cáo người dùng tự quản lý việc xóa dữ liệu."
+        }
+      ],
+      "excluded_claims": [
+        "Caveman đảm bảo tiết kiệm chi phí 100% trong mọi trường hợp.",
+        "Caveman an toàn tuyệt đối vì chạy cục bộ (cần lưu ý tệp lưu trữ có rủi ro bảo mật).",
+        "Mức tiết kiệm chi phí là số liệu tuyệt đối áp dụng cho mọi người dùng."
+      ],
+      "scope_revisions": [
+        {
+          "field": "practical_scenario",
+          "text": "Lập trình viên đang chạy các tác vụ agent kéo dài (long-running) thường xuyên bị gửi lại toàn bộ output cũ, gây lãng phí token đầu vào."
+        },
+        {
+          "field": "verification_plan",
+          "text": "Người dùng so sánh lượng token tiêu thụ từ dashboard nhà cung cấp API và kiểm tra tệp stats cục bộ; định kỳ xóa tệp ccr.db để quản lý dữ liệu."
+        }
+      ]
+    }
+  },
+  "errors": [
+    "workflow_1: Command step lacks a recognizable executable invocation"
+  ],
+  "warnings": [
+    "Meta description outside editorial target 140–155 characters",
+    "Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition"
+  ],
+  "word_count": 1680,
+  "human_reviewed": false,
+  "editorial_version": "3.2.3",
+  "reader_brief": {
+    "audience": "Lập trình viên đang vận hành các coding agent (Claude Code, Cursor, Codex) và muốn tối ưu hóa chi phí API cũng như độ trễ bằng cách giảm lượng token thừa trong giao tiếp với mô hình.",
+    "reader_outcome": "Độc giả hiểu cách giảm chi phí vận hành coding agent và biết cách quản lý rủi ro bảo mật liên quan đến tệp tin lưu trữ cục bộ của công cụ này.",
+    "must_answer": [
+      "Caveman thực sự làm gì để giảm chi phí token?",
+      "Làm sao để đảm bảo dữ liệu cục bộ không bị lộ qua cửa hàng lưu trữ của Caveman?",
+      "Caveman có can thiệp vào mã nguồn dự án hay chỉ can thiệp vào luồng trao đổi với AI?"
+    ],
+    "practical_scenario": "Lập trình viên đang chạy các tác vụ agent kéo dài (long-running) thường xuyên bị gửi lại toàn bộ output cũ, gây lãng phí token đầu vào.",
+    "verification_plan": "Người dùng so sánh lượng token tiêu thụ từ dashboard nhà cung cấp API và kiểm tra tệp stats cục bộ; định kỳ xóa tệp ccr.db để quản lý dữ liệu."
+  }
+}
