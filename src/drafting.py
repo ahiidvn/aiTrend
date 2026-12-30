@@ -151,6 +151,9 @@ def draft_article(root,s,t,ev,brief,plan,ai,prompt,bounded_data,checkpoint):
             if any(c.source_id not in index or not grounded(c.excerpt,index[c.source_id]) or not c.claim.strip() for c in section.claims):
                 reasons.append('One or more factual claims lack exact source evidence')
             if re.search(r'\[(?:TODO|PLACEHOLDER|INSERT|TBD)\]|\bLorem ipsum\b',section.markdown,re.I): reasons.append('Unresolved placeholder')
+            from .technical_qa import technical_checks
+            single=article.model_copy(deep=True); single.introduction=''; single.conclusion=''; single.sections=[section]; single.workflow_steps=[]; single.limitations=[]
+            reasons.extend(technical_checks(single,ev,t.product)['errors'])
             if any(similarity(section.markdown,x.markdown)>.94 for j,x in accepted.items() if j!=i): reasons.append('Repeats another section')
             if reasons:
                 notes[i]=reasons; continue

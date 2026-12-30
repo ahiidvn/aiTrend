@@ -6,7 +6,7 @@ from .storage import State,StateError,atomic_json,atomic_text,stamp,digest,slug
 from .network import Fetcher
 from .collect import collect,sitemap_links
 from .ai import Gemini,AIError,QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,estimate_tokens,GUARD,budget_snapshot
-from .schemas import TopicBatch,Article,Review,ResearchBrief,Expansion
+from .schemas import TopicBatch,Article,Review,ReleaseReview,ResearchBrief,Expansion
 from .research import validate_brief, dossier_info, source_policy, citation_contract
 from .evidence_ids import normalize_brief, normalize_article
 from .selection import select_candidates
@@ -18,8 +18,9 @@ from .completion import writing_contract, expand_if_needed, recover_revision, de
 from .integrity import prepare_plan, final_integrity, overlap_report
 from .depth import enabled as deep_enabled, measure as measure_depth
 from .published import sync as sync_published, check as check_published
+from .release_qa import required as release_qa_required, contract as release_qa_contract, errors as release_qa_errors, risk_diagnostics
 
-APPLICATION_VERSION='3.2.1'
+APPLICATION_VERSION='3.2.2'
 
 STATUSES={'SUCCESS','PARTIAL_SUCCESS','NO_QUALIFIED_TOPICS','RATE_LIMITED','QUOTA_EXHAUSTED','CONFIG_ERROR','FAILED','DRY_RUN','DISCOVERY_ONLY','DEFERRED','QUALITY_REJECTED'}
 def report_base(run,mode):
@@ -81,7 +82,7 @@ def evaluate(root,s,t,a,ev,brief,ai,history,scoring,stage,plan=None):
     overlap=overlap_report(a,ev)
     audit['source_overlap']=overlap
     from .publication import publication_checks, style_diagnostics, scan_overlap
-    audit['publication_checks']=publication_checks(a,ev,strict_commands=s.prompt_format_policy=='adaptive' and fresh_only(s))
+    audit['publication_checks']=publication_checks(a,ev,strict_commands=s.prompt_format_policy=='adaptive' and fresh_only(s),product=t.product)
     audit['style_diagnostics']=style_diagnostics(a)
     planned=getattr(ai,'report',{}).get('section_plans',{}).get(topic_key(t))
     if planned: audit['planned_section_contributions']=planned
@@ -91,21 +92,27 @@ def evaluate(root,s,t,a,ev,brief,ai,history,scoring,stage,plan=None):
     errs=list(dict.fromkeys([*errs,*audit['errors'],*overlap['errors'],*audit.get('current_scan_overlap',{}).get('errors',[])]))
     warns=list(dict.fromkeys([*warns,*audit['warnings']]))
     p=prompt(root,'quality_review')
+    strict_qa=release_qa_required(s)
+    response_schema=ReleaseReview if strict_qa else Review
+    if strict_qa:
+        audit['release_qa_contract']=release_qa_contract(a)
+        audit['risk_passages']=risk_diagnostics(a)
     ai.stage=stage
     contract=writing_contract(a,t,s)
     if fresh_only(s) and s.prompt_format_policy=='adaptive' and s.draft_generation_policy=='section_first':
         # content_audit already contains the complete depth measurement. Do
         # not send the same table twice to the semantic reviewer.
         contract={k:v for k,v in contract.items() if k!='depth_measurement'}
-    data=bounded_data(ev,{'stage':stage,'topic':t.model_dump(),'research_brief':brief.model_dump(),'article':a.model_dump(),'deterministic_errors':errs,'content_audit':audit,'writing_contract':contract,'source_policy':source_policy(t,ev,s),**({'editorial_plan':plan.model_dump()} if plan else {})},p,s,Review)
+    data=bounded_data(ev,{'stage':stage,'topic':t.model_dump(),'research_brief':brief.model_dump(),'article':a.model_dump(),'deterministic_errors':errs,'content_audit':audit,'writing_contract':contract,'source_policy':source_policy(t,ev,s),**({'editorial_plan':plan.model_dump()} if plan else {})},p,s,response_schema)
     code_errors=list(errs)
-    review=ai.ask(p,data,Review,max_output=6000)
+    review=ai.ask(p,data,response_schema,max_output=6500 if strict_qa else 6000)
     q=weighted(review.scores,scoring['quality'],QUALITY_MAX)
     if not review.supported: errs.append('AI reviewer found unsupported claims')
     if not review.original: errs.append('AI reviewer found insufficient originality')
     if review.fake_experience: errs.append('AI reviewer found fabricated experience')
     if review.factual_issues: errs.append('AI reviewer flagged factual issues')
     errs.extend(review_value_errors(review))
+    if strict_qa: errs.extend(release_qa_errors(review,a))
     if q<s.min_article_quality_score: errs.append('Quality score below threshold')
     floors={'accuracy':s.min_accuracy_score,'sources':s.min_source_score,'depth':s.min_depth_score,'utility':s.min_utility_score,'originality':s.min_originality_score,'seo':s.min_seo_score,'vietnamese':s.min_vietnamese_score,'formatting':s.min_formatting_score}
     for dimension,minimum in floors.items():
@@ -135,7 +142,7 @@ def evaluate(root,s,t,a,ev,brief,ai,history,scoring,stage,plan=None):
 
 def revision_feedback(review):
     """Send actionable feedback rather than the report's repeated full metrics."""
-    out={k:review[k] for k in ('scores','quality_score','criterion_notes','reader_value','issues','improvements','blocking_issues','factual_issues','supported','original','fake_experience','gate_errors','deterministic_errors') if k in review}
+    out={k:review[k] for k in ('scores','quality_score','criterion_notes','reader_value','issues','improvements','blocking_issues','factual_issues','publication_qa','supported','original','fake_experience','gate_errors','deterministic_errors') if k in review}
     if review.get('prompt_trials'):
         out['prompt_trials']=[{k:x[k] for k in ('index','status','failures','criteria') if k in x} for x in review['prompt_trials'] if x['status']=='failed']
     audit=review.get('integrity_audit')
@@ -232,6 +239,8 @@ def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring,resumed=False,plan=
         def local_result(article):
             errors=sorted(local_errors(article,t,ev,history,s,brief))
             audit=audit_article(article,t,s,brief); audit['source_overlap']=overlap_report(article,ev)
+            from .publication import publication_checks
+            audit['publication_checks']=publication_checks(article,ev,strict_commands=s.prompt_format_policy=='adaptive' and fresh_only(s),product=t.product)
             _,warns,count=validate_article(article,t,ev,history,s=s)
             result={'stage':'local_preflight','quality_score':None,'gate_passed':False,'gate_errors':errors,'deterministic_errors':errors,'content_audit':audit,'writing_contract':writing_contract(article,t,s),'editorial_version':EDITORIAL_VERSION,'review_skipped':True}
             return result,errors,sorted(set(warns+audit['warnings'])),count
@@ -474,6 +483,10 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
             pending_add(state,t,evidence,'qualified',s)
             state.save()
             research_trials+=1
+            if clean_run and s.prompt_format_policy=='adaptive':
+                from .project_docs import supplement
+                evidence=supplement(t,evidence,fetcher,s,report)
+                ai.current_scan_evidence=list({x.id:x for x in [*ev,*getattr(ai,'current_scan_evidence',[]),*evidence]}.values())
             p=prompt(root,'article_writer')
             try:
                 restored=recoverable.get(topic_key(t))
@@ -487,6 +500,10 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                     rp=prompt(root,'research_brief')
                     policy=source_policy(t,evidence,s)
                     rd={'topic':t.model_dump(),'source_dossier':dossier_info(evidence),'source_policy':policy}
+                    if clean_run:
+                        from .trends import editorial_discovery_class
+                        label,reason=editorial_discovery_class(evidence[0],s)
+                        rd['discovery_classification']={'class':label,'reason':reason}
                     ai.stage='research_brief'
                     brief,fixes=normalize_brief(ai.ask(rp,bounded_data(evidence,rd,rp,s,ResearchBrief),ResearchBrief,max_output=8000),evidence)
                     report.setdefault('citation_normalizations',[]).extend({'topic_id':topic_key(t),'stage':ai.stage,**f} for f in fixes)
@@ -538,7 +555,7 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                 try: path=export(root,s,t,article,evidence,score,review,errors,warnings,count,internal,status,brief=brief)
                 except (ValueError,FileExistsError) as e:
                     errors.append('Render/validation failed: '+type(e).__name__); review['gate_passed']=False; review['gate_errors']=list(errors); status='rejected'; path=export(root,s,t,article,evidence,score,review,errors,warnings,count,[],status,brief=brief)
-                report['output_paths'].append(path); report['quality_gate_results'].append({'topic':t.title,'score':review.get('quality_score',0),'status':status,'errors':errors,'reader_value':review.get('reader_value',{}),'editorial_version':EDITORIAL_VERSION,'word_count':count,'content_audit':review.get('content_audit',{}),'writing_contract':writing_contract(article,t,s),'integrity_passed':review.get('integrity_audit',{}).get('passed',False),'audit_incomplete':review.get('audit_incomplete',False),'integrity_coverage':review.get('integrity_audit',{}).get('coverage',{}),'prompt_trial_status':[{'index':x['index'],'status':x['status']} for x in review.get('prompt_trials',[])]})
+                report['output_paths'].append(path); report['quality_gate_results'].append({'topic':t.title,'score':review.get('quality_score',0),'status':status,'errors':errors,'reader_value':review.get('reader_value',{}),'publication_qa':review.get('publication_qa'),'editorial_version':EDITORIAL_VERSION,'word_count':count,'content_audit':review.get('content_audit',{}),'writing_contract':writing_contract(article,t,s),'integrity_passed':review.get('integrity_audit',{}).get('passed',False),'audit_incomplete':review.get('audit_incomplete',False),'integrity_coverage':review.get('integrity_audit',{}).get('coverage',{}),'prompt_trial_status':[{'index':x['index'],'status':x['status']} for x in review.get('prompt_trials',[])]})
                 report['completion_queue'][-1].update(status=status,ending_deficit=measure_depth(article,t,s)['deficit'] if deep_enabled(s) else 0)
                 if status=='ready':
                     report['ready_output_paths'].append(path)

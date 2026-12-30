@@ -12,6 +12,7 @@ from .intelligence import words,similarity,weighted,QUALITY_MAX,duplicate,finger
 from .research import PROMPT_TYPES,is_prompt_topic,independent_sources,dossier_info,source_policy,coverage_errors,PRIMARY_POLICIES
 from .evidence_ids import grounded
 from .content_audit import EDITORIAL_VERSION
+from .config import fresh_only
 
 MD=MarkdownIt('commonmark',{'html':False,'linkify':False,'typographer':False}).enable('table')
 ALLOWED=['p','h2','h3','h4','strong','em','ul','ol','li','blockquote','table','thead','tbody','tr','th','td','pre','code','a','hr','br','div']
@@ -139,7 +140,7 @@ def validate_article(a,t,evidence,history,s=None,*,raw_errors=False):
 
     from .publication import publication_checks
     from .config import fresh_only
-    errors.extend(publication_checks(a,evidence,strict_commands=bool(s and s.prompt_format_policy=='adaptive' and fresh_only(s)))['errors'])
+    errors.extend(publication_checks(a,evidence,strict_commands=bool(s and s.prompt_format_policy=='adaptive' and fresh_only(s)),product=t.product)['errors'])
 
     ranges={'Product Introduction':(1200,2000),'New Feature Analysis':(800,1500),'AI News Analysis':(800,1500),'How-to Tutorial':(1500,2500),'In-depth Review':(1800,3000),'Advanced Guide':(1500,3000)}
     low,high=ranges.get(t.content_type,(600,2500))
@@ -212,13 +213,14 @@ def reference_ids(a,evidence):
 
 def assemble(a,t,evidence,internal,trial_rows=None):
     index={e.id:e for e in evidence}; ids=reference_ids(a,evidence)
+    from .technical_qa import shell_language
     parts=[a.introduction.strip()]
     for s in a.sections: parts.extend(['## '+markdown_escape(s.heading),s.markdown.strip()])
     if a.workflow_steps:
         heading=('## Prompt thực hành' if len(a.workflow_steps)==1 else '## Bộ prompt thực hành') if all(step.kind=='ai_prompt' for step in a.workflow_steps) else '## Quy trình thực hành từng bước'
         parts.extend([heading, '*Các bước dưới đây là hướng dẫn đề xuất, chưa được chạy thử trên môi trường thực. Hãy kiểm tra kết quả thực tế trước khi chuyển bước.*'])
         for i,step in enumerate(a.workflow_steps,1):
-            parts.extend([f'### Bước {i}: '+markdown_escape(step.title),'**Đầu vào:** '+markdown_escape(step.input),('**Prompt AI:**\n\n'+fenced_literal(step.prompt,'text') if step.kind=='ai_prompt' else '**Lệnh thực thi:**\n\n'+fenced_literal(step.prompt,'bash') if step.kind=='command' else '**Thao tác:** '+markdown_escape(step.prompt)),'**Đầu ra mong đợi:** '+markdown_escape(step.expected_output),'**Kiểm tra:** '+markdown_escape(step.validation),'**Chuyển tiếp:** '+markdown_escape(step.handoff)])
+            parts.extend([f'### Bước {i}: '+markdown_escape(step.title),'**Đầu vào:** '+markdown_escape(step.input),('**Prompt AI:**\n\n'+fenced_literal(step.prompt,'text') if step.kind=='ai_prompt' else '**Lệnh thực thi:**\n\n'+fenced_literal(step.prompt,shell_language(step.prompt)) if step.kind=='command' else '**Thao tác:** '+markdown_escape(step.prompt)),'**Đầu ra mong đợi:** '+markdown_escape(step.expected_output),'**Kiểm tra:** '+markdown_escape(step.validation),'**Chuyển tiếp:** '+markdown_escape(step.handoff)])
         if trial_rows:
             passed=[str(r['index']) for r in trial_rows if r['status']=='text_trial_passed']
             external=[str(r['index']) for r in trial_rows if r['status']=='external_not_tested']
@@ -273,7 +275,14 @@ def quality_markdown(report):
         lines.extend(['','## Kiểm tra giá trị độc giả'])
         value_labels={'answer_complete':'Giải đáp đúng nhu cầu tìm kiếm','specific_analysis':'Phân tích cụ thể, có chiều sâu','actionable':'Ví dụ, thao tác hoặc quyết định có thể áp dụng','coherent':'Mạch bài rõ, các phần không trùng ý','natural_language':'Tiếng Việt tự nhiên','metadata_faithful':'Tiêu đề và mô tả đúng nội dung'}
         for k,label in value_labels.items(): lines.append('- '+label+': **'+('Đạt' if value.get(k) is True else 'Chưa đạt')+'**')
+    if r.get('publication_qa'):
+        lines.extend(['','## Nghiệm thu xuất bản (không bù trừ bằng điểm số)'])
+        for k,x in r['publication_qa'].items(): lines.append('- '+markdown_escape(k+': '+x['verdict']+' — '+x['block_id']+' — '+x['reason']))
     audit=r.get('content_audit',{})
+    if audit.get('publication_checks'):
+        lines.extend(['','## Kiểm tra kỹ thuật tĩnh','- Không thực thi công cụ hay câu lệnh của bài.'])
+        for x in audit['publication_checks'].get('command_evidence',[]): lines.append('- '+markdown_escape(x['block_id']+': '+x['command']+' — '+x.get('status','unconfirmed')))
+        for x in audit['publication_checks'].get('errors',[]): lines.append('- Lỗi chặn: '+markdown_escape(x))
     if audit.get('depth'):
         d=audit['depth']; c=d['contract']; lines.extend(['','## Chiều sâu từng phần (không tính code, prompt, heading, danh sách)',f"- Diễn giải: {d['narrative_words']}/{c['minimum_narrative_words']} đơn vị từ",f"- Mục phát triển đầy đủ: {d['developed_sections']}/{d['required_developed_sections']}",'','| Mục | Từ | Đoạn phát triển |','|---|---:|---:|'])
         for x in d['sections']: lines.append(f"| {x['index']} | {x['words']} | {x['developed_paragraphs']} |")
@@ -326,13 +335,13 @@ def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,statu
     if status=='ready':
         if errors: raise ValueError('Cannot export an article with blocking quality errors as ready')
         from .depth import enabled
-        from .config import fresh_only
         if enabled(s) and fresh_only(s) and s.prompt_format_policy=='adaptive':
             # Defence in depth: export must not trust a stale or manually set
             # gate flag. Recheck deterministic rules and the exact score record.
             from .content_audit import audit_article, review_value_errors
             from .integrity import overlap_report
             from .schemas import Review
+            from .release_qa import required as release_qa_required, errors as release_qa_errors
             from .config import load_yaml
             if review.get('quality_article_digest')!=digest(a.model_dump()):
                 raise ValueError('Quality review does not cover the exact final article')
@@ -343,6 +352,8 @@ def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,statu
             computed=weighted(q.scores,load_yaml(root,'scoring')['quality'],QUALITY_MAX)
             if computed!=review.get('quality_score') or computed<s.min_article_quality_score or any(getattr(q.scores,k)<v for k,v in floors.items()) or not q.supported or not q.original or q.fake_experience or q.factual_issues or review_value_errors(q):
                 raise ValueError('Quality review fails mandatory score or semantic gates')
+            if release_qa_required(s) and release_qa_errors(q,a):
+                raise ValueError('Final article fails non-compensatory publication QA decisions')
             if (review.get('content_audit',{}).get('current_scan_overlap',{}).get('errors') or validate_article(a,t,evidence,[],s=s)[0] or audit_article(a,t,s,brief)['errors'] or overlap_report(a,evidence)['errors']):
                 raise ValueError('Final article has deterministic content blockers')
         from .integrity import article_manifest, integrity_errors
@@ -368,6 +379,11 @@ def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,statu
     target.parent.mkdir(parents=True,exist_ok=True)
     temp=Path(tempfile.mkdtemp(prefix='.article-',dir=target.parent))
     meta={'title':a.title,'seo_title':a.seo_title,'slug':article_slug,'description':a.description,'category':a.category,'tags':a.tags,'blogger_labels':a.tags,'primary_keyword':(brief.seo_primary_keyword if brief and brief.seo_primary_keyword else t.primary_keyword),'secondary_keywords':(brief.seo_secondary_keywords if brief and brief.seo_secondary_keywords else t.secondary_keywords),'semantic_keywords':t.semantic_keywords,'long_tail_keywords':t.long_tail_keywords,'related_entities':t.related_entities,'user_questions':brief.must_answer if brief else t.user_questions,'search_intent':(brief.seo_search_intent if brief and brief.seo_search_intent else t.search_intent),'content_type':t.content_type,'product_name':t.product,'product_id':product,'topic_id':topic_key(t),'event':t.event,'event_date':t.event_date or None,'release_status':t.release_status,'summary':a.summary,'generated_at':stamp_value,'publication_date':None,'last_verified_at':stamp_value,'sources':[e.url for e in evidence],'cited_sources':[e.url for e in evidence if e.id in set(reference_ids(a,evidence))],'suggested_internal_links':internal,'source_policy':review.get('source_policy',source_policy(t,evidence,s)),'editorial_status':'awaiting_human_review' if status=='ready' else 'rejected','ai_assisted':True,'editorial_version':EDITORIAL_VERSION,'integrity_review_passed':bool((review.get('integrity_audit') or {}).get('passed'))}
+    if fresh_only(s) and evidence:
+        from .trends import editorial_discovery_class
+        label,reason=editorial_discovery_class(evidence[0],s)
+        meta['discovery_class']=label; meta['discovery_reason']=reason
+    meta['publication_qa_passed']=bool(status=='ready' and review.get('publication_qa') and all(x.get('verdict')=='pass' for x in review['publication_qa'].values()))
     report={'status':status,'topic_score':score,'quality_score':review.get('quality_score',0),'review':review,'errors':errors,'warnings':warnings,'word_count':count,'human_reviewed':False,'editorial_version':EDITORIAL_VERSION,'reader_brief':{k:getattr(brief,k) for k in ('audience','reader_outcome','must_answer','practical_scenario','verification_plan')} if brief else None}
     if review.get('prompt_trials') is not None:
         meta['prompt_trial_status']=[{'index':x['index'],'status':x['status'],'model':x.get('model')} for x in review['prompt_trials']]

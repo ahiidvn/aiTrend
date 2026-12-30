@@ -14,6 +14,7 @@ from .depth import measure
 from .storage import slug
 from .intelligence import topic_key
 from .evidence_ids import normalize_article
+from .technical_qa import technical_checks
 
 
 class TextEdit(Strict):
@@ -66,7 +67,7 @@ def improves(before,after):
     return sum(nc.values())<sum(oc.values()) or new['deficit']<old['deficit']
 
 
-def format_only(a,t):
+def format_only(a,t,ev=()):
     """No factual rewriting, truncation, quote replacement or deletion."""
     from .publication import strip_citation_lines
     b=a.model_copy(deep=True)
@@ -84,10 +85,11 @@ def format_only(a,t):
         x.title=' '.join(x.title.split())
         for k in ('input','prompt','expected_output','validation','handoff'):
             setattr(x,k,getattr(x,k).replace('\r\n','\n').replace('\r','\n'))
-    return b
+    from .technical_qa import normalize_kind
+    return normalize_kind(b,ev,t.product)
 
 
-def _edits(a,patch,before):
+def _edits(a,patch,before,ev=(),product=''):
     """Reject ambiguous/out-of-scope edits; do not accept full manuscript rewrites."""
     operations=[]; keys=set()
     def add(key,kind,value):
@@ -102,7 +104,8 @@ def _edits(a,patch,before):
     for x in patch.steps:
         if not 1<=x.index<=len(a.workflow_steps): raise ValueError('Workflow target out of range')
         from .publication import simulation_misuse
-        if a.workflow_steps[x.index-1].kind=='ai_prompt' and x.step.kind!='ai_prompt' and not simulation_misuse(a.workflow_steps[x.index-1]):
+        from .technical_qa import can_reclassify
+        if a.workflow_steps[x.index-1].kind=='ai_prompt' and x.step.kind!='ai_prompt' and not simulation_misuse(a.workflow_steps[x.index-1]) and not can_reclassify(a.workflow_steps[x.index-1],ev,product):
             raise ValueError('A real AI prompt cannot be relabelled to bypass testing')
         add(f'workflow_{x.index}','step',x)
     depth=before['depth']; errs=set(depth['errors'])
@@ -133,7 +136,7 @@ def _apply(a,ops,ev):
 
 def apply_patch(a,patch,t,ev,history,s,brief):
     before=diagnostics(a,t,ev,history,s,brief)
-    try: ops=_edits(a,patch,before)
+    try: ops=_edits(a,patch,before,ev,t.product)
     except ValueError as exc: return a,[],str(exc)
     # Complementary edits can resolve a blocker only when applied together.
     # Also consider each edit independently, so a poor sibling does not undo
@@ -167,7 +170,7 @@ def complete_local(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint
     from .precision_repair import repair_claims
     from .ai import AIError,QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable
     before=diagnostics(a,t,ev,history,s,brief)
-    normalized=format_only(a,t)
+    normalized=format_only(a,t,ev)
     from .research import source_policy, PRIMARY_POLICIES
     if source_policy(t,ev,s) in PRIMARY_POLICIES and 'Disclose lack of independent verification in limitations' in before['errors']:
         normalized.limitations.append('Bài viết dựa trên tài liệu của dự án hoặc nhà phát triển; chưa có kiểm chứng độc lập cho các nhận định về sản phẩm.')
@@ -192,7 +195,7 @@ def complete_local(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint
         payload={**_compact_context(t,brief,plan),'article':a.model_dump(),
             'local_errors':before['errors'],'error_occurrences':before['counts'],
             'depth':{'contract':m['contract'],'narrative_words':m['narrative_words'],'sections':m['sections'],'errors':m['errors']},
-            'repair_attempt':attempt}
+            'repair_attempt':attempt, 'technical_qa':technical_checks(a,ev,t.product)}
         try:
             patch=ai.ask(p,bounded_data(ev,payload,p,s,LocalPatch),LocalPatch,max_output=8000)
         except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable): raise

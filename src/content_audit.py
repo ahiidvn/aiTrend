@@ -6,7 +6,7 @@ from markdown_it import MarkdownIt
 from bs4 import BeautifulSoup
 from .intelligence import words
 
-EDITORIAL_VERSION = '3.2.1'
+EDITORIAL_VERSION = '3.2.2'
 _MD = MarkdownIt('commonmark', {'html': False}).enable('table')
 _VALUE_CHECKS = ('answer_complete', 'specific_analysis', 'actionable', 'coherent',
                  'natural_language', 'metadata_faithful')

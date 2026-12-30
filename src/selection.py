@@ -138,13 +138,14 @@ def select_candidates(ev,state,s,cats,scoring,args,report):
         # Ranking threshold is advisory: select defensible lower-ranked topics rather than bypass quality checks.
         row.update(status='eligible',reason='priority' if score>=s.min_topic_score else 'evidence-qualified, below ranking target')
         if clean_run:
-            from .trends import current_signal_band
+            from .trends import current_signal_band, editorial_discovery_class
             band,reason=current_signal_band(anchor,s)
-            row.update(current_signal_band=band,current_signal_reason=reason,discovery_origin='current_scan')
+            discovery_class,class_reason=editorial_discovery_class(anchor,s)
+            row.update(current_signal_band=band,current_signal_reason=reason,editorial_discovery_class=discovery_class,editorial_discovery_reason=class_reason,discovery_origin='current_scan')
         ranked.append((resumed,score,t,evidence,row))
     if clean_run:
         from .trends import SIGNAL_BANDS
-        ranked.sort(key=lambda x:(SIGNAL_BANDS[x[4]['current_signal_band']],x[1],x[4]['source_policy']=='multi_source'),reverse=True)
+        ranked.sort(key=lambda x:(x[4].get('editorial_discovery_class')=='hot_trend',SIGNAL_BANDS[x[4]['current_signal_band']],x[1],x[4]['source_policy']=='multi_source'),reverse=True)
     else:
         ranked.sort(key=lambda x:(x[0],x[1]>=s.min_topic_score,x[1],x[4]['source_policy']=='multi_source') if s.fresh_discovery else (x[0],x[1]>=s.min_topic_score,x[4]['source_policy']=='multi_source',x[1]),reverse=True)
     result=[]; anchors=[]

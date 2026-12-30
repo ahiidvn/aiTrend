@@ -41,6 +41,11 @@ def evidence_context(e, limit, query, quotes, technical=False):
             if (hit or heading) and 8<=len(block)<=1600:
                 ranked_tech.append((int(bool(hit))*3+int(bool(heading))+len(tokens(block)&query),i))
         data['technical_passages']=[blocks[i] for _,i in sorted(sorted(ranked_tech,key=lambda x:(-x[0],x[1]))[:5],key=lambda x:x[1])]
+        from .technical_qa import product_names, source_commands, constraint_passages
+        # Preserve actual complete source examples (including native CLI names)
+        # and the restrictions that may be far from the source prefix.
+        data['documented_cli_examples']=[line for _,line,_ in source_commands([e],product_names([e]))[:10]]
+        data['constraint_passages']=[x['passage'] for x in constraint_passages([e],4)]
     if head_end >= len(original):
         return data
     spans = []

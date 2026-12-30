@@ -60,8 +60,9 @@ def test_article_prompts(root,s,t,article,ev,ai,checkpoint):
             previous=None
             continue
         identity=digest(step.model_dump()); suffix=str(index)+'_'+identity[:12]
-        if simulation_misuse(step):
-            row={'index':index,'step_hash':identity,'status':'failed','failures':['Synthetic execution evidence cannot authorize real actions']}
+        from .technical_qa import can_reclassify
+        if simulation_misuse(step) or can_reclassify(step,ev,t.product):
+            row={'index':index,'step_hash':identity,'status':'failed','failures':['Synthetic execution evidence cannot authorize real actions' if simulation_misuse(step) else 'A literal command/code is not a text AI prompt']}
             errors.append(f'Prompt trial failed: workflow_{index}')
             records.append(row); previous=None
             ai.report.setdefault('prompt_trial_results',[]).append({'topic_id':topic_key(t),**row})

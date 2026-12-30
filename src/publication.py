@@ -35,56 +35,9 @@ def simulation_misuse(step):
     return True
 
 
-# Narrowly target literal, product-specific package/agent invocations. We do
-# not pretend to prove arbitrary code examples or generic shell commands.
-_RUNNER=re.compile(r'^(?:npx(?:\s+-y)?|uvx|bunx|pnpm\s+dlx|yarn\s+dlx|/plugin\s+(?:install|marketplace\s+add))\s+\S+', re.I)
-
-
-def literal(text):
-    text=unicodedata.normalize('NFC',text).replace('`','')
-    return ' '.join(re.sub(r'\\\s*\n\s*',' ',text).split())
-
-
-def command_lines(text):
-    text=re.sub(r'\\[ \t]*\n[ \t]*',' ',text)
-    for line in text.splitlines():
-        cmd=literal(line.strip().removeprefix('$ ').removeprefix('> '))
-        if not _RUNNER.match(cmd): continue
-        # Keep literal command sequence. Ignore shell comments; do not split
-        # quoted arguments or fabricate a command from a prose paragraph.
-        cmd=re.split(r'\s+#\s',cmd,maxsplit=1)[0].strip()
-        if cmd: yield cmd
-
-
-def article_commands(article):
-    """Yield location + literal CLI (not commands embedded in authored prompts)."""
-    texts=[('intro',article.introduction),*((f'section_{i}',s.markdown) for i,s in enumerate(article.sections,1)),('conclusion',article.conclusion)]
-    for block,text in texts:
-        for token in _MD.parse(text):
-            if token.type in ('fence','code_block'):
-                if token.type=='code_block' or token.info.strip().casefold() in ('','bash','sh','shell','zsh','powershell','ps1','cmd','console','text'):
-                    for cmd in command_lines(token.content): yield block,cmd
-            elif token.type=='inline':
-                for child in token.children or []:
-                    if child.type=='code_inline':
-                        for cmd in command_lines(child.content): yield block,cmd
-    for i,s in enumerate(article.workflow_steps,1):
-        if s.kind=='command':
-            for cmd in command_lines(s.prompt): yield f'workflow_{i}',cmd
-
-
 def command_evidence(article,evidence):
-    """Exact normalized command text, not guessed flags or substitutions."""
-    source_text=[(e.id,literal(e.text)) for e in evidence]
-    rows=[]
-    for block,cmd in dict.fromkeys(article_commands(article)):
-        # Boundary prevents matching, for example, --dry-run to --dry-run-all
-        # or version 2.2.3 to 2.2.30. A match is documentary support, not proof
-        # of successful execution or exact shell/environment compatibility.
-        pattern=re.compile(r'(?<![\w./-])'+re.escape(cmd)+r'(?![\w./=-])')
-        ids=[sid for sid,text in source_text if pattern.search(text)]
-        rows.append({'block_id':block,'command':cmd,'source_ids':ids})
-    return rows
+    from .technical_qa import technical_checks
+    return technical_checks(article,evidence)['command_evidence']
 
 
 def citation_artifacts(text):
@@ -108,7 +61,7 @@ def strip_citation_lines(text):
     return '\n'.join(line for i,line in enumerate(text.split('\n')) if i in protected or not pattern.fullmatch(line))
 
 
-def publication_checks(article,evidence,*,strict_commands=True):
+def publication_checks(article,evidence,*,strict_commands=True,product=''):
     errors=[]
     for i,step in enumerate(article.workflow_steps,1):
         if simulation_misuse(step):
@@ -116,12 +69,13 @@ def publication_checks(article,evidence,*,strict_commands=True):
     for block,text in [('intro',article.introduction),*((f'section_{i}',s.markdown) for i,s in enumerate(article.sections,1)),('conclusion',article.conclusion)]:
         if citation_artifacts(text): errors.append(f'{block}: References belong only in the generated footer')
     if any(citation_artifacts(s.heading) for s in article.sections): errors.append('References belong only in the generated footer')
-    commands=command_evidence(article,evidence) if strict_commands else []
-    for item in commands:
-        if not item['source_ids']:
-            errors.append(item['block_id']+': Product CLI command not found in collected documentation: '+item['command'][:180])
-    return {'errors':list(dict.fromkeys(errors)), 'command_evidence':commands,
-            'scope':'Documentary literal matching and observable workflow defects; no command execution or Internet-wide originality claim.'}
+    technical={}
+    if strict_commands:
+        from .technical_qa import technical_checks
+        technical=technical_checks(article,evidence,product)
+        errors.extend(technical['errors'])
+    return {**technical,'errors':list(dict.fromkeys(errors)), 'command_evidence':technical.get('command_evidence',[]),
+            'scope':'Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim.'}
 
 
 def style_diagnostics(article):

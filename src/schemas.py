@@ -32,11 +32,24 @@ class CriterionNotes(Strict):
     accuracy:str; sources:str; depth:str; utility:str; originality:str; seo:str; vietnamese:str; formatting:str
 class ReaderValue(Strict):
     answer_complete:bool; specific_analysis:bool; actionable:bool; coherent:bool; natural_language:bool; metadata_faithful:bool
+class QADecision(Strict):
+    verdict:Literal['pass','revise']; block_id:str; reason:str
+class PublicationQA(Strict):
+    technical_accuracy:QADecision
+    reader_journey:QADecision
+    data_and_cost:QADecision
+    scope_and_title:QADecision
+    editorial_contribution:QADecision
+    voice_and_density:QADecision
 class Review(Strict):
     scores:QualityScores; supported:bool; original:bool; fake_experience:bool; factual_issues:list[str]; issues:list[str]; improvements:list[str]
     criterion_notes:CriterionNotes
     reader_value:ReaderValue
     blocking_issues:list[str]
+    publication_qa:PublicationQA|None=None
+
+class ReleaseReview(Review):
+    publication_qa:PublicationQA
 
 class ResearchFinding(Strict):
     statement:str

@@ -148,3 +148,23 @@ def current_signal_band(anchor,s):
     elif recent(anchor.published) or recent(anchor.updated):
         return 'recent_activity','Recent dated source publication or update'
     return 'unconfirmed','Freshly fetched source without a verified recent attention signal'
+
+
+def editorial_discovery_class(anchor,s):
+    """Operational editorial labels, not measured global popularity."""
+    from .collect import date_parse
+    d=anchor.signal_details; band,reason=current_signal_band(anchor,s)
+    if band=='current_attention':
+        if d.get('regional_search_matches'): return 'hot_trend','Observed matching regional search spike (not global search volume)'
+        if anchor.signal_type=='hacker_news_points' and (anchor.signal>=30 or d.get('comments',0)>=10): return 'hot_trend','Observed substantial recent HN engagement'
+        growth=d.get('star_change'); hours=d.get('observation_hours')
+        if anchor.signal_type=='github_repository_stars' and isinstance(growth,int) and isinstance(hours,(int,float)) and .5<=hours<=168 and growth>=20 and growth/hours>=2 and (growth>=100 or growth/max(1,anchor.signal)>=.0005):
+            return 'hot_trend','Observed meaningful star growth in a recent comparison window; no usage claim'
+        return 'current_interest','Current attention proxy, below the conservative hot-trend threshold'
+    if band=='recent_activity':
+        published=date_parse(anchor.published)
+        if published and now()-timedelta(days=s.discovery_lookback_days)<=published<=now()+timedelta(days=1): return 'new_discovery','Recently dated project or article; popularity not established'
+        return 'recent_activity',reason
+    if band=='established': return 'useful_tool','Established tool; accumulated stars do not establish current interest'
+    if anchor.evergreen: return 'evergreen','Useful reference without verified current trend evidence'
+    return 'unconfirmed','No verified recent attention signal'

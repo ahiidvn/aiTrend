@@ -74,8 +74,8 @@ def extract_page(body,limit):
 
 @dataclass
 class Evidence:
-    id:str; url:str; title:str; source:str; source_id:str; category:str; official:bool; reliability:int; published:str|None; updated:str|None; accessed:str; author:str; text:str; signal:int=0; publisher:str=""; signal_type:str=""; evergreen:bool=False; signal_url:str=""; signal_details:dict=field(default_factory=dict)
-    def public(self): return {k:v for k,v in asdict(self).items() if k!='text' and (k!='signal_details' or v)}
+    id:str; url:str; title:str; source:str; source_id:str; category:str; official:bool; reliability:int; published:str|None; updated:str|None; accessed:str; author:str; text:str; signal:int=0; publisher:str=""; signal_type:str=""; evergreen:bool=False; signal_url:str=""; signal_details:dict=field(default_factory=dict); technical_links:list[str]=field(default_factory=list)
+    def public(self): return {k:v for k,v in asdict(self).items() if k!='text' and (k not in ('signal_details','technical_links') or v)}
     def ai(self,limit=7000): return {**{k:v for k,v in self.public().items() if k not in ('accessed','author')},'text':self.text[:limit]}
 
 def items_for(source,fetcher,s):
@@ -183,6 +183,9 @@ def collect(s,sources,fetcher,state,report,category='',target='',topic='',force=
             if recent and recent<cutoff and u not in pending_urls and not (target or topic or source.evergreen): continue
             if any(e.url==final for e in evidence): continue
             evidence.append(Evidence(digest(final)[:16],final,page['title'] or row['title'],source.name,source.id,source.category,is_official(source,final),source.reliability,published,updated,now().isoformat(),page['author'] or row.get('author',''),page['text'],int(row.get('signal') or 0),publisher_for(source,final,row),row.get('signal_type',''),source.evergreen,row.get('signal_url',''),({k:v for k,v in {'fresh_observation':bool(row.get('fresh_observation')),'activity_at':row.get('activity_at'),'comments':row.get('comments',0)}.items() if v is not None} if clean_run or getattr(s,'fresh_discovery',False) else {})))
+            if clean_run:
+                from .project_docs import linked_docs
+                evidence[-1].technical_links=linked_docs(body,final)
         except Exception as e: report['warnings'].append(f'{source.id} article fetch skipped: {type(e).__name__}')
     report['evidence_collected']=len(evidence)
     report['evidence_publishers']=len({e.publisher for e in evidence})

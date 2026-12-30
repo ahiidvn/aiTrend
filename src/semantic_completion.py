@@ -23,6 +23,8 @@ def reviewed_targets(review,article):
             if x.get('verdict') not in ('pass','answered') or x.get('source_use') in ('derivative','uncertain') or x.get('missing'):
                 add(x.get('block_id'))
     for block in review.get('content_audit',{}).get('current_scan_overlap',{}).get('blocking_blocks',[]): add(block)
+    for item in (review.get('publication_qa') or {}).values():
+        if item.get('verdict')!='pass': add(item.get('block_id'))
     for note in [*review.get('blocking_issues',[]),*review.get('factual_issues',[])]:
         for m in re.finditer(r'\b(section|workflow)[_ ](\d+)\b|\b(intro|conclusion|metadata|limitations)\b',str(note),re.I):
             add(m.group(1).lower()+'_'+m.group(2) if m.group(1) else m.group(3).lower())
@@ -48,7 +50,7 @@ def semantic_patch(root,s,t,a,ev,brief,plan,ai,history,review,feedback,prompt,bo
     reason=''; candidate=a; keys=[]
     try:
         before=diagnostics(a,t,ev,history,s,brief)
-        ops=_edits(a,patch,before)
+        ops=_edits(a,patch,before,ev,t.product)
         if patch.additional_sections or patch.additional_steps: raise ValueError('Semantic patch cannot add structural slots')
         groups=[]
         for key,kind,_ in ops:

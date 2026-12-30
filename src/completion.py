@@ -358,7 +358,8 @@ def repair_workflow_step(root,s,t,a,ev,brief,ai,history,label,index,prompt,bound
     required_ai=c['minimum_ai_steps']; ai_count=sum(x.kind=='ai_prompt' for x in a.workflow_steps)
     must_ai=bool(old and old.kind=='ai_prompt') if adaptive(s) and old else bool(required_ai and (adding and ai_count<required_ai or old and old.kind=='ai_prompt' and ai_count<=required_ai))
     from .publication import simulation_misuse
-    if old and simulation_misuse(old) and ai_count>required_ai:
+    from .technical_qa import can_reclassify
+    if old and (simulation_misuse(old) or can_reclassify(old,ev,t.product)) and ai_count>required_ai:
         must_ai=False  # repair a false execution test, not a genuine required prompt
     ai.stage=f'deepen_step_{label}_{index}_{attempt}'
     p=prompt(root,'workflow_step' if adaptive(s) else 'legacy_workflow_step')
