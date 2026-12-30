@@ -1,0 +1,554 @@
+{
+  "status": "rejected",
+  "topic_score": 87.0,
+  "quality_score": null,
+  "review": {
+    "stage": "local_preflight",
+    "quality_score": null,
+    "gate_passed": false,
+    "gate_errors": [
+      "Invalid prompt formatting or unsafe URL",
+      "Unapproved URL or HTML in generated content"
+    ],
+    "deterministic_errors": [
+      "Invalid prompt formatting or unsafe URL",
+      "Unapproved URL or HTML in generated content"
+    ],
+    "content_audit": {
+      "depth": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 6,
+          "minimum_developed_sections": 5,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": false,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive"
+        },
+        "narrative_words": 1620,
+        "introduction_words": 95,
+        "conclusion_words": 102,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Kiến trúc 'Mọi thứ là plugin' và Cordis",
+            "words": 214,
+            "paragraph_words": [
+              77,
+              67,
+              70
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Khởi chạy hệ thống và các tùy chọn",
+            "words": 228,
+            "paragraph_words": [
+              64,
+              95,
+              69
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Kiểm tra và tùy biến cấu hình hệ thống",
+            "words": 404,
+            "paragraph_words": [
+              70,
+              89,
+              245
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Quản lý lớp cấu hình và quản trị rủi ro",
+            "words": 223,
+            "paragraph_words": [
+              80,
+              76,
+              67
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 5,
+            "heading": "Chiến lược tùy biến và kiểm tra cấu trúc",
+            "words": 192,
+            "paragraph_words": [
+              83,
+              109
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 6,
+            "heading": "Quản trị rủi ro trong giai đoạn Preview",
+            "words": 162,
+            "paragraph_words": [
+              71,
+              91
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 6,
+        "required_developed_sections": 5,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Cài đặt và khởi chạy nhanh",
+            "kind": "command",
+            "context_words": {
+              "input": 5,
+              "expected_output": 11,
+              "validation": 12,
+              "handoff": 10
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Kiểm tra cấu hình khởi chạy",
+            "kind": "command",
+            "context_words": {
+              "input": 6,
+              "expected_output": 11,
+              "validation": 15,
+              "handoff": 10
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "policy_version": "3.2.2",
+      "narrative_words": 1620,
+      "section_narrative_words": [
+        214,
+        228,
+        404,
+        223,
+        192,
+        162
+      ],
+      "prompt_words": 10,
+      "repeated_long_sentence_count": 0,
+      "near_duplicate_paragraphs": 0,
+      "repeated_word_ratio": 0.0,
+      "generic_headings": [],
+      "potential_boilerplate_count": 0,
+      "keyword": "DeepSeek Harness hướng dẫn",
+      "exact_keyword_occurrences": 0,
+      "errors": [],
+      "warnings": [],
+      "source_overlap": {
+        "method": "12-token contiguous overlap; prose only; collected evidence only",
+        "narrative_tokens": 1620,
+        "matched_tokens": 0,
+        "matched_ratio": 0.0,
+        "sources": [],
+        "errors": [],
+        "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+      },
+      "publication_checks": {
+        "errors": [],
+        "command_evidence": [
+          {
+            "block_id": "section_2",
+            "command": "npx @deepseek-ai/dsh web",
+            "source_ids": [
+              "88cc18d3d58e4bfd",
+              "12de2677d7f8551e"
+            ],
+            "scope": "complete_invocation",
+            "status": "documented"
+          },
+          {
+            "block_id": "section_3",
+            "command": "dsh --profile web --dump-config",
+            "source_ids": [
+              "0b44a20daa3d1f25"
+            ],
+            "scope": "complete_invocation",
+            "status": "documented"
+          },
+          {
+            "block_id": "section_4",
+            "command": "dsh --profile web --dump-config",
+            "source_ids": [
+              "0b44a20daa3d1f25"
+            ],
+            "scope": "complete_invocation",
+            "status": "documented"
+          },
+          {
+            "block_id": "workflow_1",
+            "command": "npx @deepseek-ai/dsh web",
+            "source_ids": [
+              "88cc18d3d58e4bfd",
+              "12de2677d7f8551e"
+            ],
+            "scope": "complete_invocation",
+            "status": "documented"
+          },
+          {
+            "block_id": "workflow_2",
+            "command": "dsh --profile web --dump-config",
+            "source_ids": [
+              "0b44a20daa3d1f25"
+            ],
+            "scope": "complete_invocation",
+            "status": "documented"
+          }
+        ],
+        "workflow_classification": [
+          {
+            "block_id": "workflow_1",
+            "declared_kind": "command",
+            "detected_kind": "command"
+          },
+          {
+            "block_id": "workflow_2",
+            "declared_kind": "command",
+            "detected_kind": "command"
+          }
+        ],
+        "syntax_checks": [
+          {
+            "block_id": "section_2",
+            "command": "npx @deepseek-ai/dsh web",
+            "status": "parsed",
+            "scope": "bash parse only"
+          },
+          {
+            "block_id": "section_3",
+            "command": "dsh --profile web --dump-config",
+            "status": "parsed",
+            "scope": "bash parse only"
+          },
+          {
+            "block_id": "section_4",
+            "command": "dsh --profile web --dump-config",
+            "status": "parsed",
+            "scope": "bash parse only"
+          },
+          {
+            "block_id": "workflow_1",
+            "command": "npx @deepseek-ai/dsh web",
+            "status": "parsed",
+            "scope": "bash parse only"
+          },
+          {
+            "block_id": "workflow_2",
+            "command": "dsh --profile web --dump-config",
+            "status": "parsed",
+            "scope": "bash parse only"
+          }
+        ],
+        "scope": "Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim."
+      }
+    },
+    "writing_contract": {
+      "minimum_total_words": 1500,
+      "target_total_words": 2000,
+      "minimum_narrative_words": 1500,
+      "target_narrative_words": 2000,
+      "minimum_sections": 6,
+      "target_sections": 7,
+      "target_words_per_section": 303,
+      "workflow_required": false,
+      "require_three_ai_prompts": false,
+      "minimum_ai_prompt_words": 0,
+      "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+      "minimum_developed_sections": 5,
+      "minimum_section_words": 140,
+      "minimum_paragraph_words": 35,
+      "minimum_developed_paragraphs": 2,
+      "target_ai_prompt_words": null,
+      "prompt_fields": {},
+      "minimum_ai_steps": 0,
+      "minimum_workflow_steps": 1,
+      "minimum_workflow_context_words": 0,
+      "prompt_format_policy": "adaptive",
+      "depth_profile": "deep",
+      "depth_measurement": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 6,
+          "minimum_developed_sections": 5,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": false,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive"
+        },
+        "narrative_words": 1620,
+        "introduction_words": 95,
+        "conclusion_words": 102,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Kiến trúc 'Mọi thứ là plugin' và Cordis",
+            "words": 214,
+            "paragraph_words": [
+              77,
+              67,
+              70
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Khởi chạy hệ thống và các tùy chọn",
+            "words": 228,
+            "paragraph_words": [
+              64,
+              95,
+              69
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Kiểm tra và tùy biến cấu hình hệ thống",
+            "words": 404,
+            "paragraph_words": [
+              70,
+              89,
+              245
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Quản lý lớp cấu hình và quản trị rủi ro",
+            "words": 223,
+            "paragraph_words": [
+              80,
+              76,
+              67
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 5,
+            "heading": "Chiến lược tùy biến và kiểm tra cấu trúc",
+            "words": 192,
+            "paragraph_words": [
+              83,
+              109
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 6,
+            "heading": "Quản trị rủi ro trong giai đoạn Preview",
+            "words": 162,
+            "paragraph_words": [
+              71,
+              91
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 6,
+        "required_developed_sections": 5,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Cài đặt và khởi chạy nhanh",
+            "kind": "command",
+            "context_words": {
+              "input": 5,
+              "expected_output": 11,
+              "validation": 12,
+              "handoff": 10
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Kiểm tra cấu hình khởi chạy",
+            "kind": "command",
+            "context_words": {
+              "input": 6,
+              "expected_output": 11,
+              "validation": 15,
+              "handoff": 10
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "actual_total_words": 1722,
+      "actual_narrative_words": 1620,
+      "missing_total_words": 0,
+      "missing_narrative_words": 0,
+      "section_words": [
+        214,
+        228,
+        404,
+        223,
+        192,
+        162
+      ],
+      "workflow_steps": [
+        {
+          "index": 1,
+          "kind": "command",
+          "words": 5,
+          "context_words": 38,
+          "validation_words": 12
+        },
+        {
+          "index": 2,
+          "kind": "command",
+          "words": 5,
+          "context_words": 42,
+          "validation_words": 15
+        }
+      ]
+    },
+    "editorial_version": "3.2.2",
+    "review_skipped": true,
+    "source_policy": "project_primary_only",
+    "review_rounds": [],
+    "score_change": null,
+    "resumed_revision": false,
+    "required_threshold": 90,
+    "research_dossier": {
+      "source_count": 3,
+      "independent_publishers": [
+        "github:deepseek-ai"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "88cc18d3d58e4bfd",
+          "type": "github_repository_stars",
+          "count": 302557,
+          "observed_at": "2026-12-30T06:24:50.568063+00:00",
+          "signal_url": "https://github.com/deepseek-ai/deepseek-harness",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T13:05:22+00:00",
+            "comments": 0,
+            "star_change": 75,
+            "observation_hours": 2.08
+          }
+        }
+      ]
+    },
+    "editorial_plan": {
+      "thesis": "DeepSeek Harness cung cấp một kiến trúc linh hoạt dựa trên plugin, nơi người phát triển có thể tùy biến hệ thống agent thông qua các profile cấu hình thay vì can thiệp vào mã nguồn lõi.",
+      "reader_decision": "Độc giả cần quyết định xem dự án này có phù hợp cho các thử nghiệm phát triển agent ở giai đoạn tiền phát hành (preview) hay không, dựa trên khả năng chấp nhận các thay đổi phá vỡ tính tương thích trong tương lai.",
+      "counterargument": "Việc áp dụng DeepSeek Harness tiềm ẩn rủi ro về độ ổn định vì dự án đang trong giai đoạn phát triển nhanh, các thay đổi trong cấu trúc plugin có thể làm hỏng các thiết lập tùy chỉnh nếu không cập nhật kịp thời.",
+      "tradeoff": "Sự đánh đổi nằm ở tính linh hoạt cao của kiến trúc 'mọi thứ là plugin' so với sự phức tạp trong việc quản lý các lớp (layers) cấu hình và yêu cầu kiến thức về khung Cordis để vận hành bền vững.",
+      "original_contribution": "Đề xuất quy trình nghiệm thu tùy chỉnh: Sử dụng lệnh kiểm tra `--dump-config` làm tiêu chuẩn để xác nhận cấu trúc hệ thống khởi chạy, giúp người dùng so sánh trạng thái trước và sau khi áp dụng các file patch YAML tùy chỉnh.",
+      "verification_method": "Xác minh bằng cách khởi chạy ứng dụng (Web UI tại 127.0.0.1:3080) và thực thi lệnh `--dump-config` để quan sát cây thành phần; kết quả thành công khi các plugin mới được liệt kê đúng trong cấu trúc hiển thị.",
+      "finding_assessments": [
+        {
+          "finding_index": 0,
+          "verdict": "supported",
+          "safe_statement": "DeepSeek Harness được xây dựng trên kiến trúc plugin, cho phép các thành phần hệ thống như adapter mô hình và công cụ có thể thay thế thông qua cấu hình.",
+          "boundary": "",
+          "rationale": "Tài liệu kiến trúc chính thức xác nhận mọi thành phần sản phẩm đều là plugin và có thể thay thế từ cấu hình."
+        },
+        {
+          "finding_index": 1,
+          "verdict": "supported",
+          "safe_statement": "Dự án đang trong giai đoạn developer preview và sẽ có những thay đổi phá vỡ tính tương thích (compatibility-breaking changes).",
+          "boundary": "Dành cho giai đoạn phát triển hiện tại.",
+          "rationale": "Thông báo từ repository chính thức ghi rõ dự án đang ở giai đoạn preview và cảnh báo về các thay đổi này."
+        },
+        {
+          "finding_index": 2,
+          "verdict": "supported",
+          "safe_statement": "Người dùng có thể sử dụng lệnh `--dump-config` để xem cấu trúc các thành phần hệ thống được nạp khi khởi chạy.",
+          "boundary": "",
+          "rationale": "Tài liệu kiến trúc hướng dẫn cụ thể lệnh dsh --profile web --dump-config để xem cây khởi chạy."
+        }
+      ],
+      "excluded_claims": [
+        "Các khẳng định về số lượng người dùng thực tế vì không có dữ liệu đối chiếu.",
+        "Dự đoán tương lai về việc tích hợp rộng rãi vào các hệ thống doanh nghiệp.",
+        "Kết quả đo lường hiệu năng giả định."
+      ]
+    }
+  },
+  "errors": [
+    "Invalid prompt formatting or unsafe URL",
+    "Unapproved URL or HTML in generated content"
+  ],
+  "warnings": [],
+  "word_count": 1722,
+  "human_reviewed": false,
+  "editorial_version": "3.2.2",
+  "reader_brief": {
+    "audience": "Các nhà phát triển AI và lập trình viên quan tâm đến kiến trúc hệ thống agent tùy biến cao.",
+    "reader_outcome": "Độc giả nắm vững cách vận hành dsh và khả năng tự tùy biến cấu hình agent thông qua kiến trúc plugin thay vì phụ thuộc vào cấu hình mặc định.",
+    "must_answer": [
+      "Kiến trúc plugin ảnh hưởng thế nào đến việc tùy biến agent?",
+      "Làm sao để xác minh các lớp cấu hình nào đang được nạp khi hệ thống chạy?"
+    ],
+    "practical_scenario": "Người dùng muốn thay đổi bộ adapter mô hình hoặc thêm công cụ mới. Đầu vào: Một file patch YAML tùy chỉnh. Kết quả mong đợi: Hệ thống nhận diện plugin mới sau khi khởi động lại cấu hình (nếu không có HMR). Tiêu chí kiểm tra: Lệnh --dump-config liệt kê plugin mới.",
+    "verification_plan": "Độc giả kiểm tra thành công bằng cách khởi chạy ứng dụng, truy cập vào giao diện Web tại địa chỉ 127.0.0.1:3080 và dùng lệnh kiểm tra cấu hình để xác nhận plugin được nạp đúng."
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "deepen_draft",
+  "topic": {
+    "product": "deepseek-ai/deepseek-harness",
+    "event": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "feature": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "category": "coding",
+    "content_type": "How-to Tutorial",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Agent applications recently pushed"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "88cc18d3d58e4bfd",
+      "0b44a20daa3d1f25",
+      "12de2677d7f8551e"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 13,
+      "utility": 19,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 3
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.2",
+  "sources": [
+    {
+      "id": "88cc18d3d58e4bfd",
+      "url": "https://github.com/deepseek-ai/deepseek-harness",
+      "title": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+      "source": "Agent applications recently pushed",
+      "source_id": "v30_agents_recent",
+      "category": "coding",
+      "official": false,
+      "reliability": 75,
+      "published": "2026-08-13T11:56:32+00:00",
+      "updated": "2026-12-30T06:23:48+00:00",
+      "accessed": "2026-12-30T06:24:50.568063+00:00",
+      "author": "",
+      "signal": 302557,
+      "publisher": "github:deepseek-ai",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/deepseek-ai/deepseek-harness",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2026-12-29T13:05:22+00:00",
+        "comments": 0,
+        "star_change": 75,
+        "observation_hours": 2.08
+      },
+      "technical_links": [
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/README.zh.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/index.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/CONTRIBUTING.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/development.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/AGENTS.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/THIRD_PARTY_NOTICES.md"
+      ]
+    },
+    {
+      "id": "0b44a20daa3d1f25",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md",
+      "title": "deepseek-harness/docs/architecture.md at master · deepseek-ai/deepseek-harness",
+      "source": "Agent applications recently pushed",
+      "source_id": "v30_agents_recent",
+      "category": "coding",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-30T06:25:27.220009+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:deepseek-ai",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true
+      }
+    },
+    {
+      "id": "12de2677d7f8551e",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/README.zh.md",
+      "title": "deepseek-harness/README.zh.md at master · deepseek-ai/deepseek-harness",
+      "source": "Agent applications recently pushed",
+      "source_id": "v30_agents_recent",
+      "category": "coding",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-30T06:25:28.281605+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:deepseek-ai",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true
+      }
+    }
+  ],
+  "validation_errors": [
+    "Deep editorial prose insufficient",
+    "Invalid prompt formatting or unsafe URL",
+    "Unapproved URL or HTML in generated content",
+    "workflow_1: Workflow kind mismatch: action contains a terminal command"
+  ],
+  "data": {
+    "replacements": [
+      {
+        "index": 1,
+        "section": {
+          "heading": "Kiến trúc 'Mọi thứ là plugin' và Cordis",
+          "markdown": "Cốt lõi của dsh nằm ở khung làm việc Cordis. Trong hệ thống này, các plugin đóng góp dịch vụ, sự kiện và hiệu ứng vào một ngữ cảnh chung. Điểm khác biệt quan trọng là hệ thống không có một phần lõi đặc quyền mà người dùng không thể can thiệp. Bạn mở rộng dsh bằng cách gắn thêm plugin mới hoặc thay thế các thành phần hiện hữu thông qua các tệp cấu hình patch.\n\nViệc hiểu Cordis là bước đầu tiên để vận hành dsh bền vững. Bạn không cần biên dịch lại mã nguồn lõi khi muốn thay đổi chức năng; thay vào đó, bạn xây dựng các profile dựa trên các bundle cấu hình. Đây là tư duy thiết kế dành cho việc thử nghiệm các cấu trúc agent khác nhau mà không làm hỏng thiết lập nền tảng.\n\nSự linh hoạt này cho phép các nhà phát triển thay thế từ adapter mô hình cho đến registry quản lý công cụ mà không can thiệp sâu vào cấu trúc mã nguồn. Điều này biến dsh thành một khung làm việc có khả năng tùy biến cao, nơi các plugin không đơn thuần là thành phần mở rộng mà là cấu trúc nền tảng của toàn bộ ứng dụng.",
+          "claims": [
+            {
+              "claim": "Mọi thành phần trong DeepSeek Harness đều là plugin, cho phép thay thế từ cấu hình.",
+              "source_id": "0b44a20daa3d1f25",
+              "excerpt": "Every part of the product is a plugin, including the model adapter, the tool registry"
+            }
+          ]
+        }
+      },
+      {
+        "index": 3,
+        "section": {
+          "heading": "Kiểm tra và tùy biến cấu hình hệ thống",
+          "markdown": "Một trong những kỹ năng quan trọng nhất khi vận hành dsh là khả năng kiểm tra cấu trúc hiện tại. Vì hệ thống được xây dựng từ các profile và lớp (layers) plugin, việc biết chính xác những gì đang được nạp là cần thiết. Lệnh `dsh --profile web --dump-config` cung cấp cho bạn cái nhìn chi tiết về cây thành phần mà máy bạn đang khởi chạy.\n\nCác hàng dữ liệu hiển thị bởi lệnh này chính là những điểm bạn có thể thay thế bằng các tệp patch cá nhân. Việc sử dụng lệnh dump-config đóng vai trò như một tiêu chuẩn nghiệm thu: trước khi áp dụng cấu hình tùy chỉnh, bạn có thể kiểm tra trạng thái hiện tại, và sau khi áp dụng các file patch YAML, bạn chạy lại lệnh để xác nhận xem các plugin mới hoặc cấu hình thay đổi đã được hệ thống nạp đúng hay chưa.",
+          "claims": [
+            {
+              "claim": "Người dùng có thể sử dụng lệnh --dump-config để xem cấu trúc các thành phần hệ thống được nạp khi khởi chạy.",
+              "source_id": "0b44a20daa3d1f25",
+              "excerpt": "To see the tree your machine boots (any row it prints can be replaced by a patch of your own):"
+            }
+          ]
+        }
+      },
+      {
+        "index": 5,
+        "section": {
+          "heading": "Chiến lược tùy biến và kiểm tra cấu trúc",
+          "markdown": "Tùy biến agent trong DeepSeek Harness không nên bắt đầu bằng việc thay đổi mã nguồn, mà nên thông qua việc tạo các tệp `cordis.patch.yml`. Mỗi profile được định nghĩa bởi các bundle, và việc gắn thêm plugin là hiệu ứng có thể đảo ngược khi plugin được tháo dỡ. Chiến lược an toàn nhất là duy trì một tệp patch tách biệt để bổ sung tính năng mà không làm thay đổi các thiết lập mặc định của dự án.\n\nNgười dùng nên coi lệnh `--dump-config` là công cụ nghiệm thu hàng đầu. Khi áp dụng một cấu hình tùy chỉnh, hãy luôn thực thi lệnh này để xác minh rằng các lớp (layers) đã được chồng xếp theo đúng ưu tiên mong muốn. Nếu một thành phần không xuất hiện trong cây cấu hình hoặc xuất hiện không đúng thứ tự, đó là dấu hiệu của việc sai lệch trong cấu trúc patch thay vì lỗi logic của agent. Việc tuân thủ quy trình này giúp người dùng kiểm soát được hệ thống ngay cả khi dự án thay đổi các giao diện API trong tương lai.",
+          "claims": [
+            {
+              "claim": "Cấu hình tùy chỉnh được quản lý thông qua tệp patch và có thể xác minh bằng dump-config.",
+              "source_id": "0b44a20daa3d1f25",
+              "excerpt": "A profile is a named composition stored in the Harness home. It lists the bundles it stacks"
+            }
+          ]
+        }
+      }
+    ],
+    "additional_sections": [
+      {
+        "heading": "Quản trị rủi ro trong giai đoạn Preview",
+        "markdown": "DeepSeek Harness hiện đang trong giai đoạn phát triển nhanh (developer preview), điều này đồng nghĩa với việc các thay đổi phá vỡ tính tương thích (compatibility-breaking changes) là điều khó tránh khỏi. Khi vận hành, người dùng cần lưu ý rằng các tệp patch cấu hình có thể cần được cập nhật theo chu kỳ để tương thích với các phiên bản plugin mới nhất từ dự án gốc.\n\nĐể quản trị rủi ro, hãy luôn đảm bảo các thay đổi của bạn là có thể khôi phục được bằng cách sao lưu tệp `cordis.patch.yml` và ghi lại trạng thái cấu hình chuẩn thông qua `--dump-config` trước mỗi lần nâng cấp phiên bản hệ thống. Điều này không chỉ giúp đảm bảo tính bền vững của các cấu hình tùy chỉnh mà còn cung cấp cơ sở để đối chiếu nhanh khi hệ thống gặp lỗi khởi chạy do sự thay đổi của các tầng plugin gốc.",
+        "claims": [
+          {
+            "claim": "Dự án DeepSeek Harness đang trong giai đoạn phát triển nhanh và sẽ có những thay đổi gây phá vỡ tương thích.",
+            "source_id": "88cc18d3d58e4bfd",
+            "excerpt": "DeepSeek Harness is in developer preview and iterating rapidly. THERE WILL BE COMPATIBILITY-BREAKING CHANGES."
+          }
+        ]
+      }
+    ],
+    "workflow_steps": []
+  }
+}
