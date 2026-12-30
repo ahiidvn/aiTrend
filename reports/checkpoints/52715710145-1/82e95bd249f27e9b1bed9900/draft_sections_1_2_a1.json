@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_sections_1_2_a1",
+  "topic": {
+    "product": "activepieces/activepieces",
+    "event": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+    "feature": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub AI workflow projects"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "1b992a1e33483678"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 8,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.4",
+  "sources": [
+    {
+      "id": "1b992a1e33483678",
+      "url": "https://github.com/activepieces/activepieces",
+      "title": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+      "source": "GitHub AI workflow projects",
+      "source_id": "github_workflows",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2022-12-03T02:52:46+00:00",
+      "updated": "2026-12-30T08:23:51+00:00",
+      "accessed": "2026-12-30T08:55:09.097609+00:00",
+      "author": "",
+      "signal": 26383,
+      "publisher": "github:activepieces",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/activepieces/activepieces",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2026-12-30T08:02:13+00:00",
+        "comments": 0,
+        "star_change": 2,
+        "observation_hours": 0.91
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "sections": [
+      {
+        "index": 1,
+        "markdown": "Activepieces tiếp cận vấn đề tự động hóa bằng cách chia nhỏ các tác vụ thành các đơn vị logic độc lập mà dự án gọi là 'piece'. Đây không phải là các plugin thông thường mà là các thành phần được thiết kế để mở rộng nền tảng một cách linh hoạt. Cách tổ chức này biến Activepieces từ một công cụ đơn thuần thành một hệ sinh thái mở, nơi mọi người đều có thể đóng góp vào việc phát triển các tích hợp mới. Sự thành công của mô hình này được minh chứng rõ rệt khi cộng đồng đã đóng góp tới 60% tổng số lượng các mảnh ghép hiện có trên nền tảng.\n\nĐiều mình quan tâm ở đây là cơ chế này cho phép các đơn vị logic hoạt động độc lập và có khả năng tái sử dụng cao. Khi bạn xây dựng một 'piece', bạn thực chất đang đóng gói một khả năng kết nối API cụ thể vào một cấu trúc chuẩn hóa. Chính sự đơn giản hóa này đã tạo ra động lực để cộng đồng cùng tham gia phát triển, giúp hệ thống không bị giới hạn bởi danh mục tích hợp ban đầu của nhà phát triển. Việc quản lý workflow dựa trên các 'piece' giúp người dùng dễ dàng lắp ghép các quy trình từ những khối chức năng nhỏ hơn, tạo nên một chuỗi logic phức tạp mà vẫn giữ được tính dễ hiểu và bảo trì.",
+        "claims": [
+          {
+            "claim": "Cộng đồng đóng góp khoảng 60% số lượng các tích hợp (pieces) hiện có trong hệ sinh thái dự án.",
+            "source_id": "1b992a1e33483678",
+            "excerpt": "60% of the pieces are contributed by the community"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "markdown": "Việc lựa chọn TypeScript làm ngôn ngữ chính để phát triển các 'piece' là một quyết định kiến trúc mang tính chiến lược dành cho lập trình viên. Framework tích hợp này không chỉ dừng lại ở việc hỗ trợ code, mà còn cung cấp khả năng đảm bảo tính an toàn kiểu (type-safe) trong suốt quá trình phát triển. Với những ai thường xuyên làm việc với các hệ thống API phức tạp, việc có các định nghĩa kiểu rõ ràng giúp giảm thiểu đáng kể lỗi phát sinh trong quá trình truyền nhận dữ liệu giữa các bước của workflow.\n\nĐiểm mình đánh giá cao trong trải nghiệm phát triển là khả năng hot reloading. Cơ chế này cho phép lập trình viên thấy ngay kết quả thay đổi trong môi trường phát triển cục bộ mà không cần phải thực hiện lại quy trình build phức tạp. Việc này rút ngắn đáng kể vòng lặp phản hồi khi tinh chỉnh logic tích hợp. Khi coi mỗi 'piece' như một gói npm, Activepieces cho phép các kỹ sư tận dụng toàn bộ hệ sinh thái thư viện sẵn có của JavaScript, biến việc viết code tích hợp thành một công việc có thể kiểm soát và kiểm chứng một cách tường minh, thay vì phải phụ thuộc vào các giao diện kéo thả không minh bạch.",
+        "claims": [
+          {
+            "claim": "Activepieces là nền tảng tự động hóa mã nguồn mở hỗ trợ mở rộng thông qua framework tích hợp viết bằng TypeScript.",
+            "source_id": "1b992a1e33483678",
+            "excerpt": "extensible through a type-safe pieces framework written in TypeScript"
+          }
+        ]
+      }
+    ]
+  }
+}

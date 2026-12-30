@@ -1,0 +1,33 @@
+{
+  "article_digest": "0079796f7cf514b36e91b7d72074c2278a48abac367549fa2ce5e9df7aa4d1fb",
+  "trials": [
+    {
+      "index": 1,
+      "step_hash": "6fb4357928dea9ebc0a1511a740a72547068626e1dd96e2c254dd3871fc2b229",
+      "plan": {
+        "mode": "external",
+        "sample_input": "Mục tiêu năm 2027: Tập luyện 3 buổi/tuần, tiết kiệm 2 triệu/tháng. Lịch Google Calendar: Có các cuộc họp cố định 9h-17h từ Thứ 2 đến Thứ 6.",
+        "criteria": [
+          "Lịch tập luyện được tạo phải nằm ngoài khung giờ 9h-17h các ngày trong tuần.",
+          "Kế hoạch ăn uống phải bao gồm các mặt hàng có giá thành cụ thể theo mục tiêu tiết kiệm.",
+          "Các gợi ý phải thể hiện sự kết nối logic với dữ liệu đầu vào (lịch làm việc và mục tiêu tài chính)."
+        ],
+        "required_capability": "Integration with Google Calendar API and web-based financial estimation tools.",
+        "manual_checks": [
+          "Xác nhận liệu AI có thể truy cập trực tiếp dữ liệu Google Calendar của người dùng hay chỉ đưa ra gợi ý giả định.",
+          "Kiểm tra xem kế hoạch ăn uống có vượt quá ngân sách tiết kiệm đã nêu hay không.",
+          "Đánh giá tính khả thi của các khung giờ tập trong lịch trình được tạo so với các sự kiện thực tế trên Calendar."
+        ]
+      },
+      "criteria": [
+        "Lịch tập luyện được tạo phải nằm ngoài khung giờ 9h-17h các ngày trong tuần.",
+        "Kế hoạch ăn uống phải bao gồm các mặt hàng có giá thành cụ thể theo mục tiêu tiết kiệm.",
+        "Các gợi ý phải thể hiện sự kết nối logic với dữ liệu đầu vào (lịch làm việc và mục tiêu tài chính)."
+      ],
+      "status": "external_not_tested",
+      "failures": [],
+      "test_scope": "Manual verification required: no external tool or media was executed."
+    }
+  ],
+  "scope": "Text-only Gemini with synthetic inputs; external execution and other providers not tested."
+}

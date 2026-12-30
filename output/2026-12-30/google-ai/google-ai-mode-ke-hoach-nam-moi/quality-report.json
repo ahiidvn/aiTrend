@@ -1,0 +1,2085 @@
+{
+  "status": "ready",
+  "topic_score": 79.0,
+  "quality_score": 93.0,
+  "review": {
+    "scores": {
+      "accuracy": 19,
+      "sources": 15,
+      "depth": 14,
+      "utility": 14,
+      "originality": 8,
+      "seo": 9,
+      "vietnamese": 9,
+      "formatting": 5
+    },
+    "supported": true,
+    "original": true,
+    "fake_experience": false,
+    "factual_issues": [],
+    "issues": [],
+    "improvements": [],
+    "criterion_notes": {
+      "accuracy": "Mọi tuyên bố về tính năng AI Mode và phạm vi khả dụng (ví dụ: Google Wallet/Plaid tại Mỹ) đều bám sát nguồn chính thức.",
+      "sources": "Sử dụng nguồn tài liệu Google duy nhất nhưng khai thác triệt để, đúng ngữ cảnh và phạm vi hỗ trợ của từng công cụ.",
+      "depth": "Phân tích được vai trò điều phối của AI Mode và cơ chế kết nối dữ liệu cá nhân thay vì mô tả hời hợt tính năng.",
+      "utility": "Cung cấp quy trình nghiệm thu kế hoạch (check-list) thực tế giúp người dùng đối chiếu trước khi thực thi các gợi ý từ AI.",
+      "originality": "Lập luận sắc bén về rủi ro của việc tự động hóa thói quen và sự cần thiết của quyền giám sát cá nhân là đóng góp biên tập thực chất.",
+      "seo": "Tiêu đề và mô tả chứa từ khóa tự nhiên, đánh đúng nhu cầu thông tin của độc giả về việc hiện thực hóa kế hoạch năm mới.",
+      "vietnamese": "Giọng văn tự nhiên, mạch lạc, sử dụng thuật ngữ chuyên môn chính xác, thể hiện đúng tư duy của người làm blog công nghệ.",
+      "formatting": "Markdown nhất quán, phân chia đề mục logic, hỗ trợ tốt cho việc đọc hiểu và theo dõi luồng thông tin của độc giả."
+    },
+    "reader_value": {
+      "answer_complete": true,
+      "specific_analysis": true,
+      "actionable": true,
+      "coherent": true,
+      "natural_language": true,
+      "metadata_faithful": true
+    },
+    "blocking_issues": [],
+    "publication_qa": {
+      "technical_accuracy": {
+        "verdict": "pass",
+        "block_id": "section_3",
+        "reason": "Phạm vi tính năng Google Wallet và dịch vụ Plaid được ghi chú rõ ràng là chỉ khả dụng tại thị trường Hoa Kỳ, tránh gây hiểu lầm cho độc giả Việt Nam."
+      },
+      "reader_journey": {
+        "verdict": "pass",
+        "block_id": "workflow_1",
+        "reason": "Quy trình thiết lập và nghiệm thu kế hoạch được mô tả mạch lạc từ bước cấp quyền đến bước đối chiếu thực tế."
+      },
+      "data_and_cost": {
+        "verdict": "pass",
+        "block_id": "section_5",
+        "reason": "Bài viết đã cảnh báo rõ về rủi ro chia sẻ dữ liệu cá nhân nhạy cảm khi kết nối ứng dụng với AI Mode."
+      },
+      "scope_and_title": {
+        "verdict": "pass",
+        "block_id": "metadata",
+        "reason": "Tiêu đề và description bao quát đúng phạm vi nội dung, không hứa hẹn tính năng ngoài tài liệu."
+      },
+      "editorial_contribution": {
+        "verdict": "pass",
+        "block_id": "section_4",
+        "reason": "Quy trình nghiệm thu kế hoạch do người viết đề xuất là đóng góp giá trị cao, giúp độc giả có phương pháp kiểm chứng độc lập."
+      },
+      "voice_and_density": {
+        "verdict": "pass",
+        "block_id": "section_1",
+        "reason": "Giọng văn thể hiện sự chủ động của người viết trong việc đánh giá công nghệ, tránh phong cách dịch thuật hoặc mô tả thuần túy."
+      }
+    },
+    "risk_checks": [],
+    "related_checks": [
+      {
+        "related_id": "e3cb57a3c5e5be61",
+        "verdict": "distinct",
+        "contribution": "Bài này tập trung vào khía cạnh điều phối công cụ để đạt mục tiêu năm mới, trong khi bài cũ tập trung vào việc mất lượt nhấp từ người dùng cuối."
+      },
+      {
+        "related_id": "b0103e4637b08fd4",
+        "verdict": "distinct",
+        "contribution": "Bài này tập trung vào AI Mode và kết nối ứng dụng cá nhân, trong khi bài cũ tập trung vào định danh thực thể qua Search Profiles."
+      }
+    ],
+    "quality_article_digest": "0079796f7cf514b36e91b7d72074c2278a48abac367549fa2ce5e9df7aa4d1fb",
+    "quality_score": 93.0,
+    "stage": "final_review",
+    "deterministic_errors": [],
+    "gate_errors": [],
+    "word_count": 1971,
+    "content_audit": {
+      "depth": {
+        "contract": {
+          "minimum_narrative_words": 1350,
+          "target_narrative_words": 1800,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 135,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 324,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": false,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 5,
+          "maximum_sections": 7
+        },
+        "narrative_words": 1852,
+        "introduction_words": 89,
+        "conclusion_words": 96,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Từ ý định đầu năm đến kế hoạch thực thi",
+            "words": 373,
+            "paragraph_words": [
+              95,
+              148,
+              130
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Cơ chế kết nối dữ liệu cá nhân",
+            "words": 227,
+            "paragraph_words": [
+              103,
+              124
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Quản lý tài chính và lộ trình tập luyện",
+            "words": 335,
+            "paragraph_words": [
+              172,
+              163
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Phương pháp nghiệm thu kế hoạch của AI",
+            "words": 319,
+            "paragraph_words": [
+              158,
+              161
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 5,
+            "heading": "Giới hạn và sự giám sát của người dùng",
+            "words": 413,
+            "paragraph_words": [
+              123,
+              191,
+              99
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 5,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Thiết lập mục tiêu trong AI Mode",
+            "kind": "ai_prompt",
+            "context_words": {
+              "input": 13,
+              "expected_output": 20,
+              "validation": 19,
+              "handoff": 21
+            },
+            "context_deficit": 0,
+            "prompt": {
+              "words": 39,
+              "field_words": {},
+              "missing_fields": [],
+              "has_input_variable": null,
+              "deficit": 0,
+              "format": "adaptive"
+            }
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "policy_version": "3.2.4",
+      "narrative_words": 1852,
+      "section_narrative_words": [
+        373,
+        227,
+        335,
+        319,
+        413
+      ],
+      "prompt_words": 39,
+      "repeated_long_sentence_count": 0,
+      "near_duplicate_paragraphs": 0,
+      "repeated_word_ratio": 0.0,
+      "generic_headings": [],
+      "potential_boilerplate_count": 0,
+      "keyword": "Google AI Mode cho kế hoạch năm mới",
+      "exact_keyword_occurrences": 0,
+      "errors": [],
+      "warnings": [],
+      "source_overlap": {
+        "method": "12-token contiguous overlap; prose only; collected evidence only",
+        "narrative_tokens": 1852,
+        "matched_tokens": 0,
+        "matched_ratio": 0.0,
+        "sources": [],
+        "errors": [],
+        "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+      },
+      "publication_checks": {
+        "errors": [],
+        "command_evidence": [],
+        "workflow_classification": [
+          {
+            "block_id": "workflow_1",
+            "declared_kind": "ai_prompt",
+            "detected_kind": "ai_prompt"
+          }
+        ],
+        "syntax_checks": [],
+        "scope": "Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim."
+      },
+      "style_diagnostics": {
+        "possible_repeated_ideas": [
+          {
+            "blocks": [
+              "section_1",
+              "section_1"
+            ],
+            "containment": 0.03,
+            "lexical_containment": 0.48,
+            "passages": [
+              "Thông thường, khi nghĩ về Google Search, chúng ta hình dung ra một cỗ máy trả lời câu hỏi: Bạn gõ một thắc mắc, máy trả về danh sách các liên kết. Nhưng với Google AI Mode, mình thấy rõ một sự dịch chuyển đáng kể trong cách thức hoạt động. Thay vì chỉ đóng vai trò tra cứu thông tin tĩnh, AI Mode đang được định hình để trở thành một trung tâm điều phối, nơi các ý định đầu năm của bạn được kết nối trực tiếp với các công cụ thực thi.",
+              "Sự khác biệt nằm ở chỗ, thay vì chỉ cung cấp mẹo vặt, AI Mode cho phép bạn kết nối các công cụ ưa thích để xây dựng lộ trình hành động cụ thể. Theo thông tin từ Google, người dùng có thể kết nối các ứng dụng như Google Wallet, Calendar hay Canvas để quản lý từ tài chính, lịch tập luyện cho đến lên kế hoạch bữa ăn. Điều này biến tìm kiếm từ một hành động đơn lẻ trở thành một phần của quy trình quản lý mục tiêu cá nhân. Thay vì tự mình chắp vá thôn"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_1",
+              "section_1"
+            ],
+            "containment": 0.02,
+            "lexical_containment": 0.51,
+            "passages": [
+              "Sự khác biệt nằm ở chỗ, thay vì chỉ cung cấp mẹo vặt, AI Mode cho phép bạn kết nối các công cụ ưa thích để xây dựng lộ trình hành động cụ thể. Theo thông tin từ Google, người dùng có thể kết nối các ứng dụng như Google Wallet, Calendar hay Canvas để quản lý từ tài chính, lịch tập luyện cho đến lên kế hoạch bữa ăn. Điều này biến tìm kiếm từ một hành động đơn lẻ trở thành một phần của quy trình quản lý mục tiêu cá nhân. Thay vì tự mình chắp vá thôn",
+              "Việc AI Mode thực hiện vai trò điều phối thay vì chỉ liệt kê kết quả là một thay đổi có chủ đích nhằm thu hẹp khoảng cách giữa \"ý định\" và \"thực thi\". Khi bạn cần đạt được mục tiêu như tiết kiệm tài chính hay xây dựng lịch tập luyện, hệ thống này đóng vai trò như một người quản lý cấp trung, nơi bạn cung cấp đầu vào là mong muốn cá nhân và nó phản hồi bằng cách kết nối các nền tảng Google mà bạn vốn đã lưu trữ dữ liệu sẵn. Đối với người dùng, đây"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_1",
+              "section_2"
+            ],
+            "containment": 0.01,
+            "lexical_containment": 0.52,
+            "passages": [
+              "Sự khác biệt nằm ở chỗ, thay vì chỉ cung cấp mẹo vặt, AI Mode cho phép bạn kết nối các công cụ ưa thích để xây dựng lộ trình hành động cụ thể. Theo thông tin từ Google, người dùng có thể kết nối các ứng dụng như Google Wallet, Calendar hay Canvas để quản lý từ tài chính, lịch tập luyện cho đến lên kế hoạch bữa ăn. Điều này biến tìm kiếm từ một hành động đơn lẻ trở thành một phần của quy trình quản lý mục tiêu cá nhân. Thay vì tự mình chắp vá thôn",
+              "Đây là một bước chuyển từ việc đọc hướng dẫn sang để AI trực tiếp hỗ trợ quản lý công việc trên dữ liệu thực. Điểm mình quan tâm ở đây là cách thức này yêu cầu người dùng phải chủ động cấp quyền cho các ứng dụng riêng biệt. Chẳng hạn, với quản lý tài chính, hệ thống còn hỗ trợ thêm dịch vụ Plaid để tăng cường khả năng kết nối tại thị trường Hoa Kỳ. Việc này không chỉ đơn thuần là tìm kiếm mà là tạo ra một môi trường làm việc tập trung, nơi AI thự"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_1",
+              "section_3"
+            ],
+            "containment": 0.01,
+            "lexical_containment": 0.53,
+            "passages": [
+              "Thông thường, khi nghĩ về Google Search, chúng ta hình dung ra một cỗ máy trả lời câu hỏi: Bạn gõ một thắc mắc, máy trả về danh sách các liên kết. Nhưng với Google AI Mode, mình thấy rõ một sự dịch chuyển đáng kể trong cách thức hoạt động. Thay vì chỉ đóng vai trò tra cứu thông tin tĩnh, AI Mode đang được định hình để trở thành một trung tâm điều phối, nơi các ý định đầu năm của bạn được kết nối trực tiếp với các công cụ thực thi.",
+              "Việc kết nối các ứng dụng chuyên biệt vào hệ sinh thái Google AI Mode mang lại cách tiếp cận trực diện cho những mục tiêu vốn dĩ dễ bị bỏ dở giữa chừng. Đối với mục tiêu tài chính, người dùng tại Hoa Kỳ có thể lựa chọn kết nối Google Wallet vào Personal Intelligence trong AI Mode, với sự hỗ trợ từ dịch vụ Plaid để liên kết tài khoản ngân hàng. Cơ chế này không chỉ đơn thuần hiển thị số dư, mà còn cho phép AI phân tích các cột mốc tài chính cá nhâ"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_1",
+              "section_3"
+            ],
+            "containment": 0.02,
+            "lexical_containment": 0.53,
+            "passages": [
+              "Sự khác biệt nằm ở chỗ, thay vì chỉ cung cấp mẹo vặt, AI Mode cho phép bạn kết nối các công cụ ưa thích để xây dựng lộ trình hành động cụ thể. Theo thông tin từ Google, người dùng có thể kết nối các ứng dụng như Google Wallet, Calendar hay Canvas để quản lý từ tài chính, lịch tập luyện cho đến lên kế hoạch bữa ăn. Điều này biến tìm kiếm từ một hành động đơn lẻ trở thành một phần của quy trình quản lý mục tiêu cá nhân. Thay vì tự mình chắp vá thôn",
+              "Việc kết nối các ứng dụng chuyên biệt vào hệ sinh thái Google AI Mode mang lại cách tiếp cận trực diện cho những mục tiêu vốn dĩ dễ bị bỏ dở giữa chừng. Đối với mục tiêu tài chính, người dùng tại Hoa Kỳ có thể lựa chọn kết nối Google Wallet vào Personal Intelligence trong AI Mode, với sự hỗ trợ từ dịch vụ Plaid để liên kết tài khoản ngân hàng. Cơ chế này không chỉ đơn thuần hiển thị số dư, mà còn cho phép AI phân tích các cột mốc tài chính cá nhâ"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_1",
+              "section_3"
+            ],
+            "containment": 0.0,
+            "lexical_containment": 0.51,
+            "passages": [
+              "Việc AI Mode thực hiện vai trò điều phối thay vì chỉ liệt kê kết quả là một thay đổi có chủ đích nhằm thu hẹp khoảng cách giữa \"ý định\" và \"thực thi\". Khi bạn cần đạt được mục tiêu như tiết kiệm tài chính hay xây dựng lịch tập luyện, hệ thống này đóng vai trò như một người quản lý cấp trung, nơi bạn cung cấp đầu vào là mong muốn cá nhân và nó phản hồi bằng cách kết nối các nền tảng Google mà bạn vốn đã lưu trữ dữ liệu sẵn. Đối với người dùng, đây",
+              "Việc kết nối các ứng dụng chuyên biệt vào hệ sinh thái Google AI Mode mang lại cách tiếp cận trực diện cho những mục tiêu vốn dĩ dễ bị bỏ dở giữa chừng. Đối với mục tiêu tài chính, người dùng tại Hoa Kỳ có thể lựa chọn kết nối Google Wallet vào Personal Intelligence trong AI Mode, với sự hỗ trợ từ dịch vụ Plaid để liên kết tài khoản ngân hàng. Cơ chế này không chỉ đơn thuần hiển thị số dư, mà còn cho phép AI phân tích các cột mốc tài chính cá nhâ"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_2",
+              "section_3"
+            ],
+            "containment": 0.2,
+            "lexical_containment": 0.68,
+            "passages": [
+              "Cơ chế vận hành của AI Mode dựa trên việc cấp quyền truy cập để hệ thống có thể 'nhìn thấy' và tương tác với dữ liệu từ hệ sinh thái Google của bạn. Khi bạn kết nối Google Wallet vào Personal Intelligence trong AI Mode, hệ thống có khả năng phân tích các giao dịch để lập bản đồ các cột mốc tài chính hoặc xác định các khoản chi tiêu không cần thiết. Tương tự, việc kết nối Google Calendar cho phép AI Mode tự động thêm các lớp học hoặc lịch tập luyệ",
+              "Việc kết nối các ứng dụng chuyên biệt vào hệ sinh thái Google AI Mode mang lại cách tiếp cận trực diện cho những mục tiêu vốn dĩ dễ bị bỏ dở giữa chừng. Đối với mục tiêu tài chính, người dùng tại Hoa Kỳ có thể lựa chọn kết nối Google Wallet vào Personal Intelligence trong AI Mode, với sự hỗ trợ từ dịch vụ Plaid để liên kết tài khoản ngân hàng. Cơ chế này không chỉ đơn thuần hiển thị số dư, mà còn cho phép AI phân tích các cột mốc tài chính cá nhâ"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_2",
+              "section_3"
+            ],
+            "containment": 0.04,
+            "lexical_containment": 0.52,
+            "passages": [
+              "Đây là một bước chuyển từ việc đọc hướng dẫn sang để AI trực tiếp hỗ trợ quản lý công việc trên dữ liệu thực. Điểm mình quan tâm ở đây là cách thức này yêu cầu người dùng phải chủ động cấp quyền cho các ứng dụng riêng biệt. Chẳng hạn, với quản lý tài chính, hệ thống còn hỗ trợ thêm dịch vụ Plaid để tăng cường khả năng kết nối tại thị trường Hoa Kỳ. Việc này không chỉ đơn thuần là tìm kiếm mà là tạo ra một môi trường làm việc tập trung, nơi AI thự",
+              "Việc kết nối các ứng dụng chuyên biệt vào hệ sinh thái Google AI Mode mang lại cách tiếp cận trực diện cho những mục tiêu vốn dĩ dễ bị bỏ dở giữa chừng. Đối với mục tiêu tài chính, người dùng tại Hoa Kỳ có thể lựa chọn kết nối Google Wallet vào Personal Intelligence trong AI Mode, với sự hỗ trợ từ dịch vụ Plaid để liên kết tài khoản ngân hàng. Cơ chế này không chỉ đơn thuần hiển thị số dư, mà còn cho phép AI phân tích các cột mốc tài chính cá nhâ"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_1",
+              "section_3"
+            ],
+            "containment": 0.03,
+            "lexical_containment": 0.49,
+            "passages": [
+              "Sự khác biệt nằm ở chỗ, thay vì chỉ cung cấp mẹo vặt, AI Mode cho phép bạn kết nối các công cụ ưa thích để xây dựng lộ trình hành động cụ thể. Theo thông tin từ Google, người dùng có thể kết nối các ứng dụng như Google Wallet, Calendar hay Canvas để quản lý từ tài chính, lịch tập luyện cho đến lên kế hoạch bữa ăn. Điều này biến tìm kiếm từ một hành động đơn lẻ trở thành một phần của quy trình quản lý mục tiêu cá nhân. Thay vì tự mình chắp vá thôn",
+              "Trong khi đó, với mục tiêu cải thiện sức khỏe, AI Mode sử dụng Canvas để tạo ra các lịch trình tập luyện tùy chỉnh. Điểm lợi thế là việc tích hợp này không tách rời với quản lý thời gian. Bạn có thể yêu cầu AI thiết lập lộ trình tập luyện, sau đó kết nối lịch trình này trực tiếp vào Google Calendar để sắp xếp các khung giờ cụ thể. Sự kết nối này giúp giải quyết vấn đề phổ biến nhất: sự mâu thuẫn giữa kế hoạch tập luyện và thực tế cuộc sống bận rộ"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_3",
+              "section_5"
+            ],
+            "containment": 0.0,
+            "lexical_containment": 0.58,
+            "passages": [
+              "Việc kết nối các ứng dụng chuyên biệt vào hệ sinh thái Google AI Mode mang lại cách tiếp cận trực diện cho những mục tiêu vốn dĩ dễ bị bỏ dở giữa chừng. Đối với mục tiêu tài chính, người dùng tại Hoa Kỳ có thể lựa chọn kết nối Google Wallet vào Personal Intelligence trong AI Mode, với sự hỗ trợ từ dịch vụ Plaid để liên kết tài khoản ngân hàng. Cơ chế này không chỉ đơn thuần hiển thị số dư, mà còn cho phép AI phân tích các cột mốc tài chính cá nhâ",
+              "Mặc dù AI Mode hứa hẹn mang lại sự tiện lợi khi kết nối dữ liệu từ nhiều ứng dụng Google vào một giao diện tập trung, mình cho rằng người dùng cần hết sức tỉnh táo trước xu hướng phó mặc hoàn toàn cho máy móc. Việc tích hợp dữ liệu tài chính hay lịch trình cá nhân sâu hơn vào hệ thống AI đồng nghĩa với việc bạn đang chia sẻ nhiều thông tin nhạy cảm hơn cho mục đích cá nhân hóa. Nếu chỉ dựa hoàn toàn vào các gợi ý tự động, bạn có thể vô tình đánh "
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_1",
+              "section_5"
+            ],
+            "containment": 0.03,
+            "lexical_containment": 0.5,
+            "passages": [
+              "Thông thường, khi nghĩ về Google Search, chúng ta hình dung ra một cỗ máy trả lời câu hỏi: Bạn gõ một thắc mắc, máy trả về danh sách các liên kết. Nhưng với Google AI Mode, mình thấy rõ một sự dịch chuyển đáng kể trong cách thức hoạt động. Thay vì chỉ đóng vai trò tra cứu thông tin tĩnh, AI Mode đang được định hình để trở thành một trung tâm điều phối, nơi các ý định đầu năm của bạn được kết nối trực tiếp với các công cụ thực thi.",
+              "Sự phụ thuộc vào AI trong việc quản lý cuộc sống cá nhân mang lại rủi ro lớn nhất là sự 'tự động hóa thói quen' mà thiếu đi sự kiểm soát có ý thức. Ví dụ, khi bạn yêu cầu AI Mode phân tích chi tiêu qua Google Wallet để cắt giảm ngân sách, những gợi ý hủy gói đăng ký được đưa ra dựa trên thuật toán, không dựa trên giá trị cảm xúc hay lợi ích thực tế mà dịch vụ đó mang lại cho bạn. Nếu không chủ động kiểm soát lại các gợi ý này, bạn có thể thực hiệ"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_1",
+              "section_5"
+            ],
+            "containment": 0.0,
+            "lexical_containment": 0.5,
+            "passages": [
+              "Sự khác biệt nằm ở chỗ, thay vì chỉ cung cấp mẹo vặt, AI Mode cho phép bạn kết nối các công cụ ưa thích để xây dựng lộ trình hành động cụ thể. Theo thông tin từ Google, người dùng có thể kết nối các ứng dụng như Google Wallet, Calendar hay Canvas để quản lý từ tài chính, lịch tập luyện cho đến lên kế hoạch bữa ăn. Điều này biến tìm kiếm từ một hành động đơn lẻ trở thành một phần của quy trình quản lý mục tiêu cá nhân. Thay vì tự mình chắp vá thôn",
+              "Sự phụ thuộc vào AI trong việc quản lý cuộc sống cá nhân mang lại rủi ro lớn nhất là sự 'tự động hóa thói quen' mà thiếu đi sự kiểm soát có ý thức. Ví dụ, khi bạn yêu cầu AI Mode phân tích chi tiêu qua Google Wallet để cắt giảm ngân sách, những gợi ý hủy gói đăng ký được đưa ra dựa trên thuật toán, không dựa trên giá trị cảm xúc hay lợi ích thực tế mà dịch vụ đó mang lại cho bạn. Nếu không chủ động kiểm soát lại các gợi ý này, bạn có thể thực hiệ"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          }
+        ],
+        "absolute_language_blocks": [],
+        "scope": "Advisory lexical cues only; reviewer must assess context, not penalize terms or impose a formula."
+      },
+      "planned_section_contributions": [
+        {
+          "index": 1,
+          "heading": "Từ ý định đầu năm đến kế hoạch thực thi",
+          "reader_question": "Làm thế nào để AI Mode khác biệt với một công cụ tìm kiếm truyền thống trong việc hỗ trợ mục tiêu cá nhân?",
+          "contribution": "Phân tích cơ chế chuyển đổi từ việc tìm kiếm thông tin sang việc ra lệnh cho AI kết nối các dữ liệu ứng dụng hiện có."
+        },
+        {
+          "index": 2,
+          "heading": "Cơ chế kết nối dữ liệu cá nhân",
+          "reader_question": "Việc cấp quyền truy cập vào các ứng dụng như Calendar hay Wallet thực chất đang thay đổi quy trình làm việc như thế nào?",
+          "contribution": "Giải thích cách AI Mode truy xuất dữ liệu từ các ứng dụng Google để tổng hợp thành các kế hoạch hành động."
+        },
+        {
+          "index": 3,
+          "heading": "Quản lý tài chính và lộ trình tập luyện",
+          "reader_question": "AI Mode xử lý ra sao với các mục tiêu cụ thể như tiết kiệm chi tiêu hay lịch tập luyện?",
+          "contribution": "Đánh giá các tính năng chuyên biệt như kết nối Plaid cho Wallet tại Hoa Kỳ và dùng Canvas để tạo lịch tập."
+        },
+        {
+          "index": 4,
+          "heading": "Phương pháp nghiệm thu kế hoạch của AI",
+          "reader_question": "Làm sao để biết kế hoạch mà AI gợi ý thực sự khả thi?",
+          "contribution": "Đề xuất quy trình kiểm chứng bằng cách đối chiếu các gợi ý của AI với dữ liệu thời gian thực trên lịch và khả năng tài chính cá nhân."
+        },
+        {
+          "index": 5,
+          "heading": "Giới hạn và sự giám sát của người dùng",
+          "reader_question": "Những rủi ro nào khi quá phụ thuộc vào AI trong việc quản lý cuộc sống cá nhân?",
+          "contribution": "Bàn về sự phụ thuộc vào gợi ý tự động và tầm quan trọng của việc duy trì quyền kiểm soát chủ động."
+        }
+      ],
+      "current_scan_overlap": {
+        "documents_compared": 64,
+        "narrative_tokens": 1852,
+        "matched_words": 0,
+        "matched_ratio": 0.0,
+        "matches": [],
+        "blocking_blocks": [],
+        "errors": [],
+        "limitations": "Only documents collected this run; exact same-language overlap, not all paraphrases/translations or unseen websites."
+      },
+      "release_qa_contract": {
+        "criteria": {
+          "technical_accuracy": "Correct capabilities, complete command/flag combinations, supported versions and inputs, prerequisites and negative constraints.",
+          "reader_journey": "A reader can follow the promised scope from preparation to an observable result, with failure handling; distinguish documented examples from actual execution.",
+          "data_and_cost": "Scope claims about keys, privacy, retention, security, networking and costs to the correct mode and provider; no unsupported guarantees.",
+          "scope_and_title": "Title, SEO, user questions and trend claims match evidenced scope; no implied full PCB checks from netlist-only analysis or popularity from novelty.",
+          "editorial_contribution": "Concrete original reasoning, fair alternatives/tradeoffs, useful scenario or decision method, not a translation, rewritten README or stitched sources.",
+          "voice_and_density": "Natural Vietnamese blogger voice, distinct purpose per section; no invented experience, bureaucratic filler, generic praise or repeated ideas."
+        },
+        "block_ids": [
+          "metadata",
+          "intro",
+          "section_1",
+          "section_2",
+          "section_3",
+          "section_4",
+          "section_5",
+          "workflow_1",
+          "conclusion",
+          "limitations"
+        ],
+        "rule": "Every decision must be pass or revise, identify a real block and a specific reason. No quotation copying, no additional word threshold, no score compensation."
+      },
+      "risk_passages": [],
+      "access_conflicts": [],
+      "related_posts": [
+        {
+          "related_id": "e3cb57a3c5e5be61",
+          "url": "https://ahi.id.vn/2026/11/google-ai-mode-bai-viet-van-o-do-cu-nhap-thi-khong.html",
+          "title": "Google AI Mode: Bài viết vẫn ở đó, cú nhấp thì không",
+          "entities": [
+            "ai mode",
+            "google ai mode"
+          ],
+          "blocks": [
+            "metadata",
+            "intro",
+            "section_1",
+            "section_2",
+            "section_3",
+            "section_4",
+            "section_5",
+            "conclusion"
+          ],
+          "headings": [
+            "Từ tìm bài hướng dẫn đến lấy luôn cách làm",
+            "Không cần tụt hạng, bài viết vẫn có thể mất lượt nhấp",
+            "Mình sẽ không giấu đáp án để giữ lượt đọc",
+            "Phần kết"
+          ],
+          "excerpt": "Trước đây, nếu tìm cách sửa lỗi thanh menu bị nháy khi cuộn trên Blogger, bạn thường phải mở một bài hướng dẫn mới biết lỗi nằm ở đâu và sửa thế nào. Giờ đây, Google AI Mode có thể đưa cả nguyên nhân lẫn các bước xử lý ngay lên màn hình tìm kiếm. Nếu làm theo và hết lỗi, bạn đóng Google, quay lại làm việc. Chẳng có lý do gì để mở thêm một trang chỉ để đọc lại cách mình vừa làm xong. Với người tìm kiếm, đó là một thao tác được cắt bớt. Với người viết blog, thao tác ấy chính là lượt ghé trang. Từ tìm bài hướng dẫn đến lấy luôn cách làm Google trước đây cũng hiện vài dòng trích đoạn. Nhưng với một lỗi cụ thể, chừng đó thường chỉ đủ để biết bài nào có vẻ đúng bệnh. Muốn xem đoạn mã, biết chèn vào đâu hoặc hiểu vì sao cách cũ không chạy, bạn vẫn phải mở bài. Google AI Mode thay đổi chỗ đó. Thay vì chỉ cho bạn biết đọc ở đâu, nó có thể trình bày luôn cần làm gì. Với lỗi menu bị nháy, câu trả lời có thể chỉ ra một nguyên nhân để kiểm tra: thanh menu đổi chiều cao ngay khi chạm ngưỡng cuộn, khiến trạng thái thu gọn cứ bật rồi tắt. Nếu hướng sửa đầu tiên chưa hiệu quả, bạn còn có thể hỏi tiếp ngay trên Google. Liên kết nguồn vẫn có thể nằm đó. Chỉ là mở bài đã trở thành một lựa chọn, không còn là bước bắt buộc để có câu trả lời. Không cần tụt hạng, bài viết vẫn có thể mất lượt nhấp Hồi trước, khi một bài ít người vào, câu hỏi đầu tiên của mình là: Bài tụt hạng hay tiêu đề chưa đúng thứ người ta cần? Với AI Mode, có thêm một khả năng đơn giản hơn: người đọc đã giải quyết xong việc trướ",
+          "content_kind": "feed_description"
+        },
+        {
+          "related_id": "b0103e4637b08fd4",
+          "url": "https://ahi.id.vn/2026/12/google-search-profiles-khong-tang-hang-bao-ve.html",
+          "title": "Google Search Profiles không tăng hạng nhưng bảo vệ thực thể",
+          "entities": [
+            "google search"
+          ],
+          "blocks": [
+            "section_1"
+          ],
+          "headings": [
+            "Google đang chuyển từ đếm từ khóa sang định danh thực thể",
+            "Cách Search Profiles đưa nội dung mạng xã hội vào hạ tầng tìm kiếm",
+            "Dữ liệu mạng xã hội trong Search Console đo lường điều gì",
+            "Quản trị tối đa 10 hồ sơ mà không làm loãng thương hiệu",
+            "Những trường hợp việc xác minh không mang lại giá trị",
+            "Việc người làm nội dung nên chuẩn bị ngay lúc này"
+          ],
+          "excerpt": "Khi Google mở rộng tính năng Google Search Profiles ra toàn cầu từ ngày 01/12/2026, không ít blogger vội coi đây là đường tắt mới để đẩy bài viết lên trang nhất. Thực tế, công cụ này không trực tiếp làm tăng thứ hạng tìm kiếm của bất kỳ nội dung nào. Giá trị thật sự của nó nằm ở chỗ khác: buộc người làm nội dung phải xây dựng một bản đồ thực thể thống nhất, thay vì để thuật toán tự chắp vá thông tin rời rạc từ nhiều mạng xã hội. Mình cho rằng Search Profiles không phải công cụ SEO truyền thống mà là lớp định danh bắt buộc để bảo vệ uy tín cá nhân trước các thuật toán phân loại và tổng hợp câu trả lời bằng AI. Nếu bạn đang sở hữu ít nhất một kênh mạng xã hội vượt mốc 10.000 người theo dõi, việc xác minh hồ sơ lúc này giúp ngăn tình trạng bị nhầm lẫn danh tính với những người trùng tên. Ngược lại, nếu bạn mới khởi tạo blog hoặc chưa chạm ngưỡng điều kiện, việc chạy theo tính năng này là chưa cần thiết vì dữ liệu phân tích hiện tại vẫn chưa thể thay thế các công cụ đo lường chuyên sâu. Google đang chuyển từ đếm từ khóa sang định danh thực thể Trong nhiều năm, cách đơn giản nhất để chứng minh chuyên môn với bộ máy tìm kiếm là tối ưu từ khóa trên trang web và tích lũy liên kết trỏ về. Cách tiếp cận đó dần bộc lộ điểm yếu khi nội dung dạng ngắn và các bài đăng mạng xã hội tràn ngập kết quả tìm kiếm, khiến ranh giới giữa nguồn tin xác thực và trang vệ tinh trở nên mờ nhạt. Google giải quyết bài toán này bằng cách chuyển trọng tâm sang thực thể (entity), tức hiểu rõ ai là người đứng ",
+          "content_kind": "feed_description"
+        }
+      ]
+    },
+    "writing_contract": {
+      "minimum_total_words": 1350,
+      "target_total_words": 1800,
+      "minimum_narrative_words": 1350,
+      "target_narrative_words": 1800,
+      "minimum_sections": 4,
+      "target_sections": 6,
+      "target_words_per_section": 324,
+      "workflow_required": false,
+      "require_three_ai_prompts": false,
+      "minimum_ai_prompt_words": 0,
+      "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+      "minimum_developed_sections": 4,
+      "minimum_section_words": 135,
+      "minimum_paragraph_words": 35,
+      "minimum_developed_paragraphs": 2,
+      "target_ai_prompt_words": null,
+      "prompt_fields": {},
+      "minimum_ai_steps": 0,
+      "minimum_workflow_steps": 1,
+      "minimum_workflow_context_words": 0,
+      "prompt_format_policy": "adaptive",
+      "preferred_sections": 5,
+      "maximum_sections": 7,
+      "depth_profile": "deep",
+      "depth_measurement": {
+        "contract": {
+          "minimum_narrative_words": 1350,
+          "target_narrative_words": 1800,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 135,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 324,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": false,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 5,
+          "maximum_sections": 7
+        },
+        "narrative_words": 1852,
+        "introduction_words": 89,
+        "conclusion_words": 96,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Từ ý định đầu năm đến kế hoạch thực thi",
+            "words": 373,
+            "paragraph_words": [
+              95,
+              148,
+              130
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Cơ chế kết nối dữ liệu cá nhân",
+            "words": 227,
+            "paragraph_words": [
+              103,
+              124
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Quản lý tài chính và lộ trình tập luyện",
+            "words": 335,
+            "paragraph_words": [
+              172,
+              163
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Phương pháp nghiệm thu kế hoạch của AI",
+            "words": 319,
+            "paragraph_words": [
+              158,
+              161
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 5,
+            "heading": "Giới hạn và sự giám sát của người dùng",
+            "words": 413,
+            "paragraph_words": [
+              123,
+              191,
+              99
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 5,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Thiết lập mục tiêu trong AI Mode",
+            "kind": "ai_prompt",
+            "context_words": {
+              "input": 13,
+              "expected_output": 20,
+              "validation": 19,
+              "handoff": 21
+            },
+            "context_deficit": 0,
+            "prompt": {
+              "words": 39,
+              "field_words": {},
+              "missing_fields": [],
+              "has_input_variable": null,
+              "deficit": 0,
+              "format": "adaptive"
+            }
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "actual_total_words": 1971,
+      "actual_narrative_words": 1852,
+      "missing_total_words": 0,
+      "missing_narrative_words": 0,
+      "section_words": [
+        373,
+        227,
+        335,
+        319,
+        413
+      ],
+      "workflow_steps": [
+        {
+          "index": 1,
+          "kind": "ai_prompt",
+          "words": 39,
+          "context_words": 73,
+          "validation_words": 19
+        }
+      ]
+    },
+    "editorial_version": "3.2.4",
+    "score_floors": {
+      "accuracy": 18,
+      "sources": 12,
+      "depth": 12,
+      "utility": 12,
+      "originality": 8,
+      "seo": 8,
+      "vietnamese": 8,
+      "formatting": 4
+    },
+    "gate_passed": true,
+    "prompt_trials": [
+      {
+        "index": 1,
+        "step_hash": "6fb4357928dea9ebc0a1511a740a72547068626e1dd96e2c254dd3871fc2b229",
+        "plan": {
+          "mode": "external",
+          "sample_input": "Mục tiêu năm 2027: Tập luyện 3 buổi/tuần, tiết kiệm 2 triệu/tháng. Lịch Google Calendar: Có các cuộc họp cố định 9h-17h từ Thứ 2 đến Thứ 6.",
+          "criteria": [
+            "Lịch tập luyện được tạo phải nằm ngoài khung giờ 9h-17h các ngày trong tuần.",
+            "Kế hoạch ăn uống phải bao gồm các mặt hàng có giá thành cụ thể theo mục tiêu tiết kiệm.",
+            "Các gợi ý phải thể hiện sự kết nối logic với dữ liệu đầu vào (lịch làm việc và mục tiêu tài chính)."
+          ],
+          "required_capability": "Integration with Google Calendar API and web-based financial estimation tools.",
+          "manual_checks": [
+            "Xác nhận liệu AI có thể truy cập trực tiếp dữ liệu Google Calendar của người dùng hay chỉ đưa ra gợi ý giả định.",
+            "Kiểm tra xem kế hoạch ăn uống có vượt quá ngân sách tiết kiệm đã nêu hay không.",
+            "Đánh giá tính khả thi của các khung giờ tập trong lịch trình được tạo so với các sự kiện thực tế trên Calendar."
+          ]
+        },
+        "criteria": [
+          "Lịch tập luyện được tạo phải nằm ngoài khung giờ 9h-17h các ngày trong tuần.",
+          "Kế hoạch ăn uống phải bao gồm các mặt hàng có giá thành cụ thể theo mục tiêu tiết kiệm.",
+          "Các gợi ý phải thể hiện sự kết nối logic với dữ liệu đầu vào (lịch làm việc và mục tiêu tài chính)."
+        ],
+        "status": "external_not_tested",
+        "failures": [],
+        "test_scope": "Manual verification required: no external tool or media was executed."
+      }
+    ],
+    "integrity_audit": {
+      "fact_checks": [
+        {
+          "claim_id": "intro:1",
+          "verdict": "supported",
+          "rationale": "Nguồn chính thức từ Google xác nhận AI Mode cho phép kết nối các công cụ Google để xây dựng lộ trình cá nhân hóa."
+        },
+        {
+          "claim_id": "section_1:1",
+          "verdict": "supported",
+          "rationale": "Thông tin phù hợp với bằng chứng nguồn về việc kết nối ứng dụng Google qua AI Mode để lập kế hoạch."
+        },
+        {
+          "claim_id": "section_2:1",
+          "verdict": "supported",
+          "rationale": "Bằng chứng nêu rõ việc kết nối Google Wallet qua Plaid trong AI Mode áp dụng cho thị trường Hoa Kỳ."
+        },
+        {
+          "claim_id": "section_2:2",
+          "verdict": "supported",
+          "rationale": "Nguồn trực tiếp đề cập tới việc dùng Canvas trong AI Mode tạo lịch tập và kết nối Google Calendar."
+        },
+        {
+          "claim_id": "section_3:1",
+          "verdict": "supported",
+          "rationale": "Nguồn xác minh việc kết nối Google Wallet (hỗ trợ Plaid) dành cho người dùng Hoa Kỳ để quản lý tài chính."
+        },
+        {
+          "claim_id": "section_3:2",
+          "verdict": "supported",
+          "rationale": "Xác nhận đúng với nguồn thông tin về Canvas và Google Calendar."
+        },
+        {
+          "claim_id": "section_4:1",
+          "verdict": "supported",
+          "rationale": "Nguồn xác nhận AI Mode hỗ trợ lập kế hoạch thông qua kết nối các ứng dụng hàng ngày."
+        },
+        {
+          "claim_id": "section_5:1",
+          "verdict": "supported",
+          "rationale": "Trích dẫn đúng các tính năng cập nhật được đề cập ở phần kết của bài đăng chính thức từ Google."
+        },
+        {
+          "claim_id": "conclusion:1",
+          "verdict": "supported",
+          "rationale": "Nguồn hỗ trợ thông tin về việc kết nối Canvas và Google Calendar để tạo lịch tập."
+        }
+      ],
+      "block_checks": [
+        {
+          "block_id": "metadata",
+          "verdict": "pass",
+          "source_use": "technical_reference",
+          "rationale": "Thông tin tiêu đề và mô tả phù hợp với nội dung bài viết và brief."
+        },
+        {
+          "block_id": "intro",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Đặt vấn đề tự nhiên, dẫn nhập vào luận đề trung tâm điều phối dữ liệu."
+        },
+        {
+          "block_id": "section_1",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Phân tích sự khác biệt giữa tìm kiếm truyền thống và AI Mode có căn cứ rõ ràng."
+        },
+        {
+          "block_id": "section_2",
+          "verdict": "pass",
+          "source_use": "technical_reference",
+          "rationale": "Trình bày cơ chế kết nối dữ liệu chính xác theo thông tin nguồn."
+        },
+        {
+          "block_id": "section_3",
+          "verdict": "pass",
+          "source_use": "technical_reference",
+          "rationale": "Mô tả chi tiết ứng dụng tài chính và sức khỏe kèm giới hạn địa lý chính xác."
+        },
+        {
+          "block_id": "section_4",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Đề xuất quy trình nghiệm thu kế hoạch có giá trị thực tiễn cao."
+        },
+        {
+          "block_id": "section_5",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Đưa ra phản biện hợp lý về rủi ro phụ thuộc vào gợi ý tự động."
+        },
+        {
+          "block_id": "workflow_1",
+          "verdict": "pass",
+          "source_use": "technical_reference",
+          "rationale": "Cung cấp prompt và bước kiểm tra kết quả logic, dễ áp dụng."
+        },
+        {
+          "block_id": "conclusion",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Tóm kết nhận định có điều kiện mà không lặp lại nguyên văn các phần trước."
+        },
+        {
+          "block_id": "limitations",
+          "verdict": "pass",
+          "source_use": "technical_reference",
+          "rationale": "Tóm tắt chính xác các giới hạn kỹ thuật và phạm vi nguồn tin."
+        }
+      ],
+      "thesis": {
+        "block_id": "section_1",
+        "excerpt": "AI Mode đang được định hình để trở thành một trung tâm điều phối, nơi các ý định đầu năm của bạn được kết nối trực tiếp với các công cụ thực thi.",
+        "rationale": "Khẳng định rõ vai trò trung tâm điều phối của AI Mode thay vì công cụ tìm kiếm thông tin đơn thuần."
+      },
+      "counterargument": {
+        "block_id": "section_5",
+        "excerpt": "Nếu chỉ dựa hoàn toàn vào các gợi ý tự động, bạn có thể vô tình đánh mất sự giám sát chủ động đối với những quyết định vốn cần sự ưu tiên riêng biệt của bản thân.",
+        "rationale": "Nêu rõ phản biện về rủi ro khi phó mặc quyền quyết định cá nhân cho hệ thống tự động."
+      },
+      "conditional_judgment": {
+        "block_id": "conclusion",
+        "excerpt": "đây là một bảng điều khiển trung tâm để nhìn thấy bức tranh toàn cảnh về tài chính và thời gian, từ đó đưa ra quyết",
+        "rationale": "Đoạn văn đưa ra khuyến nghị cụ thể về cách độc giả nên sử dụng công cụ dựa trên dữ liệu thực tế thay vì phụ thuộc hoàn toàn vào đề xuất chung chung của AI."
+      },
+      "original_contribution": {
+        "block_id": "section_4",
+        "excerpt": "Để nghiệm thu một kế hoạch do AI đề xuất, mình đề xuất quy trình kiểm chứng gồm ba bước.",
+        "rationale": "Đóng góp quy trình kiểm chứng 3 bước hữu ích giúp độc giả nghiệm thu đầu ra của AI trước khi áp dụng."
+      },
+      "issues": [],
+      "depth_checks": [
+        {
+          "block_id": "intro",
+          "verdict": "pass",
+          "excerpt": "@block:intro:1371bf8eec445df5f9c7fbe9e3a5b3535b8c2c70531b5cd6ef83afa89112202f",
+          "rationale": "Phần mở đầu đặt vấn đề rõ ràng và dẫn nhập luận đề hợp lý.",
+          "missing": []
+        },
+        {
+          "block_id": "section_1",
+          "verdict": "pass",
+          "excerpt": "@block:section_1:3568ab281fedd62ddf6fbd55c67f895a4caf14c7efb3e34d2f1d3eb5c4648874",
+          "rationale": "Phân tích chi tiết sự chuyển dịch từ tìm kiếm sang trung tâm điều phối.",
+          "missing": []
+        },
+        {
+          "block_id": "section_2",
+          "verdict": "pass",
+          "excerpt": "@block:section_2:13ee92b1c79b3d4257def0f6a29bd5086432d55c6769c599325c1aac6e20f57c",
+          "rationale": "Mô tả cơ chế kết nối dữ liệu cá nhân với các điều kiện cụ thể.",
+          "missing": []
+        },
+        {
+          "block_id": "section_3",
+          "verdict": "pass",
+          "excerpt": "@block:section_3:e2f96229ea961d1b247fc4be75e0649d9585b7eca9438fe7d947eed7c10ada0a",
+          "rationale": "Đưa ra ứng dụng cụ thể trong quản lý tài chính và tập luyện.",
+          "missing": []
+        },
+        {
+          "block_id": "section_4",
+          "verdict": "pass",
+          "excerpt": "@block:section_4:395f70200b184c29ae9fab7430750f4091cc52a75dcb5a1addff1c78b5e28cda",
+          "rationale": "Đề xuất quy trình ba bước nghiệm thu kế hoạch AI tạo ra.",
+          "missing": []
+        },
+        {
+          "block_id": "section_5",
+          "verdict": "pass",
+          "excerpt": "@block:section_5:2169b1fbad84a73c9274b1ad1a8ec7727840e421ed4dd926ebfbfdf125d76f1f",
+          "rationale": "Phân tích phản biện về giới hạn và sự cần thiết của việc giám sát.",
+          "missing": []
+        },
+        {
+          "block_id": "workflow_1",
+          "verdict": "pass",
+          "excerpt": "@block:workflow_1:927b6391fbd70a5cfb6215bd09e784c7e1b15f65d3ef985b718ab02783296d0d",
+          "rationale": "Cung cấp cấu trúc prompt và bước kiểm tra kết quả hữu ích.",
+          "missing": []
+        },
+        {
+          "block_id": "conclusion",
+          "verdict": "pass",
+          "excerpt": "@block:conclusion:9b8ab685c59b02990b79c4b3ec5d3a786b9771648299580ba1179ab1ae15d82e",
+          "rationale": "Đưa ra nhận định có điều kiện và khuyến nghị hành động phù hợp.",
+          "missing": []
+        }
+      ],
+      "answer_checks": [
+        {
+          "question_index": 0,
+          "block_id": "section_1",
+          "verdict": "answered",
+          "excerpt": "@block:section_1:3568ab281fedd62ddf6fbd55c67f895a4caf14c7efb3e34d2f1d3eb5c4648874",
+          "rationale": "Giải thích rõ sự khác biệt giữa tra cứu tĩnh và trung tâm điều phối."
+        },
+        {
+          "question_index": 1,
+          "block_id": "section_5",
+          "verdict": "answered",
+          "excerpt": "@block:section_5:2169b1fbad84a73c9274b1ad1a8ec7727840e421ed4dd926ebfbfdf125d76f1f",
+          "rationale": "Phân tích rủi ro quyền riêng tư và nhấn mạnh vai trò kiểm soát của người dùng."
+        }
+      ],
+      "article_digest": "0079796f7cf514b36e91b7d72074c2278a48abac367549fa2ce5e9df7aa4d1fb",
+      "errors": [],
+      "passed": true,
+      "audit_incomplete": false,
+      "claim_count": 9,
+      "block_count": 10,
+      "scope": "Model-assisted semantic review of supplied evidence, not independent human fact checking.",
+      "review_reference_policy": "Adaptive depth/answer judgments may reference a complete reviewed block bound to its exact digest; factual source quotations and argument anchors remain exact.",
+      "coverage": {
+        "required_ids": {
+          "fact_checks": [
+            "intro:1",
+            "section_1:1",
+            "section_2:1",
+            "section_2:2",
+            "section_3:1",
+            "section_3:2",
+            "section_4:1",
+            "section_5:1",
+            "conclusion:1"
+          ],
+          "block_checks": [
+            "metadata",
+            "intro",
+            "section_1",
+            "section_2",
+            "section_3",
+            "section_4",
+            "section_5",
+            "workflow_1",
+            "conclusion",
+            "limitations"
+          ],
+          "depth_checks": [
+            "intro",
+            "section_1",
+            "section_2",
+            "section_3",
+            "section_4",
+            "section_5",
+            "workflow_1",
+            "conclusion"
+          ],
+          "answer_checks": [
+            0,
+            1
+          ],
+          "argument_checks": [
+            "thesis",
+            "counterargument",
+            "conditional_judgment",
+            "original_contribution"
+          ]
+        },
+        "remaining_ids": {
+          "fact_checks": [],
+          "block_checks": [],
+          "depth_checks": [],
+          "answer_checks": [],
+          "argument_checks": []
+        },
+        "remaining_count": 0
+      }
+    },
+    "audit_incomplete": false,
+    "source_policy": "official_primary_only",
+    "review_rounds": [
+      {
+        "scores": {
+          "accuracy": 19,
+          "sources": 15,
+          "depth": 14,
+          "utility": 14,
+          "originality": 8,
+          "seo": 9,
+          "vietnamese": 9,
+          "formatting": 5
+        },
+        "supported": true,
+        "original": true,
+        "fake_experience": false,
+        "factual_issues": [],
+        "issues": [],
+        "improvements": [],
+        "criterion_notes": {
+          "accuracy": "Mọi tuyên bố về tính năng AI Mode và phạm vi khả dụng (ví dụ: Google Wallet/Plaid tại Mỹ) đều bám sát nguồn chính thức.",
+          "sources": "Sử dụng nguồn tài liệu Google duy nhất nhưng khai thác triệt để, đúng ngữ cảnh và phạm vi hỗ trợ của từng công cụ.",
+          "depth": "Phân tích được vai trò điều phối của AI Mode và cơ chế kết nối dữ liệu cá nhân thay vì mô tả hời hợt tính năng.",
+          "utility": "Cung cấp quy trình nghiệm thu kế hoạch (check-list) thực tế giúp người dùng đối chiếu trước khi thực thi các gợi ý từ AI.",
+          "originality": "Lập luận sắc bén về rủi ro của việc tự động hóa thói quen và sự cần thiết của quyền giám sát cá nhân là đóng góp biên tập thực chất.",
+          "seo": "Tiêu đề và mô tả chứa từ khóa tự nhiên, đánh đúng nhu cầu thông tin của độc giả về việc hiện thực hóa kế hoạch năm mới.",
+          "vietnamese": "Giọng văn tự nhiên, mạch lạc, sử dụng thuật ngữ chuyên môn chính xác, thể hiện đúng tư duy của người làm blog công nghệ.",
+          "formatting": "Markdown nhất quán, phân chia đề mục logic, hỗ trợ tốt cho việc đọc hiểu và theo dõi luồng thông tin của độc giả."
+        },
+        "reader_value": {
+          "answer_complete": true,
+          "specific_analysis": true,
+          "actionable": true,
+          "coherent": true,
+          "natural_language": true,
+          "metadata_faithful": true
+        },
+        "blocking_issues": [],
+        "publication_qa": {
+          "technical_accuracy": {
+            "verdict": "pass",
+            "block_id": "section_3",
+            "reason": "Phạm vi tính năng Google Wallet và dịch vụ Plaid được ghi chú rõ ràng là chỉ khả dụng tại thị trường Hoa Kỳ, tránh gây hiểu lầm cho độc giả Việt Nam."
+          },
+          "reader_journey": {
+            "verdict": "pass",
+            "block_id": "workflow_1",
+            "reason": "Quy trình thiết lập và nghiệm thu kế hoạch được mô tả mạch lạc từ bước cấp quyền đến bước đối chiếu thực tế."
+          },
+          "data_and_cost": {
+            "verdict": "pass",
+            "block_id": "section_5",
+            "reason": "Bài viết đã cảnh báo rõ về rủi ro chia sẻ dữ liệu cá nhân nhạy cảm khi kết nối ứng dụng với AI Mode."
+          },
+          "scope_and_title": {
+            "verdict": "pass",
+            "block_id": "metadata",
+            "reason": "Tiêu đề và description bao quát đúng phạm vi nội dung, không hứa hẹn tính năng ngoài tài liệu."
+          },
+          "editorial_contribution": {
+            "verdict": "pass",
+            "block_id": "section_4",
+            "reason": "Quy trình nghiệm thu kế hoạch do người viết đề xuất là đóng góp giá trị cao, giúp độc giả có phương pháp kiểm chứng độc lập."
+          },
+          "voice_and_density": {
+            "verdict": "pass",
+            "block_id": "section_1",
+            "reason": "Giọng văn thể hiện sự chủ động của người viết trong việc đánh giá công nghệ, tránh phong cách dịch thuật hoặc mô tả thuần túy."
+          }
+        },
+        "risk_checks": [],
+        "related_checks": [
+          {
+            "related_id": "e3cb57a3c5e5be61",
+            "verdict": "distinct",
+            "contribution": "Bài này tập trung vào khía cạnh điều phối công cụ để đạt mục tiêu năm mới, trong khi bài cũ tập trung vào việc mất lượt nhấp từ người dùng cuối."
+          },
+          {
+            "related_id": "b0103e4637b08fd4",
+            "verdict": "distinct",
+            "contribution": "Bài này tập trung vào AI Mode và kết nối ứng dụng cá nhân, trong khi bài cũ tập trung vào định danh thực thể qua Search Profiles."
+          }
+        ],
+        "quality_article_digest": "0079796f7cf514b36e91b7d72074c2278a48abac367549fa2ce5e9df7aa4d1fb",
+        "quality_score": 93.0,
+        "stage": "final_review",
+        "deterministic_errors": [],
+        "gate_errors": [],
+        "word_count": 1971,
+        "content_audit": {
+          "depth": {
+            "contract": {
+              "minimum_narrative_words": 1350,
+              "target_narrative_words": 1800,
+              "minimum_sections": 4,
+              "minimum_developed_sections": 4,
+              "minimum_section_words": 135,
+              "minimum_paragraph_words": 35,
+              "minimum_developed_paragraphs": 2,
+              "target_words_per_section": 324,
+              "minimum_ai_prompt_words": 0,
+              "target_ai_prompt_words": null,
+              "prompt_fields": {},
+              "minimum_ai_steps": 0,
+              "workflow_required": false,
+              "minimum_workflow_steps": 1,
+              "minimum_workflow_context_words": 0,
+              "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+              "prompt_format_policy": "adaptive",
+              "preferred_sections": 5,
+              "maximum_sections": 7
+            },
+            "narrative_words": 1852,
+            "introduction_words": 89,
+            "conclusion_words": 96,
+            "sections": [
+              {
+                "index": 1,
+                "heading": "Từ ý định đầu năm đến kế hoạch thực thi",
+                "words": 373,
+                "paragraph_words": [
+                  95,
+                  148,
+                  130
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 2,
+                "heading": "Cơ chế kết nối dữ liệu cá nhân",
+                "words": 227,
+                "paragraph_words": [
+                  103,
+                  124
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 3,
+                "heading": "Quản lý tài chính và lộ trình tập luyện",
+                "words": 335,
+                "paragraph_words": [
+                  172,
+                  163
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 4,
+                "heading": "Phương pháp nghiệm thu kế hoạch của AI",
+                "words": 319,
+                "paragraph_words": [
+                  158,
+                  161
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 5,
+                "heading": "Giới hạn và sự giám sát của người dùng",
+                "words": 413,
+                "paragraph_words": [
+                  123,
+                  191,
+                  99
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              }
+            ],
+            "developed_sections": 5,
+            "required_developed_sections": 4,
+            "thin_section_indices": [],
+            "very_thin_section_indices": [],
+            "workflow_steps": [
+              {
+                "index": 1,
+                "title": "Thiết lập mục tiêu trong AI Mode",
+                "kind": "ai_prompt",
+                "context_words": {
+                  "input": 13,
+                  "expected_output": 20,
+                  "validation": 19,
+                  "handoff": 21
+                },
+                "context_deficit": 0,
+                "prompt": {
+                  "words": 39,
+                  "field_words": {},
+                  "missing_fields": [],
+                  "has_input_variable": null,
+                  "deficit": 0,
+                  "format": "adaptive"
+                }
+              }
+            ],
+            "deficit": 0,
+            "errors": []
+          },
+          "policy_version": "3.2.4",
+          "narrative_words": 1852,
+          "section_narrative_words": [
+            373,
+            227,
+            335,
+            319,
+            413
+          ],
+          "prompt_words": 39,
+          "repeated_long_sentence_count": 0,
+          "near_duplicate_paragraphs": 0,
+          "repeated_word_ratio": 0.0,
+          "generic_headings": [],
+          "potential_boilerplate_count": 0,
+          "keyword": "Google AI Mode cho kế hoạch năm mới",
+          "exact_keyword_occurrences": 0,
+          "errors": [],
+          "warnings": [],
+          "source_overlap": {
+            "method": "12-token contiguous overlap; prose only; collected evidence only",
+            "narrative_tokens": 1852,
+            "matched_tokens": 0,
+            "matched_ratio": 0.0,
+            "sources": [],
+            "errors": [],
+            "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+          },
+          "publication_checks": {
+            "errors": [],
+            "command_evidence": [],
+            "workflow_classification": [
+              {
+                "block_id": "workflow_1",
+                "declared_kind": "ai_prompt",
+                "detected_kind": "ai_prompt"
+              }
+            ],
+            "syntax_checks": [],
+            "scope": "Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim."
+          },
+          "style_diagnostics": {
+            "possible_repeated_ideas": [
+              {
+                "blocks": [
+                  "section_1",
+                  "section_1"
+                ],
+                "containment": 0.03,
+                "lexical_containment": 0.48,
+                "passages": [
+                  "Thông thường, khi nghĩ về Google Search, chúng ta hình dung ra một cỗ máy trả lời câu hỏi: Bạn gõ một thắc mắc, máy trả về danh sách các liên kết. Nhưng với Google AI Mode, mình thấy rõ một sự dịch chuyển đáng kể trong cách thức hoạt động. Thay vì chỉ đóng vai trò tra cứu thông tin tĩnh, AI Mode đang được định hình để trở thành một trung tâm điều phối, nơi các ý định đầu năm của bạn được kết nối trực tiếp với các công cụ thực thi.",
+                  "Sự khác biệt nằm ở chỗ, thay vì chỉ cung cấp mẹo vặt, AI Mode cho phép bạn kết nối các công cụ ưa thích để xây dựng lộ trình hành động cụ thể. Theo thông tin từ Google, người dùng có thể kết nối các ứng dụng như Google Wallet, Calendar hay Canvas để quản lý từ tài chính, lịch tập luyện cho đến lên kế hoạch bữa ăn. Điều này biến tìm kiếm từ một hành động đơn lẻ trở thành một phần của quy trình quản lý mục tiêu cá nhân. Thay vì tự mình chắp vá thôn"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_1",
+                  "section_1"
+                ],
+                "containment": 0.02,
+                "lexical_containment": 0.51,
+                "passages": [
+                  "Sự khác biệt nằm ở chỗ, thay vì chỉ cung cấp mẹo vặt, AI Mode cho phép bạn kết nối các công cụ ưa thích để xây dựng lộ trình hành động cụ thể. Theo thông tin từ Google, người dùng có thể kết nối các ứng dụng như Google Wallet, Calendar hay Canvas để quản lý từ tài chính, lịch tập luyện cho đến lên kế hoạch bữa ăn. Điều này biến tìm kiếm từ một hành động đơn lẻ trở thành một phần của quy trình quản lý mục tiêu cá nhân. Thay vì tự mình chắp vá thôn",
+                  "Việc AI Mode thực hiện vai trò điều phối thay vì chỉ liệt kê kết quả là một thay đổi có chủ đích nhằm thu hẹp khoảng cách giữa \"ý định\" và \"thực thi\". Khi bạn cần đạt được mục tiêu như tiết kiệm tài chính hay xây dựng lịch tập luyện, hệ thống này đóng vai trò như một người quản lý cấp trung, nơi bạn cung cấp đầu vào là mong muốn cá nhân và nó phản hồi bằng cách kết nối các nền tảng Google mà bạn vốn đã lưu trữ dữ liệu sẵn. Đối với người dùng, đây"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_1",
+                  "section_2"
+                ],
+                "containment": 0.01,
+                "lexical_containment": 0.52,
+                "passages": [
+                  "Sự khác biệt nằm ở chỗ, thay vì chỉ cung cấp mẹo vặt, AI Mode cho phép bạn kết nối các công cụ ưa thích để xây dựng lộ trình hành động cụ thể. Theo thông tin từ Google, người dùng có thể kết nối các ứng dụng như Google Wallet, Calendar hay Canvas để quản lý từ tài chính, lịch tập luyện cho đến lên kế hoạch bữa ăn. Điều này biến tìm kiếm từ một hành động đơn lẻ trở thành một phần của quy trình quản lý mục tiêu cá nhân. Thay vì tự mình chắp vá thôn",
+                  "Đây là một bước chuyển từ việc đọc hướng dẫn sang để AI trực tiếp hỗ trợ quản lý công việc trên dữ liệu thực. Điểm mình quan tâm ở đây là cách thức này yêu cầu người dùng phải chủ động cấp quyền cho các ứng dụng riêng biệt. Chẳng hạn, với quản lý tài chính, hệ thống còn hỗ trợ thêm dịch vụ Plaid để tăng cường khả năng kết nối tại thị trường Hoa Kỳ. Việc này không chỉ đơn thuần là tìm kiếm mà là tạo ra một môi trường làm việc tập trung, nơi AI thự"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_1",
+                  "section_3"
+                ],
+                "containment": 0.01,
+                "lexical_containment": 0.53,
+                "passages": [
+                  "Thông thường, khi nghĩ về Google Search, chúng ta hình dung ra một cỗ máy trả lời câu hỏi: Bạn gõ một thắc mắc, máy trả về danh sách các liên kết. Nhưng với Google AI Mode, mình thấy rõ một sự dịch chuyển đáng kể trong cách thức hoạt động. Thay vì chỉ đóng vai trò tra cứu thông tin tĩnh, AI Mode đang được định hình để trở thành một trung tâm điều phối, nơi các ý định đầu năm của bạn được kết nối trực tiếp với các công cụ thực thi.",
+                  "Việc kết nối các ứng dụng chuyên biệt vào hệ sinh thái Google AI Mode mang lại cách tiếp cận trực diện cho những mục tiêu vốn dĩ dễ bị bỏ dở giữa chừng. Đối với mục tiêu tài chính, người dùng tại Hoa Kỳ có thể lựa chọn kết nối Google Wallet vào Personal Intelligence trong AI Mode, với sự hỗ trợ từ dịch vụ Plaid để liên kết tài khoản ngân hàng. Cơ chế này không chỉ đơn thuần hiển thị số dư, mà còn cho phép AI phân tích các cột mốc tài chính cá nhâ"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_1",
+                  "section_3"
+                ],
+                "containment": 0.02,
+                "lexical_containment": 0.53,
+                "passages": [
+                  "Sự khác biệt nằm ở chỗ, thay vì chỉ cung cấp mẹo vặt, AI Mode cho phép bạn kết nối các công cụ ưa thích để xây dựng lộ trình hành động cụ thể. Theo thông tin từ Google, người dùng có thể kết nối các ứng dụng như Google Wallet, Calendar hay Canvas để quản lý từ tài chính, lịch tập luyện cho đến lên kế hoạch bữa ăn. Điều này biến tìm kiếm từ một hành động đơn lẻ trở thành một phần của quy trình quản lý mục tiêu cá nhân. Thay vì tự mình chắp vá thôn",
+                  "Việc kết nối các ứng dụng chuyên biệt vào hệ sinh thái Google AI Mode mang lại cách tiếp cận trực diện cho những mục tiêu vốn dĩ dễ bị bỏ dở giữa chừng. Đối với mục tiêu tài chính, người dùng tại Hoa Kỳ có thể lựa chọn kết nối Google Wallet vào Personal Intelligence trong AI Mode, với sự hỗ trợ từ dịch vụ Plaid để liên kết tài khoản ngân hàng. Cơ chế này không chỉ đơn thuần hiển thị số dư, mà còn cho phép AI phân tích các cột mốc tài chính cá nhâ"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_1",
+                  "section_3"
+                ],
+                "containment": 0.0,
+                "lexical_containment": 0.51,
+                "passages": [
+                  "Việc AI Mode thực hiện vai trò điều phối thay vì chỉ liệt kê kết quả là một thay đổi có chủ đích nhằm thu hẹp khoảng cách giữa \"ý định\" và \"thực thi\". Khi bạn cần đạt được mục tiêu như tiết kiệm tài chính hay xây dựng lịch tập luyện, hệ thống này đóng vai trò như một người quản lý cấp trung, nơi bạn cung cấp đầu vào là mong muốn cá nhân và nó phản hồi bằng cách kết nối các nền tảng Google mà bạn vốn đã lưu trữ dữ liệu sẵn. Đối với người dùng, đây",
+                  "Việc kết nối các ứng dụng chuyên biệt vào hệ sinh thái Google AI Mode mang lại cách tiếp cận trực diện cho những mục tiêu vốn dĩ dễ bị bỏ dở giữa chừng. Đối với mục tiêu tài chính, người dùng tại Hoa Kỳ có thể lựa chọn kết nối Google Wallet vào Personal Intelligence trong AI Mode, với sự hỗ trợ từ dịch vụ Plaid để liên kết tài khoản ngân hàng. Cơ chế này không chỉ đơn thuần hiển thị số dư, mà còn cho phép AI phân tích các cột mốc tài chính cá nhâ"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_2",
+                  "section_3"
+                ],
+                "containment": 0.2,
+                "lexical_containment": 0.68,
+                "passages": [
+                  "Cơ chế vận hành của AI Mode dựa trên việc cấp quyền truy cập để hệ thống có thể 'nhìn thấy' và tương tác với dữ liệu từ hệ sinh thái Google của bạn. Khi bạn kết nối Google Wallet vào Personal Intelligence trong AI Mode, hệ thống có khả năng phân tích các giao dịch để lập bản đồ các cột mốc tài chính hoặc xác định các khoản chi tiêu không cần thiết. Tương tự, việc kết nối Google Calendar cho phép AI Mode tự động thêm các lớp học hoặc lịch tập luyệ",
+                  "Việc kết nối các ứng dụng chuyên biệt vào hệ sinh thái Google AI Mode mang lại cách tiếp cận trực diện cho những mục tiêu vốn dĩ dễ bị bỏ dở giữa chừng. Đối với mục tiêu tài chính, người dùng tại Hoa Kỳ có thể lựa chọn kết nối Google Wallet vào Personal Intelligence trong AI Mode, với sự hỗ trợ từ dịch vụ Plaid để liên kết tài khoản ngân hàng. Cơ chế này không chỉ đơn thuần hiển thị số dư, mà còn cho phép AI phân tích các cột mốc tài chính cá nhâ"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_2",
+                  "section_3"
+                ],
+                "containment": 0.04,
+                "lexical_containment": 0.52,
+                "passages": [
+                  "Đây là một bước chuyển từ việc đọc hướng dẫn sang để AI trực tiếp hỗ trợ quản lý công việc trên dữ liệu thực. Điểm mình quan tâm ở đây là cách thức này yêu cầu người dùng phải chủ động cấp quyền cho các ứng dụng riêng biệt. Chẳng hạn, với quản lý tài chính, hệ thống còn hỗ trợ thêm dịch vụ Plaid để tăng cường khả năng kết nối tại thị trường Hoa Kỳ. Việc này không chỉ đơn thuần là tìm kiếm mà là tạo ra một môi trường làm việc tập trung, nơi AI thự",
+                  "Việc kết nối các ứng dụng chuyên biệt vào hệ sinh thái Google AI Mode mang lại cách tiếp cận trực diện cho những mục tiêu vốn dĩ dễ bị bỏ dở giữa chừng. Đối với mục tiêu tài chính, người dùng tại Hoa Kỳ có thể lựa chọn kết nối Google Wallet vào Personal Intelligence trong AI Mode, với sự hỗ trợ từ dịch vụ Plaid để liên kết tài khoản ngân hàng. Cơ chế này không chỉ đơn thuần hiển thị số dư, mà còn cho phép AI phân tích các cột mốc tài chính cá nhâ"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_1",
+                  "section_3"
+                ],
+                "containment": 0.03,
+                "lexical_containment": 0.49,
+                "passages": [
+                  "Sự khác biệt nằm ở chỗ, thay vì chỉ cung cấp mẹo vặt, AI Mode cho phép bạn kết nối các công cụ ưa thích để xây dựng lộ trình hành động cụ thể. Theo thông tin từ Google, người dùng có thể kết nối các ứng dụng như Google Wallet, Calendar hay Canvas để quản lý từ tài chính, lịch tập luyện cho đến lên kế hoạch bữa ăn. Điều này biến tìm kiếm từ một hành động đơn lẻ trở thành một phần của quy trình quản lý mục tiêu cá nhân. Thay vì tự mình chắp vá thôn",
+                  "Trong khi đó, với mục tiêu cải thiện sức khỏe, AI Mode sử dụng Canvas để tạo ra các lịch trình tập luyện tùy chỉnh. Điểm lợi thế là việc tích hợp này không tách rời với quản lý thời gian. Bạn có thể yêu cầu AI thiết lập lộ trình tập luyện, sau đó kết nối lịch trình này trực tiếp vào Google Calendar để sắp xếp các khung giờ cụ thể. Sự kết nối này giúp giải quyết vấn đề phổ biến nhất: sự mâu thuẫn giữa kế hoạch tập luyện và thực tế cuộc sống bận rộ"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_3",
+                  "section_5"
+                ],
+                "containment": 0.0,
+                "lexical_containment": 0.58,
+                "passages": [
+                  "Việc kết nối các ứng dụng chuyên biệt vào hệ sinh thái Google AI Mode mang lại cách tiếp cận trực diện cho những mục tiêu vốn dĩ dễ bị bỏ dở giữa chừng. Đối với mục tiêu tài chính, người dùng tại Hoa Kỳ có thể lựa chọn kết nối Google Wallet vào Personal Intelligence trong AI Mode, với sự hỗ trợ từ dịch vụ Plaid để liên kết tài khoản ngân hàng. Cơ chế này không chỉ đơn thuần hiển thị số dư, mà còn cho phép AI phân tích các cột mốc tài chính cá nhâ",
+                  "Mặc dù AI Mode hứa hẹn mang lại sự tiện lợi khi kết nối dữ liệu từ nhiều ứng dụng Google vào một giao diện tập trung, mình cho rằng người dùng cần hết sức tỉnh táo trước xu hướng phó mặc hoàn toàn cho máy móc. Việc tích hợp dữ liệu tài chính hay lịch trình cá nhân sâu hơn vào hệ thống AI đồng nghĩa với việc bạn đang chia sẻ nhiều thông tin nhạy cảm hơn cho mục đích cá nhân hóa. Nếu chỉ dựa hoàn toàn vào các gợi ý tự động, bạn có thể vô tình đánh "
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_1",
+                  "section_5"
+                ],
+                "containment": 0.03,
+                "lexical_containment": 0.5,
+                "passages": [
+                  "Thông thường, khi nghĩ về Google Search, chúng ta hình dung ra một cỗ máy trả lời câu hỏi: Bạn gõ một thắc mắc, máy trả về danh sách các liên kết. Nhưng với Google AI Mode, mình thấy rõ một sự dịch chuyển đáng kể trong cách thức hoạt động. Thay vì chỉ đóng vai trò tra cứu thông tin tĩnh, AI Mode đang được định hình để trở thành một trung tâm điều phối, nơi các ý định đầu năm của bạn được kết nối trực tiếp với các công cụ thực thi.",
+                  "Sự phụ thuộc vào AI trong việc quản lý cuộc sống cá nhân mang lại rủi ro lớn nhất là sự 'tự động hóa thói quen' mà thiếu đi sự kiểm soát có ý thức. Ví dụ, khi bạn yêu cầu AI Mode phân tích chi tiêu qua Google Wallet để cắt giảm ngân sách, những gợi ý hủy gói đăng ký được đưa ra dựa trên thuật toán, không dựa trên giá trị cảm xúc hay lợi ích thực tế mà dịch vụ đó mang lại cho bạn. Nếu không chủ động kiểm soát lại các gợi ý này, bạn có thể thực hiệ"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_1",
+                  "section_5"
+                ],
+                "containment": 0.0,
+                "lexical_containment": 0.5,
+                "passages": [
+                  "Sự khác biệt nằm ở chỗ, thay vì chỉ cung cấp mẹo vặt, AI Mode cho phép bạn kết nối các công cụ ưa thích để xây dựng lộ trình hành động cụ thể. Theo thông tin từ Google, người dùng có thể kết nối các ứng dụng như Google Wallet, Calendar hay Canvas để quản lý từ tài chính, lịch tập luyện cho đến lên kế hoạch bữa ăn. Điều này biến tìm kiếm từ một hành động đơn lẻ trở thành một phần của quy trình quản lý mục tiêu cá nhân. Thay vì tự mình chắp vá thôn",
+                  "Sự phụ thuộc vào AI trong việc quản lý cuộc sống cá nhân mang lại rủi ro lớn nhất là sự 'tự động hóa thói quen' mà thiếu đi sự kiểm soát có ý thức. Ví dụ, khi bạn yêu cầu AI Mode phân tích chi tiêu qua Google Wallet để cắt giảm ngân sách, những gợi ý hủy gói đăng ký được đưa ra dựa trên thuật toán, không dựa trên giá trị cảm xúc hay lợi ích thực tế mà dịch vụ đó mang lại cho bạn. Nếu không chủ động kiểm soát lại các gợi ý này, bạn có thể thực hiệ"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              }
+            ],
+            "absolute_language_blocks": [],
+            "scope": "Advisory lexical cues only; reviewer must assess context, not penalize terms or impose a formula."
+          },
+          "planned_section_contributions": [
+            {
+              "index": 1,
+              "heading": "Từ ý định đầu năm đến kế hoạch thực thi",
+              "reader_question": "Làm thế nào để AI Mode khác biệt với một công cụ tìm kiếm truyền thống trong việc hỗ trợ mục tiêu cá nhân?",
+              "contribution": "Phân tích cơ chế chuyển đổi từ việc tìm kiếm thông tin sang việc ra lệnh cho AI kết nối các dữ liệu ứng dụng hiện có."
+            },
+            {
+              "index": 2,
+              "heading": "Cơ chế kết nối dữ liệu cá nhân",
+              "reader_question": "Việc cấp quyền truy cập vào các ứng dụng như Calendar hay Wallet thực chất đang thay đổi quy trình làm việc như thế nào?",
+              "contribution": "Giải thích cách AI Mode truy xuất dữ liệu từ các ứng dụng Google để tổng hợp thành các kế hoạch hành động."
+            },
+            {
+              "index": 3,
+              "heading": "Quản lý tài chính và lộ trình tập luyện",
+              "reader_question": "AI Mode xử lý ra sao với các mục tiêu cụ thể như tiết kiệm chi tiêu hay lịch tập luyện?",
+              "contribution": "Đánh giá các tính năng chuyên biệt như kết nối Plaid cho Wallet tại Hoa Kỳ và dùng Canvas để tạo lịch tập."
+            },
+            {
+              "index": 4,
+              "heading": "Phương pháp nghiệm thu kế hoạch của AI",
+              "reader_question": "Làm sao để biết kế hoạch mà AI gợi ý thực sự khả thi?",
+              "contribution": "Đề xuất quy trình kiểm chứng bằng cách đối chiếu các gợi ý của AI với dữ liệu thời gian thực trên lịch và khả năng tài chính cá nhân."
+            },
+            {
+              "index": 5,
+              "heading": "Giới hạn và sự giám sát của người dùng",
+              "reader_question": "Những rủi ro nào khi quá phụ thuộc vào AI trong việc quản lý cuộc sống cá nhân?",
+              "contribution": "Bàn về sự phụ thuộc vào gợi ý tự động và tầm quan trọng của việc duy trì quyền kiểm soát chủ động."
+            }
+          ],
+          "current_scan_overlap": {
+            "documents_compared": 64,
+            "narrative_tokens": 1852,
+            "matched_words": 0,
+            "matched_ratio": 0.0,
+            "matches": [],
+            "blocking_blocks": [],
+            "errors": [],
+            "limitations": "Only documents collected this run; exact same-language overlap, not all paraphrases/translations or unseen websites."
+          },
+          "release_qa_contract": {
+            "criteria": {
+              "technical_accuracy": "Correct capabilities, complete command/flag combinations, supported versions and inputs, prerequisites and negative constraints.",
+              "reader_journey": "A reader can follow the promised scope from preparation to an observable result, with failure handling; distinguish documented examples from actual execution.",
+              "data_and_cost": "Scope claims about keys, privacy, retention, security, networking and costs to the correct mode and provider; no unsupported guarantees.",
+              "scope_and_title": "Title, SEO, user questions and trend claims match evidenced scope; no implied full PCB checks from netlist-only analysis or popularity from novelty.",
+              "editorial_contribution": "Concrete original reasoning, fair alternatives/tradeoffs, useful scenario or decision method, not a translation, rewritten README or stitched sources.",
+              "voice_and_density": "Natural Vietnamese blogger voice, distinct purpose per section; no invented experience, bureaucratic filler, generic praise or repeated ideas."
+            },
+            "block_ids": [
+              "metadata",
+              "intro",
+              "section_1",
+              "section_2",
+              "section_3",
+              "section_4",
+              "section_5",
+              "workflow_1",
+              "conclusion",
+              "limitations"
+            ],
+            "rule": "Every decision must be pass or revise, identify a real block and a specific reason. No quotation copying, no additional word threshold, no score compensation."
+          },
+          "risk_passages": [],
+          "access_conflicts": [],
+          "related_posts": [
+            {
+              "related_id": "e3cb57a3c5e5be61",
+              "url": "https://ahi.id.vn/2026/11/google-ai-mode-bai-viet-van-o-do-cu-nhap-thi-khong.html",
+              "title": "Google AI Mode: Bài viết vẫn ở đó, cú nhấp thì không",
+              "entities": [
+                "ai mode",
+                "google ai mode"
+              ],
+              "blocks": [
+                "metadata",
+                "intro",
+                "section_1",
+                "section_2",
+                "section_3",
+                "section_4",
+                "section_5",
+                "conclusion"
+              ],
+              "headings": [
+                "Từ tìm bài hướng dẫn đến lấy luôn cách làm",
+                "Không cần tụt hạng, bài viết vẫn có thể mất lượt nhấp",
+                "Mình sẽ không giấu đáp án để giữ lượt đọc",
+                "Phần kết"
+              ],
+              "excerpt": "Trước đây, nếu tìm cách sửa lỗi thanh menu bị nháy khi cuộn trên Blogger, bạn thường phải mở một bài hướng dẫn mới biết lỗi nằm ở đâu và sửa thế nào. Giờ đây, Google AI Mode có thể đưa cả nguyên nhân lẫn các bước xử lý ngay lên màn hình tìm kiếm. Nếu làm theo và hết lỗi, bạn đóng Google, quay lại làm việc. Chẳng có lý do gì để mở thêm một trang chỉ để đọc lại cách mình vừa làm xong. Với người tìm kiếm, đó là một thao tác được cắt bớt. Với người viết blog, thao tác ấy chính là lượt ghé trang. Từ tìm bài hướng dẫn đến lấy luôn cách làm Google trước đây cũng hiện vài dòng trích đoạn. Nhưng với một lỗi cụ thể, chừng đó thường chỉ đủ để biết bài nào có vẻ đúng bệnh. Muốn xem đoạn mã, biết chèn vào đâu hoặc hiểu vì sao cách cũ không chạy, bạn vẫn phải mở bài. Google AI Mode thay đổi chỗ đó. Thay vì chỉ cho bạn biết đọc ở đâu, nó có thể trình bày luôn cần làm gì. Với lỗi menu bị nháy, câu trả lời có thể chỉ ra một nguyên nhân để kiểm tra: thanh menu đổi chiều cao ngay khi chạm ngưỡng cuộn, khiến trạng thái thu gọn cứ bật rồi tắt. Nếu hướng sửa đầu tiên chưa hiệu quả, bạn còn có thể hỏi tiếp ngay trên Google. Liên kết nguồn vẫn có thể nằm đó. Chỉ là mở bài đã trở thành một lựa chọn, không còn là bước bắt buộc để có câu trả lời. Không cần tụt hạng, bài viết vẫn có thể mất lượt nhấp Hồi trước, khi một bài ít người vào, câu hỏi đầu tiên của mình là: Bài tụt hạng hay tiêu đề chưa đúng thứ người ta cần? Với AI Mode, có thêm một khả năng đơn giản hơn: người đọc đã giải quyết xong việc trướ",
+              "content_kind": "feed_description"
+            },
+            {
+              "related_id": "b0103e4637b08fd4",
+              "url": "https://ahi.id.vn/2026/12/google-search-profiles-khong-tang-hang-bao-ve.html",
+              "title": "Google Search Profiles không tăng hạng nhưng bảo vệ thực thể",
+              "entities": [
+                "google search"
+              ],
+              "blocks": [
+                "section_1"
+              ],
+              "headings": [
+                "Google đang chuyển từ đếm từ khóa sang định danh thực thể",
+                "Cách Search Profiles đưa nội dung mạng xã hội vào hạ tầng tìm kiếm",
+                "Dữ liệu mạng xã hội trong Search Console đo lường điều gì",
+                "Quản trị tối đa 10 hồ sơ mà không làm loãng thương hiệu",
+                "Những trường hợp việc xác minh không mang lại giá trị",
+                "Việc người làm nội dung nên chuẩn bị ngay lúc này"
+              ],
+              "excerpt": "Khi Google mở rộng tính năng Google Search Profiles ra toàn cầu từ ngày 01/12/2026, không ít blogger vội coi đây là đường tắt mới để đẩy bài viết lên trang nhất. Thực tế, công cụ này không trực tiếp làm tăng thứ hạng tìm kiếm của bất kỳ nội dung nào. Giá trị thật sự của nó nằm ở chỗ khác: buộc người làm nội dung phải xây dựng một bản đồ thực thể thống nhất, thay vì để thuật toán tự chắp vá thông tin rời rạc từ nhiều mạng xã hội. Mình cho rằng Search Profiles không phải công cụ SEO truyền thống mà là lớp định danh bắt buộc để bảo vệ uy tín cá nhân trước các thuật toán phân loại và tổng hợp câu trả lời bằng AI. Nếu bạn đang sở hữu ít nhất một kênh mạng xã hội vượt mốc 10.000 người theo dõi, việc xác minh hồ sơ lúc này giúp ngăn tình trạng bị nhầm lẫn danh tính với những người trùng tên. Ngược lại, nếu bạn mới khởi tạo blog hoặc chưa chạm ngưỡng điều kiện, việc chạy theo tính năng này là chưa cần thiết vì dữ liệu phân tích hiện tại vẫn chưa thể thay thế các công cụ đo lường chuyên sâu. Google đang chuyển từ đếm từ khóa sang định danh thực thể Trong nhiều năm, cách đơn giản nhất để chứng minh chuyên môn với bộ máy tìm kiếm là tối ưu từ khóa trên trang web và tích lũy liên kết trỏ về. Cách tiếp cận đó dần bộc lộ điểm yếu khi nội dung dạng ngắn và các bài đăng mạng xã hội tràn ngập kết quả tìm kiếm, khiến ranh giới giữa nguồn tin xác thực và trang vệ tinh trở nên mờ nhạt. Google giải quyết bài toán này bằng cách chuyển trọng tâm sang thực thể (entity), tức hiểu rõ ai là người đứng ",
+              "content_kind": "feed_description"
+            }
+          ]
+        },
+        "writing_contract": {
+          "minimum_total_words": 1350,
+          "target_total_words": 1800,
+          "minimum_narrative_words": 1350,
+          "target_narrative_words": 1800,
+          "minimum_sections": 4,
+          "target_sections": 6,
+          "target_words_per_section": 324,
+          "workflow_required": false,
+          "require_three_ai_prompts": false,
+          "minimum_ai_prompt_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 135,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 5,
+          "maximum_sections": 7,
+          "depth_profile": "deep",
+          "depth_measurement": {
+            "contract": {
+              "minimum_narrative_words": 1350,
+              "target_narrative_words": 1800,
+              "minimum_sections": 4,
+              "minimum_developed_sections": 4,
+              "minimum_section_words": 135,
+              "minimum_paragraph_words": 35,
+              "minimum_developed_paragraphs": 2,
+              "target_words_per_section": 324,
+              "minimum_ai_prompt_words": 0,
+              "target_ai_prompt_words": null,
+              "prompt_fields": {},
+              "minimum_ai_steps": 0,
+              "workflow_required": false,
+              "minimum_workflow_steps": 1,
+              "minimum_workflow_context_words": 0,
+              "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+              "prompt_format_policy": "adaptive",
+              "preferred_sections": 5,
+              "maximum_sections": 7
+            },
+            "narrative_words": 1852,
+            "introduction_words": 89,
+            "conclusion_words": 96,
+            "sections": [
+              {
+                "index": 1,
+                "heading": "Từ ý định đầu năm đến kế hoạch thực thi",
+                "words": 373,
+                "paragraph_words": [
+                  95,
+                  148,
+                  130
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 2,
+                "heading": "Cơ chế kết nối dữ liệu cá nhân",
+                "words": 227,
+                "paragraph_words": [
+                  103,
+                  124
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 3,
+                "heading": "Quản lý tài chính và lộ trình tập luyện",
+                "words": 335,
+                "paragraph_words": [
+                  172,
+                  163
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 4,
+                "heading": "Phương pháp nghiệm thu kế hoạch của AI",
+                "words": 319,
+                "paragraph_words": [
+                  158,
+                  161
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 5,
+                "heading": "Giới hạn và sự giám sát của người dùng",
+                "words": 413,
+                "paragraph_words": [
+                  123,
+                  191,
+                  99
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              }
+            ],
+            "developed_sections": 5,
+            "required_developed_sections": 4,
+            "thin_section_indices": [],
+            "very_thin_section_indices": [],
+            "workflow_steps": [
+              {
+                "index": 1,
+                "title": "Thiết lập mục tiêu trong AI Mode",
+                "kind": "ai_prompt",
+                "context_words": {
+                  "input": 13,
+                  "expected_output": 20,
+                  "validation": 19,
+                  "handoff": 21
+                },
+                "context_deficit": 0,
+                "prompt": {
+                  "words": 39,
+                  "field_words": {},
+                  "missing_fields": [],
+                  "has_input_variable": null,
+                  "deficit": 0,
+                  "format": "adaptive"
+                }
+              }
+            ],
+            "deficit": 0,
+            "errors": []
+          },
+          "actual_total_words": 1971,
+          "actual_narrative_words": 1852,
+          "missing_total_words": 0,
+          "missing_narrative_words": 0,
+          "section_words": [
+            373,
+            227,
+            335,
+            319,
+            413
+          ],
+          "workflow_steps": [
+            {
+              "index": 1,
+              "kind": "ai_prompt",
+              "words": 39,
+              "context_words": 73,
+              "validation_words": 19
+            }
+          ]
+        },
+        "editorial_version": "3.2.4",
+        "score_floors": {
+          "accuracy": 18,
+          "sources": 12,
+          "depth": 12,
+          "utility": 12,
+          "originality": 8,
+          "seo": 8,
+          "vietnamese": 8,
+          "formatting": 4
+        },
+        "gate_passed": true,
+        "prompt_trials": [
+          {
+            "index": 1,
+            "step_hash": "6fb4357928dea9ebc0a1511a740a72547068626e1dd96e2c254dd3871fc2b229",
+            "plan": {
+              "mode": "external",
+              "sample_input": "Mục tiêu năm 2027: Tập luyện 3 buổi/tuần, tiết kiệm 2 triệu/tháng. Lịch Google Calendar: Có các cuộc họp cố định 9h-17h từ Thứ 2 đến Thứ 6.",
+              "criteria": [
+                "Lịch tập luyện được tạo phải nằm ngoài khung giờ 9h-17h các ngày trong tuần.",
+                "Kế hoạch ăn uống phải bao gồm các mặt hàng có giá thành cụ thể theo mục tiêu tiết kiệm.",
+                "Các gợi ý phải thể hiện sự kết nối logic với dữ liệu đầu vào (lịch làm việc và mục tiêu tài chính)."
+              ],
+              "required_capability": "Integration with Google Calendar API and web-based financial estimation tools.",
+              "manual_checks": [
+                "Xác nhận liệu AI có thể truy cập trực tiếp dữ liệu Google Calendar của người dùng hay chỉ đưa ra gợi ý giả định.",
+                "Kiểm tra xem kế hoạch ăn uống có vượt quá ngân sách tiết kiệm đã nêu hay không.",
+                "Đánh giá tính khả thi của các khung giờ tập trong lịch trình được tạo so với các sự kiện thực tế trên Calendar."
+              ]
+            },
+            "criteria": [
+              "Lịch tập luyện được tạo phải nằm ngoài khung giờ 9h-17h các ngày trong tuần.",
+              "Kế hoạch ăn uống phải bao gồm các mặt hàng có giá thành cụ thể theo mục tiêu tiết kiệm.",
+              "Các gợi ý phải thể hiện sự kết nối logic với dữ liệu đầu vào (lịch làm việc và mục tiêu tài chính)."
+            ],
+            "status": "external_not_tested",
+            "failures": [],
+            "test_scope": "Manual verification required: no external tool or media was executed."
+          }
+        ],
+        "integrity_audit": {
+          "fact_checks": [
+            {
+              "claim_id": "intro:1",
+              "verdict": "supported",
+              "rationale": "Nguồn chính thức từ Google xác nhận AI Mode cho phép kết nối các công cụ Google để xây dựng lộ trình cá nhân hóa."
+            },
+            {
+              "claim_id": "section_1:1",
+              "verdict": "supported",
+              "rationale": "Thông tin phù hợp với bằng chứng nguồn về việc kết nối ứng dụng Google qua AI Mode để lập kế hoạch."
+            },
+            {
+              "claim_id": "section_2:1",
+              "verdict": "supported",
+              "rationale": "Bằng chứng nêu rõ việc kết nối Google Wallet qua Plaid trong AI Mode áp dụng cho thị trường Hoa Kỳ."
+            },
+            {
+              "claim_id": "section_2:2",
+              "verdict": "supported",
+              "rationale": "Nguồn trực tiếp đề cập tới việc dùng Canvas trong AI Mode tạo lịch tập và kết nối Google Calendar."
+            },
+            {
+              "claim_id": "section_3:1",
+              "verdict": "supported",
+              "rationale": "Nguồn xác minh việc kết nối Google Wallet (hỗ trợ Plaid) dành cho người dùng Hoa Kỳ để quản lý tài chính."
+            },
+            {
+              "claim_id": "section_3:2",
+              "verdict": "supported",
+              "rationale": "Xác nhận đúng với nguồn thông tin về Canvas và Google Calendar."
+            },
+            {
+              "claim_id": "section_4:1",
+              "verdict": "supported",
+              "rationale": "Nguồn xác nhận AI Mode hỗ trợ lập kế hoạch thông qua kết nối các ứng dụng hàng ngày."
+            },
+            {
+              "claim_id": "section_5:1",
+              "verdict": "supported",
+              "rationale": "Trích dẫn đúng các tính năng cập nhật được đề cập ở phần kết của bài đăng chính thức từ Google."
+            },
+            {
+              "claim_id": "conclusion:1",
+              "verdict": "supported",
+              "rationale": "Nguồn hỗ trợ thông tin về việc kết nối Canvas và Google Calendar để tạo lịch tập."
+            }
+          ],
+          "block_checks": [
+            {
+              "block_id": "metadata",
+              "verdict": "pass",
+              "source_use": "technical_reference",
+              "rationale": "Thông tin tiêu đề và mô tả phù hợp với nội dung bài viết và brief."
+            },
+            {
+              "block_id": "intro",
+              "verdict": "pass",
+              "source_use": "original_synthesis",
+              "rationale": "Đặt vấn đề tự nhiên, dẫn nhập vào luận đề trung tâm điều phối dữ liệu."
+            },
+            {
+              "block_id": "section_1",
+              "verdict": "pass",
+              "source_use": "original_synthesis",
+              "rationale": "Phân tích sự khác biệt giữa tìm kiếm truyền thống và AI Mode có căn cứ rõ ràng."
+            },
+            {
+              "block_id": "section_2",
+              "verdict": "pass",
+              "source_use": "technical_reference",
+              "rationale": "Trình bày cơ chế kết nối dữ liệu chính xác theo thông tin nguồn."
+            },
+            {
+              "block_id": "section_3",
+              "verdict": "pass",
+              "source_use": "technical_reference",
+              "rationale": "Mô tả chi tiết ứng dụng tài chính và sức khỏe kèm giới hạn địa lý chính xác."
+            },
+            {
+              "block_id": "section_4",
+              "verdict": "pass",
+              "source_use": "original_synthesis",
+              "rationale": "Đề xuất quy trình nghiệm thu kế hoạch có giá trị thực tiễn cao."
+            },
+            {
+              "block_id": "section_5",
+              "verdict": "pass",
+              "source_use": "original_synthesis",
+              "rationale": "Đưa ra phản biện hợp lý về rủi ro phụ thuộc vào gợi ý tự động."
+            },
+            {
+              "block_id": "workflow_1",
+              "verdict": "pass",
+              "source_use": "technical_reference",
+              "rationale": "Cung cấp prompt và bước kiểm tra kết quả logic, dễ áp dụng."
+            },
+            {
+              "block_id": "conclusion",
+              "verdict": "pass",
+              "source_use": "original_synthesis",
+              "rationale": "Tóm kết nhận định có điều kiện mà không lặp lại nguyên văn các phần trước."
+            },
+            {
+              "block_id": "limitations",
+              "verdict": "pass",
+              "source_use": "technical_reference",
+              "rationale": "Tóm tắt chính xác các giới hạn kỹ thuật và phạm vi nguồn tin."
+            }
+          ],
+          "thesis": {
+            "block_id": "section_1",
+            "excerpt": "AI Mode đang được định hình để trở thành một trung tâm điều phối, nơi các ý định đầu năm của bạn được kết nối trực tiếp với các công cụ thực thi.",
+            "rationale": "Khẳng định rõ vai trò trung tâm điều phối của AI Mode thay vì công cụ tìm kiếm thông tin đơn thuần."
+          },
+          "counterargument": {
+            "block_id": "section_5",
+            "excerpt": "Nếu chỉ dựa hoàn toàn vào các gợi ý tự động, bạn có thể vô tình đánh mất sự giám sát chủ động đối với những quyết định vốn cần sự ưu tiên riêng biệt của bản thân.",
+            "rationale": "Nêu rõ phản biện về rủi ro khi phó mặc quyền quyết định cá nhân cho hệ thống tự động."
+          },
+          "conditional_judgment": {
+            "block_id": "conclusion",
+            "excerpt": "đây là một bảng điều khiển trung tâm để nhìn thấy bức tranh toàn cảnh về tài chính và thời gian, từ đó đưa ra quyết",
+            "rationale": "Đoạn văn đưa ra khuyến nghị cụ thể về cách độc giả nên sử dụng công cụ dựa trên dữ liệu thực tế thay vì phụ thuộc hoàn toàn vào đề xuất chung chung của AI."
+          },
+          "original_contribution": {
+            "block_id": "section_4",
+            "excerpt": "Để nghiệm thu một kế hoạch do AI đề xuất, mình đề xuất quy trình kiểm chứng gồm ba bước.",
+            "rationale": "Đóng góp quy trình kiểm chứng 3 bước hữu ích giúp độc giả nghiệm thu đầu ra của AI trước khi áp dụng."
+          },
+          "issues": [],
+          "depth_checks": [
+            {
+              "block_id": "intro",
+              "verdict": "pass",
+              "excerpt": "@block:intro:1371bf8eec445df5f9c7fbe9e3a5b3535b8c2c70531b5cd6ef83afa89112202f",
+              "rationale": "Phần mở đầu đặt vấn đề rõ ràng và dẫn nhập luận đề hợp lý.",
+              "missing": []
+            },
+            {
+              "block_id": "section_1",
+              "verdict": "pass",
+              "excerpt": "@block:section_1:3568ab281fedd62ddf6fbd55c67f895a4caf14c7efb3e34d2f1d3eb5c4648874",
+              "rationale": "Phân tích chi tiết sự chuyển dịch từ tìm kiếm sang trung tâm điều phối.",
+              "missing": []
+            },
+            {
+              "block_id": "section_2",
+              "verdict": "pass",
+              "excerpt": "@block:section_2:13ee92b1c79b3d4257def0f6a29bd5086432d55c6769c599325c1aac6e20f57c",
+              "rationale": "Mô tả cơ chế kết nối dữ liệu cá nhân với các điều kiện cụ thể.",
+              "missing": []
+            },
+            {
+              "block_id": "section_3",
+              "verdict": "pass",
+              "excerpt": "@block:section_3:e2f96229ea961d1b247fc4be75e0649d9585b7eca9438fe7d947eed7c10ada0a",
+              "rationale": "Đưa ra ứng dụng cụ thể trong quản lý tài chính và tập luyện.",
+              "missing": []
+            },
+            {
+              "block_id": "section_4",
+              "verdict": "pass",
+              "excerpt": "@block:section_4:395f70200b184c29ae9fab7430750f4091cc52a75dcb5a1addff1c78b5e28cda",
+              "rationale": "Đề xuất quy trình ba bước nghiệm thu kế hoạch AI tạo ra.",
+              "missing": []
+            },
+            {
+              "block_id": "section_5",
+              "verdict": "pass",
+              "excerpt": "@block:section_5:2169b1fbad84a73c9274b1ad1a8ec7727840e421ed4dd926ebfbfdf125d76f1f",
+              "rationale": "Phân tích phản biện về giới hạn và sự cần thiết của việc giám sát.",
+              "missing": []
+            },
+            {
+              "block_id": "workflow_1",
+              "verdict": "pass",
+              "excerpt": "@block:workflow_1:927b6391fbd70a5cfb6215bd09e784c7e1b15f65d3ef985b718ab02783296d0d",
+              "rationale": "Cung cấp cấu trúc prompt và bước kiểm tra kết quả hữu ích.",
+              "missing": []
+            },
+            {
+              "block_id": "conclusion",
+              "verdict": "pass",
+              "excerpt": "@block:conclusion:9b8ab685c59b02990b79c4b3ec5d3a786b9771648299580ba1179ab1ae15d82e",
+              "rationale": "Đưa ra nhận định có điều kiện và khuyến nghị hành động phù hợp.",
+              "missing": []
+            }
+          ],
+          "answer_checks": [
+            {
+              "question_index": 0,
+              "block_id": "section_1",
+              "verdict": "answered",
+              "excerpt": "@block:section_1:3568ab281fedd62ddf6fbd55c67f895a4caf14c7efb3e34d2f1d3eb5c4648874",
+              "rationale": "Giải thích rõ sự khác biệt giữa tra cứu tĩnh và trung tâm điều phối."
+            },
+            {
+              "question_index": 1,
+              "block_id": "section_5",
+              "verdict": "answered",
+              "excerpt": "@block:section_5:2169b1fbad84a73c9274b1ad1a8ec7727840e421ed4dd926ebfbfdf125d76f1f",
+              "rationale": "Phân tích rủi ro quyền riêng tư và nhấn mạnh vai trò kiểm soát của người dùng."
+            }
+          ],
+          "article_digest": "0079796f7cf514b36e91b7d72074c2278a48abac367549fa2ce5e9df7aa4d1fb",
+          "errors": [],
+          "passed": true,
+          "audit_incomplete": false,
+          "claim_count": 9,
+          "block_count": 10,
+          "scope": "Model-assisted semantic review of supplied evidence, not independent human fact checking.",
+          "review_reference_policy": "Adaptive depth/answer judgments may reference a complete reviewed block bound to its exact digest; factual source quotations and argument anchors remain exact.",
+          "coverage": {
+            "required_ids": {
+              "fact_checks": [
+                "intro:1",
+                "section_1:1",
+                "section_2:1",
+                "section_2:2",
+                "section_3:1",
+                "section_3:2",
+                "section_4:1",
+                "section_5:1",
+                "conclusion:1"
+              ],
+              "block_checks": [
+                "metadata",
+                "intro",
+                "section_1",
+                "section_2",
+                "section_3",
+                "section_4",
+                "section_5",
+                "workflow_1",
+                "conclusion",
+                "limitations"
+              ],
+              "depth_checks": [
+                "intro",
+                "section_1",
+                "section_2",
+                "section_3",
+                "section_4",
+                "section_5",
+                "workflow_1",
+                "conclusion"
+              ],
+              "answer_checks": [
+                0,
+                1
+              ],
+              "argument_checks": [
+                "thesis",
+                "counterargument",
+                "conditional_judgment",
+                "original_contribution"
+              ]
+            },
+            "remaining_ids": {
+              "fact_checks": [],
+              "block_checks": [],
+              "depth_checks": [],
+              "answer_checks": [],
+              "argument_checks": []
+            },
+            "remaining_count": 0
+          }
+        },
+        "audit_incomplete": false
+      }
+    ],
+    "score_change": null,
+    "resumed_revision": false,
+    "required_threshold": 90,
+    "research_dossier": {
+      "source_count": 1,
+      "independent_publishers": [
+        "google"
+      ],
+      "official_count": 1,
+      "observed_signals": []
+    },
+    "editorial_plan": {
+      "thesis": "AI Mode trong Google Search không chỉ là công cụ tìm kiếm thông tin, mà đóng vai trò là 'trung tâm điều phối' kết nối các ứng dụng Google (Wallet, Calendar, Canvas) để chuyển hóa ý định năm mới thành kế hoạch hành động cụ thể.",
+      "reader_decision": "Độc giả cần quyết định xem việc cấp quyền kết nối dữ liệu cá nhân từ các dịch vụ của Google vào AI Mode có mang lại đủ giá trị tự động hóa so với việc quản lý thủ công hay không.",
+      "counterargument": "AI Mode có thể tạo ra sự phụ thuộc vào các gợi ý tự động, dẫn đến rủi ro người dùng mất sự giám sát chủ động đối với các quyết định tài chính hoặc lịch trình vốn cần sự ưu tiên cá nhân hóa sâu sắc.",
+      "tradeoff": "Sự tiện lợi khi tích hợp dữ liệu tập trung (như xem chi tiêu từ Google Wallet hay lịch tập từ Calendar) đi kèm với việc phải chia sẻ quyền truy cập thông tin cá nhân sâu hơn cho AI Mode.",
+      "original_contribution": "Đề xuất quy trình nghiệm thu kế hoạch: (1) Yêu cầu AI tạo lộ trình, (2) Đối chiếu các cột mốc AI gợi ý với khả năng thực tế của bản thân trên lịch, (3) Kiểm soát danh sách chi tiêu được AI đề xuất hủy trước khi thực hiện thay đổi trong Wallet.",
+      "verification_method": "Kiểm tra bằng cách kết nối Google Calendar và yêu cầu AI Mode tạo lịch tập luyện, sau đó xác nhận xem các khung giờ đề xuất có bị trùng lặp với các sự kiện đã có sẵn trên lịch hay không.",
+      "finding_assessments": [
+        {
+          "finding_index": 0,
+          "verdict": "supported",
+          "safe_statement": "Google Search tích hợp AI Mode cho phép kết nối các ứng dụng Google để hỗ trợ người dùng xây dựng lộ trình hành động.",
+          "boundary": "",
+          "rationale": "Nguồn xác nhận AI Mode có khả năng kết nối các công cụ Google để lập kế hoạch tập luyện, ngân sách và quản lý tài chính."
+        },
+        {
+          "finding_index": 1,
+          "verdict": "qualified",
+          "safe_statement": "Việc kết nối Google Wallet vào AI Mode để quản lý tài chính hỗ trợ thêm dịch vụ Plaid, nhưng chỉ khả dụng tại thị trường Hoa Kỳ.",
+          "boundary": "Giới hạn tại thị trường Hoa Kỳ (U.S.).",
+          "rationale": "Nguồn nêu rõ tính năng này dành cho người dùng tại Hoa Kỳ (In the U.S.)."
+        },
+        {
+          "finding_index": 2,
+          "verdict": "supported",
+          "safe_statement": "AI Mode cho phép tạo lịch tập luyện qua Canvas và kết nối với Google Calendar để quản lý thời gian.",
+          "boundary": "",
+          "rationale": "Nguồn chỉ rõ việc dùng Canvas trong AI Mode để tạo lịch tập và kết nối Google Calendar để lên lịch các hoạt động."
+        }
+      ],
+      "excluded_claims": [
+        "Không khẳng định AI Mode sẽ giúp người dùng chắc chắn giữ được cam kết năm mới 100%.",
+        "Không khẳng định tính năng này sẽ hoạt động ổn định trên mọi loại dữ liệu của ứng dụng bên thứ ba ngoài các dịch vụ được Google liệt kê.",
+        "Không suy diễn khả năng tự động thay đổi thói quen mà không cần sự theo dõi chủ động từ người dùng."
+      ],
+      "scope_revisions": [
+        {
+          "field": "practical_scenario",
+          "text": "Người dùng muốn tiết kiệm chi tiêu bằng cách yêu cầu AI Mode phân tích các khoản chi định kỳ qua Google Wallet (tại thị trường Hoa Kỳ) và tự kiểm tra danh sách gợi ý trước khi quyết định hủy gói đăng ký."
+        }
+      ]
+    }
+  },
+  "errors": [],
+  "warnings": [
+    "Meta description outside editorial target 140–155 characters",
+    "Some prompts require external tools/media; only documented/manual verification, no execution claim"
+  ],
+  "word_count": 1971,
+  "human_reviewed": false,
+  "editorial_version": "3.2.4",
+  "reader_brief": {
+    "audience": "Người dùng cá nhân đang tìm cách cụ thể hóa các mục tiêu đầu năm bằng công cụ của Google.",
+    "reader_outcome": "Độc giả hiểu cách sử dụng AI Mode như một trợ lý kết nối công cụ, thay vì chỉ dùng Google để tìm kiếm mẹo vặt thông thường.",
+    "must_answer": [
+      "AI Mode thực sự làm được gì khác so với tìm kiếm truyền thống?",
+      "Làm sao để đảm bảo dữ liệu cá nhân khi kết nối tài khoản vào AI Mode?"
+    ],
+    "practical_scenario": "Người dùng muốn tiết kiệm chi tiêu bằng cách yêu cầu AI Mode phân tích các khoản chi định kỳ qua Google Wallet (tại thị trường Hoa Kỳ) và tự kiểm tra danh sách gợi ý trước khi quyết định hủy gói đăng ký.",
+    "verification_plan": "Độc giả kiểm tra bằng cách thử kết nối một ứng dụng (ví dụ Google Calendar) và kiểm tra xem AI Mode có truy xuất được dữ liệu lịch trình của mình để lên kế hoạch tập luyện hay không. Tiêu chí thành công: AI có thể đưa ra lịch tập không trùng với các sự kiện đã có trên Calendar."
+  }
+}
