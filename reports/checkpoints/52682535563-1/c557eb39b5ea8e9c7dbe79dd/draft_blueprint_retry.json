@@ -1,0 +1,162 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_blueprint_retry",
+  "topic": {
+    "product": "giulioea/diodebug-core",
+    "event": "GitHub - giulioea/DiodeBug-core",
+    "feature": "GitHub - giulioea/DiodeBug-core",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "GitHub - giulioea/DiodeBug-core",
+    "category": "general",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "GitHub - giulioea/DiodeBug-core",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Recent free and open AI tools discussions"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "e003062755b3c836"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.1",
+  "sources": [
+    {
+      "id": "e003062755b3c836",
+      "url": "https://github.com/giulioea/DiodeBug-core",
+      "title": "GitHub - giulioea/DiodeBug-core",
+      "source": "Recent free and open AI tools discussions",
+      "source_id": "v30_hn_free",
+      "category": "general",
+      "official": false,
+      "reliability": 75,
+      "published": "2026-12-28T10:36:51+00:00",
+      "updated": null,
+      "accessed": "2026-12-30T04:56:40.691831+00:00",
+      "author": "",
+      "signal": 2,
+      "publisher": "github:giulioea",
+      "signal_type": "hacker_news_points",
+      "evergreen": false,
+      "signal_url": "https://news.ycombinator.com/item?id=51085231",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [
+    "Plan must have the required number of distinct sections (up to two extra)"
+  ],
+  "data": {
+    "title": "Kiểm tra lỗi thiết kế PCB với DiodeBug-core: Tự động hóa từ Netlist",
+    "seo_title": "Kiểm tra lỗi thiết kế PCB với DiodeBug-core và AI",
+    "description": "DiodeBug-core giúp kỹ sư phát hiện sớm sai sót kết nối PCB bằng cách sử dụng AI phân tích netlist. Tìm hiểu cách thiết lập quy trình kiểm tra an toàn và hiệu quả.",
+    "slug": "kiem-tra-loi-thiet-ke-pcb-voi-diodebug-core",
+    "category": "Công nghệ",
+    "tags": [
+      "PCB",
+      "Netlist",
+      "DiodeBug",
+      "AI",
+      "Thiết kế phần cứng"
+    ],
+    "summary": "DiodeBug-core là công cụ hỗ trợ chuyển đổi file netlist sang định dạng có cấu trúc để các mô hình ngôn ngữ lớn (LLM) thực hiện kiểm tra thiết kế, từ đó giúp kỹ sư phát hiện sớm sai sót kết nối và linh kiện trước khi sản xuất PCB.",
+    "introduction": "Trong quy trình thiết kế phần cứng, một lỗi nhỏ trong kết nối chân linh kiện cũng có thể dẫn đến việc phải làm lại toàn bộ bảng mạch thử nghiệm (prototype spin), gây tốn kém thời gian và chi phí. DiodeBug-core xuất hiện như một giải pháp tận dụng khả năng của mô hình ngôn ngữ lớn (LLM) để rà soát netlist dựa trên các tài liệu datasheet, với mục tiêu giúp kỹ sư phát hiện các sai sót tiềm ẩn trước khi đưa thiết kế vào sản xuất.",
+    "introduction_claims": [
+      {
+        "claim": "DiodeBug-core cung cấp chế độ kiểm tra netlist hoàn toàn ngoại tuyến mà không cần gọi mô hình AI.",
+        "source_id": "e003062755b3c836",
+        "excerpt": "diodebug inspect : none (fully offline)"
+      },
+      {
+        "claim": "Công cụ này giúp kỹ sư phát hiện sớm sai sót kết nối để tránh phải làm lại bảng mạch.",
+        "source_id": "e003062755b3c836",
+        "excerpt": "Catch circuit design mistakes before you order boards. Finding one wrong pin connection or an incompatible component variant early can save a prototype spin and avoid rework in production."
+      }
+    ],
+    "section_plans": [
+      {
+        "heading": "Tại sao kiểm tra netlist bằng AI lại cần thiết cho sản xuất PCB",
+        "reader_question": "Liệu công cụ này có thể thay thế các quy trình kiểm tra lỗi thiết kế (DRC/ERC) hiện có không?",
+        "contribution": "Phân tích vai trò của việc tự động hóa soát xét netlist so với kiểm tra thủ công, nhấn mạnh việc phát hiện các lỗi logic mà quy trình DRC truyền thống có thể bỏ lỡ."
+      },
+      {
+        "heading": "Cơ chế làm việc: Từ file netlist đến báo cáo kiểm tra bằng Markdown",
+        "reader_question": "Công cụ này xử lý dữ liệu của tôi như thế nào để đưa ra kết luận?",
+        "contribution": "Giải thích quy trình từ việc chuẩn hóa netlist đến khi gửi dữ liệu đã được gán ngữ cảnh vào LLM để tạo báo cáo kiểm tra."
+      },
+      {
+        "heading": "Hướng dẫn cài đặt và cấu hình backend",
+        "reader_question": "Làm sao để thiết lập DiodeBug-core một cách an toàn và tối ưu?",
+        "contribution": "Hướng dẫn các bước cài đặt môi trường với Python 3.11 và cách cấu hình các backend như Gemini hoặc các CLI của bên thứ ba."
+      },
+      {
+        "heading": "Tiêu chí nghiệm thu và quy trình đối soát",
+        "reader_question": "Làm sao để biết kết quả phân tích của AI là chính xác?",
+        "contribution": "Đề xuất quy trình 3 bước nghiệm thu kết quả: kiểm tra cú pháp, đối soát pinout, và xác thực cảnh báo trên phần mềm CAD để tránh dương tính giả."
+      }
+    ],
+    "conclusion": "DiodeBug-core cung cấp một cách tiếp cận mới trong việc rà soát thiết kế PCB bằng cách tận dụng sức mạnh phân tích của LLM. Dù công cụ giúp rút ngắn đáng kể thời gian kiểm tra, người dùng cần duy trì sự chủ động trong việc xác minh lại các phát hiện từ AI bằng dữ liệu datasheet thực tế. Thay vì coi đây là giải pháp thay thế hoàn toàn cho kiểm tra thủ công, hãy xem nó như một trợ lý giúp kỹ sư thu hẹp phạm vi tìm kiếm các sai sót tiềm ẩn trong các thiết kế phức tạp.",
+    "conclusion_claims": [
+      {
+        "claim": "Người dùng cần xác minh các phát hiện từ AI bằng cách đối chiếu với tài liệu gốc.",
+        "source_id": "e003062755b3c836",
+        "excerpt": "DiodeBug checks reported component references and any quoted citations against the supplied material."
+      },
+      {
+        "claim": "Công cụ hỗ trợ nhiều backend bao gồm dịch vụ Gemini, OpenRouter và các CLI bên thứ ba.",
+        "source_id": "e003062755b3c836",
+        "excerpt": "--backend gemini : GEMINI_API_KEY (plus optional BRAVE_SEARCH_API_KEY for automatic datasheet discovery). --backend openrouter : OPENROUTER_API_KEY"
+      }
+    ],
+    "limitations": [
+      "Công cụ không đảm bảo phát hiện 100% lỗi thiết kế.",
+      "Khả năng tương thích bị giới hạn trong các định dạng netlist như EDIF hoặc KiCad.",
+      "Dựa vào tính ổn định của các dịch vụ API bên thứ ba.",
+      "AI có thể tạo ra các kết luận sai lệch hoặc hiểu sai dữ liệu datasheet phức tạp."
+    ],
+    "editorial_notes": [
+      "Bài viết tập trung vào quy trình làm việc với netlist, không đi sâu vào đánh giá hiệu năng cụ thể của các mô hình AI vì phụ thuộc vào từng vendor.",
+      "Lệnh và cấu hình được trích dẫn trực tiếp từ tài liệu kỹ thuật của dự án.",
+      "Khuyến khích kỹ sư luôn đối soát lại báo cáo của AI với sơ đồ nguyên lý trên phần mềm CAD."
+    ],
+    "workflow_steps": [
+      {
+        "kind": "command",
+        "title": "Kiểm tra cú pháp netlist",
+        "input": "File netlist đã xuất từ phần mềm CAD (VD: KiCad .net)",
+        "prompt": "diodebug inspect path/to/your/netlist.json",
+        "expected_output": "Thông báo xác nhận file netlist hợp lệ hoặc chi tiết lỗi cú pháp.",
+        "validation": "Chạy lệnh mà không cần kết nối mạng để đảm bảo file netlist không bị lỗi định dạng trước khi gửi đi kiểm tra.",
+        "handoff": "Chuyển sang bước review nếu file vượt qua bước inspect."
+      },
+      {
+        "kind": "ai_prompt",
+        "title": "Thực hiện soát xét mạch",
+        "input": "File netlist và các datasheet liên quan (định dạng PDF)",
+        "prompt": "diodebug review path/to/netlist.json --backend gemini --model gemini-3.5-flash-lite --datasheet path/to/datasheet.pdf",
+        "expected_output": "Báo cáo dưới dạng file Markdown liệt kê các lỗi kết nối tiềm ẩn hoặc sai lệch linh kiện.",
+        "validation": "Đối chiếu các cảnh báo từ báo cáo Markdown với sơ đồ nguyên lý thực tế để loại trừ kết quả sai sót từ AI.",
+        "handoff": "Kết thúc quy trình bằng việc chỉnh sửa các lỗi đã xác nhận trên phần mềm CAD."
+      }
+    ]
+  }
+}

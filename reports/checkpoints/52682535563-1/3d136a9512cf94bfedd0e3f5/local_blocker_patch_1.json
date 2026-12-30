@@ -1,0 +1,149 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "local_blocker_patch_1",
+  "topic": {
+    "product": "Google AI",
+    "event": "60 of our biggest announcements in 2026",
+    "feature": "60 of our biggest announcements in 2026",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "60 of our biggest announcements in 2026",
+    "category": "platforms",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "60 of our biggest announcements in 2026",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Google AI"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "712005d42abef8ef",
+      "ec8249bd955e7b0f"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.1",
+  "sources": [
+    {
+      "id": "712005d42abef8ef",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+      "title": "60 of our biggest announcements in 2026",
+      "source": "Google AI",
+      "source_id": "google",
+      "category": "platforms",
+      "official": true,
+      "reliability": 95,
+      "published": "2026-12-29T00:00:00+00:00",
+      "updated": "2026-12-29T18:31:08.367280+00:00",
+      "accessed": "2026-12-30T04:55:20.494659+00:00",
+      "author": "News from Google Team",
+      "signal": 0,
+      "publisher": "google",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    },
+    {
+      "id": "ec8249bd955e7b0f",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+      "title": "The latest AI news we announced in December 2026",
+      "source": "Google AI",
+      "source_id": "google",
+      "category": "platforms",
+      "official": true,
+      "reliability": 95,
+      "published": "2026-12-29T00:00:00+00:00",
+      "updated": "2026-12-29T18:11:11.197632+00:00",
+      "accessed": "2026-12-30T04:55:41.377354+00:00",
+      "author": "News from Google Team",
+      "signal": 0,
+      "publisher": "google",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "metadata": [
+      {
+        "field": "summary",
+        "value": "Bài viết phân tích các cập nhật quan trọng của Google AI năm 2026, tập trung vào hai mô hình chuyên biệt Gemini Helium và Gemini Titanium nhằm giúp nhà phát triển đưa ra các lựa chọn kỹ thuật tối ưu hóa chi phí và bảo mật."
+      }
+    ],
+    "lists": [
+      {
+        "field": "editorial_notes",
+        "values": [
+          "Độc giả cần lưu ý rằng hiệu năng được nêu trong bài viết dựa trên các thử nghiệm nội bộ của Google. Chưa có báo cáo kiểm chứng độc lập từ bên thứ ba cho các chỉ số này.",
+          "Thông tin về các mô hình mới mang tính chất tham khảo dựa trên tài liệu chính thức từ Google AI."
+        ]
+      }
+    ],
+    "prose": [],
+    "sections": [],
+    "steps": [
+      {
+        "index": 1,
+        "step": {
+          "kind": "action",
+          "title": "Thiết lập baseline chi phí API",
+          "input": "Dữ liệu nhật ký gọi API trong Google AI Studio.",
+          "prompt": "Trích xuất tổng số token đầu ra và chi phí API tương ứng cho các tác vụ lập trình trong 30 ngày qua.",
+          "expected_output": "Bảng tổng hợp chi phí và volume token cho mỗi luồng công việc.",
+          "validation": "Đối chiếu dữ liệu với báo cáo thanh toán từ Google Cloud.",
+          "handoff": "Sử dụng dữ liệu baseline để so sánh với hiệu quả của Gemini Helium."
+        }
+      },
+      {
+        "index": 2,
+        "step": {
+          "kind": "ai_prompt",
+          "title": "Kiểm thử hiệu quả token của Gemini Helium",
+          "input": "Cấu trúc prompt hiện tại đang sử dụng cho tác vụ lập trình.",
+          "prompt": "Chạy thử nghiệm prompt trên Gemini Helium và đo lường sự thay đổi của tổng lượng token đầu ra so với mô hình tiền nhiệm.",
+          "expected_output": "Kết quả so sánh lượng token tiêu thụ và chất lượng phản hồi giữa hai mô hình.",
+          "validation": "Xác nhận mức giảm token đầu ra (mục tiêu >40%) thông qua bảng điều khiển AI Studio.",
+          "handoff": "Quyết định chuyển đổi luồng công việc sang Helium nếu hiệu quả chi phí được xác nhận."
+        }
+      },
+      {
+        "index": 3,
+        "step": {
+          "kind": "action",
+          "title": "Nghiệm thu bảo mật với Gemini Titanium",
+          "input": "Tập dữ liệu kiểm thử lỗ hổng bảo mật tiêu chuẩn.",
+          "prompt": "Chạy quét mã nguồn bằng Titanium và so sánh kết quả phát hiện lỗ hổng với báo cáo từ công cụ rà soát hiện tại.",
+          "expected_output": "Báo cáo so sánh các lỗ hổng đã xác minh (verified vulnerabilities) giữa hai công cụ.",
+          "validation": "Xác minh độ chính xác của các cảnh báo bảo mật được tìm thấy.",
+          "handoff": "Đưa Titanium vào quy trình rà soát bảo mật nếu mô hình chứng minh khả năng phát hiện lỗi vượt trội."
+        }
+      }
+    ],
+    "additional_sections": [],
+    "additional_steps": []
+  }
+}

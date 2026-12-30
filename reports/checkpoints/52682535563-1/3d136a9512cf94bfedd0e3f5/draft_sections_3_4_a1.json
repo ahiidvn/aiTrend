@@ -1,0 +1,126 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_sections_3_4_a1",
+  "topic": {
+    "product": "Google AI",
+    "event": "60 of our biggest announcements in 2026",
+    "feature": "60 of our biggest announcements in 2026",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "60 of our biggest announcements in 2026",
+    "category": "platforms",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "60 of our biggest announcements in 2026",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Google AI"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "712005d42abef8ef",
+      "ec8249bd955e7b0f"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.1",
+  "sources": [
+    {
+      "id": "712005d42abef8ef",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+      "title": "60 of our biggest announcements in 2026",
+      "source": "Google AI",
+      "source_id": "google",
+      "category": "platforms",
+      "official": true,
+      "reliability": 95,
+      "published": "2026-12-29T00:00:00+00:00",
+      "updated": "2026-12-29T18:31:08.367280+00:00",
+      "accessed": "2026-12-30T04:55:20.494659+00:00",
+      "author": "News from Google Team",
+      "signal": 0,
+      "publisher": "google",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    },
+    {
+      "id": "ec8249bd955e7b0f",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+      "title": "The latest AI news we announced in December 2026",
+      "source": "Google AI",
+      "source_id": "google",
+      "category": "platforms",
+      "official": true,
+      "reliability": 95,
+      "published": "2026-12-29T00:00:00+00:00",
+      "updated": "2026-12-29T18:11:11.197632+00:00",
+      "accessed": "2026-12-30T04:55:41.377354+00:00",
+      "author": "News from Google Team",
+      "signal": 0,
+      "publisher": "google",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "sections": [
+      {
+        "index": 3,
+        "markdown": "Khi chuyển dịch sang các mô hình chuyên biệt, Gemini Titanium đại diện cho một cách tiếp cận khác biệt hoàn toàn so với các công cụ quét lỗ hổng bảo mật truyền thống. Thay vì chỉ dựa vào cơ sở dữ liệu chữ ký (signature-based) hoặc các quy tắc quét tĩnh cố định, Titanium được thiết kế như một mô hình biên bảo mật (frontier cybersecurity model) có khả năng chủ động tìm kiếm các điểm yếu phức tạp thông qua suy luận ngữ cảnh. Thực tế, trong các phép thử nội bộ, mô hình này đã chứng minh khả năng vượt trội bằng việc phát hiện lượng lỗ hổng được xác minh cao gấp 5 lần so với các mô hình đối thủ trong cùng phân khúc. Điều này đặc biệt có ý nghĩa với các nhóm bảo mật thường xuyên phải đối mặt với các cuộc tấn công hỗ trợ bởi AI, nơi mà các lỗ hổng không còn nằm ở những cấu hình sai cơ bản mà ẩn sâu trong logic của mã nguồn.\n\nSự khác biệt thực tế nằm ở cách thức Titanium tương tác với quy trình vận hành. Khi thử nghiệm cùng với các công cụ như CodeMender hoặc tích hợp vào quy trình của Wiz's Red Agent, Titanium không chỉ dừng lại ở việc báo cáo cảnh báo; nó có khả năng phơi bày các lỗ hổng nghiêm trọng, như các trường hợp bỏ qua quyền truy cập mà các phương pháp rà soát thông thường trước đó đã bỏ lỡ sau hàng trăm giờ chạy lệnh. Đối với một dự án kỹ thuật, điều này đồng nghĩa với việc rút ngắn đáng kể thời gian rà soát mã nguồn (security audit) trước khi triển khai (deploy). Tuy nhiên, cần lưu ý rằng Titanium được cung cấp thông qua tầng Fairwind Beacon dành riêng cho các đối tác được phê duyệt, do đó, khả năng tiếp cận và tích hợp vào pipeline CI/CD hiện tại cần được xem xét dựa trên quyền truy cập và yêu cầu bảo mật cụ thể của dự án thay vì coi đây là một giải pháp đại trà.",
+        "claims": [
+          {
+            "claim": "Gemini Titanium là mô hình chuyên biệt cho an ninh mạng, tập trung vào phát hiện lỗ hổng bảo mật.",
+            "source_id": "ec8249bd955e7b0f",
+            "excerpt": "our frontier cybersecurity model built to find 5x more verified vulnerabilities"
+          },
+          {
+            "claim": "Gemini Titanium đã chứng minh hiệu suất tìm kiếm lỗ hổng cao gấp 5 lần so với các mô hình đối thủ trong cùng phân khúc.",
+            "source_id": "ec8249bd955e7b0f",
+            "excerpt": "Titanium discovered 5x more verified vulnerabilities than competing models in its class"
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "markdown": "Việc lựa chọn giữa các mô hình như Helium hay Titanium không nên chỉ dựa trên những con số lý thuyết, mà cần căn cứ vào bài toán thực tế của dự án. Lời khuyên của mình là bạn nên bắt đầu bằng việc thiết lập một baseline về chi phí và hiệu năng dựa trên mô hình hiện tại mà team đang sử dụng. Nếu vấn đề lớn nhất của bạn là chi phí API đang tăng phi mã do lưu lượng gọi lớn cho các tác vụ lập trình lặp đi lặp lại, Gemini Helium là lựa chọn ưu tiên. Cơ chế của Helium cho phép giảm hơn 40% token đầu ra so với mô hình tiền nhiệm mà vẫn giữ vững chất lượng đầu ra, giúp tiết kiệm từ 20% đến 30% chi phí lập trình thực tế. Đây là bước đệm tối ưu nếu dự án của bạn cần duy trì hiệu suất cao mà không muốn tăng ngân sách vận hành.\n\nNgược lại, nếu dự án của bạn đang trong giai đoạn triển khai hoặc cần rà soát bảo mật chuyên sâu, Gemini Titanium sẽ là mảnh ghép thay thế (hoặc bổ sung) cho các công cụ quét lỗi cũ. Tuy nhiên, đừng vội vã chuyển đổi toàn bộ pipeline nếu chưa thực hiện các bước nghiệm thu kỹ lưỡng. Một rủi ro cần tính đến là hiện tượng khóa cứng nhà cung cấp (vendor lock-in) khi phụ thuộc sâu vào các đặc tính chuyên biệt của mô hình Google. Để nghiệm thu, hãy chạy A/B test trên một tập dữ liệu mẫu đủ lớn, so sánh trực tiếp kết quả phát hiện lỗi giữa Titanium và công cụ rà soát hiện tại. Nếu Titanium phát hiện được các lỗi nghiêm trọng mà quy trình cũ bỏ lỡ, thì việc cân nhắc nâng cấp là hoàn toàn có căn cứ. Ngược lại, nếu sự khác biệt về hiệu quả không đáng kể, việc duy trì cấu hình hiện tại sẽ an toàn hơn cho sự ổn định lâu dài của hệ thống.",
+        "claims": [
+          {
+            "claim": "Gemini Helium cải thiện hiệu suất chi phí bằng cách sử dụng ít hơn 40% token đầu ra so với mô hình tiền nhiệm.",
+            "source_id": "ec8249bd955e7b0f",
+            "excerpt": "using over 40% fewer output tokens"
+          },
+          {
+            "claim": "Helium giúp cắt giảm chi phí lập trình ước tính từ 20% đến 30% trong các thử nghiệm thực tế.",
+            "source_id": "ec8249bd955e7b0f",
+            "excerpt": "cuts estimated live coding costs by 20% to 30% in internal tests"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "append_prose_draft",
+  "topic": {
+    "product": "giulioea/diodebug-core",
+    "event": "GitHub - giulioea/DiodeBug-core",
+    "feature": "GitHub - giulioea/DiodeBug-core",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "GitHub - giulioea/DiodeBug-core",
+    "category": "general",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "GitHub - giulioea/DiodeBug-core",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Recent free and open AI tools discussions"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "e003062755b3c836"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.1",
+  "sources": [
+    {
+      "id": "e003062755b3c836",
+      "url": "https://github.com/giulioea/DiodeBug-core",
+      "title": "GitHub - giulioea/DiodeBug-core",
+      "source": "Recent free and open AI tools discussions",
+      "source_id": "v30_hn_free",
+      "category": "general",
+      "official": false,
+      "reliability": 75,
+      "published": "2026-12-28T10:36:51+00:00",
+      "updated": null,
+      "accessed": "2026-12-30T04:56:40.691831+00:00",
+      "author": "",
+      "signal": 2,
+      "publisher": "github:giulioea",
+      "signal_type": "hacker_news_points",
+      "evergreen": false,
+      "signal_url": "https://news.ycombinator.com/item?id=51085231",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [
+    "Category differs from content plan"
+  ],
+  "data": {
+    "additions": [
+      {
+        "section_index": 3,
+        "markdown": "Một lưu ý quan trọng khi vận hành quy trình này là việc chủ động quản lý các tập tin dữ liệu đi kèm. Khi sử dụng tùy chọn `--datasheet`, bạn không chỉ cung cấp bản đồ linh kiện cho AI, mà còn thiết lập một rào cản kiểm chứng quan trọng cho các suy luận của mô hình. Trong các kịch bản kiểm tra thực tế, mô hình ngôn ngữ có thể đối mặt với thách thức khi xử lý các sơ đồ chân phức tạp từ PDF. Do đó, kỹ sư không nên chỉ tin tưởng vào báo cáo cuối cùng; thay vào đó, hãy coi mỗi phát hiện của AI như một gợi ý cần được xác thực đối chiếu với datasheet gốc. Đối với những dự án có độ phức tạp cao, việc thực hiện phân đoạn (subsystem) kiểm tra thay vì quét toàn bộ hệ thống trong một lần chạy duy nhất sẽ giúp mô hình tập trung hơn vào các kết nối cụ thể, từ đó giảm thiểu nguy cơ bỏ sót lỗi do hạn chế về ngữ cảnh của AI. Cuối cùng, hãy nhớ rằng lệnh `diodebug inspect` không thực hiện bất kỳ truy vấn nào tới máy chủ bên ngoài, đây là phương pháp an toàn nhất để đảm bảo cấu trúc dữ liệu không bị lỗi định dạng trước khi bước vào giai đoạn review tốn kém API.",
+        "claims": [
+          {
+            "claim": "Lệnh inspect cho phép kiểm tra cú pháp netlist mà không cần gọi mô hình AI.",
+            "source_id": "e003062755b3c836",
+            "excerpt": "The inspect command checks that the netlist can be parsed without making a model request."
+          }
+        ]
+      },
+      {
+        "section_index": 2,
+        "markdown": "Bên cạnh việc thiết lập môi trường Python 3.11+, người dùng cần chú ý đến cấu trúc tệp `.env` khi làm việc với các backend yêu cầu API key, chẳng hạn như Gemini hoặc OpenRouter. Mặc dù công cụ tự động hóa việc gọi mô hình, nó vẫn yêu cầu người dùng phải tự quản lý khóa bí mật này một cách riêng biệt trong thư mục làm việc cục bộ hoặc thông qua biến môi trường của hệ thống. Một ưu điểm về mặt vận hành là DiodeBug không bao giờ trung chuyển hoặc lưu trữ các thông tin định danh người dùng này vào máy chủ của bên thứ ba trong quá trình thực thi lệnh review. Với các tùy chọn như Codex hay Antigravity, sự tích hợp hoàn toàn phụ thuộc vào việc cấu hình đúng CLI của chính các nhà cung cấp đó ngay trên máy tính của bạn, nghĩa là các chính sách về hạn mức tiêu thụ và bảo mật vẫn nằm trong phạm vi kiểm soát của tài khoản cá nhân. Việc sử dụng trình cài đặt `uv` không chỉ giúp quản lý các phụ thuộc như `pypdf` hay `google-genai` một cách hiệu quả, mà còn giúp đảm bảo tính đồng nhất của môi trường thực thi, giảm thiểu rủi ro phát sinh lỗi do xung đột phiên bản thư viện vốn thường xảy ra trong các dự án phát triển mạch điện dựa trên Python.",
+        "claims": [
+          {
+            "claim": "DiodeBug-core yêu cầu Python 3.11 trở lên và khuyến nghị sử dụng uv làm trình cài đặt.",
+            "source_id": "e003062755b3c836",
+            "excerpt": "macOS or Linux with Python 3.11+ . Installer: uv (recommended) or pip"
+          },
+          {
+            "claim": "DiodeBug không lưu trữ hay chuyển tiếp API key khi sử dụng CLI của bên thứ ba.",
+            "source_id": "e003062755b3c836",
+            "excerpt": "DiodeBug passes no API keys to either CLI and has no API billing fallback"
+          }
+        ]
+      }
+    ]
+  }
+}

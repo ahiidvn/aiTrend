@@ -1,0 +1,151 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "verified_brief",
+  "topic": {
+    "product": "giulioea/diodebug-core",
+    "event": "GitHub - giulioea/DiodeBug-core",
+    "feature": "GitHub - giulioea/DiodeBug-core",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "GitHub - giulioea/DiodeBug-core",
+    "category": "general",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "GitHub - giulioea/DiodeBug-core",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Recent free and open AI tools discussions"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "e003062755b3c836"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.1",
+  "sources": [
+    {
+      "id": "e003062755b3c836",
+      "url": "https://github.com/giulioea/DiodeBug-core",
+      "title": "GitHub - giulioea/DiodeBug-core",
+      "source": "Recent free and open AI tools discussions",
+      "source_id": "v30_hn_free",
+      "category": "general",
+      "official": false,
+      "reliability": 75,
+      "published": "2026-12-28T10:36:51+00:00",
+      "updated": null,
+      "accessed": "2026-12-30T04:56:40.691831+00:00",
+      "author": "",
+      "signal": 2,
+      "publisher": "github:giulioea",
+      "signal_type": "hacker_news_points",
+      "evergreen": false,
+      "signal_url": "https://news.ycombinator.com/item?id=51085231",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "audience": "Kỹ sư thiết kế phần cứng và lập trình viên làm việc với PCB.",
+    "reader_problem": "Lỗi kết nối pin hoặc linh kiện không tương thích gây tốn kém chi phí sản xuất thử nghiệm (prototype spin).",
+    "distinct_angle": "Phân tích cách DiodeBug-core cấu trúc hóa dữ liệu netlist để LLM thực hiện kiểm tra mạch thay vì kiểm tra thủ công.",
+    "findings": [
+      {
+        "statement": "DiodeBug-core cung cấp chế độ kiểm tra netlist hoàn toàn ngoại tuyến mà không cần gọi mô hình AI.",
+        "evidence_ids": [
+          "e003062755b3c836"
+        ],
+        "excerpt": "diodebug inspect : none (fully offline)",
+        "excerpt_source_id": "e003062755b3c836",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Công cụ hỗ trợ nhiều backend để phân tích mạch, bao gồm tích hợp với CLI của bên thứ ba như Codex hoặc Antigravity.",
+        "evidence_ids": [
+          "e003062755b3c836"
+        ],
+        "excerpt": "--backend codex / --backend antigravity : the respective vendor CLI installed and signed in",
+        "excerpt_source_id": "e003062755b3c836",
+        "certainty": "verified"
+      },
+      {
+        "statement": "DiodeBug-core yêu cầu Python 3.11 trở lên và khuyến nghị sử dụng uv làm trình cài đặt.",
+        "evidence_ids": [
+          "e003062755b3c836"
+        ],
+        "excerpt": "macOS or Linux with Python 3.11+ . Installer: uv (recommended) or pip",
+        "excerpt_source_id": "e003062755b3c836",
+        "certainty": "verified"
+      }
+    ],
+    "uncertainties": [
+      "Độ chính xác thực tế của AI trong việc phát hiện lỗi thiết kế mạch chưa được đối chiếu độc lập.",
+      "Khả năng tương thích với tất cả các phần mềm thiết kế PCB ngoài KiCad và EDIF netlist chưa được xác nhận."
+    ],
+    "outline": [
+      "Tại sao kiểm tra netlist bằng AI lại cần thiết cho sản xuất PCB",
+      "Cơ chế làm việc: Từ file netlist đến báo cáo kiểm tra bằng Markdown",
+      "Hướng dẫn cài đặt và cấu hình backend (Offline, API, hoặc CLI)",
+      "Các bước thực hiện kiểm tra mạch cơ bản",
+      "Tiêu chí nghiệm thu và xử lý kết quả báo cáo từ AI"
+    ],
+    "practical_examples": [
+      "Sử dụng lệnh 'diodebug inspect' để kiểm tra cú pháp file netlist trước khi gửi tới mô hình AI.",
+      "Kết hợp --datasheet khi chạy 'diodebug review' để AI có căn cứ so sánh với linh kiện thực tế."
+    ],
+    "editorial_risks": [
+      "Người dùng hiểu lầm rằng AI có thể thay thế hoàn toàn việc kiểm tra thủ công (ERC/DRC).",
+      "Phụ thuộc vào chính sách billing và quota của các bên cung cấp API (Gemini/OpenRouter) hoặc CLI."
+    ],
+    "source_assessment": "Dữ liệu dựa hoàn toàn vào tài liệu từ repository dự án. Chưa có đánh giá độc lập về hiệu suất hoặc độ tin cậy.",
+    "workflow_goal": "Giảm thiểu lỗi thiết kế mạch thông qua tự động hóa khâu kiểm tra netlist bằng mô hình ngôn ngữ lớn.",
+    "workflow_plan": [
+      "Cài đặt môi trường với Python 3.11+ và uv.",
+      "Xuất netlist từ phần mềm PCB (EDIF hoặc KiCad format).",
+      "Chạy 'diodebug inspect' để xác nhận file netlist hợp lệ.",
+      "Chọn backend phù hợp (Gemini, OpenRouter hoặc CLI bên thứ ba) và cấu hình khóa API.",
+      "Thực hiện 'diodebug review' kèm theo datasheet nếu có để thu được báo cáo Markdown."
+    ],
+    "trend_assessment": "Dự án mới, chưa có dữ liệu viral hoặc tín hiệu sử dụng phổ biến đáng kể.",
+    "reader_outcome": "Người dùng hiểu cách sử dụng công cụ để tự động hóa khâu soát xét mạch, giúp giảm thiểu rủi ro phải chỉnh sửa bảng mạch sau khi sản xuất.",
+    "must_answer": [
+      "DiodeBug-core có lưu trữ hoặc gửi API key của người dùng đi nơi khác không?",
+      "Làm sao để biết kết quả phân tích của AI là chính xác?"
+    ],
+    "practical_scenario": "Kỹ sư xuất file KiCad Netlist, dùng DiodeBug với backend Gemini để kiểm tra xem các linh kiện trong netlist có khớp với datasheet file PDF đi kèm không, kết quả là một báo cáo lỗi tiềm ẩn.",
+    "verification_plan": "Kiểm tra danh sách các lỗi mà AI chỉ ra so với file datasheet gốc; xác minh tính hợp lệ của các liên kết được báo cáo bằng cách đối chiếu thủ công trên sơ đồ nguyên lý.",
+    "excluded_claims": [
+      "Không đảm bảo AI có thể phát hiện 100% lỗi thiết kế.",
+      "Không cam kết tính ổn định của các dịch vụ bên thứ ba (Codex/Antigravity/Gemini/OpenRouter).",
+      "AI có thể thay thế hoàn toàn quy trình kiểm tra thủ công hoặc kiểm tra DRC/ERC.",
+      "Đảm bảo độ chính xác tuyệt đối trong việc phát hiện lỗi thiết kế mạch.",
+      "Khả năng hoạt động ổn định của các dịch vụ bên thứ ba (Codex/Antigravity/Gemini/OpenRouter).",
+      "Mọi dự đoán về hiệu năng thực tế hoặc độ phổ biến của công cụ."
+    ],
+    "seo_primary_keyword": "kiểm tra lỗi thiết kế PCB với DiodeBug-core",
+    "seo_secondary_keywords": [
+      "tự động hóa kiểm tra netlist",
+      "AI hỗ trợ thiết kế mạch",
+      "DiodeBug core hướng dẫn"
+    ],
+    "seo_search_intent": "Informational"
+  }
+}

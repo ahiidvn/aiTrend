@@ -1,0 +1,92 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "prompt_trial_result_3_1259176447fb",
+  "topic": {
+    "product": "giulioea/diodebug-core",
+    "event": "GitHub - giulioea/DiodeBug-core",
+    "feature": "GitHub - giulioea/DiodeBug-core",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "GitHub - giulioea/DiodeBug-core",
+    "category": "general",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "GitHub - giulioea/DiodeBug-core",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Recent free and open AI tools discussions"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "e003062755b3c836"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.1",
+  "sources": [
+    {
+      "id": "e003062755b3c836",
+      "url": "https://github.com/giulioea/DiodeBug-core",
+      "title": "GitHub - giulioea/DiodeBug-core",
+      "source": "Recent free and open AI tools discussions",
+      "source_id": "v30_hn_free",
+      "category": "general",
+      "official": false,
+      "reliability": 75,
+      "published": "2026-12-28T10:36:51+00:00",
+      "updated": null,
+      "accessed": "2026-12-30T04:56:40.691831+00:00",
+      "author": "",
+      "signal": 2,
+      "publisher": "github:giulioea",
+      "signal_type": "hacker_news_points",
+      "evergreen": false,
+      "signal_url": "https://news.ycombinator.com/item?id=51085231",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "index": 3,
+    "step_hash": "1259176447fbbca36bd6456ecd6b9a94694c3637ddb9cac9b65266549ef38c21",
+    "plan": {
+      "mode": "external",
+      "sample_input": "Mock netlist file content and mock datasheet.pdf content containing electrical parameters for circuit review.",
+      "criteria": [
+        "The output report is generated in Markdown format at the specified output directory.",
+        "The report accurately lists potential circuit errors identified by comparing the netlist against the datasheet.",
+        "The report structure follows the expected format defined by the diodebug tool."
+      ],
+      "required_capability": "External execution of the diodebug CLI tool with backend integration and file access",
+      "manual_checks": [
+        "Verify that the diodebug tool successfully executes using the provided CLI command syntax.",
+        "Perform a manual CAD verification to confirm the reported circuit errors align with the actual schematic layout."
+      ]
+    },
+    "criteria": [
+      "The output report is generated in Markdown format at the specified output directory.",
+      "The report accurately lists potential circuit errors identified by comparing the netlist against the datasheet.",
+      "The report structure follows the expected format defined by the diodebug tool."
+    ],
+    "status": "external_not_tested",
+    "failures": [],
+    "test_scope": "Manual verification required: no external tool or media was executed."
+  }
+}

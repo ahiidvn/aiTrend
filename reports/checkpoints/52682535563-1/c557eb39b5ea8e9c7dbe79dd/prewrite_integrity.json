@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "prewrite_integrity",
+  "topic": {
+    "product": "giulioea/diodebug-core",
+    "event": "GitHub - giulioea/DiodeBug-core",
+    "feature": "GitHub - giulioea/DiodeBug-core",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "GitHub - giulioea/DiodeBug-core",
+    "category": "general",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "GitHub - giulioea/DiodeBug-core",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Recent free and open AI tools discussions"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "e003062755b3c836"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.1",
+  "sources": [
+    {
+      "id": "e003062755b3c836",
+      "url": "https://github.com/giulioea/DiodeBug-core",
+      "title": "GitHub - giulioea/DiodeBug-core",
+      "source": "Recent free and open AI tools discussions",
+      "source_id": "v30_hn_free",
+      "category": "general",
+      "official": false,
+      "reliability": 75,
+      "published": "2026-12-28T10:36:51+00:00",
+      "updated": null,
+      "accessed": "2026-12-30T04:56:40.691831+00:00",
+      "author": "",
+      "signal": 2,
+      "publisher": "github:giulioea",
+      "signal_type": "hacker_news_points",
+      "evergreen": false,
+      "signal_url": "https://news.ycombinator.com/item?id=51085231",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "thesis": "DiodeBug-core là một công cụ hỗ trợ chuyển đổi file netlist sang định dạng có cấu trúc để các mô hình ngôn ngữ lớn (LLM) thực hiện kiểm tra thiết kế, từ đó giúp kỹ sư phát hiện sớm sai sót kết nối và linh kiện trước khi sản xuất PCB.",
+    "reader_decision": "Độc giả cần xác định xem liệu workflow kiểm tra bằng AI hiện tại có tương thích với quy trình xuất netlist của phần mềm CAD đang sử dụng hay không, và liệu các lỗi được phát hiện có đủ độ tin cậy để thay thế một phần quy trình kiểm tra thủ công hay không.",
+    "counterargument": "Việc phụ thuộc vào AI để kiểm tra thiết kế mạch có thể dẫn đến chủ quan, vì mô hình LLM có thể tạo ra các kết luận sai lệch hoặc hiểu sai dữ liệu datasheet phức tạp, đồng thời không đảm bảo phát hiện tất cả các lỗi vi phạm quy tắc thiết kế (DRC) chuẩn công nghiệp.",
+    "tradeoff": "Sử dụng công cụ này giúp tự động hóa khâu soát xét, tiết kiệm thời gian phân tích thủ công; đổi lại, người dùng phải đối mặt với chi phí API (nếu dùng cloud backend), rủi ro về độ chính xác của AI và gánh nặng phải tự xác minh lại các phát hiện từ báo cáo của mô hình.",
+    "original_contribution": "Đề xuất quy trình nghiệm thu kết quả: Sau khi nhận báo cáo Markdown từ DiodeBug, kỹ sư cần thực hiện đối chiếu chéo (cross-reference) các trích dẫn mà AI đưa ra với dữ liệu gốc trong datasheet và sơ đồ nguyên lý. Thiết lập checklist gồm 3 bước: 1. Kiểm tra cú pháp netlist bằng lệnh 'inspect'; 2. Đối soát pinout giữa netlist và datasheet; 3. Xác nhận các cảnh báo lỗi của AI bằng cách kiểm tra trực tiếp trên CAD để loại trừ dương tính giả.",
+    "verification_method": "Kiểm tra tính hợp lệ bằng lệnh 'diodebug inspect' để xác thực cấu trúc file netlist đầu vào mà không cần gọi API; đối với quá trình 'review', cần xác minh bằng cách so sánh thủ công danh sách lỗi được AI chỉ ra với datasheet chính thức.",
+    "finding_assessments": [
+      {
+        "finding_index": 0,
+        "verdict": "supported",
+        "safe_statement": "DiodeBug-core cung cấp lệnh 'inspect' để phân tích cú pháp file netlist mà không cần thực hiện yêu cầu đến các mô hình AI.",
+        "boundary": "",
+        "rationale": "Tài liệu kỹ thuật chỉ rõ lệnh 'diodebug inspect : none (fully offline)'."
+      },
+      {
+        "finding_index": 1,
+        "verdict": "supported",
+        "safe_statement": "Công cụ cho phép sử dụng nhiều backend thông qua CLI bao gồm các dịch vụ của bên thứ ba, Gemini và OpenRouter.",
+        "boundary": "Yêu cầu người dùng tự cài đặt và đăng nhập vào CLI của vendor đối với các backend như Codex hoặc Antigravity.",
+        "rationale": "Hướng dẫn cấu hình nêu rõ cách sử dụng các backend kèm yêu cầu tương ứng về CLI và khóa API."
+      },
+      {
+        "finding_index": 2,
+        "verdict": "supported",
+        "safe_statement": "DiodeBug-core hỗ trợ chạy trên môi trường macOS hoặc Linux với yêu cầu Python 3.11 trở lên.",
+        "boundary": "Khuyến nghị sử dụng công cụ 'uv' làm trình cài đặt.",
+        "rationale": "Thông tin về yêu cầu hệ thống được nêu rõ trong phần Requirements của tài liệu."
+      }
+    ],
+    "excluded_claims": [
+      "AI có thể thay thế hoàn toàn quy trình kiểm tra thủ công hoặc kiểm tra DRC/ERC.",
+      "Đảm bảo độ chính xác tuyệt đối trong việc phát hiện lỗi thiết kế mạch.",
+      "Khả năng hoạt động ổn định của các dịch vụ bên thứ ba (Codex/Antigravity/Gemini/OpenRouter).",
+      "Mọi dự đoán về hiệu năng thực tế hoặc độ phổ biến của công cụ."
+    ]
+  }
+}
