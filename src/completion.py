@@ -27,7 +27,7 @@ def writing_contract(a,t,s):
     if enabled(s):
         c=profile(t,s)
         d.update(c,depth_profile='deep',target_total_words=c['target_narrative_words'],
-                 minimum_total_words=c['minimum_narrative_words'],target_sections=c['minimum_sections']+1,
+                 minimum_total_words=c['minimum_narrative_words'],target_sections=c.get('preferred_sections',c['minimum_sections'])+1,
                  require_three_ai_prompts=c['minimum_ai_steps']>=3)
         if a is not None: d['depth_measurement']=measure(a,t,s)
     if a is None: return d

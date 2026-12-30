@@ -110,7 +110,7 @@ def select_candidates(ev,state,s,cats,scoring,args,report):
         if not substantive(anchor):
             row.update(status='rejected',reason='insufficient substantive source text'); report['rejected_topics']+=1; continue
         d=duplicate(t,state.data['history'])
-        if not d and any(anchor.url in h.get('urls',[]) and slug(t.event)==h.get('event_id') for h in state.data['history']): d='source event already covered'
+        if not d and any(anchor.url in h.get('urls',[]) and slug(t.event)==h.get('event_id') for h in state.data['history'] if h.get('review_state') not in ('qa_rejected','withdrawn')): d='source event already covered'
         if d: row.update(status='duplicate',reason=d); report['duplicate_topics']+=1; continue
         from .published import check
         published=check(t,getattr(state,'published_posts',[]),report,'selection',anchor.url)
@@ -155,6 +155,13 @@ def select_candidates(ev,state,s,cats,scoring,args,report):
             row.update(status='duplicate',reason='near-identical candidate title'); report['duplicate_topics']+=1; continue
         if len(result)>=s.max_candidate_topics:
             row.update(status='deferred',reason='candidate limit'); continue
+        if clean_run:
+            # Collapse recap siblings sharing the same publisher, scope and
+            # substantive source corpus, not every article from a vendor.
+            def recap(e):
+                return bool(re.search(r'\b(?:recap|announcements|updates|year in review|roundup)\b',e.title,re.I))
+            if recap(evidence[0]) and any(recap(old_ev[0]) and publisher(old_ev[0])==publisher(evidence[0]) and len({e.id for e in old_ev}&{e.id for e in evidence})>=2 for _,_,old_ev in result):
+                row.update(status='duplicate',reason='same publisher recap cluster'); report['duplicate_topics']+=1; continue
         anchors.append(t); row['status']='selected'
         if clean_run: row['discovery_rank']=len(result)+1
         result.append((score,t,evidence))

@@ -185,7 +185,7 @@ def collect(s,sources,fetcher,state,report,category='',target='',topic='',force=
             evidence.append(Evidence(digest(final)[:16],final,page['title'] or row['title'],source.name,source.id,source.category,is_official(source,final),source.reliability,published,updated,now().isoformat(),page['author'] or row.get('author',''),page['text'],int(row.get('signal') or 0),publisher_for(source,final,row),row.get('signal_type',''),source.evergreen,row.get('signal_url',''),({k:v for k,v in {'fresh_observation':bool(row.get('fresh_observation')),'activity_at':row.get('activity_at'),'comments':row.get('comments',0)}.items() if v is not None} if clean_run or getattr(s,'fresh_discovery',False) else {})))
             if clean_run:
                 from .project_docs import linked_docs
-                evidence[-1].technical_links=linked_docs(body,final)
+                evidence[-1].technical_links=linked_docs(body,final,official=evidence[-1].official)
         except Exception as e: report['warnings'].append(f'{source.id} article fetch skipped: {type(e).__name__}')
     report['evidence_collected']=len(evidence)
     report['evidence_publishers']=len({e.publisher for e in evidence})

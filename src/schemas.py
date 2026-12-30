@@ -41,15 +41,32 @@ class PublicationQA(Strict):
     scope_and_title:QADecision
     editorial_contribution:QADecision
     voice_and_density:QADecision
+class RiskDecision(Strict):
+    risk_id:str
+    verdict:Literal['supported','editorial','contradicted','insufficient']
+    source_id:str
+    excerpt:str
+    rationale:str
+    correction:str
+
+class RelatedDecision(Strict):
+    related_id:str
+    verdict:Literal['distinct','overlapping','insufficient']
+    contribution:str
+
 class Review(Strict):
     scores:QualityScores; supported:bool; original:bool; fake_experience:bool; factual_issues:list[str]; issues:list[str]; improvements:list[str]
     criterion_notes:CriterionNotes
     reader_value:ReaderValue
     blocking_issues:list[str]
     publication_qa:PublicationQA|None=None
+    risk_checks:list[RiskDecision]=Field(default_factory=list)
+    related_checks:list[RelatedDecision]=Field(default_factory=list)
 
 class ReleaseReview(Review):
     publication_qa:PublicationQA
+    risk_checks:list[RiskDecision]
+    related_checks:list[RelatedDecision]
 
 class ResearchFinding(Strict):
     statement:str
@@ -88,6 +105,10 @@ class FindingAssessment(Strict):
     boundary:str
     rationale:str
 
+class ScopeRevision(Strict):
+    field:Literal['reader_outcome','practical_scenario','verification_plan','workflow_goal']
+    text:str
+
 class EditorialPlan(Strict):
     thesis:str
     reader_decision:str
@@ -97,6 +118,7 @@ class EditorialPlan(Strict):
     verification_method:str
     finding_assessments:list[FindingAssessment]
     excluded_claims:list[str]
+    scope_revisions:list[ScopeRevision]=Field(default_factory=list)
 
 class FactAssessment(Strict):
     claim_id:str

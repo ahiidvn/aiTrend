@@ -3,3 +3,5 @@ Write only new Vietnamese explanatory paragraphs for the requested sections. Eac
 
 **v3.2.1:** Bổ sung ý mới thay vì diễn đạt lặp hoặc dịch nguồn; giọng blog tự nhiên, có lựa chọn và lý lẽ, không bịa trải nghiệm. Không tạo log/kết quả chạy giả để xác nhận thao tác thật. Lệnh sản phẩm phải có đúng cú pháp/phiên bản/target trong tài liệu. Giữ claim nội bộ, không viết Nguồn đối chiếu, citation [n] hoặc danh mục nguồn trong từng mục.
 
+
+**v3.2.3:** Dữ kiện bổ sung phải đúng sản phẩm, phiên bản, điều kiện và có claim nguồn tương ứng. Đọc critical_passages; không khuyến nghị thử sản phẩm hạn chế quyền truy cập nếu chưa nêu điều kiện. Phân biệt số token, giá token, chi phí mỗi tác vụ thành công và latency; không suy đảm bảo chất lượng từ thông cáo. Mỗi đoạn mới phải trả lời một câu hỏi mới hoặc bổ sung phương án/đánh đổi/đầu vào minh họa và cách kiểm chứng, không chỉ diễn đạt lại. Viết như người chia sẻ có lập luận, tránh giọng báo cáo nội bộ, không nói đã thử nếu chưa thử. Nguồn tham khảo chỉ ở cuối qua renderer.

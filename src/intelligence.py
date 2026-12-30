@@ -35,7 +35,8 @@ def score_topic(t,evidence,weights,lookback):
 
 def duplicate(t,history,article=None):
     key=topic_key(t); title=article.title if article else t.title
-    for old in history:
+    from .lifecycle import active_history
+    for old in active_history(history):
         if old.get('topic_id')==key: return 'same topic identity'
         same_product=slug(t.product)==old.get('product_id')
         same_event=slug(t.event)==old.get('event_id') and slug(t.feature)==old.get('feature_id')

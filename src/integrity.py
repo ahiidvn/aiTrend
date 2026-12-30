@@ -43,6 +43,11 @@ def verify_plan(plan, brief, topic, evidence, settings):
         # silently replace it with a different assertion or new citation.
         retained.append(f)
     result.findings=retained
+    edits=getattr(plan,'scope_revisions',[])
+    if len({x.field for x in edits})!=len(edits): errors.append('Duplicated research scope revision')
+    for x in edits:
+        if len(words(x.text))<8: errors.append('Insufficient research scope revision: '+x.field)
+        else: setattr(result,x.field,x.text)
     result.excluded_claims=list(dict.fromkeys([*result.excluded_claims,*[x for x in plan.excluded_claims if x.strip()]]))
     errors.extend(validate_brief(result,topic,evidence,settings))
     return result,sorted(set(errors))
@@ -130,6 +135,22 @@ def prepare_plan(root,s,t,brief,ev,ai,prompt,bounded_data,checkpoint):
     data=bounded_data(ev,payload,p,s,EditorialPlan)
     plan=ai.ask(p,data,EditorialPlan,max_output=6000)
     approved,errors=verify_plan(plan,brief,t,ev,s)
+    from .config import fresh_only
+    if fresh_only(s) and s.prompt_format_policy=='adaptive':
+        from .evidence_release import plan_issues
+        conflicts=plan_issues(plan,approved,ev)
+        if conflicts:
+            # One current-run correction of the plan, not a manuscript restart.
+            from .ai import AIError,QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable
+            ai.report.setdefault('prewrite_access_conflicts',[]).extend({'topic_id':topic_key(t),**x} for x in conflicts)
+            ai.stage='prewrite_access_repair'
+            try:
+                plan=ai.ask(p,bounded_data(ev,{**payload,'access_conflicts':conflicts,'previous_plan':plan.model_dump()},p,s,EditorialPlan),EditorialPlan,max_output=6000)
+                approved,errors=verify_plan(plan,brief,t,ev,s)
+                conflicts=plan_issues(plan,approved,ev)
+            except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable): raise
+            except AIError: pass
+            errors.extend('Prewrite access restriction omitted: '+x['block_id'] for x in conflicts)
     checkpoint(root,ai.run_id,t,ev,ai.stage,plan,ai.report,errors)
     ai.report.setdefault('prewrite_integrity',[]).append({'topic_id':topic_key(t),'status':'rejected' if errors else 'accepted','errors':errors,'input_findings':len(brief.findings),'retained_findings':len(approved.findings),'plan':plan.model_dump()})
     if not errors: checkpoint(root,ai.run_id,t,ev,'verified_brief',approved,ai.report)
@@ -143,6 +164,8 @@ def final_integrity(root,s,t,a,ev,brief,plan,ai,prompt,bounded_data,checkpoint,s
     payload={'topic':t.model_dump(),'research_brief':brief.model_dump(),'editorial_plan':plan.model_dump(),**manifest,**({'depth_measurement':measure(a,t,s)} if enabled(s) else {})}
     adaptive=s.prompt_format_policy=='adaptive'
     if adaptive:
+        from .evidence_release import inventory
+        payload['independent_risk_inventory']=inventory(a,ev)
         from .audit_completion import coverage_contract, coverage_targets, review_with_recovery
         from .precision_repair import article_anchors
         from .ai import AIError

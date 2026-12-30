@@ -140,7 +140,7 @@ def append_prose(root,s,t,a,ev,brief,ai,history,label,prompt,bounded_data,checkp
     per=math.ceil((missing+60)/n)
     ai.stage='append_prose_'+label
     p=prompt(root,'append_prose')
-    payload={**_compact_context(t,brief,plan),'article_title':a.title,'section_headings':[x.heading for x in a.sections],
+    payload={**_compact_context(t,brief,plan),'article_title':a.title,'section_headings':[x.heading for x in a.sections],'existing_narrative':[{'heading':x.heading,'text':x.markdown[:1000]} for x in a.sections],
              'target_sections':[{'index':i,'section':a.sections[i-1].model_dump(),'minimum_added_prose_words':per} for i in indices],
              'remaining_narrative_words':missing,'repair_attempt':attempt,'source_policy':source_policy(t,ev,s)}
     patch=ai.ask(p,bounded_data(ev,payload,p,s,ProseAdditionPatch),ProseAdditionPatch,max_output=min(8000,max(2500,per*n*5)))
@@ -149,6 +149,8 @@ def append_prose(root,s,t,a,ev,brief,ai,history,label,prompt,bounded_data,checkp
     if set(counts)<=set(indices) and all(v==1 for v in counts.values()):
         for x in patch.additions:
             if not x.markdown.strip(): continue
+            from .publication import redundant_addition
+            if redundant_addition(candidate,x.markdown): continue
             proposed=candidate.model_copy(deep=True); sec=proposed.sections[x.section_index-1]
             sec.markdown+='\n\n'+x.markdown.strip(); sec.claims.extend(x.claims)
             proposed,_=normalize_article(proposed,ev,canonicalize=False)

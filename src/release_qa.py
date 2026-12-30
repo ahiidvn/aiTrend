@@ -25,7 +25,7 @@ def contract(article):
             'rule':'Every decision must be pass or revise, identify a real block and a specific reason. No quotation copying, no additional word threshold, no score compensation.'}
 
 
-def errors(review,article):
+def errors(review,article,evidence=None,related=None):
     qa=getattr(review,'publication_qa',None)
     if qa is None: return ['Publication QA decisions missing']
     ids=set(contract(article)['block_ids']); out=[]
@@ -35,6 +35,12 @@ def errors(review,article):
         if item.block_id not in ids or not reason or reason.casefold() in {'pass','ok','yes','good','đạt','tốt','hợp lệ'}:
             out.append('Publication QA record invalid: '+key)
         if item.verdict!='pass': out.append('Publication QA requires revision: '+key+' at '+item.block_id)
+    if evidence is not None:
+        from .evidence_release import errors as evidence_errors
+        out.extend(evidence_errors(review,article,evidence))
+    if related is not None:
+        from .published import related_review_errors
+        out.extend(related_review_errors(review,related))
     return out
 
 

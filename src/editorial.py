@@ -76,6 +76,22 @@ def _allowed_markdown_content(text,evidence,*,adaptive=False):
     return not re.search(r'https?://|\[[^\]]*\]\s*\(|<\s*/?\s*(?:script|iframe|img|div|p|a|h[1-6]|style|form|object|svg)\b',''.join(visible),re.I)
 
 
+def formatting_locations(a,evidence,s):
+    """Report exact fields, not ambiguous aggregate URL/HTML messages."""
+    rows=[]
+    blocks=[('intro',a.introduction),('conclusion',a.conclusion),*((f'section_{i}',x.markdown) for i,x in enumerate(a.sections,1))]
+    for key,body in blocks:
+        if not _allowed_markdown_content(body,evidence,adaptive=True):
+            for i,line in enumerate(body.splitlines(),1):
+                if re.search(r'https?://|<[^>]+>|\[[^\]]+\]\(',line,re.I): rows.append({'block_id':key,'line':i,'text':line[:500],'reason':'URL or HTML needs literal code or approved reference context'})
+    for i,step in enumerate(a.workflow_steps,1):
+        for field in ('title','input','prompt','expected_output','validation','handoff'):
+            value=getattr(step,field)
+            if re.search(r'https?://|<[^>]+>|```',value,re.I) and (field!='prompt' or not _code_urls_allowed(value,evidence,allow_loopback=True) or step.kind=='action'):
+                rows.append({'block_id':f'workflow_{i}','field':field,'text':value[:500],'reason':'Workflow URL/markup outside allowed literal context'})
+    return rows
+
+
 def validate_article(a,t,evidence,history,s=None,*,raw_errors=False):
     errors=validate_claims(a,evidence); warnings=[]
     if a.category!=t.category: errors.append('Category differs from content plan')
@@ -202,17 +218,18 @@ def fenced_literal(text,language):
     return fence+language+'\n'+text.strip()+'\n'+fence
 
 
-def reference_ids(a,evidence):
+def reference_ids(a,evidence,risk_checks=()):
     from .publication import command_evidence
     # Keep the claim-to-source map in research.json and all audits. Footer
     # includes each actually mapped source plus documented CLI evidence once.
     ids=[c.source_id for c in all_claims(a)]
     ids.extend(sid for row in command_evidence(a,evidence) for sid in row['source_ids'])
+    ids.extend(x['source_id'] for x in risk_checks or [] if x.get('verdict')=='supported' and x.get('source_id') in {e.id for e in evidence})
     return list(dict.fromkeys(ids))
 
 
-def assemble(a,t,evidence,internal,trial_rows=None):
-    index={e.id:e for e in evidence}; ids=reference_ids(a,evidence)
+def assemble(a,t,evidence,internal,trial_rows=None,risk_checks=()):
+    index={e.id:e for e in evidence}; ids=reference_ids(a,evidence,risk_checks)
     from .technical_qa import shell_language
     parts=[a.introduction.strip()]
     for s in a.sections: parts.extend(['## '+markdown_escape(s.heading),s.markdown.strip()])
@@ -352,7 +369,7 @@ def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,statu
             computed=weighted(q.scores,load_yaml(root,'scoring')['quality'],QUALITY_MAX)
             if computed!=review.get('quality_score') or computed<s.min_article_quality_score or any(getattr(q.scores,k)<v for k,v in floors.items()) or not q.supported or not q.original or q.fake_experience or q.factual_issues or review_value_errors(q):
                 raise ValueError('Quality review fails mandatory score or semantic gates')
-            if release_qa_required(s) and release_qa_errors(q,a):
+            if release_qa_required(s) and release_qa_errors(q,a,evidence,review.get('content_audit',{}).get('related_posts',[])):
                 raise ValueError('Final article fails non-compensatory publication QA decisions')
             if (review.get('content_audit',{}).get('current_scan_overlap',{}).get('errors') or validate_article(a,t,evidence,[],s=s)[0] or audit_article(a,t,s,brief)['errors'] or overlap_report(a,evidence)['errors']):
                 raise ValueError('Final article has deterministic content blockers')
@@ -378,18 +395,25 @@ def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,statu
     if target.exists(): raise FileExistsError('Output already exists; refusing overwrite')
     target.parent.mkdir(parents=True,exist_ok=True)
     temp=Path(tempfile.mkdtemp(prefix='.article-',dir=target.parent))
-    meta={'title':a.title,'seo_title':a.seo_title,'slug':article_slug,'description':a.description,'category':a.category,'tags':a.tags,'blogger_labels':a.tags,'primary_keyword':(brief.seo_primary_keyword if brief and brief.seo_primary_keyword else t.primary_keyword),'secondary_keywords':(brief.seo_secondary_keywords if brief and brief.seo_secondary_keywords else t.secondary_keywords),'semantic_keywords':t.semantic_keywords,'long_tail_keywords':t.long_tail_keywords,'related_entities':t.related_entities,'user_questions':brief.must_answer if brief else t.user_questions,'search_intent':(brief.seo_search_intent if brief and brief.seo_search_intent else t.search_intent),'content_type':t.content_type,'product_name':t.product,'product_id':product,'topic_id':topic_key(t),'event':t.event,'event_date':t.event_date or None,'release_status':t.release_status,'summary':a.summary,'generated_at':stamp_value,'publication_date':None,'last_verified_at':stamp_value,'sources':[e.url for e in evidence],'cited_sources':[e.url for e in evidence if e.id in set(reference_ids(a,evidence))],'suggested_internal_links':internal,'source_policy':review.get('source_policy',source_policy(t,evidence,s)),'editorial_status':'awaiting_human_review' if status=='ready' else 'rejected','ai_assisted':True,'editorial_version':EDITORIAL_VERSION,'integrity_review_passed':bool((review.get('integrity_audit') or {}).get('passed'))}
+    meta={'title':a.title,'seo_title':a.seo_title,'slug':article_slug,'description':a.description,'category':a.category,'tags':a.tags,'blogger_labels':a.tags,'primary_keyword':(brief.seo_primary_keyword if brief and brief.seo_primary_keyword else t.primary_keyword),'secondary_keywords':(brief.seo_secondary_keywords if brief and brief.seo_secondary_keywords else t.secondary_keywords),'semantic_keywords':t.semantic_keywords,'long_tail_keywords':t.long_tail_keywords,'related_entities':t.related_entities,'user_questions':brief.must_answer if brief else t.user_questions,'search_intent':(brief.seo_search_intent if brief and brief.seo_search_intent else t.search_intent),'content_type':t.content_type,'product_name':t.product,'product_id':product,'topic_id':topic_key(t),'event':t.event,'event_date':t.event_date or None,'release_status':t.release_status,'summary':a.summary,'generated_at':stamp_value,'publication_date':None,'last_verified_at':stamp_value,'sources':[e.url for e in evidence],'cited_sources':[e.url for e in evidence if e.id in set(reference_ids(a,evidence,review.get('risk_checks',[])))],'suggested_internal_links':internal,'source_policy':review.get('source_policy',source_policy(t,evidence,s)),'editorial_status':'awaiting_human_review' if status=='ready' else 'rejected','ai_assisted':True,'editorial_version':EDITORIAL_VERSION,'integrity_review_passed':bool((review.get('integrity_audit') or {}).get('passed'))}
     if fresh_only(s) and evidence:
         from .trends import editorial_discovery_class
         label,reason=editorial_discovery_class(evidence[0],s)
         meta['discovery_class']=label; meta['discovery_reason']=reason
+    meta['source_published_at']=evidence[0].published if evidence else None
+    meta['source_updated_at']=evidence[0].updated if evidence else None
+    if fresh_only(s):
+        from .lifecycle import blogger_labels
+        meta['blogger_labels']=blogger_labels(a.category,a.tags)
+    meta['risk_review_passed']=bool(status=='ready' and review.get('publication_qa'))
+    meta['release_state']='machine_accepted' if status=='ready' else 'machine_rejected'
     meta['publication_qa_passed']=bool(status=='ready' and review.get('publication_qa') and all(x.get('verdict')=='pass' for x in review['publication_qa'].values()))
     report={'status':status,'topic_score':score,'quality_score':review.get('quality_score',0),'review':review,'errors':errors,'warnings':warnings,'word_count':count,'human_reviewed':False,'editorial_version':EDITORIAL_VERSION,'reader_brief':{k:getattr(brief,k) for k in ('audience','reader_outcome','must_answer','practical_scenario','verification_plan')} if brief else None}
     if review.get('prompt_trials') is not None:
         meta['prompt_trial_status']=[{'index':x['index'],'status':x['status'],'model':x.get('model')} for x in review['prompt_trials']]
     try:
         if status=='ready':
-            body=assemble(a,t,evidence,internal,review.get('prompt_trials'))
+            body=assemble(a,t,evidence,internal,review.get('prompt_trials'),review.get('risk_checks',[]))
             front=yaml.safe_dump(meta,allow_unicode=True,sort_keys=False,width=120)
             # H1 is archive title only; Blogger receives body fragment.
             atomic_text(temp/'article.md','---\n'+front+'---\n\n# '+markdown_escape(a.title)+'\n\n'+body)
@@ -400,11 +424,11 @@ def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,statu
             atomic_json(temp/'prompt-test-report.json',{'article_digest':digest(a.model_dump()),'trials':review['prompt_trials'],'scope':'Text-only Gemini with synthetic inputs; external execution and other providers not tested.'})
         atomic_json(temp/'metadata.json',meta)
         atomic_json(temp/'research.json',{'topic':t.model_dump(),'claims':[c.model_dump() for c in all_claims(a)],'limitations':a.limitations,'editorial_notes':a.editorial_notes,'research_brief':brief.model_dump() if brief else None,'editorial_plan':review.get('editorial_plan'),'dossier':dossier_info(evidence),'workflow_steps':[x.model_dump() for x in a.workflow_steps]})
-        atomic_json(temp/'sources.json',[e.public() for e in evidence]); atomic_json(temp/'quality-report.json',report); atomic_text(temp/'quality-report.md',quality_markdown(report))
+        atomic_json(temp/'evidence-snapshot.json',[{'source':e.public(),'text':e.text,'sha256':digest(e.text)} for e in evidence]); atomic_json(temp/'sources.json',[e.public() for e in evidence]); atomic_json(temp/'quality-report.json',report); atomic_text(temp/'quality-report.md',quality_markdown(report))
         os.replace(temp,target)
     finally:
         if temp.exists(): shutil.rmtree(temp)
     return target.relative_to(root).as_posix()
 
 def history_entry(t,a,path,evidence,brief=None):
-    return {'topic_id':topic_key(t),'product_id':slug(t.product),'event_id':slug(t.event),'feature_id':slug(t.feature),'intent_id':slug(t.search_intent),'keyword':brief.seo_primary_keyword if brief else t.primary_keyword,'editorial_search_intent':brief.seo_search_intent if brief else t.search_intent,'editorial_version':EDITORIAL_VERSION,'title':a.title,'slug':a.slug,'urls':[e.url for e in evidence],'fingerprint':fingerprint(' '.join(sections_text(a))),'path':path,'created_at':stamp()}
+    return {'review_state':'machine_reviewed','publication_state':'unconfirmed','topic_id':topic_key(t),'product_id':slug(t.product),'event_id':slug(t.event),'feature_id':slug(t.feature),'intent_id':slug(t.search_intent),'keyword':brief.seo_primary_keyword if brief else t.primary_keyword,'editorial_search_intent':brief.seo_search_intent if brief else t.search_intent,'editorial_version':EDITORIAL_VERSION,'title':a.title,'slug':a.slug,'urls':[e.url for e in evidence],'fingerprint':fingerprint(' '.join(sections_text(a))),'path':path,'created_at':stamp()}

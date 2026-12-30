@@ -106,11 +106,22 @@ def source_url(raw):
 
 def text_from_html(value):
     soup=BeautifulSoup(value or '', 'html.parser')
-    for tag in soup.select('script,style,noscript,iframe,svg,form,nav,footer,pre,code,button,[hidden],.related-posts,.post-share,.post-footer'):
+    for tag in soup.select('script,style,noscript,iframe,svg,form,nav,footer,button,[hidden],.related-posts,.post-share,.post-footer'):
         tag.decompose()
+    for tag in soup.select('pre'): tag.decompose()
     headings=[' '.join(h.get_text(' ',strip=True).split())[:200] for h in soup.select('h1,h2,h3,h4')][:30]
-    links=list(dict.fromkeys(u for a in soup.select('a[href]') if (u:=source_url(a.get('href','')))))[:80]
+    links=list(dict.fromkeys(u for a in soup.select('a[href]') if (u:=source_url(a.get('href',''))) and not a.find('img') and 'blogger.googleusercontent.com' not in u))[:80]
     return ' '.join(soup.get_text(' ',strip=True).split())[:30000],headings,links
+
+
+def code_samples(value):
+    soup=BeautifulSoup(value or '', 'html.parser')
+    for node in soup.select('script,style,noscript,iframe,svg,form,nav,footer,[hidden]'): node.decompose()
+    result=[]
+    for node in soup.select('pre')[:30]:
+        text=node.get_text('',strip=False).strip()[:5000]
+        if text: result.append(text)
+    return result
 
 
 @dataclass
@@ -126,8 +137,9 @@ class Post:
     content_kind:str='summary'
     feed_signature:str=''
     body_fetched_at:str|None=None
+    code_samples:list=None
     def __post_init__(self):
-        self.headings=self.headings or []; self.links=list(dict.fromkeys(u for link in (self.links or []) if (u:=source_url(link)))); self.labels=self.labels or []
+        self.headings=self.headings or []; self.links=list(dict.fromkeys(u for link in (self.links or []) if (u:=source_url(link)))); self.labels=self.labels or []; self.code_samples=self.code_samples or []
     @property
     def slug(self): return unquote(urlsplit(self.url).path.rsplit('/',1)[-1].removesuffix('.html'))
 
@@ -155,7 +167,7 @@ def parse_feed(body,website):
         text,headings,links=text_from_html(value)
         labels=[(x.get('term') or x.text or '').strip()[:100] for x in item if local(x.tag)=='category'][:30]
         published=date_iso(first(item,'published','pubDate')); updated=date_iso(first(item,'updated','modified'))
-        rows.append(Post(url,title,text,headings,links,labels,published,updated,kind,digest([title,value,published,updated])))
+        rows.append(Post(url,title,text,headings,links,labels,published,updated,kind,digest([title,value,published,updated]),code_samples=code_samples(value)))
     container=next((x for x in root if local(x.tag)=='channel'),root)
     total=first(container,'totalResults')
     next_url=next((x.get('href','') for x in container if local(x.tag)=='link' and x.get('rel')=='next'),'')
@@ -234,8 +246,8 @@ def sync(root,s,fetcher,report):
         fetched=date_parse(prev.body_fetched_at) if prev else None
         unchanged=bool(prev and p.feed_signature and p.feed_signature==prev.feed_signature and fetched and fetched>now()-timedelta(days=7))
         if p.content_kind not in ('feed_content','page_content') and prev and prev.content_kind=='page_content' and unchanged:
-            p.text,p.headings,p.links,p.content_kind,p.body_fetched_at=prev.text,prev.headings,prev.links,prev.content_kind,prev.body_fetched_at
-        needs=p.content_kind in ('summary','sitemap_only') or len(p.text.split())<150
+            p.text,p.headings,p.links,p.content_kind,p.body_fetched_at,p.code_samples=prev.text,prev.headings,prev.links,prev.content_kind,prev.body_fetched_at,prev.code_samples
+        needs=p.content_kind in ('summary','sitemap_only','feed_description') or len(p.text.split())<150
         if not needs or hydrated>=s.published_page_fetch_limit or expired(): continue
         hydrated+=1
         try:
@@ -245,8 +257,9 @@ def sync(root,s,fetcher,report):
             node=soup.select_one('[itemprop="articleBody"], .post-body, .entry-content, article .article-content')
             if node is None: continue
             text,heads,links=text_from_html(str(node))
-            if len(text)>len(p.text):
+            if text and (len(text)>len(p.text) or (p.content_kind=='feed_description' and len(text)>=len(p.text)*.85)):
                 p.text,p.headings,p.links,p.content_kind,p.body_fetched_at=text,heads,links,'page_content',stamp()
+                p.code_samples=code_samples(str(node))
                 title=soup.select_one('h1.post-title, h1.entry-title, [itemprop="headline"], article h1, h1')
                 if title is not None and title.get_text(strip=True): p.title=' '.join(title.get_text(' ',strip=True).split())[:300]
         except (FetchError,ValueError,OSError,AttributeError,TypeError): info['errors'].append('Post body unavailable: '+url)
@@ -254,10 +267,10 @@ def sync(root,s,fetcher,report):
         rows=dict(sorted(rows.items(),key=lambda x:x[1].published or x[0],reverse=True)[:2000]); complete=False
         info['errors'].append('Published index safety limit reached (2000 records)')
     if complete: last_complete=stamp()
-    info.update(status='synced' if complete else 'partial' if current else 'cached' if old and rows else 'sitemap_fallback' if rows else 'unavailable',posts_indexed=len(rows),full_text_posts=sum(p.content_kind in ('feed_content','feed_description','page_content') for p in rows.values()),summary_posts=sum(p.content_kind=='summary' for p in rows.values()),sitemap_only_posts=sum(p.content_kind=='sitemap_only' for p in rows.values()),fallback_posts=len(set(rows)-set(current)),last_complete_sync=last_complete)
+    info.update(status='synced' if complete else 'partial' if current else 'cached' if old and rows else 'sitemap_fallback' if rows else 'unavailable',posts_indexed=len(rows),full_text_posts=sum(p.content_kind in ('feed_content','page_content') for p in rows.values()),feed_description_posts=sum(p.content_kind=='feed_description' for p in rows.values()),body_text_posts=sum(p.content_kind in ('feed_content','feed_description','page_content') for p in rows.values()),summary_posts=sum(p.content_kind=='summary' for p in rows.values()),sitemap_only_posts=sum(p.content_kind=='sitemap_only' for p in rows.values()),fallback_posts=len(set(rows)-set(current)),last_complete_sync=last_complete)
     info['coverage_note']='Index coverage is limited to fetched public feed pages, available post bodies and sitemap URLs; a successful feed sync does not prove every older post or full body was accessible.'
     if not complete: report['warnings'].append('Published-post index incomplete; using available feed/cache/sitemap coverage only')
-    if any(p.content_kind in ('summary','sitemap_only','feed_description') for p in rows.values()): report['warnings'].append('Some published posts have only summary or permalink coverage; body comparison is limited')
+    if any(p.content_kind in ('summary','sitemap_only','feed_description') for p in rows.values()): report['warnings'].append('Some published posts have RSS-description, summary or permalink coverage; full-body comparison is not established')
     if rows or complete:
         atomic_json(root/'state'/'published-posts.json',{'version':INDEX_VERSION,'site':site_host(website),'last_sync':stamp(),'last_complete_sync':last_complete,'posts':[asdict(p) for p in rows.values()]})
     return list(rows.values())
@@ -336,3 +349,55 @@ def check(t,posts,report,stage,anchor_url='',article=None):
         report.setdefault('published_duplicate_checks',[]).append({'topic_id':topic_key(t),'topic':t.title,'stage':stage,**result})
         return result if result['decision']=='duplicate' else None
     return None
+
+# Entity-aware related-post discovery. This is a candidate generator for the
+# semantic novelty review, not an embedding similarity score or plagiarism proof.
+def named_phrases(title):
+    pattern=r'(?<![\w])(?:[A-Z][A-Za-z0-9.-]*)(?:[ \t]+(?:[A-Z][A-Za-z0-9.-]*|\d+(?:\.\d+)*)){1,3}\b'
+    generic=GENERIC|STOP|{'google','microsoft','openai','github','api','2026','2027','ai','seo','core','update','chat','app','new','pro','max','cli','studio','html','css'}
+    result=[]
+    for m in re.finditer(pattern,title):
+        seq=normalized(m.group()).split()
+        # Keep contiguous subnames from longer titles, not only the longest span.
+        for n in range(2,min(4,len(seq))+1):
+            for i in range(len(seq)-n+1):
+                part=seq[i:i+n]
+                if any(x not in generic and not x.isdigit() for x in part) and not all(x.isdigit() for x in part):
+                    result.append(' '.join(part))
+    return sorted(set(result),key=lambda x:(-len(x.split()),x))
+
+
+def related_sections(article,posts):
+    blocks=[('metadata',article.title+' '+article.seo_title),('intro',article.introduction),*((f'section_{i}',s.heading+' '+s.markdown) for i,s in enumerate(article.sections,1)),('conclusion',article.conclusion)]
+    rows=[]
+    for post in posts:
+        phrases=named_phrases(post.title)
+        matches={}; entities=set()
+        for key,body in blocks:
+            text=' '+normalized(body)+' '
+            hit=[p for p in phrases if ' '+p+' ' in text]
+            if hit: matches[key]=hit; entities.update(hit)
+        if not matches: continue
+        # Show a bounded, representative old article excerpt and all headings.
+        # Full old prose remains in the local index; this is not research evidence.
+        rows.append({'related_id':digest(post.url)[:16],'url':post.url,'title':post.title,'entities':sorted(entities),'blocks':list(matches),'headings':post.headings[:15],'excerpt':post.text[:1500],'content_kind':post.content_kind})
+    return sorted(rows,key=lambda r:(-len(r['blocks']),-len(r['entities']),r['url']))[:6]
+
+
+def research_related(t,evidence,posts):
+    # Use actual current source text to identify existing subtopics before writing.
+    class Candidate:
+        title=t.title; seo_title=t.event; introduction=' '.join(e.text[:10000] for e in evidence); conclusion=''; sections=[]
+    return related_sections(Candidate(),posts)
+
+
+def related_review_errors(review,rows):
+    from collections import Counter
+    expected={r['related_id'] for r in rows}; checks=getattr(review,'related_checks',[])
+    counts=Counter(x.related_id for x in checks); out=[]
+    for key in expected:
+        if counts[key]!=1: out.append('Related-post novelty assessment missing or duplicate: '+key)
+    for x in checks:
+        if x.related_id not in expected or x.verdict!='distinct' or len(x.contribution.split())<8:
+            out.append('Related-post novelty requires revision: '+x.related_id)
+    return out

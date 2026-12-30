@@ -1,8 +1,8 @@
-# AI Trend & Blog Intelligence v3.2.2 — Technical & Editorial Release QA
+# AI Trend & Blog Intelligence v3.2.3 — Evidence-driven Editorial Intelligence
 
 Nghiên cứu công nghệ AI và biên tập bài tiếng Việt cho **ahi.id.vn** bằng Gemini Developer API Free Tier trên GitHub Actions. Không cần server, giao diện hay cài đặt local; không tự động đăng Blogger. Bài `ready` vẫn cần aHí kiểm tra trước khi đăng.
 
-## Nâng cấp mã nguồn đầy đủ từ v3.2.1
+## Nâng cấp mã nguồn đầy đủ từ v3.2.2
 
 Giải nén ZIP vào thư mục gốc repository hiện tại, ghi đè các file được cung cấp. Gói không chứa cấu hình sản xuất, state, output, rejected hoặc báo cáo cũ. Không xóa dữ liệu quota hay lịch sử bài đã tạo.
 
@@ -34,9 +34,9 @@ Giữ `GEMINI_API_KEY` trong Actions Secrets; xác minh project không billing v
 
 ## Kiểm tra kết quả
 
-Báo cáo JSON có `application_version: 3.2.2`, `editorial_run_policy: fresh_only`, `previous_work_ignored`, `topic_decisions[].current_signal_band`, `topic_decisions[].discovery_rank` (ứng viên được chọn), `resumed_checkpoints: []`, `pending_topics: 0`. Cache hit cùng lượt chạy vẫn có thể lớn hơn 0. Chỉ `ready_output_paths` và `generated_articles` xác nhận bài tự động đã xuất thành công. Không coi checkpoint/rejected là bài ready.
+Báo cáo JSON có `application_version: 3.2.3`, `editorial_run_policy: fresh_only`, `previous_work_ignored`, `topic_decisions[].current_signal_band`, `topic_decisions[].discovery_rank` (ứng viên được chọn), `resumed_checkpoints: []`, `pending_topics: 0`. Cache hit cùng lượt chạy vẫn có thể lớn hơn 0. Chỉ `ready_output_paths` và `generated_articles` xác nhận bài tự động đã xuất thành công. Không coi checkpoint/rejected là bài ready.
 
-Chi tiết: [FRESH-DISCOVERY-v3.1.0.md](docs/FRESH-DISCOVERY-v3.1.0.md), [QA-v3.1.0.md](docs/QA-v3.1.0.md). Các tài liệu phiên bản trước mô tả chính sách lịch sử; khi có khác biệt, README và tài liệu v3.2.2 được ưu tiên.
+Chi tiết: [FRESH-DISCOVERY-v3.1.0.md](docs/FRESH-DISCOVERY-v3.1.0.md), [QA-v3.1.0.md](docs/QA-v3.1.0.md). Các tài liệu phiên bản trước mô tả chính sách lịch sử; khi có khác biệt, README và tài liệu v3.2.3 được ưu tiên.
 
 ## v3.1.1: hoàn thiện bản nháp trong chính lượt chạy
 
@@ -46,7 +46,7 @@ Nếu bản nháp chưa vượt kiểm tra cục bộ, ứng dụng chuẩn hóa
 
 Mặc định `section_first` trong chế độ fresh/deep/adaptive. Khung bài xác định câu hỏi và đóng góp của từng mục; Gemini viết từng nhóm hai mục theo mục tiêu văn xuôi; giữ lại mục hợp lệ, chỉ thử lại mục thiếu hoặc yếu. Mọi sửa đổi sau đánh giá chất lượng vẫn qua kiểm duyệt đầy đủ, thử prompt và kiểm tra digest trước xuất. Không đổi ngưỡng chất lượng, model hoặc quota. `whole_article` còn là chính sách tương thích có chủ đích và phương án fallback khi khung bài không sử dụng được.
 
-Để tránh chạy nhầm commit, đặt `AI_TREND_EXPECTED_VERSION: "3.2.2"` trong env của job hiện tại (tùy chọn). Validate/full sẽ chặn phiên bản không khớp trước khi gọi API. Kiểm tra `git_sha` của báo cáo, `draft_generation_policy`, `draft_section_attempts`, `drafting_contracts` và `ready_output_paths` của run mới. Không dùng output cũ để nghiệm thu run mới.
+Để tránh chạy nhầm commit, đặt `AI_TREND_EXPECTED_VERSION: "3.2.3"` trong env của job hiện tại (tùy chọn). Validate/full sẽ chặn phiên bản không khớp trước khi gọi API. Kiểm tra `git_sha` của báo cáo, `draft_generation_policy`, `draft_section_attempts`, `drafting_contracts` và `ready_output_paths` của run mới. Không dùng output cũ để nghiệm thu run mới.
 
 Đọc [Báo cáo rà soát hệ thống](docs/SYSTEM-AUDIT-v3.2.0.md) và [QA](docs/QA-v3.2.0.md). Kiểm thử offline không thay thế thử nghiệm Gemini/GitHub Actions thực tế. Nếu nguồn hoặc chất lượng không đạt, vẫn không xuất bài. Không tự động đăng.
 
@@ -64,3 +64,13 @@ Giữ section-first và fresh-only. Tất cả nguồn đối chiếu được t
 - Nguồn tham khảo vẫn ở cuối bài; lưu ánh xạ nguồn và hồ sơ kiểm duyệt riêng. Tính chính xác kỹ thuật, tính nguyên bản và hiệu quả trên môi trường người đọc vẫn cần nghiệm thu thực tế; `ready` là trạng thái ứng dụng, không phải chứng nhận độc lập.
 
 Xem [Thiết kế Release QA](docs/RELEASE-QA-v3.2.2.md) và [Kết quả kiểm thử](docs/QA-v3.2.2.md).
+
+
+## v3.2.3: kiểm chứng điều kiện, dữ kiện rủi ro và giá trị mới
+
+- Giữ các đoạn nguồn về điều kiện truy cập, giới hạn, benchmark, giá và phiên bản trong context; đọc thêm tối đa bốn tài liệu chính thức liên kết từ trang chủ đề, không cộng thành nhiều nhà xuất bản độc lập. Không chạy mã sản phẩm.
+- Kiểm tra kế hoạch dùng sản phẩm hạn chế truy cập ngay trước khi viết. Cho phép một lần sửa phạm vi trong cùng lượt chạy. Mọi nhận định rủi ro phát hiện độc lập từ bản thảo cuối phải có phán quyết và đoạn bằng chứng có thật; kiểm tra lại số đo, đơn vị, điều kiện và các suy diễn từ token sang giá/độ trễ. Các lỗi chặn không được bù bằng điểm số cao.
+- Cấu trúc bài deep/adaptive/section-first có tối thiểu bốn mục phát triển, mục tiêu và giới hạn tối đa tùy loại bài. Giữ sàn văn xuôi và chất lượng. Chỉ mở rộng khi bổ sung nội dung hữu ích; chặn bổ sung gần như lặp lại, đưa các cặp đoạn nghi ngờ vào đánh giá biên tập.
+- Nhận diện tên sản phẩm con trong bài cũ, yêu cầu giải trình giá trị mới. RSS bảo toàn inline code, lưu code block riêng, tách feed description với toàn văn lấy từ trang bài viết. Không sử dụng bài đã đăng làm nguồn dữ kiện cho chủ đề mới.
+- Lưu `evidence-snapshot.json`, `risk_checks`, `related_checks`, quyết định integrity và digest bài cuối. `ready` chỉ là machine acceptance; `publication_state: rss_observed` chỉ khi khớp bài trong RSS; `qa_rejected` và `withdrawn` không còn là cản trở history. Không tự tuyên bố human-approved hoặc published.
+- Markdown/HTML vẫn đặt nguồn tham khảo cuối bài. Quota, model, lịch chạy, fresh-only và chống trùng không đổi. Cơ chế nhận diện rủi ro và thực thể là heuristic, không thay thế kiểm chứng ngữ nghĩa hoặc chạy sản phẩm thực tế. Xem [thiết kế](docs/EVIDENCE-INTELLIGENCE-v3.2.3.md) và [QA](docs/QA-v3.2.3.md).

@@ -38,7 +38,7 @@ def virtual_provider_clock(monkeypatch):
     from src import ai, storage
     clock=[storage.now()]
     def sleep(seconds):
-        clock[0]+=timedelta(seconds=max(0,seconds))
+        clock[0]+=timedelta(seconds=max(0.000001,seconds))
     monkeypatch.setattr(ai,'now',lambda:clock[0])
     monkeypatch.setattr(storage,'now',lambda:clock[0])
     monkeypatch.setattr(ai,'time',SimpleNamespace(sleep=sleep,monotonic=ai.time.monotonic))

@@ -28,6 +28,8 @@ def evidence_context(e, limit, query, quotes, technical=False):
     data = e.ai(limit)
     # One namespace only in AI payload: `id` is the citation/document ID.
     data.pop('source_id', None)
+    from .evidence_release import source_passages
+    data['critical_passages']=source_passages(e, 6 if limit>=1500 else 3)
     original = ' '.join(e.text.split())
     prefix = ' '.join(data['text'].split())
     head_end = len(prefix)

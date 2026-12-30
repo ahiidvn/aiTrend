@@ -23,6 +23,17 @@ def reviewed_targets(review,article):
             if x.get('verdict') not in ('pass','answered') or x.get('source_use') in ('derivative','uncertain') or x.get('missing'):
                 add(x.get('block_id'))
     for block in review.get('content_audit',{}).get('current_scan_overlap',{}).get('blocking_blocks',[]): add(block)
+    for item in review.get('risk_checks',[]):
+        if item.get('verdict') in ('contradicted','insufficient'): add(item.get('risk_id','').split(':',1)[0])
+    for item in review.get('content_audit',{}).get('access_conflicts',[]): add(item.get('block_id'))
+    for item in review.get('related_checks',[]):
+        if item.get('verdict')!='distinct':
+            for related in review.get('content_audit',{}).get('related_posts',[]):
+                if related['related_id']==item.get('related_id'):
+                    for block in related['blocks']: add(block)
+    for note in review.get('gate_errors',[]):
+        if note.startswith(('Risk evidence','Risk metric','Restricted access')):
+            for m in re.finditer(r'\b(?:section_\d+|workflow_\d+|metadata|intro|conclusion|limitations)\b',note): add(m.group())
     for item in (review.get('publication_qa') or {}).values():
         if item.get('verdict')!='pass': add(item.get('block_id'))
     for note in [*review.get('blocking_issues',[]),*review.get('factual_issues',[])]:

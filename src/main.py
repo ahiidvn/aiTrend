@@ -20,7 +20,7 @@ from .depth import enabled as deep_enabled, measure as measure_depth
 from .published import sync as sync_published, check as check_published
 from .release_qa import required as release_qa_required, contract as release_qa_contract, errors as release_qa_errors, risk_diagnostics
 
-APPLICATION_VERSION='3.2.2'
+APPLICATION_VERSION='3.2.3'
 
 STATUSES={'SUCCESS','PARTIAL_SUCCESS','NO_QUALIFIED_TOPICS','RATE_LIMITED','QUOTA_EXHAUSTED','CONFIG_ERROR','FAILED','DRY_RUN','DISCOVERY_ONLY','DEFERRED','QUALITY_REJECTED'}
 def report_base(run,mode):
@@ -96,7 +96,11 @@ def evaluate(root,s,t,a,ev,brief,ai,history,scoring,stage,plan=None):
     response_schema=ReleaseReview if strict_qa else Review
     if strict_qa:
         audit['release_qa_contract']=release_qa_contract(a)
-        audit['risk_passages']=risk_diagnostics(a)
+        from .evidence_release import inventory, availability_issues, article_blocks
+        from .published import related_sections
+        audit['risk_passages']=inventory(a,ev)
+        audit['access_conflicts']=availability_issues(article_blocks(a),ev)
+        audit['related_posts']=related_sections(a,getattr(ai,'published_posts',[]))
     ai.stage=stage
     contract=writing_contract(a,t,s)
     if fresh_only(s) and s.prompt_format_policy=='adaptive' and s.draft_generation_policy=='section_first':
@@ -106,13 +110,16 @@ def evaluate(root,s,t,a,ev,brief,ai,history,scoring,stage,plan=None):
     data=bounded_data(ev,{'stage':stage,'topic':t.model_dump(),'research_brief':brief.model_dump(),'article':a.model_dump(),'deterministic_errors':errs,'content_audit':audit,'writing_contract':contract,'source_policy':source_policy(t,ev,s),**({'editorial_plan':plan.model_dump()} if plan else {})},p,s,response_schema)
     code_errors=list(errs)
     review=ai.ask(p,data,response_schema,max_output=6500 if strict_qa else 6000)
+    if strict_qa:
+        from .evidence_release import bind_passages
+        review=bind_passages(review.model_copy(deep=True),ev)
     q=weighted(review.scores,scoring['quality'],QUALITY_MAX)
     if not review.supported: errs.append('AI reviewer found unsupported claims')
     if not review.original: errs.append('AI reviewer found insufficient originality')
     if review.fake_experience: errs.append('AI reviewer found fabricated experience')
     if review.factual_issues: errs.append('AI reviewer flagged factual issues')
     errs.extend(review_value_errors(review))
-    if strict_qa: errs.extend(release_qa_errors(review,a))
+    if strict_qa: errs.extend(release_qa_errors(review,a,ev,audit['related_posts']))
     if q<s.min_article_quality_score: errs.append('Quality score below threshold')
     floors={'accuracy':s.min_accuracy_score,'sources':s.min_source_score,'depth':s.min_depth_score,'utility':s.min_utility_score,'originality':s.min_originality_score,'seo':s.min_seo_score,'vietnamese':s.min_vietnamese_score,'formatting':s.min_formatting_score}
     for dimension,minimum in floors.items():
@@ -142,7 +149,12 @@ def evaluate(root,s,t,a,ev,brief,ai,history,scoring,stage,plan=None):
 
 def revision_feedback(review):
     """Send actionable feedback rather than the report's repeated full metrics."""
-    out={k:review[k] for k in ('scores','quality_score','criterion_notes','reader_value','issues','improvements','blocking_issues','factual_issues','publication_qa','supported','original','fake_experience','gate_errors','deterministic_errors') if k in review}
+    out={k:review[k] for k in ('scores','quality_score','criterion_notes','reader_value','issues','improvements','blocking_issues','factual_issues','publication_qa','risk_checks','related_checks','supported','original','fake_experience','gate_errors','deterministic_errors') if k in review}
+    if review.get('risk_checks') or review.get('content_audit',{}).get('access_conflicts'):
+        out['risk_passages']=review.get('content_audit',{}).get('risk_passages',[])
+        out['access_conflicts']=review.get('content_audit',{}).get('access_conflicts',[])
+    if review.get('related_checks'):
+        out['related_posts']=review.get('content_audit',{}).get('related_posts',[])
     if review.get('prompt_trials'):
         out['prompt_trials']=[{k:x[k] for k in ('index','status','failures','criteria') if k in x} for x in review['prompt_trials'] if x['status']=='failed']
     audit=review.get('integrity_audit')
@@ -241,6 +253,8 @@ def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring,resumed=False,plan=
             audit=audit_article(article,t,s,brief); audit['source_overlap']=overlap_report(article,ev)
             from .publication import publication_checks
             audit['publication_checks']=publication_checks(article,ev,strict_commands=s.prompt_format_policy=='adaptive' and fresh_only(s),product=t.product)
+            from .editorial import formatting_locations
+            audit['format_locations']=formatting_locations(article,ev,s)
             _,warns,count=validate_article(article,t,ev,history,s=s)
             result={'stage':'local_preflight','quality_score':None,'gate_passed':False,'gate_errors':errors,'deterministic_errors':errors,'content_audit':audit,'writing_contract':writing_contract(article,t,s),'editorial_version':EDITORIAL_VERSION,'review_skipped':True}
             return result,errors,sorted(set(warns+audit['warnings'])),count
@@ -411,6 +425,8 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                 report['status']='SUCCESS' if result.ok else 'FAILED'; return
         fetcher=fetcher or Fetcher(s)
         state.published_posts=sync_published(root,s,fetcher,report)
+        from .lifecycle import sync_history
+        sync_history(state,state.published_posts)
         if s.published_require_complete_index and s.published_dedup_enabled and report['published_feed']['status']!='synced':
             report['status']='DEFERRED'; report['warnings'].append('Complete published index required; skipped editorial generation'); return
         ev=collect(s,sources,fetcher,state,report,args.category,args.product,args.topic,force=clean_run or s.fresh_discovery or args.mode=='discovery-only')
@@ -483,10 +499,13 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
             pending_add(state,t,evidence,'qualified',s)
             state.save()
             research_trials+=1
+            ai.published_posts=state.published_posts
             if clean_run and s.prompt_format_policy=='adaptive':
                 from .project_docs import supplement
                 evidence=supplement(t,evidence,fetcher,s,report)
                 ai.current_scan_evidence=list({x.id:x for x in [*ev,*getattr(ai,'current_scan_evidence',[]),*evidence]}.values())
+            if clean_run:
+                checkpoint(root,run,t,evidence,'evidence_snapshot',[{'source':e.public(),'text':e.text,'sha256':digest(e.text)} for e in evidence],report)
             p=prompt(root,'article_writer')
             try:
                 restored=recoverable.get(topic_key(t))
@@ -504,6 +523,8 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                         from .trends import editorial_discovery_class
                         label,reason=editorial_discovery_class(evidence[0],s)
                         rd['discovery_classification']={'class':label,'reason':reason}
+                    from .published import research_related
+                    rd['published_related']=research_related(t,evidence,getattr(ai,'published_posts',[]))
                     ai.stage='research_brief'
                     brief,fixes=normalize_brief(ai.ask(rp,bounded_data(evidence,rd,rp,s,ResearchBrief),ResearchBrief,max_output=8000),evidence)
                     report.setdefault('citation_normalizations',[]).extend({'topic_id':topic_key(t),'stage':ai.stage,**f} for f in fixes)
@@ -551,12 +572,16 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                     warnings.append('An existing Blogger permalink has the same slug; review whether to update the existing post instead of publishing a new one')
                     review['existing_permalink_candidates']=overlap
                 internal=find_internal(t,sitemap,fetcher,article,brief) if not errors else []
+                if not errors and s.internal_links:
+                    internal=list(dict.fromkeys([x['url'] for x in review.get('content_audit',{}).get('related_posts',[])]+internal))[:5]
                 status='rejected' if errors else 'ready'
                 try: path=export(root,s,t,article,evidence,score,review,errors,warnings,count,internal,status,brief=brief)
                 except (ValueError,FileExistsError) as e:
                     errors.append('Render/validation failed: '+type(e).__name__); review['gate_passed']=False; review['gate_errors']=list(errors); status='rejected'; path=export(root,s,t,article,evidence,score,review,errors,warnings,count,[],status,brief=brief)
-                report['output_paths'].append(path); report['quality_gate_results'].append({'topic':t.title,'score':review.get('quality_score',0),'status':status,'errors':errors,'reader_value':review.get('reader_value',{}),'publication_qa':review.get('publication_qa'),'editorial_version':EDITORIAL_VERSION,'word_count':count,'content_audit':review.get('content_audit',{}),'writing_contract':writing_contract(article,t,s),'integrity_passed':review.get('integrity_audit',{}).get('passed',False),'audit_incomplete':review.get('audit_incomplete',False),'integrity_coverage':review.get('integrity_audit',{}).get('coverage',{}),'prompt_trial_status':[{'index':x['index'],'status':x['status']} for x in review.get('prompt_trials',[])]})
+                report['output_paths'].append(path); report['quality_gate_results'].append({'topic':t.title,'score':review.get('quality_score',0),'status':status,'errors':errors,'reader_value':review.get('reader_value',{}),'publication_qa':review.get('publication_qa'),'risk_checks':review.get('risk_checks',[]),'related_checks':review.get('related_checks',[]),'quality_article_digest':review.get('quality_article_digest'),'integrity_details':{k:v for k,v in review.get('integrity_audit',{}).items() if k in ('article_digest','passed','errors','fact_checks','block_checks','depth_checks','answer_checks','issues','coverage','thesis','counterargument','conditional_judgment','original_contribution')},'editorial_version':EDITORIAL_VERSION,'word_count':count,'content_audit':review.get('content_audit',{}),'writing_contract':writing_contract(article,t,s),'integrity_passed':review.get('integrity_audit',{}).get('passed',False),'audit_incomplete':review.get('audit_incomplete',False),'integrity_coverage':review.get('integrity_audit',{}).get('coverage',{}),'prompt_trial_status':[{'index':x['index'],'status':x['status']} for x in review.get('prompt_trials',[])]})
                 report['completion_queue'][-1].update(status=status,ending_deficit=measure_depth(article,t,s)['deficit'] if deep_enabled(s) else 0)
+                from .lifecycle import record_attempt
+                record_attempt(state,t,article,path,status,run)
                 if status=='ready':
                     report['ready_output_paths'].append(path)
                     if topic_key(t) in report['editorial_progress']: report['editorial_progress'][topic_key(t)].update(publishable=True,ready_path=path,last_quality_score=review.get('quality_score',0),remaining_errors=[])
@@ -641,7 +666,7 @@ def summary(report):
         lines.extend(['','## Fresh discovery policy','Every execution selects topics from the current scan; prior unfinished work is not queued.',f"Retired pending topics: {report.get('previous_work_ignored',{}).get('pending_topics',0)}",'Persistent editorial cache and historical checkpoints are not read.'])
     pub=report.get('published_feed')
     if pub:
-        lines.extend(['','## Published Blogger index',f"Status: {pub['status']}; posts: {pub['posts_indexed']}; body-text records (may be partial): {pub['full_text_posts']}; summary-only: {pub['summary_posts']}; permalink-only: {pub['sitemap_only_posts']}",f"Published duplicates skipped: {report.get('published_duplicates_skipped',0)}",'See published_duplicate_checks and published_feed in the run JSON.'])
+        lines.extend(['','## Published Blogger index',f"Status: {pub['status']}; posts: {pub['posts_indexed']}; full-content records: {pub['full_text_posts']}; RSS description records: {pub.get('feed_description_posts',0)}; summary-only: {pub['summary_posts']}; permalink-only: {pub['sitemap_only_posts']}",f"Published duplicates skipped: {report.get('published_duplicates_skipped',0)}",'See published_duplicate_checks and published_feed in the run JSON.'])
     budget=report.get('budget')
     if budget:
         lines.extend(['','## Gemini provider rate limits (per model)',f"Pacific day: {budget['pacific_day']}", 'No aggregate daily or per-run request cap.',f"Next Pacific midnight in configured timezone: {budget['next_reset_local']}",f"Pending topics: {report.get('pending_topics',0)}",'',budget['usage_note'],'','| Model | RPM | Input TPM | RPD | Local attempts | Local responses | Provider daily block |','|---|---:|---:|---:|---:|---:|---|'])

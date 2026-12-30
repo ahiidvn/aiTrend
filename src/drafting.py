@@ -55,7 +55,7 @@ def blueprint_errors(blueprint, contract):
     plans=blueprint.section_plans
     headings=[' '.join(x.heading.casefold().split()) for x in plans]
     errors=[]
-    if not contract['minimum_sections']<=len(plans)<=contract['minimum_sections']+2:
+    if not contract['minimum_sections']<=len(plans)<=contract.get('maximum_sections',contract['minimum_sections']+2):
         errors.append('Plan must have the required number of distinct sections (up to two extra)')
     if len(set(headings))!=len(headings) or any(not h for h in headings):
         errors.append('Section headings must be nonempty and unique')
@@ -78,8 +78,9 @@ def draft_article(root,s,t,ev,brief,plan,ai,prompt,bounded_data,checkpoint):
     from .publication import strip_citation_lines, citation_artifacts
     import re
     contract=profile(t,s)
-    payload={'topic':t.model_dump(),'research_brief':brief.model_dump(),'editorial_plan':plan.model_dump(),
-             'writing_contract':writing_contract(None,t,s),'source_policy':source_policy(t,ev,s),
+    from .published import research_related
+    payload={'published_related':research_related(t,ev,getattr(ai,'published_posts',[])),'topic':t.model_dump(),'research_brief':brief.model_dump(),'editorial_plan':plan.model_dump(),
+             'writing_contract':writing_contract(None,t,s),'blueprint_contract':{'minimum_sections':contract['minimum_sections'],'maximum_sections':contract.get('maximum_sections',contract['minimum_sections']+2),'target_sections':contract.get('preferred_sections',contract['minimum_sections'])},'source_policy':source_policy(t,ev,s),
              'website':s.target_website,'language':s.language}
     def fallback():
         # A malformed outline should not eliminate an otherwise viable topic.
@@ -89,7 +90,7 @@ def draft_article(root,s,t,ev,brief,plan,ai,prompt,bounded_data,checkpoint):
     for attempt in (1,2):
         ai.stage='draft_blueprint' if attempt==1 else 'draft_blueprint_retry'
         try:
-            response=ai.ask(p,bounded_data(ev,{**payload,'validation_errors':issues,'attempt':attempt},p,s,Blueprint),Blueprint,max_output=6000)
+            response=ai.ask(p,bounded_data(ev,{**payload,'validation_errors':issues,'attempt':attempt,**({'previous_blueprint':response.model_dump()} if attempt==2 and 'response' in locals() else {})},p,s,Blueprint),Blueprint,max_output=6000)
         except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable): raise
         except AIError:
             issues=['Blueprint response could not be obtained']; continue
@@ -98,7 +99,7 @@ def draft_article(root,s,t,ev,brief,plan,ai,prompt,bounded_data,checkpoint):
         if not issues:
             blueprint=response; break
     if blueprint is None:
-        ai.report.setdefault('drafting_fallbacks',[]).append({'topic_id':topic_key(t),'reason':issues})
+        ai.report.setdefault('drafting_fallbacks',[]).append({'topic_id':topic_key(t),'reason':issues,'expected_sections':contract['minimum_sections'],'actual_sections':len(response.section_plans) if 'response' in locals() else None})
         return fallback()
     article=blueprint.shell(); article.category=t.category
     section_plans=blueprint.section_plans; count=len(section_plans)

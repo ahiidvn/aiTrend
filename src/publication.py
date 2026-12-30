@@ -93,8 +93,12 @@ def style_diagnostics(article):
         for j,(other,q) in enumerate(blocks[:i]):
             if len(words(q))<35: continue
             overlap=len(sets[i]&sets[j])/max(1,min(len(sets[i]),len(sets[j])))
-            if overlap>=.32:
-                repeated.append({'blocks':[other,block],'containment':round(overlap,2),'note':'Check whether these passages repeat the same idea rather than develop it.'})
+            # A broader lexical signal surfaces paraphrased repetition for
+            # semantic review without claiming it detects all paraphrases.
+            wp=set(words(fold(p)))-stop; wq=set(words(fold(q)))-stop
+            lexical=len(wp&wq)/max(1,min(len(wp),len(wq)))
+            if overlap>=.32 or lexical>=.48:
+                repeated.append({'blocks':[other,block],'containment':round(overlap,2),'lexical_containment':round(lexical,2),'passages':[q[:450],p[:450]],'note':'Check whether these passages repeat the same idea rather than develop it.'})
     absolutist=[]
     for block,p in blocks:
         if re.search(r'\b(?:tuyet doi|bat buoc|nghiem ngat|dam bao|chac chan|tot nhat|khong the bo qua)\b',fold(p)):
@@ -131,3 +135,12 @@ def scan_overlap(article,evidence):
     return {'documents_compared':len(evidence),'narrative_tokens':total,'matched_words':len(covered),'matched_ratio':round(ratio,4),
             'matches':matches,'blocking_blocks':sorted({blocks[j][0] for j,_ in covered}) if errors else [],'errors':errors,
             'limitations':'Only documents collected this run; exact same-language overlap, not all paraphrases/translations or unseen websites.'}
+
+
+def redundant_addition(article,addition):
+    from .depth import paragraphs
+    from .intelligence import similarity
+    old=[p for s in article.sections for p in paragraphs(s.markdown)]
+    new=paragraphs(addition)
+    # Only reject clear restatements; nuanced related arguments remain for QA.
+    return bool(new and any(len(words(p))>=30 and any(similarity(p,q)>=.86 for q in old) for p in new))

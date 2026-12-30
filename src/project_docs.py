@@ -24,42 +24,61 @@ def same_repo_doc(anchor,url):
     except (ValueError,TypeError): return False
 
 
-def linked_docs(body,url):
-    if urlsplit(url).hostname!='github.com' or len(urlsplit(url).path.strip('/').split('/'))!=2: return []
+def official_doc(anchor,url):
+    try:
+        a,u=urlsplit(anchor),urlsplit(url)
+        host=(a.hostname or '').removeprefix('www.'); dest=(u.hostname or '').removeprefix('www.')
+        # Same host or subdomain of a known vendor root; no arbitrary shared TLD.
+        roots=('google','google.com','deepmind.google','developers.googleblog.com','github.com','openai.com','anthropic.com','claude.com','cursor.com','microsoft.com')
+        root=next((x for x in roots if host==x or host.endswith('.'+x)),None)
+        same=dest==host or bool(root and (dest==root or dest.endswith('.'+root)))
+        google_family=lambda h: any(h==r or h.endswith('.'+r) for r in ('google','google.com','google.dev','googleblog.com'))
+        same=same or (google_family(host) and google_family(dest))
+        if dest=='github.com': return False
+        if not same or u.scheme!='https' or u.username or u.password or u.query or len(u.path)<5 or any(x in ('..','.') for x in unquote(u.path).split('/')): return False
+        return bool(re.search(r'(?:docs?|developer|pricing|model|gemini|release|announc|update|launch|introduc|safety|access|availability|lyria|nano-banana|api|guide|security|changelog|reference)',dest+u.path,re.I)) and not re.search(r'\.(?:zip|exe|png|jpg|pdf|mp4|tar|gz)$',u.path,re.I)
+    except (ValueError,TypeError): return False
+
+
+def linked_docs(body,url,official=False):
+    repo=urlsplit(url).hostname=='github.com' and len(urlsplit(url).path.strip('/').split('/'))==2
+    if not repo and not official: return []
     soup=BeautifulSoup(body,'html.parser'); main=soup.select_one('article.markdown-body') or soup.find('article') or soup.find('main') or soup
     found=[]
     for a in main.select('a[href]'):
-        try: target=canonical_url(urljoin(url.rstrip('/')+'/',a['href']))
+        try: target=canonical_url(urljoin(url.rstrip('/')+'/' if repo else url,a['href']))
         except (FetchError,ValueError): continue
-        if not same_repo_doc(url,target) or target in found: continue
+        if target==url or target in found or not (same_repo_doc(url,target) if repo else official_doc(url,target)): continue
         found.append(target)
     def priority(u):
-        name=u.casefold().rsplit('/',1)[-1]
-        return (0 if any(x in name for x in ('cli','__main__','quickstart','install','usage','security','privacy','configuration','reference','architecture','backend','requirement','pyproject','package.json')) else 1 if 'readme' in name else 2)
-    return sorted(found,key=priority)[:8]
+        name=u.casefold()
+        return (0 if any(x in name for x in ('pricing','availability','access','cli','quickstart','install','security','privacy','configuration','reference','architecture','backend','requirement','pyproject','package.json','model','gemini','lyria','nano-banana')) else 1 if 'readme' in name else 2)
+    return sorted(found,key=priority)[:12]
 
 
 def supplement(topic,evidence,fetcher,s,report):
     if not evidence: return evidence
-    anchor=evidence[0]; links=getattr(anchor,'technical_links',[])
+    anchor=evidence[0]; repo=urlsplit(anchor.url).hostname=='github.com' and len(urlsplit(anchor.url).path.strip('/').split('/'))==2
+    links=getattr(anchor,'technical_links',[])
+    allowed=lambda u:same_repo_doc(anchor.url,u) if repo else anchor.official and official_doc(anchor.url,u)
     if not links: return evidence
     result=list(evidence); checked=0; rows=report.setdefault('project_document_checks',[])
     from .collect import extract_page
     from .intelligence import topic_key
     for url in links:
-        if checked>=2 or len(result)>=s.max_research_sources: break
-        if not same_repo_doc(anchor.url,url) or url in {e.url for e in result}: continue
+        if checked>=(2 if repo else 4) or len(result)>=s.max_research_sources: break
+        if not allowed(url) or url in {e.url for e in result}: continue
         checked+=1
         row={'topic_id':topic_key(topic),'url':url,'status':'unavailable'}
         try:
             final,body,_=fetcher.get(url)
-            if not same_repo_doc(anchor.url,final): raise FetchError('Redirect outside project documentation')
+            if not allowed(final): raise FetchError('Redirect outside project documentation')
             if final in {e.url for e in result}: row['status']='duplicate'; continue
             page=extract_page(body,s.max_source_chars)
             # No scraping claims from a navigation-only blob page.
             if len(page['text'])<180 or len(set(page['text'].split()))<25: row['status']='insufficient_text'; continue
             if page['text']==anchor.text or any(page['text']==x.text for x in result): row['status']='duplicate'; continue
-            doc=replace(anchor,id=digest(final)[:16],url=final,title=page['title'] or url.rsplit('/',1)[-1],text=page['text'],published=page['published'],updated=page['updated'],accessed=stamp(),signal=0,signal_type='',signal_url='',signal_details={'fresh_observation':True,'supplemental_project_doc':True},technical_links=[])
+            doc=replace(anchor,id=digest(final)[:16],url=final,title=page['title'] or url.rsplit('/',1)[-1],text=page['text'],published=page['published'],updated=page['updated'],accessed=stamp(),signal=0,signal_type='',signal_url='',signal_details={'fresh_observation':True,'supplemental_project_doc':repo,'supplemental_official_doc':not repo},technical_links=[])
             result.append(doc); row.update(status='fetched',source_id=doc.id)
         except Exception as exc:
             row['reason']=type(exc).__name__

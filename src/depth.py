@@ -42,6 +42,11 @@ def profile(t,s):
                         prompt_fields={},minimum_ai_steps=1 if c in PROMPTS else 0,
                         workflow_required=c in PROMPTS|{'Practical Workflow','How-to Tutorial'} and (c in PROMPTS or t.category=='prompts'),
                         minimum_workflow_steps=1,minimum_workflow_context_words=0)
+        from .config import fresh_only
+        if fresh_only(s) and s.draft_generation_policy=='section_first':
+            # Keep actual prose floor and per-section substance; permit a
+            # compact coherent structure instead of forcing redundant headings.
+            contract.update(preferred_sections=sections,maximum_sections=sections+2,minimum_sections=4,minimum_developed_sections=min(4,sections-1))
     return contract
 
 
