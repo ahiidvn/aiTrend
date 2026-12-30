@@ -1,0 +1,171 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_gate_batch_1_9",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.7",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-30T18:31:33.442721+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-30T18:43:01.777889+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "requested_ids": [
+      "feature_scope",
+      "privacy",
+      "reader_intent"
+    ],
+    "mode": "gate_batch",
+    "raw": {
+      "gates": [
+        {
+          "gate_id": "feature_scope",
+          "verdict": "revise",
+          "block_id": "section_3",
+          "article_excerpt": "@a:690c16424da27a7ceb8c",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "@s:1419992269d5b97b2450",
+          "reason": "The manuscript suggests implementing deterministic policies as a security measure for AI agents without defining the operational scope, prerequisites, or platform compatibility in the context of Vietnam or specific AI environments.",
+          "correction": "Explicitly state that these policies are conceptual frameworks dependent on specific architectural implementations and clarify that no automated enforcement tools are currently provided."
+        },
+        {
+          "gate_id": "privacy",
+          "verdict": "not_applicable",
+          "block_id": "section_2",
+          "article_excerpt": "@a:77088350fb8c8df149ec",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "@s:6544a85045947ed31988",
+          "reason": "The manuscript discusses honeypots as a security analysis tool, not as a mechanism involving user personal data processing, consent, or management.",
+          "correction": "N/A"
+        },
+        {
+          "gate_id": "reader_intent",
+          "verdict": "revise",
+          "block_id": "section_4",
+          "article_excerpt": "@a:0af1f789d0ccbb3b213a",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "@s:7fa0fbb479046298c102",
+          "reason": "The reader intent to know how to apply these concepts and what to check is met with high-level advice rather than actionable steps or concrete failure handling documentation.",
+          "correction": "Include a disclaimer that the checklist provided is a heuristic approach and define specific failure handling or verification triggers as indicated in the source material."
+        }
+      ]
+    },
+    "resolved": {
+      "gates": [
+        {
+          "gate_id": "feature_scope",
+          "verdict": "revise",
+          "block_id": "section_3",
+          "article_excerpt": "Chuyển dịch sang chính sách xác định (Deterministic Policies) Điều mình luôn trăn trở trong việc triển khai AI agent là sự phụ thuộc quá mức vào khả năng suy luận tự thân của LLM để đảm bảo an toàn. Niels Provos đã chỉ ra một rủi ro cốt lõi khi chúng ta trao cho agent toàn bộ đặc quyền: một hệ thống không thể dự đoán được các phán đoán của chính nó sẽ rất khó kiểm soát khi gặp tình huống lạ. \"He sees AI agents being handed broad access and wants deterministic policies a human can review.\" Thay vì phó mặc cho mô hình tự quyết định xem hành động nào là hợp lệ, việc thiết lập các chính sách xác định (deterministic policies) trở thành rào cản cần thiết.",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "He sees AI agents being handed broad access and wants deterministic policies a human can review.",
+          "reason": "The manuscript suggests implementing deterministic policies as a security measure for AI agents without defining the operational scope, prerequisites, or platform compatibility in the context of Vietnam or specific AI environments.",
+          "correction": "Explicitly state that these policies are conceptual frameworks dependent on specific architectural implementations and clarify that no automated enforcement tools are currently provided."
+        },
+        {
+          "gate_id": "privacy",
+          "verdict": "not_applicable",
+          "block_id": "section_2",
+          "article_excerpt": "Honeypot trong thời đại AI: Từ bẫy server đến bẫy suy luận Khái niệm honeypot vốn dĩ rất quen thuộc trong bảo mật mạng truyền thống, nhưng mình nhận thấy nó đang mang một ý nghĩa mới mẻ khi đặt vào ngữ cảnh AI. Các hệ thống bẫy kỹ thuật số được thiết kế với giả định rằng không có người dùng thật sự nào nên tiếp cận chúng, từ đó giúp người vận hành ghi nhận toàn bộ các thao tác thăm dò từ bên ngoài.",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "A honeypot has no real users, so anyone poking at it is probably up to no good",
+          "reason": "The manuscript discusses honeypots as a security analysis tool, not as a mechanism involving user personal data processing, consent, or management.",
+          "correction": "N/A"
+        },
+        {
+          "gate_id": "reader_intent",
+          "verdict": "revise",
+          "block_id": "section_4",
+          "article_excerpt": "@a:0af1f789d0ccbb3b213a",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "I basically created a website with compelling-looking articles and lots of different prompt injections",
+          "reason": "The reader intent to know how to apply these concepts and what to check is met with high-level advice rather than actionable steps or concrete failure handling documentation.",
+          "correction": "Include a disclaimer that the checklist provided is a heuristic approach and define specific failure handling or verification triggers as indicated in the source material."
+        }
+      ]
+    }
+  }
+}

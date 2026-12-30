@@ -1,0 +1,276 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_gate_batch_1_8",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.7",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-30T18:31:33.442721+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-30T18:43:01.777889+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "requested_ids": [
+      "feature_scope",
+      "privacy",
+      "source_coverage",
+      "reader_intent",
+      "information_gain",
+      "editorial_quality",
+      "practical_validation",
+      "topic_and_seo"
+    ],
+    "mode": "gate_batch",
+    "raw": {
+      "gates": [
+        {
+          "gate_id": "feature_scope",
+          "verdict": "pass",
+          "block_id": "metadata",
+          "article_excerpt": "@a:ec74f20bfa9e1c132022",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "@s:b7803d9b5b2b2945500b",
+          "reason": "The manuscript discusses security concepts including AI agents and honeypots as presented by Niels Provos; no specific restricted geographic or release-gated product features are promised.",
+          "correction": ""
+        },
+        {
+          "gate_id": "privacy",
+          "verdict": "not_applicable",
+          "block_id": "metadata",
+          "article_excerpt": "@a:ec74f20bfa9e1c132022",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "@s:b7803d9b5b2b2945500b",
+          "reason": "The manuscript does not collect, process, or discuss the handling of user-specific sensitive data or privacy policy enforcement for the reader's data.",
+          "correction": ""
+        },
+        {
+          "gate_id": "source_coverage",
+          "verdict": "revise",
+          "block_id": "section_1",
+          "article_excerpt": "@a:11c91389e5e7da1a51b2",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "@s:f05bc0ff48418164acf7",
+          "reason": "The manuscript asserts that engineers must proactively catalog and run automated scans on core code as a standard, which is not supported by the cited source that describes a specific manual investigation performed by Niels Provos.",
+          "correction": "Reframing the suggestion as an editorial recommendation rather than a required engineering standard, aligned with the source's description of personal investigative practices."
+        },
+        {
+          "gate_id": "reader_intent",
+          "verdict": "pass",
+          "block_id": "section_4",
+          "article_excerpt": "@a:0af1f789d0ccbb3b213a",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "@s:1419992269d5b97b2450",
+          "reason": "The manuscript provides actionable, expert-led guidance on AI agent security practices that aligns with the requested reader questions.",
+          "correction": ""
+        },
+        {
+          "gate_id": "information_gain",
+          "verdict": "pass",
+          "block_id": "section_3",
+          "article_excerpt": "@a:690c16424da27a7ceb8c",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "@s:1419992269d5b97b2450",
+          "reason": "Each section contributes specific security concepts and reasoning regarding deterministic policies and modern honeypot application.",
+          "correction": ""
+        },
+        {
+          "gate_id": "editorial_quality",
+          "verdict": "pass",
+          "block_id": "metadata",
+          "article_excerpt": "@a:ec74f20bfa9e1c132022",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "@s:b7803d9b5b2b2945500b",
+          "reason": "The manuscript is written in clear, expert-level Vietnamese without padding or corporate jargon.",
+          "correction": ""
+        },
+        {
+          "gate_id": "practical_validation",
+          "verdict": "pass",
+          "block_id": "section_4",
+          "article_excerpt": "@a:0af1f789d0ccbb3b213a",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "@s:7fa0fbb479046298c102",
+          "reason": "The manuscript provides a clear checklist and method for validating AI agent permissions, which is supported by the context of modern honeypot usage.",
+          "correction": ""
+        },
+        {
+          "gate_id": "topic_and_seo",
+          "verdict": "pass",
+          "block_id": "metadata",
+          "article_excerpt": "@a:ec74f20bfa9e1c132022",
+          "source_id": "a9dc05f0a17d340b",
+          "source_excerpt": "@s:95f67b5381d89c14694b",
+          "reason": "The metadata correctly identifies the product (GitHub Blog) and topic relevance to Niels Provos's security insights.",
+          "correction": ""
+        }
+      ]
+    },
+    "resolved": {
+      "gates": [
+        {
+          "gate_id": "feature_scope",
+          "verdict": "pass",
+          "block_id": "metadata",
+          "article_excerpt": "Tư duy phòng thủ: Bài học từ Niels Provos về bảo mật AI và mã nguồn cũ Tư duy bảo mật AI agent và honeypot từ Niels Provos Phân tích tư duy bảo mật của Niels Provos, từ bài học lỗi OpenBSD đến việc thiết lập chính sách xác định cho AI agent và honeypot hiện đại. Chúng ta thường mặc định mã nguồn cũ là an toàn. Tuy nhiên, góc nhìn của Niels Provos nhắc nhở rằng rủi ro tồn tại dai dẳng, đòi hỏi sự chuyển dịch sang các chính sách bảo mật xác định thay vì đặt niềm tin mù quáng vào các hệ thống tự động. bảo mật AI agent honeypot niels-provos tư duy bảo mật",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "@s:b7803d9b5b2b2945500b",
+          "reason": "The manuscript discusses security concepts including AI agents and honeypots as presented by Niels Provos; no specific restricted geographic or release-gated product features are promised.",
+          "correction": ""
+        },
+        {
+          "gate_id": "privacy",
+          "verdict": "not_applicable",
+          "block_id": "metadata",
+          "article_excerpt": "Tư duy phòng thủ: Bài học từ Niels Provos về bảo mật AI và mã nguồn cũ Tư duy bảo mật AI agent và honeypot từ Niels Provos Phân tích tư duy bảo mật của Niels Provos, từ bài học lỗi OpenBSD đến việc thiết lập chính sách xác định cho AI agent và honeypot hiện đại. Chúng ta thường mặc định mã nguồn cũ là an toàn. Tuy nhiên, góc nhìn của Niels Provos nhắc nhở rằng rủi ro tồn tại dai dẳng, đòi hỏi sự chuyển dịch sang các chính sách bảo mật xác định thay vì đặt niềm tin mù quáng vào các hệ thống tự động. bảo mật AI agent honeypot niels-provos tư duy bảo mật",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "@s:b7803d9b5b2b2945500b",
+          "reason": "The manuscript does not collect, process, or discuss the handling of user-specific sensitive data or privacy policy enforcement for the reader's data.",
+          "correction": ""
+        },
+        {
+          "gate_id": "source_coverage",
+          "verdict": "revise",
+          "block_id": "section_1",
+          "article_excerpt": "Việc xem xét lại mã nguồn cũ đòi hỏi một phương pháp kiểm tra thực tế dựa trên các công cụ rà soát hiện đại. Khi các mô hình phân tích tiên tiến được áp dụng vào các dự án lâu năm, chúng có thể bóc tách các tầng logic phức tạp mà con người đã bỏ quên trong nhiều thập kỷ. Để kiểm chứng tính toàn vẹn của mã nguồn, các kỹ sư cần chủ động lập danh mục các đoạn code cốt lõi chưa từng được cập nhật và chạy quét tự động bằng các công cụ kiểm tra bảo mật mới nhất nhằm phát hiện sớm các điểm yếu tiềm ẩn trước khi chúng bị khai thác ngoài thực tế.",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "When Niels Provos heard about it, he did what any curious engineer would do: he downloaded the Git repo and started reading through old commit messages.",
+          "reason": "The manuscript asserts that engineers must proactively catalog and run automated scans on core code as a standard, which is not supported by the cited source that describes a specific manual investigation performed by Niels Provos.",
+          "correction": "Reframing the suggestion as an editorial recommendation rather than a required engineering standard, aligned with the source's description of personal investigative practices."
+        },
+        {
+          "gate_id": "reader_intent",
+          "verdict": "pass",
+          "block_id": "section_4",
+          "article_excerpt": "@a:0af1f789d0ccbb3b213a",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "He sees AI agents being handed broad access and wants deterministic policies a human can review.",
+          "reason": "The manuscript provides actionable, expert-led guidance on AI agent security practices that aligns with the requested reader questions.",
+          "correction": ""
+        },
+        {
+          "gate_id": "information_gain",
+          "verdict": "pass",
+          "block_id": "section_3",
+          "article_excerpt": "Chuyển dịch sang chính sách xác định (Deterministic Policies) Điều mình luôn trăn trở trong việc triển khai AI agent là sự phụ thuộc quá mức vào khả năng suy luận tự thân của LLM để đảm bảo an toàn. Niels Provos đã chỉ ra một rủi ro cốt lõi khi chúng ta trao cho agent toàn bộ đặc quyền: một hệ thống không thể dự đoán được các phán đoán của chính nó sẽ rất khó kiểm soát khi gặp tình huống lạ. \"He sees AI agents being handed broad access and wants deterministic policies a human can review.\" Thay vì phó mặc cho mô hình tự quyết định xem hành động nào là hợp lệ, việc thiết lập các chính sách xác định (deterministic policies) trở thành rào cản cần thiết.",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "He sees AI agents being handed broad access and wants deterministic policies a human can review.",
+          "reason": "Each section contributes specific security concepts and reasoning regarding deterministic policies and modern honeypot application.",
+          "correction": ""
+        },
+        {
+          "gate_id": "editorial_quality",
+          "verdict": "pass",
+          "block_id": "metadata",
+          "article_excerpt": "Tư duy phòng thủ: Bài học từ Niels Provos về bảo mật AI và mã nguồn cũ Tư duy bảo mật AI agent và honeypot từ Niels Provos Phân tích tư duy bảo mật của Niels Provos, từ bài học lỗi OpenBSD đến việc thiết lập chính sách xác định cho AI agent và honeypot hiện đại. Chúng ta thường mặc định mã nguồn cũ là an toàn. Tuy nhiên, góc nhìn của Niels Provos nhắc nhở rằng rủi ro tồn tại dai dẳng, đòi hỏi sự chuyển dịch sang các chính sách bảo mật xác định thay vì đặt niềm tin mù quáng vào các hệ thống tự động. bảo mật AI agent honeypot niels-provos tư duy bảo mật",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "@s:b7803d9b5b2b2945500b",
+          "reason": "The manuscript is written in clear, expert-level Vietnamese without padding or corporate jargon.",
+          "correction": ""
+        },
+        {
+          "gate_id": "practical_validation",
+          "verdict": "pass",
+          "block_id": "section_4",
+          "article_excerpt": "@a:0af1f789d0ccbb3b213a",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "I basically created a website with compelling-looking articles and lots of different prompt injections",
+          "reason": "The manuscript provides a clear checklist and method for validating AI agent permissions, which is supported by the context of modern honeypot usage.",
+          "correction": ""
+        },
+        {
+          "gate_id": "topic_and_seo",
+          "verdict": "pass",
+          "block_id": "metadata",
+          "article_excerpt": "Tư duy phòng thủ: Bài học từ Niels Provos về bảo mật AI và mã nguồn cũ Tư duy bảo mật AI agent và honeypot từ Niels Provos Phân tích tư duy bảo mật của Niels Provos, từ bài học lỗi OpenBSD đến việc thiết lập chính sách xác định cho AI agent và honeypot hiện đại. Chúng ta thường mặc định mã nguồn cũ là an toàn. Tuy nhiên, góc nhìn của Niels Provos nhắc nhở rằng rủi ro tồn tại dai dẳng, đòi hỏi sự chuyển dịch sang các chính sách bảo mật xác định thay vì đặt niềm tin mù quáng vào các hệ thống tự động. bảo mật AI agent honeypot niels-provos tư duy bảo mật",
+          "source_id": "a9dc05f0a17d340b",
+          "source_excerpt": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+          "reason": "The metadata correctly identifies the product (GitHub Blog) and topic relevance to Niels Provos's security insights.",
+          "correction": ""
+        }
+      ]
+    }
+  }
+}

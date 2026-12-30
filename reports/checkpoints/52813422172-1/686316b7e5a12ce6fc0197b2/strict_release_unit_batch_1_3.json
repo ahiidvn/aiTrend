@@ -1,0 +1,264 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_unit_batch_1_3",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.7",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-30T18:31:33.442721+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-30T18:43:01.777889+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "requested_ids": [
+      "section_1:3",
+      "section_2:1",
+      "section_2:2",
+      "section_2:3"
+    ],
+    "mode": "unit_batch",
+    "raw": {
+      "units": [
+        {
+          "unit_id": "section_1:3",
+          "verdict": "revise",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "@a:11c91389e5e7da1a51b2",
+              "kind": "capability",
+              "operation": "analyze",
+              "verdict": "unsupported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:f05bc0ff48418164acf7",
+              "reason": "The source discusses Niels Provos downloading an old Git repository after hearing about an OpenBSD vulnerability, but does not state that engineers must proactively catalog and run automated scans on untouched core code using modern security tools.",
+              "correction": "Bỏ hoặc sửa lại khẳng định về việc bắt buộc chạy quét tự động dựa trên nguồn được cung cấp."
+            }
+          ],
+          "reason": "Đơn vị chứa các khuyến nghị kỹ thuật chưa được chứng thực đầy đủ từ nguồn.",
+          "correction": "Hiệu chỉnh lại các bước kiểm tra mã nguồn cũ cho sát với ngữ cảnh thực tế của bài viết gốc."
+        },
+        {
+          "unit_id": "section_2:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "@a:77088350fb8c8df149ec",
+              "kind": "other",
+              "operation": "read",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:6544a85045947ed31988",
+              "reason": "Nội dung phản ánh chính xác khái niệm honeypot truyền thống không có người dùng thật và ghi nhận thao tác thăm dò từ bên ngoài.",
+              "correction": "Không cần sửa đổi."
+            }
+          ],
+          "reason": "Định nghĩa honeypot truyền thống khớp với nguồn tài liệu.",
+          "correction": "Không có."
+        },
+        {
+          "unit_id": "section_2:2",
+          "verdict": "pass",
+          "classification": "editorial",
+          "claims": [
+            {
+              "article_excerpt": "@a:d2e306a08c48fa9b19e5",
+              "kind": "capability",
+              "operation": "analyze",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:72f08eb5d8023934b2ed",
+              "reason": "Đoạn văn phân tích cách ứng dụng ý tưởng honeypot trong ngữ cảnh AI agent để quan sát hành vi bẫy suy luận và prompt injection khớp với thông tin trong nguồn.",
+              "correction": "Không cần sửa đổi."
+            }
+          ],
+          "reason": "Nội dung mang tính phân tích chuyên môn hợp lý dựa trên ý tưởng honeypot AI trong bài gốc.",
+          "correction": "Không có."
+        },
+        {
+          "unit_id": "section_2:3",
+          "verdict": "pass",
+          "classification": "editorial",
+          "claims": [
+            {
+              "article_excerpt": "@a:4c1ab75be326ce1a0489",
+              "kind": "other",
+              "operation": "analyze",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:1419992269d5b97b2450",
+              "reason": "Phản ánh đúng tinh thần quan tâm đến chính sách kiểm soát và hành vi của agent khi được cấp quyền truy cập rộng.",
+              "correction": "Không cần sửa đổi."
+            }
+          ],
+          "reason": "Phân tích điểm mù và hành vi của agent bám sát nội dung bài phỏng vấn.",
+          "correction": "Không có."
+        }
+      ]
+    },
+    "resolved": {
+      "units": [
+        {
+          "unit_id": "section_1:3",
+          "verdict": "revise",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "Việc xem xét lại mã nguồn cũ đòi hỏi một phương pháp kiểm tra thực tế dựa trên các công cụ rà soát hiện đại. Khi các mô hình phân tích tiên tiến được áp dụng vào các dự án lâu năm, chúng có thể bóc tách các tầng logic phức tạp mà con người đã bỏ quên trong nhiều thập kỷ. Để kiểm chứng tính toàn vẹn của mã nguồn, các kỹ sư cần chủ động lập danh mục các đoạn code cốt lõi chưa từng được cập nhật và chạy quét tự động bằng các công cụ kiểm tra bảo mật mới nhất nhằm phát hiện sớm các điểm yếu tiềm ẩn trước khi chúng bị khai thác ngoài thực tế.",
+              "kind": "capability",
+              "operation": "analyze",
+              "verdict": "unsupported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "When Niels Provos heard about it, he did what any curious engineer would do: he downloaded the Git repo and started reading through old commit messages.",
+              "reason": "The source discusses Niels Provos downloading an old Git repository after hearing about an OpenBSD vulnerability, but does not state that engineers must proactively catalog and run automated scans on untouched core code using modern security tools.",
+              "correction": "Bỏ hoặc sửa lại khẳng định về việc bắt buộc chạy quét tự động dựa trên nguồn được cung cấp."
+            }
+          ],
+          "reason": "Đơn vị chứa các khuyến nghị kỹ thuật chưa được chứng thực đầy đủ từ nguồn.",
+          "correction": "Hiệu chỉnh lại các bước kiểm tra mã nguồn cũ cho sát với ngữ cảnh thực tế của bài viết gốc."
+        },
+        {
+          "unit_id": "section_2:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "Honeypot trong thời đại AI: Từ bẫy server đến bẫy suy luận Khái niệm honeypot vốn dĩ rất quen thuộc trong bảo mật mạng truyền thống, nhưng mình nhận thấy nó đang mang một ý nghĩa mới mẻ khi đặt vào ngữ cảnh AI. Các hệ thống bẫy kỹ thuật số được thiết kế với giả định rằng không có người dùng thật sự nào nên tiếp cận chúng, từ đó giúp người vận hành ghi nhận toàn bộ các thao tác thăm dò từ bên ngoài.",
+              "kind": "other",
+              "operation": "read",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "A honeypot has no real users, so anyone poking at it is probably up to no good",
+              "reason": "Nội dung phản ánh chính xác khái niệm honeypot truyền thống không có người dùng thật và ghi nhận thao tác thăm dò từ bên ngoài.",
+              "correction": "Không cần sửa đổi."
+            }
+          ],
+          "reason": "Định nghĩa honeypot truyền thống khớp với nguồn tài liệu.",
+          "correction": "Không có."
+        },
+        {
+          "unit_id": "section_2:2",
+          "verdict": "pass",
+          "classification": "editorial",
+          "claims": [
+            {
+              "article_excerpt": "Trong kỷ nguyên AI, mình quan tâm đến cách áp dụng ý tưởng này để tạo ra các nội dung bẫy mang tính suy luận. Bạn có thể thiết lập các trang nội dung giả định với các đoạn prompt injection hấp dẫn để quan sát xem AI agent của mình hoặc bot bên ngoài sẽ phản ứng thế nào. Khi một tác nhân tương tác với dữ liệu mà không có người dùng chân chính nào nên truy cập, hệ thống lập tức nhận được tín hiệu cảnh báo sớm. Thay vì cố gắng chặn mọi đầu vào, việc tạo ra môi trường quan sát cho phép chúng ta chủ động theo dõi cách AI xử lý các tình huống bất thường thay vì để chúng tự vận hành trong không gian kín.",
+              "kind": "capability",
+              "operation": "analyze",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "to be thousands of them, each with its own convincing operating system and services. In 2026, he wondered what a modern honeypot for AI agents would look like. Agents can misbehave because of prompt injection or intent drift over multiple turns, and many people run",
+              "reason": "Đoạn văn phân tích cách ứng dụng ý tưởng honeypot trong ngữ cảnh AI agent để quan sát hành vi bẫy suy luận và prompt injection khớp với thông tin trong nguồn.",
+              "correction": "Không cần sửa đổi."
+            }
+          ],
+          "reason": "Nội dung mang tính phân tích chuyên môn hợp lý dựa trên ý tưởng honeypot AI trong bài gốc.",
+          "correction": "Không có."
+        },
+        {
+          "unit_id": "section_2:3",
+          "verdict": "pass",
+          "classification": "editorial",
+          "claims": [
+            {
+              "article_excerpt": "Việc mở rộng cách tiếp cận này sang môi trường agent giúp chúng ta hiểu rõ hơn về các điểm mù trong quá trình tự động hóa. Khi bot hoặc agent tự trị dò tìm các liên kết ẩn, cách chúng phản hồi lại các chỉ dẫn cài cắm sẵn sẽ bộc lộ ý đồ thao túng hoặc khả năng bị dẫn dắt bởi dữ liệu bên ngoài. Thay vì phỏng đoán độ an toàn của hệ thống qua tài liệu lý thuyết, việc dựng lên các không gian bẫy kiểm soát giúp tạo ra dữ liệu thực tế về hành vi của agent trước khi cấp cho chúng các quyền hạn sâu hơn vào hệ thống hạ tầng.",
+              "kind": "other",
+              "operation": "analyze",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "He sees AI agents being handed broad access and wants deterministic policies a human can review.",
+              "reason": "Phản ánh đúng tinh thần quan tâm đến chính sách kiểm soát và hành vi của agent khi được cấp quyền truy cập rộng.",
+              "correction": "Không cần sửa đổi."
+            }
+          ],
+          "reason": "Phân tích điểm mù và hành vi của agent bám sát nội dung bài phỏng vấn.",
+          "correction": "Không có."
+        }
+      ]
+    }
+  }
+}

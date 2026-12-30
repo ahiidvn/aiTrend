@@ -1,0 +1,446 @@
+{
+  "status": "rejected",
+  "topic_score": 83.0,
+  "quality_score": null,
+  "review": {
+    "stage": "local_preflight",
+    "quality_score": null,
+    "gate_passed": false,
+    "gate_errors": [
+      "Deep editorial prose insufficient"
+    ],
+    "deterministic_errors": [
+      "Deep editorial prose insufficient"
+    ],
+    "content_audit": {
+      "depth": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 1471,
+        "introduction_words": 154,
+        "conclusion_words": 71,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Tối ưu hóa tài nguyên với Sparse Checkout",
+            "words": 342,
+            "paragraph_words": [
+              92,
+              142,
+              108
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Thiết lập nền tảng Python chuẩn mực",
+            "words": 304,
+            "paragraph_words": [
+              139,
+              165
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Lựa chọn Provider: Cloud hay Local?",
+            "words": 309,
+            "paragraph_words": [
+              71,
+              112,
+              126
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Bài học số 17: Ranh giới của cấu hình phức tạp",
+            "words": 291,
+            "paragraph_words": [
+              88,
+              109,
+              94
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 4,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Thực hiện Sparse Checkout để tiết kiệm dung lượng",
+            "kind": "command",
+            "context_words": {
+              "input": 3,
+              "expected_output": 20,
+              "validation": 16,
+              "handoff": 12
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 29,
+        "errors": [
+          "Deep editorial prose insufficient"
+        ]
+      },
+      "policy_version": "3.2.7",
+      "narrative_words": 1471,
+      "section_narrative_words": [
+        342,
+        304,
+        309,
+        291
+      ],
+      "prompt_words": 28,
+      "repeated_long_sentence_count": 0,
+      "near_duplicate_paragraphs": 0,
+      "repeated_word_ratio": 0.0,
+      "generic_headings": [],
+      "potential_boilerplate_count": 0,
+      "keyword": "hướng dẫn học Generative AI Microsoft",
+      "exact_keyword_occurrences": 0,
+      "errors": [
+        "Deep editorial prose insufficient"
+      ],
+      "warnings": [],
+      "source_overlap": {
+        "method": "12-token contiguous overlap; prose only; collected evidence only",
+        "narrative_tokens": 1471,
+        "matched_tokens": 15,
+        "matched_ratio": 0.0102,
+        "sources": [
+          {
+            "source_id": "0a41148a11d40ce6",
+            "matched_words": 15
+          },
+          {
+            "source_id": "634bc6b884a63011",
+            "matched_words": 15
+          },
+          {
+            "source_id": "a42a942dfb1aceb7",
+            "matched_words": 15
+          }
+        ],
+        "errors": [],
+        "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+      },
+      "publication_checks": {
+        "errors": [],
+        "command_evidence": [],
+        "workflow_classification": [
+          {
+            "block_id": "workflow_1",
+            "declared_kind": "command",
+            "detected_kind": "command"
+          }
+        ],
+        "syntax_checks": [
+          {
+            "block_id": "section_1",
+            "command": "git clone --filter=blob:none --sparse https://github.com/microsoft/generative-ai-for-beginners.git",
+            "status": "parsed",
+            "scope": "bash parse only"
+          },
+          {
+            "block_id": "section_1",
+            "command": "git sparse-checkout set --no-cone ' /* ' ' !translations ' ' !translated_images '",
+            "status": "parsed",
+            "scope": "bash parse only"
+          },
+          {
+            "block_id": "workflow_1",
+            "command": "git clone --filter=blob:none --sparse https://github.com/microsoft/generative-ai-for-beginners.git && cd generative-ai-for-beginners && git sparse-checkout set --no-cone ' /* ' ' !translations ' ' !translated_images '",
+            "status": "parsed",
+            "scope": "bash parse only"
+          }
+        ],
+        "scope": "Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim."
+      },
+      "format_locations": [],
+      "verbatim_overlap_locations": {
+        "threshold_tokens": 20,
+        "matched_token_count": 0,
+        "locations": [],
+        "blocking_blocks": [],
+        "errors": []
+      }
+    },
+    "writing_contract": {
+      "minimum_total_words": 1500,
+      "target_total_words": 2000,
+      "minimum_narrative_words": 1500,
+      "target_narrative_words": 2000,
+      "minimum_sections": 4,
+      "target_sections": 7,
+      "target_words_per_section": 303,
+      "workflow_required": true,
+      "require_three_ai_prompts": false,
+      "minimum_ai_prompt_words": 0,
+      "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+      "minimum_developed_sections": 4,
+      "minimum_section_words": 140,
+      "minimum_paragraph_words": 35,
+      "minimum_developed_paragraphs": 2,
+      "target_ai_prompt_words": null,
+      "prompt_fields": {},
+      "minimum_ai_steps": 0,
+      "minimum_workflow_steps": 1,
+      "minimum_workflow_context_words": 0,
+      "prompt_format_policy": "adaptive",
+      "preferred_sections": 6,
+      "maximum_sections": 8,
+      "depth_profile": "deep",
+      "depth_measurement": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 1471,
+        "introduction_words": 154,
+        "conclusion_words": 71,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Tối ưu hóa tài nguyên với Sparse Checkout",
+            "words": 342,
+            "paragraph_words": [
+              92,
+              142,
+              108
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Thiết lập nền tảng Python chuẩn mực",
+            "words": 304,
+            "paragraph_words": [
+              139,
+              165
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Lựa chọn Provider: Cloud hay Local?",
+            "words": 309,
+            "paragraph_words": [
+              71,
+              112,
+              126
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Bài học số 17: Ranh giới của cấu hình phức tạp",
+            "words": 291,
+            "paragraph_words": [
+              88,
+              109,
+              94
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 4,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Thực hiện Sparse Checkout để tiết kiệm dung lượng",
+            "kind": "command",
+            "context_words": {
+              "input": 3,
+              "expected_output": 20,
+              "validation": 16,
+              "handoff": 12
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 29,
+        "errors": [
+          "Deep editorial prose insufficient"
+        ]
+      },
+      "actual_total_words": 1559,
+      "actual_narrative_words": 1471,
+      "missing_total_words": 0,
+      "missing_narrative_words": 29,
+      "section_words": [
+        342,
+        304,
+        309,
+        291
+      ],
+      "workflow_steps": [
+        {
+          "index": 1,
+          "kind": "command",
+          "words": 28,
+          "context_words": 51,
+          "validation_words": 16
+        }
+      ]
+    },
+    "editorial_version": "3.2.7",
+    "review_skipped": true,
+    "source_policy": "project_primary_only",
+    "review_rounds": [],
+    "score_change": null,
+    "resumed_revision": false,
+    "required_threshold": 90,
+    "research_dossier": {
+      "source_count": 3,
+      "independent_publishers": [
+        "github:microsoft"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "0a41148a11d40ce6",
+          "type": "github_repository_stars",
+          "count": 126276,
+          "observed_at": "2026-12-30T18:32:04.952648+00:00",
+          "signal_url": "https://github.com/microsoft/generative-ai-for-beginners",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-30T17:51:10+00:00",
+            "comments": 0,
+            "star_change": 5,
+            "observation_hours": 2.62
+          }
+        }
+      ]
+    },
+    "editorial_plan": {
+      "thesis": "Repository 'Generative AI for Beginners' của Microsoft là một lộ trình học thuật mở, đòi hỏi độc giả phải chủ động cấu hình môi trường dựa trên yêu cầu cụ thể của từng bài học (lesson-specific) thay vì chỉ thiết lập cấu hình chung.",
+      "reader_decision": "Độc giả cần xác định mục tiêu học tập (Learn hoặc Build) và khả năng tài chính/tài khoản (Azure/Foundry/Local) trước khi bắt đầu để chọn môi trường chạy code phù hợp nhất với điều kiện cá nhân.",
+      "counterargument": "Việc repository hỗ trợ đa dạng tùy chọn từ Cloud (Azure, OpenAI) đến Local có thể gây rối cho người mới bắt đầu, đặc biệt khi các bài học nâng cao như bài 17 yêu cầu sự phụ thuộc phức tạp vào .NET hoặc Entra ID.",
+      "tradeoff": "Sử dụng sparse checkout giúp tiết kiệm thời gian và tài nguyên tải xuống đáng kể bằng cách lược bỏ hơn 50 ngôn ngữ dịch, nhưng người học sẽ mất khả năng tham khảo các phiên bản README bằng ngôn ngữ mẹ đẻ nếu cần đối chiếu thuật ngữ.",
+      "original_contribution": "Đề xuất quy trình nghiệm thu môi trường 3 bước: 1. Kiểm tra version Python (3.12+), 2. Thực hiện sparse checkout, 3. Đánh giá tính sẵn sàng của model provider (Azure vs Local) trước khi bắt đầu mỗi bài học build, giúp tránh lỗi module phụ thuộc ngay từ giai đoạn khởi tạo.",
+      "verification_method": "Xác minh môi trường bằng cách chạy thành công script 'Hello World' trong bài Setup đầu tiên; đối với các bài học build, nếu gặp lỗi module, hãy ưu tiên kiểm tra file README riêng biệt của bài học đó thay vì cấu hình môi trường tổng quát.",
+      "finding_assessments": [
+        {
+          "finding_index": 0,
+          "verdict": "supported",
+          "safe_statement": "Khóa học bao gồm 21 bài học, mỗi bài tập trung vào một chủ đề độc lập để người học có thể bắt đầu từ bất kỳ đâu.",
+          "boundary": "",
+          "rationale": "Nguồn xác nhận rõ ràng cấu trúc 21 bài học và tính độc lập của từng nội dung."
+        },
+        {
+          "finding_index": 1,
+          "verdict": "supported",
+          "safe_statement": "Repository hỗ trợ kỹ thuật sparse checkout để người dùng tải xuống mã nguồn nhanh hơn bằng cách loại bỏ các thư mục chứa bản dịch.",
+          "boundary": "",
+          "rationale": "Tài liệu cung cấp lệnh cụ thể cho Bash và CMD để thực hiện sparse checkout cho mục đích này."
+        },
+        {
+          "finding_index": 2,
+          "verdict": "qualified",
+          "safe_statement": "Khóa học khuyến nghị sử dụng Python 3.14.11, với phiên bản tối thiểu là 3.12.",
+          "boundary": "Lưu ý rằng một số bài học cụ thể, ví dụ như bài 17, yêu cầu các phụ thuộc riêng biệt và cấu hình môi trường bổ sung ngoài thiết lập gốc.",
+          "rationale": "Tài liệu chính thức nêu rõ phiên bản Python nhưng đồng thời cảnh báo về các phụ thuộc riêng tại bài 17."
+        }
+      ],
+      "excluded_claims": [
+        "Khóa học cam kết chạy thành công 100% trên mọi hệ thống.",
+        "Khóa học đảm bảo phù hợp với mọi trình độ lập trình Python.",
+        "Các dự đoán về chi phí chạy model cụ thể trên Azure OpenAI.",
+        "Khẳng định về độ ổn định của các dịch vụ bên thứ ba."
+      ],
+      "scope_revisions": [
+        {
+          "field": "practical_scenario",
+          "text": "Người dùng không có tài khoản Azure OpenAI có thể lựa chọn chạy model cục bộ (Foundry Local) hoặc sử dụng .NET 8 SDK trở lên đối với các bài học yêu cầu agent."
+        },
+        {
+          "field": "workflow_goal",
+          "text": "Thiết lập môi trường làm việc tối ưu bằng cách tập trung vào cấu hình từng bài học, đặc biệt là bài 17, thay vì chỉ cài đặt phụ thuộc mặc định toàn cục."
+        }
+      ]
+    }
+  },
+  "errors": [
+    "Deep editorial prose insufficient"
+  ],
+  "warnings": [
+    "Meta description outside editorial target 140–155 characters",
+    "SEO title outside editorial target 50–65 characters"
+  ],
+  "word_count": 1559,
+  "human_reviewed": false,
+  "editorial_version": "3.2.7",
+  "reader_brief": {
+    "audience": "Lập trình viên và người mới bắt đầu muốn tìm hiểu quy trình xây dựng ứng dụng AI từ cơ bản đến nâng cao.",
+    "reader_outcome": "Độc giả nắm vững quy trình bắt đầu học AI từ repository của Microsoft, tự tin thiết lập môi trường và biết cách tùy chỉnh lộ trình học theo khả năng.",
+    "must_answer": [
+      "Tại sao cần sử dụng sparse checkout thay vì clone toàn bộ repository?",
+      "Làm sao để biết mình cần chọn tùy chọn Azure OpenAI hay Foundry cho bài học thực hành?"
+    ],
+    "practical_scenario": "Người dùng không có tài khoản Azure OpenAI có thể lựa chọn chạy model cục bộ (Foundry Local) hoặc sử dụng .NET 8 SDK trở lên đối với các bài học yêu cầu agent.",
+    "verification_plan": "Kiểm tra sự thành công bằng cách chạy được đoạn code ví dụ trong bài học đầu tiên sau khi đã thiết lập môi trường. Nếu gặp lỗi thiếu module, kiểm tra lại file README riêng của bài học đó."
+  }
+}

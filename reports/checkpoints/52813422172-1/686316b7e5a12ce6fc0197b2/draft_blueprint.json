@@ -1,0 +1,168 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_blueprint",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.7",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-30T18:31:33.442721+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-30T18:43:01.777889+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "title": "Tư duy phòng thủ: Bài học từ Niels Provos về bảo mật AI và mã nguồn cũ",
+    "seo_title": "Tư duy bảo mật AI agent và honeypot từ Niels Provos",
+    "description": "Phân tích tư duy bảo mật của Niels Provos, từ bài học lỗi OpenBSD đến việc thiết lập chính sách xác định cho AI agent và honeypot hiện đại.",
+    "slug": "tu-duy-bao-mat-ai-agent-niels-provos",
+    "category": "coding",
+    "tags": [
+      "bảo mật",
+      "AI agent",
+      "honeypot",
+      "niels-provos",
+      "tư duy bảo mật"
+    ],
+    "summary": "Chúng ta thường mặc định mã nguồn cũ là an toàn. Tuy nhiên, góc nhìn của Niels Provos nhắc nhở rằng rủi ro tồn tại dai dẳng, đòi hỏi sự chuyển dịch sang các chính sách bảo mật xác định thay vì đặt niềm tin mù quáng vào các hệ thống tự động.",
+    "introduction": "Trong bảo mật, sự tự mãn là rủi ro lớn nhất. Niels Provos, đồng tác giả của bcrypt, từng đối mặt với thực tế rằng chính mình đã vô tình đưa lỗ hổng vào mã nguồn OpenBSD từ năm 1998, một sai lầm chỉ được phát hiện sau gần ba thập kỷ. Điều này đặt ra dấu hỏi lớn cho kỷ nguyên AI: nếu mã nguồn quan trọng còn có thể 'ẩn mình' lâu đến vậy, liệu các AI agent với quyền truy cập rộng rãi có đang mở ra những cánh cửa rủi ro mà chúng ta chưa từng hình dung?",
+    "introduction_claims": [
+      {
+        "claim": "Một lỗ hổng bảo mật trong mã nguồn OpenBSD đã tồn tại gần 3 thập kỷ mà không bị phát hiện.",
+        "source_id": "fa13e0a87dca4e65",
+        "excerpt": "The bug sat undiscovered for 27 years, but that didn't make it harmless."
+      }
+    ],
+    "section_plans": [
+      {
+        "heading": "Cái bẫy của 'Mã nguồn an toàn'",
+        "reader_question": "Tại sao mã nguồn cũ lại tiềm ẩn rủi ro dù nó vẫn vận hành ổn định?",
+        "contribution": "Phân tích hiện tượng lỗi tồn tại hàng thập kỷ như trường hợp OpenBSD để thay đổi tư duy rằng cũ không đồng nghĩa với an toàn, nhấn mạnh việc kiểm soát lại các thành phần cốt lõi."
+      },
+      {
+        "heading": "Honeypot trong thời đại AI: Từ bẫy server đến bẫy suy luận",
+        "reader_question": "Làm thế nào để ứng dụng tư duy honeypot truyền thống vào việc bảo vệ các AI agent?",
+        "contribution": "Giải thích nguyên lý honeypot là công cụ quan sát kẻ tấn công thông qua tương tác với các thành phần không có người dùng thật, từ đó gợi mở cách tạo ra các 'nội dung bẫy' để phát hiện hành vi quét hoặc tấn công từ bot."
+      },
+      {
+        "heading": "Chuyển dịch sang chính sách xác định (Deterministic Policies)",
+        "reader_question": "Tại sao không nên để LLM tự quyết định mọi quyền truy cập của agent?",
+        "contribution": "Đề xuất quy trình thay thế việc để LLM đưa ra các phán đoán không thể dự đoán bằng các chính sách xác định được con người kiểm duyệt, giúp minh bạch hóa quyền hạn của agent."
+      },
+      {
+        "heading": "Checklist nghiệm thu: Kiểm soát quyền hạn AI",
+        "reader_question": "Người phát triển cần làm gì để đảm bảo agent không vượt quyền?",
+        "contribution": "Cung cấp khung phương pháp cụ thể: liệt kê API, xây dựng hiến pháp (constitution) bằng ngôn ngữ tự nhiên và đối chiếu với thao tác thực tế để đảm bảo hành vi agent nằm trong phạm vi cho phép."
+      }
+    ],
+    "conclusion": "Bảo mật không phải là đích đến, mà là một cuộc chạy đua không hồi kết. Việc hình dung ra những kịch bản xấu nhất—như cách Niels Provos đã làm suốt sự nghiệp của mình—là chìa khóa để xây dựng các hệ thống bền vững. Thay vì phó mặc quyền an ninh cho các thuật toán AI tự vận hành, hãy tập trung vào các chính sách xác định, minh bạch và có thể can thiệp được.",
+    "conclusion_claims": [
+      {
+        "claim": "Việc bảo mật cho các AI agent đòi hỏi các chính sách xác định mà con người có thể kiểm duyệt.",
+        "source_id": "fa13e0a87dca4e65",
+        "excerpt": "He sees AI agents being handed broad access and wants deterministic policies a human can review."
+      }
+    ],
+    "limitations": [
+      "Bài viết không cung cấp các công cụ honeypot sẵn dùng để triển khai ngay lập tức.",
+      "Các chính sách xác định cho AI agent mang tính tư duy chiến lược, cần tùy chỉnh theo kiến trúc hệ thống riêng biệt của từng doanh nghiệp.",
+      "Thông tin về các mô hình AI cụ thể như Mythos chỉ mang tính chất minh họa về khả năng phát hiện lỗi, không phải hướng dẫn sử dụng công cụ đó."
+    ],
+    "editorial_notes": [
+      "Nội dung tập trung vào security mindset (tư duy bảo mật) theo quan điểm của chuyên gia, không phải là hướng dẫn kỹ thuật cầm tay chỉ việc.",
+      "Các trích dẫn từ nguồn được sử dụng để củng cố lập luận, không dùng để thay thế quy trình triển khai thực tế."
+    ],
+    "workflow_steps": [
+      {
+        "kind": "action",
+        "title": "Kiểm kê quyền hạn Agent",
+        "input": "Danh sách các quyền truy cập API mà AI agent hiện đang nắm giữ.",
+        "prompt": "Liệt kê chi tiết mọi quyền ghi, đọc, xóa, hoặc thực thi mà agent có khả năng thực hiện trên môi trường production.",
+        "expected_output": "Một bảng tổng hợp quyền hạn để thực hiện bước đối chiếu thủ công.",
+        "validation": "So sánh danh sách này với yêu cầu công việc tối thiểu của agent để loại bỏ các quyền thừa.",
+        "handoff": "Dùng kết quả này để viết chính sách xác định (constitution)."
+      }
+    ]
+  }
+}

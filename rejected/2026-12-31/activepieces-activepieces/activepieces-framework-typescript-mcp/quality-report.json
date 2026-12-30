@@ -1,0 +1,492 @@
+{
+  "status": "rejected",
+  "topic_score": 80.0,
+  "quality_score": null,
+  "review": {
+    "stage": "local_preflight",
+    "quality_score": null,
+    "gate_passed": false,
+    "gate_errors": [
+      "workflow_2: Command step lacks a recognizable executable invocation"
+    ],
+    "deterministic_errors": [
+      "workflow_2: Command step lacks a recognizable executable invocation"
+    ],
+    "content_audit": {
+      "depth": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 1645,
+        "introduction_words": 98,
+        "conclusion_words": 90,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Kiến trúc Piece-based: Sự linh hoạt cho nhà phát triển",
+            "words": 269,
+            "paragraph_words": [
+              130,
+              139
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Kết nối LLM qua tiêu chuẩn MCP",
+            "words": 249,
+            "paragraph_words": [
+              108,
+              141
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Tự chủ hạ tầng với mô hình Self-hosted",
+            "words": 240,
+            "paragraph_words": [
+              120,
+              120
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Quy trình nghiệm thu custom piece",
+            "words": 226,
+            "paragraph_words": [
+              114,
+              112
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 5,
+            "heading": "Giới hạn và trách nhiệm vận hành",
+            "words": 245,
+            "paragraph_words": [
+              126,
+              119
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 6,
+            "heading": "Quyết định cuối cùng cho hệ thống của bạn",
+            "words": 228,
+            "paragraph_words": [
+              105,
+              123
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 6,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Khởi tạo custom piece bằng framework TypeScript",
+            "kind": "action",
+            "context_words": {
+              "input": 2,
+              "expected_output": 12,
+              "validation": 14,
+              "handoff": 11
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Kiểm tra bằng hot reloading",
+            "kind": "command",
+            "context_words": {
+              "input": 12,
+              "expected_output": 13,
+              "validation": 17,
+              "handoff": 10
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "policy_version": "3.2.7",
+      "narrative_words": 1645,
+      "section_narrative_words": [
+        269,
+        249,
+        240,
+        226,
+        245,
+        228
+      ],
+      "prompt_words": 34,
+      "repeated_long_sentence_count": 0,
+      "near_duplicate_paragraphs": 0,
+      "repeated_word_ratio": 0.0,
+      "generic_headings": [],
+      "potential_boilerplate_count": 0,
+      "keyword": "Activepieces hướng dẫn tự động hóa",
+      "exact_keyword_occurrences": 0,
+      "errors": [],
+      "warnings": [],
+      "source_overlap": {
+        "method": "12-token contiguous overlap; prose only; collected evidence only",
+        "narrative_tokens": 1645,
+        "matched_tokens": 0,
+        "matched_ratio": 0.0,
+        "sources": [],
+        "errors": [],
+        "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+      },
+      "publication_checks": {
+        "errors": [
+          "workflow_2: Command step lacks a recognizable executable invocation"
+        ],
+        "command_evidence": [],
+        "workflow_classification": [
+          {
+            "block_id": "workflow_1",
+            "declared_kind": "action",
+            "detected_kind": "action"
+          },
+          {
+            "block_id": "workflow_2",
+            "declared_kind": "command",
+            "detected_kind": "command"
+          }
+        ],
+        "syntax_checks": [],
+        "scope": "Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim."
+      },
+      "format_locations": [],
+      "verbatim_overlap_locations": {
+        "threshold_tokens": 20,
+        "matched_token_count": 0,
+        "locations": [],
+        "blocking_blocks": [],
+        "errors": []
+      }
+    },
+    "writing_contract": {
+      "minimum_total_words": 1500,
+      "target_total_words": 2000,
+      "minimum_narrative_words": 1500,
+      "target_narrative_words": 2000,
+      "minimum_sections": 4,
+      "target_sections": 7,
+      "target_words_per_section": 303,
+      "workflow_required": true,
+      "require_three_ai_prompts": false,
+      "minimum_ai_prompt_words": 0,
+      "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+      "minimum_developed_sections": 4,
+      "minimum_section_words": 140,
+      "minimum_paragraph_words": 35,
+      "minimum_developed_paragraphs": 2,
+      "target_ai_prompt_words": null,
+      "prompt_fields": {},
+      "minimum_ai_steps": 0,
+      "minimum_workflow_steps": 1,
+      "minimum_workflow_context_words": 0,
+      "prompt_format_policy": "adaptive",
+      "preferred_sections": 6,
+      "maximum_sections": 8,
+      "depth_profile": "deep",
+      "depth_measurement": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 1645,
+        "introduction_words": 98,
+        "conclusion_words": 90,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Kiến trúc Piece-based: Sự linh hoạt cho nhà phát triển",
+            "words": 269,
+            "paragraph_words": [
+              130,
+              139
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Kết nối LLM qua tiêu chuẩn MCP",
+            "words": 249,
+            "paragraph_words": [
+              108,
+              141
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Tự chủ hạ tầng với mô hình Self-hosted",
+            "words": 240,
+            "paragraph_words": [
+              120,
+              120
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Quy trình nghiệm thu custom piece",
+            "words": 226,
+            "paragraph_words": [
+              114,
+              112
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 5,
+            "heading": "Giới hạn và trách nhiệm vận hành",
+            "words": 245,
+            "paragraph_words": [
+              126,
+              119
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 6,
+            "heading": "Quyết định cuối cùng cho hệ thống của bạn",
+            "words": 228,
+            "paragraph_words": [
+              105,
+              123
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 6,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Khởi tạo custom piece bằng framework TypeScript",
+            "kind": "action",
+            "context_words": {
+              "input": 2,
+              "expected_output": 12,
+              "validation": 14,
+              "handoff": 11
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Kiểm tra bằng hot reloading",
+            "kind": "command",
+            "context_words": {
+              "input": 12,
+              "expected_output": 13,
+              "validation": 17,
+              "handoff": 10
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "actual_total_words": 1782,
+      "actual_narrative_words": 1645,
+      "missing_total_words": 0,
+      "missing_narrative_words": 0,
+      "section_words": [
+        269,
+        249,
+        240,
+        226,
+        245,
+        228
+      ],
+      "workflow_steps": [
+        {
+          "index": 1,
+          "kind": "action",
+          "words": 16,
+          "context_words": 39,
+          "validation_words": 14
+        },
+        {
+          "index": 2,
+          "kind": "command",
+          "words": 18,
+          "context_words": 52,
+          "validation_words": 17
+        }
+      ]
+    },
+    "editorial_version": "3.2.7",
+    "review_skipped": true,
+    "source_policy": "project_primary_only",
+    "review_rounds": [],
+    "score_change": null,
+    "resumed_revision": false,
+    "required_threshold": 90,
+    "research_dossier": {
+      "source_count": 1,
+      "independent_publishers": [
+        "github:activepieces"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "1b992a1e33483678",
+          "type": "github_repository_stars",
+          "count": 26397,
+          "observed_at": "2026-12-30T18:32:05.951186+00:00",
+          "signal_url": "https://github.com/activepieces/activepieces",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-30T17:54:23+00:00",
+            "comments": 0,
+            "star_change": 1,
+            "observation_hours": 2.62
+          }
+        }
+      ]
+    },
+    "editorial_plan": {
+      "thesis": "Activepieces là một framework tự động hóa dựa trên TypeScript, cung cấp khả năng mở rộng thông qua hệ thống 'piece' mã nguồn mở, cho phép lập trình viên tùy biến tích hợp sâu thay vì phụ thuộc vào các nền tảng no-code khép kín.",
+      "reader_decision": "Người dùng cần quyết định xem họ ưu tiên quyền kiểm soát dữ liệu thông qua self-hosting hay sự tiện lợi của các nền tảng SaaS có sẵn, đồng thời đánh giá năng lực phát triển TypeScript để duy trì các custom piece tùy chỉnh.",
+      "counterargument": "Việc tự phát triển và quản lý các custom piece tiêu tốn nguồn lực kỹ thuật đáng kể, trái ngược với mô hình sử dụng các giải pháp automation thương mại đã có sẵn hàng nghìn tích hợp được bảo trì liên tục.",
+      "tradeoff": "Sử dụng Activepieces mang lại sự linh hoạt tuyệt đối và bảo mật dữ liệu nhờ khả năng self-hosted, nhưng đổi lại, người dùng phải chịu trách nhiệm vận hành hạ tầng và bảo trì các custom piece khi API của dịch vụ bên thứ ba thay đổi.",
+      "original_contribution": "Đề xuất quy trình nghiệm thu custom piece: 1) Xác định scope cho logic nghiệp vụ (ví dụ: truy vấn dữ liệu từ API nội bộ); 2) Sử dụng hot reloading cục bộ để debug; 3) Kiểm chứng khả năng tương tác với MCP client bằng cách kiểm tra hiển thị piece trong môi trường phát triển trước khi đóng gói lên npm.",
+      "verification_method": "Độc giả xác nhận thành công bằng cách kiểm tra sự hiển thị của custom piece trong giao diện builder sau khi đã deploy thành công, đồng thời chạy thử luồng dữ liệu giả định trong môi trường cục bộ để quan sát kết quả đầu ra.",
+      "finding_assessments": [
+        {
+          "finding_index": 0,
+          "verdict": "supported",
+          "safe_statement": "Activepieces hỗ trợ mở rộng thông qua framework TypeScript, cho phép đóng góp các 'piece' hoạt động như các MCP servers.",
+          "boundary": "Tài liệu chỉ xác nhận tính năng này thông qua việc đóng góp piece vào hệ thống.",
+          "rationale": "Nguồn xác nhận cơ chế piece-based được viết bằng TypeScript và khả năng hoạt động như MCP servers."
+        },
+        {
+          "finding_index": 1,
+          "verdict": "supported",
+          "safe_statement": "Hệ sinh thái Activepieces có tính chất mã nguồn mở với khoảng 60% các mảnh ghép được đóng góp bởi cộng đồng trên npmjs.com.",
+          "boundary": "Thông tin về tỷ lệ đóng góp là dữ liệu tại thời điểm tài liệu công bố.",
+          "rationale": "Nguồn khẳng định rõ ràng về hệ sinh thái mở và tỷ lệ đóng góp của cộng đồng."
+        },
+        {
+          "finding_index": 2,
+          "verdict": "supported",
+          "safe_statement": "Người dùng có thể triển khai Activepieces dưới dạng self-hosted để bảo mật dữ liệu.",
+          "boundary": "Không đề cập chi tiết các yêu cầu cấu hình phần cứng hoặc mạng cụ thể để đạt được trạng thái network-gapped.",
+          "rationale": "Nguồn đề cập trực tiếp khả năng tự lưu trữ để kiểm soát dữ liệu tối đa."
+        }
+      ],
+      "excluded_claims": [
+        "Khẳng định Activepieces thay thế hoàn toàn các nền tảng trả phí trong mọi trường hợp.",
+        "Giả định về hiệu năng hệ thống khi không có benchmark cụ thể.",
+        "Dự đoán chi phí vận hành cho phiên bản Enterprise mà không trích dẫn thông tin từ trang định giá chính thức."
+      ],
+      "scope_revisions": [
+        {
+          "field": "practical_scenario",
+          "text": "Tập trung vào quy trình tạo và kiểm thử một custom piece sử dụng framework TypeScript để gọi API nội bộ, thay vì giả định toàn bộ kịch bản nghiệp vụ phức tạp."
+        },
+        {
+          "field": "verification_plan",
+          "text": "Kiểm tra sự hiển thị và vận hành của custom piece thông qua hot reloading trong môi trường cục bộ, thay vì xác nhận toàn bộ luồng phê duyệt dữ liệu phức tạp."
+        }
+      ]
+    }
+  },
+  "errors": [
+    "workflow_2: Command step lacks a recognizable executable invocation"
+  ],
+  "warnings": [
+    "Meta description outside editorial target 140–155 characters"
+  ],
+  "word_count": 1782,
+  "human_reviewed": false,
+  "editorial_version": "3.2.7",
+  "reader_brief": {
+    "audience": "Các lập trình viên và người vận hành hệ thống muốn tự động hóa quy trình bằng công cụ mã nguồn mở có khả năng tích hợp AI và MCP.",
+    "reader_outcome": "Độc giả hiểu cách framework hoạt động, có khả năng tự đánh giá tính phù hợp của hệ thống cho yêu cầu bảo mật và khả năng mở rộng.",
+    "must_answer": [
+      "Làm sao để tùy chỉnh hoặc tạo mới một tích hợp mà không phụ thuộc vào thư viện có sẵn?",
+      "Khi nào nên cân nhắc sử dụng phiên bản self-hosted thay vì các giải pháp đám mây?"
+    ],
+    "practical_scenario": "Tập trung vào quy trình tạo và kiểm thử một custom piece sử dụng framework TypeScript để gọi API nội bộ, thay vì giả định toàn bộ kịch bản nghiệp vụ phức tạp.",
+    "verification_plan": "Kiểm tra sự hiển thị và vận hành của custom piece thông qua hot reloading trong môi trường cục bộ, thay vì xác nhận toàn bộ luồng phê duyệt dữ liệu phức tạp."
+  }
+}

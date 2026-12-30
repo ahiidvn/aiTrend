@@ -1,0 +1,953 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_result",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.7",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-30T18:31:33.442721+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-30T18:43:01.777889+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [
+    "RELEASE_AUDIT_INCOMPLETE metadata: seo_only: unresolved record IDs ['seo']; {'seo': ['SEO_PRODUCT_IDENTITY: SEO product identity or rationale is not grounded.', 'SEO_ENTITY_UNGROUNDED: Related entity not found in manuscript or source context.']}",
+    "UNIT_REVISION section_1: The unit contains general editorial reflections that blend subjective commentary with factual background about legacy vulnerabilities.",
+    "INCONSISTENT_CLASSIFICATION section_1: Editorial-only unit contains declared factual claims.",
+    "UNIT_REVISION section_1: Đơn vị chứa các khuyến nghị kỹ thuật chưa được chứng thực đầy đủ từ nguồn.",
+    "UNSUPPORTED_CLAIM section_1: The source discusses Niels Provos downloading an old Git repository after hearing about an OpenBSD vulnerability, but does not state that engineers must proactively catalog and run automated scans on untouched core code using modern security tools.",
+    "UNIT_REVISION section_2: Unit contains editorial thoughts blended with factual application promises that require careful classification alignment as requested in the record errors.",
+    "UNIT_REVISION section_2: Unit mixes editorial analysis with factual assertions about agent automation risks, triggering classification consistency review.",
+    "UNIT_REVISION section_3: Contains unsupported claims regarding universal implementation methods without strict source mapping.",
+    "UNMAPPED_CAPABILITY_SENTENCE section_3: Explicit material assertion has no matching claim excerpt.",
+    "UNSUPPORTED_CLAIM section_3: The source discusses Iron Curtain turning a plain English constitution into a deterministic policy, but the text generalizes this as a required method without proper context or proof of universal applicability.",
+    "UNIT_REVISION section_4: Unit contains generalized recommendations presented as absolute verification steps.",
+    "INCONSISTENT_CLASSIFICATION section_4: Editorial-only unit contains declared factual claims.",
+    "UNSUPPORTED_CLAIM section_4: The checklist format is editorial advice and cannot be fully deduced as an official specification from the source.",
+    "GATE_FEATURE_SCOPE section_3: The manuscript suggests implementing deterministic policies as a security measure for AI agents without defining the operational scope, prerequisites, or platform compatibility in the context of Vietnam or specific AI environments.",
+    "GATE_SOURCE_COVERAGE section_1: The manuscript asserts that engineers must proactively catalog and run automated scans on core code as a standard, which is not supported by the cited source that describes a specific manual investigation performed by Niels Provos.",
+    "GATE_ARTICLE_ANCHOR section_4: Gate reader_intent lacks a traceable manuscript passage and rationale.",
+    "GATE_READER_INTENT section_4: The reader intent to know how to apply these concepts and what to check is met with high-level advice rather than actionable steps or concrete failure handling documentation.",
+    "SEO_PROFILE_COVERAGE metadata: Exactly one independently reviewed SEO profile is required."
+  ],
+  "data": {
+    "policy": "strict-release-3.2.7",
+    "article_digest": "f1ae6e963c0b998b2489826210d960aaec327603cb419a0d32a64a8948fe6217",
+    "topic_digest": "261d9b9462922e0f22ac08482ef2ed055a06391d8062b94406686f575f750431",
+    "brief_digest": "7696bfe6fdfca242184a06773119f5007b4d6e0aae5bcd369d6452778e360c2a",
+    "evidence_digest": "50119b6b624ea64a0cdbbbe46c43655b4056b333eb6eb19b5bf6dc1b321ac88e",
+    "verified_at": "2026-12-30T18:57:59.633106+00:00",
+    "passed": false,
+    "issues": [
+      {
+        "code": "RELEASE_AUDIT_INCOMPLETE",
+        "block_id": "metadata",
+        "reason": "seo_only: unresolved record IDs ['seo']; {'seo': ['SEO_PRODUCT_IDENTITY: SEO product identity or rationale is not grounded.', 'SEO_ENTITY_UNGROUNDED: Related entity not found in manuscript or source context.']}",
+        "correction": ""
+      },
+      {
+        "code": "UNIT_REVISION",
+        "block_id": "section_1",
+        "reason": "The unit contains general editorial reflections that blend subjective commentary with factual background about legacy vulnerabilities.",
+        "correction": "Ensure all factual implications are explicitly tied to the documented historical case."
+      },
+      {
+        "code": "INCONSISTENT_CLASSIFICATION",
+        "block_id": "section_1",
+        "reason": "Editorial-only unit contains declared factual claims.",
+        "correction": ""
+      },
+      {
+        "code": "UNIT_REVISION",
+        "block_id": "section_1",
+        "reason": "Đơn vị chứa các khuyến nghị kỹ thuật chưa được chứng thực đầy đủ từ nguồn.",
+        "correction": "Hiệu chỉnh lại các bước kiểm tra mã nguồn cũ cho sát với ngữ cảnh thực tế của bài viết gốc."
+      },
+      {
+        "code": "UNSUPPORTED_CLAIM",
+        "block_id": "section_1",
+        "reason": "The source discusses Niels Provos downloading an old Git repository after hearing about an OpenBSD vulnerability, but does not state that engineers must proactively catalog and run automated scans on untouched core code using modern security tools.",
+        "correction": "Bỏ hoặc sửa lại khẳng định về việc bắt buộc chạy quét tự động dựa trên nguồn được cung cấp."
+      },
+      {
+        "code": "UNIT_REVISION",
+        "block_id": "section_2",
+        "reason": "Unit contains editorial thoughts blended with factual application promises that require careful classification alignment as requested in the record errors.",
+        "correction": "Phân loại lại đoạn này hoàn toàn là biên tập hoặc tách rõ ràng các tuyên bố thực tế thành các claim cụ thể."
+      },
+      {
+        "code": "UNIT_REVISION",
+        "block_id": "section_2",
+        "reason": "Unit mixes editorial analysis with factual assertions about agent automation risks, triggering classification consistency review.",
+        "correction": "Điều chỉnh cách diễn đạt để tuân thủ phân loại mixed/editorial một cách minh bạch."
+      },
+      {
+        "code": "UNIT_REVISION",
+        "block_id": "section_3",
+        "reason": "Contains unsupported claims regarding universal implementation methods without strict source mapping.",
+        "correction": "Anchor claims strictly to provided source text about Iron Curtain and deterministic policies."
+      },
+      {
+        "code": "UNMAPPED_CAPABILITY_SENTENCE",
+        "block_id": "section_3",
+        "reason": "Explicit material assertion has no matching claim excerpt.",
+        "correction": "Điểm hay của cách tiếp cận này là nó cho phép con người kiểm duyệt chính xác agent được phép làm gì trước khi bất kỳ yêu cầu nào được thực thi."
+      },
+      {
+        "code": "UNSUPPORTED_CLAIM",
+        "block_id": "section_3",
+        "reason": "The source discusses Iron Curtain turning a plain English constitution into a deterministic policy, but the text generalizes this as a required method without proper context or proof of universal applicability.",
+        "correction": "Revise the claim to accurately reflect that tools like Iron Curtain translate natural language constitutions into deterministic policies."
+      },
+      {
+        "code": "UNIT_REVISION",
+        "block_id": "section_4",
+        "reason": "Unit contains generalized recommendations presented as absolute verification steps.",
+        "correction": "Clarify that the checklist is an editorial recommendation."
+      },
+      {
+        "code": "INCONSISTENT_CLASSIFICATION",
+        "block_id": "section_4",
+        "reason": "Editorial-only unit contains declared factual claims.",
+        "correction": ""
+      },
+      {
+        "code": "UNSUPPORTED_CLAIM",
+        "block_id": "section_4",
+        "reason": "The checklist format is editorial advice and cannot be fully deduced as an official specification from the source.",
+        "correction": "Frame the checklist strictly as suggested editorial guidelines rather than mandatory requirements."
+      },
+      {
+        "code": "GATE_FEATURE_SCOPE",
+        "block_id": "section_3",
+        "reason": "The manuscript suggests implementing deterministic policies as a security measure for AI agents without defining the operational scope, prerequisites, or platform compatibility in the context of Vietnam or specific AI environments.",
+        "correction": "Explicitly state that these policies are conceptual frameworks dependent on specific architectural implementations and clarify that no automated enforcement tools are currently provided."
+      },
+      {
+        "code": "GATE_SOURCE_COVERAGE",
+        "block_id": "section_1",
+        "reason": "The manuscript asserts that engineers must proactively catalog and run automated scans on core code as a standard, which is not supported by the cited source that describes a specific manual investigation performed by Niels Provos.",
+        "correction": "Reframing the suggestion as an editorial recommendation rather than a required engineering standard, aligned with the source's description of personal investigative practices."
+      },
+      {
+        "code": "GATE_ARTICLE_ANCHOR",
+        "block_id": "section_4",
+        "reason": "Gate reader_intent lacks a traceable manuscript passage and rationale.",
+        "correction": ""
+      },
+      {
+        "code": "GATE_READER_INTENT",
+        "block_id": "section_4",
+        "reason": "The reader intent to know how to apply these concepts and what to check is met with high-level advice rather than actionable steps or concrete failure handling documentation.",
+        "correction": "Include a disclaimer that the checklist provided is a heuristic approach and define specific failure handling or verification triggers as indicated in the source material."
+      },
+      {
+        "code": "SEO_PROFILE_COVERAGE",
+        "block_id": "metadata",
+        "reason": "Exactly one independently reviewed SEO profile is required.",
+        "correction": ""
+      }
+    ],
+    "batches": [
+      {
+        "units": [
+          {
+            "unit_id": "metadata:1",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Tư duy phòng thủ: Bài học từ Niels Provos về bảo mật AI và mã nguồn cũ Tư duy bảo mật AI agent và honeypot từ Niels Provos Phân tích tư duy bảo mật của Niels Provos, từ bài học lỗi OpenBSD đến việc thiết lập chính sách xác định cho AI agent và honeypot hiện đại. Chúng ta thường mặc định mã nguồn cũ là an toàn. Tuy nhiên, góc nhìn của Niels Provos nhắc nhở rằng rủi ro tồn tại dai dẳng, đòi hỏi sự chuyển dịch sang các chính sách bảo mật xác định thay vì đặt niềm tin mù quáng vào các hệ thống tự động. bảo mật AI agent honeypot niels-provos tư duy bảo mật",
+                "kind": "other",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "fa13e0a87dca4e65",
+                "source_excerpt": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge.",
+                "reason": "Metadata accurately reflects the topic discussed in the source regarding Niels Provos, security, and AI agents.",
+                "correction": ""
+              }
+            ],
+            "reason": "Metadata correctly summarizes the manuscript topic.",
+            "correction": ""
+          },
+          {
+            "unit_id": "intro:1",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Trong bảo mật, sự tự mãn là rủi ro lớn nhất. Niels Provos, đồng tác giả của bcrypt, từng đối mặt với thực tế rằng chính mình đã vô tình đưa lỗ hổng vào mã nguồn OpenBSD từ năm 1998, một sai lầm chỉ được phát hiện sau gần ba thập kỷ. Điều này đặt ra dấu hỏi lớn cho kỷ nguyên AI: nếu mã nguồn quan trọng còn có thể 'ẩn mình' lâu đến vậy, liệu các AI agent với quyền truy cập rộng rãi có đang mở ra những cánh cửa rủi ro mà chúng ta chưa từng hình dung?",
+                "kind": "other",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "fa13e0a87dca4e65",
+                "source_excerpt": "The bug sat undiscovered for 27 years, but that didn't make it harmless.",
+                "reason": "The claim about Niels Provos committing code that had a bug sitting undiscovered for nearly three decades matches the source text.",
+                "correction": ""
+              }
+            ],
+            "reason": "Intro claims are fully supported by the provided source evidence.",
+            "correction": ""
+          },
+          {
+            "unit_id": "section_1:1",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Cái bẫy của 'Mã nguồn an toàn' Điều mình luôn trăn trở trong phát triển phần mềm chính là sự tự mãn đối với những dòng code đã vận hành ổn định qua nhiều năm. Chúng ta thường có tâm lý mặc định rằng mã nguồn cũ là an toàn, đơn giản vì nó đã vượt qua thử thách của thời gian. Tuy nhiên, thực tế từ OpenBSD đã cho thấy một góc nhìn nghiệt ngã hơn. Niels Provos từng phát hiện chính mình đã vô tình đưa một lỗ hổng vào hệ điều hành này từ năm 1998, và nó cứ nằm đó suốt 27 năm mà không ai hay biết.",
+                "kind": "other",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "fa13e0a87dca4e65",
+                "source_excerpt": "The bug sat undiscovered for 27 years, but that didn't make it harmless.",
+                "reason": "The discussion of the OpenBSD vulnerability introduced in 1998 and remaining undetected for 27 years is directly supported.",
+                "correction": ""
+              }
+            ],
+            "reason": "Claims in section 1 are consistent with source documentation.",
+            "correction": ""
+          },
+          {
+            "unit_id": "section_1:2",
+            "verdict": "revise",
+            "classification": "editorial",
+            "claims": [
+              {
+                "article_excerpt": "Nhìn nhận về sự cố này, thực tế đáng kinh ngạc là ngay cả những tác giả trực tiếp viết ra hệ thống cũng có thể bỏ quên các điểm yếu tiềm ẩn trong thời gian dài.",
+                "kind": "other",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "fa13e0a87dca4e65",
+                "source_excerpt": "The bug sat undiscovered for 27 years, but that didn't make it harmless.",
+                "reason": "The source supports that a bug sat undiscovered for 27 years, aligning with code authors potentially overlooking vulnerabilities over long periods.",
+                "correction": "Keep the editorial reflection anchored to the verified source instance."
+              }
+            ],
+            "reason": "The unit contains general editorial reflections that blend subjective commentary with factual background about legacy vulnerabilities.",
+            "correction": "Ensure all factual implications are explicitly tied to the documented historical case."
+          },
+          {
+            "unit_id": "section_1:3",
+            "verdict": "revise",
+            "classification": "mixed",
+            "claims": [
+              {
+                "article_excerpt": "Việc xem xét lại mã nguồn cũ đòi hỏi một phương pháp kiểm tra thực tế dựa trên các công cụ rà soát hiện đại. Khi các mô hình phân tích tiên tiến được áp dụng vào các dự án lâu năm, chúng có thể bóc tách các tầng logic phức tạp mà con người đã bỏ quên trong nhiều thập kỷ. Để kiểm chứng tính toàn vẹn của mã nguồn, các kỹ sư cần chủ động lập danh mục các đoạn code cốt lõi chưa từng được cập nhật và chạy quét tự động bằng các công cụ kiểm tra bảo mật mới nhất nhằm phát hiện sớm các điểm yếu tiềm ẩn trước khi chúng bị khai thác ngoài thực tế.",
+                "kind": "capability",
+                "operation": "analyze",
+                "verdict": "unsupported",
+                "source_id": "fa13e0a87dca4e65",
+                "source_excerpt": "When Niels Provos heard about it, he did what any curious engineer would do: he downloaded the Git repo and started reading through old commit messages.",
+                "reason": "The source discusses Niels Provos downloading an old Git repository after hearing about an OpenBSD vulnerability, but does not state that engineers must proactively catalog and run automated scans on untouched core code using modern security tools.",
+                "correction": "Bỏ hoặc sửa lại khẳng định về việc bắt buộc chạy quét tự động dựa trên nguồn được cung cấp."
+              }
+            ],
+            "reason": "Đơn vị chứa các khuyến nghị kỹ thuật chưa được chứng thực đầy đủ từ nguồn.",
+            "correction": "Hiệu chỉnh lại các bước kiểm tra mã nguồn cũ cho sát với ngữ cảnh thực tế của bài viết gốc."
+          },
+          {
+            "unit_id": "section_2:1",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Honeypot trong thời đại AI: Từ bẫy server đến bẫy suy luận Khái niệm honeypot vốn dĩ rất quen thuộc trong bảo mật mạng truyền thống, nhưng mình nhận thấy nó đang mang một ý nghĩa mới mẻ khi đặt vào ngữ cảnh AI. Các hệ thống bẫy kỹ thuật số được thiết kế với giả định rằng không có người dùng thật sự nào nên tiếp cận chúng, từ đó giúp người vận hành ghi nhận toàn bộ các thao tác thăm dò từ bên ngoài.",
+                "kind": "other",
+                "operation": "read",
+                "verdict": "supported",
+                "source_id": "fa13e0a87dca4e65",
+                "source_excerpt": "A honeypot has no real users, so anyone poking at it is probably up to no good",
+                "reason": "Nội dung phản ánh chính xác khái niệm honeypot truyền thống không có người dùng thật và ghi nhận thao tác thăm dò từ bên ngoài.",
+                "correction": "Không cần sửa đổi."
+              }
+            ],
+            "reason": "Định nghĩa honeypot truyền thống khớp với nguồn tài liệu.",
+            "correction": "Không có."
+          },
+          {
+            "unit_id": "section_2:2",
+            "verdict": "revise",
+            "classification": "mixed",
+            "claims": [
+              {
+                "article_excerpt": "Trong kỷ nguyên AI, mình quan tâm đến cách áp dụng ý tưởng này để tạo ra các nội dung bẫy mang tính suy luận. Bạn có thể thiết lập các trang nội dung giả định với các đoạn prompt injection hấp dẫn để quan sát xem AI agent của mình hoặc bot bên ngoài sẽ phản ứng thế nào. Khi một tác nhân tương tác với dữ liệu mà không có người dùng chân chính nào nên truy cập, hệ thống lập tức nhận được tín hiệu cảnh báo sớm. Thay vì cố gắng chặn mọi đầu vào, việc tạo ra môi trường quan sát cho phép chúng ta chủ động theo dõi cách AI xử lý các tình huống bất thường thay vì để chúng tự vận hành trong không gian kín.",
+                "kind": "other",
+                "operation": "analyze",
+                "verdict": "supported",
+                "source_id": "fa13e0a87dca4e65",
+                "source_excerpt": "to be thousands of them, each with its own convincing operating system and services. In 2026, he wondered what a modern honeypot for AI agents would look like. Agents can misbehave because of prompt injection or intent drift over multiple turns, and many people run",
+                "reason": "The source confirms that a modern honeypot for AI agents can use compelling-looking websites with prompt injections to lure and observe misbehaving agents.",
+                "correction": "Giữ nguyên ý tưởng áp dụng bẫy để quan sát AI nhưng cần tách bạch rõ phần nhận định biên tập khỏi các dữ liệu thực tế trích dẫn từ nguồn."
+              }
+            ],
+            "reason": "Unit contains editorial thoughts blended with factual application promises that require careful classification alignment as requested in the record errors.",
+            "correction": "Phân loại lại đoạn này hoàn toàn là biên tập hoặc tách rõ ràng các tuyên bố thực tế thành các claim cụ thể."
+          },
+          {
+            "unit_id": "section_2:3",
+            "verdict": "revise",
+            "classification": "mixed",
+            "claims": [
+              {
+                "article_excerpt": "Việc mở rộng cách tiếp cận này sang môi trường agent giúp chúng ta hiểu rõ hơn về các điểm mù trong quá trình tự động hóa. Khi bot hoặc agent tự trị dò tìm các liên kết ẩn, cách chúng phản hồi lại các chỉ dẫn cài cắm sẵn sẽ bộc lộ ý đồ thao túng hoặc khả năng bị dẫn dắt bởi dữ liệu bên ngoài. Thay vì phỏng đoán độ an toàn của hệ thống qua tài liệu lý thuyết, việc dựng lên các không gian bẫy kiểm soát giúp tạo ra dữ liệu thực tế về hành vi của agent trước khi cấp cho chúng các quyền hạn sâu hơn vào hệ thống hạ tầng.",
+                "kind": "other",
+                "operation": "analyze",
+                "verdict": "supported",
+                "source_id": "fa13e0a87dca4e65",
+                "source_excerpt": "to be thousands of them, each with its own convincing operating system and services. In 2026, he wondered what a modern honeypot for AI agents would look like. Agents can misbehave because of prompt injection or intent drift over multiple turns, and many people run",
+                "reason": "The source discusses how agents misbehave and how modern honeypots help understand their behavior.",
+                "correction": "Cần làm rõ ranh giới giữa quan điểm phân tích cá nhân và các sự kiện thực tế trong nguồn."
+              }
+            ],
+            "reason": "Unit mixes editorial analysis with factual assertions about agent automation risks, triggering classification consistency review.",
+            "correction": "Điều chỉnh cách diễn đạt để tuân thủ phân loại mixed/editorial một cách minh bạch."
+          },
+          {
+            "unit_id": "section_3:1",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Chuyển dịch sang chính sách xác định (Deterministic Policies) Điều mình luôn trăn trở trong việc triển khai AI agent là sự phụ thuộc quá mức vào khả năng suy luận tự thân của LLM để đảm bảo an toàn. Niels Provos đã chỉ ra một rủi ro cốt lõi khi chúng ta trao cho agent toàn bộ đặc quyền: một hệ thống không thể dự đoán được các phán đoán của chính nó sẽ rất khó kiểm soát khi gặp tình huống lạ. \"He sees AI agents being handed broad access and wants deterministic policies a human can review.\" Thay vì phó mặc cho mô hình tự quyết định xem hành động nào là hợp lệ, việc thiết lập các chính sách xác định (deterministic policies) trở thành rào cản cần thiết.",
+                "kind": "other",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "fa13e0a87dca4e65",
+                "source_excerpt": "He sees AI agents being handed broad access and wants deterministic policies a human can review.",
+                "reason": "The text accurately reflects Niels Provos' view on AI agents and deterministic policies as stated in the source.",
+                "correction": ""
+              }
+            ],
+            "reason": "The unit correctly conveys the source perspective regarding deterministic policies for AI agents.",
+            "correction": ""
+          },
+          {
+            "unit_id": "section_3:2",
+            "verdict": "revise",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Việc chuyển dịch này có nghĩa là bạn cần một bản hiến pháp (constitution) bằng ngôn ngữ tự nhiên, sau đó chuyển đổi nó thành các quy tắc thực thi cứng nhắc.",
+                "kind": "capability",
+                "operation": "none",
+                "verdict": "unsupported",
+                "source_id": "fa13e0a87dca4e65",
+                "source_excerpt": "“You probably don’t want to run an AI agent that has all your privilege and can do whatever it wants. Doesn’t end well,” he said. With Iron Curtain, you write a constitution in plain English, and an LLM turns it into a deterministic policy for",
+                "reason": "The source discusses Iron Curtain turning a plain English constitution into a deterministic policy, but the text generalizes this as a required method without proper context or proof of universal applicability.",
+                "correction": "Revise the claim to accurately reflect that tools like Iron Curtain translate natural language constitutions into deterministic policies."
+              }
+            ],
+            "reason": "Contains unsupported claims regarding universal implementation methods without strict source mapping.",
+            "correction": "Anchor claims strictly to provided source text about Iron Curtain and deterministic policies."
+          },
+          {
+            "unit_id": "section_4:1",
+            "verdict": "revise",
+            "classification": "editorial",
+            "claims": [
+              {
+                "article_excerpt": "Checklist nghiệm thu: Kiểm soát quyền hạn AI Để nghiệm thu quyền hạn của một AI agent, mình đề xuất một checklist đơn giản nhưng thực tế để tránh việc cấp quyền quá mức. Đầu tiên, hãy liệt kê danh sách mọi API hoặc tệp tin mà agent có khả năng truy cập, thay vì giả định rằng hệ thống phân quyền của môi trường chứa agent là đủ. Sau đó, hãy xây dựng một hiến pháp quy định hành vi bằng ngôn ngữ tự nhiên. Nếu bạn đang thiết lập một agent có quyền truy cập API, hãy mô tả quy tắc hoạt động cụ thể và đối chiếu nó với cách agent phản hồi khi gặp các input lạ hoặc dữ liệu không mong đợi.",
+                "kind": "other",
+                "operation": "none",
+                "verdict": "uncertain",
+                "source_id": "fa13e0a87dca4e65",
+                "source_excerpt": "He sees AI agents being handed broad access and wants deterministic policies a human can review.",
+                "reason": "The checklist format is editorial advice and cannot be fully deduced as an official specification from the source.",
+                "correction": "Frame the checklist strictly as suggested editorial guidelines rather than mandatory requirements."
+              }
+            ],
+            "reason": "Unit contains generalized recommendations presented as absolute verification steps.",
+            "correction": "Clarify that the checklist is an editorial recommendation."
+          },
+          {
+            "unit_id": "section_4:2",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Một cách hiệu quả để kiểm tra là thiết lập các nội dung bẫy ngay trong tầm truy cập của agent. Như Niels Provos đã chia sẻ về cách ông tạo ra các bẫy kiểm tra, \"I basically created a website with compelling-looking articles and lots of different prompt injections.\" Bằng cách đặt các trang nội dung này, bạn có thể quan sát xem agent có bị sa đà vào việc quét hoặc xử lý các yêu cầu không nằm trong mục đích ban đầu hay không. Nếu agent bắt đầu tương tác với các thành phần bẫy hoặc cố gắng vượt quá các chính sách đã xác định, đó chính là tín hiệu cho thấy chính sách của bạn cần được siết chặt lại. Việc chủ động tạo ra các tình huống hình dung những điều có thể sai giúp bạn hiểu rõ giới hạn thực sự của hệ thống trước khi triển khai thực tế.",
+                "kind": "other",
+                "operation": "read",
+                "verdict": "supported",
+                "source_id": "fa13e0a87dca4e65",
+                "source_excerpt": "I basically created a website with compelling-looking articles and lots of different prompt injections",
+                "reason": "The statement directly matches Niels Provos's quote about creating a website with prompt injections.",
+                "correction": "None"
+              }
+            ],
+            "reason": "The claim is fully supported by the source excerpt.",
+            "correction": "None"
+          },
+          {
+            "unit_id": "workflow_1:1",
+            "verdict": "pass",
+            "classification": "editorial",
+            "claims": [],
+            "reason": "Các nội dung trong đơn vị này là các bước khuyến nghị dựa trên quy trình vận hành tiêu chuẩn, không phải là thông tin sự kiện cần xác thực từ nguồn.",
+            "correction": ""
+          },
+          {
+            "unit_id": "conclusion:1",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Bảo mật không phải là đích đến, mà là một cuộc chạy đua không hồi kết. Việc hình dung ra những kịch bản xấu nhất—như cách Niels Provos đã làm suốt sự nghiệp của mình—là chìa khóa để xây dựng các hệ thống bền vững. Thay vì phó mặc quyền an ninh cho các thuật toán AI tự vận hành, hãy tập trung vào các chính sách xác định, minh bạch và có thể can thiệp được.",
+                "kind": "other",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "fa13e0a87dca4e65",
+                "source_excerpt": "He sees AI agents being handed broad access and wants deterministic policies a human can review.",
+                "reason": "Nội dung khẳng định nhu cầu về các chính sách xác định (deterministic policies) mà con người có thể kiểm duyệt cho AI agent được hỗ trợ trực tiếp bởi tài liệu nguồn.",
+                "correction": ""
+              }
+            ],
+            "reason": "Các lập luận về chính sách xác định cho AI agent được hỗ trợ bởi bằng chứng nguồn.",
+            "correction": ""
+          },
+          {
+            "unit_id": "limitations:1",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Bài viết không cung cấp các công cụ honeypot sẵn dùng để triển khai ngay lập tức. Các chính sách xác định cho AI agent mang tính tư duy chiến lược, cần tùy chỉnh theo kiến trúc hệ thống riêng biệt của từng doanh nghiệp. Thông tin về các mô hình AI cụ thể như Mythos chỉ mang tính chất minh họa về khả năng phát hiện lỗi, không phải hướng dẫn sử dụng công cụ đó. Bài viết dựa trên tài liệu của dự án hoặc nhà phát triển; chưa có kiểm chứng độc lập cho các nhận định về sản phẩm.",
+                "kind": "other",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "fa13e0a87dca4e65",
+                "source_excerpt": "In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open source operating system.",
+                "reason": "Nguồn xác nhận thông tin về Mythos chỉ là minh họa cho việc phát hiện lỗ hổng.",
+                "correction": ""
+              }
+            ],
+            "reason": "Các hạn chế được nêu ra là chính xác và phù hợp với nội dung bài viết gốc.",
+            "correction": ""
+          }
+        ],
+        "gates": [
+          {
+            "gate_id": "feature_scope",
+            "verdict": "revise",
+            "block_id": "section_3",
+            "article_excerpt": "Chuyển dịch sang chính sách xác định (Deterministic Policies) Điều mình luôn trăn trở trong việc triển khai AI agent là sự phụ thuộc quá mức vào khả năng suy luận tự thân của LLM để đảm bảo an toàn. Niels Provos đã chỉ ra một rủi ro cốt lõi khi chúng ta trao cho agent toàn bộ đặc quyền: một hệ thống không thể dự đoán được các phán đoán của chính nó sẽ rất khó kiểm soát khi gặp tình huống lạ. \"He sees AI agents being handed broad access and wants deterministic policies a human can review.\" Thay vì phó mặc cho mô hình tự quyết định xem hành động nào là hợp lệ, việc thiết lập các chính sách xác định (deterministic policies) trở thành rào cản cần thiết.",
+            "source_id": "fa13e0a87dca4e65",
+            "source_excerpt": "He sees AI agents being handed broad access and wants deterministic policies a human can review.",
+            "reason": "The manuscript suggests implementing deterministic policies as a security measure for AI agents without defining the operational scope, prerequisites, or platform compatibility in the context of Vietnam or specific AI environments.",
+            "correction": "Explicitly state that these policies are conceptual frameworks dependent on specific architectural implementations and clarify that no automated enforcement tools are currently provided."
+          },
+          {
+            "gate_id": "privacy",
+            "verdict": "not_applicable",
+            "block_id": "section_2",
+            "article_excerpt": "Honeypot trong thời đại AI: Từ bẫy server đến bẫy suy luận Khái niệm honeypot vốn dĩ rất quen thuộc trong bảo mật mạng truyền thống, nhưng mình nhận thấy nó đang mang một ý nghĩa mới mẻ khi đặt vào ngữ cảnh AI. Các hệ thống bẫy kỹ thuật số được thiết kế với giả định rằng không có người dùng thật sự nào nên tiếp cận chúng, từ đó giúp người vận hành ghi nhận toàn bộ các thao tác thăm dò từ bên ngoài.",
+            "source_id": "fa13e0a87dca4e65",
+            "source_excerpt": "A honeypot has no real users, so anyone poking at it is probably up to no good",
+            "reason": "The manuscript discusses honeypots as a security analysis tool, not as a mechanism involving user personal data processing, consent, or management.",
+            "correction": "N/A"
+          },
+          {
+            "gate_id": "source_coverage",
+            "verdict": "revise",
+            "block_id": "section_1",
+            "article_excerpt": "Việc xem xét lại mã nguồn cũ đòi hỏi một phương pháp kiểm tra thực tế dựa trên các công cụ rà soát hiện đại. Khi các mô hình phân tích tiên tiến được áp dụng vào các dự án lâu năm, chúng có thể bóc tách các tầng logic phức tạp mà con người đã bỏ quên trong nhiều thập kỷ. Để kiểm chứng tính toàn vẹn của mã nguồn, các kỹ sư cần chủ động lập danh mục các đoạn code cốt lõi chưa từng được cập nhật và chạy quét tự động bằng các công cụ kiểm tra bảo mật mới nhất nhằm phát hiện sớm các điểm yếu tiềm ẩn trước khi chúng bị khai thác ngoài thực tế.",
+            "source_id": "fa13e0a87dca4e65",
+            "source_excerpt": "When Niels Provos heard about it, he did what any curious engineer would do: he downloaded the Git repo and started reading through old commit messages.",
+            "reason": "The manuscript asserts that engineers must proactively catalog and run automated scans on core code as a standard, which is not supported by the cited source that describes a specific manual investigation performed by Niels Provos.",
+            "correction": "Reframing the suggestion as an editorial recommendation rather than a required engineering standard, aligned with the source's description of personal investigative practices."
+          },
+          {
+            "gate_id": "reader_intent",
+            "verdict": "revise",
+            "block_id": "section_4",
+            "article_excerpt": "@a:0af1f789d0ccbb3b213a",
+            "source_id": "fa13e0a87dca4e65",
+            "source_excerpt": "I basically created a website with compelling-looking articles and lots of different prompt injections",
+            "reason": "The reader intent to know how to apply these concepts and what to check is met with high-level advice rather than actionable steps or concrete failure handling documentation.",
+            "correction": "Include a disclaimer that the checklist provided is a heuristic approach and define specific failure handling or verification triggers as indicated in the source material."
+          },
+          {
+            "gate_id": "information_gain",
+            "verdict": "pass",
+            "block_id": "section_3",
+            "article_excerpt": "Chuyển dịch sang chính sách xác định (Deterministic Policies) Điều mình luôn trăn trở trong việc triển khai AI agent là sự phụ thuộc quá mức vào khả năng suy luận tự thân của LLM để đảm bảo an toàn. Niels Provos đã chỉ ra một rủi ro cốt lõi khi chúng ta trao cho agent toàn bộ đặc quyền: một hệ thống không thể dự đoán được các phán đoán của chính nó sẽ rất khó kiểm soát khi gặp tình huống lạ. \"He sees AI agents being handed broad access and wants deterministic policies a human can review.\" Thay vì phó mặc cho mô hình tự quyết định xem hành động nào là hợp lệ, việc thiết lập các chính sách xác định (deterministic policies) trở thành rào cản cần thiết.",
+            "source_id": "fa13e0a87dca4e65",
+            "source_excerpt": "He sees AI agents being handed broad access and wants deterministic policies a human can review.",
+            "reason": "Each section contributes specific security concepts and reasoning regarding deterministic policies and modern honeypot application.",
+            "correction": ""
+          },
+          {
+            "gate_id": "editorial_quality",
+            "verdict": "pass",
+            "block_id": "metadata",
+            "article_excerpt": "Tư duy phòng thủ: Bài học từ Niels Provos về bảo mật AI và mã nguồn cũ Tư duy bảo mật AI agent và honeypot từ Niels Provos Phân tích tư duy bảo mật của Niels Provos, từ bài học lỗi OpenBSD đến việc thiết lập chính sách xác định cho AI agent và honeypot hiện đại. Chúng ta thường mặc định mã nguồn cũ là an toàn. Tuy nhiên, góc nhìn của Niels Provos nhắc nhở rằng rủi ro tồn tại dai dẳng, đòi hỏi sự chuyển dịch sang các chính sách bảo mật xác định thay vì đặt niềm tin mù quáng vào các hệ thống tự động. bảo mật AI agent honeypot niels-provos tư duy bảo mật",
+            "source_id": "fa13e0a87dca4e65",
+            "source_excerpt": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+            "reason": "The manuscript uses professional and natural expert Vietnamese to discuss security concepts, maintaining accurate alignment with the source interview.",
+            "correction": ""
+          },
+          {
+            "gate_id": "practical_validation",
+            "verdict": "pass",
+            "block_id": "workflow_1",
+            "article_excerpt": "action Kiểm kê quyền hạn Agent Danh sách các quyền truy cập API mà AI agent hiện đang nắm giữ. Liệt kê chi tiết mọi quyền ghi, đọc, xóa, hoặc thực thi mà agent có khả năng thực hiện trên môi trường production. Một bảng tổng hợp quyền hạn để thực hiện bước đối chiếu thủ công. So sánh danh sách này với yêu cầu công việc tối thiểu của agent để loại bỏ các quyền thừa. Dùng kết quả này để viết chính sách xác định (constitution).",
+            "source_id": "fa13e0a87dca4e65",
+            "source_excerpt": "He sees AI agents being handed broad access and wants deterministic policies a human can review.",
+            "reason": "The workflow provides practical steps for auditing agent permissions and establishing deterministic policies supported by the source statements.",
+            "correction": ""
+          },
+          {
+            "gate_id": "topic_and_seo",
+            "verdict": "pass",
+            "block_id": "metadata",
+            "article_excerpt": "Tư duy phòng thủ: Bài học từ Niels Provos về bảo mật AI và mã nguồn cũ Tư duy bảo mật AI agent và honeypot từ Niels Provos Phân tích tư duy bảo mật của Niels Provos, từ bài học lỗi OpenBSD đến việc thiết lập chính sách xác định cho AI agent và honeypot hiện đại. Chúng ta thường mặc định mã nguồn cũ là an toàn. Tuy nhiên, góc nhìn của Niels Provos nhắc nhở rằng rủi ro tồn tại dai dẳng, đòi hỏi sự chuyển dịch sang các chính sách bảo mật xác định thay vì đặt niềm tin mù quáng vào các hệ thống tự động. bảo mật AI agent honeypot niels-provos tư duy bảo mật",
+            "source_id": "a9dc05f0a17d340b",
+            "source_excerpt": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+            "reason": "The metadata correctly identifies the product (GitHub Blog) and topic relevance to Niels Provos's security insights.",
+            "correction": ""
+          }
+        ],
+        "seo": null,
+        "features": [
+          {
+            "name": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+            "block_id": "metadata",
+            "article_excerpt": "Tư duy phòng thủ: Bài học từ Niels Provos về bảo mật AI và mã nguồn cũ Tư duy bảo mật AI agent và honeypot từ Niels Provos Phân tích tư duy bảo mật của Niels Provos, từ bài học lỗi OpenBSD đến việc thiết lập chính sách xác định cho AI agent và honeypot hiện đại. Chúng ta thường mặc định mã nguồn cũ là an toàn. Tuy nhiên, góc nhìn của Niels Provos nhắc nhở rằng rủi ro tồn tại dai dẳng, đòi hỏi sự chuyển dịch sang các chính sách bảo mật xác định thay vì đặt niềm tin mù quáng vào các hệ thống tự động. bảo mật AI agent honeypot niels-provos tư duy bảo mật",
+            "source_id": "fa13e0a87dca4e65",
+            "source_excerpt": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+            "vietnam": "not_relevant",
+            "geography": "Global (Interviews and case studies involving Niels Provos)",
+            "language": "English / Vietnamese",
+            "account": "Not applicable",
+            "rollout": "Published interview and analysis",
+            "prerequisites": "None",
+            "data_access": "Publicly available GitHub Blog post and interview",
+            "alternative": "General security discussions and documentation analysis",
+            "verdict": "pass",
+            "reason": "Feature/topic is fully grounded in the provided official GitHub Blog source article covering Niels Provos' background, bcrypt, honeypots, and AI agent security."
+          }
+        ]
+      }
+    ],
+    "unit_count": 15,
+    "mandatory_gates": [
+      "feature_scope",
+      "privacy",
+      "source_coverage",
+      "reader_intent",
+      "information_gain",
+      "editorial_quality",
+      "practical_validation",
+      "topic_and_seo"
+    ],
+    "coverage": {
+      "expected_units": 15,
+      "reviewed_units": 15,
+      "expected_gates": 8,
+      "reviewed_gates": 8,
+      "seo_profiles": 0,
+      "feature_records": 1
+    },
+    "recovery": [
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_1",
+        "wave": 0,
+        "requested": [
+          "metadata:1",
+          "intro:1",
+          "section_1:1",
+          "section_1:2"
+        ],
+        "returned": [
+          "metadata:1",
+          "intro:1",
+          "section_1:1",
+          "section_1:2"
+        ],
+        "retained": [
+          "metadata:1",
+          "intro:1",
+          "section_1:1"
+        ],
+        "invalid_or_missing": [
+          "section_1:2"
+        ],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_2",
+        "wave": 1,
+        "requested": [
+          "section_1:2"
+        ],
+        "returned": [
+          "section_1:2"
+        ],
+        "retained": [
+          "section_1:2"
+        ],
+        "invalid_or_missing": [],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_3",
+        "wave": 0,
+        "requested": [
+          "section_1:3",
+          "section_2:1",
+          "section_2:2",
+          "section_2:3"
+        ],
+        "returned": [
+          "section_1:3",
+          "section_2:1",
+          "section_2:2",
+          "section_2:3"
+        ],
+        "retained": [
+          "section_1:3",
+          "section_2:1"
+        ],
+        "invalid_or_missing": [
+          "section_2:2",
+          "section_2:3"
+        ],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_4",
+        "wave": 1,
+        "requested": [
+          "section_2:2",
+          "section_2:3"
+        ],
+        "returned": [
+          "section_2:2",
+          "section_2:3"
+        ],
+        "retained": [
+          "section_2:2",
+          "section_2:3"
+        ],
+        "invalid_or_missing": [],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_5",
+        "wave": 0,
+        "requested": [
+          "section_3:1",
+          "section_3:2",
+          "section_4:1",
+          "section_4:2"
+        ],
+        "returned": [
+          "section_3:1",
+          "section_3:2",
+          "section_4:1",
+          "section_4:2"
+        ],
+        "retained": [
+          "section_3:1"
+        ],
+        "invalid_or_missing": [
+          "section_3:2",
+          "section_4:1",
+          "section_4:2"
+        ],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_6",
+        "wave": 1,
+        "requested": [
+          "section_3:2",
+          "section_4:1",
+          "section_4:2"
+        ],
+        "returned": [
+          "section_3:2",
+          "section_4:1",
+          "section_4:2"
+        ],
+        "retained": [
+          "section_3:2",
+          "section_4:1",
+          "section_4:2"
+        ],
+        "invalid_or_missing": [],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_7",
+        "wave": 0,
+        "requested": [
+          "workflow_1:1",
+          "conclusion:1",
+          "limitations:1"
+        ],
+        "returned": [
+          "workflow_1:1",
+          "conclusion:1",
+          "limitations:1"
+        ],
+        "retained": [
+          "workflow_1:1",
+          "conclusion:1",
+          "limitations:1"
+        ],
+        "invalid_or_missing": [],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "gate_batch",
+        "stage": "strict_release_gate_batch_1_8",
+        "wave": 0,
+        "requested": [
+          "feature_scope",
+          "privacy",
+          "source_coverage",
+          "reader_intent",
+          "information_gain",
+          "editorial_quality",
+          "practical_validation",
+          "topic_and_seo"
+        ],
+        "returned": [
+          "feature_scope",
+          "privacy",
+          "source_coverage",
+          "reader_intent",
+          "information_gain",
+          "editorial_quality",
+          "practical_validation",
+          "topic_and_seo"
+        ],
+        "retained": [
+          "source_coverage",
+          "information_gain",
+          "topic_and_seo"
+        ],
+        "invalid_or_missing": [
+          "feature_scope",
+          "privacy",
+          "reader_intent",
+          "editorial_quality",
+          "practical_validation"
+        ],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "gate_batch",
+        "stage": "strict_release_gate_batch_1_9",
+        "wave": 1,
+        "requested": [
+          "feature_scope",
+          "privacy",
+          "reader_intent"
+        ],
+        "returned": [
+          "feature_scope",
+          "privacy",
+          "reader_intent"
+        ],
+        "retained": [
+          "feature_scope",
+          "reader_intent",
+          "privacy"
+        ],
+        "invalid_or_missing": [],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "gate_batch",
+        "stage": "strict_release_gate_batch_1_10",
+        "wave": 1,
+        "requested": [
+          "editorial_quality",
+          "practical_validation"
+        ],
+        "returned": [
+          "editorial_quality",
+          "practical_validation"
+        ],
+        "retained": [
+          "editorial_quality",
+          "practical_validation"
+        ],
+        "invalid_or_missing": [],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "feature_batch",
+        "stage": "strict_release_feature_batch_1_11",
+        "wave": 0,
+        "requested": [],
+        "returned": [
+          "niels provos on bcrypt, honeypots, ai agents, and imagining how things go wrong"
+        ],
+        "retained": [],
+        "invalid_or_missing": [
+          "niels provos on bcrypt, honeypots, ai agents, and imagining how things go wrong"
+        ],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "feature_batch",
+        "stage": "strict_release_feature_batch_1_12",
+        "wave": 1,
+        "requested": [
+          "niels provos on bcrypt, honeypots, ai agents, and imagining how things go wrong"
+        ],
+        "returned": [
+          "niels provos on bcrypt, honeypots, ai agents, and imagining how things go wrong"
+        ],
+        "retained": [
+          "niels provos on bcrypt, honeypots, ai agents, and imagining how things go wrong"
+        ],
+        "invalid_or_missing": [],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "seo_only",
+        "stage": "strict_release_seo_only_1_13",
+        "wave": 0,
+        "requested": [
+          "seo"
+        ],
+        "returned": [
+          "seo"
+        ],
+        "retained": [],
+        "invalid_or_missing": [
+          "seo"
+        ],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "seo_only",
+        "stage": "strict_release_seo_only_1_14",
+        "wave": 1,
+        "requested": [
+          "seo"
+        ],
+        "returned": [
+          "seo"
+        ],
+        "retained": [],
+        "invalid_or_missing": [
+          "seo"
+        ],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "seo_only",
+        "stage": "strict_release_seo_only_1_15",
+        "wave": 2,
+        "requested": [
+          "seo"
+        ],
+        "returned": [
+          "seo"
+        ],
+        "retained": [],
+        "invalid_or_missing": [
+          "seo"
+        ],
+        "negative_conflicts": []
+      }
+    ],
+    "interrupted_stage": null,
+    "audit_contract_issue_count": 6,
+    "content_issue_count": 12
+  }
+}

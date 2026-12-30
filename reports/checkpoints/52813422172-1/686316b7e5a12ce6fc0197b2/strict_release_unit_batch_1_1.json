@@ -1,0 +1,264 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_unit_batch_1_1",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.7",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-30T18:31:33.442721+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-30T18:43:01.777889+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "requested_ids": [
+      "metadata:1",
+      "intro:1",
+      "section_1:1",
+      "section_1:2"
+    ],
+    "mode": "unit_batch",
+    "raw": {
+      "units": [
+        {
+          "unit_id": "metadata:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "@a:ec74f20bfa9e1c132022",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:96ff19e9b501e3da27e6",
+              "reason": "Metadata accurately reflects the topic discussed in the source regarding Niels Provos, security, and AI agents.",
+              "correction": ""
+            }
+          ],
+          "reason": "Metadata correctly summarizes the manuscript topic.",
+          "correction": ""
+        },
+        {
+          "unit_id": "intro:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "@a:92849b9af9cff2635bd3",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:252c78f8ab94f2214b33",
+              "reason": "The claim about Niels Provos committing code that had a bug sitting undiscovered for nearly three decades matches the source text.",
+              "correction": ""
+            }
+          ],
+          "reason": "Intro claims are fully supported by the provided source evidence.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_1:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "@a:1f62b2fff453c17bbe6e",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:252c78f8ab94f2214b33",
+              "reason": "The discussion of the OpenBSD vulnerability introduced in 1998 and remaining undetected for 27 years is directly supported.",
+              "correction": ""
+            }
+          ],
+          "reason": "Claims in section 1 are consistent with source documentation.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_1:2",
+          "verdict": "pass",
+          "classification": "editorial",
+          "claims": [
+            {
+              "article_excerpt": "@a:0f628ee55d7641ed8482",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:252c78f8ab94f2214b33",
+              "reason": "Editorial commentary on the persistence of vulnerabilities in old code aligns with the facts presented in the source.",
+              "correction": ""
+            }
+          ],
+          "reason": "Editorial analysis is appropriately grounded in the source.",
+          "correction": ""
+        }
+      ]
+    },
+    "resolved": {
+      "units": [
+        {
+          "unit_id": "metadata:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "Tư duy phòng thủ: Bài học từ Niels Provos về bảo mật AI và mã nguồn cũ Tư duy bảo mật AI agent và honeypot từ Niels Provos Phân tích tư duy bảo mật của Niels Provos, từ bài học lỗi OpenBSD đến việc thiết lập chính sách xác định cho AI agent và honeypot hiện đại. Chúng ta thường mặc định mã nguồn cũ là an toàn. Tuy nhiên, góc nhìn của Niels Provos nhắc nhở rằng rủi ro tồn tại dai dẳng, đòi hỏi sự chuyển dịch sang các chính sách bảo mật xác định thay vì đặt niềm tin mù quáng vào các hệ thống tự động. bảo mật AI agent honeypot niels-provos tư duy bảo mật",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge.",
+              "reason": "Metadata accurately reflects the topic discussed in the source regarding Niels Provos, security, and AI agents.",
+              "correction": ""
+            }
+          ],
+          "reason": "Metadata correctly summarizes the manuscript topic.",
+          "correction": ""
+        },
+        {
+          "unit_id": "intro:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "Trong bảo mật, sự tự mãn là rủi ro lớn nhất. Niels Provos, đồng tác giả của bcrypt, từng đối mặt với thực tế rằng chính mình đã vô tình đưa lỗ hổng vào mã nguồn OpenBSD từ năm 1998, một sai lầm chỉ được phát hiện sau gần ba thập kỷ. Điều này đặt ra dấu hỏi lớn cho kỷ nguyên AI: nếu mã nguồn quan trọng còn có thể 'ẩn mình' lâu đến vậy, liệu các AI agent với quyền truy cập rộng rãi có đang mở ra những cánh cửa rủi ro mà chúng ta chưa từng hình dung?",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "The bug sat undiscovered for 27 years, but that didn't make it harmless.",
+              "reason": "The claim about Niels Provos committing code that had a bug sitting undiscovered for nearly three decades matches the source text.",
+              "correction": ""
+            }
+          ],
+          "reason": "Intro claims are fully supported by the provided source evidence.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_1:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "Cái bẫy của 'Mã nguồn an toàn' Điều mình luôn trăn trở trong phát triển phần mềm chính là sự tự mãn đối với những dòng code đã vận hành ổn định qua nhiều năm. Chúng ta thường có tâm lý mặc định rằng mã nguồn cũ là an toàn, đơn giản vì nó đã vượt qua thử thách của thời gian. Tuy nhiên, thực tế từ OpenBSD đã cho thấy một góc nhìn nghiệt ngã hơn. Niels Provos từng phát hiện chính mình đã vô tình đưa một lỗ hổng vào hệ điều hành này từ năm 1998, và nó cứ nằm đó suốt 27 năm mà không ai hay biết.",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "The bug sat undiscovered for 27 years, but that didn't make it harmless.",
+              "reason": "The discussion of the OpenBSD vulnerability introduced in 1998 and remaining undetected for 27 years is directly supported.",
+              "correction": ""
+            }
+          ],
+          "reason": "Claims in section 1 are consistent with source documentation.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_1:2",
+          "verdict": "pass",
+          "classification": "editorial",
+          "claims": [
+            {
+              "article_excerpt": "Nhìn nhận về sự cố này, thực tế đáng kinh ngạc là ngay cả những tác giả trực tiếp viết ra hệ thống cũng có thể bỏ quên các điểm yếu tiềm ẩn trong thời gian dài. Lỗ hổng này không tự nhiên biến mất hay trở nên vô hại theo thời gian. Ngược lại, nó giống như một quả bom nổ chậm chờ đợi người tìm ra cách khai thác. Khi đối mặt với các thành phần cũ trong dự án, mình cho rằng thay vì tin tưởng mù quáng, chúng ta cần chủ động thực hiện kiểm soát lại các thành phần cốt lõi. Cũ không đồng nghĩa với an toàn, và sự ổn định mà bạn quan sát được chỉ là trạng thái chưa bị khai thác chứ không phải bằng chứng cho sự bảo mật tuyệt đối.",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "The bug sat undiscovered for 27 years, but that didn't make it harmless.",
+              "reason": "Editorial commentary on the persistence of vulnerabilities in old code aligns with the facts presented in the source.",
+              "correction": ""
+            }
+          ],
+          "reason": "Editorial analysis is appropriately grounded in the source.",
+          "correction": ""
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_sections_3_4_a1",
+  "topic": {
+    "product": "activepieces/activepieces",
+    "event": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+    "feature": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub AI workflow projects"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "1b992a1e33483678"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 7,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.7",
+  "sources": [
+    {
+      "id": "1b992a1e33483678",
+      "url": "https://github.com/activepieces/activepieces",
+      "title": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+      "source": "GitHub AI workflow projects",
+      "source_id": "github_workflows",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2022-12-03T02:52:46+00:00",
+      "updated": "2026-12-30T17:39:34+00:00",
+      "accessed": "2026-12-30T18:32:05.951186+00:00",
+      "author": "",
+      "signal": 26397,
+      "publisher": "github:activepieces",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/activepieces/activepieces",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2026-12-30T17:54:23+00:00",
+        "comments": 0,
+        "star_change": 1,
+        "observation_hours": 2.62
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "sections": [
+      {
+        "index": 3,
+        "markdown": "Điều mình thấy hấp dẫn ở Activepieces khi xem xét các mô hình triển khai chính là khả năng tự lưu trữ (self-hosted). Trong khi các dịch vụ đám mây luôn đặt ra câu hỏi về việc dữ liệu nhạy cảm đi đâu và ai có quyền truy cập, thì việc kiểm soát hạ tầng tại chỗ cho phép bạn thiết lập một môi trường khép kín hoàn toàn. Mình thường suy nghĩ về những tình huống mà các công ty cần đảm bảo tính bảo mật tối đa cho dữ liệu nội bộ, nơi mà khả năng chạy hệ thống ở trạng thái network-gapped trở thành yếu tố sống còn thay vì chỉ là một lựa chọn.\n\nViệc chọn self-hosted không đơn thuần là thay đổi vị trí chạy ứng dụng, mà là chuyển dịch trách nhiệm vận hành về phía bạn. Đổi lại, bạn nhận được quyền kiểm soát dữ liệu tuyệt đối và khả năng tùy chỉnh hạ tầng phù hợp với quy mô thực tế của doanh nghiệp. Điểm quan trọng cần cân nhắc là bạn sẽ phải tự mình quản lý các bản cập nhật và duy trì sự ổn định của môi trường. Sự linh hoạt này đi kèm với cái giá là bạn cần đội ngũ có khả năng xử lý các vấn đề kỹ thuật phát sinh, thay vì chỉ đơn thuần là người dùng giao diện no-code.",
+        "claims": [
+          {
+            "claim": "Người dùng có thể triển khai Activepieces dưới dạng self-hosted để bảo mật dữ liệu.",
+            "source_id": "1b992a1e33483678",
+            "excerpt": "Self-hosted and network-gapped for maximum security and control over your data."
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "markdown": "Để một custom piece thực sự hữu dụng trong hệ thống, mình luôn ưu tiên cách tiếp cận từng bước để tránh các lỗi logic khó tìm sau khi triển khai. Đầu tiên, hãy xác định rõ phạm vi logic nghiệp vụ mà bạn muốn thực hiện, ví dụ như truy vấn API nội bộ, trước khi đặt bút viết bất kỳ dòng mã TypeScript nào. Khi đã có khung, việc sử dụng tính năng hot reloading ngay trên máy cục bộ là bước nghiệm thu quan trọng nhất. Nó giúp bạn quan sát trực tiếp kết quả của logic xử lý dữ liệu mà không cần phải đóng gói hay deploy nhiều lần.\n\nSau khi đã hài lòng với kết quả tại máy cục bộ, bước tiếp theo là kiểm chứng sự hiển thị của piece đó trong giao diện builder. Điều này đảm bảo rằng các tham số cấu hình và logic của bạn đã được framework nhận diện đúng. Nếu mọi thứ hoạt động suôn sẻ trong môi trường phát triển, bạn mới tiến hành đóng gói và xuất bản. Đây là cách làm giúp mình giảm thiểu rủi ro khi đưa một mảnh ghép tùy chỉnh vào quy trình tự động hóa phức tạp, đồng thời tạo ra một quy trình kiểm thử bền vững cho những lần nâng cấp sau này.",
+        "claims": [
+          {
+            "claim": "Activepieces hỗ trợ hot reloading cho việc phát triển các mảnh ghép tùy chỉnh trên máy cục bộ.",
+            "source_id": "1b992a1e33483678",
+            "excerpt": "Pieces are written in Typescript : Pieces are npm packages in TypeScript, offering full customization with the best developer experience, including hot reloading for local piece development on your machine."
+          }
+        ]
+      }
+    ]
+  }
+}

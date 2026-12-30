@@ -1,0 +1,119 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "prewrite_integrity",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "feature": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "dfc5dd78d0a4fb3c"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.7",
+  "sources": [
+    {
+      "id": "dfc5dd78d0a4fb3c",
+      "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+      "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-28T16:00:00+00:00",
+      "updated": "2026-12-28T16:00:00+00:00",
+      "accessed": "2026-12-30T18:32:04.003167+00:00",
+      "author": "Fabian Aguilar Gomez",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "thesis": "Việc hợp nhất các thành phần DNS phân mảnh vào một hệ sinh thái duy nhất giúp giảm thiểu các điểm trung chuyển (handoffs) và tăng khả năng chẩn đoán lỗi trong hạ tầng mạng quy mô lớn.",
+    "reader_decision": "Độc giả cần đánh giá liệu sự phức tạp của hệ thống hiện tại có thực sự là nút thắt cổ chai gây khó khăn khi chẩn đoán lỗi hay không, trước khi cân nhắc việc tái cấu trúc toàn bộ thành phần DNS.",
+    "counterargument": "Việc hợp nhất mọi vai trò DNS vào một hệ sinh thái duy nhất có thể tạo ra điểm thất bại đơn nhất (single point of failure) nếu cấu hình hoặc cơ chế cập nhật của sản phẩm đó gặp lỗi, thay vì sự phân chia trách nhiệm giữa các hệ thống chuyên biệt.",
+    "tradeoff": "Đánh đổi giữa sự đơn giản trong vận hành và khả năng giám sát tập trung so với việc mất đi sự độc lập giữa các lớp DNS, đòi hỏi phải đầu tư thêm nguồn lực cho việc kiểm chứng và shadow traffic để đảm bảo tính ổn định.",
+    "original_contribution": "Đề xuất quy trình nghiệm thu hệ thống DNS mới thông qua kỹ thuật shadowing: chạy song song hệ thống cũ và mới với cùng tập truy vấn thực tế, so sánh log phản hồi và hiệu năng trước khi thực hiện chuyển đổi (cutover) chính thức.",
+    "verification_method": "So sánh nhật ký (log) phản hồi của hệ thống DNS mới với hệ thống hiện tại bằng cách sử dụng lưu lượng truy cập thực tế (shadowing), từ đó xác nhận tính nhất quán của kết quả trả về trước khi cấu hình cho các truy vấn trực tiếp.",
+    "finding_assessments": [
+      {
+        "finding_index": 0,
+        "verdict": "supported",
+        "safe_statement": "Kiến trúc DNS cũ dựa trên nhiều hệ thống độc lập khiến việc xác định nguyên nhân gốc rễ của các lỗi truy vấn trở nên khó khăn do sự phức tạp ở các lớp trung gian.",
+        "boundary": "Áp dụng trong ngữ cảnh kiến trúc DNS phân mảnh có nhiều thành phần độc lập.",
+        "rationale": "Nguồn xác nhận một truy vấn DNS thất bại có thể bắt nguồn từ nhiều vị trí khác nhau trong chuỗi hệ thống, gây khó khăn cho việc xử lý sự cố."
+      },
+      {
+        "finding_index": 1,
+        "verdict": "supported",
+        "safe_statement": "Việc hợp nhất các vai trò DNS (resolver, authoritative) vào một sản phẩm duy nhất giúp giảm thiểu sự phức tạp vận hành.",
+        "boundary": "Chỉ đề cập đến việc sử dụng PowerDNS để thay thế các thành phần cũ trong phạm vi dự án Excelsior của GitHub.",
+        "rationale": "Tài liệu chỉ rõ việc chuyển đổi sang PowerDNS để đảm nhận các vai trò trước đó được chia cho Unbound và NSD."
+      },
+      {
+        "finding_index": 2,
+        "verdict": "supported",
+        "safe_statement": "Kỹ thuật 'shadowing' cho phép so sánh hành vi giữa hệ thống cũ và hệ thống mới bằng cách sử dụng lưu lượng truy cập thực tế.",
+        "boundary": "Cần dữ liệu sản xuất để thực hiện so sánh; chỉ áp dụng để xác thực trước khi chuyển đổi.",
+        "rationale": "Nguồn nêu rõ kỹ thuật này giúp quan sát sự khác biệt về phản hồi và tải trên hệ thống mới trước khi đưa vào vận hành chính thức."
+      },
+      {
+        "finding_index": 3,
+        "verdict": "supported",
+        "safe_statement": "Việc loại bỏ sự phụ thuộc vào các giao thức chuyển vùng truyền thống (AXFR/IXFR) giúp giảm sự liên kết vận hành giữa các máy chủ.",
+        "boundary": "Áp dụng trong thiết kế kiến trúc Excelsior, thay thế bằng cơ chế đồng bộ hóa dữ liệu riêng.",
+        "rationale": "Nguồn khẳng định việc không sử dụng AXFR/IXFR giúp tránh mô hình phân cấp chính-phụ truyền thống."
+      }
+    ],
+    "excluded_claims": [
+      "Các thông tin chi tiết về độ trễ, số liệu hiệu năng benchmark cụ thể không được cung cấp.",
+      "Khả năng áp dụng của giải pháp này cho các môi trường DNS ngoài hạ tầng của GitHub là chưa được xác minh.",
+      "Không có khẳng định rằng PowerDNS là giải pháp phù hợp nhất cho mọi hệ thống DNS."
+    ],
+    "scope_revisions": [
+      {
+        "field": "practical_scenario",
+        "text": "Độc giả vận hành hệ thống DNS phân mảnh và muốn tìm cách đơn giản hóa kiến trúc để dễ chẩn đoán lỗi hơn, thay vì chỉ tập trung vào việc cập nhật các thành phần riêng lẻ."
+      },
+      {
+        "field": "verification_plan",
+        "text": "Triển khai hệ thống mới ở chế độ song song, sử dụng shadowing để so sánh kết quả trả về giữa hệ thống cũ và mới với cùng một lưu lượng truy cập thực tế trước khi thực hiện chuyển đổi hệ thống."
+      }
+    ]
+  }
+}
