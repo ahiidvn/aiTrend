@@ -1,0 +1,165 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_sections_3_4_a1",
+  "topic": {
+    "product": "deepseek-ai/deepseek-harness",
+    "event": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "feature": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "category": "coding",
+    "content_type": "How-to Tutorial",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Agent applications recently pushed"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "88cc18d3d58e4bfd",
+      "0b44a20daa3d1f25",
+      "12de2677d7f8551e"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 12,
+      "utility": 19,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 3
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.3",
+  "sources": [
+    {
+      "id": "88cc18d3d58e4bfd",
+      "url": "https://github.com/deepseek-ai/deepseek-harness",
+      "title": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+      "source": "Agent applications recently pushed",
+      "source_id": "v30_agents_recent",
+      "category": "coding",
+      "official": false,
+      "reliability": 75,
+      "published": "2026-08-13T11:56:32+00:00",
+      "updated": "2026-12-30T07:16:50+00:00",
+      "accessed": "2026-12-30T07:22:23.986196+00:00",
+      "author": "",
+      "signal": 302594,
+      "publisher": "github:deepseek-ai",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/deepseek-ai/deepseek-harness",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2026-12-29T13:05:22+00:00",
+        "comments": 0,
+        "star_change": 37,
+        "observation_hours": 0.96
+      },
+      "technical_links": [
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/README.zh.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/index.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/CONTRIBUTING.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/development.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/AGENTS.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/THIRD_PARTY_NOTICES.md"
+      ]
+    },
+    {
+      "id": "0b44a20daa3d1f25",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md",
+      "title": "deepseek-harness/docs/architecture.md at master · deepseek-ai/deepseek-harness",
+      "source": "Agent applications recently pushed",
+      "source_id": "v30_agents_recent",
+      "category": "coding",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-30T07:23:00.145122+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:deepseek-ai",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true,
+        "supplemental_official_doc": false
+      }
+    },
+    {
+      "id": "12de2677d7f8551e",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/README.zh.md",
+      "title": "deepseek-harness/README.zh.md at master · deepseek-ai/deepseek-harness",
+      "source": "Agent applications recently pushed",
+      "source_id": "v30_agents_recent",
+      "category": "coding",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-30T07:23:01.142902+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:deepseek-ai",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true,
+        "supplemental_official_doc": false
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "sections": [
+      {
+        "index": 3,
+        "markdown": "Điều khiến mình thấy thú vị ở DeepSeek Harness là cách nó quản lý cấu hình thông qua các 'tầng' (layers). Thay vì dùng một file cài đặt khổng lồ, hệ thống sử dụng các profile được lưu trữ trong Harness home. Mỗi profile đóng vai trò như một tập hợp các bundles, trong đó chứa cấu hình Cordis và mã nguồn tương ứng. Điểm mấu chốt là file `cordis.patch.yml` đóng vai trò là lớp thay thế sau cùng, cho phép bạn ghi đè hành vi của bất kỳ module nào mà không cần động đến mã nguồn lõi. Việc thứ tự các lớp này được sắp xếp cố định tại thời điểm khởi động tạo ra một cây plug-in có tính nhất quán cao. Nếu bạn thay đổi thứ tự hoặc nội dung của các file này, hành vi của agent sẽ thay đổi ngay sau khi khởi động lại, vì hệ thống áp dụng các lớp theo thứ tự được định sẵn trên một danh sách trống. Đây là một cơ chế mạnh mẽ nhưng cũng đòi hỏi sự tỉ mỉ; mỗi sự thay đổi cấu hình đều cần được theo dõi kỹ lưỡng vì không phải lúc nào hệ thống cũng hỗ trợ cập nhật cấu hình nóng (HMR) nếu không được chỉ định rõ trong tệp cấu hình cuối cùng.",
+        "claims": [
+          {
+            "claim": "Hệ thống dsh vận hành bằng cách khởi tạo một cây plug-in được cấu thành từ các lớp được sắp xếp thứ tự tại thời điểm khởi động.",
+            "source_id": "0b44a20daa3d1f25",
+            "excerpt": "A running dsh is a plugin tree composed at boot from ordered layers."
+          },
+          {
+            "claim": "Cấu trúc tùy chỉnh được thực hiện thông qua file cordis.patch.yml, nơi các lớp cấu hình áp dụng lên hệ thống theo thứ tự cố định.",
+            "source_id": "0b44a20daa3d1f25",
+            "excerpt": "Layers apply over an empty entry list in a fixed order; the final YAML composition decides whether dsh-hmr watches configuration"
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "markdown": "Khi làm việc với các hệ thống plug-in phức tạp, nỗi lo lớn nhất là không biết chính xác thành phần nào đang được nạp vào bộ nhớ. Với DeepSeek Harness, bạn không cần phải đoán. Lệnh `dsh --profile web --dump-config` là công cụ xác thực hữu hiệu nhất để quan sát cấu trúc cây plug-in thực tế đang chạy trên máy của bạn. Thay vì kỳ vọng vào kết quả hoạt động lâu dài trong môi trường preview, việc chạy lệnh này cho phép bạn nhìn thấy danh sách các module được mount. Mọi hàng được in ra từ lệnh này đều cho thấy vị trí các plug-in đang hoạt động, và quan trọng nhất, bất kỳ hàng nào cũng có thể được thay thế bằng một file patch cá nhân do bạn tự tạo. Cách nghiệm thu này giúp bạn kiểm soát hoàn toàn hệ thống; nếu bạn dự định thay đổi model adapter, hãy chạy lệnh dump-config trước và sau khi áp dụng patch để so sánh sự khác biệt trong cây plug-in. Nếu cây không phản ánh thay đổi như mong đợi, đó là tín hiệu cho thấy lớp cấu hình của bạn chưa được xếp chồng đúng vị trí ưu tiên, giúp bạn xử lý lỗi cấu hình nhanh chóng thay vì loay hoay với các lỗi runtime trừu tượng.",
+        "claims": [
+          {
+            "claim": "Sử dụng lệnh dsh --profile web --dump-config để quan sát cây plug-in thực tế đang chạy trên máy cục bộ.",
+            "source_id": "0b44a20daa3d1f25",
+            "excerpt": "To see the tree your machine boots (any row it prints can be replaced by a patch of your own): dsh --profile web --dump-config"
+          },
+          {
+            "claim": "Mọi thành phần trong hệ thống như model adapter hay công cụ đều là plug-in có thể thay thế thông qua cấu hình.",
+            "source_id": "0b44a20daa3d1f25",
+            "excerpt": "Every part of the product is a plugin, including the model adapter, the tool registry, the session log, and the agent loop itself, so each is replaceable from configuration."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_sections_1_2_a1",
+  "topic": {
+    "product": "deepseek-ai/deepseek-harness",
+    "event": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "feature": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "category": "coding",
+    "content_type": "How-to Tutorial",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Agent applications recently pushed"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "88cc18d3d58e4bfd",
+      "0b44a20daa3d1f25",
+      "12de2677d7f8551e"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 12,
+      "utility": 19,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 3
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.3",
+  "sources": [
+    {
+      "id": "88cc18d3d58e4bfd",
+      "url": "https://github.com/deepseek-ai/deepseek-harness",
+      "title": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+      "source": "Agent applications recently pushed",
+      "source_id": "v30_agents_recent",
+      "category": "coding",
+      "official": false,
+      "reliability": 75,
+      "published": "2026-08-13T11:56:32+00:00",
+      "updated": "2026-12-30T07:16:50+00:00",
+      "accessed": "2026-12-30T07:22:23.986196+00:00",
+      "author": "",
+      "signal": 302594,
+      "publisher": "github:deepseek-ai",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/deepseek-ai/deepseek-harness",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2026-12-29T13:05:22+00:00",
+        "comments": 0,
+        "star_change": 37,
+        "observation_hours": 0.96
+      },
+      "technical_links": [
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/README.zh.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/index.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/CONTRIBUTING.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/development.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/AGENTS.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/THIRD_PARTY_NOTICES.md"
+      ]
+    },
+    {
+      "id": "0b44a20daa3d1f25",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md",
+      "title": "deepseek-harness/docs/architecture.md at master · deepseek-ai/deepseek-harness",
+      "source": "Agent applications recently pushed",
+      "source_id": "v30_agents_recent",
+      "category": "coding",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-30T07:23:00.145122+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:deepseek-ai",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true,
+        "supplemental_official_doc": false
+      }
+    },
+    {
+      "id": "12de2677d7f8551e",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/README.zh.md",
+      "title": "deepseek-harness/README.zh.md at master · deepseek-ai/deepseek-harness",
+      "source": "Agent applications recently pushed",
+      "source_id": "v30_agents_recent",
+      "category": "coding",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-30T07:23:01.142902+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:deepseek-ai",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true,
+        "supplemental_official_doc": false
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "sections": [
+      {
+        "index": 1,
+        "markdown": "Khi tìm hiểu về DeepSeek Harness (dsh), điều mình quan tâm là cách hệ thống này vượt qua giới hạn của những framework agent truyền thống. Cốt lõi của nó không nằm ở một nhân cố định, mà dựa trên kiến trúc 'mọi thứ là plug-in' được vận hành bởi Cordis. Thay vì các khối chức năng đóng cứng, mỗi thành phần như model adapter, hệ thống lưu trữ phiên (session log) hay công cụ thực thi đều là các module riêng biệt. Điều này có nghĩa là bạn không thực sự 'cài đặt' một agent, mà đang lắp ghép một cây plug-in tại thời điểm hệ thống khởi động.",
+        "claims": [
+          {
+            "claim": "DeepSeek Harness sử dụng kiến trúc plug-in nơi mọi thành phần hệ thống đều là các module có thể thay thế thông qua cấu hình.",
+            "source_id": "0b44a20daa3d1f25",
+            "excerpt": "Every part of the product is a plugin, including the model adapter, the tool registry, the session log, and the agent loop itself, so each is replaceable from configuration."
+          },
+          {
+            "claim": "Hệ thống dsh vận hành bằng cách khởi tạo một cây plug-in được cấu thành từ các lớp được sắp xếp thứ tự tại thời điểm khởi động.",
+            "source_id": "0b44a20daa3d1f25",
+            "excerpt": "A running dsh is a plugin tree composed at boot from ordered layers."
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "markdown": "Để bắt đầu làm việc với dsh, cách an toàn nhất trong giai đoạn này là sử dụng npx để chạy trực tiếp từ npm, giúp bạn có môi trường sạch mà không cần can thiệp sâu vào cấu trúc dự án. Với lệnh `npx @deepseek-ai/dsh web`, hệ thống sẽ kích hoạt giao diện Web UI tại cổng mặc định `127.0.0.1:3080`. Nếu bạn là nhà phát triển muốn can thiệp sâu vào mã nguồn, việc clone repository và sử dụng `pnpm run build` sẽ chuẩn bị các artifacts cần thiết để khởi chạy instance cục bộ. Điểm quan trọng cần ghi nhớ là hệ thống hiện đang trong giai đoạn 'developer preview', nghĩa là mọi thiết lập hiện tại có thể bị thay đổi khi khung sườn thay đổi, dẫn đến rủi ro về tính tương thích.",
+        "claims": [
+          {
+            "claim": "DeepSeek Harness đang trong giai đoạn phát triển xem trước (developer preview) và đang thay đổi nhanh chóng, có khả năng phát sinh các thay đổi phá vỡ tính tương thích.",
+            "source_id": "88cc18d3d58e4bfd",
+            "excerpt": "DeepSeek Harness is in developer preview and iterating rapidly. THERE WILL BE COMPATIBILITY-BREAKING CHANGES."
+          }
+        ]
+      }
+    ]
+  }
+}
