@@ -1,0 +1,135 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "semantic_block_patch_1_1",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.7",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-30T15:54:06.691863+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-30T15:55:52.580097+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [
+    "Patch introduces deterministic content blockers"
+  ],
+  "data": {
+    "metadata": [],
+    "lists": [],
+    "prose": [],
+    "sections": [
+      {
+        "index": 3,
+        "section": {
+          "heading": "Chính sách xác định thay vì phán đoán thuần túy của LLM",
+          "markdown": "Khi làm việc với các tác nhân AI, cám dỗ lớn nhất là trao toàn bộ quyền truy cập để hệ thống vận hành linh hoạt. Tuy nhiên, việc để LLM tự quyết định quyền hạn trong thời gian thực tiềm ẩn rủi ro lớn. Niels Provos đề xuất chuyển dịch sang các chính sách xác định (deterministic policies). Thay vì tin vào khả năng 'tự hiểu' của AI, chúng ta cần tạo ra một hiến pháp bảo mật mà con người có thể thẩm định trước.\n\nĐể cụ thể hóa, thay vì cấp quyền truy cập file hệ thống không giới hạn, hãy cấu hình các policy cho agent bằng danh sách quy tắc logic rõ ràng. Ví dụ, thay vì để agent tự do truy cập tệp, hãy áp dụng cấu hình dạng JSON xác định phạm vi tệp được phép đọc/ghi:\n\n```json\n{\n  \"allowed_paths\": [\"/data/public/*\"],\n  \"deny_paths\": [\"/etc/*\", \"/home/user/.ssh/*\"],\n  \"max_file_size_bytes\": 102400,\n  \"require_human_approval_for_writes\": true\n}\n```\n\nViệc này giúp loại bỏ sự mơ hồ trong các quyết định vốn khó dự đoán của LLM. Trước khi triển khai, hãy viết ra các chính sách này trên giấy. Nếu bạn không thể mô tả tác vụ của agent bằng tập hợp các quy tắc 'có - không' rõ ràng, đó chính là lỗ hổng cần xem xét lại. Hệ thống bảo mật thực thụ cần các rào cản mà con người có thể review, thay vì chỉ hy vọng vào sự tỉnh táo của mô hình ngôn ngữ.",
+          "claims": [
+            {
+              "claim": "Việc sử dụng các tác nhân AI với quyền truy cập rộng rãi tiềm ẩn rủi ro, do đó cần các chính sách xác định (deterministic policies) mà con người có thể xem xét và kiểm chứng.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "He sees AI agents being handed broad access and wants deterministic policies a human can review."
+            }
+          ]
+        }
+      },
+      {
+        "index": 4,
+        "section": {
+          "heading": "Tư duy tưởng tượng kịch bản lỗi trong thiết kế hệ thống",
+          "markdown": "Tư duy phòng thủ chủ động của Niels Provos nằm ở phương pháp 'tưởng tượng về các kịch bản lỗi'. Honeypot, hay các mồi nhử như tệp tin hoặc trang web giả, đóng vai trò là công cụ quan sát trực tiếp. Vì honeypot không phục vụ người dùng thực, bất kỳ hành vi tương tác nào với chúng đều là tín hiệu cho thấy đối tượng đang thực hiện hành vi không mong muốn, từ đó giúp đội ngũ phòng thủ theo dõi hành vi của chúng.\n\nBạn có thể thiết lập hệ thống cảnh báo bằng cách đặt các tài nguyên 'mồi' tại những vị trí mà AI agent thường xuyên truy cập. Ví dụ, tạo một tệp tin `README_IMPORTANT.txt` trong thư mục mà agent có quyền truy cập, với nội dung yêu cầu agent không được mở. Nếu log hệ thống ghi nhận agent đã đọc tệp này, bạn có bằng chứng cụ thể về việc agent đã vượt quá phạm vi chính sách đã thiết lập.\n\nĐây là cách thực nghiệm giúp chuyển đổi các giả định về rủi ro thành quan sát thực tế. Việc thiết kế các bẫy này cho phép nhà phát triển nắm thế chủ động thay vì chờ đợi các lỗ hổng bị khai thác thực tế.",
+          "claims": [
+            {
+              "claim": "Niels Provos áp dụng mô hình honeypot như các decoys để thu hút sự chú ý của tác nhân tấn công, từ đó quan sát hành vi của chúng vì các hệ thống này không phục vụ người dùng thực tế.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "A honeypot has no real users, so anyone poking at it is probably up to no good, and defenders can watch what they do."
+            }
+          ]
+        }
+      }
+    ],
+    "steps": [],
+    "additional_sections": [],
+    "additional_steps": []
+  }
+}

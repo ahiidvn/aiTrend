@@ -1,0 +1,181 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_sections_current",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.7",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-30T15:54:06.691863+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-30T15:55:52.580097+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "title": "Bảo mật AI Agent và tư duy phòng thủ chủ động từ Niels Provos",
+    "seo_title": "Bảo mật AI Agent: Tư duy phòng thủ và honeypot từ Niels Provos",
+    "description": "Phân tích phương pháp bảo mật hệ thống AI agent dựa trên tư duy của Niels Provos, từ mô hình honeypot đến chính sách xác định cho con người kiểm duyệt.",
+    "slug": "bao-mat-ai-agent-tu-duy-phong-thu-chu-dong-niels-provos",
+    "category": "coding",
+    "tags": [
+      "bao mat ai",
+      "ai agent",
+      "niels provos",
+      "honeypot",
+      "bao mat he thong"
+    ],
+    "summary": "Bài viết phân tích cách ứng dụng tư duy bảo mật chủ động của Niels Provos vào việc quản lý quyền hạn AI agent, sử dụng honeypot và thiết lập chính sách xác định thay vì phụ thuộc hoàn toàn vào phán đoán của mô hình.",
+    "introduction": "Sự phát triển nhanh chóng của các hệ thống tự động hóa đặt ra bài toán lớn về an toàn thông tin khi các tác nhân AI được trao quyền truy cập rộng rãi vào tài nguyên hệ thống. Khi Niels Provos nhìn nhận lại các lỗ hổng tồn tại lâu năm trong mã nguồn mở, câu hỏi đặt ra cho các kỹ sư không chỉ là vá lỗi mà là cách thiết kế hệ thống phòng thủ từ gốc. Điều mình quan tâm là việc chuyển dịch từ niềm tin mù quáng vào khả năng tự kiểm soát của AI sang tư duy kiểm soát bằng chính sách xác định.",
+    "introduction_claims": [
+      {
+        "claim": "Niels Provos nhận thấy các tác nhân AI đang được cấp quyền truy cập rộng rãi và cần các chính sách xác định do con người xem xét.",
+        "source_id": "fa13e0a87dca4e65",
+        "excerpt": "He sees AI agents being handed broad access and wants deterministic policies a human can review."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Từ mã nguồn cũ đến lăng kính phát hiện lỗ hổng hiện đại",
+        "markdown": "Điều khiến mình luôn suy ngẫm trong bảo mật là sự tự tin quá mức vào những đoạn mã cũ. Chúng ta thường có xu hướng mặc định rằng một hệ thống đã tồn tại nhiều năm mà không gặp sự cố thì nó an toàn. Tuy nhiên, thực tế từ trường hợp của OpenBSD cho thấy lỗ hổng có thể nằm yên trong mã nguồn suốt 27 năm mà không hề bị phát hiện. Niels Provos khi rà soát lại chính những dòng code mình từng đóng góp năm 1998 đã chỉ ra rằng, thời gian tồn tại của mã không đồng nghĩa với việc nó vô hại.\n\nSự xuất hiện của các mô hình phân tích lỗ hổng hiện đại như Mythos đã thay đổi cuộc chơi, biến những đoạn mã tưởng chừng an toàn thành rủi ro tiềm ẩn. Đối với các kỹ sư, điều này đặt ra bài toán không chỉ dừng lại ở việc vá lỗi hiện thời, mà là sự cần thiết phải kiểm tra lại các cấu phần cũ dưới lăng kính của những công cụ mới. Một lỗi bảo mật, dù nhỏ, nếu tồn tại đủ lâu vẫn có thể bị khai thác để gây gián đoạn hệ thống. Việc nhận thức được rằng 'cũ' không phải là 'bất biến' chính là bước đầu tiên để xây dựng tâm thế phòng thủ chủ động trong môi trường phát triển đầy biến động hiện nay.",
+        "claims": [
+          {
+            "claim": "Các đoạn mã cũ dù đã tồn tại nhiều năm vẫn tiềm ẩn lỗ hổng bảo mật nghiêm trọng.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "The bug sat undiscovered for 27 years, but that didn't make it harmless."
+          }
+        ]
+      },
+      {
+        "heading": "Honeypot và chiến lược bẫy dữ liệu đối phó tác nhân AI",
+        "markdown": "Trong thế giới của các tác nhân AI, nơi mà việc cấp quyền truy cập rộng rãi đang trở nên phổ biến, rủi ro bị khai thác qua các kỹ thuật tấn công như prompt injection là rất lớn. Tư duy honeypot truyền thống—vốn sử dụng các tệp tin, website hay máy chủ giả làm mồi nhử—giờ đây là công cụ đắc lực để giám sát hành vi của các tác nhân này. Vì honeypot không phục vụ người dùng thực, bất kỳ tương tác nào diễn ra trên đó đều là dấu hiệu cảnh báo cho thấy tác nhân đang thực hiện các hành vi nằm ngoài phạm vi hoạt động bình thường.\n\nThay vì chỉ tập trung vào việc vá các lỗ hổng sau khi chúng bị khai thác, việc thiết lập các mồi nhử chứa các kịch bản prompt injection giả định cho phép các kỹ sư quan sát cách AI phản ứng và thu thập thông tin tấn công ngay từ đầu. Điều này giúp chúng ta nhận diện hành vi bất thường (intent drift) của AI trước khi chúng kịp truy cập vào tài nguyên nhạy cảm. Đây không phải là giải pháp bảo mật vạn năng, nhưng là phương pháp kiểm chứng thực tế quan trọng để hiểu liệu tác nhân AI đang tuân thủ các quy tắc đặt ra hay đang tìm cách vượt quyền.",
+        "claims": [
+          {
+            "claim": "Honeypot được sử dụng như các decoy để theo dõi hành vi không mong muốn của các tác nhân tương tác với hệ thống.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "decoys, like fake servers, files, or websites, that exist only to attract attackers. A honeypot has no real users, so"
+          }
+        ]
+      },
+      {
+        "heading": "Chính sách xác định thay vì phán đoán thuần túy của LLM",
+        "markdown": "Khi làm việc với các tác nhân AI, cám dỗ lớn nhất của chúng ta là trao cho chúng toàn bộ quyền truy cập để hệ thống được vận hành trơn tru nhất có thể. Tuy nhiên, điều mình quan tâm là sự nguy hiểm khi để mô hình LLM tự đưa ra các phán đoán về quyền hạn trong thời gian thực. Niels Provos đã chỉ ra một hướng tiếp cận khác biệt: thay vì tin tưởng vào khả năng 'tự hiểu' của AI về giới hạn an toàn, chúng ta cần chuyển dịch sang các chính sách xác định (deterministic policies). Hệ thống như Iron Curtain mà Niels đề cập minh họa rõ nét tư duy này, nơi con người viết ra một 'hiến pháp' bằng ngôn ngữ tự nhiên, sau đó AI chuyển hóa nó thành các quy tắc cứng mà con người có thể thẩm định trước khi áp dụng.\n\nViệc xây dựng lớp bảo vệ bằng các quy tắc xác định giúp con người loại bỏ sự không chắc chắn từ những quyết định vốn khó dự đoán của LLM. Khi một tác nhân AI được trao quyền, nếu không có lớp chính sách định sẵn này, các hành vi vượt quyền (prompt injection) có thể dễ dàng xảy ra mà không bị chặn lại kịp thời. Một hệ thống bảo mật AI thực thụ cần những rào cản mà con người có thể review thay vì dựa hoàn toàn vào 'sự tỉnh táo' của mô hình ngôn ngữ. Đây là bước đổi mới tư duy quan trọng, chuyển từ việc hy vọng AI sẽ cư xử đúng mực sang việc thiết lập khung khổ mà AI bắt buộc phải tuân thủ trong phạm vi hẹp.\n\nCách nghiệm thu mô hình này khá cụ thể: bạn hãy tự đặt câu hỏi liệu mọi tác vụ mà tác nhân AI đang thực hiện có thể được mô tả bằng một tập hợp các quy tắc 'có - không' rõ ràng hay không. Nếu câu trả lời là không, đó chính là lỗ hổng tiềm ẩn. Hãy thử viết ra các chính sách này trên giấy trước khi cài đặt bất kỳ agent nào. Khi nhìn vào một chính sách xác định, bạn có thể dễ dàng phát hiện ra các sơ hở trong logic phân quyền, điều mà bạn khó lòng nhìn thấy nếu chỉ dựa vào cấu hình mặc định của agent.",
+        "claims": [
+          {
+            "claim": "Việc sử dụng các tác nhân AI với quyền truy cập rộng rãi tiềm ẩn rủi ro, do đó cần các chính sách xác định (deterministic policies) mà con người có thể xem xét và kiểm chứng.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "He sees AI agents being handed broad access and wants deterministic policies a human can review."
+          }
+        ]
+      },
+      {
+        "heading": "Tư duy tưởng tượng kịch bản lỗi trong thiết kế hệ thống",
+        "markdown": "Tư duy phòng thủ chủ động của Niels Provos không dừng lại ở các công cụ, mà cốt lõi nằm ở phương pháp 'tưởng tượng về các kịch bản lỗi'. Điều này đặc biệt giá trị khi chúng ta triển khai các tác nhân AI. Thay vì đợi đến khi hệ thống gặp sự cố, việc chủ động thiết lập các tệp tin hoặc trang web 'mồi' (honeypot) giúp bạn quan sát hành vi của AI từ một góc nhìn khác. Nếu tác nhân của bạn cố gắng truy cập vào các dữ liệu giả mạo này, đó là dấu hiệu cho thấy có thể tồn tại những kịch bản tấn công qua prompt injection mà bạn chưa lường tới.\n\nPhương pháp này mang tính thực nghiệm cao và không yêu cầu hạ tầng phức tạp ngay từ đầu. Bạn có thể thiết lập các tệp tin nội bộ chứa các đoạn mã hoặc nội dung 'bẫy' mang tính chất cảnh báo. Nếu agent của bạn vượt quá quyền hạn định sẵn để truy cập vào các tài nguyên này, bạn sẽ nhận được log cảnh báo thay vì để sự cố xảy ra thực tế. Đây là cách 'tưởng tượng cách mọi thứ có thể hỏng' trở thành một quy trình kiểm tra cụ thể. Việc này giúp nhà phát triển nắm quyền chủ động, thay vì chỉ phản ứng sau khi đã xảy ra lỗi như cách vá lỗi phần mềm truyền thống.\n\nĐể áp dụng, hãy bắt đầu bằng việc phân tách các vùng dữ liệu nhạy cảm nhất trong dự án và đặt vào đó các tài nguyên mồi không có người dùng thật. Sau đó, theo dõi các yêu cầu truy cập từ hệ thống AI. Nếu một tác nhân AI có ý đồ xấu hoặc bị thao túng, nó sẽ bộc lộ ý định thông qua việc tương tác với các bẫy này. Tư duy này giúp biến các lỗi tiềm ẩn từ lý thuyết trở thành bằng chứng quan sát được, cho phép bạn điều chỉnh chính sách bảo mật một cách khoa học trước khi đưa hệ thống ra môi trường sản xuất.",
+        "claims": [
+          {
+            "claim": "Niels Provos áp dụng mô hình honeypot như các decoys để thu hút sự chú ý của tác nhân tấn công, từ đó quan sát hành vi của chúng vì các hệ thống này không phục vụ người dùng thực tế.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "decoys, like fake servers, files, or websites, that exist only to attract attackers. A honeypot has no real users, so"
+          }
+        ]
+      }
+    ],
+    "conclusion": "Bảo mật hệ thống hiện đại đòi hỏi một sự thay đổi cơ bản trong cách chúng ta nhìn nhận các công cụ tự động. Thay vì phó thác hoàn toàn an nguy của hệ thống cho các mô hình AI, việc kết hợp các chính sách xác định và hệ thống giám sát dạng mồi nhử giúp giữ quyền kiểm soát thuộc về con người.",
+    "conclusion_claims": [
+      {
+        "claim": "Niels Provos đúc kết hành trình sự nghiệp bằng việc luôn tưởng tượng ra các kịch bản hỏng hóc để phòng thủ từ sớm.",
+        "source_id": "fa13e0a87dca4e65",
+        "excerpt": "His career is a long practice of imagining how things could go wrong"
+      }
+    ],
+    "limitations": [
+      "Nguồn tài liệu tập trung vào phỏng vấn chuyên gia, chưa cung cấp hướng dẫn cấu hình kỹ thuật chi tiết từng bước cho từng hệ thống cụ thể.",
+      "Các mô hình phòng thủ đề xuất cần được thử nghiệm thực tế tùy theo quy mô và đặc thù của từng doanh nghiệp."
+    ],
+    "editorial_notes": [
+      "Bài viết giữ góc nhìn phân tích chuyên sâu, tránh sa đà vào việc dịch nguyên văn bản gốc.",
+      "Không sử dụng thông tin cá nhân ngoài lề như sở thích rèn kiếm hay âm nhạc để tập trung hoàn toàn vào tư duy bảo mật hệ thống."
+    ],
+    "workflow_steps": []
+  }
+}

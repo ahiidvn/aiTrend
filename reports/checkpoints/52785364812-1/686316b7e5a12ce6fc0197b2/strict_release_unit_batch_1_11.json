@@ -1,0 +1,186 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_unit_batch_1_11",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.7",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-30T15:54:06.691863+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-30T15:55:52.580097+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "requested_ids": [
+      "conclusion:1",
+      "limitations:1"
+    ],
+    "mode": "unit_batch",
+    "raw": {
+      "units": [
+        {
+          "unit_id": "conclusion:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "@a:b7a06f782b75e9cb09a4",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:1419992269d5b97b2450",
+              "reason": "The manuscript aligns with the source assertion that AI agents need deterministic policies reviewable by humans to mitigate risks associated with their broad access.",
+              "correction": "none"
+            }
+          ],
+          "reason": "The conclusion accurately synthesizes the expert's view on deterministic policies for AI security as stated in the source.",
+          "correction": "none"
+        },
+        {
+          "unit_id": "limitations:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "@a:61597b879b9601f74d9e",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:b7803d9b5b2b2945500b",
+              "reason": "The manuscript correctly identifies the source material as an interview/summary of expert views, which does not constitute technical configuration documentation.",
+              "correction": "none"
+            }
+          ],
+          "reason": "The limitations accurately describe the scope and nature of the provided source material.",
+          "correction": "none"
+        }
+      ]
+    },
+    "resolved": {
+      "units": [
+        {
+          "unit_id": "conclusion:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "Bảo mật hệ thống hiện đại đòi hỏi một sự thay đổi cơ bản trong cách chúng ta nhìn nhận các công cụ tự động. Thay vì phó thác hoàn toàn an nguy của hệ thống cho các mô hình AI, việc kết hợp các chính sách xác định và hệ thống giám sát dạng mồi nhử giúp giữ quyền kiểm soát thuộc về con người.",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "He sees AI agents being handed broad access and wants deterministic policies a human can review.",
+              "reason": "The manuscript aligns with the source assertion that AI agents need deterministic policies reviewable by humans to mitigate risks associated with their broad access.",
+              "correction": "none"
+            }
+          ],
+          "reason": "The conclusion accurately synthesizes the expert's view on deterministic policies for AI security as stated in the source.",
+          "correction": "none"
+        },
+        {
+          "unit_id": "limitations:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "Nguồn tài liệu tập trung vào phỏng vấn chuyên gia, chưa cung cấp hướng dẫn cấu hình kỹ thuật chi tiết từng bước cho từng hệ thống cụ thể.",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:b7803d9b5b2b2945500b",
+              "reason": "The manuscript correctly identifies the source material as an interview/summary of expert views, which does not constitute technical configuration documentation.",
+              "correction": "none"
+            }
+          ],
+          "reason": "The limitations accurately describe the scope and nature of the provided source material.",
+          "correction": "none"
+        }
+      ]
+    }
+  }
+}

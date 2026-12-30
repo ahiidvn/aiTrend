@@ -1,0 +1,175 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_feature_batch_1_20",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.7",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-30T15:54:06.691863+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-30T15:55:52.580097+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "requested_ids": [],
+    "mode": "feature_batch",
+    "raw": {
+      "features": [
+        {
+          "name": "Honeypot Monitoring for AI Agents",
+          "block_id": "section_2",
+          "article_excerpt": "@a:775b460a7b26cdb99ed7",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "@s:2007814d2889d2a80b76",
+          "vietnam": "not_relevant",
+          "geography": "Global",
+          "language": "English",
+          "account": "Not specified",
+          "rollout": "General concept / Interview discussion",
+          "prerequisites": "Deploying decoy servers, files, or websites without real users",
+          "data_access": "Monitors interactions and unauthorized access attempts",
+          "alternative": "Standard post-exploitation patching and reactive logging",
+          "verdict": "pass",
+          "reason": "The feature is supported as a conceptual security strategy discussed in the source regarding decoys for AI agents."
+        },
+        {
+          "name": "Deterministic Policies for AI Access",
+          "block_id": "section_3",
+          "article_excerpt": "@a:203a7081f1c6666eb2d6",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "@s:1419992269d5b97b2450",
+          "vietnam": "not_relevant",
+          "geography": "Global",
+          "language": "English",
+          "account": "Not specified",
+          "rollout": "General concept / Interview discussion",
+          "prerequisites": "Natural language rules reviewable by humans",
+          "data_access": "Restricts real-time LLM operational boundaries",
+          "alternative": "Relying entirely on runtime LLM self-judgment",
+          "verdict": "pass",
+          "reason": "The feature is supported by the source text indicating the need for deterministic policies that humans can review."
+        }
+      ]
+    },
+    "resolved": {
+      "features": [
+        {
+          "name": "Honeypot Monitoring for AI Agents",
+          "block_id": "section_2",
+          "article_excerpt": "Honeypot và chiến lược bẫy dữ liệu đối phó tác nhân AI Trong thế giới của các tác nhân AI, nơi mà việc cấp quyền truy cập rộng rãi đang trở nên phổ biến, rủi ro bị khai thác qua các kỹ thuật tấn công như prompt injection là rất lớn. Tư duy honeypot truyền thống—vốn sử dụng các tệp tin, website hay máy chủ giả làm mồi nhử—giờ đây là công cụ đắc lực để giám sát hành vi của các tác nhân này. Vì honeypot không phục vụ người dùng thực, bất kỳ tương tác nào diễn ra trên đó đều là dấu hiệu cảnh báo cho thấy tác nhân đang thực hiện các hành vi nằm ngoài phạm vi hoạt động bình thường.",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "decoys, like fake servers, files, or websites, that exist only to attract attackers. A honeypot has no real users, so",
+          "vietnam": "not_relevant",
+          "geography": "Global",
+          "language": "English",
+          "account": "Not specified",
+          "rollout": "General concept / Interview discussion",
+          "prerequisites": "Deploying decoy servers, files, or websites without real users",
+          "data_access": "Monitors interactions and unauthorized access attempts",
+          "alternative": "Standard post-exploitation patching and reactive logging",
+          "verdict": "pass",
+          "reason": "The feature is supported as a conceptual security strategy discussed in the source regarding decoys for AI agents."
+        },
+        {
+          "name": "Deterministic Policies for AI Access",
+          "block_id": "section_3",
+          "article_excerpt": "Chính sách xác định thay vì phán đoán thuần túy của LLM Khi làm việc với các tác nhân AI, cám dỗ lớn nhất của chúng ta là trao cho chúng toàn bộ quyền truy cập để hệ thống được vận hành trơn tru nhất có thể. Tuy nhiên, điều mình quan tâm là sự nguy hiểm khi để mô hình LLM tự đưa ra các phán đoán về quyền hạn trong thời gian thực. Niels Provos đã chỉ ra một hướng tiếp cận khác biệt: thay vì tin tưởng vào khả năng 'tự hiểu' của AI về giới hạn an toàn, chúng ta cần chuyển dịch sang các chính sách xác định (deterministic policies). Hệ thống như Iron Curtain mà Niels đề cập minh họa rõ nét tư duy này, nơi con người viết ra một 'hiến pháp' bằng ngôn ngữ tự nhiên, sau đó AI chuyển hóa nó thành các quy tắc cứng mà con người có thể thẩm định trước khi áp dụng.",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "He sees AI agents being handed broad access and wants deterministic policies a human can review.",
+          "vietnam": "not_relevant",
+          "geography": "Global",
+          "language": "English",
+          "account": "Not specified",
+          "rollout": "General concept / Interview discussion",
+          "prerequisites": "Natural language rules reviewable by humans",
+          "data_access": "Restricts real-time LLM operational boundaries",
+          "alternative": "Relying entirely on runtime LLM self-judgment",
+          "verdict": "pass",
+          "reason": "The feature is supported by the source text indicating the need for deterministic policies that humans can review."
+        }
+      ]
+    }
+  }
+}

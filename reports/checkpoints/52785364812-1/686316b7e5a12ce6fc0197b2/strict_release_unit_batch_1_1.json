@@ -1,0 +1,264 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_unit_batch_1_1",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.7",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-30T15:54:06.691863+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-30T15:55:52.580097+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "requested_ids": [
+      "metadata:1",
+      "intro:1",
+      "section_1:1",
+      "section_1:2"
+    ],
+    "mode": "unit_batch",
+    "raw": {
+      "units": [
+        {
+          "unit_id": "metadata:1",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "@a:90a47c4283cc38ea9341",
+              "kind": "other",
+              "operation": "analyze",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:1419992269d5b97b2450",
+              "reason": "Nội dung metadata phản ánh đúng quan điểm của Niels Provos về việc cấp quyền rộng rãi cho AI agent và nhu cầu kiểm soát bằng chính sách xác định.",
+              "correction": ""
+            }
+          ],
+          "reason": "Phần metadata tóm tắt chính xác nội dung phân tích từ nguồn được cung cấp.",
+          "correction": ""
+        },
+        {
+          "unit_id": "intro:1",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "@a:ace746f3a95b15f0e1ce",
+              "kind": "other",
+              "operation": "analyze",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:1419992269d5b97b2450",
+              "reason": "Trích dẫn nguồn xác nhận việc các tác nhân AI được cấp quyền truy cập rộng rãi và cần quy trình kiểm soát dựa trên chính sách xác định.",
+              "correction": ""
+            }
+          ],
+          "reason": "Đoạn mở đầu đặt vấn đề phù hợp với bằng chứng về quản lý truy cập và bảo mật AI agent.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_1:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "@a:2d92d4782127bd61d290",
+              "kind": "other",
+              "operation": "analyze",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:252c78f8ab94f2214b33",
+              "reason": "Nguồn ghi nhận rõ ràng lỗ hổng trong mã nguồn OpenBSD đã ẩn mình suốt 27 năm.",
+              "correction": ""
+            }
+          ],
+          "reason": "Thông tin thực tế về lỗ hổng 27 năm trong mã nguồn mở trùng khớp với nguồn dữ liệu.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_1:2",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "@a:e930aba8560505a66e52",
+              "kind": "capability",
+              "operation": "analyze",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:a17980bd3ec42dc910e0",
+              "reason": "Nguồn xác nhận mô hình Mythos của Anthropic đã phát hiện lỗ hổng bảo mật nghiêm trọng trong OpenBSD.",
+              "correction": ""
+            }
+          ],
+          "reason": "Đoạn văn đưa ra nhận định đúng về vai trò của công cụ phân tích lỗ hổng hiện đại Mythos dựa trên bằng chứng.",
+          "correction": ""
+        }
+      ]
+    },
+    "resolved": {
+      "units": [
+        {
+          "unit_id": "metadata:1",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "Bảo mật AI Agent và tư duy phòng thủ chủ động từ Niels Provos Bảo mật AI Agent: Tư duy phòng thủ và honeypot từ Niels Provos Phân tích phương pháp bảo mật hệ thống AI agent dựa trên tư duy của Niels Provos, từ mô hình honeypot đến chính sách xác định cho con người kiểm duyệt. Bài viết phân tích cách ứng dụng tư duy bảo mật chủ động của Niels Provos vào việc quản lý quyền hạn AI agent, sử dụng honeypot và thiết lập chính sách xác định thay vì phụ thuộc hoàn toàn vào phán đoán của mô hình. bao mat ai ai agent niels provos honeypot bao mat he thong",
+              "kind": "other",
+              "operation": "analyze",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "He sees AI agents being handed broad access and wants deterministic policies a human can review.",
+              "reason": "Nội dung metadata phản ánh đúng quan điểm của Niels Provos về việc cấp quyền rộng rãi cho AI agent và nhu cầu kiểm soát bằng chính sách xác định.",
+              "correction": ""
+            }
+          ],
+          "reason": "Phần metadata tóm tắt chính xác nội dung phân tích từ nguồn được cung cấp.",
+          "correction": ""
+        },
+        {
+          "unit_id": "intro:1",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "Sự phát triển nhanh chóng của các hệ thống tự động hóa đặt ra bài toán lớn về an toàn thông tin khi các tác nhân AI được trao quyền truy cập rộng rãi vào tài nguyên hệ thống. Khi Niels Provos nhìn nhận lại các lỗ hổng tồn tại lâu năm trong mã nguồn mở, câu hỏi đặt ra cho các kỹ sư không chỉ là vá lỗi mà là cách thiết kế hệ thống phòng thủ từ gốc. Điều mình quan tâm là việc chuyển dịch từ niềm tin mù quáng vào khả năng tự kiểm soát của AI sang tư duy kiểm soát bằng chính sách xác định.",
+              "kind": "other",
+              "operation": "analyze",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "He sees AI agents being handed broad access and wants deterministic policies a human can review.",
+              "reason": "Trích dẫn nguồn xác nhận việc các tác nhân AI được cấp quyền truy cập rộng rãi và cần quy trình kiểm soát dựa trên chính sách xác định.",
+              "correction": ""
+            }
+          ],
+          "reason": "Đoạn mở đầu đặt vấn đề phù hợp với bằng chứng về quản lý truy cập và bảo mật AI agent.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_1:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "Từ mã nguồn cũ đến lăng kính phát hiện lỗ hổng hiện đại Điều khiến mình luôn suy ngẫm trong bảo mật là sự tự tin quá mức vào những đoạn mã cũ. Chúng ta thường có xu hướng mặc định rằng một hệ thống đã tồn tại nhiều năm mà không gặp sự cố thì nó an toàn. Tuy nhiên, thực tế từ trường hợp của OpenBSD cho thấy lỗ hổng có thể nằm yên trong mã nguồn suốt 27 năm mà không hề bị phát hiện. Niels Provos khi rà soát lại chính những dòng code mình từng đóng góp năm 1998 đã chỉ ra rằng, thời gian tồn tại của mã không đồng nghĩa với việc nó vô hại.",
+              "kind": "other",
+              "operation": "analyze",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "The bug sat undiscovered for 27 years, but that didn't make it harmless.",
+              "reason": "Nguồn ghi nhận rõ ràng lỗ hổng trong mã nguồn OpenBSD đã ẩn mình suốt 27 năm.",
+              "correction": ""
+            }
+          ],
+          "reason": "Thông tin thực tế về lỗ hổng 27 năm trong mã nguồn mở trùng khớp với nguồn dữ liệu.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_1:2",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "Sự xuất hiện của các mô hình phân tích lỗ hổng hiện đại như Mythos đã thay đổi cuộc chơi, biến những đoạn mã tưởng chừng an toàn thành rủi ro tiềm ẩn. Đối với các kỹ sư, điều này đặt ra bài toán không chỉ dừng lại ở việc vá lỗi hiện thời, mà là sự cần thiết phải kiểm tra lại các cấu phần cũ dưới lăng kính của những công cụ mới. Một lỗi bảo mật, dù nhỏ, nếu tồn tại đủ lâu vẫn có thể bị khai thác để gây gián đoạn hệ thống. Việc nhận thức được rằng 'cũ' không phải là 'bất biến' chính là bước đầu tiên để xây dựng tâm thế phòng thủ chủ động trong môi trường phát triển đầy biến động hiện nay.",
+              "kind": "capability",
+              "operation": "analyze",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open source operating system.",
+              "reason": "Nguồn xác nhận mô hình Mythos của Anthropic đã phát hiện lỗ hổng bảo mật nghiêm trọng trong OpenBSD.",
+              "correction": ""
+            }
+          ],
+          "reason": "Đoạn văn đưa ra nhận định đúng về vai trò của công cụ phân tích lỗ hổng hiện đại Mythos dựa trên bằng chứng.",
+          "correction": ""
+        }
+      ]
+    }
+  }
+}

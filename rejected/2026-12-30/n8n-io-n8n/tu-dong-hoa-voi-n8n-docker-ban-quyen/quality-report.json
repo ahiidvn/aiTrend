@@ -1,0 +1,483 @@
+{
+  "status": "rejected",
+  "topic_score": 84.0,
+  "quality_score": null,
+  "review": {
+    "stage": "local_preflight",
+    "quality_score": null,
+    "gate_passed": false,
+    "gate_errors": [
+      "workflow_1: Command step lacks a recognizable executable invocation",
+      "workflow_2: Command step lacks a recognizable executable invocation"
+    ],
+    "deterministic_errors": [
+      "workflow_1: Command step lacks a recognizable executable invocation",
+      "workflow_2: Command step lacks a recognizable executable invocation"
+    ],
+    "content_audit": {
+      "depth": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 1631,
+        "introduction_words": 75,
+        "conclusion_words": 60,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Cơ chế kết nối trong n8n",
+            "words": 503,
+            "paragraph_words": [
+              110,
+              147,
+              246
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Triển khai nhanh qua Docker",
+            "words": 343,
+            "paragraph_words": [
+              89,
+              53,
+              67,
+              134
+            ],
+            "developed_paragraphs": 4,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Phân biệt Sustainable Use và Enterprise",
+            "words": 300,
+            "paragraph_words": [
+              152,
+              148
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Quy trình nghiệm thu trước sản xuất",
+            "words": 350,
+            "paragraph_words": [
+              92,
+              158,
+              100
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 4,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Khởi tạo môi trường Docker",
+            "kind": "command",
+            "context_words": {
+              "input": 4,
+              "expected_output": 8,
+              "validation": 9,
+              "handoff": 5
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Chạy container n8n",
+            "kind": "command",
+            "context_words": {
+              "input": 19,
+              "expected_output": 9,
+              "validation": 20,
+              "handoff": 12
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "policy_version": "3.2.7",
+      "narrative_words": 1631,
+      "section_narrative_words": [
+        503,
+        343,
+        300,
+        350
+      ],
+      "prompt_words": 16,
+      "repeated_long_sentence_count": 0,
+      "near_duplicate_paragraphs": 0,
+      "repeated_word_ratio": 0.0,
+      "generic_headings": [],
+      "potential_boilerplate_count": 0,
+      "keyword": "n8n workflow automation",
+      "exact_keyword_occurrences": 0,
+      "errors": [],
+      "warnings": [
+        "Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition"
+      ],
+      "source_overlap": {
+        "method": "12-token contiguous overlap; prose only; collected evidence only",
+        "narrative_tokens": 1631,
+        "matched_tokens": 0,
+        "matched_ratio": 0.0,
+        "sources": [],
+        "errors": [],
+        "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+      },
+      "publication_checks": {
+        "errors": [
+          "workflow_1: Command step lacks a recognizable executable invocation",
+          "workflow_2: Command step lacks a recognizable executable invocation"
+        ],
+        "command_evidence": [
+          {
+            "block_id": "section_2",
+            "command": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+            "source_ids": [
+              "3516acb941ae08e8"
+            ],
+            "scope": "complete_invocation",
+            "status": "documented"
+          },
+          {
+            "block_id": "section_2",
+            "command": "docker run",
+            "source_ids": [
+              "3516acb941ae08e8"
+            ],
+            "scope": "mention",
+            "status": "documented"
+          }
+        ],
+        "workflow_classification": [
+          {
+            "block_id": "workflow_1",
+            "declared_kind": "command",
+            "detected_kind": "command"
+          },
+          {
+            "block_id": "workflow_2",
+            "declared_kind": "command",
+            "detected_kind": "command"
+          }
+        ],
+        "syntax_checks": [
+          {
+            "block_id": "section_2",
+            "command": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n\n",
+            "status": "parsed",
+            "scope": "bash parse only"
+          }
+        ],
+        "scope": "Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim."
+      },
+      "format_locations": [],
+      "verbatim_overlap_locations": {
+        "threshold_tokens": 20,
+        "matched_token_count": 0,
+        "locations": [],
+        "blocking_blocks": [],
+        "errors": []
+      }
+    },
+    "writing_contract": {
+      "minimum_total_words": 1500,
+      "target_total_words": 2000,
+      "minimum_narrative_words": 1500,
+      "target_narrative_words": 2000,
+      "minimum_sections": 4,
+      "target_sections": 7,
+      "target_words_per_section": 303,
+      "workflow_required": true,
+      "require_three_ai_prompts": false,
+      "minimum_ai_prompt_words": 0,
+      "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+      "minimum_developed_sections": 4,
+      "minimum_section_words": 140,
+      "minimum_paragraph_words": 35,
+      "minimum_developed_paragraphs": 2,
+      "target_ai_prompt_words": null,
+      "prompt_fields": {},
+      "minimum_ai_steps": 0,
+      "minimum_workflow_steps": 1,
+      "minimum_workflow_context_words": 0,
+      "prompt_format_policy": "adaptive",
+      "preferred_sections": 6,
+      "maximum_sections": 8,
+      "depth_profile": "deep",
+      "depth_measurement": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 1631,
+        "introduction_words": 75,
+        "conclusion_words": 60,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Cơ chế kết nối trong n8n",
+            "words": 503,
+            "paragraph_words": [
+              110,
+              147,
+              246
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Triển khai nhanh qua Docker",
+            "words": 343,
+            "paragraph_words": [
+              89,
+              53,
+              67,
+              134
+            ],
+            "developed_paragraphs": 4,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Phân biệt Sustainable Use và Enterprise",
+            "words": 300,
+            "paragraph_words": [
+              152,
+              148
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Quy trình nghiệm thu trước sản xuất",
+            "words": 350,
+            "paragraph_words": [
+              92,
+              158,
+              100
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 4,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Khởi tạo môi trường Docker",
+            "kind": "command",
+            "context_words": {
+              "input": 4,
+              "expected_output": 8,
+              "validation": 9,
+              "handoff": 5
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Chạy container n8n",
+            "kind": "command",
+            "context_words": {
+              "input": 19,
+              "expected_output": 9,
+              "validation": 20,
+              "handoff": 12
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "actual_total_words": 1761,
+      "actual_narrative_words": 1631,
+      "missing_total_words": 0,
+      "missing_narrative_words": 0,
+      "section_words": [
+        503,
+        343,
+        300,
+        350
+      ],
+      "workflow_steps": [
+        {
+          "index": 1,
+          "kind": "command",
+          "words": 8,
+          "context_words": 26,
+          "validation_words": 9
+        },
+        {
+          "index": 2,
+          "kind": "command",
+          "words": 8,
+          "context_words": 60,
+          "validation_words": 20
+        }
+      ]
+    },
+    "editorial_version": "3.2.7",
+    "review_skipped": true,
+    "source_policy": "project_primary_only",
+    "review_rounds": [],
+    "score_change": null,
+    "resumed_revision": false,
+    "required_threshold": 90,
+    "research_dossier": {
+      "source_count": 4,
+      "independent_publishers": [
+        "github:n8n-io"
+      ],
+      "official_count": 1,
+      "observed_signals": [
+        {
+          "source_id": "3516acb941ae08e8",
+          "type": "github_repository_stars",
+          "count": 216049,
+          "observed_at": "2026-12-30T15:54:27.678308+00:00",
+          "signal_url": "https://github.com/n8n-io/n8n",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-30T15:53:41+00:00",
+            "comments": 0,
+            "star_change": 9,
+            "observation_hours": 2.06
+          }
+        }
+      ]
+    },
+    "editorial_plan": {
+      "thesis": "Việc vận hành n8n trên hạ tầng tự quản (self-hosted) cho phép linh hoạt kết nối các mô hình AI, nhưng đòi hỏi người dùng phải phân biệt rõ ràng giữa bản Sustainable Use và bản Enterprise để đảm bảo tuân thủ pháp lý.",
+      "reader_decision": "Độc giả cần xác định mục đích sử dụng (nội bộ, phi thương mại hay sản xuất thương mại) để chọn lựa phiên bản n8n phù hợp trước khi thiết lập môi trường Docker.",
+      "counterargument": "Việc triển khai n8n trên cloud của nhà cung cấp có thể đơn giản hóa quản lý vận hành, tuy nhiên người dùng lại mất đi quyền kiểm soát trực tiếp dữ liệu và cấu hình hệ thống so với self-hosted.",
+      "tradeoff": "Sử dụng bản miễn phí giúp tối ưu chi phí và học tập công nghệ, nhưng giới hạn các tính năng cao cấp dành cho doanh nghiệp và yêu cầu tự chịu trách nhiệm về bảo mật, vận hành.",
+      "original_contribution": "Thiết kế danh mục kiểm tra (checklist) nghiệm thu workflow trước khi đưa vào sản xuất bao gồm: xác minh tính hợp lệ của giấy phép các thành phần (file .ee), kiểm tra cấu hình webhook, xác thực quyền truy cập vào các dịch vụ bên thứ ba và sao lưu dữ liệu n8n_data định kỳ.",
+      "verification_method": "Sử dụng lệnh 'docker ps' để đảm bảo container đang chạy và xác thực editor tại localhost:5678, sau đó tạo một workflow mẫu đơn giản để kiểm tra luồng dữ liệu trước khi triển khai các logic phức tạp.",
+      "finding_assessments": [
+        {
+          "finding_index": 0,
+          "verdict": "supported",
+          "safe_statement": "n8n hỗ trợ kết nối với nhiều mô hình AI từ các nhà cung cấp khác nhau mà không bị khóa chặt vào một hệ sinh thái cụ thể.",
+          "boundary": "",
+          "rationale": "Tài liệu kỹ thuật xác nhận khả năng kết nối với OpenAI, Anthropic, Google và các mô hình mã nguồn mở."
+        },
+        {
+          "finding_index": 1,
+          "verdict": "supported",
+          "safe_statement": "Các file chứa mã nguồn có ký hiệu .ee trong tên hoặc đường dẫn không thuộc phạm vi của Sustainable Use License.",
+          "boundary": "Yêu cầu giấy phép n8n Enterprise hợp lệ để sử dụng các tính năng này.",
+          "rationale": "LICENSE.md quy định rõ giới hạn đối với các file có định danh .ee và yêu cầu License Enterprise tương ứng."
+        },
+        {
+          "finding_index": 2,
+          "verdict": "supported",
+          "safe_statement": "n8n có thể được cài đặt và kiểm tra nhanh chóng thông qua script Docker trên máy cục bộ.",
+          "boundary": "Cần cài đặt Docker trước khi thực thi lệnh khởi chạy.",
+          "rationale": "Tài liệu chính thức cung cấp script cài đặt nhanh qua curl và hướng dẫn triển khai thủ công bằng Docker."
+        }
+      ],
+      "excluded_claims": [
+        "Khẳng định n8n có thể tự động thay thế mọi tác vụ con người.",
+        "Báo giá chi tiết hoặc các gói giá cụ thể cho bản Enterprise.",
+        "Khả năng tương thích tuyệt đối của mọi plugin bên thứ ba khi cập nhật phiên bản.",
+        "Số lượng workflow tối đa cho tài khoản miễn phí."
+      ],
+      "scope_revisions": [
+        {
+          "field": "reader_outcome",
+          "text": "Độc giả hiểu cách vận hành n8n an toàn, tự tin phân biệt phạm vi sử dụng giữa giấy phép Sustainable Use và Enterprise."
+        },
+        {
+          "field": "practical_scenario",
+          "text": "Triển khai node xử lý dữ liệu qua JavaScript, nhận đầu vào từ webhook và xuất kết quả ra log để xác thực khả năng tự động hóa."
+        }
+      ]
+    }
+  },
+  "errors": [
+    "workflow_1: Command step lacks a recognizable executable invocation",
+    "workflow_2: Command step lacks a recognizable executable invocation"
+  ],
+  "warnings": [
+    "Meta description outside editorial target 140–155 characters",
+    "Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition",
+    "SEO title outside editorial target 50–65 characters"
+  ],
+  "word_count": 1761,
+  "human_reviewed": false,
+  "editorial_version": "3.2.7",
+  "reader_brief": {
+    "audience": "Các lập trình viên và người vận hành hệ thống muốn tự động hóa quy trình bằng AI với khả năng tùy biến cao.",
+    "reader_outcome": "Độc giả hiểu cách vận hành n8n an toàn, tự tin phân biệt phạm vi sử dụng giữa giấy phép Sustainable Use và Enterprise.",
+    "must_answer": [
+      "Khi nào cần cân nhắc mua giấy phép Enterprise?",
+      "Làm thế nào để bắt đầu một dự án n8n trên Docker?"
+    ],
+    "practical_scenario": "Triển khai node xử lý dữ liệu qua JavaScript, nhận đầu vào từ webhook và xuất kết quả ra log để xác thực khả năng tự động hóa.",
+    "verification_plan": "Kiểm tra trạng thái container bằng lệnh 'docker ps' và xác nhận editor đã sẵn sàng tại localhost:5678."
+  }
+}

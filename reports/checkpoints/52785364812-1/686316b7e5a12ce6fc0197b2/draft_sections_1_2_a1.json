@@ -1,0 +1,121 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_sections_1_2_a1",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.7",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-30T15:54:06.691863+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-30T15:55:52.580097+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "sections": [
+      {
+        "index": 1,
+        "markdown": "Điều khiến mình luôn suy ngẫm trong bảo mật là sự tự tin quá mức vào những đoạn mã cũ. Chúng ta thường có xu hướng mặc định rằng một hệ thống đã tồn tại nhiều năm mà không gặp sự cố thì nó an toàn. Tuy nhiên, thực tế từ trường hợp của OpenBSD cho thấy lỗ hổng có thể nằm yên trong mã nguồn suốt 27 năm mà không hề bị phát hiện. Niels Provos khi rà soát lại chính những dòng code mình từng đóng góp năm 1998 đã chỉ ra rằng, thời gian tồn tại của mã không đồng nghĩa với việc nó vô hại.\n\nSự xuất hiện của các mô hình phân tích lỗ hổng hiện đại như Mythos đã thay đổi cuộc chơi, biến những đoạn mã tưởng chừng an toàn thành rủi ro tiềm ẩn. Đối với các kỹ sư, điều này đặt ra bài toán không chỉ dừng lại ở việc vá lỗi hiện thời, mà là sự cần thiết phải kiểm tra lại các cấu phần cũ dưới lăng kính của những công cụ mới. Một lỗi bảo mật, dù nhỏ, nếu tồn tại đủ lâu vẫn có thể bị khai thác để gây gián đoạn hệ thống. Việc nhận thức được rằng 'cũ' không phải là 'bất biến' chính là bước đầu tiên để xây dựng tâm thế phòng thủ chủ động trong môi trường phát triển đầy biến động hiện nay.",
+        "claims": [
+          {
+            "claim": "Các đoạn mã cũ dù đã tồn tại nhiều năm vẫn tiềm ẩn lỗ hổng bảo mật nghiêm trọng.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "The bug sat undiscovered for 27 years, but that didn't make it harmless."
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "markdown": "Trong thế giới của các tác nhân AI, nơi mà việc cấp quyền truy cập rộng rãi đang trở nên phổ biến, rủi ro bị khai thác qua các kỹ thuật tấn công như prompt injection là rất lớn. Tư duy honeypot truyền thống—vốn sử dụng các tệp tin, website hay máy chủ giả làm mồi nhử—giờ đây là công cụ đắc lực để giám sát hành vi của các tác nhân này. Vì honeypot không phục vụ người dùng thực, bất kỳ tương tác nào diễn ra trên đó đều là dấu hiệu cảnh báo cho thấy tác nhân đang thực hiện các hành vi nằm ngoài phạm vi hoạt động bình thường.\n\nThay vì chỉ tập trung vào việc vá các lỗ hổng sau khi chúng bị khai thác, việc thiết lập các mồi nhử chứa các kịch bản prompt injection giả định cho phép các kỹ sư quan sát cách AI phản ứng và thu thập thông tin tấn công ngay từ đầu. Điều này giúp chúng ta nhận diện hành vi bất thường (intent drift) của AI trước khi chúng kịp truy cập vào tài nguyên nhạy cảm. Đây không phải là giải pháp bảo mật vạn năng, nhưng là phương pháp kiểm chứng thực tế quan trọng để hiểu liệu tác nhân AI đang tuân thủ các quy tắc đặt ra hay đang tìm cách vượt quyền.",
+        "claims": [
+          {
+            "claim": "Honeypot được sử dụng như các decoy để theo dõi hành vi không mong muốn của các tác nhân tương tác với hệ thống.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "A honeypot has no real users, so anyone poking at it is probably up to no good, and defenders can watch what they do."
+          }
+        ]
+      }
+    ]
+  }
+}
