@@ -265,6 +265,11 @@ def _record_progress(root,s,t,a,ev,brief,ai,history,checkpoint):
     ai.report.setdefault('editorial_progress',{})[topic_key(t)]=progress
 
 
+def heading_duplicates(a):
+    from collections import Counter
+    return sum(n-1 for n in Counter(' '.join(x.heading.casefold().split()) for x in a.sections).values())
+
+
 def deepen_if_needed(root,s,t,a,ev,brief,ai,history,label,prompt,bounded_data,checkpoint,plan=None,focus=False,attempt=1):
     """Surgical prose patch: no workflow regeneration, no whole article."""
     from .depth import measure
@@ -283,25 +288,37 @@ def deepen_if_needed(root,s,t,a,ev,brief,ai,history,label,prompt,bounded_data,ch
         if additional: indices=[]; additional=1
         else: indices=indices[:1]
     original_errors=local_errors(a,t,ev,history,s,brief)
+    from .config import fresh_only
+    stable_slots=fresh_only(s) and s.prompt_format_policy=='adaptive' and s.draft_generation_policy=='section_first'
+    current_headings={' '.join(x.heading.casefold().split()) for x in a.sections}
+    planned=ai.report.get('section_plans',{}).get(topic_key(t),[]) if stable_slots else []
+    missing_plans=[x for x in planned if ' '.join(x['heading'].casefold().split()) not in current_headings]
+    if additional and missing_plans: additional=min(additional,len(missing_plans))
     ai.stage='deepen_'+label
     p=prompt(root,'depth_completion')
     data=bounded_data(ev,{**_compact_context(t,brief,plan),
         'article_title':a.title,'introduction':a.introduction,'section_headings':[x.heading for x in a.sections],
         'target_sections':[{'index':i,'section':a.sections[i-1].model_dump(),'measurement':before['sections'][i-1]} for i in indices],
         'depth_measurement':{'contract':before['contract'],'narrative_words':before['narrative_words']},'target_section_indices':indices,
-        'allowed_additional_sections':additional,'replace_workflow':False,'repair_attempt':attempt,
+        'allowed_additional_sections':additional,'missing_planned_sections':missing_plans[:additional],'replace_workflow':False,'repair_attempt':attempt,
         'minimum_growth_words':max(0,before['contract']['minimum_narrative_words']-before['narrative_words']),
         'deterministic_errors':sorted(original_errors),'source_policy':source_policy(t,ev,s)},p,s,DepthPatch)
     patch=ai.ask(p,data,DepthPatch,max_output=8000)
     replacement_ids=[x.index for x in patch.replacements]
     valid=(len(set(replacement_ids))==len(replacement_ids) and set(replacement_ids)<=set(indices)
            and len(patch.additional_sections)<=additional and not patch.workflow_steps)
+    def valid_heading(section,index):
+        key=' '.join(section.heading.casefold().split())
+        if stable_slots and index is not None and key!=' '.join(a.sections[index-1].heading.casefold().split()): return False
+        if stable_slots and index is None and missing_plans:
+            return key in {' '.join(x['heading'].casefold().split()) for x in missing_plans[:additional]}
+        return True
     candidate=a; after=before; new_errors=original_errors; accepted=False
     accepted_indices=[]; added_count=0
     if valid:
         # Evaluate each authorized edit in isolation, then retain the best
         # monotone combination. A short/invalid sibling cannot erase progress.
-        edits=[(r.index,r.section) for r in patch.replacements]+[(None,x) for x in patch.additional_sections]
+        edits=[(i,x) for i,x in ([(r.index,r.section) for r in patch.replacements]+[(None,x) for x in patch.additional_sections]) if valid_heading(x,i)]
         for index,section in edits:
             proposed=candidate.model_copy(deep=True)
             if index is None: proposed.sections.append(section)
@@ -310,6 +327,7 @@ def deepen_if_needed(root,s,t,a,ev,brief,ai,history,label,prompt,bounded_data,ch
             m=measure(proposed,t,s); errs=local_errors(proposed,t,ev,history,s,brief)
             if (m['deficit']<after['deficit'] and m['narrative_words']>=after['narrative_words']
                 and m['developed_sections']>=after['developed_sections']
+                and heading_duplicates(proposed)<=heading_duplicates(candidate)
                 and not ({error_family(v) for v in errs}-{error_family(v) for v in new_errors})):
                 candidate,after,new_errors,accepted=proposed,m,errs,True
                 if index is None: added_count+=1
@@ -328,9 +346,10 @@ def deepen_if_needed(root,s,t,a,ev,brief,ai,history,label,prompt,bounded_data,ch
             m=measure(proposed,t,s); errs=local_errors(proposed,t,ev,history,s,brief)
             if (m['deficit']<before['deficit'] and m['narrative_words']>=before['narrative_words']
                 and m['developed_sections']>=before['developed_sections']
+                and heading_duplicates(proposed)<=heading_duplicates(a)
                 and not ({error_family(v) for v in errs}-{error_family(v) for v in original_errors})):
                 candidate,after,new_errors,accepted=proposed,m,errs,True
-                accepted_indices=replacement_ids; added_count=len(patch.additional_sections)
+                accepted_indices=[i for i,_ in edits if i is not None]; added_count=sum(i is None for i,_ in edits)
                 checkpoint(root,ai.run_id,t,ev,'completed_'+label,candidate,ai.report,sorted(new_errors))
                 _record_progress(root,s,t,candidate,ev,brief,ai,history,checkpoint)
                 ai.report.setdefault('citation_normalizations',[]).extend({'topic_id':topic_key(t),'stage':ai.stage,**f} for f in changes)
@@ -345,7 +364,7 @@ def deepen_if_needed(root,s,t,a,ev,brief,ai,history,label,prompt,bounded_data,ch
     return candidate,1
 
 
-def repair_workflow_step(root,s,t,a,ev,brief,ai,history,label,index,prompt,bounded_data,checkpoint,plan=None,attempt=1,runtime_failure=None,integrity_feedback=None):
+def repair_workflow_step(root,s,t,a,ev,brief,ai,history,label,index,prompt,bounded_data,checkpoint,plan=None,attempt=1,runtime_failure=None,integrity_feedback=None,local_feedback=None):
     """Generate just one complete step; a 503 never loses earlier sections/steps."""
     from .depth import measure, FIELDS, adaptive
     from .workflow_format import StructuredStep, MARKER
@@ -364,6 +383,8 @@ def repair_workflow_step(root,s,t,a,ev,brief,ai,history,label,index,prompt,bound
     ai.stage=f'deepen_step_{label}_{index}_{attempt}'
     p=prompt(root,'workflow_step' if adaptive(s) else 'legacy_workflow_step')
     response_schema=WorkflowStep if adaptive(s) else StructuredStep
+    if local_feedback:
+        p+='\nFix the concrete local_errors for this step. Use command only for a complete executable invocation documented in current evidence. If the task is genuinely a manual check, use action with concrete instructions and verification; never hide a command or required AI prompt by relabelling it.'
     if integrity_feedback:
         p+='\nFix the concrete negative integrity assessment in integrity_feedback. Supply a changed, usable step with observable validation and a correct handoff. Do not invent UI access, runtime state or product capability.'
     context=_compact_context(t,brief,plan)
@@ -377,6 +398,7 @@ def repair_workflow_step(root,s,t,a,ev,brief,ai,history,label,index,prompt,bound
         'prompt_format_policy':c.get('prompt_format_policy','legacy_fixed'),
         **({'runtime_failure':runtime_failure} if runtime_failure else {}),
         **({'integrity_feedback':integrity_feedback} if integrity_feedback else {}),
+        **({'local_feedback':local_feedback} if local_feedback else {}),
         'repository_command_missing':'Repository installation title lacks a concrete executable command' in before['errors'],
         'source_policy':source_policy(t,ev,s),'attempt':attempt,
         'previous_attempt':next((x for x in reversed(ai.report.get('workflow_completion_attempts',[])) if x['topic_id']==topic_key(t) and x['index']==index and not x['accepted']),None)},p,s,response_schema)
@@ -390,12 +412,18 @@ def repair_workflow_step(root,s,t,a,ev,brief,ai,history,label,index,prompt,bound
         if discard: discard()
         return a,1
     valid=not (must_ai and step.kind!='ai_prompt') and not (step.kind!='ai_prompt' and MARKER.search(step.prompt))
+    if local_feedback and old and old.kind=='command' and step.kind=='action':
+        # Relabeling a vague command instruction does not make it executable.
+        # A real manual check must instead describe a concrete manual action.
+        if re.match(r'^\s*(?:hãy\s+)?(?:chạy\s+lệnh|thực\s+thi\s+lệnh|run\s+(?:the\s+)?command|execute\s+(?:the\s+)?command)\b',step.prompt,re.I):
+            valid=False
     candidate=a.model_copy(deep=True)
     if adding: candidate.workflow_steps.append(step)
     else: candidate.workflow_steps[index-1]=step
     candidate,changes=normalize_article(candidate,ev,canonicalize=s.prompt_format_policy!='adaptive')
     after=measure(candidate,t,s); new_errors=local_errors(candidate,t,ev,history,s,brief)
-    accepted=bool(valid and (after['deficit']<before['deficit'] or (old and step.kind==old.kind and ((runtime_failure and step.prompt!=old.prompt) or (integrity_feedback and step!=old)) and after['deficit']<=before['deficit'])) and not ({error_family(v) for v in new_errors}-{error_family(v) for v in original_errors}))
+    local_fixed=bool(local_feedback and old and new_errors<original_errors and after['deficit']<=before['deficit'] and not any(e.startswith(f'workflow_{index}:') for e in new_errors))
+    accepted=bool(valid and (local_fixed or after['deficit']<before['deficit'] or (old and step.kind==old.kind and ((runtime_failure and step.prompt!=old.prompt) or (integrity_feedback and step!=old)) and after['deficit']<=before['deficit'])) and not ({error_family(v) for v in new_errors}-{error_family(v) for v in original_errors}))
     ai.report.setdefault('workflow_completion_attempts',[]).append({'topic_id':topic_key(t),'stage':ai.stage,'index':index,'accepted':accepted,'old_kind':old.kind if old else None,'new_kind':step.kind,'before_deficit':before['deficit'],'after_deficit':after['deficit'],'remaining_errors':sorted(new_errors),'patch_valid':valid,'step_measurement':after['workflow_steps'][index-1]})
     checkpoint(root,ai.run_id,t,ev,ai.stage,step,ai.report,sorted(new_errors))
     if not accepted:

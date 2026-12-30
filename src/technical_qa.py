@@ -204,7 +204,7 @@ def article_invocations(article,evidence,product=''):
                         mention=len(a)==2 and a[1].lower() in SUBCOMMANDS
                         yield block,child.content,shell_language(child.content),mention
     for i,step in enumerate(article.workflow_steps,1):
-        if workflow_kind(step,evidence,product)=='command':
+        if workflow_kind(step,evidence,product)=='command' and any(shell_like(line,names) for line in logical_lines(step.prompt)):
             yield f'workflow_{i}',step.prompt,shell_language(step.prompt),False
         # Also inspect actual code spans in instructions, validation and handoff.
         for text in (step.input,step.validation,step.handoff,step.expected_output):

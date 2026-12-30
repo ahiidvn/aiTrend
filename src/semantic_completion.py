@@ -32,7 +32,7 @@ def reviewed_targets(review,article):
                 if related['related_id']==item.get('related_id'):
                     for block in related['blocks']: add(block)
     for note in review.get('gate_errors',[]):
-        if note.startswith(('Risk evidence','Risk metric','Restricted access')):
+        if note.startswith(('Risk evidence requires revision','Risk token benchmark extrapolated','Restricted access')):
             for m in re.finditer(r'\b(?:section_\d+|workflow_\d+|metadata|intro|conclusion|limitations)\b',note): add(m.group())
     for item in (review.get('publication_qa') or {}).values():
         if item.get('verdict')!='pass': add(item.get('block_id'))
@@ -61,12 +61,11 @@ def semantic_patch(root,s,t,a,ev,brief,plan,ai,history,review,feedback,prompt,bo
     reason=''; candidate=a; keys=[]
     try:
         before=diagnostics(a,t,ev,history,s,brief)
-        ops=_edits(a,patch,before,ev,t.product)
+        ops=[op for op in _edits(a,patch,before,ev,t.product) if op[0]!='editorial_notes']
         if patch.additional_sections or patch.additional_steps: raise ValueError('Semantic patch cannot add structural slots')
         groups=[]
         for key,kind,_ in ops:
             group='metadata' if key in ('title','seo_title','slug','description','summary','tags') else key
-            if group=='editorial_notes': raise ValueError('Editorial notes do not correct reader-facing content')
             groups.append(group)
         if not ops or len(set(groups))>3: raise ValueError('Patch must change one to three reader-facing blocks')
         if allowed and not set(groups)<=set(allowed): raise ValueError('Patch changes a block outside explicit review feedback')

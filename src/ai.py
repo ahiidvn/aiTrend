@@ -9,6 +9,10 @@ from . import model_quota as quota
 from .response_json import read_response,wire_schema,ResponseError
 
 class AIError(Exception): pass
+class PayloadTooLarge(AIError):
+    def __init__(self,message,required_bytes=None,cap_bytes=None):
+        super().__init__(message)
+        self.required_bytes=required_bytes; self.cap_bytes=cap_bytes
 class QuotaExhausted(AIError): pass
 class ModelQuotaExhausted(QuotaExhausted): pass
 class RateLimited(AIError): pass
@@ -176,9 +180,10 @@ class Gemini:
         prompt_text=guard+'\n'+prompt+'\nDATA_JSON:\n'+payload
         provider_schema=wire_schema(schema)
         n=estimate_tokens(prompt_text+json.dumps(provider_schema,ensure_ascii=False))
-        if n>self.s.max_input_tokens: raise AIError('Prompt exceeds payload size; reduce source size')
+        if n>self.s.max_input_tokens: raise PayloadTooLarge('Prompt exceeds payload size; reduce source size',n,self.s.max_input_tokens)
         failures=[]
         progress={'stage':self.stage,'status':'started','input_bytes':n,'attempts_before':self.report['api_requests']}
+        if data.get('context_policy'): progress['context_policy']=data['context_policy']
         self.report.setdefault('stage_progress',[]).append(progress)
         def done(status,model=None):
             progress.update(status=status,api_requests=self.report['api_requests']-progress['attempts_before'])

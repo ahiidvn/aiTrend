@@ -52,7 +52,10 @@ def diagnostics(a,t,ev,history,s,brief):
     """Retain occurrences as well as unique messages, for partial progress."""
     from .completion import error_family
     errors=validate_article(a,t,ev,history,s=s,raw_errors=True)[0]+audit_article(a,t,s,brief)['errors']+overlap_report(a,ev)['errors']
-    return {'errors':sorted(set(errors)), 'counts':dict(Counter(error_family(e) for e in errors)),
+    counts=Counter(error_family(e) for e in errors)
+    from .completion import heading_duplicates
+    if heading_duplicates(a): counts['Duplicate section heading occurrences']=heading_duplicates(a)
+    return {'errors':sorted(set(errors)), 'counts':dict(counts),
             'depth':measure(a,t,s)}
 
 
@@ -64,7 +67,10 @@ def improves(before,after):
     if new['deficit']>old['deficit']: return False
     if new['narrative_words']<min(old['narrative_words'],old['contract']['minimum_narrative_words']): return False
     if new['developed_sections']<min(old['developed_sections'],old['required_developed_sections']): return False
-    return sum(nc.values())<sum(oc.values()) or new['deficit']<old['deficit']
+    if sum(nc.values())<sum(oc.values()): return True
+    # A three-word gain with every blocking defect unchanged is not a useful
+    # local repair. Dedicated prose completion handles meaningful growth.
+    return old['deficit']-new['deficit']>=30 or (old['deficit']>0 and new['deficit']==0)
 
 
 def format_only(a,t,ev=()):
@@ -186,6 +192,20 @@ def complete_local(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint
             a=repair_claims(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint)
         except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable): raise
         except AIError: ai.report['warnings'].append('Citation repair request failed; continuing local patches')
+    if s.max_repairs and s.draft_generation_policy=='section_first':
+        from .completion import repair_workflow_step
+        import re
+        initial=diagnostics(a,t,ev,history,s,brief)['errors']
+        targets={int(m.group(1)) for e in initial if (m:=re.match(r'workflow_(\d+): (?:Command step lacks a recognizable executable invocation|Workflow kind mismatch)',e))}
+        for index in sorted(targets):
+            if not 1<=index<=len(a.workflow_steps): continue
+            for attempt in (1,2):
+                remaining=[e for e in diagnostics(a,t,ev,history,s,brief)['errors'] if e.startswith(f'workflow_{index}:')]
+                if not remaining: break
+                try:
+                    a,_=repair_workflow_step(root,s,t,a,ev,brief,ai,history,'local',index,prompt,bounded_data,checkpoint,plan,attempt,local_feedback={'errors':remaining})
+                except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable): raise
+                except AIError: break
     for attempt in range(1,s.max_repairs+2 if s.max_repairs else 1):
         before=diagnostics(a,t,ev,history,s,brief)
         if not before['errors']: break

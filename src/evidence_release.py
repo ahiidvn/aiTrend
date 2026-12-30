@@ -111,6 +111,15 @@ def inventory(article,evidence):
     return rows
 
 
+def editorial_recommendation(text):
+    """A narrow positive check for an instruction to verify, not a guarantee."""
+    v=fold(text)
+    # Never treat a factual assertion appended to an imperative as an opinion.
+    if re.search(r'\b(?:vi|boi vi|do do|chung minh|cho thay|co kha nang|cho phep|da (?:ra mat|phat hanh)|tiet kiem|mien phi|tu dong|khong (?:mat|gui|luu)|bao mat tuyet doi)\b',v): return False
+    if METRIC.search(v) or re.search(r'\d+\s*/\s*\d+',v): return False
+    return bool(re.match(r'^(?:hay|ban nen|can)\s+(?:dam bao|bao dam|kiem tra|kiem chung|kiem thu)\b',v) and re.search(r'\b(?:test suite|kiem thu|kiem tra|doi chieu|thu nghiem)\b',v))
+
+
 def errors(review,article,evidence):
     rows=inventory(article,evidence); byid={r['risk_id']:r for r in rows}; checks=getattr(review,'risk_checks',[])
     counts=Counter(x.risk_id for x in checks); out=[]; index={e.id:e for e in evidence}
@@ -124,7 +133,7 @@ def errors(review,article,evidence):
         if len(x.rationale.split())<5: out.append('Risk evidence rationale missing: '+x.risk_id)
         if x.verdict=='editorial':
             # Not a loophole for a numerical benchmark or access assertion.
-            if 'metric' in row['kinds'] or 'access' in row['kinds'] or x.source_id or x.excerpt or re.search(r'\b(?:mo hinh dau tien|da (?:ra mat|phat hanh)|ngang bang|co kha nang|cho phep|vuot troi)\b',fold(row['passage'])) or not re.search(r'\b(?:neu|de xuat|gia dinh|nen|can nhac|thu xem|tranh|khong nen)\b',fold(row['passage'])):
+            if 'metric' in row['kinds'] or 'access' in row['kinds'] or x.source_id or x.excerpt or re.search(r'\b(?:mo hinh dau tien|da (?:ra mat|phat hanh)|ngang bang|co kha nang|cho phep|vuot troi)\b',fold(row['passage'])) or not (re.search(r'\b(?:neu|de xuat|gia dinh|nen|can nhac|thu xem|tranh|khong nen)\b',fold(row['passage'])) or editorial_recommendation(row['passage'])):
                 out.append('Risk evidence misclassified as editorial: '+x.risk_id)
             continue
         e=index.get(x.source_id); q=normalized(x.excerpt)

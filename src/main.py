@@ -5,7 +5,7 @@ from .config import ROOT,load_config,allowed_models,ConfigError,require_live_cre
 from .storage import State,StateError,atomic_json,atomic_text,stamp,digest,slug
 from .network import Fetcher
 from .collect import collect,sitemap_links
-from .ai import Gemini,AIError,QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,estimate_tokens,GUARD,budget_snapshot
+from .ai import Gemini,AIError,QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,PayloadTooLarge,estimate_tokens,GUARD,budget_snapshot
 from .schemas import TopicBatch,Article,Review,ReleaseReview,ResearchBrief,Expansion
 from .research import validate_brief, dossier_info, source_policy, citation_contract
 from .evidence_ids import normalize_brief, normalize_article
@@ -20,36 +20,24 @@ from .depth import enabled as deep_enabled, measure as measure_depth
 from .published import sync as sync_published, check as check_published
 from .release_qa import required as release_qa_required, contract as release_qa_contract, errors as release_qa_errors, risk_diagnostics
 
-APPLICATION_VERSION='3.2.3'
+APPLICATION_VERSION='3.2.4'
 
 STATUSES={'SUCCESS','PARTIAL_SUCCESS','NO_QUALIFIED_TOPICS','RATE_LIMITED','QUOTA_EXHAUSTED','CONFIG_ERROR','FAILED','DRY_RUN','DISCOVERY_ONLY','DEFERRED','QUALITY_REJECTED'}
 def report_base(run,mode):
     return dict(application_version=APPLICATION_VERSION,run_id=run,mode=mode,started_at=stamp(),status='FAILED',sources_checked=0,sources_successful=0,sources_failed=0,discovered_topics=0,duplicate_topics=0,selected_topics=0,rejected_topics=0,generated_articles=0,quality_gate_results=[],research_reports=[],topic_decisions=[],stage_progress=[],models_used=[],model_attempts=[],model_skips=[],api_requests=0,token_usage=0,cache_hits=0,warnings=[],errors=[],output_paths=[],ready_output_paths=[],rejected_output_paths=[],checkpoint_paths=[],citation_normalizations=[],completion_attempts=[],depth_completion_attempts=[],workflow_completion_attempts=[],editorial_progress={},resumed_checkpoints=[],reused_workflow_patches=[],completion_queue=[],preflight_deferrals=[],prewrite_integrity=[],integrity_reviews=[],editorial_version=EDITORIAL_VERSION)
 def prompt(root,*names):
-    if names in (('draft_blueprint',),('draft_sections',),('semantic_patch',)):
+    if names in (('draft_blueprint',),('draft_sections',),('semantic_patch',),('quality_review',),('final_integrity',)):
         return '\n\n'.join((root/'prompts'/f'{name}.md').read_text(encoding='utf-8') for name in ('ahi_editorial_voice',*names))
     # Use stage-specific policy to avoid spending context on full writer manuals
     # during verification. The full article and evidence remain available.
-    if names in (('workflow_step',),('legacy_workflow_step',),('adaptive_workflow_step',),('prompt_test_plan',),('prompt_test_run',),('prompt_test_judge',),('integrity_coverage',),('argument_coverage',),('claim_anchor_repair',),('append_prose',),('local_completion',)): return (root/'prompts'/f'{names[0]}.md').read_text(encoding='utf-8')
+    if names in (('workflow_step',),('legacy_workflow_step',),('adaptive_workflow_step',),('prompt_test_plan',),('prompt_test_run',),('prompt_test_judge',),('integrity_coverage',),('argument_coverage',),('claim_anchor_repair',),('append_prose',),('local_completion',),('risk_record_repair',)): return (root/'prompts'/f'{names[0]}.md').read_text(encoding='utf-8')
     shared=('editorial_standard','ahi_editorial_voice')
     if any(n in names for n in ('article_writer','completion')):
         shared+=('content_contracts','editorial_depth')
     elif 'research_brief' in names:
         shared+=('content_contracts',)
     return '\n\n'.join((root/'prompts'/f'{name}.md').read_text(encoding='utf-8') for name in (*shared,*names))
-def bounded_data(evidence,other,prompt_text,s,schema):
-    cap=s.max_input_tokens
-    for length in ((2500,1500,1000,500) if schema is ResearchBrief else (3500,2500,1500,1000,500)):
-        data={**other,'evidence':build_evidence_context(evidence,length,other)}
-        if 'topic' in data:
-            from .schemas import Topic
-            data['citation_contract']=citation_contract(Topic.model_validate(data['topic']),evidence,s)
-        # Volatile access timestamps must not invalidate cached stages on the next run.
-        if 'source_dossier' in data:
-            data['source_dossier']={**data['source_dossier'],'observed_signals':[{k:v for k,v in x.items() if k!='observed_at'} for x in data['source_dossier']['observed_signals']]}
-        full=GUARD+prompt_text+json.dumps(data,ensure_ascii=False,separators=(',',':'))+json.dumps(schema.model_json_schema(),ensure_ascii=False)
-        if estimate_tokens(full)+128<cap: return data
-    raise AIError('Research payload too large for configured budget')
+from .payload import bounded_data
 
 def checkpoint(root,run,t,evidence,stage,value,report,errors=None):
     # Inspectable intermediate data; never treated as a publishable article.
@@ -107,12 +95,35 @@ def evaluate(root,s,t,a,ev,brief,ai,history,scoring,stage,plan=None):
         # content_audit already contains the complete depth measurement. Do
         # not send the same table twice to the semantic reviewer.
         contract={k:v for k,v in contract.items() if k!='depth_measurement'}
-    data=bounded_data(ev,{'stage':stage,'topic':t.model_dump(),'research_brief':brief.model_dump(),'article':a.model_dump(),'deterministic_errors':errs,'content_audit':audit,'writing_contract':contract,'source_policy':source_policy(t,ev,s),**({'editorial_plan':plan.model_dump()} if plan else {})},p,s,response_schema)
+    payload={'stage':stage,'topic':t.model_dump(),'research_brief':brief.model_dump(),'article':a.model_dump(),'deterministic_errors':errs,'content_audit':audit,'writing_contract':contract,'source_policy':source_policy(t,ev,s),**({'editorial_plan':plan.model_dump()} if plan else {})}
+    split=False
+    try:
+        data=bounded_data(ev,payload,p,s,response_schema)
+    except PayloadTooLarge as exc:
+        if not strict_qa: raise
+        # Keep the entire article, negative diagnostics and related records.
+        # Risk assessments can be returned independently in smaller batches.
+        from .payload import compact_projection
+        split=True
+        payload=compact_projection(payload)
+        payload['content_audit']={**payload['content_audit'],'risk_passages':[],'risk_review_deferred':True}
+        p=prompt(root,'quality_review')+'\nOversize transport fallback: assess the ENTIRE article and all publication criteria as usual. Risk records are requested in separate evidence batches; return risk_checks=[] in this call. No automatic release approval. Report unsupported facts and negative findings even though risk records are deferred.'
+        ai.report.setdefault('payload_recovery',[]).append({'topic_id':topic_key(t),'stage':stage,'strategy':'split_risk_records','required_bytes':exc.required_bytes,'cap_bytes':exc.cap_bytes,'risk_count':len(audit['risk_passages'])})
+        data=bounded_data(ev,payload,p,s,response_schema)
     code_errors=list(errs)
     review=ai.ask(p,data,response_schema,max_output=6500 if strict_qa else 6000)
     if strict_qa:
-        from .evidence_release import bind_passages
+        from .evidence_release import bind_passages,errors as risk_errors
         review=bind_passages(review.model_copy(deep=True),ev)
+        from .risk_completion import repair_risks,repairable_ids
+        if split:
+            # No unrequested positive record is accepted as batch coverage.
+            review.risk_checks=[x for x in review.risk_checks if x.verdict in ('contradicted','insufficient')]
+        if split or (plan is not None and s.max_repairs and repairable_ids(risk_errors(review,a,ev),review)):
+            # The full original inventory remains authoritative in the report
+            # and final export validator, even when transport was split.
+            review=repair_risks(root,s,t,a,ev,review,ai,prompt,bounded_data,checkpoint)
+
     q=weighted(review.scores,scoring['quality'],QUALITY_MAX)
     if not review.supported: errs.append('AI reviewer found unsupported claims')
     if not review.original: errs.append('AI reviewer found insufficient originality')
@@ -294,6 +305,11 @@ def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring,resumed=False,plan=
             # Incomplete reviewer records are not defects in the manuscript.
             # Retain the article and resume its audit rather than rewriting it.
             if final.get('audit_incomplete'): break
+            from .risk_completion import REPAIRABLE
+            if errs and all(e.startswith((*REPAIRABLE,'Risk evidence assessment unknown ID: ')) for e in errs):
+                # No content defect was established; a failed evidence record
+                # retry is not a reason to rewrite good prose. Fail closed.
+                break
             targets=workflow_integrity_targets(final,errs) if s.prompt_format_policy=='adaptive' else {}
             if targets and all(i<=len(a.workflow_steps) for i in targets):
                 old=a
@@ -479,9 +495,12 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
             report['fresh_discovery_policy']='Refresh all configured sources and compare observed signals; finish recoverable work first unless held.'
         report['completion_candidates']=[{'topic_id':topic_key(t),'resumable':topic_key(t) in recoverable} for _,t,_ in scored]
         active=0; research_trials=0
-        candidate_limit=max(limit,s.completion_candidate_attempts) if s.prompt_format_policy=='adaptive' else limit
+        primary_limit=max(limit,s.completion_candidate_attempts) if s.prompt_format_policy=='adaptive' else limit
+        fallback_count=s.completion_fallback_candidates if clean_run and s.prompt_format_policy=='adaptive' else 0
+        candidate_limit=min(len(scored),primary_limit+fallback_count)
         research_limit=max(candidate_limit,3*limit)*(2 if clean_run else 1)
-        report['candidate_budget']={'manuscripts':candidate_limit,'research_candidates':research_limit}
+        report['candidate_budget']={'primary_manuscripts':primary_limit,'fallback_manuscripts':max(0,candidate_limit-primary_limit),'manuscripts':candidate_limit,'research_candidates':research_limit,'goal':limit}
+        fallback_announced=False
         def skip_published(t,evidence,stage,article=None):
             hit=check_published(t,state.published_posts,report,stage,evidence[0].url,article)
             if hit:
@@ -494,6 +513,8 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
         for score,t,evidence in scored:
             if deep_enabled(s) and (active>=candidate_limit or research_trials>=research_limit): break
             if report['generated_articles']>=limit: break
+            if active>=primary_limit and not fallback_announced:
+                report['candidate_budget']['fallback_started']=True; fallback_announced=True
             if duplicate(t,state.data['history']): report['duplicate_topics']+=1; pending_remove(state,t); continue
             if skip_published(t,evidence,'before_research'): continue
             pending_add(state,t,evidence,'qualified',s)
@@ -621,10 +642,18 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
             except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,ConfigError):
                 pending_add(state,t,evidence,'resume interrupted editorial stages',s); state.save(); raise
             except AIError as exc:
-                report['warnings'].append(str(exc)); report['research_reports'].append({'topic':t.title,'status':'processing_failed','errors':[str(exc)]}); pending_add(state,t,evidence,'AI generation/review failure',s)
+                stage=getattr(ai,'stage','unspecified')
+                failure={'topic_id':topic_key(t),'topic':t.title,'status':'processing_failed','stage':stage,'errors':[str(exc)],'failure_type':type(exc).__name__}
+                if isinstance(exc,PayloadTooLarge): failure.update(required_bytes=exc.required_bytes,cap_bytes=exc.cap_bytes)
+                report['warnings'].append(str(exc)); report['research_reports'].append(failure)
+                for entry in reversed(report['completion_queue']):
+                    if entry['topic_id']==topic_key(t):
+                        entry.update(status='processing_failed',disposition='archived_not_queued' if clean_run else 'resume',failed_stage=stage,failure_type=type(exc).__name__); break
+                pending_add(state,t,evidence,'AI generation/review failure',s)
+        report['candidate_budget'].update(manuscripts_attempted=active,research_attempted=research_trials,goal_met=report['generated_articles']>=limit)
         if not report['generated_articles'] and not report['quality_gate_results'] and report.get('published_duplicates_skipped',0) and not any(x.get('status') in ('processing_failed','prewrite_rejected','rejected') for x in report['research_reports']):
             report['status']='NO_QUALIFIED_TOPICS'; return
-        report['status']='SUCCESS' if report['generated_articles'] and not report['sources_failed'] and not any(x['status']=='rejected' for x in report['quality_gate_results']) else 'PARTIAL_SUCCESS' if report['generated_articles'] else 'FAILED' if any(x['status']=='processing_failed' for x in report['research_reports']) else 'DEFERRED' if deep_enabled(s) and any(x.get('disposition')=='resume' for x in report['completion_queue']) else 'QUALITY_REJECTED' if report['quality_gate_results'] or report['research_reports'] else 'FAILED'
+        report['status']='SUCCESS' if report['generated_articles'] and not report['sources_failed'] and not any(x['status']=='rejected' for x in report['quality_gate_results']) and not any(x['status']=='processing_failed' for x in report['research_reports']) else 'PARTIAL_SUCCESS' if report['generated_articles'] else 'FAILED' if any(x['status']=='processing_failed' for x in report['research_reports']) else 'DEFERRED' if deep_enabled(s) and any(x.get('disposition')=='resume' for x in report['completion_queue']) else 'QUALITY_REJECTED' if report['quality_gate_results'] or report['research_reports'] else 'FAILED'
     finally:
         state.prune(s); state.save()
         report['budget']=budget_snapshot(state,s,run,models)

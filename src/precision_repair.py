@@ -87,7 +87,7 @@ def claim_options(claim,ev):
     return [{'anchor_id':f'c{i+1}','source_id':eid,'excerpt':span} for i,(_,eid,_,span) in enumerate(scored[:8])]
 
 
-def repair_claims(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint):
+def repair_claims(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint,*,record_progress=True,stage="claim_anchor_repair"):
     from .completion import local_errors, _record_progress
     from .editorial import validate_claims
     if not validate_claims(a,ev): return a
@@ -100,7 +100,7 @@ def repair_claims(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint)
     if not targets: return a
     # At most one bounded batch; never consume the run rewriting valid prose
     # merely because a model failed to copy the citation verbatim.
-    targets=targets[:6]; ai.stage='claim_anchor_repair'
+    targets=targets[:6]; ai.stage=stage
     p=prompt(root,'claim_anchor_repair')
     data=bounded_data(ev,{'topic':t.model_dump(),'invalid_claims':targets},p,s,ClaimSelectionPatch)
     patch=ai.ask(p,data,ClaimSelectionPatch,max_output=2500)
@@ -118,7 +118,7 @@ def repair_claims(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint)
         candidate=a; accepted=[]
     ai.report.setdefault('claim_anchor_repairs',[]).append({'topic_id':topic_key(t),'requested_indices':list(byid),'accepted_indices':accepted,'remaining_claim_errors':validate_claims(candidate,ev)})
     checkpoint(root,ai.run_id,t,ev,ai.stage,patch,ai.report,validate_claims(candidate,ev))
-    if accepted: _record_progress(root,s,t,candidate,ev,brief,ai,history,checkpoint)
+    if accepted and record_progress: _record_progress(root,s,t,candidate,ev,brief,ai,history,checkpoint)
     if len(accepted)!=len(targets):
         discard=getattr(ai,'discard_last_cached_response',None)
         if discard: discard()

@@ -79,6 +79,8 @@ class Settings(BaseModel):
     published_sync_seconds: int = Field(default=120, ge=10, le=600)
     # Candidate attempts, not Gemini request limits. Legacy tests retain one active candidate.
     completion_candidate_attempts: int = Field(default=3, ge=1, le=10)
+    # Continue with a few other current-scan topics only if output goal is unmet.
+    completion_fallback_candidates: int = Field(default=3, ge=0, le=10)
     transient_recovery_rounds: int = Field(default=2, ge=0, le=4)
     transient_wait_seconds: int = Field(default=150, ge=1, le=300)
 

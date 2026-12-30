@@ -1,0 +1,221 @@
+{
+  "scope": "Selected diagnostics from user-provided run report; not source snapshots or article manuscript. Tests use synthetic evidence for semantic decisions.",
+  "run_id": "52702105041-1",
+  "version": "3.2.3",
+  "status": "FAILED",
+  "api_requests": 44,
+  "token_usage": 664823,
+  "duration_seconds": 396.22,
+  "selected_topics": 24,
+  "candidate_budget": {
+    "manuscripts": 3,
+    "research_candidates": 6
+  },
+  "drafting_contracts": [
+    {
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "strategy": "section_first",
+      "planned_sections": 5,
+      "written_sections": 3,
+      "complete_sections": 0,
+      "minimum_words_per_slot": 281,
+      "target_words_per_slot": 381
+    },
+    {
+      "topic_id": "07c682f5b9a28fa76511b22d",
+      "strategy": "section_first",
+      "planned_sections": 4,
+      "written_sections": 4,
+      "complete_sections": 3,
+      "minimum_words_per_slot": 307,
+      "target_words_per_slot": 420
+    },
+    {
+      "topic_id": "4eae987d02c252cc3f742116",
+      "strategy": "section_first",
+      "planned_sections": 4,
+      "written_sections": 3,
+      "complete_sections": 0,
+      "minimum_words_per_slot": 343,
+      "target_words_per_slot": 468
+    }
+  ],
+  "editorial_progress": {
+    "527ecc8007b0b3c7861fe943": {
+      "stage": "local_blocker_patch_2",
+      "narrative_words": 1210,
+      "developed_sections": 3,
+      "remaining_deficit": 390,
+      "remaining_errors": [
+        "Deep editorial prose insufficient",
+        "Insufficient or duplicate headings",
+        "Too many underdeveloped sections",
+        "workflow_1: Command step lacks a recognizable executable invocation"
+      ],
+      "checkpoint": "reports/checkpoints/52702105041-1/527ecc8007b0b3c7861fe943/best_revision.json",
+      "publishable": false,
+      "preview_path": "reports/checkpoints/52702105041-1/527ecc8007b0b3c7861fe943/candidate-review.md",
+      "last_quality_score": null,
+      "last_review_stage": "local_preflight"
+    },
+    "07c682f5b9a28fa76511b22d": {
+      "stage": "claim_anchor_repair",
+      "narrative_words": 1654,
+      "developed_sections": 4,
+      "remaining_deficit": 0,
+      "remaining_errors": [],
+      "checkpoint": "reports/checkpoints/52702105041-1/07c682f5b9a28fa76511b22d/best_revision.json",
+      "publishable": false,
+      "preview_path": "reports/checkpoints/52702105041-1/07c682f5b9a28fa76511b22d/candidate-review.md"
+    },
+    "4eae987d02c252cc3f742116": {
+      "stage": "deepen_draft",
+      "narrative_words": 1534,
+      "developed_sections": 4,
+      "remaining_deficit": 0,
+      "remaining_errors": [
+        "Risk evidence quote invalid: section_3:ea690899e4fe",
+        "Risk metric absent from cited context: section_3:f0067701b5cb"
+      ],
+      "checkpoint": "reports/checkpoints/52702105041-1/4eae987d02c252cc3f742116/best_revision.json",
+      "publishable": false,
+      "preview_path": "reports/checkpoints/52702105041-1/4eae987d02c252cc3f742116/candidate-review.md",
+      "last_quality_score": 93.0,
+      "last_review_stage": "final_review"
+    }
+  },
+  "risk_passages": [
+    {
+      "risk_id": "section_3:f0067701b5cb",
+      "block_id": "section_3",
+      "passage": "Dữ liệu benchmark nội bộ của dự án ghi nhận khả năng cắt giảm tới 42,9% chi phí trên các phiên Claude Code phức tạp, nhưng con số này sẽ thay đổi tùy theo đặc thù dự án của bạn.",
+      "kinds": [
+        "metric"
+      ]
+    },
+    {
+      "risk_id": "section_3:ea690899e4fe",
+      "block_id": "section_3",
+      "passage": "Hãy đảm bảo rằng sau khi áp dụng chế độ nén, mã nguồn đầu ra vẫn vượt qua toàn bộ các test suite hiện có của dự án.",
+      "kinds": [
+        "capability_or_cost"
+      ]
+    }
+  ],
+  "risk_checks": [
+    {
+      "risk_id": "section_3:f0067701b5cb",
+      "verdict": "supported",
+      "source_id": "7c54fa4f1ed3ec23",
+      "excerpt": "Our own runs, November 2026, at list prices.",
+      "rationale": "The article explicitly frames the cost savings as internal benchmark results rather than universal outcomes.",
+      "correction": ""
+    },
+    {
+      "risk_id": "section_3:ea690899e4fe",
+      "verdict": "supported",
+      "source_id": "7c54fa4f1ed3ec23",
+      "excerpt": "32 of 32 passed",
+      "rationale": "Refers to the success rate of the benchmarked coding tasks.",
+      "correction": ""
+    }
+  ],
+  "local_completion_attempts": [
+    {
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "stage": "format_normalization",
+      "accepted": true,
+      "before_errors": [
+        "Deep editorial prose insufficient",
+        "Disclose lack of independent verification in limitations",
+        "Insufficient or duplicate headings",
+        "Too many underdeveloped sections",
+        "workflow_1: Command step lacks a recognizable executable invocation"
+      ],
+      "after_errors": [
+        "Deep editorial prose insufficient",
+        "Insufficient or duplicate headings",
+        "Too many underdeveloped sections",
+        "workflow_1: Command step lacks a recognizable executable invocation"
+      ]
+    },
+    {
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "stage": "local_blocker_patch_1",
+      "accepted": false,
+      "accepted_targets": [],
+      "before_errors": [
+        "Deep editorial prose insufficient",
+        "Insufficient or duplicate headings",
+        "Too many underdeveloped sections",
+        "workflow_1: Command step lacks a recognizable executable invocation"
+      ],
+      "after_errors": [
+        "Deep editorial prose insufficient",
+        "Insufficient or duplicate headings",
+        "Too many underdeveloped sections",
+        "workflow_1: Command step lacks a recognizable executable invocation"
+      ],
+      "reason": "No measurable local improvement",
+      "before_deficit": 393,
+      "after_deficit": 393
+    },
+    {
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "stage": "local_blocker_patch_2",
+      "accepted": true,
+      "accepted_targets": [
+        "intro"
+      ],
+      "before_errors": [
+        "Deep editorial prose insufficient",
+        "Insufficient or duplicate headings",
+        "Too many underdeveloped sections",
+        "workflow_1: Command step lacks a recognizable executable invocation"
+      ],
+      "after_errors": [
+        "Deep editorial prose insufficient",
+        "Insufficient or duplicate headings",
+        "Too many underdeveloped sections",
+        "workflow_1: Command step lacks a recognizable executable invocation"
+      ],
+      "reason": "",
+      "before_deficit": 393,
+      "after_deficit": 390
+    },
+    {
+      "topic_id": "07c682f5b9a28fa76511b22d",
+      "stage": "format_normalization",
+      "accepted": true,
+      "before_errors": [
+        "Disclose lack of independent verification in limitations"
+      ],
+      "after_errors": []
+    },
+    {
+      "topic_id": "4eae987d02c252cc3f742116",
+      "stage": "format_normalization",
+      "accepted": true,
+      "before_errors": [
+        "Disclose lack of independent verification in limitations"
+      ],
+      "after_errors": []
+    }
+  ],
+  "semantic_patch_attempts": [
+    {
+      "topic_id": "4eae987d02c252cc3f742116",
+      "stage": "semantic_block_patch_1",
+      "accepted": false,
+      "changed_blocks": [],
+      "reason": "Editorial notes do not correct reader-facing content"
+    }
+  ],
+  "research_failure": {
+    "topic": "The latest AI news we announced in December 2026",
+    "status": "processing_failed",
+    "errors": [
+      "Research payload too large for configured budget"
+    ]
+  }
+}

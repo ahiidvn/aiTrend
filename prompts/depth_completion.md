@@ -10,3 +10,5 @@ v2.9: `minimum_growth_words` is the total remaining narrative gap, not a mandate
 
 
 **v3.2.3:** Dữ kiện bổ sung phải đúng sản phẩm, phiên bản, điều kiện và có claim nguồn tương ứng. Đọc critical_passages; không khuyến nghị thử sản phẩm hạn chế quyền truy cập nếu chưa nêu điều kiện. Phân biệt số token, giá token, chi phí mỗi tác vụ thành công và latency; không suy đảm bảo chất lượng từ thông cáo. Mỗi đoạn mới phải trả lời một câu hỏi mới hoặc bổ sung phương án/đánh đổi/đầu vào minh họa và cách kiểm chứng, không chỉ diễn đạt lại. Viết như người chia sẻ có lập luận, tránh giọng báo cáo nội bộ, không nói đã thử nếu chưa thử. Nguồn tham khảo chỉ ở cuối qua renderer.
+
+v3.2.4: If missing_planned_sections is nonempty, any added section must use the exact heading of one of those missing blueprint slots and answer its distinct reader question/contribution. Never duplicate an existing heading or repeat its purpose. For an existing target, retain its heading and improve its actual prose. Do not fill a missing slot with another limitations section. Return separate substantive paragraphs, with blank lines between paragraphs.
