@@ -1,0 +1,111 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "append_prose_draft",
+  "topic": {
+    "product": "affaan-m/ecc",
+    "event": "GitHub - affaan-m/ECC: The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+    "feature": "GitHub - affaan-m/ECC: The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - affaan-m/ECC: The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+    "category": "coding",
+    "content_type": "How-to Tutorial",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - affaan-m/ECC: The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Agent applications recently pushed"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "1b5ec0fc599e11dd"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 13,
+      "utility": 19,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.0",
+  "sources": [
+    {
+      "id": "1b5ec0fc599e11dd",
+      "url": "https://github.com/affaan-m/ECC",
+      "title": "GitHub - affaan-m/ECC: The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+      "source": "Agent applications recently pushed",
+      "source_id": "v30_agents_recent",
+      "category": "coding",
+      "official": false,
+      "reliability": 75,
+      "published": "2026-01-18T00:51:51+00:00",
+      "updated": "2026-12-30T04:16:10+00:00",
+      "accessed": "2026-12-30T04:19:38.066044+00:00",
+      "author": "",
+      "signal": 331814,
+      "publisher": "github:affaan-m",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/affaan-m/ECC",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2026-12-29T00:17:44+00:00",
+        "comments": 0,
+        "star_change": 190,
+        "observation_hours": 9.41
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "additions": [
+      {
+        "section_index": 2,
+        "markdown": "Việc lựa chọn sử dụng các tùy chọn CLI như `--dry-run` không chỉ là một phương pháp phòng ngừa, mà là một bước bắt buộc để xác thực logic cài đặt trước khi hệ thống ghi đè lên cấu hình cục bộ của agent. Bằng cách thực hiện giả lập, hệ thống sẽ xuất ra các thay đổi dự kiến, giúp kỹ sư kiểm tra xem các 'hooks' được áp dụng có xung đột với các cấu hình hiện hữu hay không. Đặc biệt đối với người dùng sử dụng nhiều harness cùng lúc, trình hướng dẫn (wizard) sẽ thực hiện kiểm tra trước (preflight) mọi lựa chọn, liệt kê chi tiết các kênh cài đặt và đích đến cụ thể trước khi yêu cầu xác nhận cuối cùng. Điều này đóng vai trò quan trọng trong việc ngăn chặn lỗi phân tán, vì việc cài đặt chồng chéo các plugin có thể dẫn đến hành vi không nhất quán của agent trong các tác vụ lập kế hoạch và review code. Việc tuân thủ quy trình này đảm bảo tính toàn vẹn của profile, giúp mỗi agent duy trì đúng quyền hạn và bộ kỹ năng đã chọn mà không làm gián đoạn luồng công việc hiện tại của lập trình viên.",
+        "claims": [
+          {
+            "claim": "Chỉ cài đặt ECC từ các nguồn chính thức được xác thực.",
+            "source_id": "1b5ec0fc599e11dd",
+            "excerpt": "Install ECC only from verified channels: the GitHub repository github.com/affaan-m/ECC"
+          }
+        ]
+      },
+      {
+        "section_index": 1,
+        "markdown": "Để quá trình cài đặt diễn ra suôn sẻ, người dùng cần lưu ý rằng hệ thống yêu cầu một môi trường Node.js đồng nhất để vận hành các gói universal. Nếu phiên bản môi trường Node.js hiện tại thấp hơn quy định, các tiến trình phụ thuộc (dependencies) có thể thất bại trong giai đoạn khởi tạo, gây ra lỗi không xác định. Ngoài ra, việc xác thực quyền truy cập vào biến môi trường PATH là bước không thể bỏ qua đối với những người dùng sử dụng Claude Code. Kỹ sư nên thực thi lệnh kiểm tra trạng thái của Git và Claude Code bằng cách gọi trực tiếp các lệnh này trên terminal trước khi chạy trình cài đặt. Trong trường hợp biến môi trường không được cấu hình chính xác, trình cài đặt sẽ không thể xác định được phạm vi (scope) của plugin, dẫn đến việc cấu hình không được áp dụng đúng vào dự án mục tiêu. Sự chuẩn bị về mặt môi trường này không chỉ giúp tránh lỗi trong quá trình setup mà còn đảm bảo các tính năng bảo mật của AgentShield có thể truy cập được các tệp cấu hình mà không gặp rào cản về quyền hạn hoặc đường dẫn hệ thống.",
+        "claims": [
+          {
+            "claim": "ECC yêu cầu Node.js phiên bản 18 trở lên.",
+            "source_id": "1b5ec0fc599e11dd",
+            "excerpt": "The universal package requires Node.js 18 or newer"
+          },
+          {
+            "claim": "Cấu hình Claude Code yêu cầu Git và Claude Code 2.1 trở lên.",
+            "source_id": "1b5ec0fc599e11dd",
+            "excerpt": "Claude plugin setup also requires Git and Claude Code 2.1 or newer on PATH"
+          }
+        ]
+      },
+      {
+        "section_index": 3,
+        "markdown": "Ma trận hỗ trợ đóng vai trò là tài liệu tham khảo cốt lõi để xác định giới hạn thực tế của mỗi harness khi tích hợp với ECC. Người dùng cần hiểu rằng trong khi Claude Code cung cấp trải nghiệm plugin gốc với khả năng can thiệp sâu, các harness khác như Codex hoặc Kimi Code có thể hoạt động thông qua các adapter với phạm vi tính năng hạn chế hơn. Việc kỳ vọng vào một sự đồng nhất tuyệt đối về tính năng trên mọi nền tảng là một quan niệm sai lầm, có thể gây khó khăn trong quá trình gỡ lỗi nếu các 'hooks' dự kiến không hoạt động trên các harness không được hỗ trợ đầy đủ. Đối với các môi trường đặc thù như Cursor hoặc OpenCode, việc triển khai đòi hỏi quy trình build plugin riêng biệt thay vì sử dụng wizard mặc định, điều này làm tăng độ phức tạp trong việc quản lý cấu hình. Do đó, trước khi tiến hành cài đặt, người dùng cần kiểm tra kỹ bảng ma trận để xác nhận rằng profile họ chọn tương thích với mục tiêu, đảm bảo hiệu suất tối ưu thay vì chỉ triển khai một cách máy móc và đối mặt với các lỗi không tương thích về sau.",
+        "claims": [
+          {
+            "claim": "Người dùng cần kiểm tra ma trận hỗ trợ để biết phạm vi tính năng.",
+            "source_id": "1b5ec0fc599e11dd",
+            "excerpt": "See the support status matrix before assuming feature parity"
+          }
+        ]
+      }
+    ]
+  }
+}

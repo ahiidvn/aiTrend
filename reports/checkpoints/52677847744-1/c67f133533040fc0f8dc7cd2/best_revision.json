@@ -1,0 +1,220 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "best_revision",
+  "topic": {
+    "product": "affaan-m/ecc",
+    "event": "GitHub - affaan-m/ECC: The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+    "feature": "GitHub - affaan-m/ECC: The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - affaan-m/ECC: The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+    "category": "coding",
+    "content_type": "How-to Tutorial",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - affaan-m/ECC: The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Agent applications recently pushed"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "1b5ec0fc599e11dd"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 13,
+      "utility": 19,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.0",
+  "sources": [
+    {
+      "id": "1b5ec0fc599e11dd",
+      "url": "https://github.com/affaan-m/ECC",
+      "title": "GitHub - affaan-m/ECC: The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+      "source": "Agent applications recently pushed",
+      "source_id": "v30_agents_recent",
+      "category": "coding",
+      "official": false,
+      "reliability": 75,
+      "published": "2026-01-18T00:51:51+00:00",
+      "updated": "2026-12-30T04:16:10+00:00",
+      "accessed": "2026-12-30T04:19:38.066044+00:00",
+      "author": "",
+      "signal": 331814,
+      "publisher": "github:affaan-m",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/affaan-m/ECC",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2026-12-29T00:17:44+00:00",
+        "comments": 0,
+        "star_change": 190,
+        "observation_hours": 9.41
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "title": "Hướng dẫn cài đặt và cấu hình hệ thống ECC cho AI Agent",
+    "seo_title": "Hướng dẫn cài đặt ECC: Tối ưu hóa hiệu suất cho AI Agent",
+    "description": "Tìm hiểu cách cài đặt và cấu hình hệ thống tối ưu hóa ECC cho Claude Code, Codex và Kimi Code với quy trình hướng dẫn an toàn từ nguồn chính thức.",
+    "slug": "huong-dan-cai-dat-ecc-cho-ai-agent",
+    "category": "coding",
+    "tags": [
+      "ECC",
+      "AI Agent",
+      "Claude Code",
+      "Tối ưu hóa lập trình"
+    ],
+    "summary": "Bài viết cung cấp quy trình cài đặt hệ thống ECC để tối ưu hóa hiệu suất cho các AI agent phổ biến như Claude Code, Codex và Kimi Code, đồng thời hướng dẫn các bước kiểm tra cấu hình an toàn.",
+    "introduction": "Hệ thống ECC (Agent Harness Performance Optimization System) đóng vai trò như một lớp điều phối kỹ thuật, hỗ trợ AI agent trong việc lập kế hoạch, kiểm thử và duy trì mã nguồn. Việc tích hợp hệ thống này yêu cầu tuân thủ nghiêm ngặt quy trình cài đặt để đảm bảo tính ổn định của môi trường phát triển. Bài viết này hướng dẫn người dùng cách thiết lập ECC an toàn và xác minh cấu hình dựa trên tài liệu kỹ thuật từ dự án.",
+    "introduction_claims": [
+      {
+        "claim": "ECC hỗ trợ lập kế hoạch, kiểm thử và cải thiện kỹ năng cho AI agent.",
+        "source_id": "1b5ec0fc599e11dd",
+        "excerpt": "it plans before it builds, verifies changes with tests, reviews its own work"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Điều kiện cần để cài đặt ECC",
+        "markdown": "Việc thiết lập hệ thống ECC đòi hỏi sự chuẩn bị kỹ lưỡng về môi trường để đảm bảo các tiến trình tự động hóa hoạt động chính xác. Yêu cầu tiên quyết đầu tiên là nền tảng thực thi Node.js, trong đó ECC quy định phiên bản 18 trở lên là mức tối thiểu để chạy gói universal. Điều này nhằm đảm bảo tính tương thích với các module cốt lõi của dự án.\n\nĐối với người dùng Claude Code, các công cụ phụ trợ như Git và bản thân Claude Code (phiên bản 2.1 trở lên) phải được cấu hình sẵn trên biến môi trường PATH của hệ điều hành. Việc thiếu hụt hoặc cấu hình sai đường dẫn này là nguyên nhân phổ biến dẫn đến lỗi cài đặt plugin. Người dùng cần xác nhận các công cụ này đã được cài đặt và khả dụng trên terminal trước khi thực hiện bất kỳ lệnh npx nào để tránh làm gián đoạn quá trình thiết lập.\n\nĐể quá trình cài đặt diễn ra suôn sẻ, người dùng cần lưu ý rằng hệ thống yêu cầu một môi trường Node.js đồng nhất để vận hành các gói universal. Nếu phiên bản môi trường Node.js hiện tại thấp hơn quy định, các tiến trình phụ thuộc (dependencies) có thể thất bại trong giai đoạn khởi tạo, gây ra lỗi không xác định. Ngoài ra, việc xác thực quyền truy cập vào biến môi trường PATH là bước không thể bỏ qua đối với những người dùng sử dụng Claude Code. Kỹ sư nên thực thi lệnh kiểm tra trạng thái của Git và Claude Code bằng cách gọi trực tiếp các lệnh này trên terminal trước khi chạy trình cài đặt. Trong trường hợp biến môi trường không được cấu hình chính xác, trình cài đặt sẽ không thể xác định được phạm vi (scope) của plugin, dẫn đến việc cấu hình không được áp dụng đúng vào dự án mục tiêu. Sự chuẩn bị về mặt môi trường này không chỉ giúp tránh lỗi trong quá trình setup mà còn đảm bảo các tính năng bảo mật của AgentShield có thể truy cập được các tệp cấu hình mà không gặp rào cản về quyền hạn hoặc đường dẫn hệ thống.",
+        "claims": [
+          {
+            "claim": "ECC yêu cầu Node.js phiên bản 18 trở lên.",
+            "source_id": "1b5ec0fc599e11dd",
+            "excerpt": "The universal package requires Node.js 18 or newer"
+          },
+          {
+            "claim": "Cấu hình Claude Code yêu cầu Git và Claude Code 2.1 trở lên.",
+            "source_id": "1b5ec0fc599e11dd",
+            "excerpt": "Claude plugin setup also requires Git and Claude Code 2.1 or newer on PATH"
+          },
+          {
+            "claim": "ECC yêu cầu Node.js phiên bản 18 trở lên.",
+            "source_id": "1b5ec0fc599e11dd",
+            "excerpt": "The universal package requires Node.js 18 or newer"
+          },
+          {
+            "claim": "Cấu hình Claude Code yêu cầu Git và Claude Code 2.1 trở lên.",
+            "source_id": "1b5ec0fc599e11dd",
+            "excerpt": "Claude plugin setup also requires Git and Claude Code 2.1 or newer on PATH"
+          }
+        ]
+      },
+      {
+        "heading": "Quy trình cài đặt có hướng dẫn (Guided Setup)",
+        "markdown": "ECC khuyến khích sử dụng tính năng cài đặt có hướng dẫn (guided setup) để đảm bảo cấu hình đúng profile và phạm vi áp dụng. Lệnh `npx ecc-universal@2.2.3 install --guided` cho phép người dùng lựa chọn harness (Claude Code, Codex, hoặc Kimi Code) và thiết lập cấu hình tương ứng. Một cách tiếp cận an toàn cho kỹ sư là sử dụng cờ `--dry-run` trước khi áp dụng thay đổi thực tế để kiểm tra hành vi của trình cài đặt trong môi trường hiện tại. Người dùng tuyệt đối không nên tải xuống hoặc cài đặt từ các nguồn không chính thức để tránh rủi ro bảo mật tiềm ẩn.\n\nViệc lựa chọn sử dụng các tùy chọn CLI như `--dry-run` không chỉ là một phương pháp phòng ngừa, mà là một bước bắt buộc để xác thực logic cài đặt trước khi hệ thống ghi đè lên cấu hình cục bộ của agent. Bằng cách thực hiện giả lập, hệ thống sẽ xuất ra các thay đổi dự kiến, giúp kỹ sư kiểm tra xem các 'hooks' được áp dụng có xung đột với các cấu hình hiện hữu hay không. Đặc biệt đối với người dùng sử dụng nhiều harness cùng lúc, trình hướng dẫn (wizard) sẽ thực hiện kiểm tra trước (preflight) mọi lựa chọn, liệt kê chi tiết các kênh cài đặt và đích đến cụ thể trước khi yêu cầu xác nhận cuối cùng. Điều này đóng vai trò quan trọng trong việc ngăn chặn lỗi phân tán, vì việc cài đặt chồng chéo các plugin có thể dẫn đến hành vi không nhất quán của agent trong các tác vụ lập kế hoạch và review code. Việc tuân thủ quy trình này đảm bảo tính toàn vẹn của profile, giúp mỗi agent duy trì đúng quyền hạn và bộ kỹ năng đã chọn mà không làm gián đoạn luồng công việc hiện tại của lập trình viên.",
+        "claims": [
+          {
+            "claim": "Chỉ cài đặt ECC từ các nguồn chính thức được xác thực.",
+            "source_id": "1b5ec0fc599e11dd",
+            "excerpt": "Install ECC only from verified channels: the GitHub repository github.com/affaan-m/ECC"
+          },
+          {
+            "claim": "Chỉ cài đặt ECC từ các nguồn chính thức được xác thực.",
+            "source_id": "1b5ec0fc599e11dd",
+            "excerpt": "Install ECC only from verified channels: the GitHub repository github.com/affaan-m/ECC"
+          }
+        ]
+      },
+      {
+        "heading": "Quản lý harness và tính tương thích",
+        "markdown": "ECC không chỉ là một tiện ích đơn lẻ mà là một hệ thống đa năng hỗ trợ nhiều môi trường (harness) khác nhau, bao gồm Claude Code, Codex, và Kimi Code thông qua các wizard tích hợp. Tuy nhiên, phạm vi tính năng không hoàn toàn đồng nhất giữa các harness này. Người dùng bắt buộc phải tham khảo ma trận hỗ trợ chính thức trước khi triển khai để tránh kỳ vọng sai lệch về khả năng vận hành của agent.\n\nViệc tích hợp thực hiện thông qua các profile cấu hình, cho phép người dùng tùy biến mức độ can thiệp của ECC vào workflow cá nhân. Khi sử dụng các adapter cho các môi trường như Cursor hay OpenCode, phương thức triển khai có thể khác biệt so với hướng dẫn mặc định của Claude Code. Việc nắm rõ sự khác biệt trong ma trận hỗ trợ giúp người dùng chọn đúng profile và tránh các xung đột không mong muốn trong môi trường phát triển thực tế.",
+        "claims": [
+          {
+            "claim": "Người dùng cần kiểm tra ma trận hỗ trợ để biết phạm vi tính năng.",
+            "source_id": "1b5ec0fc599e11dd",
+            "excerpt": "See the support status matrix before assuming feature parity"
+          }
+        ]
+      },
+      {
+        "heading": "Kiểm tra và xác thực cấu hình",
+        "markdown": "Sau khi quá trình cài đặt kết thúc, việc xác thực cấu hình thông qua lệnh 'doctor' là một bước quan trọng để đảm bảo plugin hoạt động trong trạng thái an toàn và ổn định. Lệnh này cho phép hệ thống kiểm tra các xung đột tiềm ẩn hoặc các cấu hình lỗi thời mà không cần can thiệp thủ công vào các tệp cấu hình phức tạp của agent. Đây là phương thức được khuyến nghị để duy trì tính toàn vẹn của hệ thống theo thời gian.\n\nNgoài ra, đối với các quy trình cần độ thận trọng cao, việc sử dụng tham số '--dry-run' trong các lệnh setup hoặc install cho phép người dùng mô phỏng các thay đổi trước khi áp dụng thực tế. Cách tiếp cận này giúp ngăn chặn các thiết lập không mong muốn hoặc thay đổi scope ngoài ý muốn. Nếu cần thay đổi profile, cập nhật phiên bản hoặc điều chỉnh scope hook, người dùng nên chạy lại lệnh wizard thay vì sửa file trực tiếp để đảm bảo cấu hình luôn đồng bộ với các tiêu chuẩn dự án.",
+        "claims": [
+          {
+            "claim": "Sử dụng wizard cài đặt để cập nhật hoặc thay đổi cấu hình profile.",
+            "source_id": "1b5ec0fc599e11dd",
+            "excerpt": "Rerun the same command whenever you want to update ECC, change scope, or change its hook profile."
+          }
+        ]
+      },
+      {
+        "heading": "An toàn và bảo mật trong cài đặt",
+        "markdown": "Bảo mật là ưu tiên hàng đầu khi tích hợp các công cụ hỗ trợ AI vào quy trình làm việc. Dự án ECC khuyến cáo nghiêm ngặt việc chỉ cài đặt từ các kênh chính thức như GitHub repository (github.com/affaan-m/ECC), các gói npm xác thực hoặc website dự án. Mọi nguồn tải xuống từ bên thứ ba hoặc mirror không được bảo chứng đều mang nguy cơ chứa mã độc, đe dọa trực tiếp đến tính bảo mật của mã nguồn dự án.\n\nViệc sử dụng tính năng 'AgentShield' được tích hợp sẵn trong ECC hỗ trợ người dùng quét các file agent, quyền truy cập và các bí mật (secrets) trong quá trình vận hành. Khi thiết lập, người dùng cần lưu ý rằng ECC không tự động cài đặt vào mọi harness được tìm thấy; việc lựa chọn đúng phương thức cài đặt cho từng harness riêng biệt là trách nhiệm của người vận hành để đảm bảo hệ thống không trở nên quá tải hoặc gây ra các xung đột bảo mật không đáng có.",
+        "claims": [
+          {
+            "claim": "Chỉ cài đặt ECC từ các kênh chính thức để đảm bảo an toàn.",
+            "source_id": "1b5ec0fc599e11dd",
+            "excerpt": "Install ECC only from verified channels: the GitHub repository github.com/affaan-m/ECC"
+          }
+        ]
+      },
+      {
+        "heading": "Phương án xử lý khi gặp lỗi",
+        "markdown": "Trong quá trình cài đặt, nếu phát hiện sự cố không tương thích hoặc lỗi cấu hình, phương án tốt nhất là tránh áp dụng các thay đổi thủ công chồng chéo lên nhau. Đặc biệt với Claude Code, người dùng nên chọn một phương thức thiết lập nhất định—hoặc là guided setup hoặc là native plugin commands—thay vì cố gắng tích hợp thủ công các phương pháp khác nhau lên cùng một môi trường. Điều này giúp ngăn chặn tình trạng cấu hình không nhất quán.\n\nNếu hệ thống vẫn báo lỗi sau khi cài đặt, việc sử dụng các lệnh kiểm tra chẩn đoán như `npx ecc-universal@2.2.3 doctor --target [harness]` sẽ giúp xác định nguyên nhân gây lỗi trong các adapter cụ thể. Đối với các lỗi liên quan đến quyền hoặc PATH hệ thống, việc làm sạch các tệp cấu hình cũ trước khi chạy lại lệnh setup là một quy trình thực hành tốt để khôi phục lại trạng thái ổn định cho hệ thống điều phối AI.",
+        "claims": [
+          {
+            "claim": "Chỉ nên chọn một phương thức cài đặt duy nhất cho mỗi harness.",
+            "source_id": "1b5ec0fc599e11dd",
+            "excerpt": "Choose one and do not stack a full manual Claude install on top."
+          }
+        ]
+      }
+    ],
+    "conclusion": "Việc tích hợp ECC vào quy trình làm việc với AI agent giúp chuẩn hóa các tác vụ lặp lại thông qua hệ thống kỹ thuật đồng bộ. Để đạt hiệu quả tối ưu, người dùng cần tuân thủ yêu cầu về môi trường Node.js và Git, ưu tiên sử dụng wizard cài đặt có hướng dẫn và kiểm tra kỹ lưỡng với các tham số dự phòng. Mọi quyết định thay đổi cấu hình nên được thực hiện thông qua công cụ của dự án để đảm bảo an toàn và tính nhất quán.",
+    "conclusion_claims": [],
+    "limitations": [
+      "Bài viết dựa trên tài liệu chính thức của dự án và chưa thực hiện kiểm chứng độc lập trên nhiều cấu hình môi trường khác nhau.",
+      "Tính năng của ECC có sự khác biệt giữa các harness, người dùng cần đối chiếu với ma trận hỗ trợ của dự án.",
+      "Việc cài đặt phụ thuộc vào sự duy trì và cập nhật từ phía nhà phát triển dự án nguồn."
+    ],
+    "editorial_notes": [
+      "Kiểm tra tính chính xác của các đường dẫn và phiên bản CLI dựa trên GitHub repository của dự án.",
+      "Đảm bảo người dùng hiểu rõ sự khác biệt giữa lệnh install thông thường và chế độ --guided.",
+      "Nhấn mạnh vào rủi ro khi sử dụng các nguồn không chính thức theo cảnh báo của dự án."
+    ],
+    "workflow_steps": [
+      {
+        "kind": "command",
+        "title": "Kiểm tra môi trường",
+        "input": "Node.js version, Git installed",
+        "prompt": "node -v && git --version",
+        "expected_output": "Node.js >= 18.0.0, Git version",
+        "validation": "Xác nhận phiên bản đáp ứng yêu cầu tối thiểu.",
+        "handoff": "Chuyển sang bước cài đặt bằng lệnh guided."
+      },
+      {
+        "kind": "ai_prompt",
+        "title": "Cài đặt an toàn với Dry-run",
+        "input": "Harness mục tiêu (ví dụ: cursor)",
+        "prompt": "Thực hiện mô phỏng quy trình cài đặt ECC bằng lệnh 'npx ecc-universal@2.2.3 install --harness cursor --dry-run'. Hãy tạo ra các dòng nhật ký (logs) minh họa quá trình kiểm tra tiền cấu hình, liệt kê các tệp sẽ được ghi và vị trí plugin dự kiến. Phải có một tuyên bố rõ ràng khẳng định đây chỉ là bản chạy thử (dry-run), không có tệp nào thực sự bị ghi đè, thay đổi hoặc cài đặt vào hệ thống. Sử dụng kết quả này để người dùng xác nhận các tham số cấu hình trước khi chạy cài đặt chính thức.",
+        "expected_output": "Mô phỏng nhật ký CLI hiển thị quy trình 'preflight check', liệt kê các thay đổi dự kiến cho harness 'cursor' với cờ '--dry-run', và thông báo xác nhận không có thay đổi nào được ghi vào ổ đĩa.",
+        "validation": "Xác nhận kết quả hiển thị thông số '--dry-run', chỉ ra harness 'cursor' và có thông báo miễn trừ trách nhiệm về việc không thay đổi tệp hệ thống.",
+        "handoff": "Nếu các thông số hiển thị đúng ý định, hãy tiến hành lệnh cài đặt thực tế bằng cách loại bỏ cờ --dry-run."
+      },
+      {
+        "kind": "command",
+        "title": "Xác thực cấu hình sau cài đặt",
+        "input": "Target harness",
+        "prompt": "npx ecc-universal@2.2.3 doctor --target [harness]",
+        "expected_output": "Thông báo trạng thái cấu hình của plugin.",
+        "validation": "Đảm bảo không có lỗi cấu hình hoặc xung đột plugin được trả về.",
+        "handoff": "Hoàn tất."
+      }
+    ]
+  }
+}

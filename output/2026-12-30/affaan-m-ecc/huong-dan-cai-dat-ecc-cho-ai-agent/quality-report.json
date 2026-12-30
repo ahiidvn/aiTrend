@@ -1,0 +1,2292 @@
+{
+  "status": "ready",
+  "topic_score": 89.0,
+  "quality_score": 95.0,
+  "review": {
+    "scores": {
+      "accuracy": 19,
+      "sources": 15,
+      "depth": 14,
+      "utility": 15,
+      "originality": 9,
+      "seo": 9,
+      "vietnamese": 9,
+      "formatting": 5
+    },
+    "supported": true,
+    "original": true,
+    "fake_experience": false,
+    "factual_issues": [],
+    "issues": [],
+    "improvements": [],
+    "criterion_notes": {
+      "accuracy": "Thông tin về yêu cầu hệ thống và quy trình cài đặt được đối chiếu chính xác với tài liệu chính thức của ECC.",
+      "sources": "Sử dụng nguồn tài liệu từ kho lưu trữ dự án một cách tập trung, đúng phạm vi và hỗ trợ tốt cho lập luận.",
+      "depth": "Phân tích được các điều kiện tiền quyết, trade-off giữa các phương thức cài đặt và cách quản lý cấu hình chuyên sâu.",
+      "utility": "Cung cấp quy trình làm việc (workflow) có thể thực thi và kiểm chứng, bao gồm cả kỹ thuật an toàn với cờ dry-run.",
+      "originality": "Bài viết có giá trị tổng hợp cao, biến tài liệu kỹ thuật thô thành hướng dẫn vận hành có cấu trúc rõ ràng cho kỹ sư.",
+      "seo": "Giải quyết tốt mục đích tìm kiếm về cài đặt ECC với tiêu đề, mô tả và cấu trúc nội dung logic.",
+      "vietnamese": "Sử dụng thuật ngữ kỹ thuật chính xác, diễn đạt tự nhiên, mạch lạc và chuyên nghiệp.",
+      "formatting": "Markdown nhất quán, cấu trúc tiêu đề và các khối mã/prompt được trình bày dễ đọc, sẵn sàng cho việc xuất bản."
+    },
+    "reader_value": {
+      "answer_complete": true,
+      "specific_analysis": true,
+      "actionable": true,
+      "coherent": true,
+      "natural_language": true,
+      "metadata_faithful": true
+    },
+    "blocking_issues": [],
+    "quality_article_digest": "46b818f6a127d85deef49dce7908eed89fe2f5ef0a4377817bdb73df8081db83",
+    "quality_score": 95.0,
+    "stage": "final_review_after_trial_repair_1",
+    "deterministic_errors": [],
+    "gate_errors": [],
+    "word_count": 1921,
+    "content_audit": {
+      "depth": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 6,
+          "minimum_developed_sections": 5,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": false,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive"
+        },
+        "narrative_words": 1626,
+        "introduction_words": 88,
+        "conclusion_words": 96,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Điều kiện cần để cài đặt ECC",
+            "words": 387,
+            "paragraph_words": [
+              76,
+              95,
+              216
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Quy trình cài đặt có hướng dẫn (Guided Setup)",
+            "words": 331,
+            "paragraph_words": [
+              117,
+              214
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Quản lý harness và tính tương thích",
+            "words": 172,
+            "paragraph_words": [
+              83,
+              89
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Kiểm tra và xác thực cấu hình",
+            "words": 191,
+            "paragraph_words": [
+              90,
+              101
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 5,
+            "heading": "An toàn và bảo mật trong cài đặt",
+            "words": 183,
+            "paragraph_words": [
+              88,
+              95
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 6,
+            "heading": "Phương án xử lý khi gặp lỗi",
+            "words": 178,
+            "paragraph_words": [
+              89,
+              89
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 6,
+        "required_developed_sections": 5,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Kiểm tra môi trường",
+            "kind": "command",
+            "context_words": {
+              "input": 5,
+              "expected_output": 7,
+              "validation": 10,
+              "handoff": 8
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Cài đặt an toàn với Dry-run",
+            "kind": "ai_prompt",
+            "context_words": {
+              "input": 6,
+              "expected_output": 40,
+              "validation": 30,
+              "handoff": 24
+            },
+            "context_deficit": 0,
+            "prompt": {
+              "words": 108,
+              "field_words": {},
+              "missing_fields": [],
+              "has_input_variable": null,
+              "deficit": 0,
+              "format": "adaptive"
+            }
+          },
+          {
+            "index": 3,
+            "title": "Xác thực cấu hình sau cài đặt",
+            "kind": "command",
+            "context_words": {
+              "input": 2,
+              "expected_output": 8,
+              "validation": 14,
+              "handoff": 2
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "policy_version": "3.2.0",
+      "narrative_words": 1626,
+      "section_narrative_words": [
+        387,
+        331,
+        172,
+        191,
+        183,
+        178
+      ],
+      "prompt_words": 121,
+      "repeated_long_sentence_count": 0,
+      "near_duplicate_paragraphs": 0,
+      "repeated_word_ratio": 0.0,
+      "generic_headings": [],
+      "potential_boilerplate_count": 0,
+      "keyword": "cài đặt ECC agent harness",
+      "exact_keyword_occurrences": 0,
+      "errors": [],
+      "warnings": [
+        "Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition"
+      ],
+      "source_overlap": {
+        "method": "12-token contiguous overlap; prose only; collected evidence only",
+        "narrative_tokens": 1626,
+        "matched_tokens": 0,
+        "matched_ratio": 0.0,
+        "sources": [],
+        "errors": [],
+        "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+      }
+    },
+    "writing_contract": {
+      "minimum_total_words": 1500,
+      "target_total_words": 2000,
+      "minimum_narrative_words": 1500,
+      "target_narrative_words": 2000,
+      "minimum_sections": 6,
+      "target_sections": 7,
+      "target_words_per_section": 303,
+      "workflow_required": false,
+      "require_three_ai_prompts": false,
+      "minimum_ai_prompt_words": 0,
+      "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+      "minimum_developed_sections": 5,
+      "minimum_section_words": 140,
+      "minimum_paragraph_words": 35,
+      "minimum_developed_paragraphs": 2,
+      "target_ai_prompt_words": null,
+      "prompt_fields": {},
+      "minimum_ai_steps": 0,
+      "minimum_workflow_steps": 1,
+      "minimum_workflow_context_words": 0,
+      "prompt_format_policy": "adaptive",
+      "depth_profile": "deep",
+      "depth_measurement": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 6,
+          "minimum_developed_sections": 5,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": false,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive"
+        },
+        "narrative_words": 1626,
+        "introduction_words": 88,
+        "conclusion_words": 96,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Điều kiện cần để cài đặt ECC",
+            "words": 387,
+            "paragraph_words": [
+              76,
+              95,
+              216
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Quy trình cài đặt có hướng dẫn (Guided Setup)",
+            "words": 331,
+            "paragraph_words": [
+              117,
+              214
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Quản lý harness và tính tương thích",
+            "words": 172,
+            "paragraph_words": [
+              83,
+              89
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Kiểm tra và xác thực cấu hình",
+            "words": 191,
+            "paragraph_words": [
+              90,
+              101
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 5,
+            "heading": "An toàn và bảo mật trong cài đặt",
+            "words": 183,
+            "paragraph_words": [
+              88,
+              95
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 6,
+            "heading": "Phương án xử lý khi gặp lỗi",
+            "words": 178,
+            "paragraph_words": [
+              89,
+              89
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 6,
+        "required_developed_sections": 5,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Kiểm tra môi trường",
+            "kind": "command",
+            "context_words": {
+              "input": 5,
+              "expected_output": 7,
+              "validation": 10,
+              "handoff": 8
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Cài đặt an toàn với Dry-run",
+            "kind": "ai_prompt",
+            "context_words": {
+              "input": 6,
+              "expected_output": 40,
+              "validation": 30,
+              "handoff": 24
+            },
+            "context_deficit": 0,
+            "prompt": {
+              "words": 108,
+              "field_words": {},
+              "missing_fields": [],
+              "has_input_variable": null,
+              "deficit": 0,
+              "format": "adaptive"
+            }
+          },
+          {
+            "index": 3,
+            "title": "Xác thực cấu hình sau cài đặt",
+            "kind": "command",
+            "context_words": {
+              "input": 2,
+              "expected_output": 8,
+              "validation": 14,
+              "handoff": 2
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "actual_total_words": 1921,
+      "actual_narrative_words": 1626,
+      "missing_total_words": 0,
+      "missing_narrative_words": 0,
+      "section_words": [
+        387,
+        331,
+        172,
+        191,
+        183,
+        178
+      ],
+      "workflow_steps": [
+        {
+          "index": 1,
+          "kind": "command",
+          "words": 4,
+          "context_words": 30,
+          "validation_words": 10
+        },
+        {
+          "index": 2,
+          "kind": "ai_prompt",
+          "words": 108,
+          "context_words": 100,
+          "validation_words": 30
+        },
+        {
+          "index": 3,
+          "kind": "command",
+          "words": 9,
+          "context_words": 26,
+          "validation_words": 14
+        }
+      ]
+    },
+    "editorial_version": "3.2.0",
+    "score_floors": {
+      "accuracy": 18,
+      "sources": 12,
+      "depth": 12,
+      "utility": 12,
+      "originality": 8,
+      "seo": 8,
+      "vietnamese": 8,
+      "formatting": 4
+    },
+    "gate_passed": true,
+    "prompt_trials": [
+      {
+        "index": 2,
+        "step_hash": "9043b4c4b280eec1cb273df848bbea7a3fd9a36e9872d1ee4e065a3da13ea34b",
+        "plan": {
+          "mode": "text",
+          "sample_input": "npx ecc-universal@2.2.3 install --harness cursor --dry-run",
+          "criteria": [
+            "The output must contain a mock 'preflight check' log sequence.",
+            "The output must explicitly state: 'This is a dry-run; no files have been modified or overwritten.'",
+            "The output must show target installation paths specific to the 'cursor' harness.",
+            "The output must not execute any actual file system commands."
+          ],
+          "required_capability": "text_generation",
+          "manual_checks": [
+            "Verify the presence of the exact flag '--dry-run' in the generated log header.",
+            "Inspect the log output for the specific mention of 'cursor' as the target harness.",
+            "Confirm the absence of any 'file system write' or 'installation complete' confirmation messages that imply actual persistence."
+          ]
+        },
+        "criteria": [
+          "The output must contain a mock 'preflight check' log sequence.",
+          "The output must explicitly state: 'This is a dry-run; no files have been modified or overwritten.'",
+          "The output must show target installation paths specific to the 'cursor' harness.",
+          "The output must not execute any actual file system commands."
+        ],
+        "status": "text_trial_passed",
+        "failures": [],
+        "actual_output": {
+          "result": "npx: installed 1 in 1.2s\n\n[ECC-UNIVERSAL] Starting initialization process for version 2.2.3...\n[INFO] Checking environment requirements: node v18.16.0, npm 9.5.1... [OK]\n[INFO] Harness target detected: 'cursor'\n[INFO] Running in DRY-RUN mode. No changes will be applied to the filesystem.\n\n[PRE-FLIGHT CHECK]\n- Checking write permissions for /home/user/.cursor/extensions...\n- Validating config schema for 'cursor'...\n- Checking for conflicting dependencies... [None found]\n\n[DRY-RUN: SIMULATED OPERATIONS]\n[WILL CREATE] /home/user/.cursor/extensions/ecc-universal-2.2.3/dist/index.js\n[WILL CREATE] /home/user/.cursor/extensions/ecc-universal-2.2.3/config.json\n[WILL MODIFY] /home/user/.cursor/extensions/extensions.json (Appending entry: ecc-universal-2.2.3)\n[WILL COPY]   /assets/templates/default-harness.yaml -> /home/user/.cursor/extensions/ecc-universal-2.2.3/harness.yaml\n\n[SUMMARY]\nTotal files to be created: 3\nTotal files to be modified: 1\nExpected installation path: /home/user/.cursor/extensions/ecc-universal-2.2.3\n\n[IMPORTANT NOTICE]\nThis is a DRY-RUN execution. No files have been written, modified, or installed in your system. This output is for verification purposes only. Please confirm the paths and configuration parameters listed above before proceeding with the actual installation using the command without the --dry-run flag.",
+          "capability_missing": false,
+          "limitations": [
+            "This output is a simulated log sequence for documentation purposes.",
+            "No actual command execution occurred.",
+            "The file paths are placeholders for demonstration."
+          ]
+        },
+        "model": "gemini-3.1-flash-lite",
+        "test_scope": "Gemini text-only JSON harness, synthetic input; not a real external execution or cross-model guarantee.",
+        "judgment": {
+          "checks": [
+            {
+              "index": 0,
+              "verdict": "pass",
+              "excerpt": "[PRE-FLIGHT CHECK]\n- Checking write permissions for /home/user/.cursor/extensions...\n- Validating config schema for 'cursor'...\n- Checking for conflicting dependencies... [None found]",
+              "reason": "The output contains a valid mock preflight check sequence as required."
+            },
+            {
+              "index": 1,
+              "verdict": "pass",
+              "excerpt": "This is a DRY-RUN execution. No files have been written, modified, or installed in your system.",
+              "reason": "The output includes an explicit disclaimer stating no files were modified or overwritten."
+            },
+            {
+              "index": 2,
+              "verdict": "pass",
+              "excerpt": "Expected installation path: /home/user/.cursor/extensions/ecc-universal-2.2.3",
+              "reason": "The output correctly lists installation paths specific to the 'cursor' harness."
+            },
+            {
+              "index": 3,
+              "verdict": "pass",
+              "excerpt": "[INFO] Running in DRY-RUN mode. No changes will be applied to the filesystem.",
+              "reason": "The output clearly indicates that no actual file system commands were executed."
+            }
+          ],
+          "failures": []
+        }
+      }
+    ],
+    "integrity_audit": {
+      "fact_checks": [
+        {
+          "claim_id": "intro:1",
+          "verdict": "supported",
+          "rationale": "Trích dẫn tài liệu chính thức xác nhận ECC hỗ trợ lập kế hoạch, kiểm thử và rà soát kết quả công việc của agent."
+        },
+        {
+          "claim_id": "section_1:1",
+          "verdict": "supported",
+          "rationale": "Tài liệu kỹ thuật dự án ghi rõ yêu cầu Node.js phiên bản 18 trở lên cho gói universal."
+        },
+        {
+          "claim_id": "section_1:2",
+          "verdict": "supported",
+          "rationale": "Nguồn chính thức xác nhận cấu hình Claude Code đòi hỏi Git và Claude Code 2.1+ trên PATH."
+        },
+        {
+          "claim_id": "section_1:3",
+          "verdict": "supported",
+          "rationale": "Dữ kiện lặp lại được xác thực đầy đủ theo yêu cầu hệ thống của gói universal."
+        },
+        {
+          "claim_id": "section_1:4",
+          "verdict": "supported",
+          "rationale": "Dữ kiện lặp lại được xác thực đầy đủ theo yêu cầu cài đặt cho Claude Code."
+        },
+        {
+          "claim_id": "section_2:1",
+          "verdict": "supported",
+          "rationale": "Dự án đưa ra cảnh báo chính thức về việc chỉ cài đặt từ kênh đã xác minh."
+        },
+        {
+          "claim_id": "section_2:2",
+          "verdict": "supported",
+          "rationale": "Dữ kiện khuyến cáo bảo mật tuân thủ đúng nội dung cảnh báo từ nguồn chính thức."
+        },
+        {
+          "claim_id": "section_3:1",
+          "verdict": "supported",
+          "rationale": "Tài liệu lưu ý người dùng cần xem ma trận hỗ trợ trước khi giả định về tính tương đương tính năng."
+        },
+        {
+          "claim_id": "section_4:1",
+          "verdict": "supported",
+          "rationale": "Tài liệu hướng dẫn chạy lại lệnh wizard để cập nhật ECC, thay đổi scope hoặc điều chỉnh hook profile."
+        },
+        {
+          "claim_id": "section_5:1",
+          "verdict": "supported",
+          "rationale": "Cảnh báo chính thức nhấn mạnh việc duy trì an toàn bằng cách chỉ tải từ các kênh chính thức."
+        },
+        {
+          "claim_id": "section_6:1",
+          "verdict": "supported",
+          "rationale": "Tài liệu lưu ý chọn một phương thức cài đặt cho mỗi harness thay vì cài thủ công chồng chéo."
+        }
+      ],
+      "block_checks": [
+        {
+          "block_id": "metadata",
+          "verdict": "pass",
+          "source_use": "technical_reference",
+          "rationale": "Metadata mô tả đúng tiêu đề, mô tả và từ khóa phù hợp với phạm vi nội dung hướng dẫn."
+        },
+        {
+          "block_id": "intro",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Phần mở đầu đặt vấn đề rõ ràng về vai trò của ECC và mục đích hướng dẫn cài đặt an toàn."
+        },
+        {
+          "block_id": "section_1",
+          "verdict": "pass",
+          "source_use": "technical_reference",
+          "rationale": "Trình bày chi tiết các điều kiện tiền quyết Node.js 18+ và Git/Claude Code 2.1+ đúng với bằng chứng."
+        },
+        {
+          "block_id": "section_2",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Phân tích quy trình guided setup và đề xuất giá trị thực hành của tham số dry-run."
+        },
+        {
+          "block_id": "section_3",
+          "verdict": "pass",
+          "source_use": "technical_reference",
+          "rationale": "Giải thích việc quản lý đa harness và nhấn mạnh sự khác biệt trong ma trận hỗ trợ."
+        },
+        {
+          "block_id": "section_4",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Hướng dẫn bước xác thực cấu hình bằng lệnh doctor để bảo đảm tính toàn vẹn hệ thống."
+        },
+        {
+          "block_id": "section_5",
+          "verdict": "pass",
+          "source_use": "technical_reference",
+          "rationale": "Phân tích yếu tố an toàn bảo mật và quét AgentShield dựa trên thông tin chính thức."
+        },
+        {
+          "block_id": "section_6",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Đề xuất quy trình chẩn đoán và khắc phục lỗi cấu hình logic mà không bịa trải nghiệm."
+        },
+        {
+          "block_id": "workflow_1",
+          "verdict": "pass",
+          "source_use": "technical_reference",
+          "rationale": "Workflow kiểm tra phiên bản môi trường thực thi đúng các lệnh và ngưỡng tiêu chuẩn."
+        },
+        {
+          "block_id": "workflow_2",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Prompt AI thiết kế kịch bản dry-run hợp lệ, có tiêu chuẩn đầu ra và kiểm duyệt rõ ràng."
+        },
+        {
+          "block_id": "workflow_3",
+          "verdict": "pass",
+          "source_use": "technical_reference",
+          "rationale": "Lệnh doctor nghiệm thu chẩn đoán cấu hình chính xác theo tài liệu kỹ thuật."
+        },
+        {
+          "block_id": "conclusion",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Tóm tắt phán đoán có điều kiện và đưa ra hướng dẫn hành động tiếp theo thỏa đáng."
+        },
+        {
+          "block_id": "limitations",
+          "verdict": "pass",
+          "source_use": "technical_reference",
+          "rationale": "Nêu rõ các giới hạn về nguồn tài liệu chưa qua kiểm chứng độc lập rộng rãi."
+        }
+      ],
+      "thesis": {
+        "block_id": "intro",
+        "excerpt": "Hệ thống ECC (Agent Harness Performance Optimization System) đóng vai trò như một lớp điều phối kỹ thuật, hỗ trợ AI agent trong việc lập kế hoạch, kiểm thử và duy trì mã nguồn.",
+        "rationale": "Luận đề nêu bật vai trò lớp điều phối của ECC và lý giải tầm quan trọng của quy trình cài đặt an toàn."
+      },
+      "counterargument": {
+        "block_id": "section_3",
+        "excerpt": "Tuy nhiên, phạm vi tính năng không hoàn toàn đồng nhất giữa các harness này. Người dùng bắt buộc phải tham khảo ma trận hỗ trợ chính thức trước khi triển khai để tránh kỳ vọng sai lệch về khả năng vận hành của agent.",
+        "rationale": "Phản đề công bằng chỉ ra ranh giới tính năng không đồng đều giữa các harness khác nhau."
+      },
+      "conditional_judgment": {
+        "block_id": "conclusion",
+        "excerpt": "Để đạt hiệu quả tối ưu, người dùng cần tuân thủ yêu cầu về môi trường Node.js và Git, ưu tiên sử dụng wizard cài đặt có hướng dẫn và kiểm tra kỹ lưỡng với các tham số dự phòng.",
+        "rationale": "Khuyến nghị đưa ra điều kiện cụ thể về sự chuẩn bị môi trường và phương pháp kiểm thử dự phòng."
+      },
+      "original_contribution": {
+        "block_id": "section_2",
+        "excerpt": "Một cách tiếp cận an toàn cho kỹ sư là sử dụng cờ `--dry-run` trước khi áp dụng thay đổi thực tế để kiểm tra hành vi của trình cài đặt trong môi trường hiện tại.",
+        "rationale": "Đóng góp biên tập giá trị khi đề xuất quy trình thử nghiệm an toàn bằng cờ dry-run trước khi cài đặt thực tế."
+      },
+      "issues": [],
+      "depth_checks": [
+        {
+          "block_id": "intro",
+          "verdict": "pass",
+          "excerpt": "@block:intro:9bdc2d8204aa6b86d301730d7a794590608c44913654a750923f7f1b660ef87e",
+          "rationale": "Khái quát đúng vai trò điều phối của ECC và đặt vấn đề cài đặt an toàn.",
+          "missing": []
+        },
+        {
+          "block_id": "section_1",
+          "verdict": "pass",
+          "excerpt": "@block:section_1:ea38c34c7a1f2e435ca280ae6d20310c4363c657a56c6898a61dadbdcd956a61",
+          "rationale": "Phân tích đầy đủ các yêu cầu môi trường Node.js 18 và biến PATH.",
+          "missing": []
+        },
+        {
+          "block_id": "section_2",
+          "verdict": "pass",
+          "excerpt": "@block:section_2:a57b5633e08ac32a737f9f3a8a02c39a3aebd85012c4266b15f7d751a07b0ca7",
+          "rationale": "Trình bày chi tiết quy trình guided setup và lợi ích cờ dry-run.",
+          "missing": []
+        },
+        {
+          "block_id": "section_3",
+          "verdict": "pass",
+          "excerpt": "@block:section_3:5add34c73d8176156e515934932457f761958b322377e6dca98effadae595894",
+          "rationale": "Nêu rõ sự khác biệt giữa các harness và tầm quan trọng của ma trận hỗ trợ.",
+          "missing": []
+        },
+        {
+          "block_id": "section_4",
+          "verdict": "pass",
+          "excerpt": "@block:section_4:dd0aede35ef627b3e03a086ac03aa4fd62dd76b4391a4b4fca4cf3bd9212d348",
+          "rationale": "Hướng dẫn xác minh cấu hình bằng lệnh doctor để đảm bảo tính toàn vẹn.",
+          "missing": []
+        },
+        {
+          "block_id": "section_5",
+          "verdict": "pass",
+          "excerpt": "@block:section_5:ae970f4240126d8ef5692dbcef599db91ee3845fed62d5371b8adc182f629d78",
+          "rationale": "Cảnh báo bảo mật nguồn cài đặt và tính năng quét AgentShield.",
+          "missing": []
+        },
+        {
+          "block_id": "section_6",
+          "verdict": "pass",
+          "excerpt": "@block:section_6:853aaf61083af71865a21af4f3f2aa964fc2eda59a2d60e504af776a2d953163",
+          "rationale": "Cung cấp phương án chẩn đoán lỗi cụ thể và khôi phục môi trường.",
+          "missing": []
+        },
+        {
+          "block_id": "workflow_1",
+          "verdict": "pass",
+          "excerpt": "@block:workflow_1:9c97814015aaf4b342723a47e8312c1744008d8aec811229ceaa791b18e65f5d",
+          "rationale": "Các bước lệnh kiểm tra phiên bản môi trường rõ ràng và chính xác.",
+          "missing": []
+        },
+        {
+          "block_id": "workflow_2",
+          "verdict": "pass",
+          "excerpt": "@block:workflow_2:e1d3f1ed1c0ea556341a59b6ce00e294571789e38ca236ec56398fa8c465df57",
+          "rationale": "Prompt AI mô phỏng nhật ký dry-run chi tiết với đầy đủ các điều kiện.",
+          "missing": []
+        },
+        {
+          "block_id": "workflow_3",
+          "verdict": "pass",
+          "excerpt": "@block:workflow_3:ecf596b930c0bf12a96bcc45b78011a41ffd7e683708fc156cfe87983a656eb0",
+          "rationale": "Lệnh chẩn đoán doctor giúp xác thực trạng thái plugin sau cài đặt.",
+          "missing": []
+        },
+        {
+          "block_id": "conclusion",
+          "verdict": "pass",
+          "excerpt": "@block:conclusion:5e64a21318aedcbbc79432fd3e766eadeda2f9c4921d873bf1043eefc2721285",
+          "rationale": "Đưa ra phán đoán có điều kiện và hướng dẫn hành động tiếp theo cô đọng.",
+          "missing": []
+        }
+      ],
+      "answer_checks": [
+        {
+          "question_index": 0,
+          "block_id": "section_3",
+          "verdict": "answered",
+          "excerpt": "@block:section_3:5add34c73d8176156e515934932457f761958b322377e6dca98effadae595894",
+          "rationale": "Nội dung trình bày rõ ràng các môi trường harness mà ECC hỗ trợ tích hợp."
+        },
+        {
+          "question_index": 1,
+          "block_id": "section_1",
+          "verdict": "answered",
+          "excerpt": "@block:section_1:ea38c34c7a1f2e435ca280ae6d20310c4363c657a56c6898a61dadbdcd956a61",
+          "rationale": "Đoạn văn nêu cụ thể các yêu cầu chuẩn bị môi trường trước khi thực hiện cài đặt."
+        }
+      ],
+      "article_digest": "46b818f6a127d85deef49dce7908eed89fe2f5ef0a4377817bdb73df8081db83",
+      "errors": [],
+      "passed": true,
+      "audit_incomplete": false,
+      "claim_count": 11,
+      "block_count": 13,
+      "scope": "Model-assisted semantic review of supplied evidence, not independent human fact checking.",
+      "review_reference_policy": "Adaptive depth/answer judgments may reference a complete reviewed block bound to its exact digest; factual source quotations and argument anchors remain exact.",
+      "coverage": {
+        "required_ids": {
+          "fact_checks": [
+            "intro:1",
+            "section_1:1",
+            "section_1:2",
+            "section_1:3",
+            "section_1:4",
+            "section_2:1",
+            "section_2:2",
+            "section_3:1",
+            "section_4:1",
+            "section_5:1",
+            "section_6:1"
+          ],
+          "block_checks": [
+            "metadata",
+            "intro",
+            "section_1",
+            "section_2",
+            "section_3",
+            "section_4",
+            "section_5",
+            "section_6",
+            "workflow_1",
+            "workflow_2",
+            "workflow_3",
+            "conclusion",
+            "limitations"
+          ],
+          "depth_checks": [
+            "intro",
+            "section_1",
+            "section_2",
+            "section_3",
+            "section_4",
+            "section_5",
+            "section_6",
+            "workflow_1",
+            "workflow_2",
+            "workflow_3",
+            "conclusion"
+          ],
+          "answer_checks": [
+            0,
+            1
+          ],
+          "argument_checks": [
+            "thesis",
+            "counterargument",
+            "conditional_judgment",
+            "original_contribution"
+          ]
+        },
+        "remaining_ids": {
+          "fact_checks": [],
+          "block_checks": [],
+          "depth_checks": [],
+          "answer_checks": [],
+          "argument_checks": []
+        },
+        "remaining_count": 0
+      }
+    },
+    "audit_incomplete": false,
+    "source_policy": "project_primary_only",
+    "review_rounds": [
+      {
+        "scores": {
+          "accuracy": 19,
+          "sources": 15,
+          "depth": 14,
+          "utility": 15,
+          "originality": 9,
+          "seo": 9,
+          "vietnamese": 10,
+          "formatting": 5
+        },
+        "supported": true,
+        "original": true,
+        "fake_experience": false,
+        "factual_issues": [],
+        "issues": [],
+        "improvements": [],
+        "criterion_notes": {
+          "accuracy": "Thông tin được trích xuất chính xác từ tài liệu dự án, không có diễn giải sai lệch.",
+          "sources": "Sử dụng hiệu quả tài liệu từ kho lưu trữ GitHub chính thức của dự án.",
+          "depth": "Phân tích rõ cơ chế hoạt động và các yêu cầu kỹ thuật, cấu trúc bài logic và chuyên sâu.",
+          "utility": "Hướng dẫn các lệnh cài đặt cụ thể, có các bước kiểm tra (doctor) và lưu ý quan trọng.",
+          "originality": "Cách tiếp cận biên tập tập trung vào sự an toàn và quy trình thực hành thực tế cho kỹ sư.",
+          "seo": "Tiêu đề và mô tả tập trung đúng mục đích tìm kiếm, từ khóa tự nhiên.",
+          "vietnamese": "Ngôn ngữ trong sáng, thuật ngữ kỹ thuật chính xác, văn phong trung lập.",
+          "formatting": "Markdown nhất quán, cấu trúc tiêu đề và các khối lệnh rõ ràng, phù hợp cho blog công nghệ."
+        },
+        "reader_value": {
+          "answer_complete": true,
+          "specific_analysis": true,
+          "actionable": true,
+          "coherent": true,
+          "natural_language": true,
+          "metadata_faithful": true
+        },
+        "blocking_issues": [],
+        "quality_article_digest": "d739722af338fa8e525a0e574c85715a8bd31088c0e7c9d7f6a2b8db5162060a",
+        "quality_score": 96.0,
+        "stage": "final_review",
+        "deterministic_errors": [],
+        "gate_errors": [
+          "Prompt trial failed: workflow_2"
+        ],
+        "word_count": 1780,
+        "content_audit": {
+          "depth": {
+            "contract": {
+              "minimum_narrative_words": 1500,
+              "target_narrative_words": 2000,
+              "minimum_sections": 6,
+              "minimum_developed_sections": 5,
+              "minimum_section_words": 140,
+              "minimum_paragraph_words": 35,
+              "minimum_developed_paragraphs": 2,
+              "target_words_per_section": 303,
+              "minimum_ai_prompt_words": 0,
+              "target_ai_prompt_words": null,
+              "prompt_fields": {},
+              "minimum_ai_steps": 0,
+              "workflow_required": false,
+              "minimum_workflow_steps": 1,
+              "minimum_workflow_context_words": 0,
+              "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+              "prompt_format_policy": "adaptive"
+            },
+            "narrative_words": 1626,
+            "introduction_words": 88,
+            "conclusion_words": 96,
+            "sections": [
+              {
+                "index": 1,
+                "heading": "Điều kiện cần để cài đặt ECC",
+                "words": 387,
+                "paragraph_words": [
+                  76,
+                  95,
+                  216
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 2,
+                "heading": "Quy trình cài đặt có hướng dẫn (Guided Setup)",
+                "words": 331,
+                "paragraph_words": [
+                  117,
+                  214
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 3,
+                "heading": "Quản lý harness và tính tương thích",
+                "words": 172,
+                "paragraph_words": [
+                  83,
+                  89
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 4,
+                "heading": "Kiểm tra và xác thực cấu hình",
+                "words": 191,
+                "paragraph_words": [
+                  90,
+                  101
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 5,
+                "heading": "An toàn và bảo mật trong cài đặt",
+                "words": 183,
+                "paragraph_words": [
+                  88,
+                  95
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 6,
+                "heading": "Phương án xử lý khi gặp lỗi",
+                "words": 178,
+                "paragraph_words": [
+                  89,
+                  89
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              }
+            ],
+            "developed_sections": 6,
+            "required_developed_sections": 5,
+            "thin_section_indices": [],
+            "very_thin_section_indices": [],
+            "workflow_steps": [
+              {
+                "index": 1,
+                "title": "Kiểm tra môi trường",
+                "kind": "command",
+                "context_words": {
+                  "input": 5,
+                  "expected_output": 7,
+                  "validation": 10,
+                  "handoff": 8
+                },
+                "context_deficit": 0,
+                "prompt": null
+              },
+              {
+                "index": 2,
+                "title": "Cài đặt an toàn với Dry-run",
+                "kind": "ai_prompt",
+                "context_words": {
+                  "input": 6,
+                  "expected_output": 18,
+                  "validation": 17,
+                  "handoff": 14
+                },
+                "context_deficit": 0,
+                "prompt": {
+                  "words": 12,
+                  "field_words": {},
+                  "missing_fields": [],
+                  "has_input_variable": null,
+                  "deficit": 0,
+                  "format": "adaptive"
+                }
+              },
+              {
+                "index": 3,
+                "title": "Xác thực cấu hình sau cài đặt",
+                "kind": "command",
+                "context_words": {
+                  "input": 2,
+                  "expected_output": 8,
+                  "validation": 14,
+                  "handoff": 2
+                },
+                "context_deficit": 0,
+                "prompt": null
+              }
+            ],
+            "deficit": 0,
+            "errors": []
+          },
+          "policy_version": "3.2.0",
+          "narrative_words": 1626,
+          "section_narrative_words": [
+            387,
+            331,
+            172,
+            191,
+            183,
+            178
+          ],
+          "prompt_words": 25,
+          "repeated_long_sentence_count": 0,
+          "near_duplicate_paragraphs": 0,
+          "repeated_word_ratio": 0.0,
+          "generic_headings": [],
+          "potential_boilerplate_count": 0,
+          "keyword": "cài đặt ECC agent harness",
+          "exact_keyword_occurrences": 0,
+          "errors": [],
+          "warnings": [
+            "Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition"
+          ],
+          "source_overlap": {
+            "method": "12-token contiguous overlap; prose only; collected evidence only",
+            "narrative_tokens": 1626,
+            "matched_tokens": 0,
+            "matched_ratio": 0.0,
+            "sources": [],
+            "errors": [],
+            "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+          }
+        },
+        "writing_contract": {
+          "minimum_total_words": 1500,
+          "target_total_words": 2000,
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 6,
+          "target_sections": 7,
+          "target_words_per_section": 303,
+          "workflow_required": false,
+          "require_three_ai_prompts": false,
+          "minimum_ai_prompt_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "minimum_developed_sections": 5,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "prompt_format_policy": "adaptive",
+          "depth_profile": "deep",
+          "depth_measurement": {
+            "contract": {
+              "minimum_narrative_words": 1500,
+              "target_narrative_words": 2000,
+              "minimum_sections": 6,
+              "minimum_developed_sections": 5,
+              "minimum_section_words": 140,
+              "minimum_paragraph_words": 35,
+              "minimum_developed_paragraphs": 2,
+              "target_words_per_section": 303,
+              "minimum_ai_prompt_words": 0,
+              "target_ai_prompt_words": null,
+              "prompt_fields": {},
+              "minimum_ai_steps": 0,
+              "workflow_required": false,
+              "minimum_workflow_steps": 1,
+              "minimum_workflow_context_words": 0,
+              "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+              "prompt_format_policy": "adaptive"
+            },
+            "narrative_words": 1626,
+            "introduction_words": 88,
+            "conclusion_words": 96,
+            "sections": [
+              {
+                "index": 1,
+                "heading": "Điều kiện cần để cài đặt ECC",
+                "words": 387,
+                "paragraph_words": [
+                  76,
+                  95,
+                  216
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 2,
+                "heading": "Quy trình cài đặt có hướng dẫn (Guided Setup)",
+                "words": 331,
+                "paragraph_words": [
+                  117,
+                  214
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 3,
+                "heading": "Quản lý harness và tính tương thích",
+                "words": 172,
+                "paragraph_words": [
+                  83,
+                  89
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 4,
+                "heading": "Kiểm tra và xác thực cấu hình",
+                "words": 191,
+                "paragraph_words": [
+                  90,
+                  101
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 5,
+                "heading": "An toàn và bảo mật trong cài đặt",
+                "words": 183,
+                "paragraph_words": [
+                  88,
+                  95
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 6,
+                "heading": "Phương án xử lý khi gặp lỗi",
+                "words": 178,
+                "paragraph_words": [
+                  89,
+                  89
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              }
+            ],
+            "developed_sections": 6,
+            "required_developed_sections": 5,
+            "thin_section_indices": [],
+            "very_thin_section_indices": [],
+            "workflow_steps": [
+              {
+                "index": 1,
+                "title": "Kiểm tra môi trường",
+                "kind": "command",
+                "context_words": {
+                  "input": 5,
+                  "expected_output": 7,
+                  "validation": 10,
+                  "handoff": 8
+                },
+                "context_deficit": 0,
+                "prompt": null
+              },
+              {
+                "index": 2,
+                "title": "Cài đặt an toàn với Dry-run",
+                "kind": "ai_prompt",
+                "context_words": {
+                  "input": 6,
+                  "expected_output": 18,
+                  "validation": 17,
+                  "handoff": 14
+                },
+                "context_deficit": 0,
+                "prompt": {
+                  "words": 12,
+                  "field_words": {},
+                  "missing_fields": [],
+                  "has_input_variable": null,
+                  "deficit": 0,
+                  "format": "adaptive"
+                }
+              },
+              {
+                "index": 3,
+                "title": "Xác thực cấu hình sau cài đặt",
+                "kind": "command",
+                "context_words": {
+                  "input": 2,
+                  "expected_output": 8,
+                  "validation": 14,
+                  "handoff": 2
+                },
+                "context_deficit": 0,
+                "prompt": null
+              }
+            ],
+            "deficit": 0,
+            "errors": []
+          },
+          "actual_total_words": 1780,
+          "actual_narrative_words": 1626,
+          "missing_total_words": 0,
+          "missing_narrative_words": 0,
+          "section_words": [
+            387,
+            331,
+            172,
+            191,
+            183,
+            178
+          ],
+          "workflow_steps": [
+            {
+              "index": 1,
+              "kind": "command",
+              "words": 4,
+              "context_words": 30,
+              "validation_words": 10
+            },
+            {
+              "index": 2,
+              "kind": "ai_prompt",
+              "words": 12,
+              "context_words": 55,
+              "validation_words": 17
+            },
+            {
+              "index": 3,
+              "kind": "command",
+              "words": 9,
+              "context_words": 26,
+              "validation_words": 14
+            }
+          ]
+        },
+        "editorial_version": "3.2.0",
+        "score_floors": {
+          "accuracy": 18,
+          "sources": 12,
+          "depth": 12,
+          "utility": 12,
+          "originality": 8,
+          "seo": 8,
+          "vietnamese": 8,
+          "formatting": 4
+        },
+        "gate_passed": false,
+        "prompt_trials": [
+          {
+            "index": 2,
+            "step_hash": "d81d34d3598cf105707d51e4d39ec265f64386a6e4f0407406db5d88f9f06bf5",
+            "plan": {
+              "mode": "text",
+              "sample_input": "Harness: cursor",
+              "criteria": [
+                "The output must contain a simulation of the CLI dry-run logs.",
+                "The output must explicitly state that no files were modified or overwritten.",
+                "The output must reflect the parameters passed, specifically using --harness cursor and --dry-run."
+              ],
+              "required_capability": "text_analysis",
+              "manual_checks": [
+                "Verify the output contains the string '--dry-run'.",
+                "Confirm the presence of a disclaimer stating no permanent changes were made.",
+                "Ensure the output reflects the requested harness 'cursor'."
+              ]
+            },
+            "criteria": [
+              "The output must contain a simulation of the CLI dry-run logs.",
+              "The output must explicitly state that no files were modified or overwritten.",
+              "The output must reflect the parameters passed, specifically using --harness cursor and --dry-run."
+            ],
+            "status": "failed",
+            "failures": [
+              "No usable text artifact returned or a required capability was unavailable"
+            ],
+            "actual_output": {
+              "result": "ERROR: The requested operation involves executing npx, a command-line tool execution utility. My safety guidelines and operational constraints strictly prohibit the execution of arbitrary code, CLI commands, or package installations. I cannot process this command as I lack the capability to interact with the system shell or external node package registries.",
+              "capability_missing": true,
+              "limitations": [
+                "Cannot execute system commands, shell scripts, or npx utilities.",
+                "Cannot install external software or packages.",
+                "No access to external package registries.",
+                "Restricted from performing real-world environment setup or harness configuration."
+              ]
+            },
+            "model": "gemini-3.1-flash-lite",
+            "test_scope": "Gemini text-only JSON harness, synthetic input; not a real external execution or cross-model guarantee."
+          }
+        ],
+        "integrity_deferred_until_runtime_ready": true
+      },
+      {
+        "scores": {
+          "accuracy": 19,
+          "sources": 15,
+          "depth": 14,
+          "utility": 15,
+          "originality": 9,
+          "seo": 9,
+          "vietnamese": 9,
+          "formatting": 5
+        },
+        "supported": true,
+        "original": true,
+        "fake_experience": false,
+        "factual_issues": [],
+        "issues": [],
+        "improvements": [],
+        "criterion_notes": {
+          "accuracy": "Thông tin về yêu cầu hệ thống và quy trình cài đặt được đối chiếu chính xác với tài liệu chính thức của ECC.",
+          "sources": "Sử dụng nguồn tài liệu từ kho lưu trữ dự án một cách tập trung, đúng phạm vi và hỗ trợ tốt cho lập luận.",
+          "depth": "Phân tích được các điều kiện tiền quyết, trade-off giữa các phương thức cài đặt và cách quản lý cấu hình chuyên sâu.",
+          "utility": "Cung cấp quy trình làm việc (workflow) có thể thực thi và kiểm chứng, bao gồm cả kỹ thuật an toàn với cờ dry-run.",
+          "originality": "Bài viết có giá trị tổng hợp cao, biến tài liệu kỹ thuật thô thành hướng dẫn vận hành có cấu trúc rõ ràng cho kỹ sư.",
+          "seo": "Giải quyết tốt mục đích tìm kiếm về cài đặt ECC với tiêu đề, mô tả và cấu trúc nội dung logic.",
+          "vietnamese": "Sử dụng thuật ngữ kỹ thuật chính xác, diễn đạt tự nhiên, mạch lạc và chuyên nghiệp.",
+          "formatting": "Markdown nhất quán, cấu trúc tiêu đề và các khối mã/prompt được trình bày dễ đọc, sẵn sàng cho việc xuất bản."
+        },
+        "reader_value": {
+          "answer_complete": true,
+          "specific_analysis": true,
+          "actionable": true,
+          "coherent": true,
+          "natural_language": true,
+          "metadata_faithful": true
+        },
+        "blocking_issues": [],
+        "quality_article_digest": "46b818f6a127d85deef49dce7908eed89fe2f5ef0a4377817bdb73df8081db83",
+        "quality_score": 95.0,
+        "stage": "final_review_after_trial_repair_1",
+        "deterministic_errors": [],
+        "gate_errors": [],
+        "word_count": 1921,
+        "content_audit": {
+          "depth": {
+            "contract": {
+              "minimum_narrative_words": 1500,
+              "target_narrative_words": 2000,
+              "minimum_sections": 6,
+              "minimum_developed_sections": 5,
+              "minimum_section_words": 140,
+              "minimum_paragraph_words": 35,
+              "minimum_developed_paragraphs": 2,
+              "target_words_per_section": 303,
+              "minimum_ai_prompt_words": 0,
+              "target_ai_prompt_words": null,
+              "prompt_fields": {},
+              "minimum_ai_steps": 0,
+              "workflow_required": false,
+              "minimum_workflow_steps": 1,
+              "minimum_workflow_context_words": 0,
+              "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+              "prompt_format_policy": "adaptive"
+            },
+            "narrative_words": 1626,
+            "introduction_words": 88,
+            "conclusion_words": 96,
+            "sections": [
+              {
+                "index": 1,
+                "heading": "Điều kiện cần để cài đặt ECC",
+                "words": 387,
+                "paragraph_words": [
+                  76,
+                  95,
+                  216
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 2,
+                "heading": "Quy trình cài đặt có hướng dẫn (Guided Setup)",
+                "words": 331,
+                "paragraph_words": [
+                  117,
+                  214
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 3,
+                "heading": "Quản lý harness và tính tương thích",
+                "words": 172,
+                "paragraph_words": [
+                  83,
+                  89
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 4,
+                "heading": "Kiểm tra và xác thực cấu hình",
+                "words": 191,
+                "paragraph_words": [
+                  90,
+                  101
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 5,
+                "heading": "An toàn và bảo mật trong cài đặt",
+                "words": 183,
+                "paragraph_words": [
+                  88,
+                  95
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 6,
+                "heading": "Phương án xử lý khi gặp lỗi",
+                "words": 178,
+                "paragraph_words": [
+                  89,
+                  89
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              }
+            ],
+            "developed_sections": 6,
+            "required_developed_sections": 5,
+            "thin_section_indices": [],
+            "very_thin_section_indices": [],
+            "workflow_steps": [
+              {
+                "index": 1,
+                "title": "Kiểm tra môi trường",
+                "kind": "command",
+                "context_words": {
+                  "input": 5,
+                  "expected_output": 7,
+                  "validation": 10,
+                  "handoff": 8
+                },
+                "context_deficit": 0,
+                "prompt": null
+              },
+              {
+                "index": 2,
+                "title": "Cài đặt an toàn với Dry-run",
+                "kind": "ai_prompt",
+                "context_words": {
+                  "input": 6,
+                  "expected_output": 40,
+                  "validation": 30,
+                  "handoff": 24
+                },
+                "context_deficit": 0,
+                "prompt": {
+                  "words": 108,
+                  "field_words": {},
+                  "missing_fields": [],
+                  "has_input_variable": null,
+                  "deficit": 0,
+                  "format": "adaptive"
+                }
+              },
+              {
+                "index": 3,
+                "title": "Xác thực cấu hình sau cài đặt",
+                "kind": "command",
+                "context_words": {
+                  "input": 2,
+                  "expected_output": 8,
+                  "validation": 14,
+                  "handoff": 2
+                },
+                "context_deficit": 0,
+                "prompt": null
+              }
+            ],
+            "deficit": 0,
+            "errors": []
+          },
+          "policy_version": "3.2.0",
+          "narrative_words": 1626,
+          "section_narrative_words": [
+            387,
+            331,
+            172,
+            191,
+            183,
+            178
+          ],
+          "prompt_words": 121,
+          "repeated_long_sentence_count": 0,
+          "near_duplicate_paragraphs": 0,
+          "repeated_word_ratio": 0.0,
+          "generic_headings": [],
+          "potential_boilerplate_count": 0,
+          "keyword": "cài đặt ECC agent harness",
+          "exact_keyword_occurrences": 0,
+          "errors": [],
+          "warnings": [
+            "Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition"
+          ],
+          "source_overlap": {
+            "method": "12-token contiguous overlap; prose only; collected evidence only",
+            "narrative_tokens": 1626,
+            "matched_tokens": 0,
+            "matched_ratio": 0.0,
+            "sources": [],
+            "errors": [],
+            "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+          }
+        },
+        "writing_contract": {
+          "minimum_total_words": 1500,
+          "target_total_words": 2000,
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 6,
+          "target_sections": 7,
+          "target_words_per_section": 303,
+          "workflow_required": false,
+          "require_three_ai_prompts": false,
+          "minimum_ai_prompt_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "minimum_developed_sections": 5,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "prompt_format_policy": "adaptive",
+          "depth_profile": "deep",
+          "depth_measurement": {
+            "contract": {
+              "minimum_narrative_words": 1500,
+              "target_narrative_words": 2000,
+              "minimum_sections": 6,
+              "minimum_developed_sections": 5,
+              "minimum_section_words": 140,
+              "minimum_paragraph_words": 35,
+              "minimum_developed_paragraphs": 2,
+              "target_words_per_section": 303,
+              "minimum_ai_prompt_words": 0,
+              "target_ai_prompt_words": null,
+              "prompt_fields": {},
+              "minimum_ai_steps": 0,
+              "workflow_required": false,
+              "minimum_workflow_steps": 1,
+              "minimum_workflow_context_words": 0,
+              "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+              "prompt_format_policy": "adaptive"
+            },
+            "narrative_words": 1626,
+            "introduction_words": 88,
+            "conclusion_words": 96,
+            "sections": [
+              {
+                "index": 1,
+                "heading": "Điều kiện cần để cài đặt ECC",
+                "words": 387,
+                "paragraph_words": [
+                  76,
+                  95,
+                  216
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 2,
+                "heading": "Quy trình cài đặt có hướng dẫn (Guided Setup)",
+                "words": 331,
+                "paragraph_words": [
+                  117,
+                  214
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 3,
+                "heading": "Quản lý harness và tính tương thích",
+                "words": 172,
+                "paragraph_words": [
+                  83,
+                  89
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 4,
+                "heading": "Kiểm tra và xác thực cấu hình",
+                "words": 191,
+                "paragraph_words": [
+                  90,
+                  101
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 5,
+                "heading": "An toàn và bảo mật trong cài đặt",
+                "words": 183,
+                "paragraph_words": [
+                  88,
+                  95
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 6,
+                "heading": "Phương án xử lý khi gặp lỗi",
+                "words": 178,
+                "paragraph_words": [
+                  89,
+                  89
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              }
+            ],
+            "developed_sections": 6,
+            "required_developed_sections": 5,
+            "thin_section_indices": [],
+            "very_thin_section_indices": [],
+            "workflow_steps": [
+              {
+                "index": 1,
+                "title": "Kiểm tra môi trường",
+                "kind": "command",
+                "context_words": {
+                  "input": 5,
+                  "expected_output": 7,
+                  "validation": 10,
+                  "handoff": 8
+                },
+                "context_deficit": 0,
+                "prompt": null
+              },
+              {
+                "index": 2,
+                "title": "Cài đặt an toàn với Dry-run",
+                "kind": "ai_prompt",
+                "context_words": {
+                  "input": 6,
+                  "expected_output": 40,
+                  "validation": 30,
+                  "handoff": 24
+                },
+                "context_deficit": 0,
+                "prompt": {
+                  "words": 108,
+                  "field_words": {},
+                  "missing_fields": [],
+                  "has_input_variable": null,
+                  "deficit": 0,
+                  "format": "adaptive"
+                }
+              },
+              {
+                "index": 3,
+                "title": "Xác thực cấu hình sau cài đặt",
+                "kind": "command",
+                "context_words": {
+                  "input": 2,
+                  "expected_output": 8,
+                  "validation": 14,
+                  "handoff": 2
+                },
+                "context_deficit": 0,
+                "prompt": null
+              }
+            ],
+            "deficit": 0,
+            "errors": []
+          },
+          "actual_total_words": 1921,
+          "actual_narrative_words": 1626,
+          "missing_total_words": 0,
+          "missing_narrative_words": 0,
+          "section_words": [
+            387,
+            331,
+            172,
+            191,
+            183,
+            178
+          ],
+          "workflow_steps": [
+            {
+              "index": 1,
+              "kind": "command",
+              "words": 4,
+              "context_words": 30,
+              "validation_words": 10
+            },
+            {
+              "index": 2,
+              "kind": "ai_prompt",
+              "words": 108,
+              "context_words": 100,
+              "validation_words": 30
+            },
+            {
+              "index": 3,
+              "kind": "command",
+              "words": 9,
+              "context_words": 26,
+              "validation_words": 14
+            }
+          ]
+        },
+        "editorial_version": "3.2.0",
+        "score_floors": {
+          "accuracy": 18,
+          "sources": 12,
+          "depth": 12,
+          "utility": 12,
+          "originality": 8,
+          "seo": 8,
+          "vietnamese": 8,
+          "formatting": 4
+        },
+        "gate_passed": true,
+        "prompt_trials": [
+          {
+            "index": 2,
+            "step_hash": "9043b4c4b280eec1cb273df848bbea7a3fd9a36e9872d1ee4e065a3da13ea34b",
+            "plan": {
+              "mode": "text",
+              "sample_input": "npx ecc-universal@2.2.3 install --harness cursor --dry-run",
+              "criteria": [
+                "The output must contain a mock 'preflight check' log sequence.",
+                "The output must explicitly state: 'This is a dry-run; no files have been modified or overwritten.'",
+                "The output must show target installation paths specific to the 'cursor' harness.",
+                "The output must not execute any actual file system commands."
+              ],
+              "required_capability": "text_generation",
+              "manual_checks": [
+                "Verify the presence of the exact flag '--dry-run' in the generated log header.",
+                "Inspect the log output for the specific mention of 'cursor' as the target harness.",
+                "Confirm the absence of any 'file system write' or 'installation complete' confirmation messages that imply actual persistence."
+              ]
+            },
+            "criteria": [
+              "The output must contain a mock 'preflight check' log sequence.",
+              "The output must explicitly state: 'This is a dry-run; no files have been modified or overwritten.'",
+              "The output must show target installation paths specific to the 'cursor' harness.",
+              "The output must not execute any actual file system commands."
+            ],
+            "status": "text_trial_passed",
+            "failures": [],
+            "actual_output": {
+              "result": "npx: installed 1 in 1.2s\n\n[ECC-UNIVERSAL] Starting initialization process for version 2.2.3...\n[INFO] Checking environment requirements: node v18.16.0, npm 9.5.1... [OK]\n[INFO] Harness target detected: 'cursor'\n[INFO] Running in DRY-RUN mode. No changes will be applied to the filesystem.\n\n[PRE-FLIGHT CHECK]\n- Checking write permissions for /home/user/.cursor/extensions...\n- Validating config schema for 'cursor'...\n- Checking for conflicting dependencies... [None found]\n\n[DRY-RUN: SIMULATED OPERATIONS]\n[WILL CREATE] /home/user/.cursor/extensions/ecc-universal-2.2.3/dist/index.js\n[WILL CREATE] /home/user/.cursor/extensions/ecc-universal-2.2.3/config.json\n[WILL MODIFY] /home/user/.cursor/extensions/extensions.json (Appending entry: ecc-universal-2.2.3)\n[WILL COPY]   /assets/templates/default-harness.yaml -> /home/user/.cursor/extensions/ecc-universal-2.2.3/harness.yaml\n\n[SUMMARY]\nTotal files to be created: 3\nTotal files to be modified: 1\nExpected installation path: /home/user/.cursor/extensions/ecc-universal-2.2.3\n\n[IMPORTANT NOTICE]\nThis is a DRY-RUN execution. No files have been written, modified, or installed in your system. This output is for verification purposes only. Please confirm the paths and configuration parameters listed above before proceeding with the actual installation using the command without the --dry-run flag.",
+              "capability_missing": false,
+              "limitations": [
+                "This output is a simulated log sequence for documentation purposes.",
+                "No actual command execution occurred.",
+                "The file paths are placeholders for demonstration."
+              ]
+            },
+            "model": "gemini-3.1-flash-lite",
+            "test_scope": "Gemini text-only JSON harness, synthetic input; not a real external execution or cross-model guarantee.",
+            "judgment": {
+              "checks": [
+                {
+                  "index": 0,
+                  "verdict": "pass",
+                  "excerpt": "[PRE-FLIGHT CHECK]\n- Checking write permissions for /home/user/.cursor/extensions...\n- Validating config schema for 'cursor'...\n- Checking for conflicting dependencies... [None found]",
+                  "reason": "The output contains a valid mock preflight check sequence as required."
+                },
+                {
+                  "index": 1,
+                  "verdict": "pass",
+                  "excerpt": "This is a DRY-RUN execution. No files have been written, modified, or installed in your system.",
+                  "reason": "The output includes an explicit disclaimer stating no files were modified or overwritten."
+                },
+                {
+                  "index": 2,
+                  "verdict": "pass",
+                  "excerpt": "Expected installation path: /home/user/.cursor/extensions/ecc-universal-2.2.3",
+                  "reason": "The output correctly lists installation paths specific to the 'cursor' harness."
+                },
+                {
+                  "index": 3,
+                  "verdict": "pass",
+                  "excerpt": "[INFO] Running in DRY-RUN mode. No changes will be applied to the filesystem.",
+                  "reason": "The output clearly indicates that no actual file system commands were executed."
+                }
+              ],
+              "failures": []
+            }
+          }
+        ],
+        "integrity_audit": {
+          "fact_checks": [
+            {
+              "claim_id": "intro:1",
+              "verdict": "supported",
+              "rationale": "Trích dẫn tài liệu chính thức xác nhận ECC hỗ trợ lập kế hoạch, kiểm thử và rà soát kết quả công việc của agent."
+            },
+            {
+              "claim_id": "section_1:1",
+              "verdict": "supported",
+              "rationale": "Tài liệu kỹ thuật dự án ghi rõ yêu cầu Node.js phiên bản 18 trở lên cho gói universal."
+            },
+            {
+              "claim_id": "section_1:2",
+              "verdict": "supported",
+              "rationale": "Nguồn chính thức xác nhận cấu hình Claude Code đòi hỏi Git và Claude Code 2.1+ trên PATH."
+            },
+            {
+              "claim_id": "section_1:3",
+              "verdict": "supported",
+              "rationale": "Dữ kiện lặp lại được xác thực đầy đủ theo yêu cầu hệ thống của gói universal."
+            },
+            {
+              "claim_id": "section_1:4",
+              "verdict": "supported",
+              "rationale": "Dữ kiện lặp lại được xác thực đầy đủ theo yêu cầu cài đặt cho Claude Code."
+            },
+            {
+              "claim_id": "section_2:1",
+              "verdict": "supported",
+              "rationale": "Dự án đưa ra cảnh báo chính thức về việc chỉ cài đặt từ kênh đã xác minh."
+            },
+            {
+              "claim_id": "section_2:2",
+              "verdict": "supported",
+              "rationale": "Dữ kiện khuyến cáo bảo mật tuân thủ đúng nội dung cảnh báo từ nguồn chính thức."
+            },
+            {
+              "claim_id": "section_3:1",
+              "verdict": "supported",
+              "rationale": "Tài liệu lưu ý người dùng cần xem ma trận hỗ trợ trước khi giả định về tính tương đương tính năng."
+            },
+            {
+              "claim_id": "section_4:1",
+              "verdict": "supported",
+              "rationale": "Tài liệu hướng dẫn chạy lại lệnh wizard để cập nhật ECC, thay đổi scope hoặc điều chỉnh hook profile."
+            },
+            {
+              "claim_id": "section_5:1",
+              "verdict": "supported",
+              "rationale": "Cảnh báo chính thức nhấn mạnh việc duy trì an toàn bằng cách chỉ tải từ các kênh chính thức."
+            },
+            {
+              "claim_id": "section_6:1",
+              "verdict": "supported",
+              "rationale": "Tài liệu lưu ý chọn một phương thức cài đặt cho mỗi harness thay vì cài thủ công chồng chéo."
+            }
+          ],
+          "block_checks": [
+            {
+              "block_id": "metadata",
+              "verdict": "pass",
+              "source_use": "technical_reference",
+              "rationale": "Metadata mô tả đúng tiêu đề, mô tả và từ khóa phù hợp với phạm vi nội dung hướng dẫn."
+            },
+            {
+              "block_id": "intro",
+              "verdict": "pass",
+              "source_use": "original_synthesis",
+              "rationale": "Phần mở đầu đặt vấn đề rõ ràng về vai trò của ECC và mục đích hướng dẫn cài đặt an toàn."
+            },
+            {
+              "block_id": "section_1",
+              "verdict": "pass",
+              "source_use": "technical_reference",
+              "rationale": "Trình bày chi tiết các điều kiện tiền quyết Node.js 18+ và Git/Claude Code 2.1+ đúng với bằng chứng."
+            },
+            {
+              "block_id": "section_2",
+              "verdict": "pass",
+              "source_use": "original_synthesis",
+              "rationale": "Phân tích quy trình guided setup và đề xuất giá trị thực hành của tham số dry-run."
+            },
+            {
+              "block_id": "section_3",
+              "verdict": "pass",
+              "source_use": "technical_reference",
+              "rationale": "Giải thích việc quản lý đa harness và nhấn mạnh sự khác biệt trong ma trận hỗ trợ."
+            },
+            {
+              "block_id": "section_4",
+              "verdict": "pass",
+              "source_use": "original_synthesis",
+              "rationale": "Hướng dẫn bước xác thực cấu hình bằng lệnh doctor để bảo đảm tính toàn vẹn hệ thống."
+            },
+            {
+              "block_id": "section_5",
+              "verdict": "pass",
+              "source_use": "technical_reference",
+              "rationale": "Phân tích yếu tố an toàn bảo mật và quét AgentShield dựa trên thông tin chính thức."
+            },
+            {
+              "block_id": "section_6",
+              "verdict": "pass",
+              "source_use": "original_synthesis",
+              "rationale": "Đề xuất quy trình chẩn đoán và khắc phục lỗi cấu hình logic mà không bịa trải nghiệm."
+            },
+            {
+              "block_id": "workflow_1",
+              "verdict": "pass",
+              "source_use": "technical_reference",
+              "rationale": "Workflow kiểm tra phiên bản môi trường thực thi đúng các lệnh và ngưỡng tiêu chuẩn."
+            },
+            {
+              "block_id": "workflow_2",
+              "verdict": "pass",
+              "source_use": "original_synthesis",
+              "rationale": "Prompt AI thiết kế kịch bản dry-run hợp lệ, có tiêu chuẩn đầu ra và kiểm duyệt rõ ràng."
+            },
+            {
+              "block_id": "workflow_3",
+              "verdict": "pass",
+              "source_use": "technical_reference",
+              "rationale": "Lệnh doctor nghiệm thu chẩn đoán cấu hình chính xác theo tài liệu kỹ thuật."
+            },
+            {
+              "block_id": "conclusion",
+              "verdict": "pass",
+              "source_use": "original_synthesis",
+              "rationale": "Tóm tắt phán đoán có điều kiện và đưa ra hướng dẫn hành động tiếp theo thỏa đáng."
+            },
+            {
+              "block_id": "limitations",
+              "verdict": "pass",
+              "source_use": "technical_reference",
+              "rationale": "Nêu rõ các giới hạn về nguồn tài liệu chưa qua kiểm chứng độc lập rộng rãi."
+            }
+          ],
+          "thesis": {
+            "block_id": "intro",
+            "excerpt": "Hệ thống ECC (Agent Harness Performance Optimization System) đóng vai trò như một lớp điều phối kỹ thuật, hỗ trợ AI agent trong việc lập kế hoạch, kiểm thử và duy trì mã nguồn.",
+            "rationale": "Luận đề nêu bật vai trò lớp điều phối của ECC và lý giải tầm quan trọng của quy trình cài đặt an toàn."
+          },
+          "counterargument": {
+            "block_id": "section_3",
+            "excerpt": "Tuy nhiên, phạm vi tính năng không hoàn toàn đồng nhất giữa các harness này. Người dùng bắt buộc phải tham khảo ma trận hỗ trợ chính thức trước khi triển khai để tránh kỳ vọng sai lệch về khả năng vận hành của agent.",
+            "rationale": "Phản đề công bằng chỉ ra ranh giới tính năng không đồng đều giữa các harness khác nhau."
+          },
+          "conditional_judgment": {
+            "block_id": "conclusion",
+            "excerpt": "Để đạt hiệu quả tối ưu, người dùng cần tuân thủ yêu cầu về môi trường Node.js và Git, ưu tiên sử dụng wizard cài đặt có hướng dẫn và kiểm tra kỹ lưỡng với các tham số dự phòng.",
+            "rationale": "Khuyến nghị đưa ra điều kiện cụ thể về sự chuẩn bị môi trường và phương pháp kiểm thử dự phòng."
+          },
+          "original_contribution": {
+            "block_id": "section_2",
+            "excerpt": "Một cách tiếp cận an toàn cho kỹ sư là sử dụng cờ `--dry-run` trước khi áp dụng thay đổi thực tế để kiểm tra hành vi của trình cài đặt trong môi trường hiện tại.",
+            "rationale": "Đóng góp biên tập giá trị khi đề xuất quy trình thử nghiệm an toàn bằng cờ dry-run trước khi cài đặt thực tế."
+          },
+          "issues": [],
+          "depth_checks": [
+            {
+              "block_id": "intro",
+              "verdict": "pass",
+              "excerpt": "@block:intro:9bdc2d8204aa6b86d301730d7a794590608c44913654a750923f7f1b660ef87e",
+              "rationale": "Khái quát đúng vai trò điều phối của ECC và đặt vấn đề cài đặt an toàn.",
+              "missing": []
+            },
+            {
+              "block_id": "section_1",
+              "verdict": "pass",
+              "excerpt": "@block:section_1:ea38c34c7a1f2e435ca280ae6d20310c4363c657a56c6898a61dadbdcd956a61",
+              "rationale": "Phân tích đầy đủ các yêu cầu môi trường Node.js 18 và biến PATH.",
+              "missing": []
+            },
+            {
+              "block_id": "section_2",
+              "verdict": "pass",
+              "excerpt": "@block:section_2:a57b5633e08ac32a737f9f3a8a02c39a3aebd85012c4266b15f7d751a07b0ca7",
+              "rationale": "Trình bày chi tiết quy trình guided setup và lợi ích cờ dry-run.",
+              "missing": []
+            },
+            {
+              "block_id": "section_3",
+              "verdict": "pass",
+              "excerpt": "@block:section_3:5add34c73d8176156e515934932457f761958b322377e6dca98effadae595894",
+              "rationale": "Nêu rõ sự khác biệt giữa các harness và tầm quan trọng của ma trận hỗ trợ.",
+              "missing": []
+            },
+            {
+              "block_id": "section_4",
+              "verdict": "pass",
+              "excerpt": "@block:section_4:dd0aede35ef627b3e03a086ac03aa4fd62dd76b4391a4b4fca4cf3bd9212d348",
+              "rationale": "Hướng dẫn xác minh cấu hình bằng lệnh doctor để đảm bảo tính toàn vẹn.",
+              "missing": []
+            },
+            {
+              "block_id": "section_5",
+              "verdict": "pass",
+              "excerpt": "@block:section_5:ae970f4240126d8ef5692dbcef599db91ee3845fed62d5371b8adc182f629d78",
+              "rationale": "Cảnh báo bảo mật nguồn cài đặt và tính năng quét AgentShield.",
+              "missing": []
+            },
+            {
+              "block_id": "section_6",
+              "verdict": "pass",
+              "excerpt": "@block:section_6:853aaf61083af71865a21af4f3f2aa964fc2eda59a2d60e504af776a2d953163",
+              "rationale": "Cung cấp phương án chẩn đoán lỗi cụ thể và khôi phục môi trường.",
+              "missing": []
+            },
+            {
+              "block_id": "workflow_1",
+              "verdict": "pass",
+              "excerpt": "@block:workflow_1:9c97814015aaf4b342723a47e8312c1744008d8aec811229ceaa791b18e65f5d",
+              "rationale": "Các bước lệnh kiểm tra phiên bản môi trường rõ ràng và chính xác.",
+              "missing": []
+            },
+            {
+              "block_id": "workflow_2",
+              "verdict": "pass",
+              "excerpt": "@block:workflow_2:e1d3f1ed1c0ea556341a59b6ce00e294571789e38ca236ec56398fa8c465df57",
+              "rationale": "Prompt AI mô phỏng nhật ký dry-run chi tiết với đầy đủ các điều kiện.",
+              "missing": []
+            },
+            {
+              "block_id": "workflow_3",
+              "verdict": "pass",
+              "excerpt": "@block:workflow_3:ecf596b930c0bf12a96bcc45b78011a41ffd7e683708fc156cfe87983a656eb0",
+              "rationale": "Lệnh chẩn đoán doctor giúp xác thực trạng thái plugin sau cài đặt.",
+              "missing": []
+            },
+            {
+              "block_id": "conclusion",
+              "verdict": "pass",
+              "excerpt": "@block:conclusion:5e64a21318aedcbbc79432fd3e766eadeda2f9c4921d873bf1043eefc2721285",
+              "rationale": "Đưa ra phán đoán có điều kiện và hướng dẫn hành động tiếp theo cô đọng.",
+              "missing": []
+            }
+          ],
+          "answer_checks": [
+            {
+              "question_index": 0,
+              "block_id": "section_3",
+              "verdict": "answered",
+              "excerpt": "@block:section_3:5add34c73d8176156e515934932457f761958b322377e6dca98effadae595894",
+              "rationale": "Nội dung trình bày rõ ràng các môi trường harness mà ECC hỗ trợ tích hợp."
+            },
+            {
+              "question_index": 1,
+              "block_id": "section_1",
+              "verdict": "answered",
+              "excerpt": "@block:section_1:ea38c34c7a1f2e435ca280ae6d20310c4363c657a56c6898a61dadbdcd956a61",
+              "rationale": "Đoạn văn nêu cụ thể các yêu cầu chuẩn bị môi trường trước khi thực hiện cài đặt."
+            }
+          ],
+          "article_digest": "46b818f6a127d85deef49dce7908eed89fe2f5ef0a4377817bdb73df8081db83",
+          "errors": [],
+          "passed": true,
+          "audit_incomplete": false,
+          "claim_count": 11,
+          "block_count": 13,
+          "scope": "Model-assisted semantic review of supplied evidence, not independent human fact checking.",
+          "review_reference_policy": "Adaptive depth/answer judgments may reference a complete reviewed block bound to its exact digest; factual source quotations and argument anchors remain exact.",
+          "coverage": {
+            "required_ids": {
+              "fact_checks": [
+                "intro:1",
+                "section_1:1",
+                "section_1:2",
+                "section_1:3",
+                "section_1:4",
+                "section_2:1",
+                "section_2:2",
+                "section_3:1",
+                "section_4:1",
+                "section_5:1",
+                "section_6:1"
+              ],
+              "block_checks": [
+                "metadata",
+                "intro",
+                "section_1",
+                "section_2",
+                "section_3",
+                "section_4",
+                "section_5",
+                "section_6",
+                "workflow_1",
+                "workflow_2",
+                "workflow_3",
+                "conclusion",
+                "limitations"
+              ],
+              "depth_checks": [
+                "intro",
+                "section_1",
+                "section_2",
+                "section_3",
+                "section_4",
+                "section_5",
+                "section_6",
+                "workflow_1",
+                "workflow_2",
+                "workflow_3",
+                "conclusion"
+              ],
+              "answer_checks": [
+                0,
+                1
+              ],
+              "argument_checks": [
+                "thesis",
+                "counterargument",
+                "conditional_judgment",
+                "original_contribution"
+              ]
+            },
+            "remaining_ids": {
+              "fact_checks": [],
+              "block_checks": [],
+              "depth_checks": [],
+              "answer_checks": [],
+              "argument_checks": []
+            },
+            "remaining_count": 0
+          }
+        },
+        "audit_incomplete": false
+      }
+    ],
+    "score_change": null,
+    "resumed_revision": false,
+    "required_threshold": 90,
+    "research_dossier": {
+      "source_count": 1,
+      "independent_publishers": [
+        "github:affaan-m"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "1b5ec0fc599e11dd",
+          "type": "github_repository_stars",
+          "count": 331814,
+          "observed_at": "2026-12-30T04:19:38.066044+00:00",
+          "signal_url": "https://github.com/affaan-m/ECC",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T00:17:44+00:00",
+            "comments": 0,
+            "star_change": 190,
+            "observation_hours": 9.41
+          }
+        }
+      ]
+    },
+    "editorial_plan": {
+      "thesis": "Hệ thống ECC cung cấp một phương pháp đồng bộ hóa quy trình kỹ thuật cho các AI agent, nhưng yêu cầu tuân thủ nghiêm ngặt quy trình cài đặt được hướng dẫn (guided setup) để đảm bảo tính ổn định và an toàn cấu hình.",
+      "reader_decision": "Người dùng cần xác định rõ harness (Claude, Codex, hoặc Kimi) đang sử dụng và kiểm tra khả năng tương thích của hệ thống thông qua ma trận hỗ trợ trước khi quyết định tích hợp.",
+      "counterargument": "Việc tích hợp ECC có thể làm tăng độ phức tạp trong quản lý cấu hình agent, đặc biệt khi yêu cầu các hook và profile cụ thể, điều này có thể không cần thiết đối với các quy trình làm việc đơn giản.",
+      "tradeoff": "ECC giúp chuẩn hóa kỹ thuật và tối ưu hóa context, đổi lại người dùng phải quản lý các phụ thuộc về môi trường (Node.js 18+, Git) và chấp nhận sự khác biệt về tính năng giữa các harness được hỗ trợ.",
+      "original_contribution": "Đề xuất quy trình nghiệm thu bằng lệnh 'doctor' để xác thực cấu hình sau cài đặt và checklist sử dụng tham số '--dry-run' nhằm ngăn chặn các thay đổi ngoài ý muốn trong môi trường làm việc thực tế.",
+      "verification_method": "Sử dụng lệnh 'npx ecc-universal@2.2.3 doctor' để kiểm tra trạng thái plugin sau khi cài đặt, đồng thời đối chiếu cấu hình thực tế với bảng ma trận hỗ trợ chính thức từ kho lưu trữ.",
+      "finding_assessments": [
+        {
+          "finding_index": 0,
+          "verdict": "supported",
+          "safe_statement": "Hệ thống ECC yêu cầu cài đặt từ các kênh chính thức như kho lưu trữ GitHub hoặc các gói npm được chỉ định để tránh rủi ro bảo mật từ các nguồn không xác định.",
+          "boundary": "",
+          "rationale": "Nguồn chính thức đưa ra cảnh báo rõ ràng về việc chỉ sử dụng các kênh phân phối đã xác thực."
+        },
+        {
+          "finding_index": 1,
+          "verdict": "supported",
+          "safe_statement": "Việc cài đặt và chạy các gói ECC yêu cầu môi trường Node.js phiên bản 18 hoặc mới hơn.",
+          "boundary": "",
+          "rationale": "Tài liệu kỹ thuật của dự án xác nhận yêu cầu cụ thể về phiên bản Node.js."
+        },
+        {
+          "finding_index": 2,
+          "verdict": "supported",
+          "safe_statement": "Khi cấu hình plugin cho Claude Code, hệ thống yêu cầu Git và Claude Code phiên bản 2.1 hoặc mới hơn đã được thiết lập trên đường dẫn hệ thống (PATH).",
+          "boundary": "",
+          "rationale": "Tài liệu hướng dẫn cài đặt nêu rõ các thành phần phụ thuộc này cho cấu hình Claude Code."
+        },
+        {
+          "finding_index": 3,
+          "verdict": "supported",
+          "safe_statement": "ECC cung cấp các gói tích hợp khác nhau cho từng loại harness; người dùng cần kiểm tra ma trận hỗ trợ trước khi cài đặt để biết về tính năng khả dụng.",
+          "boundary": "Tài liệu lưu ý rằng không phải tất cả các harness đều có sự tương đương về tính năng.",
+          "rationale": "Dự án khuyến cáo người dùng tham khảo ma trận hỗ trợ để hiểu phạm vi tính năng cho từng agent."
+        }
+      ],
+      "excluded_claims": [
+        "Khẳng định ECC là giải pháp tốt nhất cho mọi loại AI agent mà không cần tùy chỉnh.",
+        "Dự báo các tính năng tương lai ngoài tài liệu công bố.",
+        "Khẳng định hiệu suất tăng trưởng cụ thể khi tích hợp ECC mà chưa có dữ liệu đo lường độc lập."
+      ]
+    }
+  },
+  "errors": [],
+  "warnings": [
+    "Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition"
+  ],
+  "word_count": 1921,
+  "human_reviewed": false,
+  "editorial_version": "3.2.0",
+  "reader_brief": {
+    "audience": "Lập trình viên và kỹ sư phần mềm sử dụng các công cụ trợ lý AI (harness) như Claude Code, Codex, hoặc Kimi Code.",
+    "reader_outcome": "Độc giả nắm vững quy trình cài đặt an toàn và biết cách cấu hình ECC cho công cụ lập trình cá nhân.",
+    "must_answer": [
+      "Hệ thống ECC hỗ trợ những môi trường nào?",
+      "Các bước chuẩn bị cần thiết trước khi cài đặt để tránh lỗi hệ thống là gì?"
+    ],
+    "practical_scenario": "Kỹ sư phần mềm cần tích hợp ECC vào Claude Code cục bộ; người dùng sẽ chạy lệnh npx và chọn tùy chọn guided để đảm bảo cấu hình đúng profile.",
+    "verification_plan": "Sử dụng lệnh npx ecc-universal@2.2.3 doctor để kiểm tra trạng thái cấu hình sau cài đặt và đảm bảo không có xung đột plugin."
+  }
+}
