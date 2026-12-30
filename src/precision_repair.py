@@ -102,11 +102,25 @@ def repair_claims(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint,
     # merely because a model failed to copy the citation verbatim.
     targets=targets[:6]; ai.stage=stage
     p=prompt(root,'claim_anchor_repair')
-    data=bounded_data(ev,{'topic':t.model_dump(),'invalid_claims':targets},p,s,ClaimSelectionPatch)
-    patch=ai.ask(p,data,ClaimSelectionPatch,max_output=2500)
-    byid={x['claim_index']:x for x in targets}; counts=Counter(x.claim_index for x in patch.selections)
+    from .ai import OutputTruncated, PayloadTooLarge
+    patches=[]
+    def request(group,sub=''):
+        ai.stage=stage+sub
+        try:
+            data=bounded_data(ev,{'topic':t.model_dump(),'invalid_claims':group},p,s,ClaimSelectionPatch)
+            patch=ai.ask(p,data,ClaimSelectionPatch,max_output=min(s.max_output_tokens,max(1500,500*len(group)+800)))
+        except (OutputTruncated,PayloadTooLarge):
+            if len(group)<=1: return
+            mid=len(group)//2
+            request(group[:mid],sub+'_a'); request(group[mid:],sub+'_b'); return
+        patches.append((group,patch))
+        checkpoint(root,ai.run_id,t,ev,ai.stage,patch,ai.report)
+    request(targets)
+    byid={x['claim_index']:x for x in targets}
     candidate=a.model_copy(deep=True); newlocs=_claim_locations(candidate); accepted=[]
-    if set(counts)<=set(byid):
+    for group,patch in patches:
+        asked={x['claim_index'] for x in group}; counts=Counter(x.claim_index for x in patch.selections)
+        if not set(counts)<=asked: continue
         for row in patch.selections:
             if counts[row.claim_index]!=1 or row.verdict!='supported' or len(words(row.rationale))<5: continue
             selected=next((x for x in byid[row.claim_index]['options'] if x['anchor_id']==row.anchor_id),None)
@@ -117,7 +131,8 @@ def repair_claims(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint,
     if not accepted or len(validate_claims(candidate,ev))>=len(validate_claims(a,ev)) or new_errors-old_errors:
         candidate=a; accepted=[]
     ai.report.setdefault('claim_anchor_repairs',[]).append({'topic_id':topic_key(t),'requested_indices':list(byid),'accepted_indices':accepted,'remaining_claim_errors':validate_claims(candidate,ev)})
-    checkpoint(root,ai.run_id,t,ev,ai.stage,patch,ai.report,validate_claims(candidate,ev))
+    ai.stage=stage
+    checkpoint(root,ai.run_id,t,ev,stage+'_result',{'accepted_indices':accepted,'requested_indices':list(byid)},ai.report,validate_claims(candidate,ev))
     if accepted and record_progress: _record_progress(root,s,t,candidate,ev,brief,ai,history,checkpoint)
     if len(accepted)!=len(targets):
         discard=getattr(ai,'discard_last_cached_response',None)

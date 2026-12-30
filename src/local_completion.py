@@ -53,10 +53,14 @@ def diagnostics(a,t,ev,history,s,brief):
     from .completion import error_family
     errors=validate_article(a,t,ev,history,s=s,raw_errors=True)[0]+audit_article(a,t,s,brief)['errors']+overlap_report(a,ev)['errors']
     counts=Counter(error_family(e) for e in errors)
+    from .overlap_locator import locate
+    locations=locate(a,ev)
+    if locations['matched_token_count']:
+        counts['Long verbatim source overlap']=locations['matched_token_count']
     from .completion import heading_duplicates
     if heading_duplicates(a): counts['Duplicate section heading occurrences']=heading_duplicates(a)
     return {'errors':sorted(set(errors)), 'counts':dict(counts),
-            'depth':measure(a,t,s)}
+            'source_overlap_locations':locations,'depth':measure(a,t,s)}
 
 
 def improves(before,after):
@@ -206,7 +210,11 @@ def complete_local(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint
                     a,_=repair_workflow_step(root,s,t,a,ev,brief,ai,history,'local',index,prompt,bounded_data,checkpoint,plan,attempt,local_feedback={'errors':remaining})
                 except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable): raise
                 except AIError: break
-    for attempt in range(1,s.max_repairs+2 if s.max_repairs else 1):
+    # More targeted passes only while actual blocker counts improve.
+    stalled=0
+    initial_locations=diagnostics(a,t,ev,history,s,brief)['source_overlap_locations']
+    max_local=max(s.max_repairs+1,min(6,len(initial_locations['blocking_blocks'])+2)) if s.max_repairs and initial_locations['locations'] else s.max_repairs+1 if s.max_repairs else 0
+    for attempt in range(1,max_local+1):
         before=diagnostics(a,t,ev,history,s,brief)
         if not before['errors']: break
         ai.stage=f'local_blocker_patch_{attempt}'
@@ -215,7 +223,7 @@ def complete_local(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint
         payload={**_compact_context(t,brief,plan),'article':a.model_dump(),
             'local_errors':before['errors'],'error_occurrences':before['counts'],
             'depth':{'contract':m['contract'],'narrative_words':m['narrative_words'],'sections':m['sections'],'errors':m['errors']},
-            'repair_attempt':attempt, 'technical_qa':technical_checks(a,ev,t.product),'format_locations':formatting_locations(a,ev,s)}
+            'repair_attempt':attempt,'overlap_locations':before['source_overlap_locations'], 'technical_qa':technical_checks(a,ev,t.product),'format_locations':formatting_locations(a,ev,s)}
         try:
             patch=ai.ask(p,bounded_data(ev,payload,p,s,LocalPatch),LocalPatch,max_output=8000)
         except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable): raise
@@ -225,11 +233,14 @@ def complete_local(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint
             continue
         candidate,accepted,reason=apply_patch(a,patch,t,ev,history,s,brief)
         after=diagnostics(candidate,t,ev,history,s,brief)
-        ai.report.setdefault('local_completion_attempts',[]).append({'topic_id':topic_key(t),'stage':ai.stage,'accepted':bool(accepted),'accepted_targets':accepted,'before_errors':before['errors'],'after_errors':after['errors'],'reason':reason or ('No measurable local improvement' if not accepted else ''),'before_deficit':m['deficit'],'after_deficit':after['depth']['deficit']})
+        ai.report.setdefault('local_completion_attempts',[]).append({'topic_id':topic_key(t),'stage':ai.stage,'accepted':bool(accepted),'accepted_targets':accepted,'before_errors':before['errors'],'after_errors':after['errors'],'reason':reason or ('No measurable local improvement' if not accepted else ''),'before_deficit':m['deficit'],'after_deficit':after['depth']['deficit'],'before_overlap_tokens':before['source_overlap_locations']['matched_token_count'],'after_overlap_tokens':after['source_overlap_locations']['matched_token_count']})
         checkpoint(root,ai.run_id,t,ev,ai.stage,patch,ai.report,after['errors'])
         if accepted:
+            stalled=0
             a=candidate; _record_progress(root,s,t,a,ev,brief,ai,history,checkpoint)
         else:
+            stalled+=1
             discard=getattr(ai,'discard_last_cached_response',None)
             if discard: discard()
+            if stalled>=2: break
     return a

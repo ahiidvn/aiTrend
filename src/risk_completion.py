@@ -9,7 +9,7 @@ from .schemas import Strict, RiskDecision
 from .storage import digest
 from .intelligence import topic_key
 from .evidence_ids import normalized
-from .evidence_release import inventory, errors, source_passages, article_blocks
+from .evidence_release import inventory, errors, source_passages, article_blocks, risk_context
 from .precision_repair import windows
 from .publication import fold
 from .ai import AIError, QuotaExhausted, RateLimited, RequestBudget, ProviderUnavailable
@@ -90,13 +90,19 @@ def repair_risks(root,s,t,a,ev,review,ai,prompt,bounded_data,checkpoint):
     # records, including foreign negatives, so they cannot disappear on retry.
     result.risk_checks=[x for x in result.risk_checks if x.risk_id in rows or x.verdict in ('contradicted','insufficient')]
     requested=repairable_ids(errors(result,a,ev),result)
+    # An ambiguous guarantee after an editorial verdict is a writing issue.
+    # Repeatedly soliciting supporting records for it would invite a false PASS.
+    ambiguous={x.risk_id for x in result.risk_checks if x.verdict=='editorial' and x.risk_id in rows and risk_context(rows[x.risk_id]['passage'])=='ambiguous_guarantee'}
+    requested-=ambiguous
+    if ambiguous:
+        ai.report.setdefault('risk_content_repairs',[]).append({'topic_id':topic_key(t),'risk_ids':sorted(ambiguous),'reason':'Ambiguous guarantee: require qualification in manuscript; do not seek an approval by retrying classification.'})
     if not requested: return result
     p=prompt(root,'risk_record_repair')
     batches=[sorted(requested)[i:i+3] for i in range(0,len(requested),3)]
     attempt_no=0
     try:
         for wave in (1,2):
-            pending=repairable_ids(errors(result,a,ev),result)
+            pending=repairable_ids(errors(result,a,ev),result)-ambiguous
             if not pending: break
             # Second wave is single-record to avoid repeated large requests.
             todo=batches if wave==1 else [[x] for x in sorted(pending)]
@@ -118,8 +124,14 @@ def repair_risks(root,s,t,a,ev,review,ai,prompt,bounded_data,checkpoint):
                     continue
                 counts=Counter(x.risk_id for x in patch.risk_checks); kept=[]
                 prior_errors=errors(result,a,ev)
+                # A conflicting or unexpected negative is a blocking
+                # judgment, not a positive record to discard on merge.
+                negatives=[x for x in patch.risk_checks if x.verdict in ('contradicted','insufficient')]
+                for item in negatives:
+                    result.risk_checks=[x for x in result.risk_checks if x.risk_id!=item.risk_id]+[item]
+                    if item.risk_id in ids: kept.append(item.risk_id)
                 for item in patch.risk_checks:
-                    if item.risk_id not in ids or counts[item.risk_id]!=1: continue
+                    if item.risk_id not in ids or counts[item.risk_id]!=1 or any(x.risk_id==item.risk_id for x in negatives): continue
                     target=next(x for x in targets if x['risk_id']==item.risk_id)
                     row=resolve(item,target['options'])
                     if row is None: continue

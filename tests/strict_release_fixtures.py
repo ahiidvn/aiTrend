@@ -21,7 +21,7 @@ def synthetic_release(data):
             if normalized(quote) in normalized(text): return x['id']
         return ''
     units=[]
-    if mode!='holistic_only':
+    if mode in ('combined','unit_batch'):
         for row in rows:
             claims=[]
             for excerpt,quote,kind in pairs:
@@ -44,6 +44,6 @@ def synthetic_release(data):
             verdict='pass' if sid else 'revise'
         gates.append(dict(gate_id=k,verdict=verdict,block_id=gate_anchor['block_id'],article_excerpt=q(gate_anchor),source_id=sid,source_excerpt=quote,reason='Scripted synthetic gate decision for workflow tests only.',correction=''))
     seo=None
-    if gates:
+    if gates or mode=='seo_only':
         seo=dict(product_name='Example AI',topic_kind='practical_guide',semantic_keywords=['ghi chú nghiên cứu'],long_tail_keywords=['cách tổ chức ghi chú nghiên cứu'],related_entities=['Example AI'],rationale='Synthetic example product metadata for workflow regression tests only.')
-    return dict(units=units,gates=gates,seo=seo)
+    return dict(units=units,gates=gates,seo=seo,features=[])

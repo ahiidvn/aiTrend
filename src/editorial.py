@@ -170,11 +170,8 @@ def validate_article(a,t,evidence,history,s=None,*,raw_errors=False):
     # Detect long copied substrings, excluding mapped excerpts from article body.
     # Exact technical commands and code can legitimately reproduce documentation.
     # Copy detection measures prose and authored AI prompts, not literal CLI syntax.
-    body_words=words(' '.join([*(_prose_without_code(x) for x in [a.introduction,*(v.markdown for v in a.sections),a.conclusion]),*(step.prompt for step in a.workflow_steps if step.kind=='ai_prompt')]))
-    grams={' '.join(body_words[i:i+20]) for i in range(max(0,len(body_words)-19))}
-    for e in evidence:
-        src_words=words(e.text)
-        if any(' '.join(src_words[i:i+20]) in grams for i in range(max(0,len(src_words)-19))): errors.append('Long verbatim source overlap'); break
+    from .overlap_locator import locate
+    errors.extend(locate(a,evidence)['errors'])
     return (errors if raw_errors else sorted(set(errors))),warnings,count
 
 def _post_slug(url):
@@ -356,7 +353,7 @@ def quality_markdown(report):
         for k,x in r['publication_qa'].items(): lines.append('- '+markdown_escape(k+': '+x['verdict']+' — '+x['block_id']+' — '+x['reason']))
     strict=r.get('strict_release') or {}
     if strict:
-        lines.extend(['','## Kiểm tra phát hành độc lập v3.2.5', '- Kết quả: '+('Đạt' if strict.get('passed') else 'Không đạt'), '- Đơn vị văn bản: '+str(strict.get('unit_count',0)), '- Bản kiểm tra gắn với digest bài và nguồn; không thay thế kiểm duyệt con người.'])
+        lines.extend(['','## Kiểm tra phát hành độc lập v3.2.6', '- Kết quả: '+('Đạt' if strict.get('passed') else 'Không đạt'), '- Đơn vị văn bản: '+str(strict.get('unit_count',0)), '- Bản kiểm tra gắn với digest bài và nguồn; không thay thế kiểm duyệt con người.'])
         for batch in strict.get('batches',[]):
             for g in batch.get('gates',[]): lines.append('- '+markdown_escape(g['gate_id']+': '+g['verdict']+' — '+g['reason']))
             for f in batch.get('features',[]): lines.append('- '+markdown_escape(f['name']+' — Việt Nam: '+f['vietnam']+' — '+f['verdict']))

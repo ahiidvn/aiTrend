@@ -20,11 +20,29 @@ from .depth import enabled as deep_enabled, measure as measure_depth
 from .published import sync as sync_published, check as check_published
 from .release_qa import required as release_qa_required, contract as release_qa_contract, errors as release_qa_errors, risk_diagnostics
 
-APPLICATION_VERSION='3.2.5'
+APPLICATION_VERSION='3.2.6'
 
 STATUSES={'SUCCESS','PARTIAL_SUCCESS','NO_QUALIFIED_TOPICS','RATE_LIMITED','QUOTA_EXHAUSTED','CONFIG_ERROR','FAILED','DRY_RUN','DISCOVERY_ONLY','DEFERRED','QUALITY_REJECTED'}
 def report_base(run,mode):
     return dict(application_version=APPLICATION_VERSION,run_id=run,mode=mode,started_at=stamp(),status='FAILED',sources_checked=0,sources_successful=0,sources_failed=0,discovered_topics=0,duplicate_topics=0,selected_topics=0,rejected_topics=0,generated_articles=0,quality_gate_results=[],research_reports=[],topic_decisions=[],stage_progress=[],models_used=[],model_attempts=[],model_skips=[],api_requests=0,token_usage=0,cache_hits=0,warnings=[],errors=[],output_paths=[],ready_output_paths=[],rejected_output_paths=[],checkpoint_paths=[],citation_normalizations=[],completion_attempts=[],depth_completion_attempts=[],workflow_completion_attempts=[],editorial_progress={},resumed_checkpoints=[],reused_workflow_patches=[],completion_queue=[],preflight_deferrals=[],prewrite_integrity=[],integrity_reviews=[],editorial_version=EDITORIAL_VERSION)
+def generation_metrics(report,active):
+    """Keep manuscript quality, audit reliability and provider efficiency separate."""
+    audits=report.get('strict_release_audits',[])
+    attempts=report.get('model_attempts',[])
+    ready=report['generated_articles']; calls=report['api_requests']
+    return {'attempted_manuscripts':active,'machine_accepted':ready,
+            'acceptance_rate':round(ready/max(1,active),4),'quality_bypass_allowed':False,
+            'human_approved':None,'publication_state':'unconfirmed',
+            'strict_audits':len(audits),'strict_audits_passed':sum(x.get('passed') is True for x in audits),
+            'audit_record_defects':sum(x.get('audit_contract_issue_count',0) for x in audits),
+            'strict_content_findings':sum(x.get('content_issue_count',0) for x in audits),
+            'audit_recovery_responses':sum(r.get('wave',0)>0 and 'returned' in r for x in audits for r in x.get('recovery',[])),
+            'model_transport_successes':sum(x.get('outcome')=='success' for x in attempts),
+            'model_contract_failures':sum(x.get('contract_valid') is False for x in attempts),
+            'source_overlap_rejections':sum('Long verbatim source overlap' in x.get('errors',[]) for x in report.get('quality_gate_results',[])),
+            'api_requests_per_ready_article':round(calls/ready,2) if ready else None,
+            'tokens_per_ready_article':round(report['token_usage']/ready,2) if ready else None}
+
 def prompt(root,*names):
     if names in (('draft_blueprint',),('draft_sections',),('semantic_patch',),('quality_review',),('final_integrity',)):
         return '\n\n'.join((root/'prompts'/f'{name}.md').read_text(encoding='utf-8') for name in ('ahi_editorial_voice',*names))
@@ -69,6 +87,8 @@ def evaluate(root,s,t,a,ev,brief,ai,history,scoring,stage,plan=None):
     audit=audit_article(a,t,s,brief)
     overlap=overlap_report(a,ev)
     audit['source_overlap']=overlap
+    from .overlap_locator import locate
+    audit['verbatim_overlap_locations']=locate(a,ev)
     from .publication import publication_checks, style_diagnostics, scan_overlap
     audit['publication_checks']=publication_checks(a,ev,strict_commands=s.prompt_format_policy=='adaptive' and fresh_only(s),product=t.product)
     audit['style_diagnostics']=style_diagnostics(a)
@@ -141,7 +161,7 @@ def evaluate(root,s,t,a,ev,brief,ai,history,scoring,stage,plan=None):
             from .strict_release import run_audit
             release,release_errors=run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint)
             errs.extend(release_errors)
-            result.update(strict_release=release,gate_errors=list(errs),gate_passed=not errs,audit_incomplete=any(x['code']=='RELEASE_AUDIT_INCOMPLETE' for x in release['issues']))
+            result.update(strict_release=release,gate_errors=list(errs),gate_passed=not errs,audit_incomplete=bool(release.get('audit_contract_issue_count')))
             if errs:
                 return result,errs,warns,count
         checkpoint(root,ai.run_id,t,ev,stage,review,ai.report)
@@ -176,7 +196,8 @@ def revision_feedback(review):
     if review.get('prompt_trials'):
         out['prompt_trials']=[{k:x[k] for k in ('index','status','failures','criteria') if k in x} for x in review['prompt_trials'] if x['status']=='failed']
     if review.get('strict_release'):
-        out['strict_release_issues']=review['strict_release'].get('issues',[])
+        from .strict_release import content_issues
+        out['strict_release_issues']=content_issues(review['strict_release'])
     audit=review.get('integrity_audit')
     if audit:
         out['integrity_audit']={k:audit.get(k,[]) for k in ('errors','issues')}
@@ -275,6 +296,8 @@ def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring,resumed=False,plan=
             audit['publication_checks']=publication_checks(article,ev,strict_commands=s.prompt_format_policy=='adaptive' and fresh_only(s),product=t.product)
             from .editorial import formatting_locations
             audit['format_locations']=formatting_locations(article,ev,s)
+            from .overlap_locator import locate
+            audit['verbatim_overlap_locations']=locate(article,ev)
             _,warns,count=validate_article(article,t,ev,history,s=s)
             result={'stage':'local_preflight','quality_score':None,'gate_passed':False,'gate_errors':errors,'deterministic_errors':errors,'content_audit':audit,'writing_contract':writing_contract(article,t,s),'editorial_version':EDITORIAL_VERSION,'review_skipped':True}
             return result,errors,sorted(set(warns+audit['warnings'])),count
@@ -313,9 +336,11 @@ def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring,resumed=False,plan=
             if not errs: break
             # Incomplete reviewer records are not defects in the manuscript.
             # Retain the article and resume its audit rather than rewriting it.
-            if final.get('audit_incomplete'): break
+            if final.get('audit_incomplete'):
+                from .strict_release import content_issues
+                if not content_issues(final.get('strict_release',{})): break
             from .risk_completion import REPAIRABLE
-            if errs and all(e.startswith((*REPAIRABLE,'Risk evidence assessment unknown ID: ')) for e in errs):
+            if errs and all(e.startswith((*tuple(x for x in REPAIRABLE if not x.startswith('Risk evidence misclassified')),'Risk evidence assessment unknown ID: ')) for e in errs):
                 # No content defect was established; a failed evidence record
                 # retry is not a reason to rewrite good prose. Fail closed.
                 break
@@ -340,7 +365,11 @@ def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring,resumed=False,plan=
                 continue
             if fresh_only(s) and s.prompt_format_policy=='adaptive' and s.draft_generation_policy=='section_first':
                 from .semantic_completion import semantic_patch
-                candidate=semantic_patch(root,s,t,a,ev,brief,plan,ai,history,final,revision_feedback(final),prompt,bounded_data,checkpoint,attempt+1)
+                from .semantic_completion import repair_groups
+                groups=repair_groups(final,a)
+                candidate=a
+                for n,group in enumerate(groups,1):
+                    candidate=semantic_patch(root,s,t,candidate,ev,brief,plan,ai,history,final,revision_feedback(final),prompt,bounded_data,checkpoint,f'{attempt+1}_{n}',targets=group)
                 if candidate==a: continue
                 a=candidate
                 final,errs,warns,count=evaluate(root,s,t,a,ev,brief,ai,history,scoring,f'final_review_after_semantic_patch_{attempt+1}',plan=plan)
@@ -412,6 +441,7 @@ def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring,resumed=False,plan=
     return a,result,errs,warns,count
 
 def pipeline(root,args,run,report,ai_client=None,fetcher=None):
+    pipeline_started=time.monotonic()
     s,sources,cats,scoring,models=load_config(root); state=State(root,write=args.mode!='dry-run')
     if args.category and args.category not in cats: raise ConfigError('Unknown category: '+args.category)
     if args.max_articles is not None and not 1<=args.max_articles<=10: raise ConfigError('Max articles must be 1–10')
@@ -445,6 +475,10 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
     try:
         if args.mode in ('full','smoke-test'):
             ai=Gemini(s,models,state,run,report,client=ai_client)
+            if ai_client is None and args.mode=='full' and clean_run:
+                # CI timeout is 40m. Preserve three minutes for report/state.
+                ai.deadline=pipeline_started+37*60
+                report['runtime_policy']={'safe_seconds':37*60,'runner_timeout_seconds':40*60,'reserve_seconds':180}
             if args.mode=='smoke-test':
                 from pydantic import BaseModel
                 class Smoke(BaseModel): ok:bool
@@ -523,6 +557,7 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                 return True
             return False
         for score,t,evidence in scored:
+            if ai is not None: ai.ensure_time(30)
             if deep_enabled(s) and (active>=candidate_limit or research_trials>=research_limit): break
             if report['generated_articles']>=limit: break
             if active>=primary_limit and not fallback_announced:
@@ -665,13 +700,13 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                         entry.update(status='processing_failed',disposition='archived_not_queued' if clean_run else 'resume',failed_stage=stage,failure_type=type(exc).__name__); break
                 pending_add(state,t,evidence,'AI generation/review failure',s)
         report['candidate_budget'].update(manuscripts_attempted=active,research_attempted=research_trials,goal_met=report['generated_articles']>=limit)
-        report['generation_metrics']={'attempted_manuscripts':active,'machine_accepted':report['generated_articles'],'acceptance_rate':round(report['generated_articles']/max(1,active),4),'quality_bypass_allowed':False,'human_approved':None,'publication_state':'unconfirmed'}
+        report['generation_metrics']=generation_metrics(report,active)
         if not report['generated_articles'] and not report['quality_gate_results'] and report.get('published_duplicates_skipped',0) and not any(x.get('status') in ('processing_failed','prewrite_rejected','rejected') for x in report['research_reports']):
             report['status']='NO_QUALIFIED_TOPICS'; return
         report['status']='SUCCESS' if report['generated_articles'] and not report['sources_failed'] and not any(x['status']=='rejected' for x in report['quality_gate_results']) and not any(x['status']=='processing_failed' for x in report['research_reports']) else 'PARTIAL_SUCCESS' if report['generated_articles'] else 'FAILED' if any(x['status']=='processing_failed' for x in report['research_reports']) else 'DEFERRED' if deep_enabled(s) and any(x.get('disposition')=='resume' for x in report['completion_queue']) else 'QUALITY_REJECTED' if report['quality_gate_results'] or report['research_reports'] else 'FAILED'
     finally:
         if 'active' in locals():
-            report['generation_metrics']={'attempted_manuscripts':active,'machine_accepted':report['generated_articles'],'acceptance_rate':round(report['generated_articles']/max(1,active),4),'quality_bypass_allowed':False,'human_approved':None,'publication_state':'unconfirmed'}
+            report['generation_metrics']=generation_metrics(report,active)
         state.prune(s); state.save()
         report['budget']=budget_snapshot(state,s,run,models)
         report['pending_topics']=len(state.data['pending'])
@@ -724,6 +759,9 @@ def summary(report):
         lines.append(f"| {safe(attempt.get('stage',''))} | {safe(attempt.get('model',''))} | {safe(attempt.get('response_error',attempt.get('outcome','')))} | {safe(attempt.get('duration_seconds',''))} |")
     if report['mode']=='full' and not report['generated_articles']:
         lines.append('No ready article generated. See the research reports and checkpoint paths; do not publish unreviewed checkpoints.')
+    audits=report.get('strict_release_audits',[])
+    if audits:
+        lines.extend(['','## Independent audit recovery',f"- Audits: {len(audits)}; passed: {sum(x.get('passed') is True for x in audits)}",f"- Unresolved QA record defects: {sum(x.get('audit_contract_issue_count',0) for x in audits)}",f"- Substantive findings: {sum(x.get('content_issue_count',0) for x in audits)}"])
     lines.extend(['',f"Intermediate checkpoints saved: {len(report.get('checkpoint_paths',[]))} (not publishable)",f"Verified citation ID normalizations: {len(report.get('citation_normalizations',[]))}",f"Restored revisions: {len(report.get('resumed_checkpoints',[]))}",f"Targeted completion attempts: {len(report.get('completion_attempts',[]))}",f"Section-level depth completion attempts: {len(report.get('depth_completion_attempts',[]))}",f"Workflow-step completion attempts: {len(report.get('workflow_completion_attempts',[]))}",f"Prewrite assessments: {len(report.get('prewrite_integrity',[]))}",f"Final integrity audits: {len(report.get('integrity_reviews',[]))}",'Full research evidence, review rounds and output paths are stored in the execution JSON.'])
     return '\n'.join(lines)+'\n'
 

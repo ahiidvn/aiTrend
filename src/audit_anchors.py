@@ -1,0 +1,77 @@
+"""Exact anchors for the independent release auditor. No fuzzy repair.
+
+IDs are scoped to a specific request, unit/block and source document. Resolution
+only locates text; the independent reviewer must assess semantic entailment.
+"""
+from .storage import digest
+from .evidence_ids import normalized
+from .precision_repair import windows
+from .evidence_release import passages
+
+
+def prepare(data,evidence,rows,prompt,s,schema,size):
+    # Preserve bounded_data as authoritative: never remove its evidence or
+    # manuscript to make the optional anchor registry fit.
+    data=dict(data); a={}; src={}; article_options=[]; source_options=[]
+    for r in rows:
+        candidates=[r['text'],*passages(r['text']),*windows(r['text'],34,24,3,55)]
+        for text in dict.fromkeys(map(normalized,candidates)):
+            if not 12<=len(text)<=1800 or text not in normalized(r['text']): continue
+            aid='@a:'+digest([r['unit_id'],text])[:20]
+            a[aid]=(r['unit_id'],r['block_id'],text)
+            article_options.append({'anchor_id':aid,'unit_id':r['unit_id'],'block_id':r['block_id'],'text':text})
+    index={e.id:normalized(e.text) for e in evidence}
+    for e in data.get('evidence',[]):
+        eid=e.get('id'); full=index.get(eid,'')
+        known=[x.get('excerpt','') for x in data.get('mapped_claim_candidates',[]) if x.get('source_id')==eid]
+        known += [x.get('excerpt','') for x in data.get('verified_research_findings',[]) if x.get('excerpt_source_id')==eid]
+        fragments=[*known,e.get('text',''),*e.get('additional_passages',[]),*e.get('technical_passages',[]),*e.get('constraint_passages',[]),*[x['passage'] for x in e.get('critical_passages',[])]]
+        # Short sentence-level anchors preserve qualifiers; contiguous windows
+        # are useful for multi-line or run-on technical documentation.
+        for frag in fragments:
+            for text in dict.fromkeys(map(normalized,[*([frag] if len(frag)<=600 else []),*passages(frag),*windows(frag,45,35,3,65)])):
+                if not 12<=len(text)<=1800 or text not in full: continue
+                sid='@s:'+digest([eid,text])[:20]
+                if sid in src: continue
+                src[sid]=(eid,text); source_options.append({'anchor_id':sid,'source_id':eid,'text':text})
+    # Budget-aware, deterministic optional indexing. Full original context is
+    # retained; exact raw quotations remain an allowed, validated fallback.
+    # Use round-robin order across documents/units to avoid one huge source
+    # consuming the entire optional registry.
+    def spread(options,key):
+        groups={}
+        for x in options: groups.setdefault(x[key],[]).append(x)
+        for i in range(max(map(len,groups.values()),default=0)):
+            for seq in groups.values():
+                if i<len(seq): yield seq[i]
+    for field,options,key in [('article_anchor_registry',article_options,'unit_id'),('source_anchor_registry',source_options,'source_id')]:
+        candidates=list(spread(options,key)); selected=[]
+        # Reserve about half of optional room for source anchors.
+        available=max(0,s.max_input_tokens-128-size(prompt,data,schema))
+        # Do not fill the whole context window merely to enumerate anchors.
+        cap=min(8000,available//2) if field.startswith('article') else min(12000,available)
+        import json
+        used=0
+        for x in candidates:
+            n=len(json.dumps(x,ensure_ascii=False,separators=(',',':')).encode())+2
+            if used+n+len(field)+10>cap: continue
+            selected.append(x); used+=n
+        if selected:
+            candidate={**data,field:selected}
+            if size(prompt,candidate,schema)+128<=s.max_input_tokens: data=candidate
+    sent_a={x['anchor_id'] for x in data.get('article_anchor_registry',[])}
+    sent_s={x['anchor_id'] for x in data.get('source_anchor_registry',[])}
+    return data,({k:v for k,v in a.items() if k in sent_a},{k:v for k,v in src.items() if k in sent_s})
+
+
+def resolve(response,anchors):
+    a,src=anchors; result=response.model_copy(deep=True)
+    def bind(x,unit=None,block=None):
+        entry=a.get(x.article_excerpt)
+        if entry and (unit is None or entry[0]==unit) and (block is None or entry[1]==block): x.article_excerpt=entry[2]
+        entry=src.get(x.source_excerpt)
+        if entry and entry[0]==x.source_id: x.source_excerpt=entry[1]
+    for u in getattr(result,'units',[]):
+        for c in u.claims: bind(c,unit=u.unit_id)
+    for x in [*getattr(result,'gates',[]),*getattr(result,'features',[])]: bind(x,block=x.block_id)
+    return result

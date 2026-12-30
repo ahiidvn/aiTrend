@@ -17,7 +17,7 @@ from .publication import fold
 from .intelligence import words
 from .ai import PayloadTooLarge, AIError, QuotaExhausted, RateLimited, RequestBudget, ProviderUnavailable
 
-POLICY='strict-release-3.2.5'
+POLICY='strict-release-3.2.6'
 GATES={
  'feature_scope':'Every material feature has precise capability, geography, language, account, release and prerequisite boundaries; if unknown, narrow the claim and give a usable manual alternative when relevant. Base product availability is not feature availability.',
  'privacy':'For sensitive or connected data, explain what is accessed, who may access it, permission/consent, how to disconnect or manage access, minimization and meaningful limitations. Do not invent policy; cite specific documentation.',
@@ -80,6 +80,20 @@ class FeatureScope(Strict):
     alternative:str
     verdict:Literal['pass','revise']
     reason:str
+
+# The wire contracts are disjoint. ReleaseBatch is the persisted, resolved
+# record only, not a provider response schema.
+class UnitAuditResponse(Strict):
+    units:list[UnitCheck]
+
+class GateAuditResponse(Strict):
+    gates:list[GateCheck]
+
+class FeatureAuditResponse(Strict):
+    features:list[FeatureScope]
+
+class SEOAuditResponse(Strict):
+    seo:SEOProfile
 
 class ReleaseBatch(Strict):
     units:list[UnitCheck]
@@ -179,7 +193,9 @@ def _issues(article,evidence,rows,batches,expected_gates):
     def err(code,block,reason,correction=''):
         out.append({'code':code,'block_id':block,'reason':reason,'correction':correction})
     uc=[x for b in batches for x in b.units]; gc=[x for b in batches for x in b.gates]
-    if Counter(x.unit_id for x in uc)!=Counter(byunit.keys()): err('UNIT_COVERAGE','metadata','Missing, duplicate or unknown manuscript unit decisions.')
+    if Counter(x.unit_id for x in uc)!=Counter(byunit.keys()):
+        counts=Counter(x.unit_id for x in uc); missing=sorted(set(byunit)-set(counts)); unexpected=sorted(set(counts)-set(byunit)); duplicates=sorted(k for k,v in counts.items() if v>1)
+        err('UNIT_COVERAGE','metadata',f'Missing={missing}; duplicate={duplicates}; unknown={unexpected} manuscript unit decisions.')
     if Counter(x.gate_id for x in gc)!=Counter(expected_gates): err('GATE_COVERAGE','metadata','Missing, duplicate or unknown mandatory gate decisions.')
     for x in uc:
         row=byunit.get(x.unit_id)
@@ -196,9 +212,10 @@ def _issues(article,evidence,rows,batches,expected_gates):
         if x.classification=='editorial' and x.claims: err('INCONSISTENT_CLASSIFICATION',block,'Editorial-only unit contains declared factual claims.')
         if len({normalized(c.article_excerpt) for c in x.claims})!=len(x.claims): err('DUPLICATE_CLAIM',block,'Duplicate claim anchors do not establish coverage.')
         for c in x.claims:
+            if c.verdict!='supported': err('UNSUPPORTED_CLAIM',block,c.reason,c.correction)
             if not _quote(c.article_excerpt,row['text']): err('CLAIM_ARTICLE_ANCHOR',block,'Claim excerpt does not occur in the reviewed unit.'); continue
             if len(words(c.reason))<5: err('CLAIM_RATIONALE',block,'Missing substantive claim reasoning.')
-            if c.verdict!='supported': err('UNSUPPORTED_CLAIM',block,c.reason,c.correction); continue
+            if c.verdict!='supported': continue
             source=index.get(c.source_id)
             if not source or not _quote(c.source_excerpt,source.text): err('CLAIM_SOURCE_ANCHOR',block,'Supporting evidence is missing or not a contiguous source span.'); continue
             # A literal source action is necessary, not sufficient, for a write
@@ -282,50 +299,192 @@ def topic_issues(topic,batches):
     return out
 
 
+# Only record-contract defects are eligible for a same-manuscript retry. A
+# negative semantic judgment is never silently removed by a positive retry.
+AUDIT_CODES=frozenset({'UNIT_COVERAGE','GATE_COVERAGE','UNIT_RATIONALE','CLAIM_RATIONALE',
+ 'CLAIM_ARTICLE_ANCHOR','CLAIM_SOURCE_ANCHOR','GATE_ARTICLE_ANCHOR','GATE_SOURCE_ANCHOR',
+ 'UNMAPPED_MATERIAL_CLAIM','UNMAPPED_CAPABILITY_SENTENCE','INCONSISTENT_CLASSIFICATION',
+ 'DUPLICATE_CLAIM','FEATURE_SCOPE_MISSING','FEATURE_SCOPE_DUPLICATE','FEATURE_SCOPE_ANCHOR',
+ 'FEATURE_SCOPE_SOURCE','FEATURE_SCOPE_INCOMPLETE','SEO_PROFILE_COVERAGE','SEO_PRODUCT_IDENTITY',
+ 'SEO_PROFILE_INCOMPLETE','SEO_ENTITY_UNGROUNDED','RELEASE_AUDIT_INCOMPLETE','INVALID_NOT_APPLICABLE',
+ 'AUDIT_UNEXPECTED_RECORD','AUDIT_NEGATIVE_CONFLICT'})
+
+
+def audit_contract_issue(issue):
+    return issue.get('code') in AUDIT_CODES
+
+
+def content_issues(record):
+    return [x for x in record.get('issues',[]) if not audit_contract_issue(x)]
+
+
+def _negative(record):
+    return getattr(record,'verdict',None)=='revise' or any(c.verdict!='supported' for c in getattr(record,'claims',[]))
+
+
 def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
-    rows=units(a); p=(root/'prompts'/'strict_release.md').read_text(encoding='utf-8')
-    batches=[]; failures=local_issues(a)
-    def ask(batch,gates,whole=False):
-        payload={'target_audience':'Vietnamese readers, primarily in Vietnam', 'topic':t.model_dump(),
-                 'reader_questions':list(dict.fromkeys([*t.user_questions,*brief.must_answer])),
-                 'search_intent':brief.seo_search_intent,'required_features':named_features(a,ev) if gates else [],'source_policy':'Evaluate official/technical evidence and exact feature conditions; do not infer from generic marketing.',
-                 'manuscript_units':batch,'mandatory_gates':{k:GATES[k] for k in gates},
-                 'mode':('holistic_only' if batches else 'combined') if whole else 'unit_batch'}
-        ai.stage='strict_release_'+str(len(batches)+1)
-        result=ai.ask(p,bounded_data(ev,payload,p,s,ReleaseBatch),ReleaseBatch,max_output=min(s.max_output_tokens,12000))
-        batches.append(result)
-        checkpoint(root,ai.run_id,t,ev,ai.stage,result,ai.report)
-    # All content is checked in small batches; a separate whole-manuscript
-    # holistic decision checks intent, scope, density and cross-block conflicts.
-    # A size failure splits units, never drops one or drops the holistic check.
-    def checked(group):
-        try: ask(group,[])
-        except PayloadTooLarge:
-            if len(group)<2: raise
-            mid=len(group)//2; checked(group[:mid]); checked(group[mid:])
+    from .audit_anchors import prepare, resolve
+    from .ai import OutputTruncated
+    from .intelligence import topic_key
+    from .payload import request_size
+    manuscript=article_manifest(a)
+    rows=units(a); required=named_features(a,ev)
+    p=(root/'prompts'/'strict_release.md').read_text(encoding='utf-8')
+    failures=local_issues(a); batches=[]; telemetry=[]; serial=0
+    unit_records=[]; gate_records=[]; feature_records=[]; seo_records=[]
+    audit_round=1+sum(x.get('topic_id')==topic_key(t) for x in ai.report.get('strict_release_audits',[]))
+    common={'target_audience':'Vietnamese readers, primarily in Vietnam','topic':t.model_dump(),
+            'reader_questions':list(dict.fromkeys([*t.user_questions,*brief.must_answer])),
+            'search_intent':brief.seo_search_intent,'source_policy':'Check exact evidence, version, access and conditions; no unsupported inference.'}
+    def error(code,reason,block='metadata'):
+        failures.append({'code':code,'block_id':block,'reason':reason,'correction':''})
+    def ask(mode,group,ids,schema,wave,feedback=()):
+        nonlocal serial
+        serial+=1; ai.stage=f'strict_release_{mode}_{audit_round}_{serial}'
+        payload={**common,'mode':mode,'manuscript_units':group,
+                 'mandatory_gates':{k:GATES[k] for k in ids} if mode=='gate_batch' else {},
+                 'required_features':[next((n for n in required if fold(n)==k),k) for k in ids] if mode=='feature_batch' else [],
+                 'requested_ids':list(ids),'repair_wave':wave,'record_errors':list(feedback),
+                 'mapped_claim_candidates':[c for c in manuscript['claims'] if c['block_id'] in {r['block_id'] for r in group}],
+                 'verified_research_findings':[f.model_dump() for f in brief.findings]}
+        # The registry is scoped to what this request can actually see. It
+        # never guesses a source or rewrites a provider-selected quote.
+        data=bounded_data(ev,payload,p,s,schema)
+        data,anchors=prepare(data,ev,group,p,s,schema,request_size) if mode!='seo_only' else (data,({},{}))
+        cap={'unit_batch':min(12000, max(3800,1800*len(ids)+1200)),
+             'gate_batch':min(10000,1100*len(ids)+1000),
+             'feature_batch':9000,'seo_only':1800}[mode]
+        response=ai.ask(p,data,schema,max_output=min(s.max_output_tokens,cap))
+        resolved=resolve(response,anchors)
+        checkpoint(root,ai.run_id,t,ev,ai.stage,{'requested_ids':list(ids),'mode':mode,'raw':response.model_dump(),'resolved':resolved.model_dump()},ai.report)
+        return resolved,ai.stage
+    def view():
+        return ReleaseBatch(units=unit_records,gates=gate_records,features=feature_records,seo=seo_records[0] if len(seo_records)==1 else None)
+    def record_defects(mode,x):
+        # Test each record in context, not against incomplete global coverage.
+        if mode=='unit_batch':
+            group=[r for r in rows if r['unit_id']==x.unit_id]
+            issues=_issues(a,ev,group,[ReleaseBatch(units=[x],gates=[])],[])
+            prefixes=('UNIT_','CLAIM_','UNMAPPED_','INCONSISTENT_','DUPLICATE_CLAIM')
+            return [v for v in issues if (v['code'].startswith(prefixes) and v['code']!='UNIT_COVERAGE') or v['code'] in ('READ_TO_WRITE','AUTOMATION_EXTRAPOLATION','UNSUPPORTED_CLAIM')]
+        if mode=='gate_batch':
+            issues=_issues(a,ev,rows,[ReleaseBatch(units=unit_records,gates=[x])],[x.gate_id])
+            return [v for v in issues if v['code'].startswith('GATE_') or v['code']=='INVALID_NOT_APPLICABLE']
+        if mode=='feature_batch':
+            issues=_issues(a,ev,rows,[ReleaseBatch(units=[],gates=[],features=[x])],[])
+            return [v for v in issues if v['code'].startswith('FEATURE_SCOPE_') and v['code']!='FEATURE_SCOPE_MISSING']
+        return [v for v in _issues(a,ev,rows,[ReleaseBatch(units=[],gates=[],seo=x)],[]) if v['code'].startswith('SEO_')]+topic_issues(t,[ReleaseBatch(units=[],gates=[],seo=x)])
+    def collect(mode,ids,group,schema,field,dest,key,*,extras=False):
+        """Recover only missing/invalid positive records, retaining all negatives.
+
+        A conflicting/foreign negative is not trusted as valid coverage, but
+        remains a blocking finding. No best-of-many approval selection.
+        """
+        expected=list(ids); accepted={}; pending=list(ids); problems={}; conflicts=[]; unexpected=set(); completed_inventory=False
+        def request(part,wave):
+            nonlocal completed_inventory
+            if not part and not extras: return
+            scope=[r for r in group if r['unit_id'] in part] if mode=='unit_batch' else group
+            try:
+                result,stage=ask(mode,scope,part,schema,wave,[{'id':k,'issues':problems.get(k,[])} for k in part if k in problems])
+            except (PayloadTooLarge,OutputTruncated) as exc:
+                if len(part)>1 and mode in ('unit_batch','gate_batch','feature_batch'):
+                    mid=len(part)//2; request(part[:mid],wave); request(part[mid:],wave); return
+                telemetry.append({'mode':mode,'requested':part,'wave':wave,'outcome':type(exc).__name__})
+                return
+            except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable): raise
+            except AIError as exc:
+                telemetry.append({'mode':mode,'requested':part,'wave':wave,'outcome':type(exc).__name__})
+                return
+            if extras and wave==0: completed_inventory=True
+            values=getattr(result,field); values=values if isinstance(values,list) else [values]
+            grouped={}
+            for v in values:
+                k=key(v); grouped.setdefault(k,[]).append(v)
+            good=[]; bad=[]
+            # Every request owns its IDs; unrequested positives cannot fill a
+            # hole and unrequested negatives cannot vanish silently.
+            for k,vs in grouped.items():
+                if k not in part and not (extras and wave==0 and k not in expected):
+                    if any(_negative(v) for v in vs): conflicts.append(k)
+                    else: bad.append(k); unexpected.add(k)
+                    continue
+                if extras and k not in expected: expected.append(k)
+                if k in accepted:
+                    if any(_negative(v) for v in vs): conflicts.append(k)
+                    continue
+                if len(vs)!=1:
+                    problems[k]=['Duplicate response records']; bad.append(k)
+                    if any(_negative(v) for v in vs):
+                        conflicts.append(k); accepted[k]=next(v for v in vs if _negative(v))
+                    continue
+                v=vs[0]; defects=record_defects(mode,v)
+                if _negative(v) or any(not audit_contract_issue(i) for i in defects):
+                    accepted[k]=v; good.append(k) # retain negative, including malformed anchors
+                elif defects:
+                    problems[k]=[i['code']+': '+i['reason'] for i in defects]; bad.append(k)
+                else:
+                    accepted[k]=v; good.append(k)
+            for k in part:
+                if k not in grouped: problems[k]=['Missing requested record']; bad.append(k)
+            telemetry.append({'mode':mode,'stage':stage,'wave':wave,'requested':part,'returned':list(grouped),'retained':good,'invalid_or_missing':bad,'negative_conflicts':list(conflicts)})
+            mark=getattr(ai,'mark_contract',None)
+            if mark: mark(not bad and not conflicts)
+            if bad or conflicts:
+                discard=getattr(ai,'discard_last_cached_response',None)
+                if discard: discard()
+        try:
+            request(pending,0)
+            if extras and not completed_inventory:
+                request(pending,0)
+            # Two bounded recovery waves, with single-record requests on the
+            # last wave. Only unresolved IDs are sent again.
+            for wave in (1,2):
+                pending=[k for k in expected if k not in accepted]
+                if not pending: break
+                size=3 if wave==1 else 1
+                for start in range(0,len(pending),size): request(pending[start:start+size],wave)
+        finally:
+            dest.extend(accepted[k] for k in expected if k in accepted)
+            remaining=[k for k in expected if k not in accepted]
+            if remaining: error('RELEASE_AUDIT_INCOMPLETE',f'{mode}: unresolved record IDs {remaining}; {problems}')
+            if extras and not completed_inventory: error('RELEASE_AUDIT_INCOMPLETE','Feature inventory was not completed.')
+            # Unrequested positive records are explicitly quarantined, never
+            # counted as coverage. Foreign/duplicate negative judgments block.
+            if unexpected: telemetry.append({'mode':mode,'discarded_unrequested_positive':sorted(unexpected)})
+            if conflicts: error('AUDIT_NEGATIVE_CONFLICT',f'{mode}: duplicate or unrequested negative decisions {sorted(set(conflicts))}; independent resolution required.')
+    original_stage=getattr(ai,'stage','final_review')
     try:
-        # Common articles fit a single combined audit. Avoid oversized output
-        # by batching when the unit count is large.
-        if len(rows)<=18:
-            try: ask(rows,list(GATES),True)
-            except PayloadTooLarge:
-                for i in range(0,len(rows),6): checked(rows[i:i+6])
-                ask(rows,list(GATES),True)
-        else:
-            for i in range(0,len(rows),8): checked(rows[i:i+8])
-            # Whole context retained; in this request only gates are requested.
-            # Unit text is not summarized or removed.
-            ask(rows,list(GATES),True)
-        # A holistic call after unit batches must return only gate decisions;
-        # the prompt is explicit via mode below; normalize nothing silently.
+        # Fixed-size unit batches avoid the previous 16-unit/3-decision
+        # failure. Holistic checks always see the *entire* manuscript.
+        for start in range(0,len(rows),4):
+            group=rows[start:start+4]
+            collect('unit_batch',[r['unit_id'] for r in group],group,UnitAuditResponse,'units',unit_records,lambda x:x.unit_id)
+        collect('gate_batch',list(GATES),rows,GateAuditResponse,'gates',gate_records,lambda x:x.gate_id)
+        # Even with no known feature names, independently identify unfamiliar
+        # material named subfeatures. Subsequent retries target only missing IDs.
+        collect('feature_batch',[fold(x) for x in required],rows,FeatureAuditResponse,'features',feature_records,lambda x:fold(x.name),extras=True)
+        collect('seo_only',['seo'],rows,SEOAuditResponse,'seo',seo_records,lambda x:'seo')
+    except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable):
+        # Save the partial audit before the caller handles a provider deferral.
+        error('RELEASE_AUDIT_INCOMPLETE','Provider or runtime budget interrupted independent audit.')
+        raise
+    finally:
+        batches=[view()]
         failures+=_issues(a,ev,rows,batches,GATES.keys())+topic_issues(t,batches)
-    except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable): raise
-    except AIError as exc:
-        failures.append({'code':'RELEASE_AUDIT_INCOMPLETE','block_id':'metadata','reason':type(exc).__name__+': '+str(exc)})
-    result={**identity(a,t,brief,ev),'verified_at':stamp(),'passed':not failures,'issues':failures,
-            'batches':[b.model_dump() for b in batches],'unit_count':len(rows),'mandatory_gates':list(GATES)}
-    ai.report.setdefault('strict_release_audits',[]).append({'topic_id':__import__('src.intelligence',fromlist=['topic_key']).topic_key(t),**result})
-    checkpoint(root,ai.run_id,t,ev,'strict_release_result',result,ai.report,[f"{x['code']} {x['block_id']}: {x['reason']}" for x in failures])
+        # Preserve provenance and exact coverage metrics, not just score.
+        result={**identity(a,t,brief,ev),'verified_at':stamp(),'passed':not failures,'issues':failures,
+                'batches':[b.model_dump() for b in batches],'unit_count':len(rows),'mandatory_gates':list(GATES),
+                'coverage':{'expected_units':len(rows),'reviewed_units':len({x.unit_id for x in unit_records}),
+                            'expected_gates':len(GATES),'reviewed_gates':len({x.gate_id for x in gate_records}),
+                            'seo_profiles':len(seo_records),'feature_records':len(feature_records)},
+                'recovery':telemetry,'audit_contract_issue_count':sum(audit_contract_issue(x) for x in failures),
+                'content_issue_count':sum(not audit_contract_issue(x) for x in failures)}
+        ai.report.setdefault('strict_release_audits',[]).append({'topic_id':topic_key(t),**result})
+        diagnostics=[f"{x['code']} {x['block_id']}: {x['reason']}" for x in failures]
+        checkpoint(root,ai.run_id,t,ev,f'strict_release_result_{audit_round}',result,ai.report,diagnostics)
+        checkpoint(root,ai.run_id,t,ev,'strict_release_result',result,ai.report,diagnostics)
+        ai.stage=original_stage
     return result,[f"Strict release {x['code']} at {x['block_id']}: {x['reason']}" for x in failures]
 
 

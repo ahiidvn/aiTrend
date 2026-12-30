@@ -127,18 +127,34 @@ def inventory(article,evidence):
             if not kinds: continue
             rid=key+':'+digest(p)[:12]
             if any(r['risk_id']==rid for r in rows): continue
-            rows.append({'risk_id':rid,'block_id':key,'passage':p,'kinds':kinds})
+            rows.append({'risk_id':rid,'block_id':key,'passage':p,'kinds':kinds,'context_hint':risk_context(p)})
     return rows
 
 
-def editorial_recommendation(text):
-    """A narrow positive check for an instruction to verify, not a guarantee."""
-    v=fold(text)
-    # Never treat a factual assertion appended to an imperative as an opinion.
-    if re.search(r'\b(?:vi|boi vi|do do|chung minh|cho thay|co kha nang|cho phep|da (?:ra mat|phat hanh)|tiet kiem|mien phi|tu dong|khong (?:mat|gui|luu)|bao mat tuyet doi)\b',v): return False
-    if METRIC.search(v) or re.search(r'\d+\s*/\s*\d+',v): return False
-    return bool(re.match(r'^(?:hay|ban nen|can)\s+(?:dam bao|bao dam|kiem tra|kiem chung|kiem thu)\b',v) and re.search(r'\b(?:test suite|kiem thu|kiem tra|doi chieu|thu nghiem)\b',v))
+def risk_context(text):
+    """Conservative context hints, not an automatic factual adjudicator.
 
+    In particular, a suggestion followed by a guarantee remains mixed. The
+    existing independent reviewer and exact evidence checks are still required.
+    """
+    v=fold(text).strip()
+    if METRIC.search(v) or re.search(r'\d+\s*/\s*\d+',v): return 'metric'
+    factual=re.search(r'\b(?:mo hinh dau tien|lan dau tien|da (?:ra mat|phat hanh)|ngang bang|vuot troi|co kha nang|cho phep|mien phi|tu dong|tiet kiem chi phi|khong (?:mat|gui|luu)|bao mat tuyet doi|chi kha dung|chi danh cho|quyen truy cap)\b',v)
+    # Explicitly separate a verification instruction from asserted outcomes.
+    # Do not exempt a recommendation merely because it contains "nen"/"neu".
+    verification=re.match(r'^(?:hay|ban nen|can|nen)\s+(?:(?:chu dong|tu)\s+)?(?:dam bao|bao dam|kiem tra|kiem chung|kiem thu|doi chieu|do|thu nghiem)\b',v)
+    causal=re.search(r'\b(?:vi|boi vi|do do|chung minh|cho thay)\b',v)
+    test_object=re.search(r'\b(?:test suite|kiem thu|kiem tra|doi chieu|thu nghiem|kiem chung|chi so|ket qua)\b',v)
+    if verification and test_object and not factual and not causal: return 'verification_advice'
+    # "Ensure" after a claim/recommendation can imply a promised outcome.
+    if re.search(r'\b(?:dam bao|bao dam|tuyet doi)\b',v): return 'ambiguous_guarantee'
+    if factual or causal: return 'fact_or_mixed'
+    if re.match(r'^(?:theo (?:goi y|goc nhin|quan diem)|hay|ban nen|nen|can nhac|de xuat|gia dinh|tranh|khong nen)\b',v): return 'editorial_advice'
+    return 'needs_semantic_assessment'
+
+
+def editorial_recommendation(text):
+    return risk_context(text) in ('verification_advice','editorial_advice')
 
 def errors(review,article,evidence):
     rows=inventory(article,evidence); byid={r['risk_id']:r for r in rows}; checks=getattr(review,'risk_checks',[])
@@ -153,7 +169,7 @@ def errors(review,article,evidence):
         if len(x.rationale.split())<5: out.append('Risk evidence rationale missing: '+x.risk_id)
         if x.verdict=='editorial':
             # Not a loophole for a numerical benchmark or access assertion.
-            if 'metric' in row['kinds'] or 'access' in row['kinds'] or x.source_id or x.excerpt or re.search(r'\b(?:mo hinh dau tien|da (?:ra mat|phat hanh)|ngang bang|co kha nang|cho phep|vuot troi)\b',fold(row['passage'])) or not (re.search(r'\b(?:neu|de xuat|gia dinh|nen|can nhac|thu xem|tranh|khong nen)\b',fold(row['passage'])) or editorial_recommendation(row['passage'])):
+            if 'metric' in row['kinds'] or 'access' in row['kinds'] or x.source_id or x.excerpt or re.search(r'\b(?:mo hinh dau tien|da (?:ra mat|phat hanh)|ngang bang|co kha nang|cho phep|vuot troi)\b',fold(row['passage'])) or not editorial_recommendation(row['passage']):
                 out.append('Risk evidence misclassified as editorial: '+x.risk_id)
             continue
         e=index.get(x.source_id); q=normalized(x.excerpt)
