@@ -1,0 +1,120 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_sections_3_a2",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T09:30:05.009165+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T09:35:52.836926+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "sections": [
+      {
+        "index": 3,
+        "markdown": "Trong bảo mật hệ thống, thay vì chạy đua để phát hiện từng mối đe dọa riêng lẻ, chiến lược bền vững nhất là xây dựng các hệ thống có tính bất biến (invariants). Cách tiếp cận này hướng tới việc loại bỏ hoàn toàn các danh mục tấn công ngay từ khâu thiết kế, thay vì chỉ cố gắng vá lỗi sau khi lỗ hổng đã tồn tại. Tư duy cốt lõi ở đây là năng lực dự đoán các kịch bản sai sót (failure scenarios), cho phép kỹ sư hình dung cách thức hệ thống có thể bị bẻ gãy và thiết kế lại để giảm thiểu các điểm yếu có thể khai thác.\n\nViệc xây dựng hệ thống với các bất biến kỹ thuật giúp đảm bảo rằng ngay cả khi có các thành phần không xác định hoặc tác nhân độc hại, toàn bộ loại hình tấn công đó không thể diễn ra được. Niels Provos, người có sự nghiệp gắn liền với việc dự đoán các kịch bản sai sót, nhấn mạnh rằng cách tiếp cận bền vững nhất là thiết lập các bất biến, xây dựng hệ thống để toàn bộ danh mục tấn công không thể xảy ra ngay từ đầu.\n\nĐể nghiệm thu một thiết kế có tính bất biến, thay vì kiểm tra xem hệ thống có đang ổn hay không, bạn cần giả định một kịch bản thất bại cụ thể và đối chiếu xem cấu trúc hiện tại có loại bỏ được khả năng đó hay không. Khả năng dự đoán thất bại đòi hỏi kỹ sư phải rèn luyện thói quen tự vấn về cách các thành phần trong hệ thống có thể bị lợi dụng, từ đó điều chỉnh để giảm bớt các bề mặt tấn công trước khi chúng thực sự trở thành nguy cơ thực tế.",
+        "claims": [
+          {
+            "claim": "The most durable approach is to put invariants in place to make whole categories of attack impossible.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "perfectly.” The most durable approach is to put invariants in place: build systems so that whole categories of attack aren’t"
+          },
+          {
+            "claim": "Advanced defensive work requires an aptitude for anticipating potential failure modes in a system.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "take to do this kind of work? According to Niels, you need “the aptitude to imagine how can things go"
+          },
+          {
+            "claim": "Systemic security advancement requires proactively imagining failure scenarios and building systems that minimize potential points of vulnerability.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "His career is a long practice of imagining how things could go wrong, then designing systems where fewer things can."
+          }
+        ]
+      }
+    ]
+  }
+}

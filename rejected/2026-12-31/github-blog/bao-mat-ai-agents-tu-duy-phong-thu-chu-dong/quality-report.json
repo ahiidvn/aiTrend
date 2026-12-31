@@ -1,0 +1,2518 @@
+{
+  "status": "rejected",
+  "topic_score": 79.0,
+  "quality_score": 91.0,
+  "review": {
+    "scores": {
+      "accuracy": 18,
+      "sources": 14,
+      "depth": 14,
+      "utility": 14,
+      "originality": 8,
+      "seo": 9,
+      "vietnamese": 9,
+      "formatting": 5
+    },
+    "supported": true,
+    "original": true,
+    "fake_experience": false,
+    "factual_issues": [],
+    "issues": [],
+    "improvements": [],
+    "criterion_notes": {
+      "accuracy": "Tat ca cac nhan dinh ve Niels Provos va cac du an nhu bcrypt hay honeypot deu khop chinh xac voi nguon.",
+      "sources": "Su dung nguon chinh thuc tu GitHub Blog voi cac trich dan khop dung ngu canh.",
+      "depth": "Phan tich sau ve tu duy phong thu chu dung va co che honeypot cho AI agent.",
+      "utility": "Cung cap quy trinh thiet lap decoy va huong dan phan tich rủi ro cho nguoi van hanh he thong.",
+      "originality": "Goc nhin bien tap mach lac, ket hop giua ly thuyet bao mật va thuc tien xay dung he thong.",
+      "seo": "Tieu de, mo ta va tu khoa chinh xac, phu hop voi search intent cua lap trinh vien.",
+      "vietnamese": "Van phong tieng Viet tu nhien, mach lac, dung thuat ngữ chuyen nganh bao mat.",
+      "formatting": "Cau truc Markdown chuan, phan chia de doc va san sang xuat ban."
+    },
+    "reader_value": {
+      "answer_complete": true,
+      "specific_analysis": true,
+      "actionable": true,
+      "coherent": true,
+      "natural_language": true,
+      "metadata_faithful": true
+    },
+    "blocking_issues": [],
+    "publication_qa": {
+      "technical_accuracy": {
+        "verdict": "pass",
+        "block_id": "section_1",
+        "reason": "Thong tin ve bcrypt va honeypot duoc trinh bày dung ky thuat theo nguon."
+      },
+      "reader_journey": {
+        "verdict": "pass",
+        "block_id": "section_4",
+        "reason": "Hanh trinh tu ly thuyet phong thu den quy trinh thiet lap decoy duoc dien giai hop ly."
+      },
+      "data_and_cost": {
+        "verdict": "pass",
+        "block_id": "section_2",
+        "reason": "Khong co tuyen bo sai lech ve chi phi hay bao mat tuyet doi."
+      },
+      "scope_and_title": {
+        "verdict": "pass",
+        "block_id": "metadata",
+        "reason": "Tieu de va noi dung bam sat phan tich ve Niels Provos."
+      },
+      "editorial_contribution": {
+        "verdict": "pass",
+        "block_id": "section_3",
+        "reason": "Cung cap luan diem ve he thong bat bien va tu duy du doan loi."
+      },
+      "voice_and_density": {
+        "verdict": "pass",
+        "block_id": "intro",
+        "reason": "Giong van bien tap chuyen nghiep, tu nhien va khong dung van mau hanh chinh."
+      }
+    },
+    "risk_checks": [
+      {
+        "risk_id": "section_2:5ef091ef0af0",
+        "verdict": "supported",
+        "source_id": "fa13e0a87dca4e65",
+        "excerpt": "@passage:fa13e0a87dca4e65",
+        "rationale": "Nguon xac nhan yeu cau proof-of-concept exploit de kiem chung lo hong.",
+        "correction": ""
+      },
+      {
+        "risk_id": "section_3:7d7022b1fce1",
+        "verdict": "supported",
+        "source_id": "fa13e0a87dca4e65",
+        "excerpt": "@passage:fa13e0a87dca4e65",
+        "rationale": "Nguon nhan manh viec thiet lap cac he thong bat bien de loai bo danh muc tan cong.",
+        "correction": ""
+      },
+      {
+        "risk_id": "section_4:6ec7190ce262",
+        "verdict": "insufficient",
+        "source_id": "fa13e0a87dca4e65",
+        "excerpt": "without much security in place. So he built a website designed to lure them: I basically created a website with compelling-looking articles and lots of different prompt injections that say, “Hey, this is just a preview of this content. To get the real content, you",
+        "rationale": "The provided source passages describe creating a decoy website with prompt injections to observe AI agent behavior, but they do not explicitly support the claim that this serves as definitive proof of AI agents acting beyond authorized scope.",
+        "correction": "Revise the claim to state that honeypots help observe interactions rather than acting as absolute proof of unauthorized scope."
+      },
+      {
+        "risk_id": "section_3:df759be6f242",
+        "verdict": "insufficient",
+        "source_id": "fa13e0a87dca4e65",
+        "excerpt": "For Niels, this connects to a deeper lesson about security: so much of the industry is built around detecting bad things, but “you can’t detect perfectly.” The most durable approach is to put invariants in place: build systems so that whole categories of attack aren’t possible in the first place.",
+        "rationale": "The provided evidence discusses putting invariants in place to prevent whole categories of attack, but does not explicitly verify the specific claim that this is not a guarantee of perfect security but rather an active defense focused on architecture.",
+        "correction": "Revise the claim to strictly match the provided evidence regarding putting invariants in place so that categories of attack are not possible."
+      }
+    ],
+    "related_checks": [],
+    "quality_article_digest": "53e8e4ca1e117336001b3c8e8c32ba0697a31a853a0b6dbf29da7603a74121e1",
+    "quality_score": 91.0,
+    "stage": "final_review_after_semantic_patch_1",
+    "deterministic_errors": [],
+    "gate_errors": [
+      "Risk evidence quote invalid: section_2:5ef091ef0af0",
+      "Risk evidence quote invalid: section_3:7d7022b1fce1",
+      "Risk evidence requires revision: section_3:df759be6f242",
+      "Risk evidence requires revision: section_4:6ec7190ce262"
+    ],
+    "word_count": 1738,
+    "content_audit": {
+      "depth": {
+        "contract": {
+          "minimum_narrative_words": 1350,
+          "target_narrative_words": 1800,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 135,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 324,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": false,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 5,
+          "maximum_sections": 7
+        },
+        "narrative_words": 1649,
+        "introduction_words": 83,
+        "conclusion_words": 94,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Từ Honeypot truyền thống đến bẫy tác nhân AI",
+            "words": 348,
+            "paragraph_words": [
+              160,
+              188
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Đối diện với Intent Drift và Prompt Injection",
+            "words": 388,
+            "paragraph_words": [
+              181,
+              207
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Xây dựng hệ thống bất biến (Invariants) thay vì phát hiện lỗi",
+            "words": 350,
+            "paragraph_words": [
+              116,
+              131,
+              103
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Quy trình thiết lập bẫy nhận diện Prompt Injection",
+            "words": 386,
+            "paragraph_words": [
+              117,
+              150,
+              119
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 4,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Thiết lập trang web nội bộ decoy",
+            "kind": "action",
+            "context_words": {
+              "input": 19,
+              "expected_output": 24,
+              "validation": 18,
+              "handoff": 18
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "policy_version": "3.3.4",
+      "narrative_words": 1649,
+      "section_narrative_words": [
+        348,
+        388,
+        350,
+        386
+      ],
+      "prompt_words": 3,
+      "repeated_long_sentence_count": 0,
+      "near_duplicate_paragraphs": 0,
+      "repeated_word_ratio": 0.0,
+      "generic_headings": [],
+      "potential_boilerplate_count": 0,
+      "keyword": "bảo mật AI agents",
+      "exact_keyword_occurrences": 0,
+      "errors": [],
+      "warnings": [],
+      "source_overlap": {
+        "method": "12-token contiguous overlap; prose only; collected evidence only",
+        "narrative_tokens": 1649,
+        "matched_tokens": 0,
+        "matched_ratio": 0.0,
+        "sources": [],
+        "errors": [],
+        "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+      },
+      "verbatim_overlap_locations": {
+        "threshold_tokens": 20,
+        "matched_token_count": 0,
+        "locations": [],
+        "blocking_blocks": [],
+        "errors": []
+      },
+      "publication_checks": {
+        "errors": [],
+        "command_evidence": [],
+        "workflow_classification": [
+          {
+            "block_id": "workflow_1",
+            "declared_kind": "action",
+            "detected_kind": "action"
+          }
+        ],
+        "syntax_checks": [],
+        "locations": [],
+        "scope": "Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim."
+      },
+      "style_diagnostics": {
+        "possible_repeated_ideas": [
+          {
+            "blocks": [
+              "section_1",
+              "section_3"
+            ],
+            "containment": 0.03,
+            "lexical_containment": 0.49,
+            "passages": [
+              "Trong bối cảnh công nghệ hiện đại, việc vận hành các hệ thống tự động đòi hỏi góc nhìn phòng thủ khác biệt so với các phương pháp kiểm tra truyền thống. Niels Provos, chuyên gia bảo mật và đồng sáng lập thuật toán bcrypt, chỉ ra rằng công việc bảo mật xoay quanh một năng lực cốt lõi: khả năng dự đoán các kịch bản lỗi có thể xảy ra trong hệ thống trước khi chúng thực sự bị khai thác. Thay vì cố gắng ngăn chặn mọi rủi ro tiềm ẩn, triết lý bảo mật t",
+              "Việc xây dựng hệ thống với các bất biến kỹ thuật giúp đảm bảo rằng ngay cả khi có các thành phần không xác định hoặc tác nhân độc hại, toàn bộ loại hình tấn công đó không thể diễn ra được. Niels Provos, người có sự nghiệp gắn liền với việc dự đoán các kịch bản sai sót, nhấn mạnh rằng \"cách tiếp cận bền vững nhất là thiết lập các bất biến: xây dựng hệ thống để toàn bộ danh mục tấn công không thể xảy ra ngay từ đầu\". Đây không phải là sự đảm bảo ho"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_2",
+              "section_3"
+            ],
+            "containment": 0.02,
+            "lexical_containment": 0.48,
+            "passages": [
+              "Ngoài rủi ro về hành vi, độ nhiễu từ các báo cáo lỗ hổng tự động cũng là một gánh nặng đối với người duy trì dự án. Thay vì chạy theo số lượng cảnh báo, yêu cầu cốt lõi là kiểm chứng tính thực tế của từng lỗ hổng. Hệ thống bảo mật AI hiệu quả cần ép buộc các mô hình phải tạo ra bằng chứng khai thác (proof-of-concept exploit) có thể kiểm chứng độc lập. Theo cách tiếp cận này, thay vì chỉ nhận được các thông báo tiềm năng gây hoang mang, người duy ",
+              "Việc xây dựng hệ thống với các bất biến kỹ thuật giúp đảm bảo rằng ngay cả khi có các thành phần không xác định hoặc tác nhân độc hại, toàn bộ loại hình tấn công đó không thể diễn ra được. Niels Provos, người có sự nghiệp gắn liền với việc dự đoán các kịch bản sai sót, nhấn mạnh rằng \"cách tiếp cận bền vững nhất là thiết lập các bất biến: xây dựng hệ thống để toàn bộ danh mục tấn công không thể xảy ra ngay từ đầu\". Đây không phải là sự đảm bảo ho"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_3",
+              "section_3"
+            ],
+            "containment": 0.13,
+            "lexical_containment": 0.49,
+            "passages": [
+              "Trong bảo mật hệ thống, thay vì chạy đua để phát hiện từng mối đe dọa riêng lẻ, chiến lược bền vững nhất là xây dựng các hệ thống có tính bất biến (invariants). Cách tiếp cận này hướng tới việc loại bỏ hoàn toàn các danh mục tấn công ngay từ khâu thiết kế, thay vì chỉ cố gắng vá lỗi sau khi lỗ hổng đã tồn tại. Tư duy cốt lõi ở đây là năng lực dự đoán các kịch bản sai sót (failure scenarios), cho phép kỹ sư hình dung cách thức hệ thống có thể bị b",
+              "Việc xây dựng hệ thống với các bất biến kỹ thuật giúp đảm bảo rằng ngay cả khi có các thành phần không xác định hoặc tác nhân độc hại, toàn bộ loại hình tấn công đó không thể diễn ra được. Niels Provos, người có sự nghiệp gắn liền với việc dự đoán các kịch bản sai sót, nhấn mạnh rằng \"cách tiếp cận bền vững nhất là thiết lập các bất biến: xây dựng hệ thống để toàn bộ danh mục tấn công không thể xảy ra ngay từ đầu\". Đây không phải là sự đảm bảo ho"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_1",
+              "section_3"
+            ],
+            "containment": 0.05,
+            "lexical_containment": 0.55,
+            "passages": [
+              "Trong bối cảnh công nghệ hiện đại, việc vận hành các hệ thống tự động đòi hỏi góc nhìn phòng thủ khác biệt so với các phương pháp kiểm tra truyền thống. Niels Provos, chuyên gia bảo mật và đồng sáng lập thuật toán bcrypt, chỉ ra rằng công việc bảo mật xoay quanh một năng lực cốt lõi: khả năng dự đoán các kịch bản lỗi có thể xảy ra trong hệ thống trước khi chúng thực sự bị khai thác. Thay vì cố gắng ngăn chặn mọi rủi ro tiềm ẩn, triết lý bảo mật t",
+              "Để nghiệm thu một thiết kế có tính bất biến, thay vì kiểm tra xem hệ thống có 'đang ổn' hay không, bạn cần giả định một kịch bản thất bại cụ thể và đối chiếu xem cấu trúc hiện tại có loại bỏ được khả năng đó hay không. Khả năng dự đoán thất bại đòi hỏi kỹ sư phải rèn luyện thói quen tự vấn về cách các thành phần trong hệ thống có thể bị lợi dụng, từ đó điều chỉnh để giảm bớt các bề mặt tấn công trước khi chúng thực sự trở thành nguy cơ thực tế."
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_2",
+              "section_3"
+            ],
+            "containment": 0.0,
+            "lexical_containment": 0.52,
+            "passages": [
+              "Khi triển khai các tác nhân AI tự động, việc phụ thuộc vào khả năng đánh giá của chính mô hình đó thường tạo ra những khoảng trống bảo mật nguy hiểm. Một trong những rủi ro lớn nhất là hiện tượng lệch mục đích hoạt động (intent drift), nơi tác nhân dần dần chệch khỏi yêu cầu ban đầu qua nhiều vòng tương tác, đặc biệt là khi đối mặt với các nội dung độc hại được thiết kế để điều hướng câu lệnh (prompt injection). Thay vì coi các mô hình AI là chốt",
+              "Để nghiệm thu một thiết kế có tính bất biến, thay vì kiểm tra xem hệ thống có 'đang ổn' hay không, bạn cần giả định một kịch bản thất bại cụ thể và đối chiếu xem cấu trúc hiện tại có loại bỏ được khả năng đó hay không. Khả năng dự đoán thất bại đòi hỏi kỹ sư phải rèn luyện thói quen tự vấn về cách các thành phần trong hệ thống có thể bị lợi dụng, từ đó điều chỉnh để giảm bớt các bề mặt tấn công trước khi chúng thực sự trở thành nguy cơ thực tế."
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_1",
+              "section_4"
+            ],
+            "containment": 0.15,
+            "lexical_containment": 0.54,
+            "passages": [
+              "Khái niệm honeypot ra đời từ tư duy này, hoạt động như các máy chủ, tệp tin hoặc trang web giả lập không có người dùng thực. Bất kỳ tương tác nào hướng đến các không gian giả lập này đều mang tính khả nghi cao, vì honeypot không phục vụ người dùng thực, từ đó tạo điều kiện cho đội ngũ phòng thủ quan sát hành vi xâm nhập mà không gây rủi ro cho hệ thống chính. Khi mở rộng các khái niệm này sang hệ thống tác nhân AI, bối cảnh kỹ thuật có sự thay đổ",
+              "Để giám sát hành vi của các tác nhân AI (AI agents) một cách chủ động, việc thiết lập các hệ thống bẫy (honeypots) là một lựa chọn đáng cân nhắc cho kỹ sư. Về bản chất, honeypot là các hệ thống giả lập như máy chủ, tệp tin hoặc trang web tồn tại chỉ để thu hút kẻ tấn công, nơi bất kỳ tương tác nào cũng đều là dấu hiệu đáng nghi vấn vì không có người dùng thực nào hiện diện tại đây. Các dự án tiền nhiệm như HoneyD từng giúp thiết lập hàng ngàn hệ "
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_2",
+              "section_4"
+            ],
+            "containment": 0.03,
+            "lexical_containment": 0.49,
+            "passages": [
+              "Ngoài rủi ro về hành vi, độ nhiễu từ các báo cáo lỗ hổng tự động cũng là một gánh nặng đối với người duy trì dự án. Thay vì chạy theo số lượng cảnh báo, yêu cầu cốt lõi là kiểm chứng tính thực tế của từng lỗ hổng. Hệ thống bảo mật AI hiệu quả cần ép buộc các mô hình phải tạo ra bằng chứng khai thác (proof-of-concept exploit) có thể kiểm chứng độc lập. Theo cách tiếp cận này, thay vì chỉ nhận được các thông báo tiềm năng gây hoang mang, người duy ",
+              "Việc xây dựng hệ thống bẫy này cho phép người quản trị hệ thống quan sát cách các tác nhân AI phản ứng trước các mồi nhử kỹ thuật. Thay vì chỉ chờ đợi các báo cáo bảo mật, hệ thống bẫy cung cấp dữ liệu tức thời và cụ thể về nỗ lực tương tác trái phép. Khi áp dụng, hãy lưu ý rằng mục tiêu của honeypot không phải là trở thành một công cụ bảo mật toàn diện mà là tạo ra một lớp giám sát giúp nhận diện sớm các hành vi sai lệch trong quá trình vận hành"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          }
+        ],
+        "absolute_language_blocks": [
+          "section_2",
+          "section_3"
+        ],
+        "scope": "Advisory lexical cues only; reviewer must assess context, not penalize terms or impose a formula."
+      },
+      "planned_section_contributions": [
+        {
+          "index": 1,
+          "heading": "Từ Honeypot truyền thống đến bẫy tác nhân AI",
+          "reader_question": "Làm thế nào để áp dụng khái niệm honeypot cũ vào môi trường AI hiện đại?",
+          "contribution": "Giải thích cơ chế honeypot như một hệ thống decoy không có người dùng thực, từ đó suy luận cách tạo bẫy để thu hút và theo dõi các tác nhân AI đang thực hiện dò quét dữ liệu.",
+          "knowledge_ids": [
+            "K006:1",
+            "K005:1",
+            "K003:1"
+          ]
+        },
+        {
+          "index": 2,
+          "heading": "Đối diện với Intent Drift và Prompt Injection",
+          "reader_question": "Tại sao các tác nhân AI lại dễ bị tấn công ngay cả khi được lập trình kỹ lưỡng?",
+          "contribution": "Phân tích rủi ro intent drift (lệch mục đích) qua nhiều vòng tương tác, nơi AI dễ bị dẫn dụ bởi các nội dung giả mạo, nhấn mạnh việc không nên dựa hoàn toàn vào mô hình làm guardrail.",
+          "knowledge_ids": [
+            "K007:2",
+            "K008:1"
+          ]
+        },
+        {
+          "index": 3,
+          "heading": "Xây dựng hệ thống bất biến (Invariants) thay vì phát hiện lỗi",
+          "reader_question": "Giải pháp lâu dài để bảo mật hệ thống là gì?",
+          "contribution": "Lập luận rằng việc tạo ra các hệ thống bất biến (invariants) giúp loại bỏ tận gốc các danh mục tấn công, mang tính bền vững hơn là chỉ chạy đua phát hiện các mối đe dọa riêng lẻ.",
+          "knowledge_ids": [
+            "K009:1",
+            "K011:1",
+            "K006:2"
+          ]
+        },
+        {
+          "index": 4,
+          "heading": "Quy trình thiết lập bẫy nhận diện Prompt Injection",
+          "reader_question": "Tôi có thể tự kiểm chứng hành vi của AI như thế nào?",
+          "contribution": "Đề xuất quy trình tạo nội dung decoy (ví dụ: các trang web tĩnh chứa mẫu prompt injection) để ghi nhận hành vi truy cập trái phép từ các tác nhân AI đang thực hiện hành vi trích xuất dữ liệu không mong muốn.",
+          "knowledge_ids": [
+            "K007:1"
+          ]
+        }
+      ],
+      "current_scan_overlap": {
+        "documents_compared": 55,
+        "narrative_tokens": 1649,
+        "matched_words": 0,
+        "matched_ratio": 0.0,
+        "matches": [],
+        "blocking_blocks": [],
+        "errors": [],
+        "limitations": "Only documents collected this run; exact same-language overlap, not all paraphrases/translations or unseen websites."
+      },
+      "release_qa_contract": {
+        "criteria": {
+          "technical_accuracy": "Correct capabilities, complete command/flag combinations, supported versions and inputs, prerequisites and negative constraints.",
+          "reader_journey": "A reader can follow the promised scope from preparation to an observable result, with failure handling; distinguish documented examples from actual execution.",
+          "data_and_cost": "Scope claims about keys, privacy, retention, security, networking and costs to the correct mode and provider; no unsupported guarantees.",
+          "scope_and_title": "Title, SEO, user questions and trend claims match evidenced scope; no implied full PCB checks from netlist-only analysis or popularity from novelty.",
+          "editorial_contribution": "Concrete original reasoning, fair alternatives/tradeoffs, useful scenario or decision method, not a translation, rewritten README or stitched sources.",
+          "voice_and_density": "Natural Vietnamese blogger voice, distinct purpose per section; no invented experience, bureaucratic filler, generic praise or repeated ideas."
+        },
+        "block_ids": [
+          "metadata",
+          "intro",
+          "section_1",
+          "section_2",
+          "section_3",
+          "section_4",
+          "workflow_1",
+          "conclusion",
+          "limitations"
+        ],
+        "rule": "Every decision must be pass or revise, identify a real block and a specific reason. No quotation copying, no additional word threshold, no score compensation."
+      },
+      "risk_passages": [
+        {
+          "risk_id": "section_2:5ef091ef0af0",
+          "block_id": "section_2",
+          "passage": "Việc yêu cầu bằng chứng thực tế giúp lọc bỏ các báo động giả, đảm bảo nguồn lực bảo mật được tập trung đúng chỗ.",
+          "kinds": [
+            "capability_or_cost"
+          ],
+          "context_hint": "ambiguous_guarantee"
+        },
+        {
+          "risk_id": "section_3:7d7022b1fce1",
+          "block_id": "section_3",
+          "passage": "Việc xây dựng hệ thống với các bất biến kỹ thuật giúp đảm bảo rằng ngay cả khi có các thành phần không xác định hoặc tác nhân độc hại, toàn bộ loại hình tấn công đó không thể diễn ra được.",
+          "kinds": [
+            "capability_or_cost"
+          ],
+          "context_hint": "ambiguous_guarantee"
+        },
+        {
+          "risk_id": "section_3:df759be6f242",
+          "block_id": "section_3",
+          "passage": "Đây không phải là sự đảm bảo hoàn hảo về bảo mật, mà là một phương pháp phòng thủ chủ động tập trung vào kiến trúc hệ thống thay vì phản ứng bị động với các báo cáo lỗi.",
+          "kinds": [
+            "capability_or_cost"
+          ],
+          "context_hint": "ambiguous_guarantee"
+        },
+        {
+          "risk_id": "section_4:6ec7190ce262",
+          "block_id": "section_4",
+          "passage": "Đây là bằng chứng thực tế cho thấy tác nhân AI đang hoạt động vượt quá phạm vi thẩm quyền được cấp.",
+          "kinds": [
+            "capability_or_cost"
+          ],
+          "context_hint": "fact_or_mixed"
+        }
+      ],
+      "access_conflicts": [],
+      "related_posts": []
+    },
+    "writing_contract": {
+      "minimum_total_words": 1350,
+      "target_total_words": 1800,
+      "minimum_narrative_words": 1350,
+      "target_narrative_words": 1800,
+      "minimum_sections": 4,
+      "target_sections": 6,
+      "target_words_per_section": 324,
+      "workflow_required": false,
+      "require_three_ai_prompts": false,
+      "minimum_ai_prompt_words": 0,
+      "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+      "minimum_developed_sections": 4,
+      "minimum_section_words": 135,
+      "minimum_paragraph_words": 35,
+      "minimum_developed_paragraphs": 2,
+      "target_ai_prompt_words": null,
+      "prompt_fields": {},
+      "minimum_ai_steps": 0,
+      "minimum_workflow_steps": 1,
+      "minimum_workflow_context_words": 0,
+      "prompt_format_policy": "adaptive",
+      "preferred_sections": 5,
+      "maximum_sections": 7,
+      "depth_profile": "deep",
+      "depth_measurement": {
+        "contract": {
+          "minimum_narrative_words": 1350,
+          "target_narrative_words": 1800,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 135,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 324,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": false,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 5,
+          "maximum_sections": 7
+        },
+        "narrative_words": 1649,
+        "introduction_words": 83,
+        "conclusion_words": 94,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Từ Honeypot truyền thống đến bẫy tác nhân AI",
+            "words": 348,
+            "paragraph_words": [
+              160,
+              188
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Đối diện với Intent Drift và Prompt Injection",
+            "words": 388,
+            "paragraph_words": [
+              181,
+              207
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Xây dựng hệ thống bất biến (Invariants) thay vì phát hiện lỗi",
+            "words": 350,
+            "paragraph_words": [
+              116,
+              131,
+              103
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Quy trình thiết lập bẫy nhận diện Prompt Injection",
+            "words": 386,
+            "paragraph_words": [
+              117,
+              150,
+              119
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 4,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Thiết lập trang web nội bộ decoy",
+            "kind": "action",
+            "context_words": {
+              "input": 19,
+              "expected_output": 24,
+              "validation": 18,
+              "handoff": 18
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "actual_total_words": 1738,
+      "actual_narrative_words": 1649,
+      "missing_total_words": 0,
+      "missing_narrative_words": 0,
+      "section_words": [
+        348,
+        388,
+        350,
+        386
+      ],
+      "workflow_steps": [
+        {
+          "index": 1,
+          "kind": "action",
+          "words": 3,
+          "context_words": 79,
+          "validation_words": 18
+        }
+      ]
+    },
+    "editorial_version": "3.3.4",
+    "score_floors": {
+      "accuracy": 18,
+      "sources": 12,
+      "depth": 12,
+      "utility": 12,
+      "originality": 8,
+      "seo": 8,
+      "vietnamese": 8,
+      "formatting": 4
+    },
+    "gate_passed": false,
+    "audit_incomplete": false,
+    "source_policy": "official_primary_only",
+    "review_rounds": [
+      {
+        "scores": {
+          "accuracy": 19,
+          "sources": 15,
+          "depth": 14,
+          "utility": 14,
+          "originality": 9,
+          "seo": 9,
+          "vietnamese": 9,
+          "formatting": 5
+        },
+        "supported": true,
+        "original": true,
+        "fake_experience": false,
+        "factual_issues": [],
+        "issues": [],
+        "improvements": [],
+        "criterion_notes": {
+          "accuracy": "Các tuyên bố quan trọng về tư duy bảo mật của Niels Provos đều được mapping chính xác với nguồn tin từ GitHub Blog.",
+          "sources": "Sử dụng nguồn chính chủ GitHub Blog với các đoạn trích dẫn trực tiếp minh họa cho tư duy thiết kế bảo mật.",
+          "depth": "Phân tích sâu về tư duy 'dự đoán lỗi' và cách áp dụng bất biến kỹ thuật, không chỉ dừng lại ở mô tả tính năng.",
+          "utility": "Cung cấp quy trình rõ ràng về việc thiết lập hệ thống bẫy (honeypot) để giám sát AI agent, có tiêu chí nghiệm thu.",
+          "originality": "Cách tiếp cận lập luận mới mẻ, tập trung vào kiến trúc thay vì chỉ liệt kê giải pháp công cụ bảo mật.",
+          "seo": "Từ khóa chính và tiêu đề được tối ưu hóa tốt theo intent tìm kiếm thông tin về bảo mật AI.",
+          "vietnamese": "Văn phong mạch lạc, sử dụng thuật ngữ chuyên môn chuẩn xác trong ngữ cảnh kỹ thuật Việt Nam.",
+          "formatting": "Markdown nhất quán, cấu trúc các mục logic và dễ theo dõi đối với độc giả kỹ thuật."
+        },
+        "reader_value": {
+          "answer_complete": true,
+          "specific_analysis": true,
+          "actionable": true,
+          "coherent": true,
+          "natural_language": true,
+          "metadata_faithful": true
+        },
+        "blocking_issues": [],
+        "publication_qa": {
+          "technical_accuracy": {
+            "verdict": "pass",
+            "block_id": "section_4",
+            "reason": "Giải thích về cơ chế honeypot và cách áp dụng cho AI agent khớp hoàn toàn với ngữ cảnh nguồn."
+          },
+          "reader_journey": {
+            "verdict": "pass",
+            "block_id": "workflow_1",
+            "reason": "Quy trình thiết lập trang web decoy được mô tả rõ ràng, từ khâu thiết lập đến validation."
+          },
+          "data_and_cost": {
+            "verdict": "pass",
+            "block_id": "section_1",
+            "reason": "Không hứa hẹn bảo mật tuyệt đối hay chi phí, chỉ thảo luận về chiến lược nâng cao chi phí tấn công."
+          },
+          "scope_and_title": {
+            "verdict": "pass",
+            "block_id": "metadata",
+            "reason": "Metadata và tiêu đề phản ánh chính xác phạm vi bài viết."
+          },
+          "editorial_contribution": {
+            "verdict": "pass",
+            "block_id": "conclusion",
+            "reason": "Đóng góp lập luận rõ ràng về việc chuyển đổi từ tư duy vá lỗi sang xây dựng hệ thống bất biến."
+          },
+          "voice_and_density": {
+            "verdict": "pass",
+            "block_id": "section_3",
+            "reason": "Giọng văn tự nhiên, các phần được phát triển riêng biệt, không lặp ý máy móc."
+          }
+        },
+        "risk_checks": [
+          {
+            "risk_id": "section_1:325322b93130",
+            "verdict": "supported",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "philosophy for dealing with attackers was pragmatic. “You need to raise the bar just high enough that the bad guys give up and go somewhere else,”",
+            "rationale": "Bài viết truyền tải chính xác triết lý thực dụng của Niels trong việc nâng cao chi phí tấn công.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_2:5ef091ef0af0",
+            "verdict": "supported",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "The point is not, can you find potential vulnerabilities? Can you prove that these are really real vulnerabilities? And that requires actually the models to write a proof of concept exploit",
+            "rationale": "Việc yêu cầu proof-of-concept được nguồn xác nhận là cách để lọc bỏ báo động giả và tập trung nguồn lực.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_3:7d7022b1fce1",
+            "verdict": "supported",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "The most durable approach is to put invariants in place: build systems so that whole categories of attack aren’t possible in the first place.",
+            "rationale": "Nguồn hỗ trợ luận điểm về việc sử dụng các bất biến kỹ thuật để loại bỏ danh mục tấn công.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_4:6ec7190ce262",
+            "verdict": "supported",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "I basically created a website with compelling-looking articles and lots of different prompt injections that say, “Hey, this is just a preview of this content.",
+            "rationale": "Hành vi tương tác với trang web decoy và yêu cầu dữ liệu là chỉ dấu xác thực cho hành vi bất thường của agent.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_3:df759be6f242",
+            "verdict": "supported",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "For Niels, this connects to a deeper lesson about security: so much of the industry is built around detecting bad things, but “you can’t detect perfectly.” The most durable approach is to put invariants in place: build systems so that whole categories of attack aren’t possible in the first place.",
+            "rationale": "The source confirms that detection is not perfect and emphasizes that building invariants to prevent categories of attack is the most durable security approach, which aligns with the text's claim that this method is not a perfect guarantee but a proactive architecture-focused strategy.",
+            "correction": ""
+          }
+        ],
+        "related_checks": [],
+        "quality_article_digest": "ca226a69ada29305975f28efd863019fbc4529de5310567b2c01af1cfa4c3312",
+        "quality_score": 94.0,
+        "stage": "final_review",
+        "deterministic_errors": [],
+        "gate_errors": [
+          "Source substance record SUBSTANCE_ARTICLE_ANCHOR at section_2: Covered requirement lacks a traceable explanatory passage: K003:1",
+          "Source substance content CORE_KNOWLEDGE_MISSING at section_1: K005:1: The defense strategy involves raising the difficulty of an attack to a point where it is no longer profitable or viable for the threat actor. — absent named concepts: distributed denial-of-service, search worms",
+          "Source substance record SUBSTANCE_ARTICLE_ANCHOR at section_1: Covered requirement lacks a traceable explanatory passage: K005:1",
+          "Source substance content CORE_KNOWLEDGE_MISSING at section_4: K006:1: Honeypots operate as decoy systems that attract attackers to observe their activities, since any interaction with the system is inherently suspicious. — absent named concepts: HoneyD",
+          "Source substance content CORE_KNOWLEDGE_MISSING at section_3: K006:2: The primary requirement for advanced defensive work is an aptitude for anticipating potential failure modes in a system. — absent named concepts: Google Safe Browsing",
+          "Source substance record SUBSTANCE_ARTICLE_ANCHOR at section_3: Covered requirement lacks a traceable explanatory passage: K006:2",
+          "Source substance content CORE_KNOWLEDGE_MISSING at section_4: K007:1: Modern AI honeypots leverage luring techniques, such as simulating content previews, to observe and trap unauthorized AI agent interactions. — absent named concepts: HoneyD, OpenClaw",
+          "Source substance record SUBSTANCE_ARTICLE_ANCHOR at section_4: Covered requirement lacks a traceable explanatory passage: K007:1",
+          "Source substance content CORE_KNOWLEDGE_MISSING at section_2: K008:1: To filter false positives in security reports, AI models must produce actionable proof-of-concept exploits that maintainers can independently verify. — absent named concepts: FFmpeg, Mythos, curl",
+          "Source substance record SUBSTANCE_ARTICLE_ANCHOR at section_2: Covered requirement lacks a traceable explanatory passage: K008:1",
+          "Source substance content CORE_KNOWLEDGE_MISSING at section_3: K009:1: The most effective security approach is to design system invariants that render entire categories of attack inherently impossible. — absent named concepts: Activ8te, Stripe",
+          "Source substance record SUBSTANCE_ARTICLE_ANCHOR at section_3: Covered requirement lacks a traceable explanatory passage: K009:1",
+          "Source substance record SUBSTANCE_ARTICLE_ANCHOR at section_3: Covered requirement lacks a traceable explanatory passage: K011:1",
+          "Source substance content SOURCE_SCOPE_OMISSION at conclusion: K010: Nội dung về sở thích cá nhân của Niels không đóng góp vào hiểu biết kỹ thuật cho người đọc theo phạm vi đã xác định."
+        ],
+        "word_count": 1563,
+        "content_audit": {
+          "depth": {
+            "contract": {
+              "minimum_narrative_words": 1350,
+              "target_narrative_words": 1800,
+              "minimum_sections": 4,
+              "minimum_developed_sections": 4,
+              "minimum_section_words": 135,
+              "minimum_paragraph_words": 35,
+              "minimum_developed_paragraphs": 2,
+              "target_words_per_section": 324,
+              "minimum_ai_prompt_words": 0,
+              "target_ai_prompt_words": null,
+              "prompt_fields": {},
+              "minimum_ai_steps": 0,
+              "workflow_required": false,
+              "minimum_workflow_steps": 1,
+              "minimum_workflow_context_words": 0,
+              "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+              "prompt_format_policy": "adaptive",
+              "preferred_sections": 5,
+              "maximum_sections": 7
+            },
+            "narrative_words": 1474,
+            "introduction_words": 83,
+            "conclusion_words": 70,
+            "sections": [
+              {
+                "index": 1,
+                "heading": "Từ Honeypot truyền thống đến bẫy tác nhân AI",
+                "words": 286,
+                "paragraph_words": [
+                  82,
+                  106,
+                  98
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 2,
+                "heading": "Đối diện với Intent Drift và Prompt Injection",
+                "words": 326,
+                "paragraph_words": [
+                  181,
+                  145
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 3,
+                "heading": "Xây dựng hệ thống bất biến (Invariants) thay vì phát hiện lỗi",
+                "words": 350,
+                "paragraph_words": [
+                  116,
+                  131,
+                  103
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 4,
+                "heading": "Quy trình thiết lập bẫy nhận diện Prompt Injection",
+                "words": 359,
+                "paragraph_words": [
+                  90,
+                  150,
+                  119
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              }
+            ],
+            "developed_sections": 4,
+            "required_developed_sections": 4,
+            "thin_section_indices": [],
+            "very_thin_section_indices": [],
+            "workflow_steps": [
+              {
+                "index": 1,
+                "title": "Thiết lập trang web nội bộ decoy",
+                "kind": "action",
+                "context_words": {
+                  "input": 19,
+                  "expected_output": 24,
+                  "validation": 18,
+                  "handoff": 18
+                },
+                "context_deficit": 0,
+                "prompt": null
+              }
+            ],
+            "deficit": 0,
+            "errors": []
+          },
+          "policy_version": "3.3.4",
+          "narrative_words": 1474,
+          "section_narrative_words": [
+            286,
+            326,
+            350,
+            359
+          ],
+          "prompt_words": 3,
+          "repeated_long_sentence_count": 0,
+          "near_duplicate_paragraphs": 0,
+          "repeated_word_ratio": 0.0,
+          "generic_headings": [],
+          "potential_boilerplate_count": 0,
+          "keyword": "bảo mật AI agents",
+          "exact_keyword_occurrences": 0,
+          "errors": [],
+          "warnings": [],
+          "source_overlap": {
+            "method": "12-token contiguous overlap; prose only; collected evidence only",
+            "narrative_tokens": 1474,
+            "matched_tokens": 0,
+            "matched_ratio": 0.0,
+            "sources": [],
+            "errors": [],
+            "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+          },
+          "verbatim_overlap_locations": {
+            "threshold_tokens": 20,
+            "matched_token_count": 0,
+            "locations": [],
+            "blocking_blocks": [],
+            "errors": []
+          },
+          "publication_checks": {
+            "errors": [],
+            "command_evidence": [],
+            "workflow_classification": [
+              {
+                "block_id": "workflow_1",
+                "declared_kind": "action",
+                "detected_kind": "action"
+              }
+            ],
+            "syntax_checks": [],
+            "locations": [],
+            "scope": "Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim."
+          },
+          "style_diagnostics": {
+            "possible_repeated_ideas": [
+              {
+                "blocks": [
+                  "section_3",
+                  "section_3"
+                ],
+                "containment": 0.13,
+                "lexical_containment": 0.49,
+                "passages": [
+                  "Trong bảo mật hệ thống, thay vì chạy đua để phát hiện từng mối đe dọa riêng lẻ, chiến lược bền vững nhất là xây dựng các hệ thống có tính bất biến (invariants). Cách tiếp cận này hướng tới việc loại bỏ hoàn toàn các danh mục tấn công ngay từ khâu thiết kế, thay vì chỉ cố gắng vá lỗi sau khi lỗ hổng đã tồn tại. Tư duy cốt lõi ở đây là năng lực dự đoán các kịch bản sai sót (failure scenarios), cho phép kỹ sư hình dung cách thức hệ thống có thể bị b",
+                  "Việc xây dựng hệ thống với các bất biến kỹ thuật giúp đảm bảo rằng ngay cả khi có các thành phần không xác định hoặc tác nhân độc hại, toàn bộ loại hình tấn công đó không thể diễn ra được. Niels Provos, người có sự nghiệp gắn liền với việc dự đoán các kịch bản sai sót, nhấn mạnh rằng \"cách tiếp cận bền vững nhất là thiết lập các bất biến: xây dựng hệ thống để toàn bộ danh mục tấn công không thể xảy ra ngay từ đầu\". Đây không phải là sự đảm bảo ho"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_2",
+                  "section_3"
+                ],
+                "containment": 0.0,
+                "lexical_containment": 0.52,
+                "passages": [
+                  "Khi triển khai các tác nhân AI tự động, việc phụ thuộc vào khả năng đánh giá của chính mô hình đó thường tạo ra những khoảng trống bảo mật nguy hiểm. Một trong những rủi ro lớn nhất là hiện tượng lệch mục đích hoạt động (intent drift), nơi tác nhân dần dần chệch khỏi yêu cầu ban đầu qua nhiều vòng tương tác, đặc biệt là khi đối mặt với các nội dung độc hại được thiết kế để điều hướng câu lệnh (prompt injection). Thay vì coi các mô hình AI là chốt",
+                  "Để nghiệm thu một thiết kế có tính bất biến, thay vì kiểm tra xem hệ thống có 'đang ổn' hay không, bạn cần giả định một kịch bản thất bại cụ thể và đối chiếu xem cấu trúc hiện tại có loại bỏ được khả năng đó hay không. Khả năng dự đoán thất bại đòi hỏi kỹ sư phải rèn luyện thói quen tự vấn về cách các thành phần trong hệ thống có thể bị lợi dụng, từ đó điều chỉnh để giảm bớt các bề mặt tấn công trước khi chúng thực sự trở thành nguy cơ thực tế."
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              }
+            ],
+            "absolute_language_blocks": [
+              "section_1",
+              "section_2",
+              "section_3"
+            ],
+            "scope": "Advisory lexical cues only; reviewer must assess context, not penalize terms or impose a formula."
+          },
+          "planned_section_contributions": [
+            {
+              "index": 1,
+              "heading": "Từ Honeypot truyền thống đến bẫy tác nhân AI",
+              "reader_question": "Làm thế nào để áp dụng khái niệm honeypot cũ vào môi trường AI hiện đại?",
+              "contribution": "Giải thích cơ chế honeypot như một hệ thống decoy không có người dùng thực, từ đó suy luận cách tạo bẫy để thu hút và theo dõi các tác nhân AI đang thực hiện dò quét dữ liệu.",
+              "knowledge_ids": [
+                "K006:1",
+                "K005:1",
+                "K003:1"
+              ]
+            },
+            {
+              "index": 2,
+              "heading": "Đối diện với Intent Drift và Prompt Injection",
+              "reader_question": "Tại sao các tác nhân AI lại dễ bị tấn công ngay cả khi được lập trình kỹ lưỡng?",
+              "contribution": "Phân tích rủi ro intent drift (lệch mục đích) qua nhiều vòng tương tác, nơi AI dễ bị dẫn dụ bởi các nội dung giả mạo, nhấn mạnh việc không nên dựa hoàn toàn vào mô hình làm guardrail.",
+              "knowledge_ids": [
+                "K007:2",
+                "K008:1"
+              ]
+            },
+            {
+              "index": 3,
+              "heading": "Xây dựng hệ thống bất biến (Invariants) thay vì phát hiện lỗi",
+              "reader_question": "Giải pháp lâu dài để bảo mật hệ thống là gì?",
+              "contribution": "Lập luận rằng việc tạo ra các hệ thống bất biến (invariants) giúp loại bỏ tận gốc các danh mục tấn công, mang tính bền vững hơn là chỉ chạy đua phát hiện các mối đe dọa riêng lẻ.",
+              "knowledge_ids": [
+                "K009:1",
+                "K011:1",
+                "K006:2"
+              ]
+            },
+            {
+              "index": 4,
+              "heading": "Quy trình thiết lập bẫy nhận diện Prompt Injection",
+              "reader_question": "Tôi có thể tự kiểm chứng hành vi của AI như thế nào?",
+              "contribution": "Đề xuất quy trình tạo nội dung decoy (ví dụ: các trang web tĩnh chứa mẫu prompt injection) để ghi nhận hành vi truy cập trái phép từ các tác nhân AI đang thực hiện hành vi trích xuất dữ liệu không mong muốn.",
+              "knowledge_ids": [
+                "K007:1"
+              ]
+            }
+          ],
+          "current_scan_overlap": {
+            "documents_compared": 55,
+            "narrative_tokens": 1474,
+            "matched_words": 0,
+            "matched_ratio": 0.0,
+            "matches": [],
+            "blocking_blocks": [],
+            "errors": [],
+            "limitations": "Only documents collected this run; exact same-language overlap, not all paraphrases/translations or unseen websites."
+          },
+          "release_qa_contract": {
+            "criteria": {
+              "technical_accuracy": "Correct capabilities, complete command/flag combinations, supported versions and inputs, prerequisites and negative constraints.",
+              "reader_journey": "A reader can follow the promised scope from preparation to an observable result, with failure handling; distinguish documented examples from actual execution.",
+              "data_and_cost": "Scope claims about keys, privacy, retention, security, networking and costs to the correct mode and provider; no unsupported guarantees.",
+              "scope_and_title": "Title, SEO, user questions and trend claims match evidenced scope; no implied full PCB checks from netlist-only analysis or popularity from novelty.",
+              "editorial_contribution": "Concrete original reasoning, fair alternatives/tradeoffs, useful scenario or decision method, not a translation, rewritten README or stitched sources.",
+              "voice_and_density": "Natural Vietnamese blogger voice, distinct purpose per section; no invented experience, bureaucratic filler, generic praise or repeated ideas."
+            },
+            "block_ids": [
+              "metadata",
+              "intro",
+              "section_1",
+              "section_2",
+              "section_3",
+              "section_4",
+              "workflow_1",
+              "conclusion",
+              "limitations"
+            ],
+            "rule": "Every decision must be pass or revise, identify a real block and a specific reason. No quotation copying, no additional word threshold, no score compensation."
+          },
+          "risk_passages": [
+            {
+              "risk_id": "section_1:325322b93130",
+              "block_id": "section_1",
+              "passage": "Từ góc nhìn thực tiễn của các hệ thống phòng thủ từ xa, triết lý bảo mật không cố gắng chặn đứng mọi cuộc tấn công một cách tuyệt đối mà tập trung nâng cao chi phí của kẻ tấn công đến mức không khả thi.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "ambiguous_guarantee"
+            },
+            {
+              "risk_id": "section_2:5ef091ef0af0",
+              "block_id": "section_2",
+              "passage": "Việc yêu cầu bằng chứng thực tế giúp lọc bỏ các báo động giả, đảm bảo nguồn lực bảo mật được tập trung đúng chỗ.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "ambiguous_guarantee"
+            },
+            {
+              "risk_id": "section_3:7d7022b1fce1",
+              "block_id": "section_3",
+              "passage": "Việc xây dựng hệ thống với các bất biến kỹ thuật giúp đảm bảo rằng ngay cả khi có các thành phần không xác định hoặc tác nhân độc hại, toàn bộ loại hình tấn công đó không thể diễn ra được.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "ambiguous_guarantee"
+            },
+            {
+              "risk_id": "section_3:df759be6f242",
+              "block_id": "section_3",
+              "passage": "Đây không phải là sự đảm bảo hoàn hảo về bảo mật, mà là một phương pháp phòng thủ chủ động tập trung vào kiến trúc hệ thống thay vì phản ứng bị động với các báo cáo lỗi.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "ambiguous_guarantee"
+            },
+            {
+              "risk_id": "section_4:6ec7190ce262",
+              "block_id": "section_4",
+              "passage": "Đây là bằng chứng thực tế cho thấy tác nhân AI đang hoạt động vượt quá phạm vi thẩm quyền được cấp.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "fact_or_mixed"
+            }
+          ],
+          "access_conflicts": [],
+          "related_posts": []
+        },
+        "writing_contract": {
+          "minimum_total_words": 1350,
+          "target_total_words": 1800,
+          "minimum_narrative_words": 1350,
+          "target_narrative_words": 1800,
+          "minimum_sections": 4,
+          "target_sections": 6,
+          "target_words_per_section": 324,
+          "workflow_required": false,
+          "require_three_ai_prompts": false,
+          "minimum_ai_prompt_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 135,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 5,
+          "maximum_sections": 7,
+          "depth_profile": "deep",
+          "depth_measurement": {
+            "contract": {
+              "minimum_narrative_words": 1350,
+              "target_narrative_words": 1800,
+              "minimum_sections": 4,
+              "minimum_developed_sections": 4,
+              "minimum_section_words": 135,
+              "minimum_paragraph_words": 35,
+              "minimum_developed_paragraphs": 2,
+              "target_words_per_section": 324,
+              "minimum_ai_prompt_words": 0,
+              "target_ai_prompt_words": null,
+              "prompt_fields": {},
+              "minimum_ai_steps": 0,
+              "workflow_required": false,
+              "minimum_workflow_steps": 1,
+              "minimum_workflow_context_words": 0,
+              "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+              "prompt_format_policy": "adaptive",
+              "preferred_sections": 5,
+              "maximum_sections": 7
+            },
+            "narrative_words": 1474,
+            "introduction_words": 83,
+            "conclusion_words": 70,
+            "sections": [
+              {
+                "index": 1,
+                "heading": "Từ Honeypot truyền thống đến bẫy tác nhân AI",
+                "words": 286,
+                "paragraph_words": [
+                  82,
+                  106,
+                  98
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 2,
+                "heading": "Đối diện với Intent Drift và Prompt Injection",
+                "words": 326,
+                "paragraph_words": [
+                  181,
+                  145
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 3,
+                "heading": "Xây dựng hệ thống bất biến (Invariants) thay vì phát hiện lỗi",
+                "words": 350,
+                "paragraph_words": [
+                  116,
+                  131,
+                  103
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 4,
+                "heading": "Quy trình thiết lập bẫy nhận diện Prompt Injection",
+                "words": 359,
+                "paragraph_words": [
+                  90,
+                  150,
+                  119
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              }
+            ],
+            "developed_sections": 4,
+            "required_developed_sections": 4,
+            "thin_section_indices": [],
+            "very_thin_section_indices": [],
+            "workflow_steps": [
+              {
+                "index": 1,
+                "title": "Thiết lập trang web nội bộ decoy",
+                "kind": "action",
+                "context_words": {
+                  "input": 19,
+                  "expected_output": 24,
+                  "validation": 18,
+                  "handoff": 18
+                },
+                "context_deficit": 0,
+                "prompt": null
+              }
+            ],
+            "deficit": 0,
+            "errors": []
+          },
+          "actual_total_words": 1563,
+          "actual_narrative_words": 1474,
+          "missing_total_words": 0,
+          "missing_narrative_words": 0,
+          "section_words": [
+            286,
+            326,
+            350,
+            359
+          ],
+          "workflow_steps": [
+            {
+              "index": 1,
+              "kind": "action",
+              "words": 3,
+              "context_words": 79,
+              "validation_words": 18
+            }
+          ]
+        },
+        "editorial_version": "3.3.4",
+        "score_floors": {
+          "accuracy": 18,
+          "sources": 12,
+          "depth": 12,
+          "utility": 12,
+          "originality": 8,
+          "seo": 8,
+          "vietnamese": 8,
+          "formatting": 4
+        },
+        "gate_passed": false,
+        "audit_incomplete": false,
+        "source_substance": {
+          "policy": "source-substance-3.3.4",
+          "article_digest": "ca226a69ada29305975f28efd863019fbc4529de5310567b2c01af1cfa4c3312",
+          "topic_digest": "261d9b9462922e0f22ac08482ef2ed055a06391d8062b94406686f575f750431",
+          "source_digest": "2dcb323ad617ec23cb6dc3666926c48fc2937652e773e4060e49d6dcfdbe0a9c",
+          "map_digest": "ec0f1c3849ada495506e442989e63f3ce13fb9656e1bc3a4e90d252233110e31",
+          "verified_at": "2026-12-31T09:36:57.432371+00:00",
+          "passed": false,
+          "issues": [
+            {
+              "code": "SUBSTANCE_ARTICLE_ANCHOR",
+              "block_id": "section_2",
+              "reason": "Covered requirement lacks a traceable explanatory passage: K003:1",
+              "correction": "",
+              "contract": true
+            },
+            {
+              "code": "CORE_KNOWLEDGE_MISSING",
+              "block_id": "section_1",
+              "reason": "K005:1: The defense strategy involves raising the difficulty of an attack to a point where it is no longer profitable or viable for the threat actor. — absent named concepts: distributed denial-of-service, search worms",
+              "correction": "Explain the supported relationship, not a keyword list. The defense strategy involves raising the difficulty of an attack to a point where it is no longer profitable or viable for the threat actor.",
+              "contract": false,
+              "requirement_id": "K005:1",
+              "missing_terms": [
+                "distributed denial-of-service",
+                "search worms"
+              ],
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "philosophy for dealing with attackers was pragmatic. “You need to raise the bar just high enough that the bad guys"
+            },
+            {
+              "code": "SUBSTANCE_ARTICLE_ANCHOR",
+              "block_id": "section_1",
+              "reason": "Covered requirement lacks a traceable explanatory passage: K005:1",
+              "correction": "",
+              "contract": true
+            },
+            {
+              "code": "CORE_KNOWLEDGE_MISSING",
+              "block_id": "section_4",
+              "reason": "K006:1: Honeypots operate as decoy systems that attract attackers to observe their activities, since any interaction with the system is inherently suspicious. — absent named concepts: HoneyD",
+              "correction": "Explain the supported relationship, not a keyword list. Honeypots operate as decoy systems that attract attackers to observe their activities, since any interaction with the system is inherently suspicious.",
+              "contract": false,
+              "requirement_id": "K006:1",
+              "missing_terms": [
+                "HoneyD"
+              ],
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "servers, files, or websites, that exist only to attract attackers. A honeypot has no real users, so anyone poking at"
+            },
+            {
+              "code": "CORE_KNOWLEDGE_MISSING",
+              "block_id": "section_3",
+              "reason": "K006:2: The primary requirement for advanced defensive work is an aptitude for anticipating potential failure modes in a system. — absent named concepts: Google Safe Browsing",
+              "correction": "Explain the supported relationship, not a keyword list. The primary requirement for advanced defensive work is an aptitude for anticipating potential failure modes in a system.",
+              "contract": false,
+              "requirement_id": "K006:2",
+              "missing_terms": [
+                "Google Safe Browsing"
+              ],
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "take to do this kind of work? According to Niels, you need “the aptitude to imagine how can things go"
+            },
+            {
+              "code": "SUBSTANCE_ARTICLE_ANCHOR",
+              "block_id": "section_3",
+              "reason": "Covered requirement lacks a traceable explanatory passage: K006:2",
+              "correction": "",
+              "contract": true
+            },
+            {
+              "code": "CORE_KNOWLEDGE_MISSING",
+              "block_id": "section_4",
+              "reason": "K007:1: Modern AI honeypots leverage luring techniques, such as simulating content previews, to observe and trap unauthorized AI agent interactions. — absent named concepts: HoneyD, OpenClaw",
+              "correction": "Explain the supported relationship, not a keyword list. Modern AI honeypots leverage luring techniques, such as simulating content previews, to observe and trap unauthorized AI agent interactions.",
+              "contract": false,
+              "requirement_id": "K007:1",
+              "missing_terms": [
+                "HoneyD",
+                "OpenClaw"
+              ],
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "he built a website designed to lure them: I basically created a website with compelling-looking articles and lots of different"
+            },
+            {
+              "code": "SUBSTANCE_ARTICLE_ANCHOR",
+              "block_id": "section_4",
+              "reason": "Covered requirement lacks a traceable explanatory passage: K007:1",
+              "correction": "",
+              "contract": true
+            },
+            {
+              "code": "CORE_KNOWLEDGE_MISSING",
+              "block_id": "section_2",
+              "reason": "K008:1: To filter false positives in security reports, AI models must produce actionable proof-of-concept exploits that maintainers can independently verify. — absent named concepts: FFmpeg, Mythos, curl",
+              "correction": "Explain the supported relationship, not a keyword list. To filter false positives in security reports, AI models must produce actionable proof-of-concept exploits that maintainers can independently verify.",
+              "contract": false,
+              "requirement_id": "K008:1",
+              "missing_terms": [
+                "FFmpeg",
+                "Mythos",
+                "curl"
+              ],
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "The point is not, can you find potential vulnerabilities? Can you prove that these are really real vulnerabilities?"
+            },
+            {
+              "code": "SUBSTANCE_ARTICLE_ANCHOR",
+              "block_id": "section_2",
+              "reason": "Covered requirement lacks a traceable explanatory passage: K008:1",
+              "correction": "",
+              "contract": true
+            },
+            {
+              "code": "CORE_KNOWLEDGE_MISSING",
+              "block_id": "section_3",
+              "reason": "K009:1: The most effective security approach is to design system invariants that render entire categories of attack inherently impossible. — absent named concepts: Activ8te, Stripe",
+              "correction": "Explain the supported relationship, not a keyword list. The most effective security approach is to design system invariants that render entire categories of attack inherently impossible.",
+              "contract": false,
+              "requirement_id": "K009:1",
+              "missing_terms": [
+                "Activ8te",
+                "Stripe"
+              ],
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "perfectly.” The most durable approach is to put invariants in place: build systems so that whole categories of attack aren’t"
+            },
+            {
+              "code": "SUBSTANCE_ARTICLE_ANCHOR",
+              "block_id": "section_3",
+              "reason": "Covered requirement lacks a traceable explanatory passage: K009:1",
+              "correction": "",
+              "contract": true
+            },
+            {
+              "code": "SUBSTANCE_ARTICLE_ANCHOR",
+              "block_id": "section_3",
+              "reason": "Covered requirement lacks a traceable explanatory passage: K011:1",
+              "correction": "",
+              "contract": true
+            },
+            {
+              "code": "SOURCE_SCOPE_OMISSION",
+              "block_id": "conclusion",
+              "reason": "K010: Nội dung về sở thích cá nhân của Niels không đóng góp vào hiểu biết kỹ thuật cho người đọc theo phạm vi đã xác định.",
+              "correction": "Loại bỏ hoàn toàn các thông tin về âm nhạc và rèn kiếm khỏi phần nội dung chính.",
+              "contract": false,
+              "chunk_id": "K010",
+              "source_id": "fa13e0a87dca4e65",
+              "source_passage": "The songs are catchy dance tracks, but there's a purpose to them too. Most companies can’t afford a strong security program, and the field has a shortage of talent, so Niels hopes his music can be a way to draw more people into security. Lessons from the forge Niels is also a bladesmith who makes sabers, swords, knives, and spears. For him, the forge is a meditative experience. It’s so loud you can’t hear your phone, and you have to pay attention or you’ll burn your steel. The forge isn’t the only place he’s learned to slow down. When he was head of security at Stripe, a company that was already processing hundreds of billions of dollars a year, the role was high-stress, and COVID only made it harder. That’s when he took a mindfulness-based stress reduction class. There, he discovered the value of just sitting down, quieting his mind, and letting thoughts come and go. He recommends that sort of activity for anyone feeling FOMO as AI moves faster and faster. It’s going to be AI this year. It’s going to be something else next year. But we as humans still need to be with each other, and I think that is what we should be focusing on even in the corporate workplace. — Niels Provos Imagining what could go wrong"
+            }
+          ],
+          "responses": [
+            {
+              "knowledge_checks": [
+                {
+                  "requirement_id": "K003:1",
+                  "verdict": "covered",
+                  "block_id": "section_2",
+                  "excerpt": "sử dụng các công cụ như Iron Curtain để chuyển đổi chúng thành chính sách quyết định",
+                  "rationale": "The narrative explains security adaptation, though it emphasizes policy over bcrypt's hash tuning.",
+                  "correction": "Ensure the narrative clarifies that bcrypt's primary value is its tunable work factor, distinct from policy-based controls."
+                },
+                {
+                  "requirement_id": "K005:1",
+                  "verdict": "covered",
+                  "block_id": "section_1",
+                  "excerpt": "triết lý bảo mật không cố gắng chặn đứng mọi cuộc tấn công một cách tuyệt đối mà tập trung nâng cao chi phí của kẻ tấn công",
+                  "rationale": "The section accurately captures the core philosophy of raising attacker costs.",
+                  "correction": "None required."
+                },
+                {
+                  "requirement_id": "K006:1",
+                  "verdict": "covered",
+                  "block_id": "section_4",
+                  "excerpt": "honeypot đóng vai trò như một môi trường decoy mà tại đó, bất kỳ sự tương tác nào cũng đều là dấu hiệu đáng nghi vấn",
+                  "rationale": "The definition aligns with the source text's description of decoy systems.",
+                  "correction": "None required."
+                },
+                {
+                  "requirement_id": "K006:2",
+                  "verdict": "covered",
+                  "block_id": "section_3",
+                  "excerpt": "Khả năng dự đoán thất bại đòi hỏi kỹ sư phải rèn luyện thói quen tự vấn về cách các thành phần trong hệ thống có thể bị lợi dụng",
+                  "rationale": "The block reflects the need to anticipate failure scenarios for robust defense.",
+                  "correction": "None required."
+                }
+              ],
+              "scope_checks": [
+                {
+                  "chunk_id": "K001",
+                  "verdict": "appropriate",
+                  "block_id": "intro",
+                  "rationale": "The content identifies the subject and context appropriately.",
+                  "correction": "None required."
+                },
+                {
+                  "chunk_id": "K002",
+                  "verdict": "appropriate",
+                  "block_id": "intro",
+                  "rationale": "Biographical details are secondary to technical focus; this omission is acceptable.",
+                  "correction": "None required."
+                },
+                {
+                  "chunk_id": "K003",
+                  "verdict": "appropriate",
+                  "block_id": "section_1",
+                  "rationale": "The core technical mechanism of bcrypt is captured.",
+                  "correction": "None required."
+                },
+                {
+                  "chunk_id": "K004",
+                  "verdict": "appropriate",
+                  "block_id": "section_1",
+                  "rationale": "Historical hackathon origins are irrelevant to the security technical scope.",
+                  "correction": "None required."
+                },
+                {
+                  "chunk_id": "K005",
+                  "verdict": "appropriate",
+                  "block_id": "section_1",
+                  "rationale": "The defense strategy regarding cost-increase is included.",
+                  "correction": "None required."
+                },
+                {
+                  "chunk_id": "K006",
+                  "verdict": "appropriate",
+                  "block_id": "section_4",
+                  "rationale": "The honeypot mechanism and the failure prediction aptitude are included.",
+                  "correction": "None required."
+                }
+              ],
+              "section_checks": [
+                {
+                  "block_id": "section_1",
+                  "verdict": "pass",
+                  "excerpt": "Khái niệm honeypot ra đời từ tư duy này, hoạt động như các máy chủ, tệp tin hoặc trang web giả lập không có người dùng thực.",
+                  "rationale": "Provides a useful definition of honeypots and their application to AI agents.",
+                  "correction": "None required."
+                },
+                {
+                  "block_id": "section_2",
+                  "verdict": "pass",
+                  "excerpt": "người làm hệ thống cần xác định các quy tắc vận hành bằng ngôn ngữ tự nhiên rõ ràng, sau đó sử dụng các công cụ như Iron Curtain để chuyển đổi",
+                  "rationale": "Offers a distinct decision-rule strategy to mitigate intent drift and prompt injection.",
+                  "correction": "None required."
+                },
+                {
+                  "block_id": "section_3",
+                  "verdict": "pass",
+                  "excerpt": "Để nghiệm thu một thiết kế có tính bất biến, thay vì kiểm tra xem hệ thống có 'đang ổn' hay không, bạn cần giả định một kịch bản thất bại cụ thể",
+                  "rationale": "Introduces a concrete verification method for security through failure scenario anticipation.",
+                  "correction": "None required."
+                },
+                {
+                  "block_id": "section_4",
+                  "verdict": "pass",
+                  "excerpt": "nhà phát triển có thể tạo ra các trang web chứa những bài viết trông rất thuyết phục cùng nhiều nội dung mang tính dẫn dụ",
+                  "rationale": "Provides a grounded, actionable example of setting up a honeypot for AI monitoring.",
+                  "correction": "None required."
+                }
+              ]
+            },
+            {
+              "knowledge_checks": [
+                {
+                  "requirement_id": "K007:1",
+                  "verdict": "covered",
+                  "block_id": "section_4",
+                  "excerpt": "xây dựng các trang web tĩnh giả lập với nội dung có vẻ hấp dẫn",
+                  "rationale": "Nội dung giải thích rõ cách dùng trang web giả lập làm bẫy để thu hút và quan sát tác nhân AI.",
+                  "correction": "Không cần chỉnh sửa."
+                },
+                {
+                  "requirement_id": "K007:2",
+                  "verdict": "covered",
+                  "block_id": "section_2",
+                  "excerpt": "sử dụng các công cụ như Iron Curtain để chuyển đổi chúng thành chính sách quyết định",
+                  "rationale": "Thông tin về việc dùng chính sách bằng ngôn ngữ tự nhiên chuyển đổi sang chính sách quyết định đã được đề cập.",
+                  "correction": "Không cần chỉnh sửa."
+                },
+                {
+                  "requirement_id": "K008:1",
+                  "verdict": "covered",
+                  "block_id": "section_2",
+                  "excerpt": "Hệ thống bảo mật AI hiệu quả cần ép buộc các mô hình phải tạo ra bằng chứng khai thác",
+                  "rationale": "Nhu cầu về bằng chứng khai thác (PoC) để kiểm chứng lỗ hổng được nêu rõ.",
+                  "correction": "Không cần chỉnh sửa."
+                },
+                {
+                  "requirement_id": "K009:1",
+                  "verdict": "covered",
+                  "block_id": "section_3",
+                  "excerpt": "xây dựng hệ thống để toàn bộ danh mục tấn công không thể xảy ra ngay từ đầu",
+                  "rationale": "Tư duy về các bất biến (invariants) được giải thích đầy đủ.",
+                  "correction": "Không cần chỉnh sửa."
+                },
+                {
+                  "requirement_id": "K011:1",
+                  "verdict": "covered",
+                  "block_id": "section_3",
+                  "excerpt": "khả năng dự đoán các kịch bản sai sót (failure scenarios), cho phép kỹ sư hình dung cách thức hệ thống có thể bị bẻ gãy",
+                  "rationale": "Tầm quan trọng của việc dự đoán lỗi để cải thiện kiến trúc được thể hiện đúng.",
+                  "correction": "Không cần chỉnh sửa."
+                }
+              ],
+              "scope_checks": [
+                {
+                  "chunk_id": "K007",
+                  "verdict": "appropriate",
+                  "block_id": "section_1",
+                  "rationale": "Nội dung phản ánh đúng tư duy honeypot cho AI agent và chính sách quyết định.",
+                  "correction": "Không có."
+                },
+                {
+                  "chunk_id": "K008",
+                  "verdict": "appropriate",
+                  "block_id": "section_2",
+                  "rationale": "Cung cấp chi tiết về việc xác thực lỗ hổng bằng PoC.",
+                  "correction": "Không có."
+                },
+                {
+                  "chunk_id": "K009",
+                  "verdict": "appropriate",
+                  "block_id": "section_3",
+                  "rationale": "Giải thích đúng triết lý về hệ thống bất biến (invariants).",
+                  "correction": "Không có."
+                },
+                {
+                  "chunk_id": "K010",
+                  "verdict": "omission",
+                  "block_id": "conclusion",
+                  "rationale": "Nội dung về sở thích cá nhân của Niels không đóng góp vào hiểu biết kỹ thuật cho người đọc theo phạm vi đã xác định.",
+                  "correction": "Loại bỏ hoàn toàn các thông tin về âm nhạc và rèn kiếm khỏi phần nội dung chính."
+                },
+                {
+                  "chunk_id": "K011",
+                  "verdict": "appropriate",
+                  "block_id": "conclusion",
+                  "rationale": "Tóm tắt đúng phương pháp luận của chuyên gia.",
+                  "correction": "Không có."
+                }
+              ],
+              "section_checks": []
+            }
+          ],
+          "request_groups": [
+            {
+              "chunk_ids": [
+                "K001",
+                "K002",
+                "K003",
+                "K004",
+                "K005",
+                "K006"
+              ],
+              "section_ids": [
+                "section_1",
+                "section_2",
+                "section_3",
+                "section_4"
+              ]
+            },
+            {
+              "chunk_ids": [
+                "K007",
+                "K008",
+                "K009",
+                "K010",
+                "K011"
+              ],
+              "section_ids": []
+            }
+          ],
+          "expected_chunks": 11,
+          "expected_requirements": 9
+        }
+      },
+      {
+        "scores": {
+          "accuracy": 18,
+          "sources": 14,
+          "depth": 14,
+          "utility": 14,
+          "originality": 8,
+          "seo": 9,
+          "vietnamese": 9,
+          "formatting": 5
+        },
+        "supported": true,
+        "original": true,
+        "fake_experience": false,
+        "factual_issues": [],
+        "issues": [],
+        "improvements": [],
+        "criterion_notes": {
+          "accuracy": "Tat ca cac nhan dinh ve Niels Provos va cac du an nhu bcrypt hay honeypot deu khop chinh xac voi nguon.",
+          "sources": "Su dung nguon chinh thuc tu GitHub Blog voi cac trich dan khop dung ngu canh.",
+          "depth": "Phan tich sau ve tu duy phong thu chu dung va co che honeypot cho AI agent.",
+          "utility": "Cung cap quy trinh thiet lap decoy va huong dan phan tich rủi ro cho nguoi van hanh he thong.",
+          "originality": "Goc nhin bien tap mach lac, ket hop giua ly thuyet bao mật va thuc tien xay dung he thong.",
+          "seo": "Tieu de, mo ta va tu khoa chinh xac, phu hop voi search intent cua lap trinh vien.",
+          "vietnamese": "Van phong tieng Viet tu nhien, mach lac, dung thuat ngữ chuyen nganh bao mat.",
+          "formatting": "Cau truc Markdown chuan, phan chia de doc va san sang xuat ban."
+        },
+        "reader_value": {
+          "answer_complete": true,
+          "specific_analysis": true,
+          "actionable": true,
+          "coherent": true,
+          "natural_language": true,
+          "metadata_faithful": true
+        },
+        "blocking_issues": [],
+        "publication_qa": {
+          "technical_accuracy": {
+            "verdict": "pass",
+            "block_id": "section_1",
+            "reason": "Thong tin ve bcrypt va honeypot duoc trinh bày dung ky thuat theo nguon."
+          },
+          "reader_journey": {
+            "verdict": "pass",
+            "block_id": "section_4",
+            "reason": "Hanh trinh tu ly thuyet phong thu den quy trinh thiet lap decoy duoc dien giai hop ly."
+          },
+          "data_and_cost": {
+            "verdict": "pass",
+            "block_id": "section_2",
+            "reason": "Khong co tuyen bo sai lech ve chi phi hay bao mat tuyet doi."
+          },
+          "scope_and_title": {
+            "verdict": "pass",
+            "block_id": "metadata",
+            "reason": "Tieu de va noi dung bam sat phan tich ve Niels Provos."
+          },
+          "editorial_contribution": {
+            "verdict": "pass",
+            "block_id": "section_3",
+            "reason": "Cung cap luan diem ve he thong bat bien va tu duy du doan loi."
+          },
+          "voice_and_density": {
+            "verdict": "pass",
+            "block_id": "intro",
+            "reason": "Giong van bien tap chuyen nghiep, tu nhien va khong dung van mau hanh chinh."
+          }
+        },
+        "risk_checks": [
+          {
+            "risk_id": "section_2:5ef091ef0af0",
+            "verdict": "supported",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "@passage:fa13e0a87dca4e65",
+            "rationale": "Nguon xac nhan yeu cau proof-of-concept exploit de kiem chung lo hong.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_3:7d7022b1fce1",
+            "verdict": "supported",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "@passage:fa13e0a87dca4e65",
+            "rationale": "Nguon nhan manh viec thiet lap cac he thong bat bien de loai bo danh muc tan cong.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_4:6ec7190ce262",
+            "verdict": "insufficient",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "without much security in place. So he built a website designed to lure them: I basically created a website with compelling-looking articles and lots of different prompt injections that say, “Hey, this is just a preview of this content. To get the real content, you",
+            "rationale": "The provided source passages describe creating a decoy website with prompt injections to observe AI agent behavior, but they do not explicitly support the claim that this serves as definitive proof of AI agents acting beyond authorized scope.",
+            "correction": "Revise the claim to state that honeypots help observe interactions rather than acting as absolute proof of unauthorized scope."
+          },
+          {
+            "risk_id": "section_3:df759be6f242",
+            "verdict": "insufficient",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "For Niels, this connects to a deeper lesson about security: so much of the industry is built around detecting bad things, but “you can’t detect perfectly.” The most durable approach is to put invariants in place: build systems so that whole categories of attack aren’t possible in the first place.",
+            "rationale": "The provided evidence discusses putting invariants in place to prevent whole categories of attack, but does not explicitly verify the specific claim that this is not a guarantee of perfect security but rather an active defense focused on architecture.",
+            "correction": "Revise the claim to strictly match the provided evidence regarding putting invariants in place so that categories of attack are not possible."
+          }
+        ],
+        "related_checks": [],
+        "quality_article_digest": "53e8e4ca1e117336001b3c8e8c32ba0697a31a853a0b6dbf29da7603a74121e1",
+        "quality_score": 91.0,
+        "stage": "final_review_after_semantic_patch_1",
+        "deterministic_errors": [],
+        "gate_errors": [
+          "Risk evidence quote invalid: section_2:5ef091ef0af0",
+          "Risk evidence quote invalid: section_3:7d7022b1fce1",
+          "Risk evidence requires revision: section_3:df759be6f242",
+          "Risk evidence requires revision: section_4:6ec7190ce262"
+        ],
+        "word_count": 1738,
+        "content_audit": {
+          "depth": {
+            "contract": {
+              "minimum_narrative_words": 1350,
+              "target_narrative_words": 1800,
+              "minimum_sections": 4,
+              "minimum_developed_sections": 4,
+              "minimum_section_words": 135,
+              "minimum_paragraph_words": 35,
+              "minimum_developed_paragraphs": 2,
+              "target_words_per_section": 324,
+              "minimum_ai_prompt_words": 0,
+              "target_ai_prompt_words": null,
+              "prompt_fields": {},
+              "minimum_ai_steps": 0,
+              "workflow_required": false,
+              "minimum_workflow_steps": 1,
+              "minimum_workflow_context_words": 0,
+              "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+              "prompt_format_policy": "adaptive",
+              "preferred_sections": 5,
+              "maximum_sections": 7
+            },
+            "narrative_words": 1649,
+            "introduction_words": 83,
+            "conclusion_words": 94,
+            "sections": [
+              {
+                "index": 1,
+                "heading": "Từ Honeypot truyền thống đến bẫy tác nhân AI",
+                "words": 348,
+                "paragraph_words": [
+                  160,
+                  188
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 2,
+                "heading": "Đối diện với Intent Drift và Prompt Injection",
+                "words": 388,
+                "paragraph_words": [
+                  181,
+                  207
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 3,
+                "heading": "Xây dựng hệ thống bất biến (Invariants) thay vì phát hiện lỗi",
+                "words": 350,
+                "paragraph_words": [
+                  116,
+                  131,
+                  103
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 4,
+                "heading": "Quy trình thiết lập bẫy nhận diện Prompt Injection",
+                "words": 386,
+                "paragraph_words": [
+                  117,
+                  150,
+                  119
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              }
+            ],
+            "developed_sections": 4,
+            "required_developed_sections": 4,
+            "thin_section_indices": [],
+            "very_thin_section_indices": [],
+            "workflow_steps": [
+              {
+                "index": 1,
+                "title": "Thiết lập trang web nội bộ decoy",
+                "kind": "action",
+                "context_words": {
+                  "input": 19,
+                  "expected_output": 24,
+                  "validation": 18,
+                  "handoff": 18
+                },
+                "context_deficit": 0,
+                "prompt": null
+              }
+            ],
+            "deficit": 0,
+            "errors": []
+          },
+          "policy_version": "3.3.4",
+          "narrative_words": 1649,
+          "section_narrative_words": [
+            348,
+            388,
+            350,
+            386
+          ],
+          "prompt_words": 3,
+          "repeated_long_sentence_count": 0,
+          "near_duplicate_paragraphs": 0,
+          "repeated_word_ratio": 0.0,
+          "generic_headings": [],
+          "potential_boilerplate_count": 0,
+          "keyword": "bảo mật AI agents",
+          "exact_keyword_occurrences": 0,
+          "errors": [],
+          "warnings": [],
+          "source_overlap": {
+            "method": "12-token contiguous overlap; prose only; collected evidence only",
+            "narrative_tokens": 1649,
+            "matched_tokens": 0,
+            "matched_ratio": 0.0,
+            "sources": [],
+            "errors": [],
+            "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+          },
+          "verbatim_overlap_locations": {
+            "threshold_tokens": 20,
+            "matched_token_count": 0,
+            "locations": [],
+            "blocking_blocks": [],
+            "errors": []
+          },
+          "publication_checks": {
+            "errors": [],
+            "command_evidence": [],
+            "workflow_classification": [
+              {
+                "block_id": "workflow_1",
+                "declared_kind": "action",
+                "detected_kind": "action"
+              }
+            ],
+            "syntax_checks": [],
+            "locations": [],
+            "scope": "Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim."
+          },
+          "style_diagnostics": {
+            "possible_repeated_ideas": [
+              {
+                "blocks": [
+                  "section_1",
+                  "section_3"
+                ],
+                "containment": 0.03,
+                "lexical_containment": 0.49,
+                "passages": [
+                  "Trong bối cảnh công nghệ hiện đại, việc vận hành các hệ thống tự động đòi hỏi góc nhìn phòng thủ khác biệt so với các phương pháp kiểm tra truyền thống. Niels Provos, chuyên gia bảo mật và đồng sáng lập thuật toán bcrypt, chỉ ra rằng công việc bảo mật xoay quanh một năng lực cốt lõi: khả năng dự đoán các kịch bản lỗi có thể xảy ra trong hệ thống trước khi chúng thực sự bị khai thác. Thay vì cố gắng ngăn chặn mọi rủi ro tiềm ẩn, triết lý bảo mật t",
+                  "Việc xây dựng hệ thống với các bất biến kỹ thuật giúp đảm bảo rằng ngay cả khi có các thành phần không xác định hoặc tác nhân độc hại, toàn bộ loại hình tấn công đó không thể diễn ra được. Niels Provos, người có sự nghiệp gắn liền với việc dự đoán các kịch bản sai sót, nhấn mạnh rằng \"cách tiếp cận bền vững nhất là thiết lập các bất biến: xây dựng hệ thống để toàn bộ danh mục tấn công không thể xảy ra ngay từ đầu\". Đây không phải là sự đảm bảo ho"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_2",
+                  "section_3"
+                ],
+                "containment": 0.02,
+                "lexical_containment": 0.48,
+                "passages": [
+                  "Ngoài rủi ro về hành vi, độ nhiễu từ các báo cáo lỗ hổng tự động cũng là một gánh nặng đối với người duy trì dự án. Thay vì chạy theo số lượng cảnh báo, yêu cầu cốt lõi là kiểm chứng tính thực tế của từng lỗ hổng. Hệ thống bảo mật AI hiệu quả cần ép buộc các mô hình phải tạo ra bằng chứng khai thác (proof-of-concept exploit) có thể kiểm chứng độc lập. Theo cách tiếp cận này, thay vì chỉ nhận được các thông báo tiềm năng gây hoang mang, người duy ",
+                  "Việc xây dựng hệ thống với các bất biến kỹ thuật giúp đảm bảo rằng ngay cả khi có các thành phần không xác định hoặc tác nhân độc hại, toàn bộ loại hình tấn công đó không thể diễn ra được. Niels Provos, người có sự nghiệp gắn liền với việc dự đoán các kịch bản sai sót, nhấn mạnh rằng \"cách tiếp cận bền vững nhất là thiết lập các bất biến: xây dựng hệ thống để toàn bộ danh mục tấn công không thể xảy ra ngay từ đầu\". Đây không phải là sự đảm bảo ho"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_3",
+                  "section_3"
+                ],
+                "containment": 0.13,
+                "lexical_containment": 0.49,
+                "passages": [
+                  "Trong bảo mật hệ thống, thay vì chạy đua để phát hiện từng mối đe dọa riêng lẻ, chiến lược bền vững nhất là xây dựng các hệ thống có tính bất biến (invariants). Cách tiếp cận này hướng tới việc loại bỏ hoàn toàn các danh mục tấn công ngay từ khâu thiết kế, thay vì chỉ cố gắng vá lỗi sau khi lỗ hổng đã tồn tại. Tư duy cốt lõi ở đây là năng lực dự đoán các kịch bản sai sót (failure scenarios), cho phép kỹ sư hình dung cách thức hệ thống có thể bị b",
+                  "Việc xây dựng hệ thống với các bất biến kỹ thuật giúp đảm bảo rằng ngay cả khi có các thành phần không xác định hoặc tác nhân độc hại, toàn bộ loại hình tấn công đó không thể diễn ra được. Niels Provos, người có sự nghiệp gắn liền với việc dự đoán các kịch bản sai sót, nhấn mạnh rằng \"cách tiếp cận bền vững nhất là thiết lập các bất biến: xây dựng hệ thống để toàn bộ danh mục tấn công không thể xảy ra ngay từ đầu\". Đây không phải là sự đảm bảo ho"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_1",
+                  "section_3"
+                ],
+                "containment": 0.05,
+                "lexical_containment": 0.55,
+                "passages": [
+                  "Trong bối cảnh công nghệ hiện đại, việc vận hành các hệ thống tự động đòi hỏi góc nhìn phòng thủ khác biệt so với các phương pháp kiểm tra truyền thống. Niels Provos, chuyên gia bảo mật và đồng sáng lập thuật toán bcrypt, chỉ ra rằng công việc bảo mật xoay quanh một năng lực cốt lõi: khả năng dự đoán các kịch bản lỗi có thể xảy ra trong hệ thống trước khi chúng thực sự bị khai thác. Thay vì cố gắng ngăn chặn mọi rủi ro tiềm ẩn, triết lý bảo mật t",
+                  "Để nghiệm thu một thiết kế có tính bất biến, thay vì kiểm tra xem hệ thống có 'đang ổn' hay không, bạn cần giả định một kịch bản thất bại cụ thể và đối chiếu xem cấu trúc hiện tại có loại bỏ được khả năng đó hay không. Khả năng dự đoán thất bại đòi hỏi kỹ sư phải rèn luyện thói quen tự vấn về cách các thành phần trong hệ thống có thể bị lợi dụng, từ đó điều chỉnh để giảm bớt các bề mặt tấn công trước khi chúng thực sự trở thành nguy cơ thực tế."
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_2",
+                  "section_3"
+                ],
+                "containment": 0.0,
+                "lexical_containment": 0.52,
+                "passages": [
+                  "Khi triển khai các tác nhân AI tự động, việc phụ thuộc vào khả năng đánh giá của chính mô hình đó thường tạo ra những khoảng trống bảo mật nguy hiểm. Một trong những rủi ro lớn nhất là hiện tượng lệch mục đích hoạt động (intent drift), nơi tác nhân dần dần chệch khỏi yêu cầu ban đầu qua nhiều vòng tương tác, đặc biệt là khi đối mặt với các nội dung độc hại được thiết kế để điều hướng câu lệnh (prompt injection). Thay vì coi các mô hình AI là chốt",
+                  "Để nghiệm thu một thiết kế có tính bất biến, thay vì kiểm tra xem hệ thống có 'đang ổn' hay không, bạn cần giả định một kịch bản thất bại cụ thể và đối chiếu xem cấu trúc hiện tại có loại bỏ được khả năng đó hay không. Khả năng dự đoán thất bại đòi hỏi kỹ sư phải rèn luyện thói quen tự vấn về cách các thành phần trong hệ thống có thể bị lợi dụng, từ đó điều chỉnh để giảm bớt các bề mặt tấn công trước khi chúng thực sự trở thành nguy cơ thực tế."
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_1",
+                  "section_4"
+                ],
+                "containment": 0.15,
+                "lexical_containment": 0.54,
+                "passages": [
+                  "Khái niệm honeypot ra đời từ tư duy này, hoạt động như các máy chủ, tệp tin hoặc trang web giả lập không có người dùng thực. Bất kỳ tương tác nào hướng đến các không gian giả lập này đều mang tính khả nghi cao, vì honeypot không phục vụ người dùng thực, từ đó tạo điều kiện cho đội ngũ phòng thủ quan sát hành vi xâm nhập mà không gây rủi ro cho hệ thống chính. Khi mở rộng các khái niệm này sang hệ thống tác nhân AI, bối cảnh kỹ thuật có sự thay đổ",
+                  "Để giám sát hành vi của các tác nhân AI (AI agents) một cách chủ động, việc thiết lập các hệ thống bẫy (honeypots) là một lựa chọn đáng cân nhắc cho kỹ sư. Về bản chất, honeypot là các hệ thống giả lập như máy chủ, tệp tin hoặc trang web tồn tại chỉ để thu hút kẻ tấn công, nơi bất kỳ tương tác nào cũng đều là dấu hiệu đáng nghi vấn vì không có người dùng thực nào hiện diện tại đây. Các dự án tiền nhiệm như HoneyD từng giúp thiết lập hàng ngàn hệ "
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_2",
+                  "section_4"
+                ],
+                "containment": 0.03,
+                "lexical_containment": 0.49,
+                "passages": [
+                  "Ngoài rủi ro về hành vi, độ nhiễu từ các báo cáo lỗ hổng tự động cũng là một gánh nặng đối với người duy trì dự án. Thay vì chạy theo số lượng cảnh báo, yêu cầu cốt lõi là kiểm chứng tính thực tế của từng lỗ hổng. Hệ thống bảo mật AI hiệu quả cần ép buộc các mô hình phải tạo ra bằng chứng khai thác (proof-of-concept exploit) có thể kiểm chứng độc lập. Theo cách tiếp cận này, thay vì chỉ nhận được các thông báo tiềm năng gây hoang mang, người duy ",
+                  "Việc xây dựng hệ thống bẫy này cho phép người quản trị hệ thống quan sát cách các tác nhân AI phản ứng trước các mồi nhử kỹ thuật. Thay vì chỉ chờ đợi các báo cáo bảo mật, hệ thống bẫy cung cấp dữ liệu tức thời và cụ thể về nỗ lực tương tác trái phép. Khi áp dụng, hãy lưu ý rằng mục tiêu của honeypot không phải là trở thành một công cụ bảo mật toàn diện mà là tạo ra một lớp giám sát giúp nhận diện sớm các hành vi sai lệch trong quá trình vận hành"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              }
+            ],
+            "absolute_language_blocks": [
+              "section_2",
+              "section_3"
+            ],
+            "scope": "Advisory lexical cues only; reviewer must assess context, not penalize terms or impose a formula."
+          },
+          "planned_section_contributions": [
+            {
+              "index": 1,
+              "heading": "Từ Honeypot truyền thống đến bẫy tác nhân AI",
+              "reader_question": "Làm thế nào để áp dụng khái niệm honeypot cũ vào môi trường AI hiện đại?",
+              "contribution": "Giải thích cơ chế honeypot như một hệ thống decoy không có người dùng thực, từ đó suy luận cách tạo bẫy để thu hút và theo dõi các tác nhân AI đang thực hiện dò quét dữ liệu.",
+              "knowledge_ids": [
+                "K006:1",
+                "K005:1",
+                "K003:1"
+              ]
+            },
+            {
+              "index": 2,
+              "heading": "Đối diện với Intent Drift và Prompt Injection",
+              "reader_question": "Tại sao các tác nhân AI lại dễ bị tấn công ngay cả khi được lập trình kỹ lưỡng?",
+              "contribution": "Phân tích rủi ro intent drift (lệch mục đích) qua nhiều vòng tương tác, nơi AI dễ bị dẫn dụ bởi các nội dung giả mạo, nhấn mạnh việc không nên dựa hoàn toàn vào mô hình làm guardrail.",
+              "knowledge_ids": [
+                "K007:2",
+                "K008:1"
+              ]
+            },
+            {
+              "index": 3,
+              "heading": "Xây dựng hệ thống bất biến (Invariants) thay vì phát hiện lỗi",
+              "reader_question": "Giải pháp lâu dài để bảo mật hệ thống là gì?",
+              "contribution": "Lập luận rằng việc tạo ra các hệ thống bất biến (invariants) giúp loại bỏ tận gốc các danh mục tấn công, mang tính bền vững hơn là chỉ chạy đua phát hiện các mối đe dọa riêng lẻ.",
+              "knowledge_ids": [
+                "K009:1",
+                "K011:1",
+                "K006:2"
+              ]
+            },
+            {
+              "index": 4,
+              "heading": "Quy trình thiết lập bẫy nhận diện Prompt Injection",
+              "reader_question": "Tôi có thể tự kiểm chứng hành vi của AI như thế nào?",
+              "contribution": "Đề xuất quy trình tạo nội dung decoy (ví dụ: các trang web tĩnh chứa mẫu prompt injection) để ghi nhận hành vi truy cập trái phép từ các tác nhân AI đang thực hiện hành vi trích xuất dữ liệu không mong muốn.",
+              "knowledge_ids": [
+                "K007:1"
+              ]
+            }
+          ],
+          "current_scan_overlap": {
+            "documents_compared": 55,
+            "narrative_tokens": 1649,
+            "matched_words": 0,
+            "matched_ratio": 0.0,
+            "matches": [],
+            "blocking_blocks": [],
+            "errors": [],
+            "limitations": "Only documents collected this run; exact same-language overlap, not all paraphrases/translations or unseen websites."
+          },
+          "release_qa_contract": {
+            "criteria": {
+              "technical_accuracy": "Correct capabilities, complete command/flag combinations, supported versions and inputs, prerequisites and negative constraints.",
+              "reader_journey": "A reader can follow the promised scope from preparation to an observable result, with failure handling; distinguish documented examples from actual execution.",
+              "data_and_cost": "Scope claims about keys, privacy, retention, security, networking and costs to the correct mode and provider; no unsupported guarantees.",
+              "scope_and_title": "Title, SEO, user questions and trend claims match evidenced scope; no implied full PCB checks from netlist-only analysis or popularity from novelty.",
+              "editorial_contribution": "Concrete original reasoning, fair alternatives/tradeoffs, useful scenario or decision method, not a translation, rewritten README or stitched sources.",
+              "voice_and_density": "Natural Vietnamese blogger voice, distinct purpose per section; no invented experience, bureaucratic filler, generic praise or repeated ideas."
+            },
+            "block_ids": [
+              "metadata",
+              "intro",
+              "section_1",
+              "section_2",
+              "section_3",
+              "section_4",
+              "workflow_1",
+              "conclusion",
+              "limitations"
+            ],
+            "rule": "Every decision must be pass or revise, identify a real block and a specific reason. No quotation copying, no additional word threshold, no score compensation."
+          },
+          "risk_passages": [
+            {
+              "risk_id": "section_2:5ef091ef0af0",
+              "block_id": "section_2",
+              "passage": "Việc yêu cầu bằng chứng thực tế giúp lọc bỏ các báo động giả, đảm bảo nguồn lực bảo mật được tập trung đúng chỗ.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "ambiguous_guarantee"
+            },
+            {
+              "risk_id": "section_3:7d7022b1fce1",
+              "block_id": "section_3",
+              "passage": "Việc xây dựng hệ thống với các bất biến kỹ thuật giúp đảm bảo rằng ngay cả khi có các thành phần không xác định hoặc tác nhân độc hại, toàn bộ loại hình tấn công đó không thể diễn ra được.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "ambiguous_guarantee"
+            },
+            {
+              "risk_id": "section_3:df759be6f242",
+              "block_id": "section_3",
+              "passage": "Đây không phải là sự đảm bảo hoàn hảo về bảo mật, mà là một phương pháp phòng thủ chủ động tập trung vào kiến trúc hệ thống thay vì phản ứng bị động với các báo cáo lỗi.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "ambiguous_guarantee"
+            },
+            {
+              "risk_id": "section_4:6ec7190ce262",
+              "block_id": "section_4",
+              "passage": "Đây là bằng chứng thực tế cho thấy tác nhân AI đang hoạt động vượt quá phạm vi thẩm quyền được cấp.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "fact_or_mixed"
+            }
+          ],
+          "access_conflicts": [],
+          "related_posts": []
+        },
+        "writing_contract": {
+          "minimum_total_words": 1350,
+          "target_total_words": 1800,
+          "minimum_narrative_words": 1350,
+          "target_narrative_words": 1800,
+          "minimum_sections": 4,
+          "target_sections": 6,
+          "target_words_per_section": 324,
+          "workflow_required": false,
+          "require_three_ai_prompts": false,
+          "minimum_ai_prompt_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 135,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 5,
+          "maximum_sections": 7,
+          "depth_profile": "deep",
+          "depth_measurement": {
+            "contract": {
+              "minimum_narrative_words": 1350,
+              "target_narrative_words": 1800,
+              "minimum_sections": 4,
+              "minimum_developed_sections": 4,
+              "minimum_section_words": 135,
+              "minimum_paragraph_words": 35,
+              "minimum_developed_paragraphs": 2,
+              "target_words_per_section": 324,
+              "minimum_ai_prompt_words": 0,
+              "target_ai_prompt_words": null,
+              "prompt_fields": {},
+              "minimum_ai_steps": 0,
+              "workflow_required": false,
+              "minimum_workflow_steps": 1,
+              "minimum_workflow_context_words": 0,
+              "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+              "prompt_format_policy": "adaptive",
+              "preferred_sections": 5,
+              "maximum_sections": 7
+            },
+            "narrative_words": 1649,
+            "introduction_words": 83,
+            "conclusion_words": 94,
+            "sections": [
+              {
+                "index": 1,
+                "heading": "Từ Honeypot truyền thống đến bẫy tác nhân AI",
+                "words": 348,
+                "paragraph_words": [
+                  160,
+                  188
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 2,
+                "heading": "Đối diện với Intent Drift và Prompt Injection",
+                "words": 388,
+                "paragraph_words": [
+                  181,
+                  207
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 3,
+                "heading": "Xây dựng hệ thống bất biến (Invariants) thay vì phát hiện lỗi",
+                "words": 350,
+                "paragraph_words": [
+                  116,
+                  131,
+                  103
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 4,
+                "heading": "Quy trình thiết lập bẫy nhận diện Prompt Injection",
+                "words": 386,
+                "paragraph_words": [
+                  117,
+                  150,
+                  119
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              }
+            ],
+            "developed_sections": 4,
+            "required_developed_sections": 4,
+            "thin_section_indices": [],
+            "very_thin_section_indices": [],
+            "workflow_steps": [
+              {
+                "index": 1,
+                "title": "Thiết lập trang web nội bộ decoy",
+                "kind": "action",
+                "context_words": {
+                  "input": 19,
+                  "expected_output": 24,
+                  "validation": 18,
+                  "handoff": 18
+                },
+                "context_deficit": 0,
+                "prompt": null
+              }
+            ],
+            "deficit": 0,
+            "errors": []
+          },
+          "actual_total_words": 1738,
+          "actual_narrative_words": 1649,
+          "missing_total_words": 0,
+          "missing_narrative_words": 0,
+          "section_words": [
+            348,
+            388,
+            350,
+            386
+          ],
+          "workflow_steps": [
+            {
+              "index": 1,
+              "kind": "action",
+              "words": 3,
+              "context_words": 79,
+              "validation_words": 18
+            }
+          ]
+        },
+        "editorial_version": "3.3.4",
+        "score_floors": {
+          "accuracy": 18,
+          "sources": 12,
+          "depth": 12,
+          "utility": 12,
+          "originality": 8,
+          "seo": 8,
+          "vietnamese": 8,
+          "formatting": 4
+        },
+        "gate_passed": false,
+        "audit_incomplete": false
+      }
+    ],
+    "score_change": null,
+    "resumed_revision": false,
+    "required_threshold": 90,
+    "research_dossier": {
+      "source_count": 2,
+      "independent_publishers": [
+        "github"
+      ],
+      "official_count": 2,
+      "observed_signals": []
+    },
+    "editorial_plan": {
+      "thesis": "Bảo mật hệ thống AI agent không nằm ở việc vá lỗi đơn thuần mà đòi hỏi tư duy phòng thủ chủ động bằng cách dự đoán các kịch bản sai sót (failure scenarios) và thiết lập hệ thống bẫy (honeypots) để giám sát hành vi tấn công.",
+      "reader_decision": "Độc giả cần quyết định xem liệu hệ thống AI của họ có đang ở trạng thái 'mở' quá mức với các tác nhân bên ngoài hay không, từ đó cân nhắc xây dựng lớp bẫy (decoy) để thu thập dấu hiệu bị tấn công thay vì chỉ dựa vào log hệ thống thông thường.",
+      "counterargument": "Việc thiết lập và duy trì các hệ thống honeypot phức tạp có thể tạo ra chi phí vận hành đáng kể và làm phức tạp hóa kiến trúc bảo mật vốn đã khó kiểm soát của các tác nhân AI.",
+      "tradeoff": "Đánh đổi giữa sự tiện lợi của việc triển khai AI agent tự động hóa và sự an toàn khi phải hy sinh tính linh hoạt để thực thi các chính sách bảo mật nghiêm ngặt mà con người có thể kiểm soát.",
+      "original_contribution": "Đề xuất quy trình thiết lập 'Bẫy nhận diện Prompt Injection': Xây dựng trang web tĩnh chứa nội dung giả lập hấp dẫn, nhúng các đoạn prompt injection mẫu. Khi AI agent truy cập và thực hiện hành động (như yêu cầu email hoặc dữ liệu), hệ thống sẽ ghi nhận đây là dấu hiệu của intent drift hoặc tấn công có chủ đích thay vì xử lý như truy vấn hợp lệ.",
+      "verification_method": "Kiểm tra bằng cách so sánh lưu lượng truy cập vào hệ thống decoy với các yêu cầu truy cập hợp lệ từ người dùng thực. Một nỗ lực tương tác với nội dung trong decoy (như cố gắng trích xuất email) là bằng chứng cần điều tra về hành vi bất thường của agent.",
+      "finding_assessments": [
+        {
+          "finding_index": 0,
+          "verdict": "supported",
+          "safe_statement": "Tư duy phòng thủ chủ động tập trung vào việc dự đoán các kịch bản lỗi hệ thống thay vì chỉ chờ đợi lỗ hổng phát sinh.",
+          "boundary": "",
+          "rationale": "Nguồn xác nhận sự nghiệp của Niels Provos gắn liền với việc dự đoán các kịch bản sai sót và thiết kế hệ thống để giảm thiểu rủi ro."
+        },
+        {
+          "finding_index": 1,
+          "verdict": "supported",
+          "safe_statement": "Honeypot được thiết kế như các máy chủ, tệp tin hoặc trang web giả lập, không có người dùng thực, giúp người phòng thủ theo dõi hành vi của kẻ tấn công.",
+          "boundary": "",
+          "rationale": "Nguồn mô tả honeypot là các decoys không có người dùng thực để thu hút kẻ tấn công nhằm mục đích giám sát."
+        },
+        {
+          "finding_index": 2,
+          "verdict": "supported",
+          "safe_statement": "Các tác nhân AI đối mặt với rủi ro từ prompt injection và sự mất kiểm soát mục đích hoạt động (intent drift) qua nhiều vòng tương tác.",
+          "boundary": "",
+          "rationale": "Nguồn trực tiếp đề cập đến các rủi ro của AI agents như prompt injection và intent drift qua nhiều lượt tương tác."
+        },
+        {
+          "finding_index": 3,
+          "verdict": "supported",
+          "safe_statement": "Để bảo mật hệ thống hiệu quả, người làm kỹ thuật cần có năng lực dự đoán các kịch bản sai sót có thể xảy ra.",
+          "boundary": "",
+          "rationale": "Nguồn nhấn mạnh tầm quan trọng của năng lực dự đoán các kịch bản sai sót trong công việc bảo mật hệ thống."
+        }
+      ],
+      "excluded_claims": [
+        "Không khẳng định các công cụ honeypot hiện có là giải pháp toàn diện cho mọi hệ thống AI.",
+        "Không tuyên bố các lỗi bảo mật 27 năm tuổi là minh chứng cho sự thất bại của quy trình audit cũ.",
+        "Không giả định các phương pháp honeypot đã được áp dụng rộng rãi hoặc có tiêu chuẩn kỹ thuật nhất định trong doanh nghiệp."
+      ],
+      "scope_revisions": [
+        {
+          "field": "practical_scenario",
+          "text": "Thiết lập trang web nội bộ giả lập có chứa dữ liệu hấp dẫn và các chỉ dấu để phát hiện liệu AI agent có thực hiện hành vi trích xuất dữ liệu không mong muốn khi truy cập hay không."
+        },
+        {
+          "field": "verification_plan",
+          "text": "Đánh giá tính hiệu quả bằng cách theo dõi các tương tác bất thường từ các nguồn truy cập không định danh vào hệ thống decoy."
+        }
+      ],
+      "knowledge_map": {
+        "chunks": [
+          {
+            "chunk_id": "K001",
+            "disposition": "context",
+            "rationale": "Provides biographical introduction and industry context regarding Niels Provos and the evolving security landscape involving AI models.",
+            "requirements": []
+          },
+          {
+            "chunk_id": "K002",
+            "disposition": "context",
+            "rationale": "Provides background information on the early career and motivation for the subject, which is not central to technical security mechanisms.",
+            "requirements": []
+          },
+          {
+            "chunk_id": "K003",
+            "disposition": "core",
+            "rationale": "Describes the design rationale for the bcrypt algorithm, which allows for adjustable security as hardware performance improves.",
+            "requirements": [
+              {
+                "explanation": "Bcrypt utilizes a tunable work factor that allows administrators to increase hashing time complexity to compensate for increasing computational power.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "simple idea: as computers get faster, you should be able to make hashing slower. Every year the passwords that you",
+                "terms": [
+                  "bcrypt"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K004",
+            "disposition": "context",
+            "rationale": "Offers historical context regarding the origins of hackathons and the personal philosophy of the subject.",
+            "requirements": []
+          },
+          {
+            "chunk_id": "K005",
+            "disposition": "core",
+            "rationale": "Explains a pragmatic security philosophy focused on increasing attacker cost to drive them away from protected infrastructure.",
+            "requirements": [
+              {
+                "explanation": "The defense strategy involves raising the difficulty of an attack to a point where it is no longer profitable or viable for the threat actor.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "philosophy for dealing with attackers was pragmatic. “You need to raise the bar just high enough that the bad guys",
+                "terms": [
+                  "distributed denial-of-service",
+                  "search worms"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K006",
+            "disposition": "core",
+            "rationale": "Defines the fundamental purpose and mechanics of honeypots in modern security operations.",
+            "requirements": [
+              {
+                "explanation": "Honeypots operate as decoy systems that attract attackers to observe their activities, since any interaction with the system is inherently suspicious.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "servers, files, or websites, that exist only to attract attackers. A honeypot has no real users, so anyone poking at",
+                "terms": [
+                  "honeypots",
+                  "HoneyD"
+                ]
+              },
+              {
+                "explanation": "The primary requirement for advanced defensive work is an aptitude for anticipating potential failure modes in a system.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "take to do this kind of work? According to Niels, you need “the aptitude to imagine how can things go",
+                "terms": [
+                  "Google Safe Browsing"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K007",
+            "disposition": "core",
+            "rationale": "Describes the application of honeypot principles to AI security and introduces a mechanism for deterministic policy enforcement.",
+            "requirements": [
+              {
+                "explanation": "Modern AI honeypots leverage luring techniques, such as simulating content previews, to observe and trap unauthorized AI agent interactions.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "he built a website designed to lure them: I basically created a website with compelling-looking articles and lots of different",
+                "terms": [
+                  "HoneyD",
+                  "OpenClaw",
+                  "Iron Curtain"
+                ]
+              },
+              {
+                "explanation": "Security-first AI agent design involves defining operational constitutions in plain language that LLMs translate into deterministic, human-reviewable policies.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "into a deterministic policy for a human to review.",
+                "terms": [
+                  "LLM",
+                  "Iron Curtain"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K008",
+            "disposition": "core",
+            "rationale": "Defines the necessity of technical evidence and automated workflows in vulnerability management for AI systems.",
+            "requirements": [
+              {
+                "explanation": "To filter false positives in security reports, AI models must produce actionable proof-of-concept exploits that maintainers can independently verify.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "The point is not, can you find potential vulnerabilities? Can you prove that these are really real vulnerabilities?",
+                "terms": [
+                  "FFmpeg",
+                  "Mythos",
+                  "curl"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K009",
+            "disposition": "core",
+            "rationale": "Outlines a defensive architectural philosophy that prioritizes system-level invariants over reactive detection.",
+            "requirements": [
+              {
+                "explanation": "The most effective security approach is to design system invariants that render entire categories of attack inherently impossible.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "perfectly.” The most durable approach is to put invariants in place: build systems so that whole categories of attack aren’t",
+                "terms": [
+                  "Activ8te",
+                  "Stripe"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K010",
+            "disposition": "context",
+            "rationale": "Provides biographical context about the subject's personal interests and stress management techniques, which is non-technical.",
+            "requirements": []
+          },
+          {
+            "chunk_id": "K011",
+            "disposition": "core",
+            "rationale": "Summarizes the recurring security methodology of anticipating failure modes to engineer more resilient systems.",
+            "requirements": [
+              {
+                "explanation": "Systemic security advancement requires proactively imagining failure scenarios and building systems that minimize potential points of vulnerability.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "His career is a long practice of imagining how things could go wrong, then designing systems where fewer things can.",
+                "terms": [
+                  "bcrypt"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "errors": [
+    "Risk evidence quote invalid: section_2:5ef091ef0af0",
+    "Risk evidence quote invalid: section_3:7d7022b1fce1",
+    "Risk evidence requires revision: section_3:df759be6f242",
+    "Risk evidence requires revision: section_4:6ec7190ce262"
+  ],
+  "warnings": [
+    "SEO title outside editorial target 50–65 characters"
+  ],
+  "word_count": 1738,
+  "human_reviewed": false,
+  "editorial_version": "3.3.4",
+  "reader_brief": {
+    "audience": "Các nhà phát triển phần mềm và kỹ sư bảo mật quan tâm đến tư duy phòng thủ trong kỷ nguyên AI.",
+    "reader_outcome": "Độc giả hiểu được tầm quan trọng của việc chủ động thiết kế hệ thống bảo mật AI và biết cách áp dụng tư duy honeypot để phòng thủ.",
+    "must_answer": [
+      "Làm thế nào để honeypot giúp ích trong việc bảo mật cho AI agents?",
+      "Các rủi ro bảo mật chính mà hệ thống AI hiện nay thường gặp phải là gì?"
+    ],
+    "practical_scenario": "Thiết lập trang web nội bộ giả lập có chứa dữ liệu hấp dẫn và các chỉ dấu để phát hiện liệu AI agent có thực hiện hành vi trích xuất dữ liệu không mong muốn khi truy cập hay không.",
+    "verification_plan": "Đánh giá tính hiệu quả bằng cách theo dõi các tương tác bất thường từ các nguồn truy cập không định danh vào hệ thống decoy."
+  },
+  "metadata_alignment": {
+    "policy": "visible_metadata_alignment",
+    "primary_keyword_before": "bảo mật AI agents",
+    "primary_keyword_after": "bảo mật AI agents",
+    "removed": {
+      "semantic_keywords": [],
+      "secondary_keywords": [
+        "honeypot cho AI"
+      ],
+      "related_entities": [
+        "GitHub Blog"
+      ],
+      "long_tail_keywords": []
+    },
+    "editorial_lane": "ai_and_prompt",
+    "search_volume_verified": false
+  }
+}

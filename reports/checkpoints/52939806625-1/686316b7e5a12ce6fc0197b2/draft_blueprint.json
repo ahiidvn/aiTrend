@@ -1,0 +1,189 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_blueprint",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T09:30:05.009165+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T09:35:52.836926+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [
+    "Assign every source knowledge requirement to exactly one primary explanatory section"
+  ],
+  "data": {
+    "title": "Tư duy phòng thủ chủ động: Bài học bảo mật AI từ Niels Provos",
+    "seo_title": "Bảo mật AI Agents và tư duy phòng thủ chủ động",
+    "description": "Phân tích cách ứng dụng tư duy honeypot và dự đoán kịch bản lỗi của Niels Provos để xây dựng hệ thống bảo mật AI bền vững, chống lại prompt injection.",
+    "slug": "bao-mat-ai-agents-tu-duy-phong-thu-chu-dong",
+    "category": "coding",
+    "tags": [
+      "AI",
+      "bảo mật",
+      "honeypot",
+      "prompt injection",
+      "Niels Provos"
+    ],
+    "summary": "Bảo mật AI không đơn thuần là vá lỗi. Bằng cách dự đoán kịch bản sai sót và thiết lập hệ thống bẫy (honeypot), kỹ sư có thể giám sát và ngăn chặn hành vi bất thường từ các tác nhân AI một cách chủ động.",
+    "introduction": "Trong kỷ nguyên AI, nhiều hệ thống vận hành với các tác nhân tự động mà thiếu đi lớp kiểm soát chặt chẽ. Niels Provos, chuyên gia bảo mật kỳ cựu, cho rằng chìa khóa của bảo mật không nằm ở việc phát hiện lỗi một cách bị động, mà ở 'năng lực dự đoán các kịch bản sai sót'. Việc tin tưởng hoàn toàn vào các mô hình AI mà không có cơ chế bảo vệ là một rủi ro hiện hữu.",
+    "introduction_claims": [
+      {
+        "claim": "Bảo mật hiệu quả đòi hỏi năng lực dự đoán các kịch bản sai sót có thể xảy ra trong hệ thống.",
+        "source_id": "fa13e0a87dca4e65",
+        "excerpt": "need “the aptitude to imagine how can things go wrong.” Honeypots, from HoneyD to AI agents That brings"
+      },
+      {
+        "claim": "Các tác nhân AI hiện đại đối mặt với rủi ro từ tấn công prompt injection và sự mất kiểm soát mục đích hoạt động.",
+        "source_id": "fa13e0a87dca4e65",
+        "excerpt": "Agents can misbehave because of prompt injection or intent drift over multiple turns, and many people run tools like OpenClaw"
+      }
+    ],
+    "section_plans": [
+      {
+        "heading": "Từ Honeypot truyền thống đến bẫy tác nhân AI",
+        "reader_question": "Làm thế nào để áp dụng khái niệm honeypot cũ vào môi trường AI hiện đại?",
+        "contribution": "Giải thích cơ chế honeypot như một hệ thống decoy không có người dùng thực, từ đó suy luận cách tạo bẫy để thu hút và theo dõi các tác nhân AI đang thực hiện dò quét dữ liệu.",
+        "knowledge_ids": [
+          "K006:1",
+          "K007:1"
+        ]
+      },
+      {
+        "heading": "Đối diện với Intent Drift và Prompt Injection",
+        "reader_question": "Tại sao các tác nhân AI lại dễ bị tấn công ngay cả khi được lập trình kỹ lưỡng?",
+        "contribution": "Phân tích rủi ro intent drift (lệch mục đích) qua nhiều vòng tương tác, nơi AI dễ bị dẫn dụ bởi các nội dung giả mạo, nhấn mạnh việc không nên dựa hoàn toàn vào mô hình làm guardrail.",
+        "knowledge_ids": [
+          "K007:2",
+          "K008:1"
+        ]
+      },
+      {
+        "heading": "Xây dựng hệ thống bất biến (Invariants) thay vì phát hiện lỗi",
+        "reader_question": "Giải pháp lâu dài để bảo mật hệ thống là gì?",
+        "contribution": "Lập luận rằng việc tạo ra các hệ thống bất biến (invariants) giúp loại bỏ tận gốc các danh mục tấn công, mang tính bền vững hơn là chỉ chạy đua phát hiện các mối đe dọa riêng lẻ.",
+        "knowledge_ids": [
+          "K009:1",
+          "K011:1"
+        ]
+      },
+      {
+        "heading": "Quy trình thiết lập bẫy nhận diện Prompt Injection",
+        "reader_question": "Tôi có thể tự kiểm chứng hành vi của AI như thế nào?",
+        "contribution": "Đề xuất quy trình tạo nội dung decoy (ví dụ: các trang web tĩnh chứa mẫu prompt injection) để ghi nhận hành vi truy cập trái phép từ các tác nhân AI đang thực hiện hành vi trích xuất dữ liệu không mong muốn.",
+        "knowledge_ids": [
+          "K007:1"
+        ]
+      }
+    ],
+    "conclusion": "Bảo mật AI cần bước chuyển đổi từ tư duy vá lỗi sang tư duy thiết kế dựa trên dự đoán rủi ro. Việc xây dựng các hệ thống bẫy (decoy) và thiết lập chính sách bất biến là những bước đi thiết thực giúp kỹ sư chủ động trước các hành vi bất thường, thay vì để hệ thống phó mặc cho các tác nhân AI mất kiểm soát.",
+    "conclusion_claims": [
+      {
+        "claim": "Sự phát triển bảo mật có hệ thống đòi hỏi dự đoán chủ động các kịch bản sai sót và tối thiểu hóa điểm yếu.",
+        "source_id": "fa13e0a87dca4e65",
+        "excerpt": "His career is a long practice of imagining how things could go wrong, then designing systems where fewer things can."
+      }
+    ],
+    "limitations": [
+      "Bài viết dựa trên phân tích tư duy bảo mật, không cung cấp tài liệu hướng dẫn kỹ thuật chi tiết cho một nền tảng cụ thể.",
+      "Hiệu quả thực tế của việc thiết lập bẫy AI phụ thuộc vào kiến trúc hệ thống riêng biệt của từng doanh nghiệp."
+    ],
+    "editorial_notes": [
+      "Bài viết tập trung vào tư duy kiến trúc bảo mật của Niels Provos thay vì các công cụ thương mại cụ thể.",
+      "Khuyến khích độc giả áp dụng tư duy dự đoán thay vì tìm kiếm giải pháp 'bạc' (silver bullet) cho vấn đề bảo mật AI."
+    ],
+    "workflow_steps": [
+      {
+        "kind": "action",
+        "title": "Thiết lập trang web nội bộ decoy",
+        "input": "Trang web nội bộ chứa các file giả định hấp dẫn và các mẫu prompt injection làm chỉ dấu.",
+        "prompt": "Không yêu cầu.",
+        "expected_output": "Ghi nhận log truy cập từ các agent lạ cố gắng tương tác hoặc trích xuất dữ liệu từ các liên kết trong decoy.",
+        "validation": "So sánh log truy cập với danh sách các agent đã được cấp quyền truy cập hợp lệ.",
+        "handoff": "Điều tra nguồn gốc truy cập nếu phát hiện hành vi tương tác ngoài phạm vi cho phép."
+      }
+    ]
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_sections_3_4_a1",
+  "topic": {
+    "product": "significant-gravitas/autogpt",
+    "event": "GitHub - Significant-Gravitas/AutoGPT: AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+    "feature": "GitHub - Significant-Gravitas/AutoGPT: AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - Significant-Gravitas/AutoGPT: AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - Significant-Gravitas/AutoGPT: AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "AI automation projects recently pushed"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "16c9f5497dae09c1",
+      "4e46fb638ffabee8",
+      "845a79631c540ab9"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 9,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "16c9f5497dae09c1",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT",
+      "title": "GitHub - Significant-Gravitas/AutoGPT: AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+      "source": "AI automation projects recently pushed",
+      "source_id": "v30_workflows_recent",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2023-03-16T09:21:07+00:00",
+      "updated": "2026-12-31T09:18:37+00:00",
+      "accessed": "2026-12-31T09:30:31.378745+00:00",
+      "author": "",
+      "signal": 188844,
+      "publisher": "github:significant-gravitas",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/Significant-Gravitas/AutoGPT",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2026-12-31T09:26:05+00:00",
+        "comments": 0,
+        "star_change": 4,
+        "observation_hours": 1.49
+      },
+      "technical_links": [
+        "https://github.com/Significant-Gravitas/AutoGPT/blob/master/README.zh.md",
+        "https://github.com/Significant-Gravitas/AutoGPT/blob/master/autogpt_platform/README.md",
+        "https://github.com/Significant-Gravitas/AutoGPT/blob/master/classic/README.md",
+        "https://github.com/Significant-Gravitas/AutoGPT/blob/master/classic/forge/README.md",
+        "https://github.com/Significant-Gravitas/AutoGPT/blob/master/CONTRIBUTING.md"
+      ]
+    },
+    {
+      "id": "4e46fb638ffabee8",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/blob/master/README.zh.md",
+      "title": "AutoGPT/README.zh.md at master · Significant-Gravitas/AutoGPT",
+      "source": "AI automation projects recently pushed",
+      "source_id": "v30_workflows_recent",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T09:45:43.716137+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:significant-gravitas",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true,
+        "supplemental_official_doc": false,
+        "document_role": "project_documentation"
+      }
+    },
+    {
+      "id": "845a79631c540ab9",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/blob/master/autogpt_platform/README.md",
+      "title": "AutoGPT/autogpt_platform/README.md at master · Significant-Gravitas/AutoGPT",
+      "source": "AI automation projects recently pushed",
+      "source_id": "v30_workflows_recent",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T09:45:44.683101+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:significant-gravitas",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true,
+        "supplemental_official_doc": false,
+        "document_role": "project_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "sections": [
+      {
+        "index": 3,
+        "markdown": "Khi đã chuẩn bị đầy đủ hạ tầng Docker, việc khởi chạy hệ thống yêu cầu sự cẩn trọng với các tệp cấu hình môi trường. Hệ thống AutoGPT không thể khởi động thành công nếu thiếu khóa mã hóa cần thiết, cụ thể là biến ENCRYPTION_KEY, vì đây là thành phần cốt lõi để bảo vệ các thông tin xác thực nhạy cảm mà bạn sẽ cung cấp sau này. Quy trình thực hành tốt nhất là sử dụng các công cụ khởi tạo tự động như lệnh make init-env, vốn có khả năng sao chép tệp .env.default thành .env mà không bao giờ ghi đè lên các giá trị hoặc tệp tin mà bạn đã tùy chỉnh trước đó.\n\nSau khi các tệp cấu hình đã sẵn sàng, bạn có thể triển khai toàn bộ hệ thống ở chế độ nền bằng lệnh docker compose up -d. Việc này sẽ kích hoạt các dịch vụ backend cần thiết theo định nghĩa trong tệp docker-compose.yml. Một lưu ý quan trọng là không nên coi đây là bước cuối cùng, mà cần quan sát trạng thái của các container để đảm bảo chúng chuyển sang trạng thái sẵn sàng (ready) trước khi thực hiện bất kỳ tương tác quản trị nào. Nếu bạn đang nâng cấp một phiên bản đang chạy, hãy tránh việc khởi tạo lại môi trường, thay vào đó hãy ưu tiên bảo lưu các tệp .env hiện có để giữ tính toàn vẹn cho dữ liệu hệ thống.",
+        "claims": [
+          {
+            "claim": "Hệ thống tự triển khai yêu cầu khóa mã hóa và tệp môi trường .env để khởi động backend.",
+            "source_id": "845a79631c540ab9",
+            "excerpt": "The backend refuses to start without ENCRYPTION_KEY"
+          },
+          {
+            "claim": "Lệnh make init-env khởi tạo các tệp môi trường nhưng không ghi đè lên tệp đã tồn tại.",
+            "source_id": "845a79631c540ab9",
+            "excerpt": "It never overwrites an existing file or a value you set."
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "markdown": "Sau khi hệ thống khởi chạy, việc nghiệm thu không chỉ dừng lại ở việc kiểm tra xem giao diện web có phản hồi tại cổng 3000 hay không, mà còn cần đảm bảo quyền quản trị được thiết lập đúng đắn. Để kiểm chứng trạng thái thực tế của các dịch vụ, bạn có thể thực hiện lệnh `docker compose ps` để quan sát danh sách các container đang chạy. Đây là cách nhanh nhất để phát hiện lỗi nếu có bất kỳ thành phần nào bị dừng đột ngột hoặc không khởi tạo được.\n\nĐể đảm bảo instance AutoGPT của bạn được vận hành bởi đúng người dùng, bạn cần thực thi lệnh quản trị nhằm thăng quyền cho tài khoản của mình. Cụ thể, sau khi truy cập giao diện tại http://localhost:3000 và hoàn tất tạo tài khoản, bạn cần chạy lệnh bên dưới từ terminal của máy chủ:\n\n`docker exec autogpt autogpt-admin promote [redacted-email]`\n\nViệc này giúp gắn quyền quản trị viên vào tài khoản đã tạo, từ đó cho phép bạn kiểm soát các tùy chỉnh sâu hơn bên trong ứng dụng. Hãy luôn đối chiếu email sử dụng trong lệnh này với tài khoản bạn đã đăng ký trên giao diện web để đảm bảo quyền truy cập được cấp đúng mục tiêu, tránh các lỗ hổng quản trị không đáng có.",
+        "claims": [
+          {
+            "claim": "Cần thực thi lệnh quản trị sau khi container khởi chạy để thiết lập tài khoản quản trị viên cho instance tự host.",
+            "source_id": "16c9f5497dae09c1",
+            "excerpt": "the first boot a few minutes, then open http://localhost:3000 , create your account, and make it the administrator: docker exec"
+          }
+        ]
+      }
+    ]
+  }
+}

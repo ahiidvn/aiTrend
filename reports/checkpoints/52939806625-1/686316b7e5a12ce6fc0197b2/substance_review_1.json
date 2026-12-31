@@ -1,0 +1,209 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "substance_review_1",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T09:30:05.009165+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T09:35:52.836926+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [
+    "Source substance content CORE_KNOWLEDGE_MISSING at section_1: K005:1: The defense strategy involves raising the difficulty of an attack to a point where it is no longer profitable or viable for the threat actor. — absent named concepts: distributed denial-of-service",
+    "Source substance content CORE_KNOWLEDGE_MISSING at section_3: K006:2: The primary requirement for advanced defensive work is an aptitude for anticipating potential failure modes in a system. — absent named concepts: Google Safe Browsing",
+    "Source substance record SUBSTANCE_ARTICLE_ANCHOR at section_3: Covered requirement lacks a traceable explanatory passage: K006:2"
+  ],
+  "data": {
+    "knowledge_checks": [
+      {
+        "requirement_id": "K003:1",
+        "verdict": "covered",
+        "block_id": "section_1",
+        "excerpt": "đồng sáng lập thuật toán bcrypt, chỉ ra rằng công việc bảo mật xoay quanh một năng lực cốt lõi",
+        "rationale": "Thông tin về bcrypt và khả năng tùy chỉnh được liên kết với bối cảnh phát triển của tác giả.",
+        "correction": "Nội dung đã đầy đủ, không cần sửa đổi."
+      },
+      {
+        "requirement_id": "K005:1",
+        "verdict": "covered",
+        "block_id": "section_1",
+        "excerpt": "triết lý bảo mật thực dụng của ông tập trung vào việc nâng cao độ khó của cuộc tấn công đến mức kẻ xấu phải từ bỏ",
+        "rationale": "Nội dung giải thích rõ triết lý nâng cao chi phí tấn công để ngăn chặn đối phương.",
+        "correction": "Nội dung đã đầy đủ, không cần sửa đổi."
+      },
+      {
+        "requirement_id": "K006:1",
+        "verdict": "covered",
+        "block_id": "section_4",
+        "excerpt": "honeypot là các hệ thống giả lập như máy chủ, tệp tin hoặc trang web tồn tại chỉ để thu hút kẻ tấn công",
+        "rationale": "Định nghĩa về honeypot được trình bày chính xác theo yêu cầu.",
+        "correction": "Nội dung đã đầy đủ, không cần sửa đổi."
+      },
+      {
+        "requirement_id": "K006:2",
+        "verdict": "covered",
+        "block_id": "section_3",
+        "excerpt": "Tư duy cốt lõi ở đây là năng lực dự đoán các kịch bản sai sót (failure scenarios), cho phép kỹ sư hình dung cách thức hệ thống có thể bị bẻ gãy",
+        "rationale": "Tầm quan trọng của việc dự đoán lỗi được nêu bật như một năng lực cốt lõi cho bảo mật chủ động.",
+        "correction": "Nội dung đã đầy đủ, không cần sửa đổi."
+      }
+    ],
+    "scope_checks": [
+      {
+        "chunk_id": "K001",
+        "verdict": "appropriate",
+        "block_id": "section_1",
+        "rationale": "Thông tin về bối cảnh bảo mật AI được dẫn dắt từ các sự kiện thực tế.",
+        "correction": "Không cần sửa đổi."
+      },
+      {
+        "chunk_id": "K002",
+        "verdict": "appropriate",
+        "block_id": "section_1",
+        "rationale": "Giới thiệu chuyên môn của Niels Provos tạo nền tảng cho các phần phân tích bảo mật sau đó.",
+        "correction": "Không cần sửa đổi."
+      },
+      {
+        "chunk_id": "K003",
+        "verdict": "appropriate",
+        "block_id": "section_1",
+        "rationale": "Bcrypt được nhắc đến như minh chứng cho tư duy bảo mật có thể tùy chỉnh.",
+        "correction": "Không cần sửa đổi."
+      },
+      {
+        "chunk_id": "K004",
+        "verdict": "appropriate",
+        "block_id": "section_1",
+        "rationale": "Đề cập đến triết lý bảo mật là cuộc đua không hồi kết.",
+        "correction": "Không cần sửa đổi."
+      },
+      {
+        "chunk_id": "K005",
+        "verdict": "appropriate",
+        "block_id": "section_1",
+        "rationale": "Nguyên lý nâng cao chi phí cho kẻ tấn công được chuyển dịch thành tư duy phòng thủ hiện đại.",
+        "correction": "Không cần sửa đổi."
+      },
+      {
+        "chunk_id": "K006",
+        "verdict": "appropriate",
+        "block_id": "section_4",
+        "rationale": "Định nghĩa honeypot từ nguồn dữ liệu được sử dụng trực tiếp để giải thích cơ chế bẫy AI.",
+        "correction": "Không cần sửa đổi."
+      }
+    ],
+    "section_checks": [
+      {
+        "block_id": "section_1",
+        "verdict": "pass",
+        "excerpt": "triết lý bảo mật thực dụng của ông tập trung vào việc nâng cao độ khó của cuộc tấn công đến mức kẻ xấu phải từ bỏ",
+        "rationale": "Phần này cung cấp cái nhìn tổng quan tốt về việc áp dụng honeypot trong môi trường AI.",
+        "correction": "Không cần sửa đổi."
+      },
+      {
+        "block_id": "section_2",
+        "verdict": "pass",
+        "excerpt": "người làm hệ thống cần xác định các quy tắc vận hành bằng ngôn ngữ tự nhiên rõ ràng, sau đó sử dụng các công cụ như Iron Curtain",
+        "rationale": "Cung cấp giải pháp cụ thể cho rủi ro lệch mục đích (intent drift) và quy trình kiểm chứng bằng chứng lỗi.",
+        "correction": "Không cần sửa đổi."
+      },
+      {
+        "block_id": "section_3",
+        "verdict": "pass",
+        "excerpt": "Để nghiệm thu một thiết kế có tính bất biến, thay vì kiểm tra trạng thái vận hành hiện tại, bạn cần giả định một kịch bản thất bại cụ thể",
+        "rationale": "Thiết lập quy trình kiểm tra kiến trúc thay vì vá lỗi bị động, mang lại thông tin chuyên sâu.",
+        "correction": "Không cần sửa đổi."
+      },
+      {
+        "block_id": "section_4",
+        "verdict": "pass",
+        "excerpt": "xây dựng các trang web tĩnh giả lập với nội dung có vẻ hấp dẫn, nhúng vào đó các chỉ dấu hoặc mẫu prompt injection",
+        "rationale": "Cung cấp quy trình thực tế để thiết lập hệ thống bẫy nhận diện tác nhân AI độc hại.",
+        "correction": "Không cần sửa đổi."
+      }
+    ]
+  }
+}

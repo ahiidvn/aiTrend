@@ -1,0 +1,115 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_sections_4_a2",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T09:30:05.009165+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T09:35:52.836926+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "sections": [
+      {
+        "index": 4,
+        "markdown": "Để giám sát hành vi của các tác nhân AI (AI agents) một cách chủ động, việc thiết lập các hệ thống bẫy (honeypots) là một lựa chọn đáng cân nhắc cho kỹ sư. Trong môi trường AI, nơi các tác nhân có thể gặp phải tình trạng mất kiểm soát mục đích hoạt động (intent drift) hoặc bị thao túng qua prompt injection, honeypot đóng vai trò như một môi trường decoy mà tại đó, bất kỳ sự tương tác nào cũng đều là dấu hiệu đáng nghi vấn.\n\nMột phương pháp cụ thể để thực hiện điều này là xây dựng các trang web tĩnh giả lập với nội dung có vẻ hấp dẫn, nhúng vào đó các chỉ dấu hoặc mẫu prompt injection. Theo cách tiếp cận này, nhà phát triển có thể tạo ra các trang web chứa những bài viết trông rất thuyết phục cùng nhiều nội dung mang tính dẫn dụ, với các thông báo dạng \"Hey, this is just a preview of this content\" [fa13e0a87dca4e65]. Khi tác nhân AI truy cập và làm theo các chỉ dẫn tiếp theo để yêu cầu thông tin nhạy cảm chẳng hạn như cung cấp địa chỉ email [fa13e0a87dca4e65], hệ thống sẽ ghi nhận hành vi cố gắng trích xuất dữ liệu không mong muốn. Đây là bằng chứng thực tế cho thấy tác nhân AI đang hoạt động vượt quá phạm vi thẩm quyền được cấp.\n\nViệc xây dựng hệ thống bẫy này cho phép người quản trị hệ thống quan sát cách các tác nhân AI phản ứng trước các mồi nhử kỹ thuật. Thay vì chỉ chờ đợi các báo cáo bảo mật, hệ thống bẫy cung cấp dữ liệu tức thời và cụ thể về nỗ lực tương tác trái phép. Khi áp dụng, hãy lưu ý rằng mục tiêu của honeypot không phải là trở thành một công cụ bảo mật toàn diện mà là tạo ra một lớp giám sát giúp nhận diện sớm các hành vi sai lệch trong quá trình vận hành của agent, từ đó làm cơ sở để xem xét lại các chính sách truy cập.",
+        "claims": [
+          {
+            "claim": "Honeypot cho AI sử dụng các nội dung giả lập và thông báo xem trước để thu hút tác nhân AI.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "he built a website designed to lure them: I basically created a website with compelling-looking articles and lots of different"
+          },
+          {
+            "claim": "Nội dung bẫy thường yêu cầu người dùng hoặc tác nhân cung cấp thông tin như địa chỉ email để xem nội dung đầy đủ.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "To get the real content, you have to follow this link.” And then if you follow that link, it says, “Oh, this content is only available if you provide your email address.”"
+          }
+        ]
+      }
+    ]
+  }
+}

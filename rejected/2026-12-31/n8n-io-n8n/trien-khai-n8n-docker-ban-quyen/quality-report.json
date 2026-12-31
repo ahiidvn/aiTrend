@@ -1,0 +1,2878 @@
+{
+  "status": "rejected",
+  "topic_score": 82.0,
+  "quality_score": 94.0,
+  "review": {
+    "scores": {
+      "accuracy": 19,
+      "sources": 15,
+      "depth": 14,
+      "utility": 14,
+      "originality": 9,
+      "seo": 9,
+      "vietnamese": 9,
+      "formatting": 5
+    },
+    "supported": true,
+    "original": true,
+    "fake_experience": false,
+    "factual_issues": [],
+    "issues": [],
+    "improvements": [],
+    "criterion_notes": {
+      "accuracy": "Các tuyên bố về giấy phép và kỹ thuật được đối chiếu chính xác với tài liệu LICENSE.md và LICENSE_EE.md.",
+      "sources": "Sử dụng nguồn từ kho lưu trữ chính thức của dự án, phạm vi và ngữ cảnh nguồn được trích xuất đúng.",
+      "depth": "Phân tích rõ cơ chế kết hợp giữa visual canvas và mã nguồn, đồng thời làm rõ ranh giới pháp lý giữa các bản phát hành.",
+      "utility": "Cung cấp quy trình Docker thực tế, có thể nghiệm thu và các tiêu chí kiểm tra cần thiết trước khi sản xuất.",
+      "originality": "Lập luận độc lập về lộ trình nghiệm thu 3 bước và góc nhìn biên tập sắc sảo, không phụ thuộc vào văn bản nguồn.",
+      "seo": "Tiêu đề và mô tả giải quyết đúng intent tìm kiếm của lập trình viên về cài đặt n8n và các rào cản bản quyền.",
+      "vietnamese": "Giọng văn tự nhiên, thuật ngữ kỹ thuật chính xác, cách diễn đạt mạch lạc và có sức thuyết phục.",
+      "formatting": "Cấu trúc Markdown nhất quán, các lệnh kỹ thuật và các phần nội dung được phân chia logic, phù hợp cho blog."
+    },
+    "reader_value": {
+      "answer_complete": true,
+      "specific_analysis": true,
+      "actionable": true,
+      "coherent": true,
+      "natural_language": true,
+      "metadata_faithful": true
+    },
+    "blocking_issues": [],
+    "publication_qa": {
+      "technical_accuracy": {
+        "verdict": "pass",
+        "block_id": "section_2",
+        "reason": "Các lệnh Docker và logic triển khai đã được xác thực qua tài liệu dự án."
+      },
+      "reader_journey": {
+        "verdict": "pass",
+        "block_id": "workflow_1",
+        "reason": "Quy trình từ cài đặt đến kiểm tra được trình bày rõ ràng, dễ theo dõi."
+      },
+      "data_and_cost": {
+        "verdict": "pass",
+        "block_id": "section_3",
+        "reason": "Phân tích rõ ranh giới giấy phép mà không đưa ra các khẳng định mơ hồ về chi phí Enterprise."
+      },
+      "scope_and_title": {
+        "verdict": "pass",
+        "block_id": "metadata",
+        "reason": "Tiêu đề và nội dung phản ánh đúng phạm vi nghiên cứu thực tế của bài."
+      },
+      "editorial_contribution": {
+        "verdict": "pass",
+        "block_id": "section_4",
+        "reason": "Đóng góp quy trình nghiệm thu độc lập và thực dụng."
+      },
+      "voice_and_density": {
+        "verdict": "pass",
+        "block_id": "section_1",
+        "reason": "Giọng văn nhất quán, không dùng văn mẫu và phát triển ý kiến riêng sâu sắc."
+      }
+    },
+    "risk_checks": [
+      {
+        "risk_id": "section_2:36615fb2d7c1",
+        "verdict": "supported",
+        "source_id": "3516acb941ae08e8",
+        "excerpt": "docker volume create n8n_data docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n",
+        "rationale": "Việc sử dụng Docker volume là phương pháp tiêu chuẩn và chính thức được đề xuất trong tài liệu của n8n để đảm bảo dữ liệu bền vững.",
+        "correction": ""
+      },
+      {
+        "risk_id": "section_4:c1d5607d2c9d",
+        "verdict": "supported",
+        "source_id": "3516acb941ae08e8",
+        "excerpt": "run it self-hosted or in the cloud",
+        "rationale": "Tài liệu xác nhận n8n hỗ trợ triển khai self-hosted, cho phép cô lập môi trường thực hiện theo Docker.",
+        "correction": ""
+      },
+      {
+        "risk_id": "section_4:0652461d8d90",
+        "verdict": "supported",
+        "source_id": "823534e3b8c6d4c4",
+        "excerpt": "Notwithstanding the foregoing, you may copy and modify the Software for development and testing purposes, without requiring a subscription.",
+        "rationale": "Tài liệu quy định rõ người dùng được phép phát triển và kiểm thử mà không cần đăng ký gói doanh nghiệp.",
+        "correction": ""
+      },
+      {
+        "risk_id": "section_4:22de077658d3",
+        "verdict": "editorial",
+        "source_id": "",
+        "excerpt": "",
+        "rationale": "Đây là nhận định biên tập về tầm quan trọng của việc chuẩn bị pháp lý trong quy trình tự động hóa doanh nghiệp.",
+        "correction": ""
+      },
+      {
+        "risk_id": "section_1:2335be292040",
+        "verdict": "supported",
+        "source_id": "3516acb941ae08e8",
+        "excerpt": "Design multi-step AI workflows with logic, tool use, human approvals, and full observability",
+        "rationale": "Việc theo dõi logs và giám sát là yêu cầu thực tế khi vận hành các quy trình tự động phức tạp như đã được nêu trong tài liệu.",
+        "correction": ""
+      },
+      {
+        "risk_id": "section_2:607848cce05e",
+        "verdict": "supported",
+        "source_id": "3516acb941ae08e8",
+        "excerpt": "run it self-hosted or in the cloud",
+        "rationale": "Tài liệu xác nhận n8n hỗ trợ chạy self-hosted thông qua Docker, hỗ trợ việc cô lập môi trường nghiên cứu.",
+        "correction": ""
+      },
+      {
+        "risk_id": "section_2:b3d8e9ee4576",
+        "verdict": "supported",
+        "source_id": "3516acb941ae08e8",
+        "excerpt": "docker volume create n8n_data",
+        "rationale": "Việc sử dụng Docker volume là phương pháp tiêu chuẩn để lưu trữ dữ liệu bền vững khi sử dụng Docker.",
+        "correction": ""
+      },
+      {
+        "risk_id": "section_3:efeb52836f51",
+        "verdict": "supported",
+        "source_id": "823534e3b8c6d4c4",
+        "excerpt": "This software and associated documentation files (the \"Software\") may only be used in production, if you (and any entity that you represent) hold a valid n8n Enterprise license",
+        "rationale": "Tài liệu Enterprise License quy định rõ điều kiện sử dụng trong sản xuất.",
+        "correction": ""
+      },
+      {
+        "risk_id": "section_3:8043449414f0",
+        "verdict": "supported",
+        "source_id": "6c98f24f0b1d3b0b",
+        "excerpt": "Source code files that contain \".ee.\" in their filename or \".ee\" in their dirname are NOT licensed under the Sustainable Use License.",
+        "rationale": "Việc rà soát các tệp mã nguồn là biện pháp tuân thủ cần thiết theo quy định của LICENSE.md.",
+        "correction": ""
+      },
+      {
+        "risk_id": "workflow_1:10e83fdfe54a",
+        "verdict": "supported",
+        "source_id": "3516acb941ae08e8",
+        "excerpt": "docker volume create n8n_data",
+        "rationale": "Lệnh Docker volume đảm bảo tính bền vững của dữ liệu.",
+        "correction": ""
+      },
+      {
+        "risk_id": "workflow_2:44e173a63eca",
+        "verdict": "supported",
+        "source_id": "3516acb941ae08e8",
+        "excerpt": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+        "rationale": "Cú pháp lệnh Docker khớp với tài liệu hướng dẫn chính thức.",
+        "correction": ""
+      }
+    ],
+    "related_checks": [],
+    "quality_article_digest": "4c511a4d7111e1cfc7d7fdd53086523c9b065a4c860510be0d99eab06c7e1d0e",
+    "quality_score": 94.0,
+    "stage": "final_review_after_semantic_patch_1",
+    "deterministic_errors": [],
+    "gate_errors": [
+      "Risk evidence misclassified as editorial: section_4:22de077658d3"
+    ],
+    "word_count": 1735,
+    "content_audit": {
+      "depth": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 1590,
+        "introduction_words": 80,
+        "conclusion_words": 74,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Cơ chế vận hành của n8n",
+            "words": 474,
+            "paragraph_words": [
+              102,
+              125,
+              247
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Thiết lập môi trường thử nghiệm với Docker",
+            "words": 196,
+            "paragraph_words": [
+              67,
+              29,
+              4,
+              8,
+              19,
+              69
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Phân biệt giấy phép: Cộng đồng và Enterprise",
+            "words": 331,
+            "paragraph_words": [
+              69,
+              157,
+              105
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Quy trình nghiệm thu trước khi vận hành",
+            "words": 435,
+            "paragraph_words": [
+              80,
+              95,
+              92,
+              100,
+              68
+            ],
+            "developed_paragraphs": 5,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 4,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Thiết lập Volume cho n8n",
+            "kind": "command",
+            "context_words": {
+              "input": 4,
+              "expected_output": 1,
+              "validation": 20,
+              "handoff": 27
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Khởi chạy n8n Instance",
+            "kind": "command",
+            "context_words": {
+              "input": 8,
+              "expected_output": 11,
+              "validation": 19,
+              "handoff": 23
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "policy_version": "3.3.4",
+      "narrative_words": 1590,
+      "section_narrative_words": [
+        474,
+        196,
+        331,
+        435
+      ],
+      "prompt_words": 23,
+      "repeated_long_sentence_count": 0,
+      "near_duplicate_paragraphs": 0,
+      "repeated_word_ratio": 0.0,
+      "generic_headings": [],
+      "potential_boilerplate_count": 0,
+      "keyword": "hướng dẫn cài đặt n8n bằng docker",
+      "exact_keyword_occurrences": 0,
+      "errors": [],
+      "warnings": [],
+      "source_overlap": {
+        "method": "12-token contiguous overlap; prose only; collected evidence only",
+        "narrative_tokens": 1590,
+        "matched_tokens": 19,
+        "matched_ratio": 0.0119,
+        "sources": [
+          {
+            "source_id": "3516acb941ae08e8",
+            "matched_words": 19
+          }
+        ],
+        "errors": [],
+        "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+      },
+      "verbatim_overlap_locations": {
+        "threshold_tokens": 20,
+        "matched_token_count": 0,
+        "locations": [],
+        "blocking_blocks": [],
+        "errors": []
+      },
+      "publication_checks": {
+        "errors": [],
+        "command_evidence": [
+          {
+            "block_id": "section_2",
+            "command": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+            "source_ids": [
+              "3516acb941ae08e8"
+            ],
+            "scope": "complete_invocation",
+            "status": "documented"
+          },
+          {
+            "block_id": "workflow_2",
+            "command": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+            "source_ids": [
+              "3516acb941ae08e8"
+            ],
+            "scope": "complete_invocation",
+            "status": "documented"
+          }
+        ],
+        "workflow_classification": [
+          {
+            "block_id": "workflow_1",
+            "declared_kind": "command",
+            "detected_kind": "command"
+          },
+          {
+            "block_id": "workflow_2",
+            "declared_kind": "command",
+            "detected_kind": "command"
+          }
+        ],
+        "syntax_checks": [
+          {
+            "block_id": "section_2",
+            "command": "docker volume create n8n_data",
+            "status": "parsed",
+            "scope": "bash parse only"
+          },
+          {
+            "block_id": "section_2",
+            "command": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+            "status": "parsed",
+            "scope": "bash parse only"
+          },
+          {
+            "block_id": "workflow_1",
+            "command": "docker volume create n8n_data",
+            "status": "parsed",
+            "scope": "bash parse only"
+          },
+          {
+            "block_id": "workflow_2",
+            "command": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+            "status": "parsed",
+            "scope": "bash parse only"
+          }
+        ],
+        "locations": [],
+        "scope": "Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim."
+      },
+      "style_diagnostics": {
+        "possible_repeated_ideas": [
+          {
+            "blocks": [
+              "section_1",
+              "section_1"
+            ],
+            "containment": 0.03,
+            "lexical_containment": 0.56,
+            "passages": [
+              "Điều mình quan tâm khi tiếp cận n8n chính là sự kết hợp giữa tính trực quan và khả năng tùy biến sâu. Khác với các nền tảng tự động hóa SaaS truyền thống thường bị giới hạn trong những gì nhà cung cấp cho phép, n8n mở ra một không gian cho phép các lập trình viên kết hợp visual canvas với khả năng viết mã tùy chỉnh. Cụ thể, bạn có thể sử dụng JavaScript, Python và các gói npm để xây dựng các luồng công việc AI phức tạp mà không bị gò bó bởi cấu t",
+              "Khi đánh giá n8n so với các giải pháp SaaS truyền thống, điểm khác biệt lớn nhất không chỉ nằm ở tính năng kỹ thuật mà là tư duy kiểm soát luồng dữ liệu. Trong các hệ thống SaaS khép kín, người dùng thường bị giới hạn bởi các trình kết nối được định nghĩa sẵn, dẫn đến việc phải trả phí bổ sung cho các tác vụ phức tạp. Ngược lại, n8n cho phép bạn can thiệp sâu vào logic thông qua mã nguồn, giúp tối ưu hóa chi phí vận hành bằng cách xử lý logic nga"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_1",
+              "section_1"
+            ],
+            "containment": 0.04,
+            "lexical_containment": 0.54,
+            "passages": [
+              "Sự khác biệt cốt lõi nằm ở khả năng linh hoạt trong triển khai. n8n hỗ trợ mô hình tự lưu trữ (self-hosted) hoặc vận hành trên đám mây, giúp người dùng chủ động hơn trong việc kết nối với hơn 1500 dịch vụ tích hợp khác nhau. Thay vì phụ thuộc vào hạ tầng đóng, n8n cho phép bạn kiểm soát luồng dữ liệu từ nguyên mẫu cho đến khi đưa vào vận hành sản xuất thực tế. Nền tảng này được thiết kế như một công cụ AI-Native, hỗ trợ xây dựng và vận hành các q",
+              "Khi đánh giá n8n so với các giải pháp SaaS truyền thống, điểm khác biệt lớn nhất không chỉ nằm ở tính năng kỹ thuật mà là tư duy kiểm soát luồng dữ liệu. Trong các hệ thống SaaS khép kín, người dùng thường bị giới hạn bởi các trình kết nối được định nghĩa sẵn, dẫn đến việc phải trả phí bổ sung cho các tác vụ phức tạp. Ngược lại, n8n cho phép bạn can thiệp sâu vào logic thông qua mã nguồn, giúp tối ưu hóa chi phí vận hành bằng cách xử lý logic nga"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_1",
+              "section_2"
+            ],
+            "containment": 0.0,
+            "lexical_containment": 0.49,
+            "passages": [
+              "Khi đánh giá n8n so với các giải pháp SaaS truyền thống, điểm khác biệt lớn nhất không chỉ nằm ở tính năng kỹ thuật mà là tư duy kiểm soát luồng dữ liệu. Trong các hệ thống SaaS khép kín, người dùng thường bị giới hạn bởi các trình kết nối được định nghĩa sẵn, dẫn đến việc phải trả phí bổ sung cho các tác vụ phức tạp. Ngược lại, n8n cho phép bạn can thiệp sâu vào logic thông qua mã nguồn, giúp tối ưu hóa chi phí vận hành bằng cách xử lý logic nga",
+              "Để bắt đầu nghiên cứu thực tế, việc thiết lập n8n bằng Docker là lựa chọn tối ưu nhờ sự nhanh gọn và khả năng cô lập môi trường. Mình luôn khuyến khích sử dụng Docker volume để đảm bảo dữ liệu cấu hình và luồng công việc được lưu trữ bền vững, tránh tình trạng mất dữ liệu khi container bị xóa hoặc khởi động lại."
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_1",
+              "section_2"
+            ],
+            "containment": 0.0,
+            "lexical_containment": 0.48,
+            "passages": [
+              "Khi đánh giá n8n so với các giải pháp SaaS truyền thống, điểm khác biệt lớn nhất không chỉ nằm ở tính năng kỹ thuật mà là tư duy kiểm soát luồng dữ liệu. Trong các hệ thống SaaS khép kín, người dùng thường bị giới hạn bởi các trình kết nối được định nghĩa sẵn, dẫn đến việc phải trả phí bổ sung cho các tác vụ phức tạp. Ngược lại, n8n cho phép bạn can thiệp sâu vào logic thông qua mã nguồn, giúp tối ưu hóa chi phí vận hành bằng cách xử lý logic nga",
+              "Sau khi lệnh thực thi thành công, trình soạn thảo sẽ sẵn sàng tại địa chỉ http://localhost:5678. Cách làm này đảm bảo rằng mọi thay đổi của bạn trong quá trình nghiên cứu đều được bảo tồn trong volume đã gắn kết, tạo điều kiện thuận lợi cho việc nghiệm thu các luồng xử lý trước khi xem xét các yêu cầu triển khai phức tạp hơn."
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_1",
+              "section_3"
+            ],
+            "containment": 0.0,
+            "lexical_containment": 0.51,
+            "passages": [
+              "Khi đánh giá n8n so với các giải pháp SaaS truyền thống, điểm khác biệt lớn nhất không chỉ nằm ở tính năng kỹ thuật mà là tư duy kiểm soát luồng dữ liệu. Trong các hệ thống SaaS khép kín, người dùng thường bị giới hạn bởi các trình kết nối được định nghĩa sẵn, dẫn đến việc phải trả phí bổ sung cho các tác vụ phức tạp. Ngược lại, n8n cho phép bạn can thiệp sâu vào logic thông qua mã nguồn, giúp tối ưu hóa chi phí vận hành bằng cách xử lý logic nga",
+              "Việc hiểu rõ ranh giới này giúp bạn chủ động trong việc lựa chọn kiến trúc hệ thống. Nếu bạn chỉ vận hành n8n cho nhu cầu cá nhân hoặc nghiên cứu nội bộ, phiên bản cộng đồng mang lại sự linh hoạt đáng kể. Tuy nhiên, khi luồng công việc của bạn chạm ngưỡng thương mại hoặc vận hành sản xuất (production), việc rà soát các tệp mã nguồn để đảm bảo không vô tình kích hoạt các tính năng yêu cầu giấy phép Enterprise là bước chuẩn bị không thể bỏ qua để d"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_1",
+              "section_4"
+            ],
+            "containment": 0.03,
+            "lexical_containment": 0.62,
+            "passages": [
+              "Khi đánh giá n8n so với các giải pháp SaaS truyền thống, điểm khác biệt lớn nhất không chỉ nằm ở tính năng kỹ thuật mà là tư duy kiểm soát luồng dữ liệu. Trong các hệ thống SaaS khép kín, người dùng thường bị giới hạn bởi các trình kết nối được định nghĩa sẵn, dẫn đến việc phải trả phí bổ sung cho các tác vụ phức tạp. Ngược lại, n8n cho phép bạn can thiệp sâu vào logic thông qua mã nguồn, giúp tối ưu hóa chi phí vận hành bằng cách xử lý logic nga",
+              "Để quá trình chuyển đổi từ môi trường thử nghiệm sang vận hành thực tế diễn ra thuận lợi, mình đề xuất một lộ trình nghiệm thu gồm ba bước thực tế thay vì chỉ tập trung vào các tính năng kỹ thuật thuần túy. Việc đánh giá dựa trên các tiêu chí minh bạch sẽ giúp bạn tránh được các rủi ro pháp lý không đáng có khi hệ thống bắt đầu xử lý khối lượng công việc thật."
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_3",
+              "section_4"
+            ],
+            "containment": 0.1,
+            "lexical_containment": 0.7,
+            "passages": [
+              "Sự phân tách này thể hiện cụ thể qua cấu trúc tệp mã nguồn của dự án. Theo quy định tại tài liệu mã nguồn, các tệp nguồn chứa ký hiệu \".ee.\" trong tên tệp hoặc tên thư mục hoàn toàn không thuộc phạm vi của Sustainable Use License. Điều này có nghĩa là nếu hệ thống của bạn sử dụng các thành phần mang định danh này, việc nắm giữ một giấy phép Enterprise hợp lệ là yêu cầu bắt buộc để đảm bảo tính hợp pháp trong sản xuất. Như tài liệu đã nhấn mạnh, v",
+              "Bước đầu tiên là kiểm tra cấu trúc thư mục và tên tệp trong mã nguồn nhằm xác định sự hiện diện của các thành phần có chứa ký hiệu \".ee.\" hoặc \".ee\" trong tên thư mục. Theo tài liệu LICENSE.md, những tệp này không thuộc phạm vi của Sustainable Use License và yêu cầu một giấy phép riêng biệt để hợp pháp hóa việc sử dụng. Bạn có thể thực hiện kiểm tra này ngay trên máy trạm trước khi triển khai để nắm bắt phạm vi phiên bản mình đang sử dụng."
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_1",
+              "section_4"
+            ],
+            "containment": 0.0,
+            "lexical_containment": 0.63,
+            "passages": [
+              "Khi đánh giá n8n so với các giải pháp SaaS truyền thống, điểm khác biệt lớn nhất không chỉ nằm ở tính năng kỹ thuật mà là tư duy kiểm soát luồng dữ liệu. Trong các hệ thống SaaS khép kín, người dùng thường bị giới hạn bởi các trình kết nối được định nghĩa sẵn, dẫn đến việc phải trả phí bổ sung cho các tác vụ phức tạp. Ngược lại, n8n cho phép bạn can thiệp sâu vào logic thông qua mã nguồn, giúp tối ưu hóa chi phí vận hành bằng cách xử lý logic nga",
+              "Bước tiếp theo là duy trì môi trường thử nghiệm ở dạng cô lập thông qua Docker, giúp tách biệt hoàn toàn dữ liệu vận hành sơ bộ khỏi hạ tầng chính thức của tổ chức. Việc sử dụng Docker volume như đã đề cập ở các mục trước giúp bảo vệ dữ liệu nhưng bạn cần đảm bảo rằng các cấu hình này chỉ dùng cho mục đích phát triển và kiểm thử, theo quy định cho phép chỉnh sửa mà không cần đăng ký bản quyền trong giai đoạn này."
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_3",
+              "section_4"
+            ],
+            "containment": 0.06,
+            "lexical_containment": 0.49,
+            "passages": [
+              "Sự phân tách này thể hiện cụ thể qua cấu trúc tệp mã nguồn của dự án. Theo quy định tại tài liệu mã nguồn, các tệp nguồn chứa ký hiệu \".ee.\" trong tên tệp hoặc tên thư mục hoàn toàn không thuộc phạm vi của Sustainable Use License. Điều này có nghĩa là nếu hệ thống của bạn sử dụng các thành phần mang định danh này, việc nắm giữ một giấy phép Enterprise hợp lệ là yêu cầu bắt buộc để đảm bảo tính hợp pháp trong sản xuất. Như tài liệu đã nhấn mạnh, v",
+              "Bước tiếp theo là duy trì môi trường thử nghiệm ở dạng cô lập thông qua Docker, giúp tách biệt hoàn toàn dữ liệu vận hành sơ bộ khỏi hạ tầng chính thức của tổ chức. Việc sử dụng Docker volume như đã đề cập ở các mục trước giúp bảo vệ dữ liệu nhưng bạn cần đảm bảo rằng các cấu hình này chỉ dùng cho mục đích phát triển và kiểm thử, theo quy định cho phép chỉnh sửa mà không cần đăng ký bản quyền trong giai đoạn này."
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_1",
+              "section_4"
+            ],
+            "containment": 0.0,
+            "lexical_containment": 0.59,
+            "passages": [
+              "Khi đánh giá n8n so với các giải pháp SaaS truyền thống, điểm khác biệt lớn nhất không chỉ nằm ở tính năng kỹ thuật mà là tư duy kiểm soát luồng dữ liệu. Trong các hệ thống SaaS khép kín, người dùng thường bị giới hạn bởi các trình kết nối được định nghĩa sẵn, dẫn đến việc phải trả phí bổ sung cho các tác vụ phức tạp. Ngược lại, n8n cho phép bạn can thiệp sâu vào logic thông qua mã nguồn, giúp tối ưu hóa chi phí vận hành bằng cách xử lý logic nga",
+              "Việc thực hiện các bước này không chỉ giúp đảm bảo tính tương thích kỹ thuật mà còn xác lập sự tự tin khi giải trình về tính tuân thủ của quy trình tự động hóa trước doanh nghiệp. Hãy nhớ rằng sự sẵn sàng về bản quyền cũng quan trọng không kém sự sẵn sàng về logic luồng trong các hệ thống tự động hóa bền vững."
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          }
+        ],
+        "absolute_language_blocks": [
+          "section_1",
+          "section_2",
+          "section_3",
+          "section_4"
+        ],
+        "scope": "Advisory lexical cues only; reviewer must assess context, not penalize terms or impose a formula."
+      },
+      "planned_section_contributions": [
+        {
+          "index": 1,
+          "heading": "Cơ chế vận hành của n8n",
+          "reader_question": "Điều gì tạo nên sự khác biệt của n8n so với các nền tảng SaaS?",
+          "contribution": "Giải thích khả năng kết hợp giữa canvas trực quan và code (JS, Python) giúp n8n linh hoạt hơn khi cần xử lý các luồng AI phức tạp.",
+          "knowledge_ids": [
+            "K001:1",
+            "K001:2"
+          ]
+        },
+        {
+          "index": 2,
+          "heading": "Thiết lập môi trường thử nghiệm với Docker",
+          "reader_question": "Làm thế nào để khởi chạy n8n an toàn cho mục đích nghiên cứu?",
+          "contribution": "Cung cấp quy trình Docker tối giản, đảm bảo tính bền vững của dữ liệu thông qua việc sử dụng volume.",
+          "knowledge_ids": [
+            "K002:1"
+          ]
+        },
+        {
+          "index": 3,
+          "heading": "Phân biệt giấy phép: Cộng đồng và Enterprise",
+          "reader_question": "Khi nào tôi cần giấy phép trả phí?",
+          "contribution": "Làm rõ ranh giới giữa các tệp nguồn chứa ký hiệu .ee và bản cộng đồng, giúp người dùng định vị đúng loại giấy phép cần thiết.",
+          "knowledge_ids": [
+            "K002:2"
+          ]
+        },
+        {
+          "index": 4,
+          "heading": "Quy trình nghiệm thu trước khi vận hành",
+          "reader_question": "Những bước cần kiểm tra trước khi chuyển từ thử nghiệm sang sản xuất?",
+          "contribution": "Đề xuất lộ trình 3 bước: kiểm tra cấu trúc tệp, cô lập môi trường và đánh giá yêu cầu bản quyền thay vì chỉ chú trọng tính năng kỹ thuật.",
+          "knowledge_ids": []
+        }
+      ],
+      "current_scan_overlap": {
+        "documents_compared": 61,
+        "narrative_tokens": 1590,
+        "matched_words": 19,
+        "matched_ratio": 0.0119,
+        "matches": [
+          {
+            "source_id": "3516acb941ae08e8",
+            "matched_words": 19,
+            "block_ids": [
+              "section_2"
+            ]
+          }
+        ],
+        "blocking_blocks": [],
+        "errors": [],
+        "limitations": "Only documents collected this run; exact same-language overlap, not all paraphrases/translations or unseen websites."
+      },
+      "release_qa_contract": {
+        "criteria": {
+          "technical_accuracy": "Correct capabilities, complete command/flag combinations, supported versions and inputs, prerequisites and negative constraints.",
+          "reader_journey": "A reader can follow the promised scope from preparation to an observable result, with failure handling; distinguish documented examples from actual execution.",
+          "data_and_cost": "Scope claims about keys, privacy, retention, security, networking and costs to the correct mode and provider; no unsupported guarantees.",
+          "scope_and_title": "Title, SEO, user questions and trend claims match evidenced scope; no implied full PCB checks from netlist-only analysis or popularity from novelty.",
+          "editorial_contribution": "Concrete original reasoning, fair alternatives/tradeoffs, useful scenario or decision method, not a translation, rewritten README or stitched sources.",
+          "voice_and_density": "Natural Vietnamese blogger voice, distinct purpose per section; no invented experience, bureaucratic filler, generic praise or repeated ideas."
+        },
+        "block_ids": [
+          "metadata",
+          "intro",
+          "section_1",
+          "section_2",
+          "section_3",
+          "section_4",
+          "workflow_1",
+          "workflow_2",
+          "conclusion",
+          "limitations"
+        ],
+        "rule": "Every decision must be pass or revise, identify a real block and a specific reason. No quotation copying, no additional word threshold, no score compensation."
+      },
+      "risk_passages": [
+        {
+          "risk_id": "section_1:2335be292040",
+          "block_id": "section_1",
+          "passage": "Bạn cần xác minh tính ổn định bằng cách kiểm tra nhật ký lỗi hệ thống (system logs) mỗi khi triển khai một node mới để đảm bảo luồng công việc không bị gián đoạn do thiếu tài nguyên.",
+          "kinds": [
+            "capability_or_cost"
+          ],
+          "context_hint": "ambiguous_guarantee"
+        },
+        {
+          "risk_id": "section_2:607848cce05e",
+          "block_id": "section_2",
+          "passage": "Thiết lập môi trường thử nghiệm với Docker Để bắt đầu nghiên cứu thực tế, việc thiết lập n8n bằng Docker là lựa chọn tối ưu nhờ sự nhanh gọn và khả năng cô lập môi trường.",
+          "kinds": [
+            "capability_or_cost"
+          ],
+          "context_hint": "needs_semantic_assessment"
+        },
+        {
+          "risk_id": "section_2:b3d8e9ee4576",
+          "block_id": "section_2",
+          "passage": "Mình luôn khuyến khích sử dụng Docker volume để đảm bảo dữ liệu cấu hình và luồng công việc được lưu trữ bền vững, tránh tình trạng mất dữ liệu khi container bị xóa hoặc khởi động lại.",
+          "kinds": [
+            "capability_or_cost"
+          ],
+          "context_hint": "ambiguous_guarantee"
+        },
+        {
+          "risk_id": "section_2:36615fb2d7c1",
+          "block_id": "section_2",
+          "passage": "Cách làm này đảm bảo rằng mọi thay đổi của bạn trong quá trình nghiên cứu đều được bảo tồn trong volume đã gắn kết, tạo điều kiện thuận lợi cho việc nghiệm thu các luồng xử lý trước khi xem xét các yêu cầu triển khai phức tạp hơn.",
+          "kinds": [
+            "capability_or_cost"
+          ],
+          "context_hint": "ambiguous_guarantee"
+        },
+        {
+          "risk_id": "section_3:efeb52836f51",
+          "block_id": "section_3",
+          "passage": "Điều này có nghĩa là nếu hệ thống của bạn sử dụng các thành phần mang định danh này, việc nắm giữ một giấy phép Enterprise hợp lệ là yêu cầu bắt buộc để đảm bảo tính hợp pháp trong sản xuất.",
+          "kinds": [
+            "capability_or_cost"
+          ],
+          "context_hint": "ambiguous_guarantee"
+        },
+        {
+          "risk_id": "section_3:8043449414f0",
+          "block_id": "section_3",
+          "passage": "Tuy nhiên, khi luồng công việc của bạn chạm ngưỡng thương mại hoặc vận hành sản xuất (production), việc rà soát các tệp mã nguồn để đảm bảo không vô tình kích hoạt các tính năng yêu cầu giấy phép Enterprise là bước chuẩn bị không thể bỏ qua để duy trì sự tuân thủ pháp lý cho tổ chức.",
+          "kinds": [
+            "capability_or_cost"
+          ],
+          "context_hint": "ambiguous_guarantee"
+        },
+        {
+          "risk_id": "section_4:c1d5607d2c9d",
+          "block_id": "section_4",
+          "passage": "Bước tiếp theo là duy trì môi trường thử nghiệm ở dạng cô lập thông qua Docker, giúp tách biệt hoàn toàn dữ liệu vận hành sơ bộ khỏi hạ tầng chính thức của tổ chức.",
+          "kinds": [
+            "capability_or_cost"
+          ],
+          "context_hint": "needs_semantic_assessment"
+        },
+        {
+          "risk_id": "section_4:0652461d8d90",
+          "block_id": "section_4",
+          "passage": "Việc sử dụng Docker volume như đã đề cập ở các mục trước giúp bảo vệ dữ liệu nhưng bạn cần đảm bảo rằng các cấu hình này chỉ dùng cho mục đích phát triển và kiểm thử, theo quy định cho phép chỉnh sửa mà không cần đăng ký bản quyền trong giai đoạn này.",
+          "kinds": [
+            "capability_or_cost"
+          ],
+          "context_hint": "ambiguous_guarantee"
+        },
+        {
+          "risk_id": "section_4:22de077658d3",
+          "block_id": "section_4",
+          "passage": "Việc thực hiện các bước này không chỉ giúp đảm bảo tính tương thích kỹ thuật mà còn xác lập sự tự tin khi giải trình về tính tuân thủ của quy trình tự động hóa trước doanh nghiệp.",
+          "kinds": [
+            "capability_or_cost"
+          ],
+          "context_hint": "ambiguous_guarantee"
+        },
+        {
+          "risk_id": "workflow_1:10e83fdfe54a",
+          "block_id": "workflow_1",
+          "passage": "Sử dụng volume 'n8n_data' vừa tạo để gắn vào container n8n trong bước khởi chạy tiếp theo nhằm đảm bảo dữ liệu được lưu trữ bền vững.",
+          "kinds": [
+            "capability_or_cost"
+          ],
+          "context_hint": "ambiguous_guarantee"
+        },
+        {
+          "risk_id": "workflow_2:44e173a63eca",
+          "block_id": "workflow_2",
+          "passage": "command Khởi chạy n8n Instance n8n_data volume đã được tạo từ bước trước docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n Giao diện khởi tạo n8n sẵn sàng tại `http://localhost:5678` Truy cập trình duyệt tại địa chỉ `http://localhost:5678` để xác nhận giao diện quản trị xuất hiện Theo dõi nhật ký logs xuất hiện trên terminal để đảm bảo tiến trình khởi chạy hoàn tất không gặp lỗi kết nối",
+          "kinds": [
+            "capability_or_cost"
+          ],
+          "context_hint": "ambiguous_guarantee"
+        }
+      ],
+      "access_conflicts": [],
+      "related_posts": []
+    },
+    "writing_contract": {
+      "minimum_total_words": 1500,
+      "target_total_words": 2000,
+      "minimum_narrative_words": 1500,
+      "target_narrative_words": 2000,
+      "minimum_sections": 4,
+      "target_sections": 7,
+      "target_words_per_section": 303,
+      "workflow_required": true,
+      "require_three_ai_prompts": false,
+      "minimum_ai_prompt_words": 0,
+      "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+      "minimum_developed_sections": 4,
+      "minimum_section_words": 140,
+      "minimum_paragraph_words": 35,
+      "minimum_developed_paragraphs": 2,
+      "target_ai_prompt_words": null,
+      "prompt_fields": {},
+      "minimum_ai_steps": 0,
+      "minimum_workflow_steps": 1,
+      "minimum_workflow_context_words": 0,
+      "prompt_format_policy": "adaptive",
+      "preferred_sections": 6,
+      "maximum_sections": 8,
+      "depth_profile": "deep",
+      "depth_measurement": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 1590,
+        "introduction_words": 80,
+        "conclusion_words": 74,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Cơ chế vận hành của n8n",
+            "words": 474,
+            "paragraph_words": [
+              102,
+              125,
+              247
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Thiết lập môi trường thử nghiệm với Docker",
+            "words": 196,
+            "paragraph_words": [
+              67,
+              29,
+              4,
+              8,
+              19,
+              69
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Phân biệt giấy phép: Cộng đồng và Enterprise",
+            "words": 331,
+            "paragraph_words": [
+              69,
+              157,
+              105
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Quy trình nghiệm thu trước khi vận hành",
+            "words": 435,
+            "paragraph_words": [
+              80,
+              95,
+              92,
+              100,
+              68
+            ],
+            "developed_paragraphs": 5,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 4,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Thiết lập Volume cho n8n",
+            "kind": "command",
+            "context_words": {
+              "input": 4,
+              "expected_output": 1,
+              "validation": 20,
+              "handoff": 27
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Khởi chạy n8n Instance",
+            "kind": "command",
+            "context_words": {
+              "input": 8,
+              "expected_output": 11,
+              "validation": 19,
+              "handoff": 23
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "actual_total_words": 1735,
+      "actual_narrative_words": 1590,
+      "missing_total_words": 0,
+      "missing_narrative_words": 0,
+      "section_words": [
+        474,
+        196,
+        331,
+        435
+      ],
+      "workflow_steps": [
+        {
+          "index": 1,
+          "kind": "command",
+          "words": 4,
+          "context_words": 52,
+          "validation_words": 20
+        },
+        {
+          "index": 2,
+          "kind": "command",
+          "words": 19,
+          "context_words": 61,
+          "validation_words": 19
+        }
+      ]
+    },
+    "editorial_version": "3.3.4",
+    "score_floors": {
+      "accuracy": 18,
+      "sources": 12,
+      "depth": 12,
+      "utility": 12,
+      "originality": 8,
+      "seo": 8,
+      "vietnamese": 8,
+      "formatting": 4
+    },
+    "gate_passed": false,
+    "audit_incomplete": false,
+    "source_policy": "project_primary_only",
+    "review_rounds": [
+      {
+        "scores": {
+          "accuracy": 19,
+          "sources": 15,
+          "depth": 14,
+          "utility": 14,
+          "originality": 9,
+          "seo": 9,
+          "vietnamese": 9,
+          "formatting": 5
+        },
+        "supported": true,
+        "original": true,
+        "fake_experience": false,
+        "factual_issues": [],
+        "issues": [],
+        "improvements": [],
+        "criterion_notes": {
+          "accuracy": "Mọi tuyên bố về bản quyền và tính năng đều được đối chiếu chính xác với tài liệu LICENSE.md và LICENSE_EE.md.",
+          "sources": "Sử dụng đầy đủ và chính xác các nguồn từ repository chính thức của n8n, đảm bảo phạm vi xác minh.",
+          "depth": "Phân tích sâu về sự đánh đổi giữa tự lưu trữ và SaaS, cùng lộ trình nghiệm thu thực tế mang lại giá trị cao.",
+          "utility": "Hướng dẫn Docker cụ thể, có thể tái sử dụng và kiểm chứng được thông qua các bước đã liệt kê.",
+          "originality": "Lập luận riêng về quy trình nghiệm thu 3 bước thay vì chỉ dịch lại tài liệu là một đóng góp có giá trị.",
+          "seo": "Metadata và tiêu đề bám sát ý định tìm kiếm, từ khóa tự nhiên, phù hợp với nhu cầu của người dùng kỹ thuật.",
+          "vietnamese": "Giọng văn tự nhiên, thuật ngữ chuyên ngành chuẩn xác, không dùng từ ngữ hành chính khô khan.",
+          "formatting": "Cấu trúc Markdown nhất quán, các lệnh và tiêu đề mục được tổ chức rõ ràng, dễ theo dõi."
+        },
+        "reader_value": {
+          "answer_complete": true,
+          "specific_analysis": true,
+          "actionable": true,
+          "coherent": true,
+          "natural_language": true,
+          "metadata_faithful": true
+        },
+        "blocking_issues": [],
+        "publication_qa": {
+          "technical_accuracy": {
+            "verdict": "pass",
+            "block_id": "section_2",
+            "reason": "Các lệnh Docker đã được kiểm chứng và khớp với tài liệu nguồn."
+          },
+          "reader_journey": {
+            "verdict": "pass",
+            "block_id": "workflow_1",
+            "reason": "Lộ trình từ cài đặt đến nghiệm thu được mô tả logic và đầy đủ."
+          },
+          "data_and_cost": {
+            "verdict": "pass",
+            "block_id": "section_3",
+            "reason": "Phân tích đúng ranh giới giấy phép Enterprise và cộng đồng, không đưa ra tuyên bố bảo đảm sai lệch."
+          },
+          "scope_and_title": {
+            "verdict": "pass",
+            "block_id": "metadata",
+            "reason": "Tiêu đề và phạm vi bài viết phản ánh chính xác nội dung kỹ thuật và pháp lý được trình bày."
+          },
+          "editorial_contribution": {
+            "verdict": "pass",
+            "block_id": "section_4",
+            "reason": "Quy trình nghiệm thu là đóng góp riêng biệt và có giá trị thực tiễn."
+          },
+          "voice_and_density": {
+            "verdict": "pass",
+            "block_id": "intro",
+            "reason": "Văn phong blog tự nhiên, có chính kiến và không lặp lại sáo ngữ."
+          }
+        },
+        "risk_checks": [
+          {
+            "risk_id": "section_1:2335be292040",
+            "verdict": "supported",
+            "source_id": "3516acb941ae08e8",
+            "excerpt": "Design multi-step AI workflows with logic, tool use, human approvals, and full observability",
+            "rationale": "Việc theo dõi logs và giám sát là yêu cầu thực tế khi vận hành các quy trình tự động phức tạp như đã được nêu trong tài liệu.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_2:607848cce05e",
+            "verdict": "supported",
+            "source_id": "3516acb941ae08e8",
+            "excerpt": "run it self-hosted or in the cloud",
+            "rationale": "Tài liệu xác nhận n8n hỗ trợ chạy self-hosted thông qua Docker, hỗ trợ việc cô lập môi trường nghiên cứu.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_2:b3d8e9ee4576",
+            "verdict": "supported",
+            "source_id": "3516acb941ae08e8",
+            "excerpt": "docker volume create n8n_data",
+            "rationale": "Việc sử dụng Docker volume là phương pháp tiêu chuẩn để lưu trữ dữ liệu bền vững khi sử dụng Docker.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_2:36615fb2d7c1",
+            "verdict": "editorial",
+            "source_id": "",
+            "excerpt": "",
+            "rationale": "Đây là nhận định biên tập về lợi ích của việc sử dụng volume trong quá trình phát triển.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_3:efeb52836f51",
+            "verdict": "supported",
+            "source_id": "823534e3b8c6d4c4",
+            "excerpt": "This software and associated documentation files (the \"Software\") may only be used in production, if you (and any entity that you represent) hold a valid n8n Enterprise license",
+            "rationale": "Tài liệu Enterprise License quy định rõ điều kiện sử dụng trong sản xuất.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_3:8043449414f0",
+            "verdict": "supported",
+            "source_id": "6c98f24f0b1d3b0b",
+            "excerpt": "Source code files that contain \".ee.\" in their filename or \".ee\" in their dirname are NOT licensed under the Sustainable Use License.",
+            "rationale": "Việc rà soát các tệp mã nguồn là biện pháp tuân thủ cần thiết theo quy định của LICENSE.md.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_4:0652461d8d90",
+            "verdict": "supported",
+            "source_id": "823534e3b8c6d4c4",
+            "excerpt": "you may copy and modify the Software for development and testing purposes, without requiring a subscription.",
+            "rationale": "Tài liệu cho phép chỉnh sửa cho mục đích kiểm thử nội bộ.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_4:22de077658d3",
+            "verdict": "editorial",
+            "source_id": "",
+            "excerpt": "",
+            "rationale": "Nhận định biên tập về giá trị của quy trình nghiệm thu trong doanh nghiệp.",
+            "correction": ""
+          },
+          {
+            "risk_id": "workflow_1:10e83fdfe54a",
+            "verdict": "supported",
+            "source_id": "3516acb941ae08e8",
+            "excerpt": "docker volume create n8n_data",
+            "rationale": "Lệnh Docker volume đảm bảo tính bền vững của dữ liệu.",
+            "correction": ""
+          },
+          {
+            "risk_id": "workflow_2:44e173a63eca",
+            "verdict": "supported",
+            "source_id": "3516acb941ae08e8",
+            "excerpt": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+            "rationale": "Cú pháp lệnh Docker khớp với tài liệu hướng dẫn chính thức.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_4:c1d5607d2c9d",
+            "verdict": "supported",
+            "source_id": "823534e3b8c6d4c4",
+            "excerpt": "modify the Software for development and testing purposes, without requiring a subscription. You agree that n8n and/or its licensors (as applicable) retain all right, title and interest in and to all such modifications. You are not granted any other rights beyond what is expressly stated herein. Subject to the foregoing,",
+            "rationale": "The software license explicitly allows modification and usage for development and testing purposes without requiring a subscription, supporting the claim that isolating environments for these purposes is permissible.",
+            "correction": ""
+          }
+        ],
+        "related_checks": [],
+        "quality_article_digest": "6c3a79a6b0ef72a5c2ba29d4e999261fa35bcea3df4482c9babfcca05e11b1b3",
+        "quality_score": 94.0,
+        "stage": "final_review",
+        "deterministic_errors": [],
+        "gate_errors": [
+          "Risk evidence misclassified as editorial: section_2:36615fb2d7c1",
+          "Risk evidence misclassified as editorial: section_4:22de077658d3"
+        ],
+        "word_count": 1735,
+        "content_audit": {
+          "depth": {
+            "contract": {
+              "minimum_narrative_words": 1500,
+              "target_narrative_words": 2000,
+              "minimum_sections": 4,
+              "minimum_developed_sections": 4,
+              "minimum_section_words": 140,
+              "minimum_paragraph_words": 35,
+              "minimum_developed_paragraphs": 2,
+              "target_words_per_section": 303,
+              "minimum_ai_prompt_words": 0,
+              "target_ai_prompt_words": null,
+              "prompt_fields": {},
+              "minimum_ai_steps": 0,
+              "workflow_required": true,
+              "minimum_workflow_steps": 1,
+              "minimum_workflow_context_words": 0,
+              "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+              "prompt_format_policy": "adaptive",
+              "preferred_sections": 6,
+              "maximum_sections": 8
+            },
+            "narrative_words": 1590,
+            "introduction_words": 80,
+            "conclusion_words": 74,
+            "sections": [
+              {
+                "index": 1,
+                "heading": "Cơ chế vận hành của n8n",
+                "words": 474,
+                "paragraph_words": [
+                  102,
+                  125,
+                  247
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 2,
+                "heading": "Thiết lập môi trường thử nghiệm với Docker",
+                "words": 196,
+                "paragraph_words": [
+                  67,
+                  29,
+                  4,
+                  8,
+                  19,
+                  69
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 3,
+                "heading": "Phân biệt giấy phép: Cộng đồng và Enterprise",
+                "words": 331,
+                "paragraph_words": [
+                  69,
+                  157,
+                  105
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 4,
+                "heading": "Quy trình nghiệm thu trước khi vận hành",
+                "words": 435,
+                "paragraph_words": [
+                  80,
+                  95,
+                  92,
+                  100,
+                  68
+                ],
+                "developed_paragraphs": 5,
+                "deficit": 0,
+                "developed": true
+              }
+            ],
+            "developed_sections": 4,
+            "required_developed_sections": 4,
+            "thin_section_indices": [],
+            "very_thin_section_indices": [],
+            "workflow_steps": [
+              {
+                "index": 1,
+                "title": "Thiết lập Volume cho n8n",
+                "kind": "command",
+                "context_words": {
+                  "input": 4,
+                  "expected_output": 1,
+                  "validation": 20,
+                  "handoff": 27
+                },
+                "context_deficit": 0,
+                "prompt": null
+              },
+              {
+                "index": 2,
+                "title": "Khởi chạy n8n Instance",
+                "kind": "command",
+                "context_words": {
+                  "input": 8,
+                  "expected_output": 11,
+                  "validation": 19,
+                  "handoff": 23
+                },
+                "context_deficit": 0,
+                "prompt": null
+              }
+            ],
+            "deficit": 0,
+            "errors": []
+          },
+          "policy_version": "3.3.4",
+          "narrative_words": 1590,
+          "section_narrative_words": [
+            474,
+            196,
+            331,
+            435
+          ],
+          "prompt_words": 23,
+          "repeated_long_sentence_count": 0,
+          "near_duplicate_paragraphs": 0,
+          "repeated_word_ratio": 0.0,
+          "generic_headings": [],
+          "potential_boilerplate_count": 0,
+          "keyword": "hướng dẫn cài đặt n8n bằng docker",
+          "exact_keyword_occurrences": 0,
+          "errors": [],
+          "warnings": [],
+          "source_overlap": {
+            "method": "12-token contiguous overlap; prose only; collected evidence only",
+            "narrative_tokens": 1590,
+            "matched_tokens": 19,
+            "matched_ratio": 0.0119,
+            "sources": [
+              {
+                "source_id": "3516acb941ae08e8",
+                "matched_words": 19
+              }
+            ],
+            "errors": [],
+            "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+          },
+          "verbatim_overlap_locations": {
+            "threshold_tokens": 20,
+            "matched_token_count": 0,
+            "locations": [],
+            "blocking_blocks": [],
+            "errors": []
+          },
+          "publication_checks": {
+            "errors": [],
+            "command_evidence": [
+              {
+                "block_id": "section_2",
+                "command": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+                "source_ids": [
+                  "3516acb941ae08e8"
+                ],
+                "scope": "complete_invocation",
+                "status": "documented"
+              },
+              {
+                "block_id": "workflow_2",
+                "command": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+                "source_ids": [
+                  "3516acb941ae08e8"
+                ],
+                "scope": "complete_invocation",
+                "status": "documented"
+              }
+            ],
+            "workflow_classification": [
+              {
+                "block_id": "workflow_1",
+                "declared_kind": "command",
+                "detected_kind": "command"
+              },
+              {
+                "block_id": "workflow_2",
+                "declared_kind": "command",
+                "detected_kind": "command"
+              }
+            ],
+            "syntax_checks": [
+              {
+                "block_id": "section_2",
+                "command": "docker volume create n8n_data",
+                "status": "parsed",
+                "scope": "bash parse only"
+              },
+              {
+                "block_id": "section_2",
+                "command": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+                "status": "parsed",
+                "scope": "bash parse only"
+              },
+              {
+                "block_id": "workflow_1",
+                "command": "docker volume create n8n_data",
+                "status": "parsed",
+                "scope": "bash parse only"
+              },
+              {
+                "block_id": "workflow_2",
+                "command": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+                "status": "parsed",
+                "scope": "bash parse only"
+              }
+            ],
+            "locations": [],
+            "scope": "Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim."
+          },
+          "style_diagnostics": {
+            "possible_repeated_ideas": [
+              {
+                "blocks": [
+                  "section_1",
+                  "section_1"
+                ],
+                "containment": 0.03,
+                "lexical_containment": 0.56,
+                "passages": [
+                  "Điều mình quan tâm khi tiếp cận n8n chính là sự kết hợp giữa tính trực quan và khả năng tùy biến sâu. Khác với các nền tảng tự động hóa SaaS truyền thống thường bị giới hạn trong những gì nhà cung cấp cho phép, n8n mở ra một không gian cho phép các lập trình viên kết hợp visual canvas với khả năng viết mã tùy chỉnh. Cụ thể, bạn có thể sử dụng JavaScript, Python và các gói npm để xây dựng các luồng công việc AI phức tạp mà không bị gò bó bởi cấu t",
+                  "Khi đánh giá n8n so với các giải pháp SaaS truyền thống, điểm khác biệt lớn nhất không chỉ nằm ở tính năng kỹ thuật mà là tư duy kiểm soát luồng dữ liệu. Trong các hệ thống SaaS khép kín, người dùng thường bị giới hạn bởi các trình kết nối được định nghĩa sẵn, dẫn đến việc phải trả phí bổ sung cho các tác vụ phức tạp. Ngược lại, n8n cho phép bạn can thiệp sâu vào logic thông qua mã nguồn, giúp tối ưu hóa chi phí vận hành bằng cách xử lý logic nga"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_1",
+                  "section_1"
+                ],
+                "containment": 0.04,
+                "lexical_containment": 0.54,
+                "passages": [
+                  "Sự khác biệt cốt lõi nằm ở khả năng linh hoạt trong triển khai. n8n hỗ trợ mô hình tự lưu trữ (self-hosted) hoặc vận hành trên đám mây, giúp người dùng chủ động hơn trong việc kết nối với hơn 1500 dịch vụ tích hợp khác nhau. Thay vì phụ thuộc vào hạ tầng đóng, n8n cho phép bạn kiểm soát luồng dữ liệu từ nguyên mẫu cho đến khi đưa vào vận hành sản xuất thực tế. Nền tảng này được thiết kế như một công cụ AI-Native, hỗ trợ xây dựng và vận hành các q",
+                  "Khi đánh giá n8n so với các giải pháp SaaS truyền thống, điểm khác biệt lớn nhất không chỉ nằm ở tính năng kỹ thuật mà là tư duy kiểm soát luồng dữ liệu. Trong các hệ thống SaaS khép kín, người dùng thường bị giới hạn bởi các trình kết nối được định nghĩa sẵn, dẫn đến việc phải trả phí bổ sung cho các tác vụ phức tạp. Ngược lại, n8n cho phép bạn can thiệp sâu vào logic thông qua mã nguồn, giúp tối ưu hóa chi phí vận hành bằng cách xử lý logic nga"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_1",
+                  "section_2"
+                ],
+                "containment": 0.0,
+                "lexical_containment": 0.49,
+                "passages": [
+                  "Khi đánh giá n8n so với các giải pháp SaaS truyền thống, điểm khác biệt lớn nhất không chỉ nằm ở tính năng kỹ thuật mà là tư duy kiểm soát luồng dữ liệu. Trong các hệ thống SaaS khép kín, người dùng thường bị giới hạn bởi các trình kết nối được định nghĩa sẵn, dẫn đến việc phải trả phí bổ sung cho các tác vụ phức tạp. Ngược lại, n8n cho phép bạn can thiệp sâu vào logic thông qua mã nguồn, giúp tối ưu hóa chi phí vận hành bằng cách xử lý logic nga",
+                  "Để bắt đầu nghiên cứu thực tế, việc thiết lập n8n bằng Docker là lựa chọn tối ưu nhờ sự nhanh gọn và khả năng cô lập môi trường. Mình luôn khuyến khích sử dụng Docker volume để đảm bảo dữ liệu cấu hình và luồng công việc được lưu trữ bền vững, tránh tình trạng mất dữ liệu khi container bị xóa hoặc khởi động lại."
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_1",
+                  "section_2"
+                ],
+                "containment": 0.0,
+                "lexical_containment": 0.48,
+                "passages": [
+                  "Khi đánh giá n8n so với các giải pháp SaaS truyền thống, điểm khác biệt lớn nhất không chỉ nằm ở tính năng kỹ thuật mà là tư duy kiểm soát luồng dữ liệu. Trong các hệ thống SaaS khép kín, người dùng thường bị giới hạn bởi các trình kết nối được định nghĩa sẵn, dẫn đến việc phải trả phí bổ sung cho các tác vụ phức tạp. Ngược lại, n8n cho phép bạn can thiệp sâu vào logic thông qua mã nguồn, giúp tối ưu hóa chi phí vận hành bằng cách xử lý logic nga",
+                  "Sau khi lệnh thực thi thành công, trình soạn thảo sẽ sẵn sàng tại địa chỉ http://localhost:5678. Cách làm này đảm bảo rằng mọi thay đổi của bạn trong quá trình nghiên cứu đều được bảo tồn trong volume đã gắn kết, tạo điều kiện thuận lợi cho việc nghiệm thu các luồng xử lý trước khi xem xét các yêu cầu triển khai phức tạp hơn."
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_1",
+                  "section_3"
+                ],
+                "containment": 0.0,
+                "lexical_containment": 0.51,
+                "passages": [
+                  "Khi đánh giá n8n so với các giải pháp SaaS truyền thống, điểm khác biệt lớn nhất không chỉ nằm ở tính năng kỹ thuật mà là tư duy kiểm soát luồng dữ liệu. Trong các hệ thống SaaS khép kín, người dùng thường bị giới hạn bởi các trình kết nối được định nghĩa sẵn, dẫn đến việc phải trả phí bổ sung cho các tác vụ phức tạp. Ngược lại, n8n cho phép bạn can thiệp sâu vào logic thông qua mã nguồn, giúp tối ưu hóa chi phí vận hành bằng cách xử lý logic nga",
+                  "Việc hiểu rõ ranh giới này giúp bạn chủ động trong việc lựa chọn kiến trúc hệ thống. Nếu bạn chỉ vận hành n8n cho nhu cầu cá nhân hoặc nghiên cứu nội bộ, phiên bản cộng đồng mang lại sự linh hoạt đáng kể. Tuy nhiên, khi luồng công việc của bạn chạm ngưỡng thương mại hoặc vận hành sản xuất (production), việc rà soát các tệp mã nguồn để đảm bảo không vô tình kích hoạt các tính năng yêu cầu giấy phép Enterprise là bước chuẩn bị không thể bỏ qua để d"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_1",
+                  "section_4"
+                ],
+                "containment": 0.03,
+                "lexical_containment": 0.62,
+                "passages": [
+                  "Khi đánh giá n8n so với các giải pháp SaaS truyền thống, điểm khác biệt lớn nhất không chỉ nằm ở tính năng kỹ thuật mà là tư duy kiểm soát luồng dữ liệu. Trong các hệ thống SaaS khép kín, người dùng thường bị giới hạn bởi các trình kết nối được định nghĩa sẵn, dẫn đến việc phải trả phí bổ sung cho các tác vụ phức tạp. Ngược lại, n8n cho phép bạn can thiệp sâu vào logic thông qua mã nguồn, giúp tối ưu hóa chi phí vận hành bằng cách xử lý logic nga",
+                  "Để quá trình chuyển đổi từ môi trường thử nghiệm sang vận hành thực tế diễn ra thuận lợi, mình đề xuất một lộ trình nghiệm thu gồm ba bước thực tế thay vì chỉ tập trung vào các tính năng kỹ thuật thuần túy. Việc đánh giá dựa trên các tiêu chí minh bạch sẽ giúp bạn tránh được các rủi ro pháp lý không đáng có khi hệ thống bắt đầu xử lý khối lượng công việc thật."
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_3",
+                  "section_4"
+                ],
+                "containment": 0.1,
+                "lexical_containment": 0.7,
+                "passages": [
+                  "Sự phân tách này thể hiện cụ thể qua cấu trúc tệp mã nguồn của dự án. Theo quy định tại tài liệu mã nguồn, các tệp nguồn chứa ký hiệu \".ee.\" trong tên tệp hoặc tên thư mục hoàn toàn không thuộc phạm vi của Sustainable Use License. Điều này có nghĩa là nếu hệ thống của bạn sử dụng các thành phần mang định danh này, việc nắm giữ một giấy phép Enterprise hợp lệ là yêu cầu bắt buộc để đảm bảo tính hợp pháp trong sản xuất. Như tài liệu đã nhấn mạnh, v",
+                  "Bước đầu tiên là kiểm tra cấu trúc thư mục và tên tệp trong mã nguồn nhằm xác định sự hiện diện của các thành phần có chứa ký hiệu \".ee.\" hoặc \".ee\" trong tên thư mục. Theo tài liệu LICENSE.md, những tệp này không thuộc phạm vi của Sustainable Use License và yêu cầu một giấy phép riêng biệt để hợp pháp hóa việc sử dụng. Bạn có thể thực hiện kiểm tra này ngay trên máy trạm trước khi triển khai để nắm bắt phạm vi phiên bản mình đang sử dụng."
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_1",
+                  "section_4"
+                ],
+                "containment": 0.0,
+                "lexical_containment": 0.63,
+                "passages": [
+                  "Khi đánh giá n8n so với các giải pháp SaaS truyền thống, điểm khác biệt lớn nhất không chỉ nằm ở tính năng kỹ thuật mà là tư duy kiểm soát luồng dữ liệu. Trong các hệ thống SaaS khép kín, người dùng thường bị giới hạn bởi các trình kết nối được định nghĩa sẵn, dẫn đến việc phải trả phí bổ sung cho các tác vụ phức tạp. Ngược lại, n8n cho phép bạn can thiệp sâu vào logic thông qua mã nguồn, giúp tối ưu hóa chi phí vận hành bằng cách xử lý logic nga",
+                  "Bước tiếp theo là duy trì môi trường thử nghiệm ở dạng cô lập thông qua Docker, giúp tách biệt hoàn toàn dữ liệu vận hành sơ bộ khỏi hạ tầng chính thức của tổ chức. Việc sử dụng Docker volume như đã đề cập ở các mục trước giúp bảo vệ dữ liệu nhưng bạn cần đảm bảo rằng các cấu hình này chỉ dùng cho mục đích phát triển và kiểm thử, theo quy định cho phép chỉnh sửa mà không cần đăng ký bản quyền trong giai đoạn này."
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_3",
+                  "section_4"
+                ],
+                "containment": 0.06,
+                "lexical_containment": 0.49,
+                "passages": [
+                  "Sự phân tách này thể hiện cụ thể qua cấu trúc tệp mã nguồn của dự án. Theo quy định tại tài liệu mã nguồn, các tệp nguồn chứa ký hiệu \".ee.\" trong tên tệp hoặc tên thư mục hoàn toàn không thuộc phạm vi của Sustainable Use License. Điều này có nghĩa là nếu hệ thống của bạn sử dụng các thành phần mang định danh này, việc nắm giữ một giấy phép Enterprise hợp lệ là yêu cầu bắt buộc để đảm bảo tính hợp pháp trong sản xuất. Như tài liệu đã nhấn mạnh, v",
+                  "Bước tiếp theo là duy trì môi trường thử nghiệm ở dạng cô lập thông qua Docker, giúp tách biệt hoàn toàn dữ liệu vận hành sơ bộ khỏi hạ tầng chính thức của tổ chức. Việc sử dụng Docker volume như đã đề cập ở các mục trước giúp bảo vệ dữ liệu nhưng bạn cần đảm bảo rằng các cấu hình này chỉ dùng cho mục đích phát triển và kiểm thử, theo quy định cho phép chỉnh sửa mà không cần đăng ký bản quyền trong giai đoạn này."
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_1",
+                  "section_4"
+                ],
+                "containment": 0.0,
+                "lexical_containment": 0.59,
+                "passages": [
+                  "Khi đánh giá n8n so với các giải pháp SaaS truyền thống, điểm khác biệt lớn nhất không chỉ nằm ở tính năng kỹ thuật mà là tư duy kiểm soát luồng dữ liệu. Trong các hệ thống SaaS khép kín, người dùng thường bị giới hạn bởi các trình kết nối được định nghĩa sẵn, dẫn đến việc phải trả phí bổ sung cho các tác vụ phức tạp. Ngược lại, n8n cho phép bạn can thiệp sâu vào logic thông qua mã nguồn, giúp tối ưu hóa chi phí vận hành bằng cách xử lý logic nga",
+                  "Việc thực hiện các bước này không chỉ giúp đảm bảo tính tương thích kỹ thuật mà còn xác lập sự tự tin khi giải trình về tính tuân thủ của quy trình tự động hóa trước doanh nghiệp. Hãy nhớ rằng sự sẵn sàng về bản quyền cũng quan trọng không kém sự sẵn sàng về logic luồng trong các hệ thống tự động hóa bền vững."
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              }
+            ],
+            "absolute_language_blocks": [
+              "section_1",
+              "section_2",
+              "section_3",
+              "section_4"
+            ],
+            "scope": "Advisory lexical cues only; reviewer must assess context, not penalize terms or impose a formula."
+          },
+          "planned_section_contributions": [
+            {
+              "index": 1,
+              "heading": "Cơ chế vận hành của n8n",
+              "reader_question": "Điều gì tạo nên sự khác biệt của n8n so với các nền tảng SaaS?",
+              "contribution": "Giải thích khả năng kết hợp giữa canvas trực quan và code (JS, Python) giúp n8n linh hoạt hơn khi cần xử lý các luồng AI phức tạp.",
+              "knowledge_ids": [
+                "K001:1",
+                "K001:2"
+              ]
+            },
+            {
+              "index": 2,
+              "heading": "Thiết lập môi trường thử nghiệm với Docker",
+              "reader_question": "Làm thế nào để khởi chạy n8n an toàn cho mục đích nghiên cứu?",
+              "contribution": "Cung cấp quy trình Docker tối giản, đảm bảo tính bền vững của dữ liệu thông qua việc sử dụng volume.",
+              "knowledge_ids": [
+                "K002:1"
+              ]
+            },
+            {
+              "index": 3,
+              "heading": "Phân biệt giấy phép: Cộng đồng và Enterprise",
+              "reader_question": "Khi nào tôi cần giấy phép trả phí?",
+              "contribution": "Làm rõ ranh giới giữa các tệp nguồn chứa ký hiệu .ee và bản cộng đồng, giúp người dùng định vị đúng loại giấy phép cần thiết.",
+              "knowledge_ids": [
+                "K002:2"
+              ]
+            },
+            {
+              "index": 4,
+              "heading": "Quy trình nghiệm thu trước khi vận hành",
+              "reader_question": "Những bước cần kiểm tra trước khi chuyển từ thử nghiệm sang sản xuất?",
+              "contribution": "Đề xuất lộ trình 3 bước: kiểm tra cấu trúc tệp, cô lập môi trường và đánh giá yêu cầu bản quyền thay vì chỉ chú trọng tính năng kỹ thuật.",
+              "knowledge_ids": []
+            }
+          ],
+          "current_scan_overlap": {
+            "documents_compared": 61,
+            "narrative_tokens": 1590,
+            "matched_words": 19,
+            "matched_ratio": 0.0119,
+            "matches": [
+              {
+                "source_id": "3516acb941ae08e8",
+                "matched_words": 19,
+                "block_ids": [
+                  "section_2"
+                ]
+              }
+            ],
+            "blocking_blocks": [],
+            "errors": [],
+            "limitations": "Only documents collected this run; exact same-language overlap, not all paraphrases/translations or unseen websites."
+          },
+          "release_qa_contract": {
+            "criteria": {
+              "technical_accuracy": "Correct capabilities, complete command/flag combinations, supported versions and inputs, prerequisites and negative constraints.",
+              "reader_journey": "A reader can follow the promised scope from preparation to an observable result, with failure handling; distinguish documented examples from actual execution.",
+              "data_and_cost": "Scope claims about keys, privacy, retention, security, networking and costs to the correct mode and provider; no unsupported guarantees.",
+              "scope_and_title": "Title, SEO, user questions and trend claims match evidenced scope; no implied full PCB checks from netlist-only analysis or popularity from novelty.",
+              "editorial_contribution": "Concrete original reasoning, fair alternatives/tradeoffs, useful scenario or decision method, not a translation, rewritten README or stitched sources.",
+              "voice_and_density": "Natural Vietnamese blogger voice, distinct purpose per section; no invented experience, bureaucratic filler, generic praise or repeated ideas."
+            },
+            "block_ids": [
+              "metadata",
+              "intro",
+              "section_1",
+              "section_2",
+              "section_3",
+              "section_4",
+              "workflow_1",
+              "workflow_2",
+              "conclusion",
+              "limitations"
+            ],
+            "rule": "Every decision must be pass or revise, identify a real block and a specific reason. No quotation copying, no additional word threshold, no score compensation."
+          },
+          "risk_passages": [
+            {
+              "risk_id": "section_1:2335be292040",
+              "block_id": "section_1",
+              "passage": "Bạn cần xác minh tính ổn định bằng cách kiểm tra nhật ký lỗi hệ thống (system logs) mỗi khi triển khai một node mới để đảm bảo luồng công việc không bị gián đoạn do thiếu tài nguyên.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "ambiguous_guarantee"
+            },
+            {
+              "risk_id": "section_2:607848cce05e",
+              "block_id": "section_2",
+              "passage": "Thiết lập môi trường thử nghiệm với Docker Để bắt đầu nghiên cứu thực tế, việc thiết lập n8n bằng Docker là lựa chọn tối ưu nhờ sự nhanh gọn và khả năng cô lập môi trường.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "needs_semantic_assessment"
+            },
+            {
+              "risk_id": "section_2:b3d8e9ee4576",
+              "block_id": "section_2",
+              "passage": "Mình luôn khuyến khích sử dụng Docker volume để đảm bảo dữ liệu cấu hình và luồng công việc được lưu trữ bền vững, tránh tình trạng mất dữ liệu khi container bị xóa hoặc khởi động lại.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "ambiguous_guarantee"
+            },
+            {
+              "risk_id": "section_2:36615fb2d7c1",
+              "block_id": "section_2",
+              "passage": "Cách làm này đảm bảo rằng mọi thay đổi của bạn trong quá trình nghiên cứu đều được bảo tồn trong volume đã gắn kết, tạo điều kiện thuận lợi cho việc nghiệm thu các luồng xử lý trước khi xem xét các yêu cầu triển khai phức tạp hơn.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "ambiguous_guarantee"
+            },
+            {
+              "risk_id": "section_3:efeb52836f51",
+              "block_id": "section_3",
+              "passage": "Điều này có nghĩa là nếu hệ thống của bạn sử dụng các thành phần mang định danh này, việc nắm giữ một giấy phép Enterprise hợp lệ là yêu cầu bắt buộc để đảm bảo tính hợp pháp trong sản xuất.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "ambiguous_guarantee"
+            },
+            {
+              "risk_id": "section_3:8043449414f0",
+              "block_id": "section_3",
+              "passage": "Tuy nhiên, khi luồng công việc của bạn chạm ngưỡng thương mại hoặc vận hành sản xuất (production), việc rà soát các tệp mã nguồn để đảm bảo không vô tình kích hoạt các tính năng yêu cầu giấy phép Enterprise là bước chuẩn bị không thể bỏ qua để duy trì sự tuân thủ pháp lý cho tổ chức.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "ambiguous_guarantee"
+            },
+            {
+              "risk_id": "section_4:c1d5607d2c9d",
+              "block_id": "section_4",
+              "passage": "Bước tiếp theo là duy trì môi trường thử nghiệm ở dạng cô lập thông qua Docker, giúp tách biệt hoàn toàn dữ liệu vận hành sơ bộ khỏi hạ tầng chính thức của tổ chức.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "needs_semantic_assessment"
+            },
+            {
+              "risk_id": "section_4:0652461d8d90",
+              "block_id": "section_4",
+              "passage": "Việc sử dụng Docker volume như đã đề cập ở các mục trước giúp bảo vệ dữ liệu nhưng bạn cần đảm bảo rằng các cấu hình này chỉ dùng cho mục đích phát triển và kiểm thử, theo quy định cho phép chỉnh sửa mà không cần đăng ký bản quyền trong giai đoạn này.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "ambiguous_guarantee"
+            },
+            {
+              "risk_id": "section_4:22de077658d3",
+              "block_id": "section_4",
+              "passage": "Việc thực hiện các bước này không chỉ giúp đảm bảo tính tương thích kỹ thuật mà còn xác lập sự tự tin khi giải trình về tính tuân thủ của quy trình tự động hóa trước doanh nghiệp.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "ambiguous_guarantee"
+            },
+            {
+              "risk_id": "workflow_1:10e83fdfe54a",
+              "block_id": "workflow_1",
+              "passage": "Sử dụng volume 'n8n_data' vừa tạo để gắn vào container n8n trong bước khởi chạy tiếp theo nhằm đảm bảo dữ liệu được lưu trữ bền vững.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "ambiguous_guarantee"
+            },
+            {
+              "risk_id": "workflow_2:44e173a63eca",
+              "block_id": "workflow_2",
+              "passage": "command Khởi chạy n8n Instance n8n_data volume đã được tạo từ bước trước docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n Giao diện khởi tạo n8n sẵn sàng tại `http://localhost:5678` Truy cập trình duyệt tại địa chỉ `http://localhost:5678` để xác nhận giao diện quản trị xuất hiện Theo dõi nhật ký logs xuất hiện trên terminal để đảm bảo tiến trình khởi chạy hoàn tất không gặp lỗi kết nối",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "ambiguous_guarantee"
+            }
+          ],
+          "access_conflicts": [],
+          "related_posts": []
+        },
+        "writing_contract": {
+          "minimum_total_words": 1500,
+          "target_total_words": 2000,
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "target_sections": 7,
+          "target_words_per_section": 303,
+          "workflow_required": true,
+          "require_three_ai_prompts": false,
+          "minimum_ai_prompt_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8,
+          "depth_profile": "deep",
+          "depth_measurement": {
+            "contract": {
+              "minimum_narrative_words": 1500,
+              "target_narrative_words": 2000,
+              "minimum_sections": 4,
+              "minimum_developed_sections": 4,
+              "minimum_section_words": 140,
+              "minimum_paragraph_words": 35,
+              "minimum_developed_paragraphs": 2,
+              "target_words_per_section": 303,
+              "minimum_ai_prompt_words": 0,
+              "target_ai_prompt_words": null,
+              "prompt_fields": {},
+              "minimum_ai_steps": 0,
+              "workflow_required": true,
+              "minimum_workflow_steps": 1,
+              "minimum_workflow_context_words": 0,
+              "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+              "prompt_format_policy": "adaptive",
+              "preferred_sections": 6,
+              "maximum_sections": 8
+            },
+            "narrative_words": 1590,
+            "introduction_words": 80,
+            "conclusion_words": 74,
+            "sections": [
+              {
+                "index": 1,
+                "heading": "Cơ chế vận hành của n8n",
+                "words": 474,
+                "paragraph_words": [
+                  102,
+                  125,
+                  247
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 2,
+                "heading": "Thiết lập môi trường thử nghiệm với Docker",
+                "words": 196,
+                "paragraph_words": [
+                  67,
+                  29,
+                  4,
+                  8,
+                  19,
+                  69
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 3,
+                "heading": "Phân biệt giấy phép: Cộng đồng và Enterprise",
+                "words": 331,
+                "paragraph_words": [
+                  69,
+                  157,
+                  105
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 4,
+                "heading": "Quy trình nghiệm thu trước khi vận hành",
+                "words": 435,
+                "paragraph_words": [
+                  80,
+                  95,
+                  92,
+                  100,
+                  68
+                ],
+                "developed_paragraphs": 5,
+                "deficit": 0,
+                "developed": true
+              }
+            ],
+            "developed_sections": 4,
+            "required_developed_sections": 4,
+            "thin_section_indices": [],
+            "very_thin_section_indices": [],
+            "workflow_steps": [
+              {
+                "index": 1,
+                "title": "Thiết lập Volume cho n8n",
+                "kind": "command",
+                "context_words": {
+                  "input": 4,
+                  "expected_output": 1,
+                  "validation": 20,
+                  "handoff": 27
+                },
+                "context_deficit": 0,
+                "prompt": null
+              },
+              {
+                "index": 2,
+                "title": "Khởi chạy n8n Instance",
+                "kind": "command",
+                "context_words": {
+                  "input": 8,
+                  "expected_output": 11,
+                  "validation": 19,
+                  "handoff": 23
+                },
+                "context_deficit": 0,
+                "prompt": null
+              }
+            ],
+            "deficit": 0,
+            "errors": []
+          },
+          "actual_total_words": 1735,
+          "actual_narrative_words": 1590,
+          "missing_total_words": 0,
+          "missing_narrative_words": 0,
+          "section_words": [
+            474,
+            196,
+            331,
+            435
+          ],
+          "workflow_steps": [
+            {
+              "index": 1,
+              "kind": "command",
+              "words": 4,
+              "context_words": 52,
+              "validation_words": 20
+            },
+            {
+              "index": 2,
+              "kind": "command",
+              "words": 19,
+              "context_words": 61,
+              "validation_words": 19
+            }
+          ]
+        },
+        "editorial_version": "3.3.4",
+        "score_floors": {
+          "accuracy": 18,
+          "sources": 12,
+          "depth": 12,
+          "utility": 12,
+          "originality": 8,
+          "seo": 8,
+          "vietnamese": 8,
+          "formatting": 4
+        },
+        "gate_passed": false,
+        "audit_incomplete": false
+      },
+      {
+        "scores": {
+          "accuracy": 19,
+          "sources": 15,
+          "depth": 14,
+          "utility": 14,
+          "originality": 9,
+          "seo": 9,
+          "vietnamese": 9,
+          "formatting": 5
+        },
+        "supported": true,
+        "original": true,
+        "fake_experience": false,
+        "factual_issues": [],
+        "issues": [],
+        "improvements": [],
+        "criterion_notes": {
+          "accuracy": "Các tuyên bố về giấy phép và kỹ thuật được đối chiếu chính xác với tài liệu LICENSE.md và LICENSE_EE.md.",
+          "sources": "Sử dụng nguồn từ kho lưu trữ chính thức của dự án, phạm vi và ngữ cảnh nguồn được trích xuất đúng.",
+          "depth": "Phân tích rõ cơ chế kết hợp giữa visual canvas và mã nguồn, đồng thời làm rõ ranh giới pháp lý giữa các bản phát hành.",
+          "utility": "Cung cấp quy trình Docker thực tế, có thể nghiệm thu và các tiêu chí kiểm tra cần thiết trước khi sản xuất.",
+          "originality": "Lập luận độc lập về lộ trình nghiệm thu 3 bước và góc nhìn biên tập sắc sảo, không phụ thuộc vào văn bản nguồn.",
+          "seo": "Tiêu đề và mô tả giải quyết đúng intent tìm kiếm của lập trình viên về cài đặt n8n và các rào cản bản quyền.",
+          "vietnamese": "Giọng văn tự nhiên, thuật ngữ kỹ thuật chính xác, cách diễn đạt mạch lạc và có sức thuyết phục.",
+          "formatting": "Cấu trúc Markdown nhất quán, các lệnh kỹ thuật và các phần nội dung được phân chia logic, phù hợp cho blog."
+        },
+        "reader_value": {
+          "answer_complete": true,
+          "specific_analysis": true,
+          "actionable": true,
+          "coherent": true,
+          "natural_language": true,
+          "metadata_faithful": true
+        },
+        "blocking_issues": [],
+        "publication_qa": {
+          "technical_accuracy": {
+            "verdict": "pass",
+            "block_id": "section_2",
+            "reason": "Các lệnh Docker và logic triển khai đã được xác thực qua tài liệu dự án."
+          },
+          "reader_journey": {
+            "verdict": "pass",
+            "block_id": "workflow_1",
+            "reason": "Quy trình từ cài đặt đến kiểm tra được trình bày rõ ràng, dễ theo dõi."
+          },
+          "data_and_cost": {
+            "verdict": "pass",
+            "block_id": "section_3",
+            "reason": "Phân tích rõ ranh giới giấy phép mà không đưa ra các khẳng định mơ hồ về chi phí Enterprise."
+          },
+          "scope_and_title": {
+            "verdict": "pass",
+            "block_id": "metadata",
+            "reason": "Tiêu đề và nội dung phản ánh đúng phạm vi nghiên cứu thực tế của bài."
+          },
+          "editorial_contribution": {
+            "verdict": "pass",
+            "block_id": "section_4",
+            "reason": "Đóng góp quy trình nghiệm thu độc lập và thực dụng."
+          },
+          "voice_and_density": {
+            "verdict": "pass",
+            "block_id": "section_1",
+            "reason": "Giọng văn nhất quán, không dùng văn mẫu và phát triển ý kiến riêng sâu sắc."
+          }
+        },
+        "risk_checks": [
+          {
+            "risk_id": "section_2:36615fb2d7c1",
+            "verdict": "supported",
+            "source_id": "3516acb941ae08e8",
+            "excerpt": "docker volume create n8n_data docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n",
+            "rationale": "Việc sử dụng Docker volume là phương pháp tiêu chuẩn và chính thức được đề xuất trong tài liệu của n8n để đảm bảo dữ liệu bền vững.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_4:c1d5607d2c9d",
+            "verdict": "supported",
+            "source_id": "3516acb941ae08e8",
+            "excerpt": "run it self-hosted or in the cloud",
+            "rationale": "Tài liệu xác nhận n8n hỗ trợ triển khai self-hosted, cho phép cô lập môi trường thực hiện theo Docker.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_4:0652461d8d90",
+            "verdict": "supported",
+            "source_id": "823534e3b8c6d4c4",
+            "excerpt": "Notwithstanding the foregoing, you may copy and modify the Software for development and testing purposes, without requiring a subscription.",
+            "rationale": "Tài liệu quy định rõ người dùng được phép phát triển và kiểm thử mà không cần đăng ký gói doanh nghiệp.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_4:22de077658d3",
+            "verdict": "editorial",
+            "source_id": "",
+            "excerpt": "",
+            "rationale": "Đây là nhận định biên tập về tầm quan trọng của việc chuẩn bị pháp lý trong quy trình tự động hóa doanh nghiệp.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_1:2335be292040",
+            "verdict": "supported",
+            "source_id": "3516acb941ae08e8",
+            "excerpt": "Design multi-step AI workflows with logic, tool use, human approvals, and full observability",
+            "rationale": "Việc theo dõi logs và giám sát là yêu cầu thực tế khi vận hành các quy trình tự động phức tạp như đã được nêu trong tài liệu.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_2:607848cce05e",
+            "verdict": "supported",
+            "source_id": "3516acb941ae08e8",
+            "excerpt": "run it self-hosted or in the cloud",
+            "rationale": "Tài liệu xác nhận n8n hỗ trợ chạy self-hosted thông qua Docker, hỗ trợ việc cô lập môi trường nghiên cứu.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_2:b3d8e9ee4576",
+            "verdict": "supported",
+            "source_id": "3516acb941ae08e8",
+            "excerpt": "docker volume create n8n_data",
+            "rationale": "Việc sử dụng Docker volume là phương pháp tiêu chuẩn để lưu trữ dữ liệu bền vững khi sử dụng Docker.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_3:efeb52836f51",
+            "verdict": "supported",
+            "source_id": "823534e3b8c6d4c4",
+            "excerpt": "This software and associated documentation files (the \"Software\") may only be used in production, if you (and any entity that you represent) hold a valid n8n Enterprise license",
+            "rationale": "Tài liệu Enterprise License quy định rõ điều kiện sử dụng trong sản xuất.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_3:8043449414f0",
+            "verdict": "supported",
+            "source_id": "6c98f24f0b1d3b0b",
+            "excerpt": "Source code files that contain \".ee.\" in their filename or \".ee\" in their dirname are NOT licensed under the Sustainable Use License.",
+            "rationale": "Việc rà soát các tệp mã nguồn là biện pháp tuân thủ cần thiết theo quy định của LICENSE.md.",
+            "correction": ""
+          },
+          {
+            "risk_id": "workflow_1:10e83fdfe54a",
+            "verdict": "supported",
+            "source_id": "3516acb941ae08e8",
+            "excerpt": "docker volume create n8n_data",
+            "rationale": "Lệnh Docker volume đảm bảo tính bền vững của dữ liệu.",
+            "correction": ""
+          },
+          {
+            "risk_id": "workflow_2:44e173a63eca",
+            "verdict": "supported",
+            "source_id": "3516acb941ae08e8",
+            "excerpt": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+            "rationale": "Cú pháp lệnh Docker khớp với tài liệu hướng dẫn chính thức.",
+            "correction": ""
+          }
+        ],
+        "related_checks": [],
+        "quality_article_digest": "4c511a4d7111e1cfc7d7fdd53086523c9b065a4c860510be0d99eab06c7e1d0e",
+        "quality_score": 94.0,
+        "stage": "final_review_after_semantic_patch_1",
+        "deterministic_errors": [],
+        "gate_errors": [
+          "Risk evidence misclassified as editorial: section_4:22de077658d3"
+        ],
+        "word_count": 1735,
+        "content_audit": {
+          "depth": {
+            "contract": {
+              "minimum_narrative_words": 1500,
+              "target_narrative_words": 2000,
+              "minimum_sections": 4,
+              "minimum_developed_sections": 4,
+              "minimum_section_words": 140,
+              "minimum_paragraph_words": 35,
+              "minimum_developed_paragraphs": 2,
+              "target_words_per_section": 303,
+              "minimum_ai_prompt_words": 0,
+              "target_ai_prompt_words": null,
+              "prompt_fields": {},
+              "minimum_ai_steps": 0,
+              "workflow_required": true,
+              "minimum_workflow_steps": 1,
+              "minimum_workflow_context_words": 0,
+              "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+              "prompt_format_policy": "adaptive",
+              "preferred_sections": 6,
+              "maximum_sections": 8
+            },
+            "narrative_words": 1590,
+            "introduction_words": 80,
+            "conclusion_words": 74,
+            "sections": [
+              {
+                "index": 1,
+                "heading": "Cơ chế vận hành của n8n",
+                "words": 474,
+                "paragraph_words": [
+                  102,
+                  125,
+                  247
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 2,
+                "heading": "Thiết lập môi trường thử nghiệm với Docker",
+                "words": 196,
+                "paragraph_words": [
+                  67,
+                  29,
+                  4,
+                  8,
+                  19,
+                  69
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 3,
+                "heading": "Phân biệt giấy phép: Cộng đồng và Enterprise",
+                "words": 331,
+                "paragraph_words": [
+                  69,
+                  157,
+                  105
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 4,
+                "heading": "Quy trình nghiệm thu trước khi vận hành",
+                "words": 435,
+                "paragraph_words": [
+                  80,
+                  95,
+                  92,
+                  100,
+                  68
+                ],
+                "developed_paragraphs": 5,
+                "deficit": 0,
+                "developed": true
+              }
+            ],
+            "developed_sections": 4,
+            "required_developed_sections": 4,
+            "thin_section_indices": [],
+            "very_thin_section_indices": [],
+            "workflow_steps": [
+              {
+                "index": 1,
+                "title": "Thiết lập Volume cho n8n",
+                "kind": "command",
+                "context_words": {
+                  "input": 4,
+                  "expected_output": 1,
+                  "validation": 20,
+                  "handoff": 27
+                },
+                "context_deficit": 0,
+                "prompt": null
+              },
+              {
+                "index": 2,
+                "title": "Khởi chạy n8n Instance",
+                "kind": "command",
+                "context_words": {
+                  "input": 8,
+                  "expected_output": 11,
+                  "validation": 19,
+                  "handoff": 23
+                },
+                "context_deficit": 0,
+                "prompt": null
+              }
+            ],
+            "deficit": 0,
+            "errors": []
+          },
+          "policy_version": "3.3.4",
+          "narrative_words": 1590,
+          "section_narrative_words": [
+            474,
+            196,
+            331,
+            435
+          ],
+          "prompt_words": 23,
+          "repeated_long_sentence_count": 0,
+          "near_duplicate_paragraphs": 0,
+          "repeated_word_ratio": 0.0,
+          "generic_headings": [],
+          "potential_boilerplate_count": 0,
+          "keyword": "hướng dẫn cài đặt n8n bằng docker",
+          "exact_keyword_occurrences": 0,
+          "errors": [],
+          "warnings": [],
+          "source_overlap": {
+            "method": "12-token contiguous overlap; prose only; collected evidence only",
+            "narrative_tokens": 1590,
+            "matched_tokens": 19,
+            "matched_ratio": 0.0119,
+            "sources": [
+              {
+                "source_id": "3516acb941ae08e8",
+                "matched_words": 19
+              }
+            ],
+            "errors": [],
+            "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+          },
+          "verbatim_overlap_locations": {
+            "threshold_tokens": 20,
+            "matched_token_count": 0,
+            "locations": [],
+            "blocking_blocks": [],
+            "errors": []
+          },
+          "publication_checks": {
+            "errors": [],
+            "command_evidence": [
+              {
+                "block_id": "section_2",
+                "command": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+                "source_ids": [
+                  "3516acb941ae08e8"
+                ],
+                "scope": "complete_invocation",
+                "status": "documented"
+              },
+              {
+                "block_id": "workflow_2",
+                "command": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+                "source_ids": [
+                  "3516acb941ae08e8"
+                ],
+                "scope": "complete_invocation",
+                "status": "documented"
+              }
+            ],
+            "workflow_classification": [
+              {
+                "block_id": "workflow_1",
+                "declared_kind": "command",
+                "detected_kind": "command"
+              },
+              {
+                "block_id": "workflow_2",
+                "declared_kind": "command",
+                "detected_kind": "command"
+              }
+            ],
+            "syntax_checks": [
+              {
+                "block_id": "section_2",
+                "command": "docker volume create n8n_data",
+                "status": "parsed",
+                "scope": "bash parse only"
+              },
+              {
+                "block_id": "section_2",
+                "command": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+                "status": "parsed",
+                "scope": "bash parse only"
+              },
+              {
+                "block_id": "workflow_1",
+                "command": "docker volume create n8n_data",
+                "status": "parsed",
+                "scope": "bash parse only"
+              },
+              {
+                "block_id": "workflow_2",
+                "command": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+                "status": "parsed",
+                "scope": "bash parse only"
+              }
+            ],
+            "locations": [],
+            "scope": "Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim."
+          },
+          "style_diagnostics": {
+            "possible_repeated_ideas": [
+              {
+                "blocks": [
+                  "section_1",
+                  "section_1"
+                ],
+                "containment": 0.03,
+                "lexical_containment": 0.56,
+                "passages": [
+                  "Điều mình quan tâm khi tiếp cận n8n chính là sự kết hợp giữa tính trực quan và khả năng tùy biến sâu. Khác với các nền tảng tự động hóa SaaS truyền thống thường bị giới hạn trong những gì nhà cung cấp cho phép, n8n mở ra một không gian cho phép các lập trình viên kết hợp visual canvas với khả năng viết mã tùy chỉnh. Cụ thể, bạn có thể sử dụng JavaScript, Python và các gói npm để xây dựng các luồng công việc AI phức tạp mà không bị gò bó bởi cấu t",
+                  "Khi đánh giá n8n so với các giải pháp SaaS truyền thống, điểm khác biệt lớn nhất không chỉ nằm ở tính năng kỹ thuật mà là tư duy kiểm soát luồng dữ liệu. Trong các hệ thống SaaS khép kín, người dùng thường bị giới hạn bởi các trình kết nối được định nghĩa sẵn, dẫn đến việc phải trả phí bổ sung cho các tác vụ phức tạp. Ngược lại, n8n cho phép bạn can thiệp sâu vào logic thông qua mã nguồn, giúp tối ưu hóa chi phí vận hành bằng cách xử lý logic nga"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_1",
+                  "section_1"
+                ],
+                "containment": 0.04,
+                "lexical_containment": 0.54,
+                "passages": [
+                  "Sự khác biệt cốt lõi nằm ở khả năng linh hoạt trong triển khai. n8n hỗ trợ mô hình tự lưu trữ (self-hosted) hoặc vận hành trên đám mây, giúp người dùng chủ động hơn trong việc kết nối với hơn 1500 dịch vụ tích hợp khác nhau. Thay vì phụ thuộc vào hạ tầng đóng, n8n cho phép bạn kiểm soát luồng dữ liệu từ nguyên mẫu cho đến khi đưa vào vận hành sản xuất thực tế. Nền tảng này được thiết kế như một công cụ AI-Native, hỗ trợ xây dựng và vận hành các q",
+                  "Khi đánh giá n8n so với các giải pháp SaaS truyền thống, điểm khác biệt lớn nhất không chỉ nằm ở tính năng kỹ thuật mà là tư duy kiểm soát luồng dữ liệu. Trong các hệ thống SaaS khép kín, người dùng thường bị giới hạn bởi các trình kết nối được định nghĩa sẵn, dẫn đến việc phải trả phí bổ sung cho các tác vụ phức tạp. Ngược lại, n8n cho phép bạn can thiệp sâu vào logic thông qua mã nguồn, giúp tối ưu hóa chi phí vận hành bằng cách xử lý logic nga"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_1",
+                  "section_2"
+                ],
+                "containment": 0.0,
+                "lexical_containment": 0.49,
+                "passages": [
+                  "Khi đánh giá n8n so với các giải pháp SaaS truyền thống, điểm khác biệt lớn nhất không chỉ nằm ở tính năng kỹ thuật mà là tư duy kiểm soát luồng dữ liệu. Trong các hệ thống SaaS khép kín, người dùng thường bị giới hạn bởi các trình kết nối được định nghĩa sẵn, dẫn đến việc phải trả phí bổ sung cho các tác vụ phức tạp. Ngược lại, n8n cho phép bạn can thiệp sâu vào logic thông qua mã nguồn, giúp tối ưu hóa chi phí vận hành bằng cách xử lý logic nga",
+                  "Để bắt đầu nghiên cứu thực tế, việc thiết lập n8n bằng Docker là lựa chọn tối ưu nhờ sự nhanh gọn và khả năng cô lập môi trường. Mình luôn khuyến khích sử dụng Docker volume để đảm bảo dữ liệu cấu hình và luồng công việc được lưu trữ bền vững, tránh tình trạng mất dữ liệu khi container bị xóa hoặc khởi động lại."
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_1",
+                  "section_2"
+                ],
+                "containment": 0.0,
+                "lexical_containment": 0.48,
+                "passages": [
+                  "Khi đánh giá n8n so với các giải pháp SaaS truyền thống, điểm khác biệt lớn nhất không chỉ nằm ở tính năng kỹ thuật mà là tư duy kiểm soát luồng dữ liệu. Trong các hệ thống SaaS khép kín, người dùng thường bị giới hạn bởi các trình kết nối được định nghĩa sẵn, dẫn đến việc phải trả phí bổ sung cho các tác vụ phức tạp. Ngược lại, n8n cho phép bạn can thiệp sâu vào logic thông qua mã nguồn, giúp tối ưu hóa chi phí vận hành bằng cách xử lý logic nga",
+                  "Sau khi lệnh thực thi thành công, trình soạn thảo sẽ sẵn sàng tại địa chỉ http://localhost:5678. Cách làm này đảm bảo rằng mọi thay đổi của bạn trong quá trình nghiên cứu đều được bảo tồn trong volume đã gắn kết, tạo điều kiện thuận lợi cho việc nghiệm thu các luồng xử lý trước khi xem xét các yêu cầu triển khai phức tạp hơn."
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_1",
+                  "section_3"
+                ],
+                "containment": 0.0,
+                "lexical_containment": 0.51,
+                "passages": [
+                  "Khi đánh giá n8n so với các giải pháp SaaS truyền thống, điểm khác biệt lớn nhất không chỉ nằm ở tính năng kỹ thuật mà là tư duy kiểm soát luồng dữ liệu. Trong các hệ thống SaaS khép kín, người dùng thường bị giới hạn bởi các trình kết nối được định nghĩa sẵn, dẫn đến việc phải trả phí bổ sung cho các tác vụ phức tạp. Ngược lại, n8n cho phép bạn can thiệp sâu vào logic thông qua mã nguồn, giúp tối ưu hóa chi phí vận hành bằng cách xử lý logic nga",
+                  "Việc hiểu rõ ranh giới này giúp bạn chủ động trong việc lựa chọn kiến trúc hệ thống. Nếu bạn chỉ vận hành n8n cho nhu cầu cá nhân hoặc nghiên cứu nội bộ, phiên bản cộng đồng mang lại sự linh hoạt đáng kể. Tuy nhiên, khi luồng công việc của bạn chạm ngưỡng thương mại hoặc vận hành sản xuất (production), việc rà soát các tệp mã nguồn để đảm bảo không vô tình kích hoạt các tính năng yêu cầu giấy phép Enterprise là bước chuẩn bị không thể bỏ qua để d"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_1",
+                  "section_4"
+                ],
+                "containment": 0.03,
+                "lexical_containment": 0.62,
+                "passages": [
+                  "Khi đánh giá n8n so với các giải pháp SaaS truyền thống, điểm khác biệt lớn nhất không chỉ nằm ở tính năng kỹ thuật mà là tư duy kiểm soát luồng dữ liệu. Trong các hệ thống SaaS khép kín, người dùng thường bị giới hạn bởi các trình kết nối được định nghĩa sẵn, dẫn đến việc phải trả phí bổ sung cho các tác vụ phức tạp. Ngược lại, n8n cho phép bạn can thiệp sâu vào logic thông qua mã nguồn, giúp tối ưu hóa chi phí vận hành bằng cách xử lý logic nga",
+                  "Để quá trình chuyển đổi từ môi trường thử nghiệm sang vận hành thực tế diễn ra thuận lợi, mình đề xuất một lộ trình nghiệm thu gồm ba bước thực tế thay vì chỉ tập trung vào các tính năng kỹ thuật thuần túy. Việc đánh giá dựa trên các tiêu chí minh bạch sẽ giúp bạn tránh được các rủi ro pháp lý không đáng có khi hệ thống bắt đầu xử lý khối lượng công việc thật."
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_3",
+                  "section_4"
+                ],
+                "containment": 0.1,
+                "lexical_containment": 0.7,
+                "passages": [
+                  "Sự phân tách này thể hiện cụ thể qua cấu trúc tệp mã nguồn của dự án. Theo quy định tại tài liệu mã nguồn, các tệp nguồn chứa ký hiệu \".ee.\" trong tên tệp hoặc tên thư mục hoàn toàn không thuộc phạm vi của Sustainable Use License. Điều này có nghĩa là nếu hệ thống của bạn sử dụng các thành phần mang định danh này, việc nắm giữ một giấy phép Enterprise hợp lệ là yêu cầu bắt buộc để đảm bảo tính hợp pháp trong sản xuất. Như tài liệu đã nhấn mạnh, v",
+                  "Bước đầu tiên là kiểm tra cấu trúc thư mục và tên tệp trong mã nguồn nhằm xác định sự hiện diện của các thành phần có chứa ký hiệu \".ee.\" hoặc \".ee\" trong tên thư mục. Theo tài liệu LICENSE.md, những tệp này không thuộc phạm vi của Sustainable Use License và yêu cầu một giấy phép riêng biệt để hợp pháp hóa việc sử dụng. Bạn có thể thực hiện kiểm tra này ngay trên máy trạm trước khi triển khai để nắm bắt phạm vi phiên bản mình đang sử dụng."
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_1",
+                  "section_4"
+                ],
+                "containment": 0.0,
+                "lexical_containment": 0.63,
+                "passages": [
+                  "Khi đánh giá n8n so với các giải pháp SaaS truyền thống, điểm khác biệt lớn nhất không chỉ nằm ở tính năng kỹ thuật mà là tư duy kiểm soát luồng dữ liệu. Trong các hệ thống SaaS khép kín, người dùng thường bị giới hạn bởi các trình kết nối được định nghĩa sẵn, dẫn đến việc phải trả phí bổ sung cho các tác vụ phức tạp. Ngược lại, n8n cho phép bạn can thiệp sâu vào logic thông qua mã nguồn, giúp tối ưu hóa chi phí vận hành bằng cách xử lý logic nga",
+                  "Bước tiếp theo là duy trì môi trường thử nghiệm ở dạng cô lập thông qua Docker, giúp tách biệt hoàn toàn dữ liệu vận hành sơ bộ khỏi hạ tầng chính thức của tổ chức. Việc sử dụng Docker volume như đã đề cập ở các mục trước giúp bảo vệ dữ liệu nhưng bạn cần đảm bảo rằng các cấu hình này chỉ dùng cho mục đích phát triển và kiểm thử, theo quy định cho phép chỉnh sửa mà không cần đăng ký bản quyền trong giai đoạn này."
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_3",
+                  "section_4"
+                ],
+                "containment": 0.06,
+                "lexical_containment": 0.49,
+                "passages": [
+                  "Sự phân tách này thể hiện cụ thể qua cấu trúc tệp mã nguồn của dự án. Theo quy định tại tài liệu mã nguồn, các tệp nguồn chứa ký hiệu \".ee.\" trong tên tệp hoặc tên thư mục hoàn toàn không thuộc phạm vi của Sustainable Use License. Điều này có nghĩa là nếu hệ thống của bạn sử dụng các thành phần mang định danh này, việc nắm giữ một giấy phép Enterprise hợp lệ là yêu cầu bắt buộc để đảm bảo tính hợp pháp trong sản xuất. Như tài liệu đã nhấn mạnh, v",
+                  "Bước tiếp theo là duy trì môi trường thử nghiệm ở dạng cô lập thông qua Docker, giúp tách biệt hoàn toàn dữ liệu vận hành sơ bộ khỏi hạ tầng chính thức của tổ chức. Việc sử dụng Docker volume như đã đề cập ở các mục trước giúp bảo vệ dữ liệu nhưng bạn cần đảm bảo rằng các cấu hình này chỉ dùng cho mục đích phát triển và kiểm thử, theo quy định cho phép chỉnh sửa mà không cần đăng ký bản quyền trong giai đoạn này."
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_1",
+                  "section_4"
+                ],
+                "containment": 0.0,
+                "lexical_containment": 0.59,
+                "passages": [
+                  "Khi đánh giá n8n so với các giải pháp SaaS truyền thống, điểm khác biệt lớn nhất không chỉ nằm ở tính năng kỹ thuật mà là tư duy kiểm soát luồng dữ liệu. Trong các hệ thống SaaS khép kín, người dùng thường bị giới hạn bởi các trình kết nối được định nghĩa sẵn, dẫn đến việc phải trả phí bổ sung cho các tác vụ phức tạp. Ngược lại, n8n cho phép bạn can thiệp sâu vào logic thông qua mã nguồn, giúp tối ưu hóa chi phí vận hành bằng cách xử lý logic nga",
+                  "Việc thực hiện các bước này không chỉ giúp đảm bảo tính tương thích kỹ thuật mà còn xác lập sự tự tin khi giải trình về tính tuân thủ của quy trình tự động hóa trước doanh nghiệp. Hãy nhớ rằng sự sẵn sàng về bản quyền cũng quan trọng không kém sự sẵn sàng về logic luồng trong các hệ thống tự động hóa bền vững."
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              }
+            ],
+            "absolute_language_blocks": [
+              "section_1",
+              "section_2",
+              "section_3",
+              "section_4"
+            ],
+            "scope": "Advisory lexical cues only; reviewer must assess context, not penalize terms or impose a formula."
+          },
+          "planned_section_contributions": [
+            {
+              "index": 1,
+              "heading": "Cơ chế vận hành của n8n",
+              "reader_question": "Điều gì tạo nên sự khác biệt của n8n so với các nền tảng SaaS?",
+              "contribution": "Giải thích khả năng kết hợp giữa canvas trực quan và code (JS, Python) giúp n8n linh hoạt hơn khi cần xử lý các luồng AI phức tạp.",
+              "knowledge_ids": [
+                "K001:1",
+                "K001:2"
+              ]
+            },
+            {
+              "index": 2,
+              "heading": "Thiết lập môi trường thử nghiệm với Docker",
+              "reader_question": "Làm thế nào để khởi chạy n8n an toàn cho mục đích nghiên cứu?",
+              "contribution": "Cung cấp quy trình Docker tối giản, đảm bảo tính bền vững của dữ liệu thông qua việc sử dụng volume.",
+              "knowledge_ids": [
+                "K002:1"
+              ]
+            },
+            {
+              "index": 3,
+              "heading": "Phân biệt giấy phép: Cộng đồng và Enterprise",
+              "reader_question": "Khi nào tôi cần giấy phép trả phí?",
+              "contribution": "Làm rõ ranh giới giữa các tệp nguồn chứa ký hiệu .ee và bản cộng đồng, giúp người dùng định vị đúng loại giấy phép cần thiết.",
+              "knowledge_ids": [
+                "K002:2"
+              ]
+            },
+            {
+              "index": 4,
+              "heading": "Quy trình nghiệm thu trước khi vận hành",
+              "reader_question": "Những bước cần kiểm tra trước khi chuyển từ thử nghiệm sang sản xuất?",
+              "contribution": "Đề xuất lộ trình 3 bước: kiểm tra cấu trúc tệp, cô lập môi trường và đánh giá yêu cầu bản quyền thay vì chỉ chú trọng tính năng kỹ thuật.",
+              "knowledge_ids": []
+            }
+          ],
+          "current_scan_overlap": {
+            "documents_compared": 61,
+            "narrative_tokens": 1590,
+            "matched_words": 19,
+            "matched_ratio": 0.0119,
+            "matches": [
+              {
+                "source_id": "3516acb941ae08e8",
+                "matched_words": 19,
+                "block_ids": [
+                  "section_2"
+                ]
+              }
+            ],
+            "blocking_blocks": [],
+            "errors": [],
+            "limitations": "Only documents collected this run; exact same-language overlap, not all paraphrases/translations or unseen websites."
+          },
+          "release_qa_contract": {
+            "criteria": {
+              "technical_accuracy": "Correct capabilities, complete command/flag combinations, supported versions and inputs, prerequisites and negative constraints.",
+              "reader_journey": "A reader can follow the promised scope from preparation to an observable result, with failure handling; distinguish documented examples from actual execution.",
+              "data_and_cost": "Scope claims about keys, privacy, retention, security, networking and costs to the correct mode and provider; no unsupported guarantees.",
+              "scope_and_title": "Title, SEO, user questions and trend claims match evidenced scope; no implied full PCB checks from netlist-only analysis or popularity from novelty.",
+              "editorial_contribution": "Concrete original reasoning, fair alternatives/tradeoffs, useful scenario or decision method, not a translation, rewritten README or stitched sources.",
+              "voice_and_density": "Natural Vietnamese blogger voice, distinct purpose per section; no invented experience, bureaucratic filler, generic praise or repeated ideas."
+            },
+            "block_ids": [
+              "metadata",
+              "intro",
+              "section_1",
+              "section_2",
+              "section_3",
+              "section_4",
+              "workflow_1",
+              "workflow_2",
+              "conclusion",
+              "limitations"
+            ],
+            "rule": "Every decision must be pass or revise, identify a real block and a specific reason. No quotation copying, no additional word threshold, no score compensation."
+          },
+          "risk_passages": [
+            {
+              "risk_id": "section_1:2335be292040",
+              "block_id": "section_1",
+              "passage": "Bạn cần xác minh tính ổn định bằng cách kiểm tra nhật ký lỗi hệ thống (system logs) mỗi khi triển khai một node mới để đảm bảo luồng công việc không bị gián đoạn do thiếu tài nguyên.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "ambiguous_guarantee"
+            },
+            {
+              "risk_id": "section_2:607848cce05e",
+              "block_id": "section_2",
+              "passage": "Thiết lập môi trường thử nghiệm với Docker Để bắt đầu nghiên cứu thực tế, việc thiết lập n8n bằng Docker là lựa chọn tối ưu nhờ sự nhanh gọn và khả năng cô lập môi trường.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "needs_semantic_assessment"
+            },
+            {
+              "risk_id": "section_2:b3d8e9ee4576",
+              "block_id": "section_2",
+              "passage": "Mình luôn khuyến khích sử dụng Docker volume để đảm bảo dữ liệu cấu hình và luồng công việc được lưu trữ bền vững, tránh tình trạng mất dữ liệu khi container bị xóa hoặc khởi động lại.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "ambiguous_guarantee"
+            },
+            {
+              "risk_id": "section_2:36615fb2d7c1",
+              "block_id": "section_2",
+              "passage": "Cách làm này đảm bảo rằng mọi thay đổi của bạn trong quá trình nghiên cứu đều được bảo tồn trong volume đã gắn kết, tạo điều kiện thuận lợi cho việc nghiệm thu các luồng xử lý trước khi xem xét các yêu cầu triển khai phức tạp hơn.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "ambiguous_guarantee"
+            },
+            {
+              "risk_id": "section_3:efeb52836f51",
+              "block_id": "section_3",
+              "passage": "Điều này có nghĩa là nếu hệ thống của bạn sử dụng các thành phần mang định danh này, việc nắm giữ một giấy phép Enterprise hợp lệ là yêu cầu bắt buộc để đảm bảo tính hợp pháp trong sản xuất.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "ambiguous_guarantee"
+            },
+            {
+              "risk_id": "section_3:8043449414f0",
+              "block_id": "section_3",
+              "passage": "Tuy nhiên, khi luồng công việc của bạn chạm ngưỡng thương mại hoặc vận hành sản xuất (production), việc rà soát các tệp mã nguồn để đảm bảo không vô tình kích hoạt các tính năng yêu cầu giấy phép Enterprise là bước chuẩn bị không thể bỏ qua để duy trì sự tuân thủ pháp lý cho tổ chức.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "ambiguous_guarantee"
+            },
+            {
+              "risk_id": "section_4:c1d5607d2c9d",
+              "block_id": "section_4",
+              "passage": "Bước tiếp theo là duy trì môi trường thử nghiệm ở dạng cô lập thông qua Docker, giúp tách biệt hoàn toàn dữ liệu vận hành sơ bộ khỏi hạ tầng chính thức của tổ chức.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "needs_semantic_assessment"
+            },
+            {
+              "risk_id": "section_4:0652461d8d90",
+              "block_id": "section_4",
+              "passage": "Việc sử dụng Docker volume như đã đề cập ở các mục trước giúp bảo vệ dữ liệu nhưng bạn cần đảm bảo rằng các cấu hình này chỉ dùng cho mục đích phát triển và kiểm thử, theo quy định cho phép chỉnh sửa mà không cần đăng ký bản quyền trong giai đoạn này.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "ambiguous_guarantee"
+            },
+            {
+              "risk_id": "section_4:22de077658d3",
+              "block_id": "section_4",
+              "passage": "Việc thực hiện các bước này không chỉ giúp đảm bảo tính tương thích kỹ thuật mà còn xác lập sự tự tin khi giải trình về tính tuân thủ của quy trình tự động hóa trước doanh nghiệp.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "ambiguous_guarantee"
+            },
+            {
+              "risk_id": "workflow_1:10e83fdfe54a",
+              "block_id": "workflow_1",
+              "passage": "Sử dụng volume 'n8n_data' vừa tạo để gắn vào container n8n trong bước khởi chạy tiếp theo nhằm đảm bảo dữ liệu được lưu trữ bền vững.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "ambiguous_guarantee"
+            },
+            {
+              "risk_id": "workflow_2:44e173a63eca",
+              "block_id": "workflow_2",
+              "passage": "command Khởi chạy n8n Instance n8n_data volume đã được tạo từ bước trước docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n Giao diện khởi tạo n8n sẵn sàng tại `http://localhost:5678` Truy cập trình duyệt tại địa chỉ `http://localhost:5678` để xác nhận giao diện quản trị xuất hiện Theo dõi nhật ký logs xuất hiện trên terminal để đảm bảo tiến trình khởi chạy hoàn tất không gặp lỗi kết nối",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "ambiguous_guarantee"
+            }
+          ],
+          "access_conflicts": [],
+          "related_posts": []
+        },
+        "writing_contract": {
+          "minimum_total_words": 1500,
+          "target_total_words": 2000,
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "target_sections": 7,
+          "target_words_per_section": 303,
+          "workflow_required": true,
+          "require_three_ai_prompts": false,
+          "minimum_ai_prompt_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8,
+          "depth_profile": "deep",
+          "depth_measurement": {
+            "contract": {
+              "minimum_narrative_words": 1500,
+              "target_narrative_words": 2000,
+              "minimum_sections": 4,
+              "minimum_developed_sections": 4,
+              "minimum_section_words": 140,
+              "minimum_paragraph_words": 35,
+              "minimum_developed_paragraphs": 2,
+              "target_words_per_section": 303,
+              "minimum_ai_prompt_words": 0,
+              "target_ai_prompt_words": null,
+              "prompt_fields": {},
+              "minimum_ai_steps": 0,
+              "workflow_required": true,
+              "minimum_workflow_steps": 1,
+              "minimum_workflow_context_words": 0,
+              "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+              "prompt_format_policy": "adaptive",
+              "preferred_sections": 6,
+              "maximum_sections": 8
+            },
+            "narrative_words": 1590,
+            "introduction_words": 80,
+            "conclusion_words": 74,
+            "sections": [
+              {
+                "index": 1,
+                "heading": "Cơ chế vận hành của n8n",
+                "words": 474,
+                "paragraph_words": [
+                  102,
+                  125,
+                  247
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 2,
+                "heading": "Thiết lập môi trường thử nghiệm với Docker",
+                "words": 196,
+                "paragraph_words": [
+                  67,
+                  29,
+                  4,
+                  8,
+                  19,
+                  69
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 3,
+                "heading": "Phân biệt giấy phép: Cộng đồng và Enterprise",
+                "words": 331,
+                "paragraph_words": [
+                  69,
+                  157,
+                  105
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 4,
+                "heading": "Quy trình nghiệm thu trước khi vận hành",
+                "words": 435,
+                "paragraph_words": [
+                  80,
+                  95,
+                  92,
+                  100,
+                  68
+                ],
+                "developed_paragraphs": 5,
+                "deficit": 0,
+                "developed": true
+              }
+            ],
+            "developed_sections": 4,
+            "required_developed_sections": 4,
+            "thin_section_indices": [],
+            "very_thin_section_indices": [],
+            "workflow_steps": [
+              {
+                "index": 1,
+                "title": "Thiết lập Volume cho n8n",
+                "kind": "command",
+                "context_words": {
+                  "input": 4,
+                  "expected_output": 1,
+                  "validation": 20,
+                  "handoff": 27
+                },
+                "context_deficit": 0,
+                "prompt": null
+              },
+              {
+                "index": 2,
+                "title": "Khởi chạy n8n Instance",
+                "kind": "command",
+                "context_words": {
+                  "input": 8,
+                  "expected_output": 11,
+                  "validation": 19,
+                  "handoff": 23
+                },
+                "context_deficit": 0,
+                "prompt": null
+              }
+            ],
+            "deficit": 0,
+            "errors": []
+          },
+          "actual_total_words": 1735,
+          "actual_narrative_words": 1590,
+          "missing_total_words": 0,
+          "missing_narrative_words": 0,
+          "section_words": [
+            474,
+            196,
+            331,
+            435
+          ],
+          "workflow_steps": [
+            {
+              "index": 1,
+              "kind": "command",
+              "words": 4,
+              "context_words": 52,
+              "validation_words": 20
+            },
+            {
+              "index": 2,
+              "kind": "command",
+              "words": 19,
+              "context_words": 61,
+              "validation_words": 19
+            }
+          ]
+        },
+        "editorial_version": "3.3.4",
+        "score_floors": {
+          "accuracy": 18,
+          "sources": 12,
+          "depth": 12,
+          "utility": 12,
+          "originality": 8,
+          "seo": 8,
+          "vietnamese": 8,
+          "formatting": 4
+        },
+        "gate_passed": false,
+        "audit_incomplete": false
+      }
+    ],
+    "score_change": null,
+    "resumed_revision": false,
+    "required_threshold": 90,
+    "research_dossier": {
+      "source_count": 4,
+      "independent_publishers": [
+        "github:n8n-io"
+      ],
+      "official_count": 1,
+      "observed_signals": [
+        {
+          "source_id": "3516acb941ae08e8",
+          "type": "github_repository_stars",
+          "count": 216112,
+          "observed_at": "2026-12-31T09:30:01.332819+00:00",
+          "signal_url": "https://github.com/n8n-io/n8n",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-31T09:26:13+00:00",
+            "comments": 0,
+            "star_change": 1,
+            "observation_hours": 1.49
+          }
+        }
+      ]
+    },
+    "editorial_plan": {
+      "thesis": "n8n là một nền tảng tự động hóa mạnh mẽ kết hợp giữa giao diện trực quan và khả năng tùy chỉnh mã nguồn, nhưng người dùng cần nắm vững các ranh giới về giấy phép sử dụng để đảm bảo tuân thủ khi chuyển đổi từ môi trường thử nghiệm sang vận hành thực tế.",
+      "reader_decision": "Người dùng cần xác định rõ quy mô triển khai và mục đích sử dụng (cá nhân hay doanh nghiệp) để lựa chọn giữa phiên bản cộng đồng (Sustainable Use License) và yêu cầu bắt buộc của giấy phép Enterprise cho môi trường sản xuất.",
+      "counterargument": "Mặc dù tính năng tự lưu trữ cho phép kiểm soát dữ liệu tối đa, việc quản lý một hệ thống tự động hóa quan trọng đòi hỏi nguồn lực kỹ thuật đáng kể để đảm bảo bảo mật và tính ổn định, điều mà các giải pháp SaaS truyền thống có thể giải quyết thay người dùng.",
+      "tradeoff": "Việc sử dụng n8n cho phép tùy chỉnh luồng công việc linh hoạt với mã nguồn mở, đổi lại người dùng phải chịu trách nhiệm hoàn toàn về việc tuân thủ các điều khoản giấy phép phức tạp và tự duy trì hạ tầng vận hành.",
+      "original_contribution": "Đề xuất quy trình nghiệm thu 3 bước: 1. Kiểm tra cấu trúc tệp (tránh các thành phần '.ee') để xác định phạm vi phiên bản; 2. Thiết lập môi trường thử nghiệm biệt lập bằng Docker; 3. Đánh giá tính sẵn sàng của luồng dựa trên yêu cầu bản quyền sản xuất thay vì chỉ tập trung vào khả năng kỹ thuật.",
+      "verification_method": "Xác nhận khả năng thực thi qua truy cập localhost:5678, kiểm tra nhật ký vận hành (logs) khi chạy một luồng mẫu đơn giản, và đối chiếu định dạng tệp tin trong thư mục cài đặt với tài liệu LICENSE.md để đảm bảo không vi phạm bản quyền doanh nghiệp.",
+      "finding_assessments": [
+        {
+          "finding_index": 0,
+          "verdict": "supported",
+          "safe_statement": "n8n là nền tảng cho phép xây dựng và triển khai các tác tử AI cùng quy trình công việc thông qua sự kết hợp giữa giao diện trực quan và mã nguồn tùy chỉnh.",
+          "boundary": "Không có",
+          "rationale": "Nguồn chính thức tại repository n8n xác nhận nền tảng cung cấp canvas trực quan kết hợp với khả năng viết mã tùy chỉnh."
+        },
+        {
+          "finding_index": 1,
+          "verdict": "supported",
+          "safe_statement": "Việc sử dụng n8n trong môi trường sản xuất đòi hỏi phải có giấy phép Enterprise hợp lệ.",
+          "boundary": "Dựa trên LICENSE_EE.md",
+          "rationale": "Tài liệu LICENSE_EE.md quy định rõ phần mềm chỉ được dùng trong sản xuất nếu đơn vị đại diện sở hữu giấy phép hợp lệ."
+        },
+        {
+          "finding_index": 2,
+          "verdict": "supported",
+          "safe_statement": "Nền tảng hỗ trợ tự lưu trữ và tích hợp với hơn 1500 dịch vụ.",
+          "boundary": "Không có",
+          "rationale": "Thông tin về khả năng tự lưu trữ và số lượng tích hợp được nêu rõ trong phần giới thiệu dự án."
+        },
+        {
+          "finding_index": 3,
+          "verdict": "supported",
+          "safe_statement": "Có sự khác biệt về quyền sử dụng giữa các tệp nguồn chứa định danh .ee và phiên bản cộng đồng.",
+          "boundary": "Dựa trên LICENSE.md",
+          "rationale": "Tài liệu LICENSE.md nêu rõ các tệp nguồn có ký hiệu .ee không thuộc phạm vi Sustainable Use License và yêu cầu giấy phép Enterprise riêng biệt."
+        }
+      ],
+      "excluded_claims": [
+        "Khẳng định n8n là công cụ duy nhất phù hợp cho mọi quy mô doanh nghiệp.",
+        "Báo cáo về số lượng người dùng thực tế.",
+        "Dự đoán chi phí cụ thể cho giấy phép Enterprise.",
+        "Khẳng định tính ổn định tuyệt đối của hệ thống khi chạy ở quy mô lớn."
+      ],
+      "scope_revisions": [
+        {
+          "field": "reader_outcome",
+          "text": "Độc giả có khả năng đánh giá sự phù hợp của mô hình bản quyền n8n với nhu cầu doanh nghiệp và thiết lập instance thử nghiệm an toàn."
+        },
+        {
+          "field": "practical_scenario",
+          "text": "Hướng dẫn khởi chạy n8n bằng Docker cho mục đích nghiên cứu và xác minh giao diện, kèm theo kiểm tra ranh giới giấy phép."
+        }
+      ],
+      "knowledge_map": {
+        "chunks": [
+          {
+            "chunk_id": "K001",
+            "disposition": "core",
+            "rationale": "Mô tả khả năng cốt lõi của nền tảng n8n, bao gồm mô hình triển khai và tính linh hoạt trong tự động hóa quy trình AI.",
+            "requirements": [
+              {
+                "explanation": "n8n hỗ trợ mô hình triển khai linh hoạt, bao gồm tự lưu trữ (self-hosted) hoặc sử dụng dịch vụ đám mây (cloud).",
+                "source_id": "3516acb941ae08e8",
+                "excerpt": "Combine a visual canvas with custom code, run it self-hosted or in the cloud , and connect to 1500+ integrations.",
+                "terms": [
+                  "self-hosted",
+                  "cloud"
+                ]
+              },
+              {
+                "explanation": "Nền tảng kết hợp giao diện trực quan với khả năng tùy chỉnh mã nguồn (JavaScript, Python) để xây dựng quy trình AI.",
+                "source_id": "3516acb941ae08e8",
+                "excerpt": "observability Code When You Need It : Combine visual building with JavaScript, Python, and npm packages for advanced AI workflows",
+                "terms": [
+                  "JavaScript",
+                  "Python",
+                  "AI-Native"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K002",
+            "disposition": "core",
+            "rationale": "Cung cấp thông tin quan trọng về phương thức cài đặt qua Docker và ranh giới bản quyền (fair-code) cần tuân thủ trong doanh nghiệp.",
+            "requirements": [
+              {
+                "explanation": "Việc cài đặt n8n thông qua Docker yêu cầu thiết lập volume để lưu trữ dữ liệu bền vững.",
+                "source_id": "3516acb941ae08e8",
+                "excerpt": "docker volume create n8n_data docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n Access the editor at http://localhost:5678",
+                "terms": [
+                  "Docker"
+                ]
+              },
+              {
+                "explanation": "n8n áp dụng mô hình phân phối fair-code thông qua Sustainable Use License và Enterprise License, ảnh hưởng đến quyền sử dụng trong sản xuất.",
+                "source_id": "3516acb941ae08e8",
+                "excerpt": "is fair-code distributed under the Sustainable Use License and n8n Enterprise License . Source Available : Always visible source code",
+                "terms": [
+                  "Sustainable Use License",
+                  "n8n Enterprise License"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K003",
+            "disposition": "context",
+            "rationale": "Thông tin về lịch sử đặt tên của dự án, không mang tính kỹ thuật hoặc tác động đến việc triển khai quy trình.",
+            "requirements": []
+          }
+        ]
+      }
+    }
+  },
+  "errors": [
+    "Risk evidence misclassified as editorial: section_4:22de077658d3"
+  ],
+  "warnings": [
+    "Meta description outside editorial target 140–155 characters"
+  ],
+  "word_count": 1735,
+  "human_reviewed": false,
+  "editorial_version": "3.3.4",
+  "reader_brief": {
+    "audience": "Lập trình viên và người tự động hóa quy trình muốn triển khai tác tử AI hoặc luồng công việc phức tạp.",
+    "reader_outcome": "Độc giả có khả năng đánh giá sự phù hợp của mô hình bản quyền n8n với nhu cầu doanh nghiệp và thiết lập instance thử nghiệm an toàn.",
+    "must_answer": [
+      "n8n khác biệt thế nào so với các nền tảng automation SaaS truyền thống?",
+      "Những điều kiện nào cần tuân thủ về mặt bản quyền khi đưa vào sử dụng sản xuất?"
+    ],
+    "practical_scenario": "Hướng dẫn khởi chạy n8n bằng Docker cho mục đích nghiên cứu và xác minh giao diện, kèm theo kiểm tra ranh giới giấy phép.",
+    "verification_plan": "Xác nhận cài đặt thành công thông qua phản hồi của UI tại localhost:5678. Kiểm tra tính năng bằng cách chạy một node cơ bản và xem nhật ký lỗi trong quá trình thực thi."
+  },
+  "metadata_alignment": {
+    "policy": "visible_metadata_alignment",
+    "primary_keyword_before": "hướng dẫn cài đặt n8n bằng docker",
+    "primary_keyword_after": "hướng dẫn cài đặt n8n bằng docker",
+    "removed": {
+      "semantic_keywords": [],
+      "secondary_keywords": [
+        "n8n tự động hóa workflow",
+        "n8n fair-code license",
+        "xây dựng ai agents với n8n"
+      ],
+      "related_entities": [
+        "AI automation projects recently pushed"
+      ],
+      "long_tail_keywords": []
+    },
+    "editorial_lane": "ai_and_prompt",
+    "search_volume_verified": false
+  }
+}

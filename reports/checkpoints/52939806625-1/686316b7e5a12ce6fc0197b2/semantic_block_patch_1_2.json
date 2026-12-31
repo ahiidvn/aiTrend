@@ -1,0 +1,139 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "semantic_block_patch_1_2",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T09:30:05.009165+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T09:35:52.836926+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "patch": {
+      "metadata": [],
+      "lists": [],
+      "prose": [],
+      "sections": [
+        {
+          "index": 3,
+          "section": {
+            "heading": "Xây dựng hệ thống bất biến (Invariants) thay vì phát hiện lỗi",
+            "markdown": "Trong bảo mật hệ thống, thay vì chỉ cố gắng phát hiện từng mối đe dọa riêng lẻ, chiến lược bền vững nhất là xây dựng các hệ thống có tính bất biến (invariants). Cách tiếp cận này hướng tới việc thiết kế kiến trúc để toàn bộ danh mục tấn công không thể xảy ra ngay từ đầu, thay vì dựa vào việc vá lỗi bị động sau khi lỗ hổng đã tồn tại. Tư duy cốt lõi ở đây là năng lực dự đoán các kịch bản sai sót (failure scenarios), cho phép kỹ sư hình dung cách thức hệ thống có thể bị bẻ gãy để từ đó điều chỉnh và giảm bớt các bề mặt tấn công tiềm ẩn.\n\nViệc tích hợp các bất biến kỹ thuật vào thiết kế giúp hệ thống tự bảo vệ tốt hơn trước các thành phần hoặc tác nhân không xác định. Niels Provos, người có sự nghiệp gắn liền với việc dự đoán các kịch bản sai sót, nhấn mạnh rằng \"cách tiếp cận bền vững nhất là thiết lập các bất biến: xây dựng hệ thống để toàn bộ danh mục tấn công không thể xảy ra ngay từ đầu\". Đây là một phương pháp phòng thủ chủ động tập trung vào kiến trúc hệ thống, nhằm hạn chế rủi ro ngay từ khâu thiết kế thay vì chỉ phản ứng với các báo cáo lỗi.\n\nĐể nghiệm thu một thiết kế có tính bất biến, thay vì kiểm tra trạng thái vận hành hiện tại, bạn cần giả định một kịch bản thất bại cụ thể và đối chiếu xem cấu trúc hiện tại có loại bỏ được khả năng đó hay không. Khả năng dự đoán thất bại đòi hỏi kỹ sư phải rèn luyện thói quen tự vấn về cách các thành phần trong hệ thống có thể bị lợi dụng, từ đó điều chỉnh kiến trúc để giảm thiểu khả năng xảy ra các kịch bản sai sót trước khi chúng trở thành nguy cơ thực tế.",
+            "claims": [
+              {
+                "claim": "Cách tiếp cận bảo mật bền vững là tạo ra các bất biến trong hệ thống để loại bỏ các danh mục tấn công.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "The most durable approach is to put invariants in place: build systems so that whole categories of attack aren’t possible in the first place."
+              },
+              {
+                "claim": "Kỹ sư bảo mật cần có năng lực dự đoán các kịch bản sai sót để thiết kế hệ thống an toàn hơn.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "His career is a long practice of imagining how things could go wrong, then designing systems where fewer things can."
+              },
+              {
+                "claim": "Khả năng tưởng tượng các kịch bản lỗi hệ thống là kỹ năng cần thiết cho công việc bảo mật nâng cao.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "According to Niels, you need “the aptitude to imagine how can things go wrong.”"
+              }
+            ]
+          }
+        }
+      ],
+      "steps": [],
+      "additional_sections": [],
+      "additional_steps": []
+    },
+    "transaction": [
+      {
+        "step": "citation",
+        "changed": true,
+        "remaining": []
+      }
+    ],
+    "candidate_digest": "b7865da090c1e6ffb5b2e0e741a6bce83a7700c507c85da8d6451dc880bb56a2"
+  }
+}

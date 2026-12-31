@@ -1,0 +1,438 @@
+{
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "claims": [
+    {
+      "claim": "Bảo mật hiệu quả đòi hỏi năng lực dự đoán các kịch bản sai sót có thể xảy ra trong hệ thống.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "need “the aptitude to imagine how can things go wrong.” Honeypots, from HoneyD to AI agents That brings"
+    },
+    {
+      "claim": "Các tác nhân AI hiện đại đối mặt với rủi ro từ tấn công prompt injection và sự mất kiểm soát mục đích hoạt động.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "Agents can misbehave because of prompt injection or intent drift over multiple turns, and many people run tools like OpenClaw"
+    },
+    {
+      "claim": "Tư duy phòng thủ chủ động tập trung vào việc dự đoán các kịch bản lỗi hệ thống để thiết kế hệ thống ít điểm yếu hơn.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "His career is a long practice of imagining how things could go wrong, then designing systems where fewer things can."
+    },
+    {
+      "claim": "Honeypot được thiết kế như máy chủ, tệp tin hoặc trang web giả lập không có người dùng thực để thu hút kẻ tấn công và quan sát hành vi.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "decoys, like fake servers, files, or websites, that exist only to attract attackers. A honeypot has no real users, so"
+    },
+    {
+      "claim": "Chiến lược phòng thủ mang tính thực tế là nâng cao độ khó của cuộc tấn công đến mức kẻ xấu phải từ bỏ.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "was pragmatic. “You need to raise the bar just high enough that the bad guys give up and go somewhere"
+    },
+    {
+      "claim": "Security-first AI agent design involves defining operational constitutions in plain language that LLMs translate into deterministic, human-reviewable policies.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "into a deterministic policy for a human to review."
+    },
+    {
+      "claim": "To filter false positives in security reports, AI models must produce actionable proof-of-concept exploits that maintainers can independently verify.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "The point is not, can you find potential vulnerabilities? Can you prove that these are really real vulnerabilities?"
+    },
+    {
+      "claim": "Cách tiếp cận bảo mật bền vững là tạo ra các bất biến trong hệ thống để loại bỏ các danh mục tấn công.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "is to put invariants in place: build systems so that whole categories of attack aren’t possible in the first place."
+    },
+    {
+      "claim": "Kỹ sư bảo mật cần có năng lực dự đoán các kịch bản sai sót để thiết kế hệ thống an toàn hơn.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "His career is a long practice of imagining how things could go wrong, then designing systems where fewer things can."
+    },
+    {
+      "claim": "Khả năng tưởng tượng các kịch bản lỗi hệ thống là kỹ năng cần thiết cho công việc bảo mật nâng cao.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "According to Niels, you need “the aptitude to imagine how can things go wrong.”"
+    },
+    {
+      "claim": "Honeypot hoạt động như các hệ thống decoy thu hút kẻ tấn công để quan sát hành vi, vì mọi tương tác với chúng đều đáng nghi ngờ.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "servers, files, or websites, that exist only to attract attackers. A honeypot has no real users, so anyone poking at"
+    },
+    {
+      "claim": "Honeypot cho AI sử dụng các nội dung giả lập và thông báo xem trước để thu hút tác nhân AI.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "he built a website designed to lure them: I basically created a website with compelling-looking articles and lots of different"
+    },
+    {
+      "claim": "Nội dung bẫy thường yêu cầu người dùng hoặc tác nhân cung cấp thông tin như địa chỉ email để xem nội dung đầy đủ.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "says, “Oh, this content is only available if you provide your email address.” — Niels Provos"
+    },
+    {
+      "claim": "Sự phát triển bảo mật có hệ thống đòi hỏi dự đoán chủ động các kịch bản sai sót và tối thiểu hóa điểm yếu.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "His career is a long practice of imagining how things could go wrong, then designing systems where fewer things can."
+    }
+  ],
+  "limitations": [
+    "Bài viết dựa trên phân tích tư duy bảo mật, không cung cấp tài liệu hướng dẫn kỹ thuật chi tiết cho một nền tảng cụ thể.",
+    "Hiệu quả thực tế của việc thiết lập bẫy AI phụ thuộc vào kiến trúc hệ thống riêng biệt của từng doanh nghiệp.",
+    "Bài viết dựa trên tài liệu của dự án hoặc nhà phát triển; chưa có kiểm chứng độc lập cho các nhận định về sản phẩm."
+  ],
+  "editorial_notes": [
+    "Bài viết tập trung vào tư duy kiến trúc bảo mật của Niels Provos thay vì các công cụ thương mại cụ thể.",
+    "Khuyến khích độc giả áp dụng tư duy dự đoán thay vì tìm kiếm giải pháp 'bạc' (silver bullet) cho vấn đề bảo mật AI."
+  ],
+  "research_brief": {
+    "audience": "Các nhà phát triển phần mềm và kỹ sư bảo mật quan tâm đến tư duy phòng thủ trong kỷ nguyên AI.",
+    "reader_problem": "Độc giả thường gặp khó khăn trong việc dự đoán rủi ro bảo mật đối với các hệ thống mới, đặc biệt là với các tác nhân AI (AI agents) có khả năng tự vận hành.",
+    "distinct_angle": "Phân tích tư duy 'dự đoán lỗi' của Niels Provos để rút ra các nguyên tắc bảo mật chủ động, thay vì chỉ tập trung vào các giải pháp công nghệ đơn thuần.",
+    "findings": [
+      {
+        "statement": "Tư duy phòng thủ chủ động tập trung vào việc dự đoán các kịch bản lỗi hệ thống thay vì chỉ chờ đợi lỗ hổng phát sinh.",
+        "evidence_ids": [
+          "fa13e0a87dca4e65"
+        ],
+        "excerpt": "His career is a long practice of imagining how things could go wrong, then designing systems where fewer things can.",
+        "excerpt_source_id": "fa13e0a87dca4e65",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Honeypot được thiết kế như các máy chủ, tệp tin hoặc trang web giả lập không có người dùng thực, cho phép người phòng thủ theo dõi hành vi của kẻ tấn công khi chúng tương tác với hệ thống.",
+        "evidence_ids": [
+          "fa13e0a87dca4e65"
+        ],
+        "excerpt": "like fake servers, files, or websites, that exist only to attract attackers. A honeypot has no real users,",
+        "excerpt_source_id": "fa13e0a87dca4e65",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Các tác nhân AI hiện đại đối mặt với rủi ro từ tấn công prompt injection và sự mất kiểm soát mục đích hoạt động (intent drift).",
+        "evidence_ids": [
+          "fa13e0a87dca4e65"
+        ],
+        "excerpt": "Agents can misbehave because of prompt injection or intent drift over multiple turns, and many people run tools like OpenClaw",
+        "excerpt_source_id": "fa13e0a87dca4e65",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Để bảo mật hệ thống hiệu quả, người làm kỹ thuật cần có năng lực dự đoán các kịch bản sai sót có thể xảy ra.",
+        "evidence_ids": [
+          "fa13e0a87dca4e65"
+        ],
+        "excerpt": "need “the aptitude to imagine how can things go wrong.” Honeypots, from HoneyD to AI agents That brings",
+        "excerpt_source_id": "fa13e0a87dca4e65",
+        "certainty": "verified"
+      }
+    ],
+    "uncertainties": [
+      "Chi tiết kỹ thuật cụ thể về cách thiết lập modern honeypot cho AI agents chưa được công bố đầy đủ.",
+      "Hiệu quả thực tế của phương pháp bảo mật dựa trên honeypot AI trong các môi trường doanh nghiệp quy mô lớn."
+    ],
+    "outline": [
+      "Tư duy dự đoán thất bại trong bảo mật hệ thống",
+      "Tiến hóa từ Honeypot truyền thống sang bẫy tác nhân AI",
+      "Rủi ro thực tế khi vận hành AI agents: Intent drift và Prompt injection",
+      "Bài học từ lịch sử mã nguồn: Tại sao code cũ vẫn cần giám sát định kỳ",
+      "Xây dựng chính sách bảo mật dựa trên sự kiểm soát của con người"
+    ],
+    "practical_examples": [
+      "Thiết lập các trang web decoy để phát hiện nỗ lực thu thập dữ liệu bằng prompt injection.",
+      "Áp dụng tư duy honeypot để giám sát các truy cập bất thường vào hệ thống AI internal."
+    ],
+    "editorial_risks": [
+      "Dễ nhầm lẫn giữa tư duy bảo mật của chuyên gia với các công cụ bảo mật sẵn có trên thị trường.",
+      "Có nguy cơ suy diễn quá đà về tính năng của honeypot cho AI mà chưa có tài liệu hướng dẫn kỹ thuật chi tiết."
+    ],
+    "source_assessment": "Nguồn chính thức từ GitHub Blog cung cấp góc nhìn chuyên gia xác thực, tập trung vào tư duy thiết kế bảo mật.",
+    "workflow_goal": "Giúp kỹ sư xây dựng hệ thống giám sát chủ động cho tác nhân AI.",
+    "workflow_plan": [
+      "Đánh giá các điểm tiếp xúc của AI agents với dữ liệu nhạy cảm.",
+      "Xây dựng decoy resources (trang web, tệp tin) để làm bẫy cho các hành vi dò quét.",
+      "Thiết lập cơ chế giám sát các tương tác không hợp lệ với decoy.",
+      "Review định kỳ chính sách bảo mật dựa trên hành vi ghi nhận được từ hệ thống bẫy."
+    ],
+    "trend_assessment": "Tập trung vào xu hướng bảo mật AI đang được các chuyên gia đầu ngành chú ý, chưa thể coi là xu hướng phổ cập.",
+    "reader_outcome": "Độc giả hiểu được tầm quan trọng của việc chủ động thiết kế hệ thống bảo mật AI và biết cách áp dụng tư duy honeypot để phòng thủ.",
+    "must_answer": [
+      "Làm thế nào để honeypot giúp ích trong việc bảo mật cho AI agents?",
+      "Các rủi ro bảo mật chính mà hệ thống AI hiện nay thường gặp phải là gì?"
+    ],
+    "practical_scenario": "Thiết lập trang web nội bộ giả lập có chứa dữ liệu hấp dẫn và các chỉ dấu để phát hiện liệu AI agent có thực hiện hành vi trích xuất dữ liệu không mong muốn khi truy cập hay không.",
+    "verification_plan": "Đánh giá tính hiệu quả bằng cách theo dõi các tương tác bất thường từ các nguồn truy cập không định danh vào hệ thống decoy.",
+    "excluded_claims": [
+      "Không khẳng định các công cụ honeypot hiện có là giải pháp toàn diện cho mọi hệ thống AI.",
+      "Không tuyên bố các lỗi bảo mật 27 năm tuổi là minh chứng cho sự thất bại của quy trình audit cũ.",
+      "Không giả định các phương pháp honeypot đã được áp dụng rộng rãi hoặc có tiêu chuẩn kỹ thuật nhất định trong doanh nghiệp."
+    ],
+    "seo_primary_keyword": "bảo mật AI agents",
+    "seo_secondary_keywords": [
+      "tư duy bảo mật",
+      "honeypot cho AI",
+      "Niels Provos"
+    ],
+    "seo_search_intent": "Informational"
+  },
+  "editorial_plan": {
+    "thesis": "Bảo mật hệ thống AI agent không nằm ở việc vá lỗi đơn thuần mà đòi hỏi tư duy phòng thủ chủ động bằng cách dự đoán các kịch bản sai sót (failure scenarios) và thiết lập hệ thống bẫy (honeypots) để giám sát hành vi tấn công.",
+    "reader_decision": "Độc giả cần quyết định xem liệu hệ thống AI của họ có đang ở trạng thái 'mở' quá mức với các tác nhân bên ngoài hay không, từ đó cân nhắc xây dựng lớp bẫy (decoy) để thu thập dấu hiệu bị tấn công thay vì chỉ dựa vào log hệ thống thông thường.",
+    "counterargument": "Việc thiết lập và duy trì các hệ thống honeypot phức tạp có thể tạo ra chi phí vận hành đáng kể và làm phức tạp hóa kiến trúc bảo mật vốn đã khó kiểm soát của các tác nhân AI.",
+    "tradeoff": "Đánh đổi giữa sự tiện lợi của việc triển khai AI agent tự động hóa và sự an toàn khi phải hy sinh tính linh hoạt để thực thi các chính sách bảo mật nghiêm ngặt mà con người có thể kiểm soát.",
+    "original_contribution": "Đề xuất quy trình thiết lập 'Bẫy nhận diện Prompt Injection': Xây dựng trang web tĩnh chứa nội dung giả lập hấp dẫn, nhúng các đoạn prompt injection mẫu. Khi AI agent truy cập và thực hiện hành động (như yêu cầu email hoặc dữ liệu), hệ thống sẽ ghi nhận đây là dấu hiệu của intent drift hoặc tấn công có chủ đích thay vì xử lý như truy vấn hợp lệ.",
+    "verification_method": "Kiểm tra bằng cách so sánh lưu lượng truy cập vào hệ thống decoy với các yêu cầu truy cập hợp lệ từ người dùng thực. Một nỗ lực tương tác với nội dung trong decoy (như cố gắng trích xuất email) là bằng chứng cần điều tra về hành vi bất thường của agent.",
+    "finding_assessments": [
+      {
+        "finding_index": 0,
+        "verdict": "supported",
+        "safe_statement": "Tư duy phòng thủ chủ động tập trung vào việc dự đoán các kịch bản lỗi hệ thống thay vì chỉ chờ đợi lỗ hổng phát sinh.",
+        "boundary": "",
+        "rationale": "Nguồn xác nhận sự nghiệp của Niels Provos gắn liền với việc dự đoán các kịch bản sai sót và thiết kế hệ thống để giảm thiểu rủi ro."
+      },
+      {
+        "finding_index": 1,
+        "verdict": "supported",
+        "safe_statement": "Honeypot được thiết kế như các máy chủ, tệp tin hoặc trang web giả lập, không có người dùng thực, giúp người phòng thủ theo dõi hành vi của kẻ tấn công.",
+        "boundary": "",
+        "rationale": "Nguồn mô tả honeypot là các decoys không có người dùng thực để thu hút kẻ tấn công nhằm mục đích giám sát."
+      },
+      {
+        "finding_index": 2,
+        "verdict": "supported",
+        "safe_statement": "Các tác nhân AI đối mặt với rủi ro từ prompt injection và sự mất kiểm soát mục đích hoạt động (intent drift) qua nhiều vòng tương tác.",
+        "boundary": "",
+        "rationale": "Nguồn trực tiếp đề cập đến các rủi ro của AI agents như prompt injection và intent drift qua nhiều lượt tương tác."
+      },
+      {
+        "finding_index": 3,
+        "verdict": "supported",
+        "safe_statement": "Để bảo mật hệ thống hiệu quả, người làm kỹ thuật cần có năng lực dự đoán các kịch bản sai sót có thể xảy ra.",
+        "boundary": "",
+        "rationale": "Nguồn nhấn mạnh tầm quan trọng của năng lực dự đoán các kịch bản sai sót trong công việc bảo mật hệ thống."
+      }
+    ],
+    "excluded_claims": [
+      "Không khẳng định các công cụ honeypot hiện có là giải pháp toàn diện cho mọi hệ thống AI.",
+      "Không tuyên bố các lỗi bảo mật 27 năm tuổi là minh chứng cho sự thất bại của quy trình audit cũ.",
+      "Không giả định các phương pháp honeypot đã được áp dụng rộng rãi hoặc có tiêu chuẩn kỹ thuật nhất định trong doanh nghiệp."
+    ],
+    "scope_revisions": [
+      {
+        "field": "practical_scenario",
+        "text": "Thiết lập trang web nội bộ giả lập có chứa dữ liệu hấp dẫn và các chỉ dấu để phát hiện liệu AI agent có thực hiện hành vi trích xuất dữ liệu không mong muốn khi truy cập hay không."
+      },
+      {
+        "field": "verification_plan",
+        "text": "Đánh giá tính hiệu quả bằng cách theo dõi các tương tác bất thường từ các nguồn truy cập không định danh vào hệ thống decoy."
+      }
+    ],
+    "knowledge_map": {
+      "chunks": [
+        {
+          "chunk_id": "K001",
+          "disposition": "context",
+          "rationale": "Provides biographical introduction and industry context regarding Niels Provos and the evolving security landscape involving AI models.",
+          "requirements": []
+        },
+        {
+          "chunk_id": "K002",
+          "disposition": "context",
+          "rationale": "Provides background information on the early career and motivation for the subject, which is not central to technical security mechanisms.",
+          "requirements": []
+        },
+        {
+          "chunk_id": "K003",
+          "disposition": "core",
+          "rationale": "Describes the design rationale for the bcrypt algorithm, which allows for adjustable security as hardware performance improves.",
+          "requirements": [
+            {
+              "explanation": "Bcrypt utilizes a tunable work factor that allows administrators to increase hashing time complexity to compensate for increasing computational power.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "simple idea: as computers get faster, you should be able to make hashing slower. Every year the passwords that you",
+              "terms": [
+                "bcrypt"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K004",
+          "disposition": "context",
+          "rationale": "Offers historical context regarding the origins of hackathons and the personal philosophy of the subject.",
+          "requirements": []
+        },
+        {
+          "chunk_id": "K005",
+          "disposition": "core",
+          "rationale": "Explains a pragmatic security philosophy focused on increasing attacker cost to drive them away from protected infrastructure.",
+          "requirements": [
+            {
+              "explanation": "The defense strategy involves raising the difficulty of an attack to a point where it is no longer profitable or viable for the threat actor.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "philosophy for dealing with attackers was pragmatic. “You need to raise the bar just high enough that the bad guys",
+              "terms": [
+                "distributed denial-of-service",
+                "search worms"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K006",
+          "disposition": "core",
+          "rationale": "Defines the fundamental purpose and mechanics of honeypots in modern security operations.",
+          "requirements": [
+            {
+              "explanation": "Honeypots operate as decoy systems that attract attackers to observe their activities, since any interaction with the system is inherently suspicious.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "servers, files, or websites, that exist only to attract attackers. A honeypot has no real users, so anyone poking at",
+              "terms": [
+                "honeypots",
+                "HoneyD"
+              ]
+            },
+            {
+              "explanation": "The primary requirement for advanced defensive work is an aptitude for anticipating potential failure modes in a system.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "take to do this kind of work? According to Niels, you need “the aptitude to imagine how can things go",
+              "terms": [
+                "Google Safe Browsing"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K007",
+          "disposition": "core",
+          "rationale": "Describes the application of honeypot principles to AI security and introduces a mechanism for deterministic policy enforcement.",
+          "requirements": [
+            {
+              "explanation": "Modern AI honeypots leverage luring techniques, such as simulating content previews, to observe and trap unauthorized AI agent interactions.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "he built a website designed to lure them: I basically created a website with compelling-looking articles and lots of different",
+              "terms": [
+                "HoneyD",
+                "OpenClaw",
+                "Iron Curtain"
+              ]
+            },
+            {
+              "explanation": "Security-first AI agent design involves defining operational constitutions in plain language that LLMs translate into deterministic, human-reviewable policies.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "into a deterministic policy for a human to review.",
+              "terms": [
+                "LLM",
+                "Iron Curtain"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K008",
+          "disposition": "core",
+          "rationale": "Defines the necessity of technical evidence and automated workflows in vulnerability management for AI systems.",
+          "requirements": [
+            {
+              "explanation": "To filter false positives in security reports, AI models must produce actionable proof-of-concept exploits that maintainers can independently verify.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "The point is not, can you find potential vulnerabilities? Can you prove that these are really real vulnerabilities?",
+              "terms": [
+                "FFmpeg",
+                "Mythos",
+                "curl"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K009",
+          "disposition": "core",
+          "rationale": "Outlines a defensive architectural philosophy that prioritizes system-level invariants over reactive detection.",
+          "requirements": [
+            {
+              "explanation": "The most effective security approach is to design system invariants that render entire categories of attack inherently impossible.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "perfectly.” The most durable approach is to put invariants in place: build systems so that whole categories of attack aren’t",
+              "terms": [
+                "Activ8te",
+                "Stripe"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K010",
+          "disposition": "context",
+          "rationale": "Provides biographical context about the subject's personal interests and stress management techniques, which is non-technical.",
+          "requirements": []
+        },
+        {
+          "chunk_id": "K011",
+          "disposition": "core",
+          "rationale": "Summarizes the recurring security methodology of anticipating failure modes to engineer more resilient systems.",
+          "requirements": [
+            {
+              "explanation": "Systemic security advancement requires proactively imagining failure scenarios and building systems that minimize potential points of vulnerability.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "His career is a long practice of imagining how things could go wrong, then designing systems where fewer things can.",
+              "terms": [
+                "bcrypt"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dossier": {
+    "source_count": 2,
+    "independent_publishers": [
+      "github"
+    ],
+    "official_count": 2,
+    "observed_signals": []
+  },
+  "workflow_steps": [
+    {
+      "kind": "action",
+      "title": "Thiết lập trang web nội bộ decoy",
+      "input": "Trang web nội bộ chứa các file giả định hấp dẫn và các mẫu prompt injection làm chỉ dấu.",
+      "prompt": "Không yêu cầu.",
+      "expected_output": "Ghi nhận log truy cập từ các agent lạ cố gắng tương tác hoặc trích xuất dữ liệu từ các liên kết trong decoy.",
+      "validation": "So sánh log truy cập với danh sách các agent đã được cấp quyền truy cập hợp lệ.",
+      "handoff": "Điều tra nguồn gốc truy cập nếu phát hiện hành vi tương tác ngoài phạm vi cho phép."
+    }
+  ]
+}
