@@ -1,0 +1,4799 @@
+{
+  "application_version": "3.3.3",
+  "run_id": "52931040130-1",
+  "status": "QUALITY_REJECTED",
+  "git_sha": "9b788458d4c2e52fbff1f908625e1718bdc5ec34",
+  "duration_seconds": 1236.57,
+  "candidate_budget": {
+    "primary_manuscripts": 3,
+    "fallback_manuscripts": 3,
+    "manuscripts": 6,
+    "research_candidates": 12,
+    "goal": 1,
+    "manuscripts_attempted": 2,
+    "research_attempted": 12,
+    "same_run_recovery_attempts": 0,
+    "goal_met": false
+  },
+  "candidate_runtime": [
+    {
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "elapsed_seconds": 50.06,
+      "api_requests": 13,
+      "reached_review": false,
+      "current_run_recovery": false,
+      "remaining_seconds": 2066.76
+    },
+    {
+      "topic_id": "686316b7e5a12ce6fc0197b2",
+      "elapsed_seconds": 15.77,
+      "api_requests": 7,
+      "reached_review": false,
+      "current_run_recovery": false,
+      "remaining_seconds": 2050.87
+    },
+    {
+      "topic_id": "62308a6a578d72c251929de9",
+      "elapsed_seconds": 223.43,
+      "api_requests": 11,
+      "reached_review": false,
+      "current_run_recovery": false,
+      "remaining_seconds": 1827.31
+    },
+    {
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "elapsed_seconds": 366.95,
+      "api_requests": 16,
+      "reached_review": false,
+      "current_run_recovery": false,
+      "remaining_seconds": 1460.24
+    },
+    {
+      "topic_id": "2585aaec9d8feccb73e54f29",
+      "elapsed_seconds": 15.71,
+      "api_requests": 5,
+      "reached_review": false,
+      "current_run_recovery": false,
+      "remaining_seconds": 1444.36
+    },
+    {
+      "topic_id": "4aae1b6dfb5be489948e93d1",
+      "elapsed_seconds": 14.45,
+      "api_requests": 5,
+      "reached_review": false,
+      "current_run_recovery": false,
+      "remaining_seconds": 1429.74
+    },
+    {
+      "topic_id": "4eae987d02c252cc3f742116",
+      "elapsed_seconds": 367.9,
+      "api_requests": 13,
+      "reached_review": false,
+      "current_run_recovery": false,
+      "remaining_seconds": 1061.67
+    },
+    {
+      "topic_id": "82e95bd249f27e9b1bed9900",
+      "elapsed_seconds": 13.82,
+      "api_requests": 6,
+      "reached_review": false,
+      "current_run_recovery": false,
+      "remaining_seconds": 1047.69
+    },
+    {
+      "topic_id": "84175edb447e850238268bdc",
+      "elapsed_seconds": 14.91,
+      "api_requests": 4,
+      "reached_review": false,
+      "current_run_recovery": false,
+      "remaining_seconds": 1032.65
+    },
+    {
+      "topic_id": "5858817403b2e421652785ed",
+      "elapsed_seconds": 12.24,
+      "api_requests": 5,
+      "reached_review": false,
+      "current_run_recovery": false,
+      "remaining_seconds": 1020.28
+    },
+    {
+      "topic_id": "07c682f5b9a28fa76511b22d",
+      "elapsed_seconds": 18.51,
+      "api_requests": 4,
+      "reached_review": false,
+      "current_run_recovery": false,
+      "remaining_seconds": 1001.65
+    },
+    {
+      "topic_id": "19d1082032bd88b063abde73",
+      "elapsed_seconds": 18.1,
+      "api_requests": 6,
+      "reached_review": false,
+      "current_run_recovery": false,
+      "remaining_seconds": 983.44
+    }
+  ],
+  "knowledge_maps": [
+    {
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "policy": "source-substance-3.3.3",
+      "source_digest": "761456509913626facfbad687492531781c33614117f4c51f3fb7c9b2e36c0fd",
+      "chunk_count": 3,
+      "requirement_count": 4,
+      "errors": [],
+      "map": {
+        "chunks": [
+          {
+            "chunk_id": "K001",
+            "disposition": "core",
+            "rationale": "Thiết lập nền tảng kỹ thuật và khả năng tích hợp AI của n8n cho người đọc.",
+            "requirements": [
+              {
+                "explanation": "Độc giả cần hiểu khả năng linh hoạt của nền tảng trong việc kết nối với các mô hình AI khác nhau để tránh phụ thuộc vào nhà cung cấp duy nhất.",
+                "source_id": "3516acb941ae08e8",
+                "excerpt": "Connect to OpenAI, Anthropic, Google, or open-source models and switch providers without changing your architecture",
+                "terms": [
+                  "OpenAI",
+                  "Anthropic",
+                  "Google"
+                ]
+              },
+              {
+                "explanation": "Độc giả cần nhận diện cơ chế mở rộng của nền tảng cho phép kết hợp giữa giao diện hình ảnh và mã lập trình tùy chỉnh.",
+                "source_id": "3516acb941ae08e8",
+                "excerpt": "Combine visual building with JavaScript, Python, and npm packages for advanced AI workflows",
+                "terms": [
+                  "JavaScript",
+                  "Python",
+                  "npm"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K002",
+            "disposition": "core",
+            "rationale": "Cung cấp phương thức triển khai kỹ thuật và thông tin pháp lý bắt buộc liên quan đến giấy phép sử dụng.",
+            "requirements": [
+              {
+                "explanation": "Độc giả cần nắm được các bước tối thiểu để triển khai n8n cục bộ bằng Docker nhằm đảm bảo tính khả dụng của dữ liệu.",
+                "source_id": "3516acb941ae08e8",
+                "excerpt": "docker volume create n8n_data docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+                "terms": [
+                  "Docker"
+                ]
+              },
+              {
+                "explanation": "Người dùng cần hiểu sự khác biệt giữa mô hình phân phối fair-code và các yêu cầu cấp phép Enterprise khi vận hành sản phẩm.",
+                "source_id": "3516acb941ae08e8",
+                "excerpt": "n8n is fair-code distributed under the Sustainable Use License and n8n Enterprise License",
+                "terms": [
+                  "Sustainable Use License",
+                  "n8n Enterprise License"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K003",
+            "disposition": "context",
+            "rationale": "Thông tin mang tính lịch sử về tên gọi của dự án, không ảnh hưởng đến quy trình triển khai kỹ thuật.",
+            "requirements": []
+          }
+        ]
+      }
+    },
+    {
+      "topic_id": "686316b7e5a12ce6fc0197b2",
+      "policy": "source-substance-3.3.3",
+      "source_digest": "c11a79da26aafa2a6cec140ba8d9bd05affe20343ab5e103cd769bf69f6d3e28",
+      "chunk_count": 11,
+      "requirement_count": 8,
+      "errors": [
+        "Knowledge requirement lacks exact chunk evidence: K001",
+        "Knowledge requirement lacks exact chunk evidence: K006",
+        "Knowledge requirement lacks exact chunk evidence: K008"
+      ],
+      "map": {
+        "chunks": [
+          {
+            "chunk_id": "K001",
+            "disposition": "core",
+            "rationale": "Identifies the risk of latent vulnerabilities in legacy codebases when subjected to modern AI analysis.",
+            "requirements": [
+              {
+                "explanation": "The assumption that older code is inherently safe is flawed; legacy systems may contain vulnerabilities exploitable by modern analysis models, requiring proactive auditing.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "it’s easy to assume that old code is safe. The bug sat undiscovered for 27 years, but that didn't make it harmless.",
+                "terms": []
+              }
+            ]
+          },
+          {
+            "chunk_id": "K002",
+            "disposition": "context",
+            "rationale": "Provides biographical context on Niels Provos, which is peripheral to the technical core of AI security and honeypot methodologies.",
+            "requirements": []
+          },
+          {
+            "chunk_id": "K003",
+            "disposition": "context",
+            "rationale": "Provides historical background on bcrypt development; while essential for crypto history, it does not detail current AI security or honeypot application.",
+            "requirements": []
+          },
+          {
+            "chunk_id": "K004",
+            "disposition": "out_of_scope",
+            "rationale": "Discusses the origins of the term 'hackathon' and OpenBSD history, which does not contribute to the security of AI agents or defense strategy.",
+            "requirements": []
+          },
+          {
+            "chunk_id": "K005",
+            "disposition": "core",
+            "rationale": "Establishes a defense philosophy focused on increasing attacker costs, which serves as a foundation for modern AI security modeling.",
+            "requirements": [
+              {
+                "explanation": "Defensive strategies should prioritize raising the barrier to entry for attackers, forcing them to shift focus to other targets.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "You need to raise the bar just high enough that the bad guys give up and go somewhere else",
+                "terms": []
+              }
+            ]
+          },
+          {
+            "chunk_id": "K006",
+            "disposition": "core",
+            "rationale": "Defines the fundamental mindset required for security engineering and the role of honeypots as monitoring tools.",
+            "requirements": [
+              {
+                "explanation": "Security engineering requires an intentional mindset of predicting failure modes to anticipate how systems can be compromised.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "you need “the aptitude to imagine how can things go wrong.”",
+                "terms": []
+              },
+              {
+                "explanation": "Honeypots function as isolated, non-production assets that serve as reliable indicators of malicious intent.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "A honeypot has no real users, so anyone poking at it is probably up to no good, and defenders can watch what they do.",
+                "terms": [
+                  "HoneyD"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K007",
+            "disposition": "core",
+            "rationale": "Explains how modern honeypots and deterministic policies are designed to handle misbehaving AI agents and prevent excessive privileges.",
+            "requirements": [
+              {
+                "explanation": "Understand how a honeypot lures AI agents to catch prompt injection behaviors.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "he built a website designed to lure them",
+                "terms": [
+                  "OpenClaw"
+                ]
+              },
+              {
+                "explanation": "Explain how plain English constitutions are converted into deterministic policies for human review.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "an LLM turns it into a deterministic policy for a human to review",
+                "terms": [
+                  "LLM",
+                  "Iron Curtain"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K008",
+            "disposition": "core",
+            "rationale": "Details vulnerability discovery workflows and the need for proof of concept exploits to combat false alarms.",
+            "requirements": [
+              {
+                "explanation": "Describe the need for models to write proofs of concept so maintainers can verify real security issues.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "requires actually the models to write a proof of concept exploit",
+                "terms": [
+                  "FFmpeg"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K009",
+            "disposition": "context",
+            "rationale": "Provides background on security invariants and creative side projects, omitting it would not mislead the reader about technical agent policies.",
+            "requirements": []
+          },
+          {
+            "chunk_id": "K010",
+            "disposition": "out_of_scope",
+            "rationale": "Covers personal hobbies like bladesmithing and music, which do not directly impact technical AI agent security policies.",
+            "requirements": []
+          },
+          {
+            "chunk_id": "K011",
+            "disposition": "core",
+            "rationale": "Summarizes the overarching career mindset of anticipating failures and designing resilient systems.",
+            "requirements": [
+              {
+                "explanation": "Understand the core career practice of imagining system failures and designing preventative structures.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "imagining how things could go wrong, then designing systems where fewer things can",
+                "terms": [
+                  "bcrypt"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "topic_id": "62308a6a578d72c251929de9",
+      "policy": "source-substance-3.3.3",
+      "source_digest": "b4851fde08c17b839c4b8a318a6c7327147685a7f622ffd055d464bf3e61c9c2",
+      "chunk_count": 8,
+      "requirement_count": 6,
+      "errors": [
+        "Core disposition requires substantive requirements only: K008"
+      ],
+      "map": {
+        "chunks": [
+          {
+            "chunk_id": "K001",
+            "disposition": "core",
+            "rationale": "Provides essential mechanism to avoid large data downloads by excluding unnecessary translation files.",
+            "requirements": [
+              {
+                "explanation": "To optimize disk space during the repository clone, users should exclude language translation directories to prevent downloading 50+ language assets.",
+                "source_id": "0a41148a11d40ce6",
+                "excerpt": "This repository includes 50+ language translations which significantly increases the download size.",
+                "terms": []
+              }
+            ]
+          },
+          {
+            "chunk_id": "K002",
+            "disposition": "core",
+            "rationale": "Details the specific technical procedure for efficient resource management via sparse checkout.",
+            "requirements": [
+              {
+                "explanation": "The repository uses a sparse checkout strategy to allow users to clone only the core course material while omitting large translation and translated image assets.",
+                "source_id": "0a41148a11d40ce6",
+                "excerpt": "To clone without translations, use sparse checkout",
+                "terms": [
+                  "sparse checkout"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K003",
+            "disposition": "core",
+            "rationale": "Clarifies that dependencies are not monolithic and may vary significantly by specific lesson requirements.",
+            "requirements": [
+              {
+                "explanation": "Individual lessons, specifically Lesson 17, require unique dependency management and environment setups that supersede the root repository configuration.",
+                "source_id": "0a41148a11d40ce6",
+                "excerpt": "Follow its lesson-local dependency and environment instructions rather than the root setup alone.",
+                "terms": [
+                  "Lesson 17"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K004",
+            "disposition": "context",
+            "rationale": "Provides community resources and support channels which are secondary to the primary technical setup objective.",
+            "requirements": []
+          },
+          {
+            "chunk_id": "K005",
+            "disposition": "context",
+            "rationale": "Lists the course syllabus but does not alter the fundamental environmental setup requirements.",
+            "requirements": []
+          },
+          {
+            "chunk_id": "K006",
+            "disposition": "context",
+            "rationale": "Continues the course syllabus which does not provide further configuration or technical trade-off details.",
+            "requirements": []
+          },
+          {
+            "chunk_id": "K007",
+            "disposition": "core",
+            "rationale": "This chunk details the progression and specific technical dependencies of the curriculum, identifying that different lessons require distinct toolsets (RAG, SLMs, specific model families) rather than a uniform environment.",
+            "requirements": [
+              {
+                "explanation": "Readers must recognize that the curriculum involves diverse technical domains, such as RAG and specific agent frameworks, which may necessitate different development configurations for each lesson.",
+                "source_id": "0a41148a11d40ce6",
+                "excerpt": "Build: An application using a RAG Framework to retrieve embeddings from a Vector Databases",
+                "terms": [
+                  "RAG",
+                  "Vector Databases"
+                ]
+              },
+              {
+                "explanation": "The curriculum includes modular components like SLMs and specific vendor model families that represent variable learning paths, requiring localized setup rather than a global repository installation.",
+                "source_id": "0a41148a11d40ce6",
+                "excerpt": "The benefits of building with Small Language Models",
+                "terms": [
+                  "SLMs"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K008",
+            "disposition": "context",
+            "rationale": "This chunk provides community support and meta-information about additional courses, which does not impact the technical setup requirements for the core curriculum.",
+            "requirements": [
+              {
+                "explanation": "Support channels are provided for troubleshooting errors during development, serving as an auxiliary resource for when initial environment configurations fail.",
+                "source_id": "0a41148a11d40ce6",
+                "excerpt": "If you get stuck or have any questions about building AI apps",
+                "terms": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "topic_id": "2585aaec9d8feccb73e54f29",
+      "policy": "source-substance-3.3.3",
+      "source_digest": "5e658fd85ffdd3e9cd4d139a45a892fba2f45d765a171c65c9b89982ff731eb1",
+      "chunk_count": 5,
+      "requirement_count": 5,
+      "errors": [
+        "Core disposition requires substantive requirements only: K001",
+        "Knowledge requirement lacks exact chunk evidence: K003"
+      ],
+      "map": {
+        "chunks": [
+          {
+            "chunk_id": "K001",
+            "disposition": "context",
+            "rationale": "Provides an overview of the expert-based AI team concept but lacks specific technical constraints for infrastructure deployment.",
+            "requirements": [
+              {
+                "explanation": "Users must understand that they can shape AI specialists by providing specific instructions, external context, and connecting tools to define their roles.",
+                "source_id": "16c9f5497dae09c1",
+                "excerpt": "Each Expert has a role you can shape with your instructions, context, skills, and connected apps.",
+                "terms": [
+                  "AutoGPT"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K002",
+            "disposition": "core",
+            "rationale": "Clearly outlines the trade-offs between the hosted platform and self-hosting, which is critical for system management decisions.",
+            "requirements": [
+              {
+                "explanation": "Self-hosting requires the user to assume full responsibility for provisioning infrastructure, managing model API credentials, and handling system maintenance.",
+                "source_id": "16c9f5497dae09c1",
+                "excerpt": "You provide model credentials, configure the deployment, and manage its updates and operation.",
+                "terms": [
+                  "AutoGPT"
+                ]
+              },
+              {
+                "explanation": "Security and operational oversight in self-hosted environments involve managing per-expert access controls, spending limits, and auditing process progress.",
+                "source_id": "16c9f5497dae09c1",
+                "excerpt": "You choose which accounts each Expert can access, set spending controls, and follow progress in their activity.",
+                "terms": []
+              }
+            ]
+          },
+          {
+            "chunk_id": "K003",
+            "disposition": "core",
+            "rationale": "Provides the technical parameters and architectural requirements necessary for deploying the system via Docker.",
+            "requirements": [
+              {
+                "explanation": "Deployment on private infrastructure via Docker requires specific container configurations, including memory, file limits, and persistent storage volumes.",
+                "source_id": "16c9f5497dae09c1",
+                "excerpt": "--shm-size 2g --ulimit nofile=65536:65536 --log-driver json-file --log-opt max-size=50m --log-opt max-file=5",
+                "terms": [
+                  "Docker"
+                ]
+              },
+              {
+                "explanation": "Post-deployment initialization requires administrative promotion via the command-line interface to authorize specific user access.",
+                "source_id": "16c9f5497dae09c1",
+                "excerpt": "create your account, and make it the administrator: docker exec autogpt autogpt-admin promote",
+                "terms": [
+                  "Docker"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K004",
+            "disposition": "out_of_scope",
+            "rationale": "Discusses high-level architectural features and licensing which, while relevant for development, does not directly address the operational management requirements for a self-hosted instance.",
+            "requirements": []
+          },
+          {
+            "chunk_id": "K005",
+            "disposition": "out_of_scope",
+            "rationale": "Contains incidental acknowledgments that do not provide technical information or decision-support data for the reader.",
+            "requirements": []
+          }
+        ]
+      }
+    },
+    {
+      "topic_id": "4aae1b6dfb5be489948e93d1",
+      "policy": "source-substance-3.3.3",
+      "source_digest": "c968129b53deaba7c774abc6bb41ebd60b4b7c1b1976a1a726ea8a3534ba9a9f",
+      "chunk_count": 4,
+      "requirement_count": 1,
+      "errors": [
+        "Knowledge requirement lacks exact chunk evidence: K003",
+        "Substantive source needs at least three distinct core explanations spanning multiple chunks"
+      ],
+      "map": {
+        "chunks": [
+          {
+            "chunk_id": "K001",
+            "disposition": "context",
+            "rationale": "This chunk serves as an introductory overview of the platform's history and public availability, which provides context but does not contain technical implementation requirements for a self-hosted environment.",
+            "requirements": []
+          },
+          {
+            "chunk_id": "K002",
+            "disposition": "context",
+            "rationale": "This chunk details platform features and community content management, which are descriptive of the public version rather than essential technical constraints for self-hosting.",
+            "requirements": []
+          },
+          {
+            "chunk_id": "K003",
+            "disposition": "core",
+            "rationale": "This chunk provides the essential technical procedures, database dependencies, and authentication mechanisms required to deploy a private instance of the platform.",
+            "requirements": [
+              {
+                "explanation": "Deployment requires specific initialization commands and database infrastructure for proper operation of a private instance.",
+                "source_id": "710168462d8390c6",
+                "excerpt": "npm install && npm run setup The setup wizard configures branding, theme, authentication (GitHub/Google/Azure AD), and features. Recommended database: prompts.chat uses PostgreSQL.",
+                "terms": [
+                  "npm",
+                  "PostgreSQL"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K004",
+            "disposition": "context",
+            "rationale": "This chunk covers administrative metadata, licensing, and general contributor information which does not impact the reader's ability to execute a self-hosted deployment.",
+            "requirements": []
+          }
+        ]
+      }
+    },
+    {
+      "topic_id": "4eae987d02c252cc3f742116",
+      "policy": "source-substance-3.3.3",
+      "source_digest": "56b9a55fbceaee80272344f9fc413e94dfb861e0ecac79a9b5642fa4f2870f76",
+      "chunk_count": 14,
+      "requirement_count": 17,
+      "errors": [
+        "Core disposition requires substantive requirements only: K001",
+        "Core disposition requires substantive requirements only: K002",
+        "Core disposition requires substantive requirements only: K003",
+        "Knowledge requirement lacks exact chunk evidence: K003",
+        "Core disposition requires substantive requirements only: K004",
+        "Core disposition requires substantive requirements only: K006",
+        "Core disposition requires substantive requirements only: K007",
+        "Knowledge requirement lacks exact chunk evidence: K009",
+        "Core disposition requires substantive requirements only: K014"
+      ],
+      "map": {
+        "chunks": [
+          {
+            "chunk_id": "K001",
+            "disposition": "context",
+            "rationale": "Provides high-level performance metrics and background on usage scenarios for Caveman Code.",
+            "requirements": [
+              {
+                "explanation": "Caveman functions as a local proxy that modulates output verbosity without compromising the integrity of the code execution.",
+                "source_id": "7c54fa4f1ed3ec23",
+                "excerpt": "Caveman make your AI agent say less and read less. Code stay exact.",
+                "terms": []
+              }
+            ]
+          },
+          {
+            "chunk_id": "K002",
+            "disposition": "context",
+            "rationale": "Illustrates the token reduction capability through an example of React code optimization.",
+            "requirements": [
+              {
+                "explanation": "The mechanism relies on reducing tokens by removing redundant explanations while preserving technical accuracy in code fixes.",
+                "source_id": "7c54fa4f1ed3ec23",
+                "excerpt": "63 token become 20. Brain still big.",
+                "terms": []
+              }
+            ]
+          },
+          {
+            "chunk_id": "K003",
+            "disposition": "context",
+            "rationale": "Outlines installation requirements and scope of support for different CLI tools.",
+            "requirements": [
+              {
+                "explanation": "Caveman operates locally using existing API keys and authentication, requiring Node.js 22.13 or newer.",
+                "source_id": "7c54fa4f1ed3ec23",
+                "excerpt": "It runs on your machine, with your keys and your Claude Pro/Max login. Needs Node.js 22.13+.",
+                "terms": [
+                  "Node.js"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K004",
+            "disposition": "context",
+            "rationale": "Details internal mechanisms for caching and output trimming.",
+            "requirements": [
+              {
+                "explanation": "The software performs cache-aware pruning of output to reduce input token consumption and cache writes.",
+                "source_id": "7c54fa4f1ed3ec23",
+                "excerpt": "folds old tool output when cache math pays 42.9% cheaper sessions, 16.3% fewer input tokens",
+                "terms": []
+              }
+            ]
+          },
+          {
+            "chunk_id": "K005",
+            "disposition": "core",
+            "rationale": "Defines the linguistic and structural rules governing how the agent communicates via the 'Caveman' voice.",
+            "requirements": [
+              {
+                "explanation": "The system enforces a controlled English structure based on ASD-STE100 standards to ensure consistent information density.",
+                "source_id": "7c54fa4f1ed3ec23",
+                "excerpt": "Built on ASD-STE100 , the controlled English of aircraft maintenance manuals: 20 words max, active voice",
+                "terms": [
+                  "ASD-STE100"
+                ]
+              },
+              {
+                "explanation": "The tool maintains a boundary between its output modification and the user's original prompts to prevent performance degradation.",
+                "source_id": "7c54fa4f1ed3ec23",
+                "excerpt": "Adobe: cavemanning your prompt makes answers worse, so caveman never touches your prompt.",
+                "terms": []
+              }
+            ]
+          },
+          {
+            "chunk_id": "K006",
+            "disposition": "context",
+            "rationale": "Specifies exceptions where the Caveman filtering is disabled for safety or clarity.",
+            "requirements": [
+              {
+                "explanation": "The mechanism includes automated detection to disable stylistic shortening for sensitive or high-risk outputs.",
+                "source_id": "7c54fa4f1ed3ec23",
+                "excerpt": "Security warnings, irreversible actions, and confused users get full sentences.",
+                "terms": []
+              }
+            ]
+          },
+          {
+            "chunk_id": "K007",
+            "disposition": "context",
+            "rationale": "Chunk provides technical installation paths and environment requirements rather than functional mechanisms relevant to the reader's decision-making process regarding integration.",
+            "requirements": [
+              {
+                "explanation": "Caveman requires specific environments to operate, including Node.js 18+ and runtime 22.13+, which are essential for compatibility with coding agent infrastructures.",
+                "source_id": "7c54fa4f1ed3ec23",
+                "excerpt": "skills need Node.js 18+, the runtime 22.13+",
+                "terms": [
+                  "Node.js"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K008",
+            "disposition": "core",
+            "rationale": "The chunk details the cost-reduction mechanism and the validation of output recovery during task execution.",
+            "requirements": [
+              {
+                "explanation": "Caveman operates by shrinking agent-read inputs and tool outputs, which reduces session costs while maintaining functional parity in task outcomes.",
+                "source_id": "7c54fa4f1ed3ec23",
+                "excerpt": "The voice shrinks what the agent says. This shrinks what it reads.",
+                "terms": []
+              }
+            ]
+          },
+          {
+            "chunk_id": "K009",
+            "disposition": "core",
+            "rationale": "Provides the mechanism for context-aware summarization of tool results via the local trim-2 model.",
+            "requirements": [
+              {
+                "explanation": "The trim-2 model uses a local analysis of the user's prompt to filter tool results, retaining only the relevant lines to minimize token usage without losing original context.",
+                "source_id": "7c54fa4f1ed3ec23",
+                "excerpt": "A 3.6 MB local model inside caveman reads your ask and keeps only the lines of each tool result that answer it.",
+                "terms": [
+                  "trim-2"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K010",
+            "disposition": "core",
+            "rationale": "Explains the fail-safe and archival mechanism that ensures data recoverability and granular control over the optimization process.",
+            "requirements": [
+              {
+                "explanation": "Original tool outputs are cached locally on the disk, allowing the agent to retrieve full data if necessary, ensuring no information is permanently lost.",
+                "source_id": "7c54fa4f1ed3ec23",
+                "excerpt": "Every cut is stored on your disk first.",
+                "terms": []
+              }
+            ]
+          },
+          {
+            "chunk_id": "K011",
+            "disposition": "core",
+            "rationale": "Describes the Auto mode mechanism for adaptive effort based on task complexity.",
+            "requirements": [
+              {
+                "explanation": "The Auto mode dynamically selects models and effort levels based on the specific requirements of the user's prompt to optimize for both speed and cost.",
+                "source_id": "7c54fa4f1ed3ec23",
+                "excerpt": "Pick Auto and caveman chooses the model and the effort for each ask.",
+                "terms": []
+              }
+            ]
+          },
+          {
+            "chunk_id": "K012",
+            "disposition": "core",
+            "rationale": "Identifies the blocks mechanism that optimizes repeated script execution by persistent storage in the local repository.",
+            "requirements": [
+              {
+                "explanation": "The blocks mechanism prevents agents from repeatedly rewriting identical scripts by providing pre-stored, reusable command structures.",
+                "source_id": "7c54fa4f1ed3ec23",
+                "excerpt": "Blocks keep it in your repo, check it every pull request, hand it back.",
+                "terms": []
+              }
+            ]
+          },
+          {
+            "chunk_id": "K013",
+            "disposition": "core",
+            "rationale": "Cung cấp cơ chế kỹ thuật cho việc nén dữ liệu và duy trì bộ nhớ đệm ngữ cảnh cục bộ để giảm chi phí token.",
+            "requirements": [
+              {
+                "explanation": "Độc giả cần hiểu cơ chế nén dữ liệu cục bộ nhằm giảm dung lượng thông tin truyền tải thay vì gửi toàn bộ nội dung thô cho các mô hình AI.",
+                "source_id": "7c54fa4f1ed3ec23",
+                "excerpt": "A compressed web page for the agent 121 tokens instead of 15,704",
+                "terms": [
+                  "Playwright"
+                ]
+              },
+              {
+                "explanation": "Cơ chế quản lý bộ nhớ đệm cục bộ giúp duy trì phiên làm việc hiệu quả bằng cách giữ cho prompt cache của nhà cung cấp không bị mất trong thời gian tạm dừng.",
+                "source_id": "7c54fa4f1ed3ec23",
+                "excerpt": "Caveman keeps Anthropic's prompt cache warm while you pause",
+                "terms": [
+                  "Anthropic"
+                ]
+              },
+              {
+                "explanation": "Khả năng vận hành proxy trung gian cho phép tích hợp trực tiếp vào các SDK hiện có mà không yêu cầu thay đổi framework vận hành của người dùng.",
+                "source_id": "7c54fa4f1ed3ec23",
+                "excerpt": "Same shrinking inside the Vercel AI SDK, LangChain, OpenAI, or Anthropic call",
+                "terms": [
+                  "Vercel AI SDK",
+                  "LangChain",
+                  "OpenAI",
+                  "Anthropic"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K014",
+            "disposition": "context",
+            "rationale": "Cung cấp danh mục các công cụ hỗ trợ và lệnh CLI để cấu hình hành vi của agent, tuy nhiên không mô tả chi tiết cơ chế bảo mật nội tại.",
+            "requirements": [
+              {
+                "explanation": "Người dùng cần nắm bắt khả năng tùy biến các thành phần (rocks) của hệ thống để lọc dữ liệu đầu vào hoặc đầu ra theo nhu cầu cụ thể.",
+                "source_id": "7c54fa4f1ed3ec23",
+                "excerpt": "switch one rock on or off: output · input · waste-fixes · routing · scripts · browse",
+                "terms": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "topic_id": "82e95bd249f27e9b1bed9900",
+      "policy": "source-substance-3.3.3",
+      "source_digest": "e685be1759cf03ad99ff05bd211fe7f22597cb2236445ad8d974b4549f85eef9",
+      "chunk_count": 8,
+      "requirement_count": 6,
+      "errors": [
+        "Core disposition requires substantive requirements only: K007",
+        "Core disposition requires substantive requirements only: K008"
+      ],
+      "map": {
+        "chunks": [
+          {
+            "chunk_id": "K001",
+            "disposition": "core",
+            "rationale": "Establishes the fundamental architecture using the TypeScript-based piece framework and the MCP integration mechanism.",
+            "requirements": [
+              {
+                "explanation": "To customize or extend Activepieces, developers must understand that 'pieces' are structured as TypeScript packages.",
+                "source_id": "1b992a1e33483678",
+                "excerpt": "Pieces are written in Typescript : Pieces are npm packages in TypeScript",
+                "terms": [
+                  "TypeScript"
+                ]
+              },
+              {
+                "explanation": "Activepieces allows integration with AI agents via the Model Context Protocol (MCP) by exposing pieces as servers.",
+                "source_id": "1b992a1e33483678",
+                "excerpt": "All our pieces (280+) are available as MCP that you can use with LLMs",
+                "terms": [
+                  "MCP",
+                  "LLMs"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K002",
+            "disposition": "core",
+            "rationale": "Explains data sovereignty and operational control mechanisms necessary for internal automation deployment.",
+            "requirements": [
+              {
+                "explanation": "For sensitive internal operations, Activepieces supports local network-isolated deployment to maintain data control.",
+                "source_id": "1b992a1e33483678",
+                "excerpt": "Self-hosted and network-gapped for maximum security and control over your data",
+                "terms": []
+              }
+            ]
+          },
+          {
+            "chunk_id": "K003",
+            "disposition": "core",
+            "rationale": "Details the lifecycle and contribution workflow for custom integrations within the open ecosystem.",
+            "requirements": [
+              {
+                "explanation": "Custom-built integrations are distributed through the npm package registry, requiring alignment with the project's repository and versioning standards.",
+                "source_id": "1b992a1e33483678",
+                "excerpt": "These integrations are versioned and published directly to npmjs.com upon contribution",
+                "terms": [
+                  "npmjs.com"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K004",
+            "disposition": "out_of_scope",
+            "rationale": "This chunk is a list of contributor usernames and does not provide technical guidance or architectural insights.",
+            "requirements": []
+          },
+          {
+            "chunk_id": "K005",
+            "disposition": "out_of_scope",
+            "rationale": "This chunk is a truncated list of contributors and contains no actionable research data.",
+            "requirements": []
+          },
+          {
+            "chunk_id": "K006",
+            "disposition": "out_of_scope",
+            "rationale": "This chunk provides a list of community members and does not contribute to the technical requirements for the reader.",
+            "requirements": []
+          },
+          {
+            "chunk_id": "K007",
+            "disposition": "out_of_scope",
+            "rationale": "The source chunk lists contributor aliases and profile roles which do not contain technical specifications, architectural details, or mechanisms required to answer the reader's promise regarding TypeScript piece development or MCP integration.",
+            "requirements": [
+              {
+                "explanation": "This chunk contains only a list of contributors, which lacks the actionable data needed for assessing the technical integration mechanisms requested by the reader.",
+                "source_id": "1b992a1e33483678",
+                "excerpt": "Kent Smith 🔌 Arvind Ramesh 💻 valentin-mourtialon 🔌 psgpsg16",
+                "terms": []
+              }
+            ]
+          },
+          {
+            "chunk_id": "K008",
+            "disposition": "out_of_scope",
+            "rationale": "The source chunk is part of a contributor acknowledgement list and provides no functional requirements, code patterns, or API documentation relevant to the framework's internal automation logic.",
+            "requirements": [
+              {
+                "explanation": "This content is strictly administrative documentation for project participation and provides no insight into the technical framework or implementation steps for custom integrations.",
+                "source_id": "1b992a1e33483678",
+                "excerpt": "This project follows the all-contributors specification. Contributions of any kind are welcome!",
+                "terms": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "topic_id": "84175edb447e850238268bdc",
+      "policy": "source-substance-3.3.3",
+      "source_digest": "afff7137aba8bc54c3639a19624b8a915df599dcaa22bd8e054333494b0206ab",
+      "chunk_count": 4,
+      "requirement_count": 3,
+      "errors": [
+        "Knowledge requirement lacks exact chunk evidence: K001",
+        "Knowledge requirement lacks exact chunk evidence: K002"
+      ],
+      "map": {
+        "chunks": [
+          {
+            "chunk_id": "K001",
+            "disposition": "core",
+            "rationale": "Explains the functional mechanics of automation scheduling and security-sensitive remote access session management.",
+            "requirements": [
+              {
+                "explanation": "Users must understand that the cron trigger allows for time-based execution of tasks, necessitating management of active runs via run details.",
+                "source_id": "d001c95cfeab587a",
+                "excerpt": "You can use a cron trigger to schedule a task at specific times, and stop an active run from its run details.",
+                "terms": [
+                  "cron trigger"
+                ]
+              },
+              {
+                "explanation": "Remote sessions create shared access points that require awareness of the default permission setting to manage security risks.",
+                "source_id": "d001c95cfeab587a",
+                "excerpt": "The \"Allow creating new sessions\" setting is on by default, and those sessions appear as shared after the first message arrives.",
+                "terms": [
+                  "GitHub Copilot"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K002",
+            "disposition": "core",
+            "rationale": "Provides the technical requirement for network configuration to ensure internal hosts are accessible despite proxy settings.",
+            "requirements": [
+              {
+                "explanation": "Configuring 'No proxy for' settings is necessary to allow direct connections to internal infrastructure like MCP servers while maintaining proxy security.",
+                "source_id": "d001c95cfeab587a",
+                "excerpt": "add hosts to \"No proxy for\" so Copilot connects to them directly. This lets you reach internal hosts such as MCP servers",
+                "terms": [
+                  "MCP servers"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K003",
+            "disposition": "context",
+            "rationale": "Provides quality-of-life updates and session persistence behavior details that are secondary to core operational requirements.",
+            "requirements": []
+          },
+          {
+            "chunk_id": "K004",
+            "disposition": "out_of_scope",
+            "rationale": "Contains unrelated historical changelog entries regarding other models and platform governance which do not address the reader's technical inquiry.",
+            "requirements": []
+          }
+        ]
+      }
+    },
+    {
+      "topic_id": "5858817403b2e421652785ed",
+      "policy": "source-substance-3.3.3",
+      "source_digest": "1fb88c505a2d3a39c2bac22c3a566e8b3593a8639828ab884019b1d8730c6558",
+      "chunk_count": 4,
+      "requirement_count": 3,
+      "errors": [
+        "Knowledge requirement lacks exact chunk evidence: K001"
+      ],
+      "map": {
+        "chunks": [
+          {
+            "chunk_id": "K001",
+            "disposition": "core",
+            "rationale": "Provides the foundational questions and context about deploying multiple coding agents within a single repository.",
+            "requirements": [
+              {
+                "explanation": "Explains the challenges encountered when multiple coding agents operate simultaneously within the same repository, such as maintaining separated changes.",
+                "source_id": "37abc29db99404e1",
+                "excerpt": "When you give several coding agents work in the same repository, you may hear yourself ask some familiar questions: How do I keep changes separate?",
+                "terms": [
+                  "GitHub Blog",
+                  "GitHub Copilot SDK"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K002",
+            "disposition": "core",
+            "rationale": "Details architectural and model-interaction patterns like agent memory and model collaboration through projects like Project HydraFusion.",
+            "requirements": [
+              {
+                "explanation": "Illustrates how multiple models can collaborate and share tasks dynamically using specialized frameworks and selection workflows.",
+                "source_id": "37abc29db99404e1",
+                "excerpt": "Project HydraFusion tested how to split coding work across models. Copilot Fusion grew out of Project HydraFusion.",
+                "terms": [
+                  "Project HydraFusion",
+                  "Copilot Fusion",
+                  "Rubber Duck"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K003",
+            "disposition": "core",
+            "rationale": "Explores developer tooling, automation sharing, and lower-level version control features like git worktrees.",
+            "requirements": [
+              {
+                "explanation": "Explains the utility of isolated directories for switching tasks without interrupting ongoing work using git worktrees.",
+                "source_id": "37abc29db99404e1",
+                "excerpt": "Check out different branches in separate directories so you can switch tasks without stopping to stash your work.",
+                "terms": [
+                  "Git"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K004",
+            "disposition": "context",
+            "rationale": "Provides macro statistics and architectural background on immutable Git objects and scaling limits without altering core multi-agent workflow mechanics.",
+            "requirements": []
+          }
+        ]
+      }
+    },
+    {
+      "topic_id": "19d1082032bd88b063abde73",
+      "policy": "source-substance-3.3.3",
+      "source_digest": "6e8d72f36ca73299831e78c13224ff39df4f1f38f00013775c360656571940e0",
+      "chunk_count": 8,
+      "requirement_count": 10,
+      "errors": [
+        "Knowledge requirement lacks exact chunk evidence: K002",
+        "Knowledge requirement lacks exact chunk evidence: K004",
+        "Core disposition requires substantive requirements only: K005",
+        "Core disposition requires substantive requirements only: K006"
+      ],
+      "map": {
+        "chunks": [
+          {
+            "chunk_id": "K001",
+            "disposition": "core",
+            "rationale": "Explains the fundamental operational cycle of the system's autonomic agent.",
+            "requirements": [
+              {
+                "explanation": "The operator functions as an automated agent that requires explicit human authorization for state changes, operating through a loop of observation, investigation, proposal, and verification.",
+                "source_id": "053413239db406a8",
+                "excerpt": "Nothing changes until you sign it. ┌──► observe ──► investigate ──► propose ──┐",
+                "terms": [
+                  "operator"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K002",
+            "disposition": "core",
+            "rationale": "Details the architecture of the user space and the specific roles of the system programs.",
+            "requirements": [
+              {
+                "explanation": "Ouro Linux eliminates traditional shared-library user space, replacing it with a minimal set of Rust-written programs that handle specific system functions, including state management and hardware plugins.",
+                "source_id": "053413239db406a8",
+                "excerpt": "The system image for a Spark holds about twenty programs, all written in Rust for this system, with no shared libraries.",
+                "terms": [
+                  "Rust"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K003",
+            "disposition": "core",
+            "rationale": "Defines the security model and limitations regarding kernel usage and process isolation.",
+            "requirements": [
+              {
+                "explanation": "System security relies on TPM measurements and signed images, though all programs ultimately share a single Linux kernel, which acts as a primary security boundary.",
+                "source_id": "053413239db406a8",
+                "excerpt": "These protections have limits. Every program still shares one Linux kernel.",
+                "terms": [
+                  "TPM",
+                  "Linux kernel"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K004",
+            "disposition": "core",
+            "rationale": "Provides the necessary setup prerequisites including QEMU usage and command-line initialization.",
+            "requirements": [
+              {
+                "explanation": "The Ouro Linux environment requires specific hardware or QEMU virtualization, with administrative management performed via the 'ouro' command-line interface and organization-based certificate keys.",
+                "source_id": "053413239db406a8",
+                "excerpt": "Without either machine, try it in QEMU. Get the ouro command.",
+                "terms": [
+                  "QEMU",
+                  "ouro"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K005",
+            "disposition": "context",
+            "rationale": "Describes the workflow for hardware-specific installation which is secondary to the architectural understanding requested by the reader.",
+            "requirements": [
+              {
+                "explanation": "Installation follows a strict sequence of releasing media, writing to USB, and enabling Secure Boot to ensure hardware and software states remain tied.",
+                "source_id": "053413239db406a8",
+                "excerpt": "Turn on Secure Boot with your organization's keys, which are on the stick.",
+                "terms": [
+                  "Secure Boot"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K006",
+            "disposition": "context",
+            "rationale": "Outlines the deployment of the operator model; useful for implementation but secondary to conceptual architecture.",
+            "requirements": [
+              {
+                "explanation": "The operator model is a large external component deployed via model and operator configuration files to enable the agent's investigative and proposal capabilities.",
+                "source_id": "053413239db406a8",
+                "excerpt": "The operator needs a Spark: its model is a 60 GB download that the machine makes for itself.",
+                "terms": [
+                  "operator"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K007",
+            "disposition": "core",
+            "rationale": "This chunk describes the essential setup sequence and component architecture necessary for validating the Ouro system within a QEMU environment.",
+            "requirements": [
+              {
+                "explanation": "To establish the system, one must initialize the virtual machine environment using the specified 'make boot' command and organizational ceremony path.",
+                "source_id": "053413239db406a8",
+                "excerpt": "make boot DISK=node.img CEREMONY=\"$HOME/.ouro/organizations/lab\"",
+                "terms": [
+                  "QEMU",
+                  "Ouro"
+                ]
+              },
+              {
+                "explanation": "The architecture separates concerns into specialized modules like 'lib' for self-description, 'os' for system connectivity, and 'mcp' for agent-based record inspection.",
+                "source_id": "053413239db406a8",
+                "excerpt": "ouro-mcp , a server that lets an agent search and quote a machine's records, and change nothing",
+                "terms": [
+                  "ouro-mcp"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K008",
+            "disposition": "core",
+            "rationale": "This chunk defines the build requirements and identifies the licensing distinction between the open-source Ouro Linux components and the proprietary operator product.",
+            "requirements": [
+              {
+                "explanation": "The system distinguishes between core open-source components and the proprietary 'operator' module, which is not covered by the Mozilla Public License 2.0.",
+                "source_id": "053413239db406a8",
+                "excerpt": "The operator is a separate, proprietary product, which this license doesn't cover.",
+                "terms": [
+                  "Mozilla Public License 2.0"
+                ]
+              },
+              {
+                "explanation": "The build process relies on specific make targets and Node.js dependencies to ensure the operating system and management tools are correctly compiled.",
+                "source_id": "053413239db406a8",
+                "excerpt": "The desktop app also needs Node.js 22.12 or newer.",
+                "terms": [
+                  "Node.js"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "drafting_fallbacks": [
+    {
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "reason": [
+        "Plan must have the required number of distinct sections (up to two extra)"
+      ],
+      "expected_sections": 4,
+      "actual_sections": 3
+    },
+    {
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "reason": [
+        "Assign every source knowledge requirement to exactly one primary explanatory section"
+      ],
+      "expected_sections": 4,
+      "actual_sections": 4
+    }
+  ],
+  "completion_queue": [
+    {
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "title": "GitHub - n8n-io/n8n: Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+      "resumed": false,
+      "current_run_recovery": false,
+      "starting_deficit": 1401,
+      "status": "rejected",
+      "ending_deficit": 690,
+      "disposition": "archived_not_queued"
+    },
+    {
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "title": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+      "resumed": false,
+      "current_run_recovery": false,
+      "starting_deficit": 986,
+      "status": "rejected",
+      "ending_deficit": 594,
+      "disposition": "archived_not_queued"
+    }
+  ],
+  "prewrite_access_conflicts": [
+    {
+      "topic_id": "07c682f5b9a28fa76511b22d",
+      "block_id": "plan:original_contribution",
+      "entity": "Fairwind Beacon",
+      "passage": "Bài đề xuất quy trình nghiệm thu mô hình gồm: 1) Kiểm tra hiệu năng token trên tập dữ liệu mẫu (Helium), 2) Đánh giá khả năng tương thích của tệp đầu ra với phần mềm chuyên dụng (Nano Banana 3), 3) Xác định ranh giới giữa mô hình thương mại và mô hình đặc quyền (Fairwind Beacon) để tránh lãng phí thời gian triển khai.",
+      "source_id": "a129bfdf32eeff2f",
+      "source_passage": "Vetted access: Access to Fairwind Beacon is limited to vetted organizations that meet eligibility and security standards.",
+      "reason": "Restricted-access product recommended without an explicit access condition"
+    }
+  ],
+  "local_completion_attempts": [
+    {
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "stage": "local_blocker_patch_1",
+      "accepted": false,
+      "accepted_targets": [],
+      "before_errors": [
+        "Deep editorial prose insufficient",
+        "Too many underdeveloped sections"
+      ],
+      "after_errors": [
+        "Deep editorial prose insufficient",
+        "Too many underdeveloped sections"
+      ],
+      "reason": "Unexpected additional sections",
+      "before_deficit": 690,
+      "after_deficit": 690,
+      "before_overlap_tokens": 0,
+      "after_overlap_tokens": 0
+    },
+    {
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "stage": "local_blocker_patch_2",
+      "accepted": false,
+      "accepted_targets": [],
+      "before_errors": [
+        "Deep editorial prose insufficient",
+        "Too many underdeveloped sections"
+      ],
+      "after_errors": [
+        "Deep editorial prose insufficient",
+        "Too many underdeveloped sections"
+      ],
+      "reason": "No measurable local improvement",
+      "before_deficit": 690,
+      "after_deficit": 690,
+      "before_overlap_tokens": 0,
+      "after_overlap_tokens": 0
+    },
+    {
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "stage": "local_blocker_patch_1",
+      "accepted": false,
+      "accepted_targets": [],
+      "before_errors": [
+        "Deep editorial prose insufficient",
+        "Too many underdeveloped sections"
+      ],
+      "after_errors": [
+        "Deep editorial prose insufficient",
+        "Too many underdeveloped sections"
+      ],
+      "reason": "Unexpected additional sections",
+      "before_deficit": 594,
+      "after_deficit": 594,
+      "before_overlap_tokens": 0,
+      "after_overlap_tokens": 0
+    },
+    {
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "stage": "local_blocker_patch_2",
+      "accepted": false,
+      "accepted_targets": [],
+      "before_errors": [
+        "Deep editorial prose insufficient",
+        "Too many underdeveloped sections"
+      ],
+      "after_errors": [
+        "Deep editorial prose insufficient",
+        "Too many underdeveloped sections"
+      ],
+      "reason": "Workflow target out of range",
+      "before_deficit": 594,
+      "after_deficit": 594,
+      "before_overlap_tokens": 0,
+      "after_overlap_tokens": 0
+    }
+  ],
+  "model_attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "input_bytes": 51678,
+      "max_output_tokens": 8000,
+      "reported_tokens": 13830,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 7.46
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "research_finding_repair_1",
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "input_bytes": 8450,
+      "max_output_tokens": 2400,
+      "reported_tokens": 2583,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.67
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "input_bytes": 43418,
+      "max_output_tokens": 6000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 4.08
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "input_bytes": 43418,
+      "max_output_tokens": 6000,
+      "reported_tokens": 10542,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.01
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_1",
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "input_bytes": 8324,
+      "max_output_tokens": 6000,
+      "reported_tokens": 2425,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.76
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_blueprint",
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "input_bytes": 47132,
+      "max_output_tokens": 6000,
+      "reported_tokens": 12030,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.53
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_blueprint_retry",
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "input_bytes": 52404,
+      "max_output_tokens": 6000,
+      "reported_tokens": 13253,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.95
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft",
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "input_bytes": 65972,
+      "max_output_tokens": 16000,
+      "reported_tokens": 16632,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.37
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "deepen_draft",
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "input_bytes": 47882,
+      "max_output_tokens": 8000,
+      "reported_tokens": 12258,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.88
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "deepen_draft",
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "input_bytes": 44380,
+      "max_output_tokens": 8000,
+      "reported_tokens": 10506,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.98
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "deepen_draft",
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "input_bytes": 44380,
+      "max_output_tokens": 8000,
+      "reported_tokens": 10518,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.01
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "local_blocker_patch_1",
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "input_bytes": 48893,
+      "max_output_tokens": 8000,
+      "reported_tokens": 11775,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.03
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "local_blocker_patch_2",
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "input_bytes": 48893,
+      "max_output_tokens": 8000,
+      "reported_tokens": 11447,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.96
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "topic_id": "686316b7e5a12ce6fc0197b2",
+      "input_bytes": 39149,
+      "max_output_tokens": 8000,
+      "reported_tokens": 9978,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.23
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "topic_id": "686316b7e5a12ce6fc0197b2",
+      "input_bytes": 35148,
+      "max_output_tokens": 6000,
+      "reported_tokens": 8039,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.69
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_1",
+      "topic_id": "686316b7e5a12ce6fc0197b2",
+      "input_bytes": 12264,
+      "max_output_tokens": 6000,
+      "reported_tokens": 3532,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.51,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_1_repair",
+      "topic_id": "686316b7e5a12ce6fc0197b2",
+      "input_bytes": 12471,
+      "max_output_tokens": 6000,
+      "reported_tokens": 3351,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.05,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_2",
+      "topic_id": "686316b7e5a12ce6fc0197b2",
+      "input_bytes": 10621,
+      "max_output_tokens": 6000,
+      "outcome": "HTTP_429",
+      "duration_seconds": 0.06,
+      "provider_retry_after_seconds": 25.0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_2",
+      "topic_id": "686316b7e5a12ce6fc0197b2",
+      "input_bytes": 10621,
+      "max_output_tokens": 6000,
+      "reported_tokens": 2885,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.65,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_2_repair",
+      "topic_id": "686316b7e5a12ce6fc0197b2",
+      "input_bytes": 10700,
+      "max_output_tokens": 6000,
+      "reported_tokens": 2851,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.8,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "topic_id": "62308a6a578d72c251929de9",
+      "input_bytes": 64856,
+      "max_output_tokens": 8000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 1.39
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "attempt": 1,
+      "stage": "research_brief",
+      "topic_id": "62308a6a578d72c251929de9",
+      "input_bytes": 64856,
+      "max_output_tokens": 8000,
+      "outcome": "HTTP_504",
+      "duration_seconds": 86.6
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "attempt": 1,
+      "stage": "research_brief",
+      "topic_id": "62308a6a578d72c251929de9",
+      "input_bytes": 64856,
+      "max_output_tokens": 8000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 0.9
+    },
+    {
+      "model": "gemini-helium",
+      "attempt": 1,
+      "stage": "research_brief",
+      "topic_id": "62308a6a578d72c251929de9",
+      "input_bytes": 64856,
+      "max_output_tokens": 8000,
+      "reported_tokens": 22539,
+      "finish_reason": "MAX_TOKENS",
+      "block_reason": "NOT_REPORTED",
+      "outcome": "ResponseError",
+      "duration_seconds": 26.31,
+      "response_error": "truncated_output"
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "attempt": 1,
+      "stage": "research_brief",
+      "topic_id": "62308a6a578d72c251929de9",
+      "input_bytes": 64856,
+      "max_output_tokens": 8000,
+      "outcome": "HTTP_504",
+      "duration_seconds": 89.57
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "attempt": 1,
+      "stage": "research_brief",
+      "topic_id": "62308a6a578d72c251929de9",
+      "input_bytes": 64856,
+      "max_output_tokens": 8000,
+      "outcome": "HTTP_404",
+      "duration_seconds": 0.09
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "topic_id": "62308a6a578d72c251929de9",
+      "input_bytes": 64856,
+      "max_output_tokens": 8000,
+      "reported_tokens": 14946,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.44
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "topic_id": "62308a6a578d72c251929de9",
+      "input_bytes": 59341,
+      "max_output_tokens": 6000,
+      "reported_tokens": 12271,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 8.31
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_1",
+      "topic_id": "62308a6a578d72c251929de9",
+      "input_bytes": 11408,
+      "max_output_tokens": 6000,
+      "reported_tokens": 2947,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.67
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_2",
+      "topic_id": "62308a6a578d72c251929de9",
+      "input_bytes": 6591,
+      "max_output_tokens": 6000,
+      "reported_tokens": 1654,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.38,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_2_repair",
+      "topic_id": "62308a6a578d72c251929de9",
+      "input_bytes": 6677,
+      "max_output_tokens": 6000,
+      "reported_tokens": 1716,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.38,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "input_bytes": 55203,
+      "max_output_tokens": 8000,
+      "reported_tokens": 14724,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.34
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "input_bytes": 46258,
+      "max_output_tokens": 6000,
+      "reported_tokens": 11215,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.95
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_blueprint",
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "input_bytes": 46256,
+      "max_output_tokens": 6000,
+      "reported_tokens": 12099,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.79
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_blueprint_retry",
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "input_bytes": 53379,
+      "max_output_tokens": 6000,
+      "reported_tokens": 13619,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.57
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft",
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "input_bytes": 65096,
+      "max_output_tokens": 16000,
+      "reported_tokens": 16112,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.03
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "deepen_draft",
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "input_bytes": 51057,
+      "max_output_tokens": 8000,
+      "outcome": "HTTP_429",
+      "duration_seconds": 0.08,
+      "provider_retry_after_seconds": 13.0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "deepen_draft",
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "input_bytes": 51057,
+      "max_output_tokens": 8000,
+      "reported_tokens": 12988,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.32
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "deepen_draft",
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "input_bytes": 47388,
+      "max_output_tokens": 8000,
+      "reported_tokens": 10931,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.08
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "deepen_draft",
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "input_bytes": 47388,
+      "max_output_tokens": 8000,
+      "reported_tokens": 10931,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.24
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "local_blocker_patch_1",
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "input_bytes": 50712,
+      "max_output_tokens": 8000,
+      "reported_tokens": 11775,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.12
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "local_blocker_patch_2",
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "input_bytes": 50712,
+      "max_output_tokens": 8000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 2.05
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "attempt": 1,
+      "stage": "local_blocker_patch_2",
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "input_bytes": 50712,
+      "max_output_tokens": 8000,
+      "outcome": "HTTP_504",
+      "duration_seconds": 88.56
+    },
+    {
+      "model": "gemini-helium",
+      "attempt": 1,
+      "stage": "local_blocker_patch_2",
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "input_bytes": 50712,
+      "max_output_tokens": 8000,
+      "outcome": "HTTP_504",
+      "duration_seconds": 89.61
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "attempt": 1,
+      "stage": "local_blocker_patch_2",
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "input_bytes": 50712,
+      "max_output_tokens": 8000,
+      "reported_tokens": 19000,
+      "finish_reason": "MAX_TOKENS",
+      "block_reason": "NOT_REPORTED",
+      "outcome": "ResponseError",
+      "duration_seconds": 58.39,
+      "response_error": "truncated_output"
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "attempt": 1,
+      "stage": "local_blocker_patch_2",
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "input_bytes": 50712,
+      "max_output_tokens": 8000,
+      "outcome": "HTTP_504",
+      "duration_seconds": 89.98
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "local_blocker_patch_2",
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "input_bytes": 50712,
+      "max_output_tokens": 8000,
+      "reported_tokens": 12145,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.88
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "topic_id": "2585aaec9d8feccb73e54f29",
+      "input_bytes": 58464,
+      "max_output_tokens": 8000,
+      "reported_tokens": 15595,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.43
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_finding_repair_1",
+      "topic_id": "2585aaec9d8feccb73e54f29",
+      "input_bytes": 8855,
+      "max_output_tokens": 2400,
+      "reported_tokens": 2395,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 0.86
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "topic_id": "2585aaec9d8feccb73e54f29",
+      "input_bytes": 52047,
+      "max_output_tokens": 6000,
+      "reported_tokens": 12562,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.0
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_1",
+      "topic_id": "2585aaec9d8feccb73e54f29",
+      "input_bytes": 10487,
+      "max_output_tokens": 6000,
+      "reported_tokens": 2868,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.9,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_1_repair",
+      "topic_id": "2585aaec9d8feccb73e54f29",
+      "input_bytes": 10630,
+      "max_output_tokens": 6000,
+      "reported_tokens": 3045,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.07,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "topic_id": "4aae1b6dfb5be489948e93d1",
+      "input_bytes": 63717,
+      "max_output_tokens": 8000,
+      "reported_tokens": 16776,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.4
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_finding_repair_1",
+      "topic_id": "4aae1b6dfb5be489948e93d1",
+      "input_bytes": 5838,
+      "max_output_tokens": 2400,
+      "reported_tokens": 1563,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 0.77
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "topic_id": "4aae1b6dfb5be489948e93d1",
+      "input_bytes": 55780,
+      "max_output_tokens": 6000,
+      "reported_tokens": 13743,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.29
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_1",
+      "topic_id": "4aae1b6dfb5be489948e93d1",
+      "input_bytes": 9576,
+      "max_output_tokens": 6000,
+      "reported_tokens": 2806,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.84,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_1_repair",
+      "topic_id": "4aae1b6dfb5be489948e93d1",
+      "input_bytes": 9790,
+      "max_output_tokens": 6000,
+      "reported_tokens": 2525,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.59,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "topic_id": "4eae987d02c252cc3f742116",
+      "input_bytes": 79962,
+      "max_output_tokens": 8000,
+      "reported_tokens": 21542,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.77
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "topic_id": "4eae987d02c252cc3f742116",
+      "input_bytes": 75504,
+      "max_output_tokens": 6000,
+      "reported_tokens": 19072,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.03
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_1",
+      "topic_id": "4eae987d02c252cc3f742116",
+      "input_bytes": 12069,
+      "max_output_tokens": 6000,
+      "reported_tokens": 3864,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.28,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_1_repair",
+      "topic_id": "4eae987d02c252cc3f742116",
+      "input_bytes": 12217,
+      "max_output_tokens": 6000,
+      "reported_tokens": 3873,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.41,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_2",
+      "topic_id": "4eae987d02c252cc3f742116",
+      "input_bytes": 12718,
+      "max_output_tokens": 6000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 0.59
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "attempt": 1,
+      "stage": "knowledge_map_2",
+      "topic_id": "4eae987d02c252cc3f742116",
+      "input_bytes": 12718,
+      "max_output_tokens": 6000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 73.45
+    },
+    {
+      "model": "gemini-helium",
+      "attempt": 1,
+      "stage": "knowledge_map_2",
+      "topic_id": "4eae987d02c252cc3f742116",
+      "input_bytes": 12718,
+      "max_output_tokens": 6000,
+      "outcome": "HTTP_504",
+      "duration_seconds": 89.84
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "attempt": 1,
+      "stage": "knowledge_map_2",
+      "topic_id": "4eae987d02c252cc3f742116",
+      "input_bytes": 12718,
+      "max_output_tokens": 6000,
+      "outcome": "HTTP_504",
+      "duration_seconds": 90.01
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "attempt": 1,
+      "stage": "knowledge_map_2",
+      "topic_id": "4eae987d02c252cc3f742116",
+      "input_bytes": 12718,
+      "max_output_tokens": 6000,
+      "outcome": "ReadTimeout",
+      "duration_seconds": 90.0
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_2",
+      "topic_id": "4eae987d02c252cc3f742116",
+      "input_bytes": 12718,
+      "max_output_tokens": 6000,
+      "reported_tokens": 4263,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.52,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_2_repair",
+      "topic_id": "4eae987d02c252cc3f742116",
+      "input_bytes": 12923,
+      "max_output_tokens": 6000,
+      "reported_tokens": 4246,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.39,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_3",
+      "topic_id": "4eae987d02c252cc3f742116",
+      "input_bytes": 7173,
+      "max_output_tokens": 6000,
+      "reported_tokens": 1988,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.49,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_3_repair",
+      "topic_id": "4eae987d02c252cc3f742116",
+      "input_bytes": 7252,
+      "max_output_tokens": 6000,
+      "reported_tokens": 2087,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.75,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "topic_id": "82e95bd249f27e9b1bed9900",
+      "input_bytes": 38267,
+      "max_output_tokens": 8000,
+      "reported_tokens": 9823,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.76
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "topic_id": "82e95bd249f27e9b1bed9900",
+      "input_bytes": 33175,
+      "max_output_tokens": 6000,
+      "reported_tokens": 7803,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.14
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_1",
+      "topic_id": "82e95bd249f27e9b1bed9900",
+      "input_bytes": 12051,
+      "max_output_tokens": 6000,
+      "reported_tokens": 3533,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.82,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_1_repair",
+      "topic_id": "82e95bd249f27e9b1bed9900",
+      "input_bytes": 12137,
+      "max_output_tokens": 6000,
+      "reported_tokens": 3528,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.07
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_2",
+      "topic_id": "82e95bd249f27e9b1bed9900",
+      "input_bytes": 6991,
+      "max_output_tokens": 6000,
+      "reported_tokens": 1819,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.17,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_2_repair",
+      "topic_id": "82e95bd249f27e9b1bed9900",
+      "input_bytes": 7198,
+      "max_output_tokens": 6000,
+      "reported_tokens": 1916,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.3,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "topic_id": "84175edb447e850238268bdc",
+      "input_bytes": 74659,
+      "max_output_tokens": 8000,
+      "reported_tokens": 19746,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.89
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "topic_id": "84175edb447e850238268bdc",
+      "input_bytes": 63324,
+      "max_output_tokens": 6000,
+      "reported_tokens": 15724,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.22
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_1",
+      "topic_id": "84175edb447e850238268bdc",
+      "input_bytes": 9246,
+      "max_output_tokens": 6000,
+      "reported_tokens": 2523,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.89,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_1_repair",
+      "topic_id": "84175edb447e850238268bdc",
+      "input_bytes": 9389,
+      "max_output_tokens": 6000,
+      "reported_tokens": 2414,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.64,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "topic_id": "5858817403b2e421652785ed",
+      "input_bytes": 46703,
+      "max_output_tokens": 8000,
+      "reported_tokens": 11832,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.79
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "research_finding_repair_1",
+      "topic_id": "5858817403b2e421652785ed",
+      "input_bytes": 7582,
+      "max_output_tokens": 2400,
+      "reported_tokens": 2230,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 0.82
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "topic_id": "5858817403b2e421652785ed",
+      "input_bytes": 41643,
+      "max_output_tokens": 6000,
+      "reported_tokens": 9437,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.47
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_1",
+      "topic_id": "5858817403b2e421652785ed",
+      "input_bytes": 8930,
+      "max_output_tokens": 6000,
+      "reported_tokens": 2485,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.6,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_1_repair",
+      "topic_id": "5858817403b2e421652785ed",
+      "input_bytes": 9009,
+      "max_output_tokens": 6000,
+      "reported_tokens": 2382,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.53,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "topic_id": "07c682f5b9a28fa76511b22d",
+      "input_bytes": 89159,
+      "max_output_tokens": 8000,
+      "reported_tokens": 23240,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.94
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "research_finding_repair_1",
+      "topic_id": "07c682f5b9a28fa76511b22d",
+      "input_bytes": 9062,
+      "max_output_tokens": 2400,
+      "reported_tokens": 2699,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 0.78
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "topic_id": "07c682f5b9a28fa76511b22d",
+      "input_bytes": 82810,
+      "max_output_tokens": 6000,
+      "reported_tokens": 19838,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.39
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_access_repair",
+      "topic_id": "07c682f5b9a28fa76511b22d",
+      "input_bytes": 88374,
+      "max_output_tokens": 6000,
+      "reported_tokens": 21088,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.61
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "topic_id": "19d1082032bd88b063abde73",
+      "input_bytes": 50713,
+      "max_output_tokens": 8000,
+      "reported_tokens": 13124,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.65
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_finding_repair_1",
+      "topic_id": "19d1082032bd88b063abde73",
+      "input_bytes": 7185,
+      "max_output_tokens": 2400,
+      "reported_tokens": 2073,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 0.76
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "topic_id": "19d1082032bd88b063abde73",
+      "input_bytes": 44518,
+      "max_output_tokens": 6000,
+      "reported_tokens": 10553,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.77
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_1",
+      "topic_id": "19d1082032bd88b063abde73",
+      "input_bytes": 12134,
+      "max_output_tokens": 6000,
+      "reported_tokens": 3343,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.62,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_1_repair",
+      "topic_id": "19d1082032bd88b063abde73",
+      "input_bytes": 12282,
+      "max_output_tokens": 6000,
+      "reported_tokens": 3744,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.39,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "knowledge_map_2",
+      "topic_id": "19d1082032bd88b063abde73",
+      "input_bytes": 6968,
+      "max_output_tokens": 6000,
+      "reported_tokens": 1964,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.55
+    }
+  ],
+  "generation_metrics": {
+    "attempted_manuscripts": 2,
+    "machine_accepted": 0,
+    "acceptance_rate": 0.0,
+    "quality_bypass_allowed": false,
+    "human_approved": null,
+    "publication_state": "unconfirmed",
+    "strict_audits": 0,
+    "strict_audits_passed": 0,
+    "audit_record_defects": 0,
+    "strict_content_findings": 0,
+    "audit_recovery_responses": 0,
+    "model_transport_successes": 76,
+    "model_contract_failures": 25,
+    "candidate_deferrals": 0,
+    "research_candidates_started": 12,
+    "same_run_completion_attempts": 0,
+    "audit_to_content_escalations": 0,
+    "equivalent_retry_skips": 0,
+    "semantic_transactions_committed": 0,
+    "rate_window_wait_seconds": 0,
+    "reserve_rebalances": 0,
+    "stage_continuations": 0,
+    "stage_interruptions": 0,
+    "wait_reallocations": 0,
+    "transient_circuits_opened": 0,
+    "cumulative_wait_seconds": 0,
+    "provider_failed_seconds": 881.56,
+    "recovery_wait_seconds": 0,
+    "wait_seconds_by_reason": {},
+    "stage_costs": {
+      "research": {
+        "requests": 24,
+        "successes": 18,
+        "contract_failures": 0,
+        "seconds": 267.62,
+        "input_bytes": 1148638,
+        "reported_tokens": 221238
+      },
+      "prewrite_integrity": {
+        "requests": 13,
+        "successes": 12,
+        "contract_failures": 0,
+        "seconds": 48.35,
+        "input_bytes": 676384,
+        "reported_tokens": 150799
+      },
+      "knowledge_map_1": {
+        "requests": 10,
+        "successes": 10,
+        "contract_failures": 8,
+        "seconds": 19.89,
+        "input_bytes": 106489,
+        "reported_tokens": 30326
+      },
+      "draft_blueprint": {
+        "requests": 4,
+        "successes": 4,
+        "contract_failures": 0,
+        "seconds": 14.84,
+        "input_bytes": 199171,
+        "reported_tokens": 51001
+      },
+      "draft": {
+        "requests": 2,
+        "successes": 2,
+        "contract_failures": 0,
+        "seconds": 10.4,
+        "input_bytes": 131068,
+        "reported_tokens": 32744
+      },
+      "deepen_draft": {
+        "requests": 7,
+        "successes": 6,
+        "contract_failures": 0,
+        "seconds": 13.59,
+        "input_bytes": 333532,
+        "reported_tokens": 68132
+      },
+      "local_blocker_patch": {
+        "requests": 9,
+        "successes": 4,
+        "contract_failures": 0,
+        "seconds": 338.58,
+        "input_bytes": 452770,
+        "reported_tokens": 66142
+      },
+      "knowledge_map_1_repair": {
+        "requests": 8,
+        "successes": 8,
+        "contract_failures": 7,
+        "seconds": 15.75,
+        "input_bytes": 87925,
+        "reported_tokens": 24862
+      },
+      "knowledge_map_2": {
+        "requests": 11,
+        "successes": 5,
+        "contract_failures": 4,
+        "seconds": 352.22,
+        "input_bytes": 118100,
+        "reported_tokens": 12585
+      },
+      "knowledge_map_2_repair": {
+        "requests": 4,
+        "successes": 4,
+        "contract_failures": 4,
+        "seconds": 6.87,
+        "input_bytes": 37498,
+        "reported_tokens": 10729
+      },
+      "knowledge_map_3": {
+        "requests": 1,
+        "successes": 1,
+        "contract_failures": 1,
+        "seconds": 1.49,
+        "input_bytes": 7173,
+        "reported_tokens": 1988
+      },
+      "knowledge_map_3_repair": {
+        "requests": 1,
+        "successes": 1,
+        "contract_failures": 1,
+        "seconds": 1.75,
+        "input_bytes": 7252,
+        "reported_tokens": 2087
+      },
+      "prewrite_access_repair": {
+        "requests": 1,
+        "successes": 1,
+        "contract_failures": 0,
+        "seconds": 4.61,
+        "input_bytes": 88374,
+        "reported_tokens": 21088
+      }
+    },
+    "source_substance_audits": 0,
+    "source_substance_passed": 0,
+    "source_substance_content_issues": 0,
+    "source_overlap_rejections": 0,
+    "api_requests_per_ready_article": null,
+    "tokens_per_ready_article": null
+  },
+  "quality_gate_results": [
+    {
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "topic": "GitHub - n8n-io/n8n: Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+      "score": null,
+      "status": "rejected",
+      "errors": [
+        "Deep editorial prose insufficient",
+        "Too many underdeveloped sections"
+      ],
+      "reader_value": {},
+      "publication_qa": null,
+      "strict_release": {},
+      "source_substance": {},
+      "risk_checks": [],
+      "related_checks": [],
+      "quality_article_digest": null,
+      "integrity_details": {},
+      "editorial_version": "3.3.3",
+      "word_count": 1049,
+      "content_audit": {
+        "depth": {
+          "contract": {
+            "minimum_narrative_words": 1500,
+            "target_narrative_words": 2000,
+            "minimum_sections": 4,
+            "minimum_developed_sections": 4,
+            "minimum_section_words": 140,
+            "minimum_paragraph_words": 35,
+            "minimum_developed_paragraphs": 2,
+            "target_words_per_section": 303,
+            "minimum_ai_prompt_words": 0,
+            "target_ai_prompt_words": null,
+            "prompt_fields": {},
+            "minimum_ai_steps": 0,
+            "workflow_required": true,
+            "minimum_workflow_steps": 1,
+            "minimum_workflow_context_words": 0,
+            "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+            "prompt_format_policy": "adaptive",
+            "preferred_sections": 6,
+            "maximum_sections": 8
+          },
+          "narrative_words": 929,
+          "introduction_words": 97,
+          "conclusion_words": 70,
+          "sections": [
+            {
+              "index": 1,
+              "heading": "Khả năng tích hợp AI và linh hoạt trong thiết kế",
+              "words": 212,
+              "paragraph_words": [
+                101,
+                111
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 2,
+              "heading": "Triển khai n8n cục bộ với Docker",
+              "words": 202,
+              "paragraph_words": [
+                91,
+                111
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 3,
+              "heading": "Ranh giới pháp lý và giấy phép Enterprise",
+              "words": 227,
+              "paragraph_words": [
+                112,
+                115
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 4,
+              "heading": "Quy trình nghiệm thu và vận hành",
+              "words": 121,
+              "paragraph_words": [
+                121
+              ],
+              "developed_paragraphs": 1,
+              "deficit": 59,
+              "developed": false
+            }
+          ],
+          "developed_sections": 3,
+          "required_developed_sections": 4,
+          "thin_section_indices": [
+            4
+          ],
+          "very_thin_section_indices": [],
+          "workflow_steps": [
+            {
+              "index": 1,
+              "title": "Tạo volume lưu trữ dữ liệu n8n",
+              "kind": "command",
+              "context_words": {
+                "input": 10,
+                "expected_output": 8,
+                "validation": 13,
+                "handoff": 9
+              },
+              "context_deficit": 0,
+              "prompt": null
+            },
+            {
+              "index": 2,
+              "title": "Khởi chạy container n8n",
+              "kind": "command",
+              "context_words": {
+                "input": 8,
+                "expected_output": 11,
+                "validation": 15,
+                "handoff": 12
+              },
+              "context_deficit": 0,
+              "prompt": null
+            }
+          ],
+          "deficit": 690,
+          "errors": [
+            "Deep editorial prose insufficient",
+            "Too many underdeveloped sections"
+          ]
+        },
+        "policy_version": "3.3.3",
+        "narrative_words": 929,
+        "section_narrative_words": [
+          212,
+          202,
+          227,
+          121
+        ],
+        "prompt_words": 23,
+        "repeated_long_sentence_count": 0,
+        "near_duplicate_paragraphs": 0,
+        "repeated_word_ratio": 0.0,
+        "generic_headings": [],
+        "potential_boilerplate_count": 0,
+        "keyword": "n8n docker install workflow automation",
+        "exact_keyword_occurrences": 0,
+        "errors": [
+          "Deep editorial prose insufficient",
+          "Too many underdeveloped sections"
+        ],
+        "warnings": [
+          "Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition"
+        ],
+        "source_overlap": {
+          "method": "12-token contiguous overlap; prose only; collected evidence only",
+          "narrative_tokens": 929,
+          "matched_tokens": 19,
+          "matched_ratio": 0.0205,
+          "sources": [
+            {
+              "source_id": "3516acb941ae08e8",
+              "matched_words": 19
+            }
+          ],
+          "errors": [],
+          "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+        },
+        "publication_checks": {
+          "errors": [],
+          "command_evidence": [
+            {
+              "block_id": "workflow_2",
+              "command": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+              "source_ids": [
+                "3516acb941ae08e8"
+              ],
+              "scope": "complete_invocation",
+              "status": "documented"
+            }
+          ],
+          "workflow_classification": [
+            {
+              "block_id": "workflow_1",
+              "declared_kind": "command",
+              "detected_kind": "command"
+            },
+            {
+              "block_id": "workflow_2",
+              "declared_kind": "command",
+              "detected_kind": "command"
+            }
+          ],
+          "syntax_checks": [
+            {
+              "block_id": "workflow_1",
+              "command": "docker volume create n8n_data",
+              "status": "parsed",
+              "scope": "bash parse only"
+            },
+            {
+              "block_id": "workflow_2",
+              "command": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+              "status": "parsed",
+              "scope": "bash parse only"
+            }
+          ],
+          "locations": [],
+          "scope": "Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim."
+        },
+        "format_locations": [],
+        "verbatim_overlap_locations": {
+          "threshold_tokens": 20,
+          "matched_token_count": 0,
+          "locations": [],
+          "blocking_blocks": [],
+          "errors": []
+        }
+      },
+      "writing_contract": {
+        "minimum_total_words": 1500,
+        "target_total_words": 2000,
+        "minimum_narrative_words": 1500,
+        "target_narrative_words": 2000,
+        "minimum_sections": 4,
+        "target_sections": 7,
+        "target_words_per_section": 303,
+        "workflow_required": true,
+        "require_three_ai_prompts": false,
+        "minimum_ai_prompt_words": 0,
+        "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+        "minimum_developed_sections": 4,
+        "minimum_section_words": 140,
+        "minimum_paragraph_words": 35,
+        "minimum_developed_paragraphs": 2,
+        "target_ai_prompt_words": null,
+        "prompt_fields": {},
+        "minimum_ai_steps": 0,
+        "minimum_workflow_steps": 1,
+        "minimum_workflow_context_words": 0,
+        "prompt_format_policy": "adaptive",
+        "preferred_sections": 6,
+        "maximum_sections": 8,
+        "depth_profile": "deep",
+        "depth_measurement": {
+          "contract": {
+            "minimum_narrative_words": 1500,
+            "target_narrative_words": 2000,
+            "minimum_sections": 4,
+            "minimum_developed_sections": 4,
+            "minimum_section_words": 140,
+            "minimum_paragraph_words": 35,
+            "minimum_developed_paragraphs": 2,
+            "target_words_per_section": 303,
+            "minimum_ai_prompt_words": 0,
+            "target_ai_prompt_words": null,
+            "prompt_fields": {},
+            "minimum_ai_steps": 0,
+            "workflow_required": true,
+            "minimum_workflow_steps": 1,
+            "minimum_workflow_context_words": 0,
+            "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+            "prompt_format_policy": "adaptive",
+            "preferred_sections": 6,
+            "maximum_sections": 8
+          },
+          "narrative_words": 929,
+          "introduction_words": 97,
+          "conclusion_words": 70,
+          "sections": [
+            {
+              "index": 1,
+              "heading": "Khả năng tích hợp AI và linh hoạt trong thiết kế",
+              "words": 212,
+              "paragraph_words": [
+                101,
+                111
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 2,
+              "heading": "Triển khai n8n cục bộ với Docker",
+              "words": 202,
+              "paragraph_words": [
+                91,
+                111
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 3,
+              "heading": "Ranh giới pháp lý và giấy phép Enterprise",
+              "words": 227,
+              "paragraph_words": [
+                112,
+                115
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 4,
+              "heading": "Quy trình nghiệm thu và vận hành",
+              "words": 121,
+              "paragraph_words": [
+                121
+              ],
+              "developed_paragraphs": 1,
+              "deficit": 59,
+              "developed": false
+            }
+          ],
+          "developed_sections": 3,
+          "required_developed_sections": 4,
+          "thin_section_indices": [
+            4
+          ],
+          "very_thin_section_indices": [],
+          "workflow_steps": [
+            {
+              "index": 1,
+              "title": "Tạo volume lưu trữ dữ liệu n8n",
+              "kind": "command",
+              "context_words": {
+                "input": 10,
+                "expected_output": 8,
+                "validation": 13,
+                "handoff": 9
+              },
+              "context_deficit": 0,
+              "prompt": null
+            },
+            {
+              "index": 2,
+              "title": "Khởi chạy container n8n",
+              "kind": "command",
+              "context_words": {
+                "input": 8,
+                "expected_output": 11,
+                "validation": 15,
+                "handoff": 12
+              },
+              "context_deficit": 0,
+              "prompt": null
+            }
+          ],
+          "deficit": 690,
+          "errors": [
+            "Deep editorial prose insufficient",
+            "Too many underdeveloped sections"
+          ]
+        },
+        "actual_total_words": 1049,
+        "actual_narrative_words": 929,
+        "missing_total_words": 451,
+        "missing_narrative_words": 571,
+        "section_words": [
+          212,
+          202,
+          227,
+          121
+        ],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "kind": "command",
+            "words": 4,
+            "context_words": 40,
+            "validation_words": 13
+          },
+          {
+            "index": 2,
+            "kind": "command",
+            "words": 19,
+            "context_words": 46,
+            "validation_words": 15
+          }
+        ]
+      },
+      "integrity_passed": false,
+      "audit_incomplete": false,
+      "integrity_coverage": {},
+      "prompt_trial_status": []
+    },
+    {
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "topic": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+      "score": null,
+      "status": "rejected",
+      "errors": [
+        "Deep editorial prose insufficient",
+        "Too many underdeveloped sections"
+      ],
+      "reader_value": {},
+      "publication_qa": null,
+      "strict_release": {},
+      "source_substance": {},
+      "risk_checks": [],
+      "related_checks": [],
+      "quality_article_digest": null,
+      "integrity_details": {},
+      "editorial_version": "3.3.3",
+      "word_count": 976,
+      "content_audit": {
+        "depth": {
+          "contract": {
+            "minimum_narrative_words": 1500,
+            "target_narrative_words": 2000,
+            "minimum_sections": 4,
+            "minimum_developed_sections": 4,
+            "minimum_section_words": 140,
+            "minimum_paragraph_words": 35,
+            "minimum_developed_paragraphs": 2,
+            "target_words_per_section": 303,
+            "minimum_ai_prompt_words": 0,
+            "target_ai_prompt_words": null,
+            "prompt_fields": {},
+            "minimum_ai_steps": 0,
+            "workflow_required": false,
+            "minimum_workflow_steps": 1,
+            "minimum_workflow_context_words": 0,
+            "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+            "prompt_format_policy": "adaptive",
+            "preferred_sections": 6,
+            "maximum_sections": 8
+          },
+          "narrative_words": 976,
+          "introduction_words": 120,
+          "conclusion_words": 108,
+          "sections": [
+            {
+              "index": 1,
+              "heading": "Hiểu về tư duy 'Everything is a Plugin'",
+              "words": 216,
+              "paragraph_words": [
+                72,
+                74,
+                70
+              ],
+              "developed_paragraphs": 3,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 2,
+              "heading": "Khởi chạy và thiết lập môi trường phát triển",
+              "words": 196,
+              "paragraph_words": [
+                66,
+                95,
+                35
+              ],
+              "developed_paragraphs": 3,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 3,
+              "heading": "Quy trình kiểm chứng cấu hình an toàn",
+              "words": 206,
+              "paragraph_words": [
+                67,
+                100,
+                39
+              ],
+              "developed_paragraphs": 3,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 4,
+              "heading": "Đánh giá giới hạn và phương án thay thế",
+              "words": 130,
+              "paragraph_words": [
+                73,
+                57
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 10,
+              "developed": false
+            }
+          ],
+          "developed_sections": 3,
+          "required_developed_sections": 4,
+          "thin_section_indices": [
+            4
+          ],
+          "very_thin_section_indices": [],
+          "workflow_steps": [],
+          "deficit": 594,
+          "errors": [
+            "Deep editorial prose insufficient",
+            "Too many underdeveloped sections"
+          ]
+        },
+        "policy_version": "3.3.3",
+        "narrative_words": 976,
+        "section_narrative_words": [
+          216,
+          196,
+          206,
+          130
+        ],
+        "prompt_words": 0,
+        "repeated_long_sentence_count": 0,
+        "near_duplicate_paragraphs": 0,
+        "repeated_word_ratio": 0.0,
+        "generic_headings": [],
+        "potential_boilerplate_count": 0,
+        "keyword": "DeepSeek Harness",
+        "exact_keyword_occurrences": 5,
+        "errors": [
+          "Deep editorial prose insufficient",
+          "Too many underdeveloped sections"
+        ],
+        "warnings": [],
+        "source_overlap": {
+          "method": "12-token contiguous overlap; prose only; collected evidence only",
+          "narrative_tokens": 976,
+          "matched_tokens": 0,
+          "matched_ratio": 0.0,
+          "sources": [],
+          "errors": [],
+          "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+        },
+        "publication_checks": {
+          "errors": [],
+          "command_evidence": [],
+          "workflow_classification": [],
+          "syntax_checks": [],
+          "locations": [],
+          "scope": "Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim."
+        },
+        "format_locations": [],
+        "verbatim_overlap_locations": {
+          "threshold_tokens": 20,
+          "matched_token_count": 0,
+          "locations": [],
+          "blocking_blocks": [],
+          "errors": []
+        }
+      },
+      "writing_contract": {
+        "minimum_total_words": 1500,
+        "target_total_words": 2000,
+        "minimum_narrative_words": 1500,
+        "target_narrative_words": 2000,
+        "minimum_sections": 4,
+        "target_sections": 7,
+        "target_words_per_section": 303,
+        "workflow_required": false,
+        "require_three_ai_prompts": false,
+        "minimum_ai_prompt_words": 0,
+        "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+        "minimum_developed_sections": 4,
+        "minimum_section_words": 140,
+        "minimum_paragraph_words": 35,
+        "minimum_developed_paragraphs": 2,
+        "target_ai_prompt_words": null,
+        "prompt_fields": {},
+        "minimum_ai_steps": 0,
+        "minimum_workflow_steps": 1,
+        "minimum_workflow_context_words": 0,
+        "prompt_format_policy": "adaptive",
+        "preferred_sections": 6,
+        "maximum_sections": 8,
+        "depth_profile": "deep",
+        "depth_measurement": {
+          "contract": {
+            "minimum_narrative_words": 1500,
+            "target_narrative_words": 2000,
+            "minimum_sections": 4,
+            "minimum_developed_sections": 4,
+            "minimum_section_words": 140,
+            "minimum_paragraph_words": 35,
+            "minimum_developed_paragraphs": 2,
+            "target_words_per_section": 303,
+            "minimum_ai_prompt_words": 0,
+            "target_ai_prompt_words": null,
+            "prompt_fields": {},
+            "minimum_ai_steps": 0,
+            "workflow_required": false,
+            "minimum_workflow_steps": 1,
+            "minimum_workflow_context_words": 0,
+            "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+            "prompt_format_policy": "adaptive",
+            "preferred_sections": 6,
+            "maximum_sections": 8
+          },
+          "narrative_words": 976,
+          "introduction_words": 120,
+          "conclusion_words": 108,
+          "sections": [
+            {
+              "index": 1,
+              "heading": "Hiểu về tư duy 'Everything is a Plugin'",
+              "words": 216,
+              "paragraph_words": [
+                72,
+                74,
+                70
+              ],
+              "developed_paragraphs": 3,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 2,
+              "heading": "Khởi chạy và thiết lập môi trường phát triển",
+              "words": 196,
+              "paragraph_words": [
+                66,
+                95,
+                35
+              ],
+              "developed_paragraphs": 3,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 3,
+              "heading": "Quy trình kiểm chứng cấu hình an toàn",
+              "words": 206,
+              "paragraph_words": [
+                67,
+                100,
+                39
+              ],
+              "developed_paragraphs": 3,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 4,
+              "heading": "Đánh giá giới hạn và phương án thay thế",
+              "words": 130,
+              "paragraph_words": [
+                73,
+                57
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 10,
+              "developed": false
+            }
+          ],
+          "developed_sections": 3,
+          "required_developed_sections": 4,
+          "thin_section_indices": [
+            4
+          ],
+          "very_thin_section_indices": [],
+          "workflow_steps": [],
+          "deficit": 594,
+          "errors": [
+            "Deep editorial prose insufficient",
+            "Too many underdeveloped sections"
+          ]
+        },
+        "actual_total_words": 976,
+        "actual_narrative_words": 976,
+        "missing_total_words": 524,
+        "missing_narrative_words": 524,
+        "section_words": [
+          216,
+          196,
+          206,
+          130
+        ],
+        "workflow_steps": []
+      },
+      "integrity_passed": false,
+      "audit_incomplete": false,
+      "integrity_coverage": {},
+      "prompt_trial_status": []
+    }
+  ],
+  "depth_completion_attempts": [
+    {
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "stage": "deepen_draft",
+      "accepted": true,
+      "target_section_indices": [
+        2,
+        1,
+        3
+      ],
+      "patch_valid": true,
+      "accepted_section_indices": [
+        1,
+        2,
+        3
+      ],
+      "added_section_count": 0,
+      "before": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 613,
+        "introduction_words": 97,
+        "conclusion_words": 70,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Khả năng tích hợp AI và linh hoạt trong thiết kế",
+            "words": 109,
+            "paragraph_words": [
+              109
+            ],
+            "developed_paragraphs": 1,
+            "deficit": 71,
+            "developed": false
+          },
+          {
+            "index": 2,
+            "heading": "Triển khai n8n cục bộ với Docker",
+            "words": 104,
+            "paragraph_words": [
+              104
+            ],
+            "developed_paragraphs": 1,
+            "deficit": 76,
+            "developed": false
+          },
+          {
+            "index": 3,
+            "heading": "Ranh giới pháp lý và giấy phép Enterprise",
+            "words": 112,
+            "paragraph_words": [
+              112
+            ],
+            "developed_paragraphs": 1,
+            "deficit": 68,
+            "developed": false
+          },
+          {
+            "index": 4,
+            "heading": "Quy trình nghiệm thu và vận hành",
+            "words": 121,
+            "paragraph_words": [
+              121
+            ],
+            "developed_paragraphs": 1,
+            "deficit": 59,
+            "developed": false
+          }
+        ],
+        "developed_sections": 0,
+        "required_developed_sections": 4,
+        "thin_section_indices": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Tạo volume lưu trữ dữ liệu n8n",
+            "kind": "command",
+            "context_words": {
+              "input": 10,
+              "expected_output": 8,
+              "validation": 13,
+              "handoff": 9
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Khởi chạy container n8n",
+            "kind": "command",
+            "context_words": {
+              "input": 8,
+              "expected_output": 11,
+              "validation": 15,
+              "handoff": 12
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 1401,
+        "errors": [
+          "Deep editorial prose insufficient",
+          "Too many underdeveloped sections"
+        ]
+      },
+      "after": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 929,
+        "introduction_words": 97,
+        "conclusion_words": 70,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Khả năng tích hợp AI và linh hoạt trong thiết kế",
+            "words": 212,
+            "paragraph_words": [
+              101,
+              111
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Triển khai n8n cục bộ với Docker",
+            "words": 202,
+            "paragraph_words": [
+              91,
+              111
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Ranh giới pháp lý và giấy phép Enterprise",
+            "words": 227,
+            "paragraph_words": [
+              112,
+              115
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Quy trình nghiệm thu và vận hành",
+            "words": 121,
+            "paragraph_words": [
+              121
+            ],
+            "developed_paragraphs": 1,
+            "deficit": 59,
+            "developed": false
+          }
+        ],
+        "developed_sections": 3,
+        "required_developed_sections": 4,
+        "thin_section_indices": [
+          4
+        ],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Tạo volume lưu trữ dữ liệu n8n",
+            "kind": "command",
+            "context_words": {
+              "input": 10,
+              "expected_output": 8,
+              "validation": 13,
+              "handoff": 9
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Khởi chạy container n8n",
+            "kind": "command",
+            "context_words": {
+              "input": 8,
+              "expected_output": 11,
+              "validation": 15,
+              "handoff": 12
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 690,
+        "errors": [
+          "Deep editorial prose insufficient",
+          "Too many underdeveloped sections"
+        ]
+      },
+      "remaining_errors": [
+        "Deep editorial prose insufficient",
+        "Too many underdeveloped sections"
+      ],
+      "unexpected_replacements": [],
+      "unexpected_workflow": false
+    },
+    {
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "stage": "deepen_draft",
+      "accepted": false,
+      "target_section_indices": [
+        4
+      ],
+      "patch_valid": true,
+      "accepted_section_indices": [],
+      "added_section_count": 0,
+      "before": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 929,
+        "introduction_words": 97,
+        "conclusion_words": 70,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Khả năng tích hợp AI và linh hoạt trong thiết kế",
+            "words": 212,
+            "paragraph_words": [
+              101,
+              111
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Triển khai n8n cục bộ với Docker",
+            "words": 202,
+            "paragraph_words": [
+              91,
+              111
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Ranh giới pháp lý và giấy phép Enterprise",
+            "words": 227,
+            "paragraph_words": [
+              112,
+              115
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Quy trình nghiệm thu và vận hành",
+            "words": 121,
+            "paragraph_words": [
+              121
+            ],
+            "developed_paragraphs": 1,
+            "deficit": 59,
+            "developed": false
+          }
+        ],
+        "developed_sections": 3,
+        "required_developed_sections": 4,
+        "thin_section_indices": [
+          4
+        ],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Tạo volume lưu trữ dữ liệu n8n",
+            "kind": "command",
+            "context_words": {
+              "input": 10,
+              "expected_output": 8,
+              "validation": 13,
+              "handoff": 9
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Khởi chạy container n8n",
+            "kind": "command",
+            "context_words": {
+              "input": 8,
+              "expected_output": 11,
+              "validation": 15,
+              "handoff": 12
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 690,
+        "errors": [
+          "Deep editorial prose insufficient",
+          "Too many underdeveloped sections"
+        ]
+      },
+      "after": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 929,
+        "introduction_words": 97,
+        "conclusion_words": 70,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Khả năng tích hợp AI và linh hoạt trong thiết kế",
+            "words": 212,
+            "paragraph_words": [
+              101,
+              111
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Triển khai n8n cục bộ với Docker",
+            "words": 202,
+            "paragraph_words": [
+              91,
+              111
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Ranh giới pháp lý và giấy phép Enterprise",
+            "words": 227,
+            "paragraph_words": [
+              112,
+              115
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Quy trình nghiệm thu và vận hành",
+            "words": 121,
+            "paragraph_words": [
+              121
+            ],
+            "developed_paragraphs": 1,
+            "deficit": 59,
+            "developed": false
+          }
+        ],
+        "developed_sections": 3,
+        "required_developed_sections": 4,
+        "thin_section_indices": [
+          4
+        ],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Tạo volume lưu trữ dữ liệu n8n",
+            "kind": "command",
+            "context_words": {
+              "input": 10,
+              "expected_output": 8,
+              "validation": 13,
+              "handoff": 9
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Khởi chạy container n8n",
+            "kind": "command",
+            "context_words": {
+              "input": 8,
+              "expected_output": 11,
+              "validation": 15,
+              "handoff": 12
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 690,
+        "errors": [
+          "Deep editorial prose insufficient",
+          "Too many underdeveloped sections"
+        ]
+      },
+      "remaining_errors": [
+        "Deep editorial prose insufficient",
+        "Too many underdeveloped sections"
+      ],
+      "unexpected_replacements": [],
+      "unexpected_workflow": false
+    },
+    {
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "stage": "deepen_draft",
+      "accepted": false,
+      "target_section_indices": [
+        4
+      ],
+      "patch_valid": true,
+      "accepted_section_indices": [],
+      "added_section_count": 0,
+      "before": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 929,
+        "introduction_words": 97,
+        "conclusion_words": 70,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Khả năng tích hợp AI và linh hoạt trong thiết kế",
+            "words": 212,
+            "paragraph_words": [
+              101,
+              111
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Triển khai n8n cục bộ với Docker",
+            "words": 202,
+            "paragraph_words": [
+              91,
+              111
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Ranh giới pháp lý và giấy phép Enterprise",
+            "words": 227,
+            "paragraph_words": [
+              112,
+              115
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Quy trình nghiệm thu và vận hành",
+            "words": 121,
+            "paragraph_words": [
+              121
+            ],
+            "developed_paragraphs": 1,
+            "deficit": 59,
+            "developed": false
+          }
+        ],
+        "developed_sections": 3,
+        "required_developed_sections": 4,
+        "thin_section_indices": [
+          4
+        ],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Tạo volume lưu trữ dữ liệu n8n",
+            "kind": "command",
+            "context_words": {
+              "input": 10,
+              "expected_output": 8,
+              "validation": 13,
+              "handoff": 9
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Khởi chạy container n8n",
+            "kind": "command",
+            "context_words": {
+              "input": 8,
+              "expected_output": 11,
+              "validation": 15,
+              "handoff": 12
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 690,
+        "errors": [
+          "Deep editorial prose insufficient",
+          "Too many underdeveloped sections"
+        ]
+      },
+      "after": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 929,
+        "introduction_words": 97,
+        "conclusion_words": 70,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Khả năng tích hợp AI và linh hoạt trong thiết kế",
+            "words": 212,
+            "paragraph_words": [
+              101,
+              111
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Triển khai n8n cục bộ với Docker",
+            "words": 202,
+            "paragraph_words": [
+              91,
+              111
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Ranh giới pháp lý và giấy phép Enterprise",
+            "words": 227,
+            "paragraph_words": [
+              112,
+              115
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Quy trình nghiệm thu và vận hành",
+            "words": 121,
+            "paragraph_words": [
+              121
+            ],
+            "developed_paragraphs": 1,
+            "deficit": 59,
+            "developed": false
+          }
+        ],
+        "developed_sections": 3,
+        "required_developed_sections": 4,
+        "thin_section_indices": [
+          4
+        ],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Tạo volume lưu trữ dữ liệu n8n",
+            "kind": "command",
+            "context_words": {
+              "input": 10,
+              "expected_output": 8,
+              "validation": 13,
+              "handoff": 9
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Khởi chạy container n8n",
+            "kind": "command",
+            "context_words": {
+              "input": 8,
+              "expected_output": 11,
+              "validation": 15,
+              "handoff": 12
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 690,
+        "errors": [
+          "Deep editorial prose insufficient",
+          "Too many underdeveloped sections"
+        ]
+      },
+      "remaining_errors": [
+        "Deep editorial prose insufficient",
+        "Too many underdeveloped sections"
+      ],
+      "unexpected_replacements": [],
+      "unexpected_workflow": false
+    },
+    {
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "stage": "deepen_draft",
+      "accepted": true,
+      "target_section_indices": [
+        1,
+        2,
+        3
+      ],
+      "patch_valid": true,
+      "accepted_section_indices": [
+        1,
+        2,
+        3
+      ],
+      "added_section_count": 1,
+      "before": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": false,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 694,
+        "introduction_words": 120,
+        "conclusion_words": 108,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Hiểu về tư duy 'Everything is a Plugin'",
+            "words": 146,
+            "paragraph_words": [
+              67,
+              79
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Khởi chạy và thiết lập môi trường phát triển",
+            "words": 153,
+            "paragraph_words": [
+              62,
+              91
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Quy trình kiểm chứng cấu hình an toàn",
+            "words": 167,
+            "paragraph_words": [
+              67,
+              100
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 3,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [],
+        "deficit": 986,
+        "errors": [
+          "Deep editorial prose insufficient",
+          "Too few distinct editorial sections",
+          "Too many underdeveloped sections"
+        ]
+      },
+      "after": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": false,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 976,
+        "introduction_words": 120,
+        "conclusion_words": 108,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Hiểu về tư duy 'Everything is a Plugin'",
+            "words": 216,
+            "paragraph_words": [
+              72,
+              74,
+              70
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Khởi chạy và thiết lập môi trường phát triển",
+            "words": 196,
+            "paragraph_words": [
+              66,
+              95,
+              35
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Quy trình kiểm chứng cấu hình an toàn",
+            "words": 206,
+            "paragraph_words": [
+              67,
+              100,
+              39
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Đánh giá giới hạn và phương án thay thế",
+            "words": 130,
+            "paragraph_words": [
+              73,
+              57
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 10,
+            "developed": false
+          }
+        ],
+        "developed_sections": 3,
+        "required_developed_sections": 4,
+        "thin_section_indices": [
+          4
+        ],
+        "very_thin_section_indices": [],
+        "workflow_steps": [],
+        "deficit": 594,
+        "errors": [
+          "Deep editorial prose insufficient",
+          "Too many underdeveloped sections"
+        ]
+      },
+      "remaining_errors": [
+        "Deep editorial prose insufficient",
+        "Too many underdeveloped sections"
+      ],
+      "unexpected_replacements": [],
+      "unexpected_workflow": false
+    },
+    {
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "stage": "deepen_draft",
+      "accepted": false,
+      "target_section_indices": [
+        4
+      ],
+      "patch_valid": true,
+      "accepted_section_indices": [],
+      "added_section_count": 0,
+      "before": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": false,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 976,
+        "introduction_words": 120,
+        "conclusion_words": 108,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Hiểu về tư duy 'Everything is a Plugin'",
+            "words": 216,
+            "paragraph_words": [
+              72,
+              74,
+              70
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Khởi chạy và thiết lập môi trường phát triển",
+            "words": 196,
+            "paragraph_words": [
+              66,
+              95,
+              35
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Quy trình kiểm chứng cấu hình an toàn",
+            "words": 206,
+            "paragraph_words": [
+              67,
+              100,
+              39
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Đánh giá giới hạn và phương án thay thế",
+            "words": 130,
+            "paragraph_words": [
+              73,
+              57
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 10,
+            "developed": false
+          }
+        ],
+        "developed_sections": 3,
+        "required_developed_sections": 4,
+        "thin_section_indices": [
+          4
+        ],
+        "very_thin_section_indices": [],
+        "workflow_steps": [],
+        "deficit": 594,
+        "errors": [
+          "Deep editorial prose insufficient",
+          "Too many underdeveloped sections"
+        ]
+      },
+      "after": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": false,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 976,
+        "introduction_words": 120,
+        "conclusion_words": 108,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Hiểu về tư duy 'Everything is a Plugin'",
+            "words": 216,
+            "paragraph_words": [
+              72,
+              74,
+              70
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Khởi chạy và thiết lập môi trường phát triển",
+            "words": 196,
+            "paragraph_words": [
+              66,
+              95,
+              35
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Quy trình kiểm chứng cấu hình an toàn",
+            "words": 206,
+            "paragraph_words": [
+              67,
+              100,
+              39
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Đánh giá giới hạn và phương án thay thế",
+            "words": 130,
+            "paragraph_words": [
+              73,
+              57
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 10,
+            "developed": false
+          }
+        ],
+        "developed_sections": 3,
+        "required_developed_sections": 4,
+        "thin_section_indices": [
+          4
+        ],
+        "very_thin_section_indices": [],
+        "workflow_steps": [],
+        "deficit": 594,
+        "errors": [
+          "Deep editorial prose insufficient",
+          "Too many underdeveloped sections"
+        ]
+      },
+      "remaining_errors": [
+        "Deep editorial prose insufficient",
+        "Too many underdeveloped sections"
+      ],
+      "unexpected_replacements": [],
+      "unexpected_workflow": false
+    },
+    {
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "stage": "deepen_draft",
+      "accepted": false,
+      "target_section_indices": [
+        4
+      ],
+      "patch_valid": true,
+      "accepted_section_indices": [],
+      "added_section_count": 0,
+      "before": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": false,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 976,
+        "introduction_words": 120,
+        "conclusion_words": 108,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Hiểu về tư duy 'Everything is a Plugin'",
+            "words": 216,
+            "paragraph_words": [
+              72,
+              74,
+              70
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Khởi chạy và thiết lập môi trường phát triển",
+            "words": 196,
+            "paragraph_words": [
+              66,
+              95,
+              35
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Quy trình kiểm chứng cấu hình an toàn",
+            "words": 206,
+            "paragraph_words": [
+              67,
+              100,
+              39
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Đánh giá giới hạn và phương án thay thế",
+            "words": 130,
+            "paragraph_words": [
+              73,
+              57
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 10,
+            "developed": false
+          }
+        ],
+        "developed_sections": 3,
+        "required_developed_sections": 4,
+        "thin_section_indices": [
+          4
+        ],
+        "very_thin_section_indices": [],
+        "workflow_steps": [],
+        "deficit": 594,
+        "errors": [
+          "Deep editorial prose insufficient",
+          "Too many underdeveloped sections"
+        ]
+      },
+      "after": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": false,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 976,
+        "introduction_words": 120,
+        "conclusion_words": 108,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Hiểu về tư duy 'Everything is a Plugin'",
+            "words": 216,
+            "paragraph_words": [
+              72,
+              74,
+              70
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Khởi chạy và thiết lập môi trường phát triển",
+            "words": 196,
+            "paragraph_words": [
+              66,
+              95,
+              35
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Quy trình kiểm chứng cấu hình an toàn",
+            "words": 206,
+            "paragraph_words": [
+              67,
+              100,
+              39
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Đánh giá giới hạn và phương án thay thế",
+            "words": 130,
+            "paragraph_words": [
+              73,
+              57
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 10,
+            "developed": false
+          }
+        ],
+        "developed_sections": 3,
+        "required_developed_sections": 4,
+        "thin_section_indices": [
+          4
+        ],
+        "very_thin_section_indices": [],
+        "workflow_steps": [],
+        "deficit": 594,
+        "errors": [
+          "Deep editorial prose insufficient",
+          "Too many underdeveloped sections"
+        ]
+      },
+      "remaining_errors": [
+        "Deep editorial prose insufficient",
+        "Too many underdeveloped sections"
+      ],
+      "unexpected_replacements": [],
+      "unexpected_workflow": false
+    }
+  ]
+}

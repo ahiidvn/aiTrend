@@ -198,10 +198,11 @@ def test_prewrite_access_repair_must_correct_reader_path(root,production,topic,b
         report={}; run_id='scope-repair'; calls=[]
         def ask(self,p,data,schema,**kw):
             self.calls.append(data)
-            reply=mock_plan(data)
             if 'access_conflicts' in data:
-                reply['scope_revisions']=[{'field':'practical_scenario','text':'Nếu có quyền truy cập Gemini Titanium, hãy kiểm chứng riêng; nếu không, dùng quy trình nghiên cứu thủ công.'}]
-            return schema.model_validate(reply)
+                from src.integrity import AccessPatch
+                assert schema is AccessPatch and set(data['target_texts'])=={'practical_scenario'}
+                return schema.model_validate({'edits':[{'block_id':'practical_scenario','text':'Nếu có quyền truy cập Gemini Titanium, hãy kiểm chứng riêng; nếu không, dùng quy trình nghiên cứu thủ công.'}]})
+            return schema.model_validate(mock_plan(data))
     judge=Judge()
     approved,plan,issues=prepare_plan(root,production,topic,b,[restricted,second_evidence],judge,prompt,bounded_data,checkpoint)
     assert len(judge.calls)==2 and judge.report['prewrite_access_conflicts'] and not plan_issues(plan,approved,[restricted,second_evidence])

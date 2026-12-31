@@ -147,6 +147,13 @@ def test_append_only_prose(root,config,analyzed_topic,deep_article,brief,evidenc
         assert not measure(result,analyzed_topic,s)['errors']
         assert all(b.markdown.startswith(x.markdown) and x.heading==b.heading for x,b in zip(a.sections,result.sections))
         assert a.workflow_steps==result.workflow_steps
+    elif kind=='foreign':
+        # Valid sibling is retained; the foreign ID never enters the manuscript.
+        row=ai.report['prose_append_repairs'][-1]
+        assert len(row['accepted_indices'])==1 and row['accepted_indices'][0]!=999
+        assert any(x.get('index')==999 for x in row['rejection_details'])
+        assert 0<measure(result,analyzed_topic,s)['deficit']<measure(a,analyzed_topic,s)['deficit']
+        assert all(new.markdown.startswith(old.markdown) for old,new in zip(a.sections,result.sections))
     else: assert result==a
 
 

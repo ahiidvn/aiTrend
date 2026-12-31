@@ -196,14 +196,8 @@ def recover_revision(root,t,ev,s,current_run,report):
 
 def narrative_targets(measurement):
     """Separate section deficits from workflow deficits; indices are 1-based."""
-    c=measurement['contract']
-    narrative_errors={'Deep editorial prose insufficient','Too few distinct editorial sections','Too many underdeveloped sections','Section reduced to a summary or outline'}
-    if not narrative_errors.intersection(measurement['errors']): return [],0
-    ranked=sorted(measurement['sections'],key=lambda x:(not x['developed'],x['deficit'],-x['words']),reverse=True)
-    indices=[x['index'] for x in ranked if not x['developed']][:3]
-    if not indices and measurement['narrative_words']<c['minimum_narrative_words']:
-        indices=[x['index'] for x in sorted(measurement['sections'],key=lambda x:x['words'])[:3]]
-    additional=min(2,max(0,c['minimum_sections']-len(measurement['sections'])))
+    from .editorial_convergence import growth_plan
+    indices,additional,_=growth_plan(measurement)
     return indices,additional
 
 
@@ -282,18 +276,24 @@ def deepen_if_needed(root,s,t,a,ev,brief,ai,history,label,prompt,bounded_data,ch
     from .schemas import DepthPatch
     before=measure(a,t,s)
     if not before['errors']: return a,0
-    if s.prompt_format_policy=='adaptive':
+    if s.prompt_format_policy=='adaptive' and not focus and len(a.sections)>=before['contract']['minimum_sections']:
         from .precision_repair import append_prose
         appended=append_prose(root,s,t,a,ev,brief,ai,history,label,prompt,bounded_data,checkpoint,plan,attempt)
-        if appended is not None and (appended[0]!=a or not focus): return appended
+        if appended is not None: return appended
         # When an append stalls, try a different targeted section replacement.
-    indices,additional=narrative_targets(before)
+    from .editorial_convergence import growth_plan
+    indices,additional,allocation=growth_plan(before)
     if not indices and not additional: return a,0
     if focus:
         # A retry is a different, smaller task; prioritize new sections when
         # there are too few, otherwise repair one weak existing section.
         if additional: indices=[]; additional=1
-        else: indices=indices[:1]
+        else:
+            # Choose a different block after a stalled replacement; preserve
+            # useful global growth instead of repeatedly hitting one thin slot.
+            prior=[x for x in ai.report.get('depth_completion_attempts',[]) if x.get('topic_id')==topic_key(t) and not x.get('accepted')]
+            failed=set(prior[-1].get('target_section_indices',[])) if prior else set()
+            indices=sorted(indices,key=lambda i:i in failed)[:1]
     original_errors=local_errors(a,t,ev,history,s,brief)
     from .config import fresh_only
     stable_slots=fresh_only(s) and s.prompt_format_policy=='adaptive' and s.draft_generation_policy=='section_first'
@@ -301,11 +301,15 @@ def deepen_if_needed(root,s,t,a,ev,brief,ai,history,label,prompt,bounded_data,ch
     planned=ai.report.get('section_plans',{}).get(topic_key(t),[]) if stable_slots else []
     missing_plans=[x for x in planned if ' '.join(x['heading'].casefold().split()) not in current_headings]
     if additional and missing_plans: additional=min(additional,len(missing_plans))
+    from .editorial_convergence import reserve_attempt, preserves_knowledge
+    from .config import fresh_only
+    if fresh_only(s) and s.prompt_format_policy=='adaptive' and not reserve_attempt(ai,t,a,'replace_prose',indices+([-additional] if additional else [])):
+        return a,0
     ai.stage='deepen_'+label
     p=prompt(root,'depth_completion')
     data=bounded_data(ev,{**_compact_context(t,brief,plan),
         'article_title':a.title,'introduction':a.introduction,'section_headings':[x.heading for x in a.sections],
-        'target_sections':[{'index':i,'section':a.sections[i-1].model_dump(),'measurement':before['sections'][i-1]} for i in indices],
+        'target_sections':[{'index':i,'section':a.sections[i-1].model_dump(),'measurement':before['sections'][i-1],'minimum_added_prose_words':allocation.get(i,0)} for i in indices],
         'depth_measurement':{'contract':before['contract'],'narrative_words':before['narrative_words']},'target_section_indices':indices,
         'allowed_additional_sections':additional,'missing_planned_sections':missing_plans[:additional],'replace_workflow':False,'repair_attempt':attempt,
         'minimum_growth_words':max(0,before['contract']['minimum_narrative_words']-before['narrative_words']),
@@ -335,6 +339,7 @@ def deepen_if_needed(root,s,t,a,ev,brief,ai,history,label,prompt,bounded_data,ch
             if (m['deficit']<after['deficit'] and m['narrative_words']>=after['narrative_words']
                 and m['developed_sections']>=after['developed_sections']
                 and heading_duplicates(proposed)<=heading_duplicates(candidate)
+                and preserves_knowledge(candidate,proposed,plan)
                 and not ({error_family(v) for v in errs}-{error_family(v) for v in new_errors})):
                 candidate,after,new_errors,accepted=proposed,m,errs,True
                 if index is None: added_count+=1
@@ -354,6 +359,7 @@ def deepen_if_needed(root,s,t,a,ev,brief,ai,history,label,prompt,bounded_data,ch
             if (m['deficit']<before['deficit'] and m['narrative_words']>=before['narrative_words']
                 and m['developed_sections']>=before['developed_sections']
                 and heading_duplicates(proposed)<=heading_duplicates(a)
+                and preserves_knowledge(a,proposed,plan)
                 and not ({error_family(v) for v in errs}-{error_family(v) for v in original_errors})):
                 candidate,after,new_errors,accepted=proposed,m,errs,True
                 accepted_indices=[i for i,_ in edits if i is not None]; added_count=sum(i is None for i,_ in edits)

@@ -18,7 +18,7 @@ from .intelligence import words
 from .claim_evidence import missing_quantities, material_quantity_spans, quantity_signatures, action_defects, write_action_present, write_supports_claim, evidence_options, targeted_context, privacy_guarantee_defects, command_effect_defects
 from .ai import PayloadTooLarge, AIError, QuotaExhausted, RateLimited, RequestBudget, ProviderUnavailable,InvalidRequest,CandidateBudget
 
-POLICY='strict-release-3.3.3'
+POLICY='strict-release-3.3.4'
 GATES={
  'feature_scope':'Every material feature has precise capability, geography, language, account, release and prerequisite boundaries; if unknown, narrow the claim and give a usable manual alternative when relevant. Base product availability is not feature availability.',
  'privacy':'For sensitive or connected data, explain what is accessed, who may access it, permission/consent, how to disconnect or manage access, minimization and meaningful limitations. Do not invent policy; cite specific documentation.',

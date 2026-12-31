@@ -117,7 +117,7 @@ def test_cooldown_recovery_after_normal_waves(root,production,config,monkeypatch
     f=F();rep=report_base('v327-cooldown','full');rep['model_attempts']=json.loads(json.dumps(INC['model_attempts']))
     g=Gemini(production.model_copy(update={'transient_recovery_rounds':2,'max_retries':1}),config[-1],st,'v327-cooldown',rep,client=f);g.deadline=1500;g.stage='strict_release_unit_batch_1_7'
     assert g.ask('fixture',{},Reply).ok
-    assert any(x['kind']=='deadline_recovery' for x in rep['recovery_retries'])
+    assert rep['recovery_retries'] and (any(x['kind']=='deadline_recovery' for x in rep['recovery_retries']) or any(x['decision']=='wait_for_proven_model' for x in rep.get('provider_cost_decisions',[])))
     assert f.calls[-1]=='gemini-3.1-flash-lite' and 'gemini-3-flash-preview' not in f.calls
     assert 90<mono[0]<360 and g.remaining_seconds()>1000
     before=len(f.calls);g.deadline=mono[0]

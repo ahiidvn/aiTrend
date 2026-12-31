@@ -4,7 +4,7 @@ Exact quote matching is deterministic; entailment and synthesis are model
 assessments, not proof of truth or exhaustive plagiarism detection.
 """
 from collections import Counter
-from .schemas import EditorialPlan, IntegrityReview
+from .schemas import EditorialPlan, IntegrityReview, Strict, ScopeRevision
 from .research import validate_brief
 from .evidence_ids import normalized
 from .content_audit import narrative_blocks
@@ -129,6 +129,32 @@ def overlap_report(article,evidence):
             'sources':sources,'errors':errors,'limitations':'Cannot detect all translations, paraphrases or overlap with unseen Internet pages.'}
 
 
+class AccessEdit(Strict):
+    block_id:str
+    text:str
+
+class AccessPatch(Strict):
+    edits:list[AccessEdit]
+
+
+def apply_access_patch(plan,brief,t,ev,s,conflicts,patch):
+    from .evidence_release import plan_issues
+    allowed={x['block_id'] for x in conflicts}; counts=Counter(x.block_id for x in patch.edits)
+    candidate=plan.model_copy(deep=True)
+    editable={'plan:thesis','plan:reader_decision','plan:original_contribution','plan:verification_method'}
+    scope={'reader_outcome','practical_scenario','verification_plan'}
+    for edit in patch.edits:
+        if edit.block_id not in allowed or counts[edit.block_id]!=1 or len(words(edit.text))<8:continue
+        if edit.block_id in editable:setattr(candidate,edit.block_id[5:],edit.text)
+        elif edit.block_id in scope:
+            candidate.scope_revisions=[x for x in candidate.scope_revisions if x.field!=edit.block_id]+[ScopeRevision(field=edit.block_id,text=edit.text)]
+    approved,errors=verify_plan(candidate,brief,t,ev,s)
+    remaining=plan_issues(candidate,approved,ev)
+    old={(x['block_id'],x['entity']) for x in conflicts};new={(x['block_id'],x['entity']) for x in remaining}
+    if errors or not new<old:return plan,*verify_plan(plan,brief,t,ev,s),conflicts
+    return candidate,approved,errors,remaining
+
+
 def prepare_plan(root,s,t,brief,ev,ai,prompt,bounded_data,checkpoint):
     p=prompt(root,'prewrite_integrity'); ai.stage='prewrite_integrity'
     from .config import fresh_only
@@ -148,9 +174,10 @@ def prepare_plan(root,s,t,brief,ev,ai,prompt,bounded_data,checkpoint):
             ai.report.setdefault('prewrite_access_conflicts',[]).extend({'topic_id':topic_key(t),**x} for x in conflicts)
             ai.stage='prewrite_access_repair'
             try:
-                plan=ai.ask(p,bounded_data(ev,{**payload,'access_conflicts':conflicts,'previous_plan':plan.model_dump()},p,s,EditorialPlan),EditorialPlan,max_output=6000)
-                approved,errors=verify_plan(plan,brief,t,ev,s)
-                conflicts=plan_issues(plan,approved,ev)
+                ap=prompt(root,'access_repair')
+                patch=ai.ask(ap,bounded_data(ev,{'topic':t.model_dump(),'access_conflicts':conflicts,'target_texts':{x['block_id']:getattr(plan,x['block_id'][5:]) if x['block_id'].startswith('plan:') else getattr(approved,x['block_id'],x['passage']) for x in conflicts}},ap,s,AccessPatch),AccessPatch,max_output=min(3000,s.max_output_tokens))
+                plan,approved,errors,conflicts=apply_access_patch(plan,brief,t,ev,s,conflicts,patch)
+                checkpoint(root,ai.run_id,t,ev,ai.stage,patch,ai.report,errors)
             except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,InvalidRequest,CandidateBudget): raise
             except AIError: pass
             errors.extend('Prewrite access restriction omitted: '+x['block_id'] for x in conflicts)

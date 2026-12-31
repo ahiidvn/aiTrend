@@ -148,24 +148,31 @@ def append_prose(root,s,t,a,ev,brief,ai,history,label,prompt,bounded_data,checkp
     from .research import source_policy
     from .editorial import validate_claims
     before=measure(a,t,s); missing=before['contract']['minimum_narrative_words']-before['narrative_words']
-    # Only for the exact incident: all required sections/paragraphs already
-    # developed, and the only structural error is total narrative length.
-    if before['errors']!=['Deep editorial prose insufficient'] or missing<=0: return None
+    # A total narrative gap can coexist with underdeveloped sections.
+    if 'Deep editorial prose insufficient' not in before['errors'] or missing<=0 or not a.sections: return None
+    # Existing prose must grow even when a thin section also needs paragraphs.
+    # A separate slot repair handles genuinely missing sections.
     n=min(3,len(a.sections),max(1,math.ceil(missing/130)))
     previous=[x for x in ai.report.get('prose_append_repairs',[]) if x['topic_id']==topic_key(t)]
     failed={i for x in previous[-2:] for i in x['target_indices'] if i not in x['accepted_indices']}
-    indices=[x['index'] for x in sorted(before['sections'],key=lambda x:(x['index'] in failed,x['words']))[:n]]
-    per=math.ceil((missing+60)/n)
+    from .editorial_convergence import growth_plan, reserve_attempt, preserves_knowledge
+    from .config import fresh_only
+    indices,_,allocations=growth_plan(before,failed,limit=n)
+    if not indices:return None
+    if fresh_only(s) and not reserve_attempt(ai,t,a,'append_prose',indices):return None
+    per=max(allocations.values(),default=math.ceil((missing+60)/n))
     ai.stage='append_prose_'+label
     p=prompt(root,'append_prose')
     payload={**_compact_context(t,brief,plan),'article_title':a.title,'section_headings':[x.heading for x in a.sections],'existing_narrative':[{'heading':x.heading,'text':x.markdown[:1000]} for x in a.sections],
-             'target_sections':[{'index':i,'section':a.sections[i-1].model_dump(),'minimum_added_prose_words':per} for i in indices],
+             'target_sections':[{'index':i,'section':a.sections[i-1].model_dump(),'minimum_added_prose_words':allocations[i],'minimum_new_paragraphs':max(1,before['contract']['minimum_developed_paragraphs']-before['sections'][i-1]['developed_paragraphs'])} for i in indices],
              'remaining_narrative_words':missing,'repair_attempt':attempt,'previous_rejected_additions':previous[-1].get('rejection_details',[]) if previous else [],'source_policy':source_policy(t,ev,s)}
     patch=ai.ask(p,bounded_data(ev,payload,p,s,ProseAdditionPatch),ProseAdditionPatch,max_output=min(8000,max(2500,per*n*5)))
     counts=Counter(x.section_index for x in patch.additions); candidate=a; accepted=[]; rejected=[]; m=before
     errors=local_errors(a,t,ev,history,s,brief)
-    if set(counts)<=set(indices) and all(v==1 for v in counts.values()):
+    if patch.additions:
         for x in patch.additions:
+            if x.section_index not in indices or counts[x.section_index]!=1:
+                rejected.append({'index':x.section_index,'reason':'duplicate_or_unrequested_section_id'});continue
             if not x.markdown.strip(): rejected.append({'index':x.section_index,'reason':'empty_addition'}); continue
             from .publication import redundant_addition
             if redundant_addition(candidate,x.markdown): rejected.append({'index':x.section_index,'reason':'redundant_addition'}); continue
@@ -174,7 +181,7 @@ def append_prose(root,s,t,a,ev,brief,ai,history,label,prompt,bounded_data,checkp
             proposed,_=normalize_article(proposed,ev,canonicalize=False)
             nm=measure(proposed,t,s); ne=local_errors(proposed,t,ev,history,s,brief)
             from .local_completion import diagnostics, improves
-            if improves(diagnostics(candidate,t,ev,history,s,brief),diagnostics(proposed,t,ev,history,s,brief)):
+            if preserves_knowledge(candidate,proposed,plan) and improves(diagnostics(candidate,t,ev,history,s,brief),diagnostics(proposed,t,ev,history,s,brief)):
                 candidate,m,errors=proposed,nm,ne; accepted.append(x.section_index)
                 _record_progress(root,s,t,candidate,ev,brief,ai,history,checkpoint)
             else:

@@ -39,7 +39,7 @@ def verify_artifacts(dest,meta,q):
     article_digest=digest(a.model_dump()); anchor=primary(t,ev)
     needs=bool(anchor and len(normalized(anchor.text))>=SWEEP_CHARS)
     if article_digest!=meta.get('article_digest'):errors.append('Structured manuscript digest mismatch')
-    if pub.get('policy')!='reader-artifacts-3.3.3' or pub.get('passed') is not True or pub.get('article_digest')!=article_digest or pub.get('source_substance_required') is not needs or meta.get('source_substance_required') is not needs:
+    if pub.get('policy')!='reader-artifacts-3.3.4' or pub.get('passed') is not True or pub.get('article_digest')!=article_digest or pub.get('source_substance_required') is not needs or meta.get('source_substance_required') is not needs:
         errors.append('Publication artifact validation not established')
     if needs:
         plan=EditorialPlan.model_validate(research['editorial_plan'])

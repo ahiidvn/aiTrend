@@ -129,7 +129,8 @@ from test_provider_continuation_v332 import virtual, LITE, Fake, ApiFailure, Gem
 from types import SimpleNamespace
 import json
 
-def test_long_source_pipeline_and_artifact_tamper(root,production,config,deep_article,brief,evidence,second_evidence,review,monkeypatch):
+@pytest.mark.parametrize("incident_repair",[False,True])
+def test_long_source_pipeline_and_artifact_tamper(root,production,config,deep_article,brief,evidence,second_evidence,review,monkeypatch,incident_repair):
     """Run real bounded production pipeline through strict QA and export.
 
     Synthetic article/evidence/judgments, scripted failures at the first
@@ -164,17 +165,22 @@ def test_long_source_pipeline_and_artifact_tamper(root,production,config,deep_ar
         def __init__(self):super().__init__([],integrity_reply=audit_reply);self.failed=set();self.successes={};self.attempts=[];self.kids=[]
         def generate_content(self,**kw):
             props=kw['config'].get('response_json_schema',{}).get('properties',{});data=json.loads(kw['contents'].rsplit('\nDATA_JSON:\n',1)[1]);item=None;stage=None
-            if set(props)=={'chunks'}:
+            if set(props)=={'core_chunks','context_chunks'}:
                 stage='knowledge_map';rows=[]
                 for c in data['source_chunks']:
-                    excerpt=' '.join(c['text'].split()[:15]);rid=c['chunk_id']+':1';self.kids.append(rid)
-                    rows.append(dict(chunk_id=c['chunk_id'],disposition='core',rationale='Synthetic source scope for this integration test.',requirements=[dict(explanation='Explain the synthetic note review mechanism for chunk '+c['chunk_id'],source_id=c['source_id'],excerpt=excerpt,terms=[])]))
-                item=KnowledgeMap(chunks=rows).model_dump_json()
+                    anchor=next(x for x in data['evidence_registry'] if x['chunk_id']==c['chunk_id']);rid=c['chunk_id']+':1'
+                    if rid not in self.kids:self.kids.append(rid)
+                    rows.append(dict(chunk_id=c['chunk_id'],rationale='Synthetic source scope for this integration test.',requirements=[dict(explanation='Explain the synthetic note review mechanism for chunk '+c['chunk_id'],evidence_id=anchor['evidence_id'],terms=[])]))
+                if incident_repair and 'record_defects' not in data and not getattr(self,'map_corrupted',False):
+                    rows[0]['requirements'][0]['evidence_id']='KE_FOREIGN';self.map_corrupted=True
+                item=json.dumps({'core_chunks':rows,'context_chunks':[]})
             elif set(props)=={'knowledge_checks','scope_checks','section_checks'}:
                 stage='substance_review';blocks=data['article_blocks'];anchor=lambda bid:' '.join(blocks[bid].split()[:12])
                 item=SubstanceResponse(knowledge_checks=[dict(requirement_id=x['requirement_id'],verdict='covered',block_id='section_1',excerpt=anchor('section_1'),rationale='Synthetic reviewer confirms the example note review mechanism.',correction='') for x in data['requirements']],scope_checks=[dict(chunk_id=x['chunk_id'],verdict='appropriate',block_id='section_1',rationale='Synthetic reviewer confirms source scope for this chunk.',correction='') for x in data['source_chunks']],section_checks=[dict(block_id=bid,verdict='pass',excerpt=anchor(bid),rationale='Synthetic reviewer confirms distinct contribution of this section.',correction='') for bid in data['section_ids']]).model_dump_json()
             elif 'section_plans' in props:
-                stage='blueprint';b.section_plans[0].knowledge_ids=list(self.kids);item=b.model_dump_json()
+                stage='blueprint';b.section_plans[0].knowledge_ids=list(self.kids[:-1] if incident_repair else self.kids);item=b.model_dump_json()
+            elif set(props)=={'replacements','additions','assignments'}:
+                stage='blueprint_targeted';item=json.dumps({'replacements':[],'additions':[],'assignments':[{'requirement_id':x['requirement_id'],'section_index':1} for x in data['unassigned_requirements']]})
             elif set(props)=={'sections'} and 'targets' in data:
                 ids=[x['index'] for x in data['targets']];stage='sections_'+str(ids)
                 item=DraftBatch(sections=[DraftSection(index=i,markdown=a.sections[i-1].markdown,claims=a.sections[i-1].claims) for i in ids]).model_dump_json()
@@ -202,6 +208,10 @@ def test_long_source_pipeline_and_artifact_tamper(root,production,config,deep_ar
     assert r['generation_metrics']['strict_audits_passed']>=1 and not r['resumed_checkpoints']
     out=root/r['ready_output_paths'][0];assert (out/'article.md').is_file() and (out/'article.html').is_file()
     assert r['source_substance_audits'][-1]['passed'] and r['knowledge_maps'][-1]['requirement_count']>=3
+    if incident_repair:
+        assert r['knowledge_record_repairs'][0]['accepted_ids'] and r['knowledge_record_repairs'][0]['locked_ids']
+        assert r['blueprint_repairs'][-1]['after_errors']==[] and provider.successes['blueprint_targeted']==1
+        assert not r.get('drafting_fallbacks')
     assert assess(r,root)['machine_output_acceptance'],assess(r,root)
     html=out/'article.html';html.write_text(html.read_text()+'\n<p>Unapproved edit</p>')
     assert not assess(r,root)['machine_output_acceptance']

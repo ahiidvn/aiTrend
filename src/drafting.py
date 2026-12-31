@@ -74,6 +74,67 @@ def blueprint_errors(blueprint, contract, knowledge_ids=()):
     return errors
 
 
+class PlanReplacement(Strict):
+    index: int
+    plan: SectionPlan
+
+class KnowledgeAssignment(Strict):
+    requirement_id: str
+    section_index: int
+
+class BlueprintRepair(Strict):
+    replacements: list[PlanReplacement]
+    additions: list[SectionPlan]
+    assignments: list[KnowledgeAssignment]
+
+
+def repair_blueprint(root,s,t,ev,ai,blueprint,contract,knowledge,prompt,bounded_data,checkpoint):
+    expected={x['requirement_id'] for x in knowledge}
+    current=blueprint.model_copy(deep=True)
+    # Unknown IDs cannot be evidence. A duplicate assignment is ambiguous;
+    # remove it from all slots and ask the model to assign it once, not guess.
+    for wave in (1,2):
+        seen=Counter(x for row in current.section_plans for x in row.knowledge_ids)
+        for row in current.section_plans:
+            row.knowledge_ids=[x for x in row.knowledge_ids if x in expected and seen[x]==1]
+        assigned={x for row in current.section_plans for x in row.knowledge_ids}
+        missing=expected-assigned
+        plans=current.section_plans; invalid=[]; keys=[set(),set(),set()]
+        for i,row in enumerate(plans,1):
+            vals=[' '.join(x.casefold().split()) for x in (row.heading,row.reader_question,row.contribution)]
+            if any(not v or v in k for v,k in zip(vals,keys)) or len(row.heading)>160 or '\n' in row.heading:invalid.append(i)
+            for v,k in zip(vals,keys):k.add(v)
+        if len(plans)>contract.get('maximum_sections',contract['minimum_sections']+2):
+            return current,blueprint_errors(current,contract,expected)
+        # Only invalid slots may be replaced. Their requirements are still
+        # locked to the same slot unless the model explicitly assigns a gap.
+        add=max(0,contract['minimum_sections']-len(plans))
+        errors=blueprint_errors(current,contract,expected)
+        if not errors:return current,[]
+        ai.stage=f'draft_blueprint_targeted_{wave}'
+        p=prompt(root,'blueprint_repair')
+        data={'topic':t.model_dump(),'section_plans':[{'index':i,**x.model_dump()} for i,x in enumerate(plans,1)],'replace_indices':invalid,'required_additions':add,'unassigned_requirements':[x for x in knowledge if x['requirement_id'] in missing],'errors':errors}
+        patch=ai.ask(p,bounded_data(ev,data,p,s,BlueprintRepair),BlueprintRepair,max_output=min(4000,s.max_output_tokens))
+        proposed=current.model_copy(deep=True);counts=Counter(x.index for x in patch.replacements)
+        for row in patch.replacements:
+            if row.index in invalid and counts[row.index]==1:
+                old=proposed.section_plans[row.index-1]
+                proposed.section_plans[row.index-1]=row.plan.model_copy(update={'knowledge_ids':list(old.knowledge_ids)})
+        if len(patch.additions)==add:
+            proposed.section_plans.extend(x.model_copy(update={'knowledge_ids':[]}) for x in patch.additions)
+        counts=Counter(x.requirement_id for x in patch.assignments)
+        for row in patch.assignments:
+            if row.requirement_id in missing and counts[row.requirement_id]==1 and 1<=row.section_index<=len(proposed.section_plans):
+                proposed.section_plans[row.section_index-1].knowledge_ids.append(row.requirement_id)
+        remaining=blueprint_errors(proposed,contract,expected)
+        checkpoint(root,ai.run_id,t,ev,ai.stage,{'patch':patch.model_dump(),'blueprint':proposed.model_dump()},ai.report,remaining)
+        ai.report.setdefault('blueprint_repairs',[]).append({'topic_id':topic_key(t),'wave':wave,'before_errors':errors,'after_errors':remaining,'missing_requirements':sorted(missing),'additions_required':add})
+        if proposed==current:break
+        current=proposed
+        if not remaining:return current,[]
+    return current,blueprint_errors(current,contract,expected)
+
+
 def section_rank(section, contract, target):
     m=section_metrics(section.markdown,contract)
     # Prefer a genuinely developed section before length alone.
@@ -90,28 +151,29 @@ def draft_article(root,s,t,ev,brief,plan,ai,prompt,bounded_data,checkpoint):
     payload={'published_related':research_related(t,ev,getattr(ai,'published_posts',[])),'topic':t.model_dump(),'research_brief':brief.model_dump(),'editorial_plan':plan.model_dump(),
              'writing_contract':writing_contract(None,t,s),'blueprint_contract':{'minimum_sections':contract['minimum_sections'],'maximum_sections':contract.get('maximum_sections',contract['minimum_sections']+2),'target_sections':contract.get('preferred_sections',contract['minimum_sections'])},'source_policy':source_policy(t,ev,s),
              'website':s.target_website,'language':s.language}
-    def fallback():
-        # A malformed outline should not eliminate an otherwise viable topic.
-        p=prompt(root,'article_writer'); ai.stage='draft'
-        return ai.ask(p,bounded_data(ev,payload,p,s,Article),Article)
     from .substance import requirements
     knowledge=requirements(plan.knowledge_map) if plan and plan.knowledge_map else []
     if knowledge: payload['knowledge_requirements']=knowledge
-    p=prompt(root,'draft_blueprint'); blueprint=None; issues=[]
+    p=prompt(root,'draft_blueprint'); blueprint=None; issues=[]; response=None
+    ai.stage='draft_blueprint'
+    # Retry only if no structured blueprint was obtained. Once obtained,
+    # preserve the metadata, workflow and valid section jobs.
     for attempt in (1,2):
-        ai.stage='draft_blueprint' if attempt==1 else 'draft_blueprint_retry'
         try:
-            response=ai.ask(p,bounded_data(ev,{**payload,'validation_errors':issues,'attempt':attempt,**({'previous_blueprint':response.model_dump()} if attempt==2 and 'response' in locals() else {})},p,s,Blueprint),Blueprint,max_output=6000)
+            response=ai.ask(p,bounded_data(ev,{**payload,'validation_errors':issues,'attempt':attempt},p,s,Blueprint),Blueprint,max_output=6000)
         except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,InvalidRequest,CandidateBudget): raise
         except AIError:
-            issues=['Blueprint response could not be obtained']; continue
+            issues=['Blueprint response could not be obtained'];continue
+        break
+    if response is not None:
         issues=blueprint_errors(response,contract,[x['requirement_id'] for x in knowledge])
         checkpoint(root,ai.run_id,t,ev,ai.stage,response,ai.report,issues)
-        if not issues:
-            blueprint=response; break
+        if issues:
+            response,issues=repair_blueprint(root,s,t,ev,ai,response,contract,knowledge,prompt,bounded_data,checkpoint)
+        if not issues:blueprint=response
     if blueprint is None:
-        ai.report.setdefault('drafting_fallbacks',[]).append({'topic_id':topic_key(t),'reason':issues,'expected_sections':contract['minimum_sections'],'actual_sections':len(response.section_plans) if 'response' in locals() else None})
-        return fallback()
+        ai.report.setdefault('drafting_failures',[]).append({'topic_id':topic_key(t),'reason':issues,'disposition':'no_valid_blueprint','monolithic_fallback':False})
+        raise AIError('Editorial contract: no valid section blueprint after focused repair')
     article=blueprint.shell(); article.category=t.category
     section_plans=blueprint.section_plans; count=len(section_plans)
     intro_end=sum(len(words(x)) for text in (article.introduction,article.conclusion) for x in paragraphs(text))
@@ -124,10 +186,15 @@ def draft_article(root,s,t,ev,brief,plan,ai,prompt,bounded_data,checkpoint):
     def snapshot():
         b=article.model_copy(deep=True); b.sections=[accepted[i] for i in sorted(accepted)]
         return normalize_article(b,ev,canonicalize=False)[0]
+    from .substance import has_term
+    def absent(i,section):
+        return {(r['requirement_id'],term) for r in knowledge if r['requirement_id'] in section_plans[i-1].knowledge_ids for term in r['terms'] if not has_term(' '.join(paragraphs(section.markdown)),term)}
+    def rank(i,section):
+        return (-len(absent(i,section)),*section_rank(section,contract,target))
     def complete(i):
         if i not in accepted: return False
         m=section_metrics(accepted[i].markdown,contract)
-        return m['developed'] and m['words']>=minimum
+        return m['developed'] and m['words']>=minimum and not absent(i,accepted[i])
     compact_only=False
     def request(ids,attempt,compact=False):
         nonlocal compact_only
@@ -190,15 +257,15 @@ def draft_article(root,s,t,ev,brief,plan,ai,prompt,bounded_data,checkpoint):
             if invalid_claims:
                 # Retain promising prose separately; never publish or count it
                 # until all claim locations have been re-grounded by a reviewer.
-                if i not in accepted or section_rank(section,contract,target)>section_rank(accepted[i],contract,target):
-                    if i not in provisional or section_rank(section,contract,target)>=section_rank(provisional[i],contract,target):
+                if i not in accepted or rank(i,section)>rank(i,accepted[i]):
+                    if i not in provisional or rank(i,section)>=rank(i,provisional[i]):
                         provisional[i]=section
                 notes[i]=['Claim mapping must use exact source ID and 12 characters / at most 20 space-delimited words; select a real supporting passage',*[f'{c.source_id}: {c.excerpt[:160]}' for c in invalid_claims[:3]]]
                 continue
-            if i in accepted and section_rank(section,contract,target)<=section_rank(accepted[i],contract,target):
+            if i in accepted and rank(i,section)<=rank(i,accepted[i]):
                 notes[i]=['No improvement to the existing section']; continue
             accepted[i]=section; provisional.pop(i,None); kept.append(i)
-            notes[i]=[] if complete(i) else [f"Actual prose {m['words']}, target minimum {minimum}; developed paragraphs {m['developed_paragraphs']}"]
+            notes[i]=[] if complete(i) else [f"Actual prose {m['words']}, target minimum {minimum}; developed paragraphs {m['developed_paragraphs']}",*['Missing required concept: '+term for _,term in sorted(absent(i,section))]]
             checkpoint(root,ai.run_id,t,ev,'draft_sections_current',snapshot(),ai.report)
         for i in ids:
             if seen[i]!=1: notes[i]=['Missing or duplicated requested section ID']
@@ -227,7 +294,7 @@ def draft_article(root,s,t,ev,brief,plan,ai,prompt,bounded_data,checkpoint):
         for i,sec in zip(ids,shell.sections):
             if any(not c.claim.strip() or c.source_id not in index or not grounded(c.excerpt,index[c.source_id]) for c in sec.claims): continue
             if any(similarity(sec.markdown,x.markdown)>.94 for j,x in accepted.items() if j!=i): continue
-            if i in accepted and section_rank(sec,contract,target)<=section_rank(accepted[i],contract,target): continue
+            if i in accepted and rank(i,sec)<=rank(i,accepted[i]): continue
             accepted[i]=sec; kept.append(i); provisional.pop(i,None)
             m=section_metrics(sec.markdown,contract)
             notes[i]=[] if complete(i) else [f'Actual prose {m["words"]}; developed paragraphs {m["developed_paragraphs"]}']
@@ -240,7 +307,7 @@ def draft_article(root,s,t,ev,brief,plan,ai,prompt,bounded_data,checkpoint):
     # Missing slots first. Once the whole manuscript has met mandatory depth,
     # an optional per-slot target is not a reason to regenerate valid prose.
     for i in sorted(range(1,count+1),key=lambda i:(i in accepted,i)):
-        if i not in accepted or (not complete(i) and measure(snapshot(),t,s)['errors']): request([i],2)
+        if i not in accepted or (not complete(i) and (measure(snapshot(),t,s)['errors'] or absent(i,accepted[i]))): request([i],2)
     repair_provisional(2)
     # A last, focused missing-slot attempt uses the actual failed claim feedback.
     # Do not replace an accepted block merely to match an arbitrary length.
@@ -253,8 +320,9 @@ def draft_article(root,s,t,ev,brief,plan,ai,prompt,bounded_data,checkpoint):
     ai.report.setdefault('section_plans',{})[topic_key(t)]=plans
     ai.report.setdefault('drafting_contracts',[]).append({'topic_id':topic_key(t),'strategy':'section_first','planned_sections':count,'written_sections':len(final.sections),'written_slot_ids':sorted(accepted),'missing_slot_ids':[i for i in range(1,count+1) if i not in accepted],'complete_sections':sum(complete(i) for i in accepted),'developed_sections':sum(section_metrics(sec.markdown,contract)['developed'] for sec in accepted.values()),'slot_target_is_advisory_after_global_depth':True,'global_depth_deficit':measure(final,t,s)['deficit'],'global_depth_errors':measure(final,t,s)['errors'],'minimum_words_per_slot':minimum,'target_words_per_slot':target})
     if not accepted:
-        ai.report.setdefault('drafting_fallbacks',[]).append({'topic_id':topic_key(t),'reason':['No usable section batch after targeted claim/slot repair']})
-        return fallback()
+        ai.report.setdefault('drafting_failures',[]).append({'topic_id':topic_key(t),'reason':['No usable section batch after targeted claim/slot repair'],'monolithic_fallback':False})
+        # Keep the current-run shell and planned slots for the same completion engine.
+        # The empty shell cannot pass the local or final gate.
     ai.stage='draft_assembled'
     return final
 
@@ -272,16 +340,14 @@ def restore_missing_slots(root,s,t,a,ev,brief,plan,ai,history,bounded_data,check
     key=topic_key(t); slots=ai.report.get('drafting_slots',{}).get(key)
     plans=ai.report.get('section_plans',{}).get(key,[])
     if not slots or not slots.get('missing') or not plans or not s.max_repairs: return a
-    if len(a.sections)>=measure(a,t,s)['contract']['minimum_sections']: return a
     planned={x['heading']:x['index'] for x in plans}
     if len(planned)!=len(plans) or any(x.heading not in planned for x in a.sections): return a
     current=[planned[x.heading] for x in a.sections]
     if sorted(set(current))!=current: return a
     p=(root/'prompts'/'missing_section_slot.md').read_text(encoding='utf-8')
     for target in [i for i in slots['missing'] if i not in current][:2]:
-        if len(a.sections)>=measure(a,t,s)['contract']['minimum_sections']: break
         slot=next((x for x in plans if x['index']==target),None)
-        if not slot: continue
+        if not slot or (len(a.sections)>=measure(a,t,s)['contract']['minimum_sections'] and not slot.get('knowledge_ids')):continue
         before=diagnostics(a,t,ev,history,s,brief)
         previous=next((x['remaining'].get(str(target),[]) for x in reversed(ai.report.get('draft_section_attempts',[])) if x.get('topic_id')==key and str(target) in x.get('remaining',{})),[])
         ai.stage=f'restore_missing_slot_{target}'
@@ -294,7 +360,10 @@ def restore_missing_slots(root,s,t,a,ev,brief,plan,ai,history,bounded_data,check
         candidate.sections.insert(position,section);candidate=normalize_article(candidate,ev,canonicalize=False)[0]
         after=diagnostics(candidate,t,ev,history,s,brief)
         developed=section_metrics(section.markdown,before['depth']['contract'])['developed']
-        valid=developed and not validate_claims(candidate,ev) and improves(before,after)
+        from .editorial_convergence import preserves_knowledge
+        knowledge_slot=bool(slot.get('knowledge_ids'))
+        safe_extra=knowledge_slot and not before['errors'] and not after['errors'] and after['depth']['deficit']==0
+        valid=developed and not validate_claims(candidate,ev) and preserves_knowledge(a,candidate,plan) and (improves(before,after) or safe_extra)
         row={'topic_id':key,'slot_id':target,'insert_position':position+1,'accepted':bool(valid),'before_digest':digest(a.model_dump()),'before_deficit':before['depth']['deficit'],'after_deficit':after['depth']['deficit'],'remaining_errors':after['errors']}
         checkpoint(root,ai.run_id,t,ev,ai.stage,{'response':response.model_dump(),**row},ai.report,after['errors'])
         ai.report.setdefault('missing_slot_recovery',[]).append(row)

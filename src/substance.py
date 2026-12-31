@@ -6,7 +6,9 @@ IDs, source excerpts, coverage, visible anchors and digests are deterministic;
 semantic decisions remain fallible model judgments. No historical work reused.
 """
 from collections import Counter
-from .schemas import KnowledgeMap, SubstanceResponse
+from .schemas import KnowledgeMap, SubstanceResponse, Strict, KnowledgeChunk
+from typing import Literal
+from pydantic import Field
 from .evidence_ids import normalized, grounded
 from .intelligence import words, topic_key
 from .storage import digest, stamp
@@ -16,7 +18,7 @@ from .publication import fold
 from .payload import request_size
 from .ai import PayloadTooLarge, AIError, QuotaExhausted, RateLimited, RequestBudget, ProviderUnavailable, InvalidRequest, CandidateBudget
 
-POLICY='source-substance-3.3.3'
+POLICY='source-substance-3.3.4'
 # A compact primary text is already visible to the ordinary research/quality
 # prompts. A long document needs an explicit reverse-coverage sweep. Threshold
 # refers to collected content, not a publisher, topic ID or particular fixture.
@@ -103,28 +105,100 @@ def _groups(rows,prompt,base,s,schema,project):
     if group: yield group
 
 
+class EvidenceSelection(Strict):
+    explanation: str
+    evidence_id: str
+    terms: list[str]
+
+
+class CoreChunk(Strict):
+    chunk_id: str
+    rationale: str
+    requirements: list[EvidenceSelection] = Field(min_length=1, max_length=6)
+
+
+class ContextChunk(Strict):
+    chunk_id: str
+    disposition: Literal['context','out_of_scope']
+    rationale: str
+
+
+class KnowledgeSelection(Strict):
+    core_chunks: list[CoreChunk]
+    context_chunks: list[ContextChunk]
+
+
+def evidence_registry(rows):
+    """Request-scoped, exact contiguous passages; no fuzzy/automatic substitution."""
+    registry={}
+    for row in rows:
+        tokens=row['text'].split()
+        for size,stride in ((20,10),(12,8)):
+            for start in range(0,len(tokens),stride):
+                excerpt=' '.join(tokens[start:start+size])
+                if len(excerpt)<12: continue
+                key='KE'+digest([row['chunk_id'],row['source_id'],start,excerpt])[:20]
+                registry[key]={'evidence_id':key,'chunk_id':row['chunk_id'],'source_id':row['source_id'],'word_offset':start,'excerpt':excerpt}
+    return registry
+
+
+def resolve_selection(response,t,ev,rows):
+    registry=evidence_registry(rows); expected={x['chunk_id'] for x in rows}
+    all_rows=[*response.core_chunks,*response.context_chunks]; counts=Counter(x.chunk_id for x in all_rows)
+    accepted={}; defects={}
+    for cid in sorted(expected):
+        if counts[cid]!=1:
+            defects[cid]=['Missing or duplicate chunk identity'];continue
+        item=next(x for x in all_rows if x.chunk_id==cid)
+        req=[]; errors=[]
+        if isinstance(item,CoreChunk):
+            for r in item.requirements:
+                anchor=registry.get(r.evidence_id)
+                if not anchor or anchor['chunk_id']!=cid:
+                    errors.append('Unknown or foreign evidence ID: '+r.evidence_id);continue
+                req.append({'explanation':r.explanation,'source_id':anchor['source_id'],'excerpt':anchor['excerpt'],'terms':r.terms})
+        row=KnowledgeChunk(chunk_id=cid,disposition='core' if isinstance(item,CoreChunk) else item.disposition,rationale=item.rationale,requirements=req)
+        errors+=map_errors(KnowledgeMap(chunks=[row]),t,ev,{cid})
+        if errors: defects[cid]=errors
+        else: accepted[cid]=row
+    foreign=sorted(set(counts)-expected)
+    return accepted,defects,foreign
+
+
 def build_map(root,s,t,ev,brief,plan,ai,checkpoint):
-    if not required(s,t,ev): return None,[]
+    rows=chunks(t,ev)
+    needed=required(s,t,ev)
+    ai.report.setdefault('knowledge_scope',[]).append({'topic_id':topic_key(t),'required':needed,'policy':POLICY,'chunk_count':len(rows),'source_digest':digest(rows),'reason':'reverse_primary_coverage' if needed else 'compact_primary_existing_research_and_final_review' if rows and len(normalized(primary(t,ev).text))<SWEEP_CHARS else 'profile_not_applicable'})
+    if not needed: return None,[]
     p=(root/'prompts'/'knowledge_map.md').read_text(encoding='utf-8')
-    rows=chunks(t,ev); base={'topic':t.model_dump(),'reader_scope':{'outcome':brief.reader_outcome,'questions':brief.must_answer,'angle':brief.distinct_angle,'thesis':plan.thesis},'source_chunk_count':len(rows)}
-    project=lambda b,g:{**b,'source_chunks':g}
-    merged=[]; errs=[]
-    for n,group in enumerate(_groups(rows,p,base,s,KnowledgeMap,project),1):
-        ids={x['chunk_id'] for x in group}; data=project(base,group)
-        ai.stage=f'knowledge_map_{n}'
-        response=ai.ask(p,data,KnowledgeMap,max_output=min(6000,s.max_output_tokens))
-        problems=map_errors(response,t,ev,ids)
-        checkpoint(root,ai.run_id,t,ev,ai.stage,response,ai.report,problems)
-        if problems:
-            _invalid_contract(ai)
-            # Repair the exact invalid group once, not the research or draft.
-            feedback={**data,'validation_errors':problems}
-            if request_size(p,feedback,KnowledgeMap)+128<=s.max_input_tokens:
-                ai.stage+= '_repair'; response=ai.ask(p,feedback,KnowledgeMap,max_output=min(6000,s.max_output_tokens)); problems=map_errors(response,t,ev,ids)
-                checkpoint(root,ai.run_id,t,ev,ai.stage,response,ai.report,problems)
-                if problems:_invalid_contract(ai)
-        errs.extend(problems); merged.extend(response.chunks)
-    result=KnowledgeMap(chunks=merged); errs.extend(map_errors(result,t,ev))
+    base={'topic':t.model_dump(),'reader_scope':{'outcome':brief.reader_outcome,'questions':brief.must_answer,'angle':brief.distinct_angle,'thesis':plan.thesis},'source_chunk_count':len(rows)}
+    def project(b,g):return {**b,'source_chunks':g,'evidence_registry':list(evidence_registry(g).values())}
+    merged={}; errs=[]
+    for n,group in enumerate(_groups(rows,p,base,s,KnowledgeSelection,project),1):
+        data=project(base,group); ai.stage=f'knowledge_map_{n}'
+        response=ai.ask(p,data,KnowledgeSelection,max_output=min(6000,s.max_output_tokens))
+        valid,problems,foreign=resolve_selection(response,t,ev,group)
+        checkpoint(root,ai.run_id,t,ev,ai.stage,{'selection':response.model_dump(),'registry':data['evidence_registry']},ai.report,[e for v in problems.values() for e in v]+['Foreign chunk ID: '+x for x in foreign])
+        if problems or foreign:_invalid_contract(ai)
+        # Keep independent valid records immutable. Unknown foreign rows never
+        # enter the merged map; repair only missing/invalid expected identities.
+        for wave in (1,2):
+            if not problems:break
+            targets=[x for x in group if x['chunk_id'] in problems]
+            feedback=project({**base,'record_defects':problems,'locked_chunk_ids':sorted(valid)},targets)
+            if request_size(p,feedback,KnowledgeSelection)+128>s.max_input_tokens:break
+            ai.stage=f'knowledge_map_{n}_repair_{wave}'
+            fixed=ai.ask(p,feedback,KnowledgeSelection,max_output=min(6000,s.max_output_tokens))
+            new,remaining,extra=resolve_selection(fixed,t,ev,targets)
+            checkpoint(root,ai.run_id,t,ev,ai.stage,{'selection':fixed.model_dump(),'registry':feedback['evidence_registry']},ai.report,[e for v in remaining.values() for e in v])
+            ai.report.setdefault('knowledge_record_repairs',[]).append({'topic_id':topic_key(t),'requested_ids':sorted(problems),'accepted_ids':sorted(new),'locked_ids':sorted(valid),'remaining_ids':sorted(remaining),'foreign_ids':extra})
+            if remaining or extra:_invalid_contract(ai)
+            valid.update(new)
+            if not new and remaining==problems:problems=remaining;break
+            problems=remaining
+        merged.update(valid)
+        errs.extend(e for v in problems.values() for e in v)
+    result=KnowledgeMap(chunks=[merged[x['chunk_id']] for x in rows if x['chunk_id'] in merged]);errs.extend(map_errors(result,t,ev))
     ai.report.setdefault('knowledge_maps',[]).append({'topic_id':topic_key(t),'policy':POLICY,'source_digest':digest(rows),'chunk_count':len(rows),'requirement_count':len(requirements(result)),'errors':list(dict.fromkeys(errs)),'map':result.model_dump()})
     return result,list(dict.fromkeys(errs))
 

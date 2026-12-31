@@ -147,8 +147,26 @@ def _apply(a,ops,ev):
 
 def apply_patch(a,patch,t,ev,history,s,brief):
     before=diagnostics(a,t,ev,history,s,brief)
-    try: ops=_edits(a,patch,before,ev,t.product)
-    except ValueError as exc: return a,[],str(exc)
+    try: ops=_edits(a,patch,before,ev,t.product); invalid=[]
+    except ValueError as original:
+        # An explicit safety-bypass attempt is not a normal malformed slot.
+        if 'relabelled' in str(original):return a,[],str(original)
+        # Isolate malformed operations without accepting any out-of-scope
+        # target. Duplicate targets are ambiguous and all copies are excluded.
+        ops=[];invalid=[]
+        for field in type(patch).model_fields:
+            for value in getattr(patch,field):
+                single=LocalPatch(**{k:[value] if k==field else [] for k in type(patch).model_fields})
+                try: ops.extend(_edits(a,single,before,ev,t.product))
+                except ValueError as exc:
+                    if 'relabelled' in str(exc):return a,[],str(exc)
+                    invalid.append(str(exc))
+        counts=Counter(x[0] for x in ops)
+        ops=[x for x in ops if counts[x[0]]==1]
+        # Addition batches are coupled; never bypass the original cap.
+        if len(patch.additional_sections)>2:ops=[x for x in ops if x[1]!='add_section']
+        if len(patch.additional_steps)>2:ops=[x for x in ops if x[1]!='add_step']
+        if not ops:return a,[], '; '.join(dict.fromkeys(invalid)) or 'Duplicate repair target'
     # Complementary edits can resolve a blocker only when applied together.
     # Also consider each edit independently, so a poor sibling does not undo
     # an otherwise successful correction. Every combination is revalidated.
@@ -172,7 +190,7 @@ def apply_patch(a,patch,t,ev,history,s,brief):
         b=_apply(a,shorter,ev); d=diagnostics(b,t,ev,history,s,brief)
         if improves(before,d) and (improves(current,d) or (d['counts']==current['counts'] and d['depth']['deficit']==current['depth']['deficit'])):
             kept=shorter; candidate,current=b,d
-    return candidate,[x[0] for x in kept],''
+    return candidate,[x[0] for x in kept],'; '.join(dict.fromkeys(invalid))
 
 
 def complete_local(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint,plan=None):
@@ -229,15 +247,16 @@ def complete_local(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint
         if attempt>max_local and not previous_improved: break
         before=diagnostics(a,t,ev,history,s,brief)
         if not before['errors']: break
-        if attempt>max_local and before['depth']['errors']==['Deep editorial prose insufficient']:
-            from .precision_repair import append_prose
+        depth_errors=set(before['depth']['errors'])
+        narrative_errors={'Deep editorial prose insufficient','Too many underdeveloped sections','Too few distinct editorial sections','Section reduced to a summary or outline'}
+        if depth_errors and set(before['errors'])<=narrative_errors:
+            from .completion import deepen_if_needed
             old=a
-            appended=append_prose(root,s,t,a,ev,brief,ai,history,'local',prompt,bounded_data,checkpoint,plan,attempt)
-            if appended is not None: a=appended[0]
+            a,used=deepen_if_needed(root,s,t,a,ev,brief,ai,history,'local',prompt,bounded_data,checkpoint,plan,focus=stalled>0,attempt=attempt)
             previous_improved=a!=old
-            if previous_improved: continue
-            # A failed append is followed by one focused replacement, not a
-            # return to another whole-article append of identical material.
+            stalled=0 if previous_improved else stalled+1
+            if not used or stalled>=2:break
+            continue
         ai.stage=f'local_blocker_patch_{attempt}'
         p=prompt(root,'local_completion')
         m=before['depth']
@@ -255,6 +274,8 @@ def complete_local(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint
             if stalled>=2: break
             continue
         candidate,accepted,reason=apply_patch(a,patch,t,ev,history,s,brief)
+        from .editorial_convergence import preserves_knowledge
+        if not preserves_knowledge(a,candidate,plan):candidate,accepted,reason=a,[],'Would remove previously covered knowledge'
         after=diagnostics(candidate,t,ev,history,s,brief)
         ai.report.setdefault('local_completion_attempts',[]).append({'topic_id':topic_key(t),'stage':ai.stage,'accepted':bool(accepted),'accepted_targets':accepted,'before_errors':before['errors'],'after_errors':after['errors'],'reason':reason or ('No measurable local improvement' if not accepted else ''),'before_deficit':m['deficit'],'after_deficit':after['depth']['deficit'],'before_overlap_tokens':before['source_overlap_locations']['matched_token_count'],'after_overlap_tokens':after['source_overlap_locations']['matched_token_count']})
         checkpoint(root,ai.run_id,t,ev,ai.stage,patch,ai.report,after['errors'])

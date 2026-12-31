@@ -1,8 +1,8 @@
-# AI Trend & Blog Intelligence v3.3.3 — Editorial Substance & Publication Quality
+# AI Trend & Blog Intelligence v3.3.4 — Convergent Editorial Completion
 
 Nghiên cứu công nghệ AI và biên tập bài tiếng Việt cho **ahi.id.vn** bằng Gemini Developer API Free Tier trên GitHub Actions. Không cần server, giao diện hay cài đặt local; không tự động đăng Blogger. Bài `ready` vẫn cần aHí kiểm tra trước khi đăng.
 
-## Nâng cấp mã nguồn đầy đủ từ v3.3.2
+## Nâng cấp mã nguồn đầy đủ từ v3.3.3
 
 Giải nén ZIP vào thư mục gốc repository hiện tại, ghi đè các file được cung cấp. Gói không chứa cấu hình sản xuất, state, output, rejected hoặc báo cáo cũ. Không xóa dữ liệu quota hay lịch sử bài đã tạo.
 
@@ -32,6 +32,15 @@ completion_fallback_candidates: 3
 `legacy_resume` chỉ còn là chế độ tương thích có chủ đích với các kiểm thử lịch sử; không bật cho yêu cầu fresh-only. Chính sách này khác việc khôi phục lỗi kỹ thuật trong một lần chạy.
 
 Giữ `GEMINI_API_KEY` trong Actions Secrets; xác minh project không billing và model/rate profile theo AI Studio trước khi đặt `FREE_TIER_CONFIRMED=true`. Không fallback trả phí. Lịch chạy hiện tại và cấu hình model/quota không đổi. Chế độ `validate`, `preflight`, `dry-run`, `smoke-test` vẫn hoạt động như trước; chúng không phải lượt phát hiện chủ đề.
+
+## v3.3.4: hoàn thiện liên thông, kiểm duyệt độc lập
+
+- Knowledge Map chọn ID bằng chứng trong registry của request; phân loại core/context tách biệt; sửa từng record lỗi, giữ record đúng. Kiểm tra độ bao phủ nguồn dài và audit ngữ nghĩa độc lập vẫn bắt buộc.
+- Blueprint thiếu section hoặc knowledge assignment được sửa đúng mục. Không còn fallback từ Blueprint lỗi sang một request viết toàn bài trong profile section-first. Không có Blueprint hợp lệ thì ghi lỗi contract và chuyển ứng viên theo chính sách hiện có.
+- Lập kế hoạch thiếu hụt tổng narrative trên nhiều section, bổ sung đoạn mới hoặc sửa đúng phần thiếu, bảo toàn kiến thức đã có; chống lặp yêu cầu tương đương trên cùng digest trong run. Đủ số từ không đồng nghĩa với đạt chất lượng.
+- Ưu tiên phục hồi ứng viên có tiến triển và đủ runway; nghiên cứu thêm theo ngân sách nếu vẫn còn slot manuscript. Chọn model theo khả năng quan sát, chi phí và cooldown; không thay đổi hạn mức Free Tier hay bỏ qua Retry-After.
+- Sửa giới hạn truy cập theo block. Có thao tác human review tường minh bằng digest, không tự thay đổi verdict hoặc publish. Xem `docs/CONVERGENT-EDITORIAL-v3.3.4.md` và `docs/QA-v3.3.4.md`.
+- Không thay đổi các mức sàn điểm, độ sâu, citation, kiểm tra prompt, Strict Release, Integrity, chống trùng hoặc các điều kiện xuất artifact. Không đọc checkpoint/bản nháp từ run khác. Kiểm thử offline không thay thế nghiệm thu production.
 
 ## v3.3.3: kiểm tra độ đầy đủ kiến thức và artifact
 

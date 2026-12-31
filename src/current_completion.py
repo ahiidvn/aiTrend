@@ -56,12 +56,15 @@ def recovery_rank(review,errors,deficit,minimum_score=90):
     visible and never use this rank as approval. Avoid retrying duplicate,
     rendering, fabricated-experience or fundamentally low-quality manuscripts.
     """
-    if not errors or not isinstance(deficit,int) or deficit>180: return None
+    if not errors or not isinstance(deficit,int): return None
     if any(error_kind(e) in (ErrorKind.PUBLISHED_DUPLICATE,ErrorKind.RENDER_FAILURE,ErrorKind.FABRICATED_EXPERIENCE,ErrorKind.SCORE_FLOOR) for e in errors): return None
     if review.get('fake_experience') or any('fabricated experience' in e.lower() for e in errors): return None
     score=review.get('quality_score')
     if score is not None and score<minimum_score: return None
     if any('score below' in e.lower() or 'score below mandatory floor' in e.lower() for e in errors): return None
+    if deficit>180:
+        from .editorial_convergence import depth_recoverable
+        return (1,len(errors),deficit,0) if depth_recoverable(review,errors,deficit) else None
     strict=review.get('strict_release',{})
     substantive=[*content_issues(strict),*[x for x in review.get('source_substance',{}).get('issues',[]) if not x.get('contract')]]
     audit_only=not substantive and all(error_kind(e) in (ErrorKind.AUDIT_RECORD,ErrorKind.RISK_RECORD) for e in errors)
@@ -86,7 +89,10 @@ class CurrentCompletionQueue:
 
     def take(self,remaining_seconds):
         if len(self.attempted)>=self.limit or remaining_seconds<180 or not self.items: return None
-        key,item=min(self.items.items(),key=lambda kv:(kv[1].rank,kv[0]))
+        from .editorial_convergence import recovery_seconds
+        eligible={k:v for k,v in self.items.items() if remaining_seconds>=recovery_seconds(v.rank,v.deficit)}
+        if not eligible:return None
+        key,item=min(eligible.items(),key=lambda kv:(kv[1].rank,kv[0]))
         if item.run_id!=self.run_id: raise ValueError('Foreign current-run candidate')
         del self.items[key];self.attempted.add(key)
         return item

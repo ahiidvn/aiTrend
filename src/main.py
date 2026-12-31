@@ -20,7 +20,7 @@ from .depth import enabled as deep_enabled, measure as measure_depth
 from .published import sync as sync_published, check as check_published
 from .release_qa import required as release_qa_required, contract as release_qa_contract, errors as release_qa_errors, risk_diagnostics
 
-APPLICATION_VERSION='3.3.3'
+APPLICATION_VERSION='3.3.4'
 
 STATUSES={'SUCCESS','PARTIAL_SUCCESS','NO_QUALIFIED_TOPICS','RATE_LIMITED','QUOTA_EXHAUSTED','CONFIG_ERROR','FAILED','DRY_RUN','DISCOVERY_ONLY','DEFERRED','QUALITY_REJECTED'}
 def report_base(run,mode):
@@ -65,6 +65,10 @@ def generation_metrics(report,active):
             'recovery_wait_seconds':round(sum(x.get('wait_seconds',0) for x in report.get('recovery_retries',[])),2),
             'wait_seconds_by_reason':dict(report.get('recovery_budget',{}).get('by_reason',{})),
             'stage_costs':stage_costs(attempts),
+            'knowledge_maps_passed':sum(not x.get('errors') for x in report.get('knowledge_maps',[])),
+            'knowledge_maps_attempted':len(report.get('knowledge_maps',[])),
+            'convergence_skips':len(report.get('convergence_skips',[])),
+            'blueprint_contract_failures':len(report.get('drafting_failures',[])),
             'source_substance_audits':len(report.get('source_substance_audits',[])),
             'source_substance_passed':sum(x.get('passed') is True for x in report.get('source_substance_audits',[])),
             'source_substance_content_issues':sum(not z.get('contract') for x in report.get('source_substance_audits',[]) for z in x.get('issues',[])),
@@ -680,10 +684,24 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
             # queued candidate, unused wait capacity belongs to fresh work.
             ai.rebalance_completion_reserve(current_queue.items,current_queue.attempted,current_queue.limit)
             return ai.work_admission(completion)
+        def fresh_allowed():
+            nonlocal research_limit
+            if fresh_admission_closed:return False
+            if not deep_enabled(s):return True
+            if active>=candidate_limit:return False
+            if research_trials<research_limit:return True
+            if not recovery_enabled or research_trials>=len(scored):return False
+            costs=[x['elapsed_seconds'] for x in report.get('candidate_runtime',[]) if x.get('reached_review')]
+            from .editorial_convergence import fresh_candidate_extension
+            old=research_limit;research_limit,estimate=fresh_candidate_extension(old,research_trials,len(scored),active,candidate_limit,ai.remaining_seconds(),costs)
+            if research_limit==old:return False
+            report['candidate_budget']['research_candidates']=research_limit
+            report.setdefault('candidate_budget_reallocations',[]).append({'previous_limit':old,'new_limit':research_limit,'unused_manuscript_slots':candidate_limit-active,'remaining_seconds':round(ai.remaining_seconds(),2),'estimated_completion_seconds':estimate})
+            return research_trials<research_limit
         def work_items():
             yield from priority_work_items(scored,current_queue,recovery_enabled=recovery_enabled,
                 remaining_seconds=ai.remaining_seconds,goal_met=lambda: report['generated_articles']>=limit,
-                fresh_allowed=lambda: not fresh_admission_closed and (not deep_enabled(s) or (active<candidate_limit and research_trials<research_limit)),
+                fresh_allowed=fresh_allowed,
                 provider_admission=provider_admission,events=report.setdefault('completion_dispatch',[]))
         for score,t,evidence,recovery_item in work_items():
             if ai is not None: ai.end_candidate(); ai.ensure_time(30)
@@ -697,14 +715,15 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
             if clean_run and getattr(ai,'deadline',None) is not None:
                 remaining=ai.remaining_seconds()
                 completed_costs=[x['elapsed_seconds'] for x in report.get('candidate_runtime',[]) if x.get('reached_review')]
-                estimate=180. if recovery_item is not None else max(300.,min(720.,min(completed_costs)*.65)) if completed_costs else 300.
+                from .editorial_convergence import recovery_seconds
+                estimate=recovery_seconds(recovery_item.rank,recovery_item.deficit) if recovery_item is not None else max(300.,min(720.,min(completed_costs)*.65)) if completed_costs else 300.
                 if remaining<estimate:
                     report.setdefault('candidate_admission',[]).append({'topic_id':topic_key(t),'decision':'not_started_insufficient_completion_time','remaining_seconds':round(remaining,2),'estimated_minimum_seconds':round(estimate,2)})
                     if recovery_item is None: fresh_admission_closed=True
                     continue
                 # Reserve time for another candidate if possible, while giving
                 # the current manuscript a substantial completion window.
-                cap=min(480. if recovery_item is not None else 1050.,remaining-60.)
+                cap=min(max(480.,estimate) if recovery_item is not None else 1050.,remaining-60.)
                 ai.begin_candidate(topic_key(t),cap)
                 report.setdefault('candidate_admission',[]).append({'topic_id':topic_key(t),'decision':'admitted','remaining_seconds':round(remaining,2),'candidate_seconds':round(cap,2),'estimated_minimum_seconds':round(estimate,2),'current_run_recovery':recovery_item is not None})
                 if recovery_item is not None: report.setdefault('current_run_recovery',[]).append({**current_queue.detail(recovery_item),'action':'admitted','budget_seconds':round(cap,2)})
@@ -851,7 +870,10 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                     if clean_run:
                         report['completion_queue'][-1]['disposition']='archived_not_queued'
                         if recovery_enabled and recovery_item is None:
+                            review['completion_progress']={'starting_deficit':starting_deficit,'ending_deficit':measure_depth(article,t,s)['deficit']}
                             item=current_queue.offer(score,t,evidence,article,brief,plan,review,errors,measure_depth(article,t,s)['deficit'],path,s.min_article_quality_score)
+                            if item is None:
+                                report.setdefault('completion_admission_rejections',[]).append({'topic_id':topic_key(t),'reason':'not_bounded_recoverable_under_current_policy','errors':errors,'progress':review['completion_progress']})
                             if item is not None:
                                 report['completion_queue'][-1]['disposition']='current_run_recovery_candidate'
                                 report.setdefault('current_run_recovery',[]).append({**current_queue.detail(item),'action':'offered'})

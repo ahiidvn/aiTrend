@@ -560,7 +560,7 @@ def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,statu
             leak=visible_marker_errors(body,html_fragment,{e.id for e in evidence})
             if leak:raise ValueError('; '.join(leak))
             from hashlib import sha256
-            report['publication_validation']={'policy':'reader-artifacts-3.3.3','article_digest':meta['article_digest'],'markdown_sha256':sha256(markdown.encode('utf-8')).hexdigest(),'html_sha256':sha256(html_fragment.encode('utf-8')).hexdigest(),'passed':True,'source_substance_required':meta['source_substance_required']}
+            report['publication_validation']={'policy':'reader-artifacts-3.3.4','article_digest':meta['article_digest'],'markdown_sha256':sha256(markdown.encode('utf-8')).hexdigest(),'html_sha256':sha256(html_fragment.encode('utf-8')).hexdigest(),'passed':True,'source_substance_required':meta['source_substance_required']}
             atomic_text(temp/'article.md',markdown)
             atomic_text(temp/'article.html',html_fragment)
             atomic_json(temp/'manuscript.json',a.model_dump())
@@ -577,4 +577,4 @@ def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,statu
     return target.relative_to(root).as_posix()
 
 def history_entry(t,a,path,evidence,brief=None):
-    return {'review_state':'machine_reviewed','publication_state':'unconfirmed','topic_id':topic_key(t),'product_id':slug(t.product),'event_id':slug(t.event),'feature_id':slug(t.feature),'intent_id':slug(t.search_intent),'keyword':brief.seo_primary_keyword if brief else t.primary_keyword,'editorial_search_intent':brief.seo_search_intent if brief else t.search_intent,'editorial_version':EDITORIAL_VERSION,'title':a.title,'slug':a.slug,'urls':[e.url for e in evidence],'fingerprint':fingerprint(' '.join(sections_text(a))),'path':path,'created_at':stamp()}
+    return {'article_digest':digest(a.model_dump()),'review_state':'machine_reviewed','publication_state':'unconfirmed','topic_id':topic_key(t),'product_id':slug(t.product),'event_id':slug(t.event),'feature_id':slug(t.feature),'intent_id':slug(t.search_intent),'keyword':brief.seo_primary_keyword if brief else t.primary_keyword,'editorial_search_intent':brief.seo_search_intent if brief else t.search_intent,'editorial_version':EDITORIAL_VERSION,'title':a.title,'slug':a.slug,'urls':[e.url for e in evidence],'fingerprint':fingerprint(' '.join(sections_text(a))),'path':path,'created_at':stamp()}

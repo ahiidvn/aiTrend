@@ -44,7 +44,7 @@ def invalid_request_category(detail):
 def stage_family(stage):
     if stage.startswith('strict_release_'):
         return 'strict_release_'+re.sub(r'(_\d+)+$','',stage.removeprefix('strict_release_'))
-    for key in ('draft_claim_records','draft_sections','draft_blueprint','risk_record_repair','claim_anchor_repair','semantic_block_patch','local_blocker_patch','final_review','final_integrity','research'):
+    for key in ('knowledge_map','draft_claim_records','draft_sections','draft_blueprint','risk_record_repair','claim_anchor_repair','semantic_block_patch','local_blocker_patch','final_review','final_integrity','research'):
         if stage.startswith(key): return key
     return stage
 
@@ -342,7 +342,8 @@ class Gemini:
             self._cooldown(model,reason,0,provider_delay=provider_delay,adaptive_delay=delay)
             # Consecutive transient failures are scoped to the model/run;
             # successful transport clears the streak (not quality failures).
-            if count>=5: self.circuit_open.add(model)
+            slow=[x for x in self.report['model_attempts'][-30:] if x.get('model')==model and x.get('outcome')!='success' and x.get('duration_seconds',0)>=25]
+            if count>=5 or (count>=2 and len(slow)>=2): self.circuit_open.add(model)
         else: self._cooldown(model,reason,provider_delay=provider_delay)
         self.report.setdefault('provider_backoff_events',[]).append({'topic_id':self.candidate_key,'stage':self.stage,'model':model,'reason':reason,'consecutive_failures':count,'provider_retry_after_seconds':provider_delay,'cooldown_seconds':delay,'circuit_open':model in self.circuit_open})
 
@@ -403,6 +404,7 @@ class Gemini:
         starting_calls=self.report['api_requests']; interruptions=0
         wait_total=0.; max_wait_total=min(360.,max(0.,self.remaining_seconds()-90)) if extended else float('inf')
         for wave in range(regular+extra+1):
+            self._stage_wait_possible=wave<regular+extra
             self._retryable=False; self._retry_wait=None; self._retry_reason='provider_recovery'
             try:
                 result=self._ask_once(prompt,data,schema,max_output)
@@ -489,7 +491,34 @@ class Gemini:
             ordered=sorted(ordered,key=lambda m:(not availability[m][0],availability[m][1]>0,availability[m][1]))
             self.report.setdefault('model_routing',[]).append({'stage':self.stage,'order':[m for m in ordered if availability[m][0] and availability[m][1]<=0], 'deferred':[{'model':m,'delay_seconds':round(v[1],2),'reason':v[2]} for m,v in availability.items() if not v[0] or v[1]>0]})
         elif list(ordered)!=list(self.models): self.report.setdefault('model_routing',[]).append({'stage':self.stage,'order':list(ordered)})
-        for model in ordered:
+        remaining_models=list(ordered)
+        while remaining_models:
+            if self.resilient_mode():
+                # Recompute after each attempt, comparing measured wait and cost.
+                available={m:self.availability(m,n) for m in remaining_models}
+                rows=self.report['model_attempts']
+                ranked=routed_models(remaining_models,rows,self.stage)
+                remaining_models=sorted(ranked,key=lambda m:(not available[m][0],available[m][1]>0))
+                model=remaining_models[0]
+                proven=[]
+                for m in self.models:
+                    ok,delay,reason=self.availability(m,n)
+                    successes=[x.get('duration_seconds',0.) for x in rows if x.get('model')==m and x.get('outcome')=='success'][-8:]
+                    if ok and successes and delay>0 and delay<=min(self.s.transient_wait_seconds,self.wait_capacity()):
+                        proven.append((delay+max(1.,sum(successes)/len(successes)),delay,m,reason))
+                prior=[x for x in rows if x.get('model')==model]
+                good=[x.get('duration_seconds',0.) for x in prior if x.get('outcome')=='success'][-8:]
+                bad=[x.get('duration_seconds',0.) for x in prior if x.get('outcome')!='success'][-5:]
+                cost=max(1.,sum(good)/len(good)) if good else max(25.,sum(bad)/max(1,len(bad)))
+                cost=cost+available[model][1] if available[model][0] else float('inf')
+                if getattr(self,'_stage_wait_possible',False) and proven and min(proven)[0]<cost and (not good or available[model][1]>0):
+                    _,delay,chosen,reason=min(proven)
+                    self.report.setdefault('provider_cost_decisions',[]).append({'stage':self.stage,'preferred_model':chosen,'deferred_exploration_model':model,'wait_seconds':round(delay,2),'decision':'wait_for_proven_model'})
+                    self._retryable=True;self._retry_wait=delay
+                    self._retry_reason='local_rate_window' if reason=='local_rate_window' else 'provider_recovery'
+                    done('deferred',chosen)
+                    raise ProviderUnavailable('Bounded wait for previously responsive model instead of costly fallback cascade')
+            model=remaining_models.pop(0)
             q=quota.day_row(self.state,now())
             if q.get('blocked'):
                 done('deferred'); raise QuotaExhausted('Provider reported shared daily quota exhaustion')
@@ -507,7 +536,7 @@ class Gemini:
                 self._skip(model,health.get('reason','cooldown'),health.get('until')); failures.append('cooldown'); continue
             if fresh_only(self.s):
                 ok,delay,reason=self.availability(model,n)
-                if ok and delay>0 and any(self.availability(other,n)[:2]==(True,0.) for other in ordered[ordered.index(model)+1:]):
+                if ok and delay>0 and any(self.availability(other,n)[:2]==(True,0.) for other in remaining_models):
                     self._skip(model,reason); failures.append('cooldown'); continue
             key=keys[model]
             for attempt in range(self.s.max_retries+1):
@@ -525,6 +554,10 @@ class Gemini:
                         # per-request HTTP options override the client's timeout.
                         from google.genai import types
                         stage_cap=60 if self.stage.startswith(('strict_release_unit_batch','draft_claim_records','risk_record_repair')) else 90
+                        if self.resilient_mode():
+                            observed=[x for x in self.report['model_attempts'][:-1] if x.get('model')==model]
+                            if any(x.get('outcome')=='success' for x in self.report['model_attempts'][:-1]) and not any(x.get('outcome')=='success' for x in observed):stage_cap=min(stage_cap,35)
+                            if self.stage.startswith(('knowledge_map','draft_blueprint_targeted','append_prose_')):stage_cap=min(stage_cap,45)
                         timeout=max(1,min(self.s.gemini_timeout_seconds,stage_cap,int(min(self.remaining_seconds(),self.candidate_remaining())-5)))
                         config['http_options']=types.HttpOptions(timeout=timeout*1000,retry_options=types.HttpRetryOptions(attempts=1))
                     response=self.client.models.generate_content(model=model,contents=prompt_text,config=config)
