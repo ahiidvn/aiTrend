@@ -79,3 +79,37 @@ def resolve(response,anchors):
             if entry and entry[0]==u.unit_id: statement.article_excerpt=entry[2]
     for x in [*getattr(result,'gates',[]),*getattr(result,'features',[])]: bind(x,block=x.block_id)
     return result
+
+
+def prepare_gate_choices(data,anchors,blocks,ids,prompt,s,schema,size):
+    """A small, deterministic set of real full-block excerpts per gate.
+
+    The full manuscript remains in the request. Select a relevant ID or an
+    exact raw quotation. Scope the chosen excerpt to its real block.
+    """
+    a,src=anchors; a=dict(a)
+    from .evidence_release import passages
+    choices=[]
+    # Include a short contiguous candidate from each block. Prefer workflow
+    # blocks for practical validation, not an unrelated intro by default.
+    for b in blocks:
+        full=normalized(b['text'])
+        parts=b['text'].splitlines()
+        candidates=[next((normalized(q) for q in passages(b['text']) if 12<=len(normalized(q))<=500 and normalized(q) in full),' '.join(full.split()[:35]))]
+        if b['block_id'].startswith('workflow_'):
+            # Last fields include expected result, verification and handoff;
+            # include actual observable criteria, not just the first title.
+            candidates=[' '.join(parts[-3:]),*parts[-3:],*candidates]
+        for text in dict.fromkeys(map(normalized,candidates)):
+            if not 12<=len(text)<=1800 or text not in full: continue
+            aid='@g:'+digest([b['block_id'],text])[:20]
+            choices.append({'anchor_id':aid,'block_id':b['block_id'],'text':text})
+    if 'practical_validation' in ids:
+        choices.sort(key=lambda x:(not x['block_id'].startswith('workflow_'),x['block_id']))
+    result=[]
+    for x in choices:
+        proposed={**data,'gate_anchor_registry':[*result,x]}
+        if size(prompt,proposed,schema)+128<=s.max_input_tokens:
+            result.append(x);a[x['anchor_id']]=(None,x['block_id'],x['text'])
+    if result: data={**data,'gate_anchor_registry':result}
+    return data,(a,src)

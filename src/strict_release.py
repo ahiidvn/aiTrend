@@ -15,10 +15,10 @@ from .integrity import article_manifest
 from .evidence_ids import normalized
 from .publication import fold
 from .intelligence import words
-from .claim_evidence import missing_quantities, material_quantity_spans, quantity_signatures, action_defects, write_action_present, evidence_options, targeted_context
+from .claim_evidence import missing_quantities, material_quantity_spans, quantity_signatures, action_defects, write_action_present, write_supports_claim, evidence_options, targeted_context
 from .ai import PayloadTooLarge, AIError, QuotaExhausted, RateLimited, RequestBudget, ProviderUnavailable,InvalidRequest,CandidateBudget
 
-POLICY='strict-release-3.2.8'
+POLICY='strict-release-3.2.9'
 GATES={
  'feature_scope':'Every material feature has precise capability, geography, language, account, release and prerequisite boundaries; if unknown, narrow the claim and give a usable manual alternative when relevant. Base product availability is not feature availability.',
  'privacy':'For sensitive or connected data, explain what is accessed, who may access it, permission/consent, how to disconnect or manage access, minimization and meaningful limitations. Do not invent policy; cite specific documentation.',
@@ -115,6 +115,14 @@ class FeatureAuditResponse(Strict):
 class SEOAuditResponse(Strict):
     seo:SEOProfile
 
+class SEOEntityDecision(Strict):
+    index:int
+    anchor_id:str
+    rationale:str
+
+class SEOEntityResponse(Strict):
+    entities:list[SEOEntityDecision]
+
 class ReleaseBatch(Strict):
     units:list[UnitCheck]
     gates:list[GateCheck]
@@ -202,7 +210,13 @@ def seo_subject_context(article,topic,evidence):
         if len(f)<3 or f in seen or f not in corpus: continue
         seen.add(f);out.append(n)
         if len(out)>=35:break
-    return {'subject_types':['product','technology','method','concept','person','event','topic'],'preference':preference,'literal_subject_and_entity_candidates':out,'policy':'exact_subject_and_entities_no_invented_product_or_search_volume'}
+    # Concepts may be lower-case or Vietnamese. Keep only literal phrases
+    # from the manuscript/dossier, not a generated keyword inventory.
+    for n in [topic.primary_keyword,*topic.secondary_keywords] if hasattr(topic,'secondary_keywords') else [topic.primary_keyword]:
+        f=fold(n).strip()
+        if len(f)>=3 and f not in seen and f in corpus: out.append(n);seen.add(f)
+    registry=[{'anchor_id':'@e:'+digest(fold(n))[:20],'text':n} for n in out]
+    return {'subject_types':['product','technology','method','concept','person','event','topic'],'preference':preference,'literal_subject_and_entity_candidates':out,'entity_registry':registry,'policy':'exact_subject_and_entities_no_invented_product_or_search_volume'}
 
 
 def identity(article,topic,brief,evidence):
@@ -278,7 +292,7 @@ def _issues(article,evidence,rows,batches,expected_gates):
             if missing: err('CLAIM_QUANTITY_ANCHOR',block,'Cited passage does not contain matching typed quantities: '+', '.join(missing),c.article_excerpt)
             actions=action_defects(c.article_excerpt,c.source_excerpt) if c.operation=='write' or c.kind=='capability' else []
             if actions: err('CLAIM_ACTION_ANCHOR',block,'Cited passage does not establish requested action/output: '+', '.join(actions),c.article_excerpt)
-            if (c.operation=='write' or WRITE_ART.search(cv)) and not write_action_present(sv): err('READ_TO_WRITE',block,'Source quote does not describe a write/execute action.', 'Narrow to the documented action or add appropriate evidence.')
+            if (c.operation=='write' or WRITE_ART.search(cv)) and not write_supports_claim(c.article_excerpt,c.source_excerpt,c.statement_class): err('READ_TO_WRITE',block,'Source quote does not describe a write/execute action.', 'Narrow to the documented action or add appropriate evidence.')
             if WRITE_ART.search(cv) and re.search(r'\btu dong\b',cv) and not AUTO_SOURCE.search(sv): err('AUTOMATION_EXTRAPOLATION',block,'Automatic execution is not established by the cited passage.', 'Remove automatic execution or cite explicit documentation.')
     required_features=named_features(article,evidence)
     feature=bool(required_features) or any(x['feature_cue'] for x in rows) or any(c.kind in ('capability','availability') for x in uc for c in x.claims)
@@ -338,8 +352,9 @@ def _issues(article,evidence,rows,batches,expected_gates):
             vals=getattr(profile,field)
             if not vals or any(not x.strip() for x in vals) or len({fold(x) for x in vals})!=len(vals):
                 err('SEO_PROFILE_INCOMPLETE','metadata','Missing, blank or duplicate values in '+field)
-        if any(fold(x) not in corpus for x in profile.related_entities if x.strip()):
-            err('SEO_ENTITY_UNGROUNDED','metadata','Related entity not found in manuscript or source context.')
+        invalid=[(i,x) for i,x in enumerate(profile.related_entities) if x.strip() and fold(x) not in corpus]
+        if invalid:
+            err('SEO_ENTITY_UNGROUNDED','metadata','Related entity not found in manuscript or source context: '+str([(i,x[:120]) for i,x in invalid]))
     return out
 
 
@@ -366,7 +381,7 @@ def topic_issues(topic,batches):
 # Only record-contract defects are eligible for a same-manuscript retry. A
 # negative semantic judgment is never silently removed by a positive retry.
 AUDIT_CODES=frozenset({'UNIT_COVERAGE','GATE_COVERAGE','UNIT_RATIONALE','CLAIM_RATIONALE',
- 'CLAIM_ARTICLE_ANCHOR','CLAIM_SOURCE_ANCHOR','CLAIM_QUANTITY_ANCHOR','CLAIM_ACTION_ANCHOR','GATE_ARTICLE_ANCHOR','GATE_SOURCE_ANCHOR',
+ 'CLAIM_ARTICLE_ANCHOR','CLAIM_SOURCE_ANCHOR','CLAIM_QUANTITY_ANCHOR','CLAIM_ACTION_ANCHOR','READ_TO_WRITE','GATE_ARTICLE_ANCHOR','GATE_SOURCE_ANCHOR',
  'UNMAPPED_MATERIAL_CLAIM','UNMAPPED_CAPABILITY_SENTENCE','UNMAPPED_QUANTITY_SENTENCE','INCONSISTENT_CLASSIFICATION',
  'DUPLICATE_CLAIM','EDITORIAL_STATEMENT_ANCHOR','FEATURE_INVENTORY_IDENTITY','SEO_SUBJECT_SCOPE','FEATURE_SCOPE_MISSING','FEATURE_SCOPE_DUPLICATE','FEATURE_SCOPE_ANCHOR',
  'FEATURE_SCOPE_SOURCE','FEATURE_SCOPE_INCOMPLETE','SEO_PROFILE_COVERAGE','SEO_PRODUCT_IDENTITY',
@@ -399,8 +414,40 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
     manuscript=article_manifest(a)
     rows=units(a); required=named_features(a,ev)
     p=(root/'prompts'/'strict_release.md').read_text(encoding='utf-8')
-    failures=local_issues(a); batches=[]; telemetry=[]; serial=0; interrupted_stage=None
+    failures=local_issues(a); batches=[]; telemetry=[]; serial=0; interrupted_stage=None; unresolved_records={}
     unit_records=[]; gate_records=[]; feature_records=[]; seo_records=[]
+    # Same-run exact article/topic/brief/dossier only. Never read disk caches or
+    # historical checkpoints. Revalidate every retained record and preserve
+    # negative judgments. A changed manuscript receives a fresh holistic audit.
+    prior=next((x for x in reversed(ai.report.get('strict_release_audits',[])) if x.get('topic_id')==topic_key(t) and all(x.get(k)==v for k,v in exact.items())),None)
+    seed=None
+    if prior:
+        try: seed=ReleaseBatch.model_validate(prior['batches'][0])
+        except (KeyError,IndexError,TypeError,ValueError): seed=None
+    if seed:
+        failures.extend(x for x in prior.get('issues',[]) if x.get('code')=='AUDIT_NEGATIVE_CONFLICT')
+    inventory_complete=bool(seed and prior.get('feature_inventory_complete'))
+    # Unit-local records can survive a different article digest ONLY when
+    # their exact text, mapped claims, topic, brief and dossier are unchanged.
+    # Every holistic gate, SEO and feature inventory is independently rerun
+    # after any manuscript edit. No cross-run state/cache is consulted.
+    unit_digests={r['unit_id']:digest([POLICY,exact['topic_digest'],exact['brief_digest'],exact['evidence_digest'],r,
+                  [c for c in manuscript['claims'] if c['block_id']==r['block_id']]]) for r in rows}
+    unit_seed={}
+    for old in reversed(ai.report.get('strict_release_audits',[])):
+        if old.get('topic_id')!=topic_key(t) or any(old.get(k)!=exact[k] for k in ('policy','topic_digest','brief_digest','evidence_digest')): continue
+        try: old_batch=ReleaseBatch.model_validate(old['batches'][0])
+        except (KeyError,IndexError,TypeError,ValueError): continue
+        old_digests=old.get('unit_digests',{})
+        for u in old_batch.units:
+            if u.unit_id not in unit_digests or old_digests.get(u.unit_id)!=unit_digests[u.unit_id]: continue
+            # If a negative was observed for identical text, it cannot be
+            # overwritten by an earlier positive or by retry sampling.
+            if u.unit_id not in unit_seed or _negative(u): unit_seed[u.unit_id]=u
+    if seed:
+        for u in seed.units:
+            if u.unit_id not in unit_seed: unit_seed[u.unit_id]=u
+
     audit_round=1+sum(x.get('topic_id')==topic_key(t) for x in ai.report.get('strict_release_audits',[]))
     common={'target_audience':'Vietnamese readers, primarily in Vietnam','topic':t.model_dump(),
             'reader_questions':list(dict.fromkeys([*t.user_questions,*brief.must_answer])),
@@ -417,6 +464,8 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
                  'mapped_claim_candidates':[c for c in manuscript['claims'] if c['block_id'] in {r['block_id'] for r in group}],
                  'verified_research_findings':[f.model_dump() for f in brief.findings]}
         if mode=='seo_only': payload['seo_subject_contract']=seo_subject_context(a,t,ev)
+        if mode=='unit_batch' and wave>0:
+            payload['claim_mapping_rule']='For each material clause select a distinct precise article substring; separate human commands and setup from product capabilities. Never duplicate an entire paragraph for unrelated claims.'
         if mode=='feature_batch': payload['feature_inventory_contract']='Only actual specific product capabilities with manuscript anchors; a source/article headline, a person, method or generic discussion is not itself a feature. Empty list is correct when no material named feature exists.'
         # The registry is scoped to what this request can actually see. It
         # never guesses a source or rewrites a provider-selected quote.
@@ -430,11 +479,20 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
                 payload['resolved_claim_pairs']=[{'unit_id':u.unit_id,**c.model_dump()} for u in unit_records for c in u.claims]
             data=bounded_data(ev,payload,p,s,schema)
         data,anchors=prepare(data,ev,group,p,s,schema,request_size) if mode!='seo_only' else (data,({},{}))
+        if mode=='gate_batch':
+            from .audit_anchors import prepare_gate_choices
+            data,anchors=prepare_gate_choices(data,anchors,manuscript['blocks'],ids,p,s,schema,request_size)
+
         cap={'unit_batch':min(12000, max(3800,1800*len(ids)+1200)),
              'gate_batch':min(10000,1100*len(ids)+1000),
              'feature_batch':9000,'seo_only':1800}[mode]
         response=ai.ask(p,data,schema,max_output=min(s.max_output_tokens,cap))
         resolved=resolve(response,anchors)
+        if mode=='seo_only':
+            registry={x['anchor_id']:x['text'] for x in data.get('seo_subject_contract',{}).get('entity_registry',[])}
+            resolved.seo.related_entities=[registry.get(x,x) for x in resolved.seo.related_entities]
+            resolved.seo.subject_name=registry.get(resolved.seo.subject_name,resolved.seo.subject_name)
+            resolved.seo.product_name=registry.get(resolved.seo.product_name,resolved.seo.product_name)
         checkpoint(root,ai.run_id,t,ev,ai.stage,{'requested_ids':list(ids),'mode':mode,'raw':response.model_dump(),'resolved':resolved.model_dump()},ai.report)
         return resolved,ai.stage
     def view():
@@ -458,13 +516,13 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
         # that failed source/typed-quantity validation. Never retry a negative
         # semantic verdict. Preserve the rest of the unit unchanged.
         nonlocal serial
-        allowed={'CLAIM_SOURCE_ANCHOR','CLAIM_QUANTITY_ANCHOR','CLAIM_ACTION_ANCHOR'}
+        allowed={'CLAIM_SOURCE_ANCHOR','CLAIM_QUANTITY_ANCHOR','CLAIM_ACTION_ANCHOR','READ_TO_WRITE'}
         if _negative(unit) or not defects or any(d['code'] not in allowed for d in defects): return unit
         row=next(r for r in rows if r['unit_id']==unit.unit_id)
         targets=[]; options={}
         for i,c in enumerate(unit.claims):
             e=next((e for e in ev if e.id==c.source_id),None)
-            if e and _quote(c.source_excerpt,e.text) and not missing_quantities(c.article_excerpt,c.source_excerpt) and not (action_defects(c.article_excerpt,c.source_excerpt) if c.operation=='write' or c.kind=='capability' else []): continue
+            if e and _quote(c.source_excerpt,e.text) and not missing_quantities(c.article_excerpt,c.source_excerpt) and not (action_defects(c.article_excerpt,c.source_excerpt) if c.operation=='write' or c.kind=='capability' else []) and not ((c.operation=='write' or WRITE_ART.search(fold(c.article_excerpt))) and not write_supports_claim(c.article_excerpt,c.source_excerpt,c.statement_class)): continue
             cid=digest([unit.unit_id,i,c.article_excerpt])[:20]
             opts=evidence_options(c.article_excerpt,ev,[c.source_id])
             if not opts: continue
@@ -494,7 +552,7 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
                     c.verdict=x.verdict;c.reason=x.reason;c.correction=x.correction;candidate.verdict='revise';accepted.append(x.claim_id);continue
                 if counts[x.claim_id]!=1 or c.verdict!='supported' or len(words(x.reason))<5: continue
                 selected=next((o for o in opts if o['anchor_id']==x.anchor_id),None)
-                if not selected or missing_quantities(c.article_excerpt,selected['excerpt']) or ((c.operation=='write' or c.kind=='capability') and action_defects(c.article_excerpt,selected['excerpt'])): continue
+                if not selected or missing_quantities(c.article_excerpt,selected['excerpt']) or ((c.operation=='write' or c.kind=='capability') and action_defects(c.article_excerpt,selected['excerpt'])) or ((c.operation=='write' or WRITE_ART.search(fold(c.article_excerpt))) and not write_supports_claim(c.article_excerpt,selected['excerpt'],c.statement_class)): continue
                 c.source_id=selected['source_id'];c.source_excerpt=selected['excerpt'];c.reason=x.reason;c.correction=x.correction;accepted.append(x.claim_id)
             checkpoint(root,ai.run_id,t,ev,ai.stage,patch,ai.report)
             telemetry.append({'mode':'claim_anchor','requested':sorted(ids),'retained':accepted,'stage':ai.stage})
@@ -504,19 +562,78 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
                 discard=getattr(ai,'discard_last_cached_response',None)
                 if discard: discard()
         return candidate
+    def repair_seo_entities(profile):
+        nonlocal serial
+        registry=seo_subject_context(a,t,ev)['entity_registry']; options={x['anchor_id']:x['text'] for x in registry}
+        corpus=fold(' '.join(r['text'] for r in rows)+' '+' '.join(e.title+' '+e.text for e in ev))
+        targets=[{'index':i,'invalid_value':v} for i,v in enumerate(profile.related_entities) if v.strip() and fold(v) not in corpus]
+        if not targets or not options: return profile
+        serial+=1; ai.stage=f'strict_release_seo_entities_{audit_round}_{serial}'
+        pp=(root/'prompts'/'seo_entity_repair.md').read_text(encoding='utf-8')
+        payload={**common,'manuscript_units':rows,'previous_profile':profile.model_dump(),'targets':targets,'entity_registry':registry}
+        try: response=ai.ask(pp,bounded_data(ev,payload,pp,s,SEOEntityResponse),SEOEntityResponse,max_output=1600)
+        except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,InvalidRequest,CandidateBudget): raise
+        except AIError: return profile
+        updated=profile.model_copy(deep=True); counts=Counter(x.index for x in response.entities); retained=[]; ids={x['index'] for x in targets}
+        for d in response.entities:
+            if d.index not in ids or counts[d.index]!=1 or d.anchor_id not in options or len(words(d.rationale))<5: continue
+            text=options[d.anchor_id]
+            if fold(text) not in corpus or any(fold(x)==fold(text) for j,x in enumerate(updated.related_entities) if j!=d.index): continue
+            updated.related_entities[d.index]=text;retained.append(d.index)
+        ok=set(retained)==ids
+        mark=getattr(ai,'mark_contract',None)
+        if mark: mark(ok)
+        if not ok:
+            discard=getattr(ai,'discard_last_cached_response',None)
+            if discard: discard()
+        checkpoint(root,ai.run_id,t,ev,ai.stage,{'raw':response.model_dump(),'targets':targets,'retained':retained,'resolved':updated.model_dump()},ai.report)
+        telemetry.append({'mode':'seo_entities','stage':ai.stage,'requested':sorted(ids),'retained':retained})
+        return updated
+
     def collect(mode,ids,group,schema,field,dest,key,*,extras=False):
         """Recover only missing/invalid positive records, retaining all negatives.
 
         A conflicting/foreign negative is not trusted as valid coverage, but
         remains a blocking finding. No best-of-many approval selection.
         """
-        expected=list(ids); accepted={}; pending=list(ids); problems={}; conflicts=[]; unexpected=set(); completed_inventory=False
+        nonlocal inventory_complete
+        expected=list(ids); accepted={}; problems={}; invalid_records={}; conflicts=[]; unexpected=set(); completed_inventory=bool(extras and inventory_complete)
+        if seed or (mode=='unit_batch' and unit_seed):
+            vals=list(unit_seed.values()) if mode=='unit_batch' else getattr(seed,field)
+            vals=vals if isinstance(vals,list) else [vals] if vals is not None else []
+            for v in vals:
+                k=key(v)
+                if k not in expected and extras: expected.append(k)
+                if k not in expected: continue
+                defects=record_defects(mode,v)
+                if _negative(v) or not defects or any(not audit_contract_issue(i) for i in defects): accepted[k]=v
+                else:
+                    problems[k]=[i['code']+': '+i['reason'] for i in defects]
+                    invalid_records[k]=v.model_dump()
+            if accepted: telemetry.append({'mode':mode,'reused_exact_digest':list(accepted),'scope':'unit_text_claims_topic_brief_evidence' if mode=='unit_batch' else 'full_article_topic_brief_evidence'})
+        # Keep unresolved discovered feature IDs and malformed records from
+        # the previous audit on the same digest. Do not silently lose them.
+        if seed:
+            for k,detail in prior.get('unresolved_records',{}).get(mode,{}).items():
+                if extras and k not in expected: expected.append(k)
+                if k not in expected or k in accepted: continue
+                problems[k]=detail.get('issues',[])
+                if detail.get('record') is not None: invalid_records[k]=detail['record']
+        pending=[k for k in expected if k not in accepted]
+
         def request(part,wave):
             nonlocal completed_inventory
-            if not part and not extras: return
+            if not part and (not extras or completed_inventory): return
             scope=[r for r in group if r['unit_id'] in part] if mode=='unit_batch' else group
             try:
-                result,stage=ask(mode,scope,part,schema,wave,[{'id':k,'issues':problems.get(k,[])} for k in part if k in problems])
+                narrow_seo=mode=='seo_only' and part==['seo'] and 'seo' in invalid_records and problems.get('seo') and all(x.startswith('SEO_ENTITY_UNGROUNDED:') for x in problems['seo'])
+                if narrow_seo:
+                    # Keep the original subject, keywords, rationale and all
+                    # good entity slots. A failed slot is not a new SEO profile.
+                    result=SEOAuditResponse(seo=repair_seo_entities(SEOProfile.model_validate(invalid_records['seo'])))
+                    stage=ai.stage
+                else:
+                    result,stage=ask(mode,scope,part,schema,wave,[{'id':k,'issues':problems.get(k,[]),**({'previous_invalid_record':invalid_records[k]} if k in invalid_records else {})} for k in part if k in problems])
             except (PayloadTooLarge,OutputTruncated) as exc:
                 if len(part)>1 and mode in ('unit_batch','gate_batch','feature_batch'):
                     mid=len(part)//2; request(part[:mid],wave); request(part[mid:],wave); return
@@ -561,8 +678,10 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
                         conflicts.append(k); accepted[k]=next(v for v in vs if _negative(v))
                     continue
                 v=vs[0]; defects=record_defects(mode,v)
-                if mode=='unit_batch' and (wave>0 or any(i['code'] in ('CLAIM_QUANTITY_ANCHOR','CLAIM_ACTION_ANCHOR') for i in defects)):
-                    if defects and all(i['code'] in ('CLAIM_SOURCE_ANCHOR','CLAIM_QUANTITY_ANCHOR','CLAIM_ACTION_ANCHOR') for i in defects):
+                if mode=='seo_only' and not narrow_seo and defects and all(i['code']=='SEO_ENTITY_UNGROUNDED' for i in defects):
+                    v=repair_seo_entities(v); defects=record_defects(mode,v)
+                if mode=='unit_batch' and (wave>0 or any(i['code'] in ('CLAIM_QUANTITY_ANCHOR','CLAIM_ACTION_ANCHOR','READ_TO_WRITE') for i in defects)):
+                    if defects and all(i['code'] in ('CLAIM_SOURCE_ANCHOR','CLAIM_QUANTITY_ANCHOR','CLAIM_ACTION_ANCHOR','READ_TO_WRITE') for i in defects):
                         for attempt in reversed(ai.report.get('model_attempts',[])):
                             if attempt.get('stage')==stage and attempt.get('outcome')=='success': attempt['contract_valid']=False;break
                         discard=getattr(ai,'discard_last_cached_response',None)
@@ -571,7 +690,7 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
                 if _negative(v) or any(not audit_contract_issue(i) for i in defects):
                     accepted[k]=v; good.append(k) # retain negative, including malformed anchors
                 elif defects:
-                    problems[k]=[i['code']+': '+i['reason'] for i in defects]; bad.append(k)
+                    problems[k]=[i['code']+': '+i['reason'] for i in defects]; invalid_records[k]=v.model_dump(); bad.append(k)
                 else:
                     accepted[k]=v; good.append(k)
             for k in part:
@@ -604,8 +723,12 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
         finally:
             dest.extend(accepted[k] for k in expected if k in accepted)
             remaining=[k for k in expected if k not in accepted]
-            if remaining: error('RELEASE_AUDIT_INCOMPLETE',f'{mode}: unresolved record IDs {remaining}; {problems}')
-            if extras and not completed_inventory: error('RELEASE_AUDIT_INCOMPLETE','Feature inventory was not completed.')
+            if remaining:
+                error('RELEASE_AUDIT_INCOMPLETE',f'{mode}: unresolved record IDs {remaining}; {problems}')
+                unresolved_records.setdefault(mode,{}).update({k:{'issues':problems.get(k,[]),'record':invalid_records.get(k)} for k in remaining})
+            if extras:
+                inventory_complete=completed_inventory
+                if not completed_inventory: error('RELEASE_AUDIT_INCOMPLETE','Feature inventory was not completed.')
             # Unrequested positive records are explicitly quarantined, never
             # counted as coverage. Foreign/duplicate negative judgments block.
             if unexpected: telemetry.append({'mode':mode,'discarded_unrequested_positive':sorted(unexpected)})
@@ -637,7 +760,7 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
                 'coverage':{'expected_units':len(rows),'reviewed_units':len({x.unit_id for x in unit_records}),
                             'expected_gates':len(GATES),'reviewed_gates':len({x.gate_id for x in gate_records}),
                             'seo_profiles':len(seo_records),'feature_records':len(feature_records)},
-                'recovery':telemetry,'interrupted_stage':interrupted_stage,'audit_contract_issue_count':sum(audit_contract_issue(x) for x in failures),
+                'recovery':telemetry,'unresolved_records':unresolved_records,'unit_digests':unit_digests,'feature_inventory_complete':inventory_complete,'interrupted_stage':interrupted_stage,'audit_contract_issue_count':sum(audit_contract_issue(x) for x in failures),
                 'content_issue_count':sum(not audit_contract_issue(x) for x in failures)}
         ai.report.setdefault('strict_release_audits',[]).append({'topic_id':topic_key(t),**result})
         diagnostics=[f"{x['code']} {x['block_id']}: {x['reason']}" for x in failures]

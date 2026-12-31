@@ -136,7 +136,7 @@ def draft_article(root,s,t,ev,brief,plan,ai,prompt,bounded_data,checkpoint):
                           'minimum_developed_paragraphs':contract['minimum_developed_paragraphs'],
                           'minimum_paragraph_words':contract['minimum_paragraph_words'],
                           'previous_text':accepted[i].markdown if i in accepted else provisional[i].markdown if i in provisional else '',
-                          'feedback':notes.get(i,[])} for i in ids],
+                          'feedback':notes.get(i,[]),'repair_policy':'If a command is not documented, remove it and use a grounded conceptual explanation. Do not regenerate the same unverified invocation.' if attempt>1 else 'Use only documented commands.'} for i in ids],
               'other_sections':[{'index':i,'heading':x.heading,'contribution':section_plans[i-1].contribution,'markdown':x.markdown[:600]} for i,x in sorted(accepted.items()) if i not in ids],
               'attempt':attempt}
         try:
@@ -241,6 +241,7 @@ def draft_article(root,s,t,ev,brief,plan,ai,prompt,bounded_data,checkpoint):
         if i not in accepted and len(accepted)<contract['minimum_sections']: request([i],3)
     repair_provisional(3)
     final=snapshot()
+    ai.report.setdefault('drafting_slots',{})[topic_key(t)]={'accepted':sorted(accepted),'missing':[i for i in range(1,count+1) if i not in accepted],'position_to_slot':{str(j):i for j,i in enumerate(sorted(accepted),1)}}
     plans=[{'index':i,**x.model_dump()} for i,x in enumerate(section_plans,1)]
     ai.report.setdefault('section_plans',{})[topic_key(t)]=plans
     ai.report.setdefault('drafting_contracts',[]).append({'topic_id':topic_key(t),'strategy':'section_first','planned_sections':count,'written_sections':len(final.sections),'written_slot_ids':sorted(accepted),'missing_slot_ids':[i for i in range(1,count+1) if i not in accepted],'complete_sections':sum(complete(i) for i in accepted),'developed_sections':sum(section_metrics(sec.markdown,contract)['developed'] for sec in accepted.values()),'slot_target_is_advisory_after_global_depth':True,'global_depth_deficit':measure(final,t,s)['deficit'],'global_depth_errors':measure(final,t,s)['errors'],'minimum_words_per_slot':minimum,'target_words_per_slot':target})
@@ -249,3 +250,52 @@ def draft_article(root,s,t,ev,brief,plan,ai,prompt,bounded_data,checkpoint):
         return fallback()
     ai.stage='draft_assembled'
     return final
+
+
+def restore_missing_slots(root,s,t,a,ev,brief,plan,ai,history,bounded_data,checkpoint):
+    """Recover absent blueprint slots, not positional replacement of old prose.
+
+    The actual ordered heading-to-slot map is verified before insertion. This
+    function is only for the current run; no historical slot/checkpoint reads.
+    """
+    from .local_completion import diagnostics, improves
+    from .editorial import validate_claims
+    from .completion import _record_progress
+    from .storage import digest
+    key=topic_key(t); slots=ai.report.get('drafting_slots',{}).get(key)
+    plans=ai.report.get('section_plans',{}).get(key,[])
+    if not slots or not slots.get('missing') or not plans or not s.max_repairs: return a
+    if len(a.sections)>=measure(a,t,s)['contract']['minimum_sections']: return a
+    planned={x['heading']:x['index'] for x in plans}
+    if len(planned)!=len(plans) or any(x.heading not in planned for x in a.sections): return a
+    current=[planned[x.heading] for x in a.sections]
+    if sorted(set(current))!=current: return a
+    p=(root/'prompts'/'missing_section_slot.md').read_text(encoding='utf-8')
+    for target in [i for i in slots['missing'] if i not in current][:2]:
+        if len(a.sections)>=measure(a,t,s)['contract']['minimum_sections']: break
+        slot=next((x for x in plans if x['index']==target),None)
+        if not slot: continue
+        before=diagnostics(a,t,ev,history,s,brief)
+        previous=next((x['remaining'].get(str(target),[]) for x in reversed(ai.report.get('draft_section_attempts',[])) if x.get('topic_id')==key and str(target) in x.get('remaining',{})),[])
+        ai.stage=f'restore_missing_slot_{target}'
+        payload={'topic':t.model_dump(),'research_brief':brief.model_dump(),'editorial_plan':plan.model_dump() if plan else None,'article':a.model_dump(),'requested_slot':slot,'existing_slot_ids':current,'previous_rejection':previous,'writing_contract':before['depth']['contract']}
+        try: response=ai.ask(p,bounded_data(ev,payload,p,s,DraftSingle),DraftSingle,max_output=min(s.max_output_tokens,4500))
+        except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,InvalidRequest,CandidateBudget): raise
+        except AIError: continue
+        section=Section(heading=slot['heading'],markdown=response.markdown,claims=response.claims)
+        candidate=a.model_copy(deep=True); position=sum(i<target for i in current)
+        candidate.sections.insert(position,section);candidate=normalize_article(candidate,ev,canonicalize=False)[0]
+        after=diagnostics(candidate,t,ev,history,s,brief)
+        developed=section_metrics(section.markdown,before['depth']['contract'])['developed']
+        valid=developed and not validate_claims(candidate,ev) and improves(before,after)
+        row={'topic_id':key,'slot_id':target,'insert_position':position+1,'accepted':bool(valid),'before_digest':digest(a.model_dump()),'before_deficit':before['depth']['deficit'],'after_deficit':after['depth']['deficit'],'remaining_errors':after['errors']}
+        checkpoint(root,ai.run_id,t,ev,ai.stage,{'response':response.model_dump(),**row},ai.report,after['errors'])
+        ai.report.setdefault('missing_slot_recovery',[]).append(row)
+        if valid:
+            a=candidate;current.insert(position,target)
+            slots.update(accepted=current.copy(),missing=[i for i in slots['missing'] if i!=target],position_to_slot={str(j):i for j,i in enumerate(current,1)})
+            _record_progress(root,s,t,a,ev,brief,ai,history,checkpoint)
+        else:
+            discard=getattr(ai,'discard_last_cached_response',None)
+            if discard: discard()
+    return a

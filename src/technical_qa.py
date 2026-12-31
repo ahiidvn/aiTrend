@@ -73,12 +73,25 @@ def product_names(evidence, product=''):
     return names
 
 
+# Known executable grammars; these are recognition rules, not evidence or permission.
+OPERAND_COMMANDS={'mkdir','rmdir','cd','ls','cat','cp','mv','rm','touch','chmod','chown','pwd','echo','printf','which','where','grep','head','tail','wc','test','command'}
+DOCKER_GROUPS={'volume':{'create','ls','inspect','rm','prune'},'network':{'create','ls','inspect','rm','connect','disconnect','prune'},'container':{'ls','run','start','stop','inspect','rm','logs','exec'},'image':{'ls','pull','inspect','rm','build','tag'},'compose':{'up','down','ps','logs','config','build','pull','run','exec','start','stop'}}
+GENERIC_VERBS={'docker':{'ps','logs','stop','restart','kill','rm','rmi','images','info','version','exec','inspect','run','pull','build','start','tag','login','logout'},'git':{'status','diff','log','fetch','branch','checkout','switch','sparse-checkout','rev-parse','clone','pull','push','add','commit','remote','config','show'},'npm':{'i','ci','install','run','exec','test','start','build','list','ls','init','uninstall'},'pnpm':{'i','install','run','exec','dlx','add','build','test','start','dev','list'},'pip':{'install','list','show','freeze','uninstall'}}
+
 def shell_like(line,names=()):
     a=argv(line)
     # A malformed command still needs validation.
     first=line.split(maxsplit=1)[0] if line.split() else ''
     if not EXEC.fullmatch(first): return False
     if first.startswith(('./','../','/plugin','/skill','/extension')): return True
+    exe=first.casefold()
+    if a and first==exe:
+        if exe in OPERAND_COMMANDS and (len(a)>1 or exe in {'pwd','ls'}):
+            # Avoid treating an English imperative/prose paragraph as a CLI.
+            if len(a)<=4 or any(x.startswith(('-', './','/')) or '/' in x for x in a[1:]): return True
+        if exe in {'docker','podman'} and len(a)>=3 and a[1] in DOCKER_GROUPS and a[2] in DOCKER_GROUPS[a[1]]: return True
+        if len(a)>=2 and a[1] in GENERIC_VERBS.get(exe,set()): return True
+        if exe in {'docker','podman'} and a[1:2] in (['ps'],['images'],['info']): return True
     if first.casefold() in set(names)|GENERIC:
         if len(a)==1: return first.casefold() in names
         if len(a)>=2 and (a[1].startswith('-') or a[1].casefold() in SUBCOMMANDS or first in GENERIC and any(x.startswith(('-', './','/')) or '/' in x or '.' in x for x in a[1:])): return True
@@ -169,7 +182,15 @@ def source_commands(evidence,names):
     """Only complete contiguous source invocations, never union flags from snippets."""
     rows=[]
     for e in evidence:
-        for raw in logical_lines(e.text):
+        # Keep full source lines AND explicit Markdown code spans/fences.
+        # Never assemble flags from different snippets or strip an argument.
+        examples=list(logical_lines(e.text))
+        for tok in MD.parse(e.text):
+            if tok.type in ('fence','code_block'): examples.extend(logical_lines(tok.content))
+            elif tok.type=='inline':
+                for child in tok.children or []:
+                    if child.type=='code_inline': examples.extend(logical_lines(child.content))
+        for raw in dict.fromkeys(examples):
             for line in shell_segments(raw):
                 a=argv(line)
                 if a and specific_command(line,names): rows.append((e.id,line,a))
@@ -215,28 +236,40 @@ def article_invocations(article,evidence,product=''):
                             a=argv(child.content); yield f'workflow_{i}',child.content,shell_language(child.content),len(a)==2 and a[1].lower() in SUBCOMMANDS
 
 
+def remote_shell_download(text):
+    # Only an observable hazardous pattern, not a full shell security parser.
+    # The app never downloads or runs a generated command. Even an official
+    # example must be converted to a download/review/verify workflow.
+    text=re.sub(r'\\[ \t]*\r?\n[ \t]*',' ',text)
+    return bool(re.search(r'\b(?:curl|wget)\b[^\n;]*https?://[^\n;]*\|\s*(?:sudo\s+)?(?:/bin/)?(?:bash|sh|zsh|dash|ksh)\b',text,re.I) or re.search(r'\b(?:bash|sh|zsh|source|eval)\b[^\n]*(?:<\(|\$\()\s*(?:curl|wget)\b',text,re.I))
+
+
 def technical_checks(article,evidence,product=''):
     names=product_names(evidence,product); catalog=source_commands(evidence,names)
-    errors=[]; commands=[]; kinds=[]; syntax=[]
+    errors=[]; commands=[]; kinds=[]; syntax=[]; locations=[]
+    def issue(block,reason,field='prompt',text=''):
+        errors.append(f'{block}: {reason}')
+        locations.append({'block_id':block,'field':field,'reason':reason,'text':text[:1000]})
     for i,step in enumerate(article.workflow_steps,1):
         actual=workflow_kind(step,evidence,product)
         kinds.append({'block_id':f'workflow_{i}','declared_kind':step.kind,'detected_kind':actual})
         if actual=='code':
-            errors.append(f'workflow_{i}: Code snippet is not an AI prompt or shell command; use a language-labelled section and a concrete action')
+            issue(f'workflow_{i}','Code snippet is not an AI prompt or shell command; use a language-labelled section and a concrete action',text=step.prompt)
         elif actual!=step.kind:
-            errors.append(f'workflow_{i}: Workflow kind mismatch: {step.kind} contains a terminal command')
+            issue(f'workflow_{i}',f'Workflow kind mismatch: {step.kind} contains a terminal command',text=step.prompt)
         if step.kind=='command' and actual=='command' and not any(shell_like(x,names) for x in logical_lines(step.prompt)):
-            errors.append(f'workflow_{i}: Command step lacks a recognizable executable invocation')
+            issue(f'workflow_{i}','Command step lacks a recognizable executable invocation',text=step.prompt)
     seen=set()
     for block,text,lang,mention in article_invocations(article,evidence,product):
         lines=logical_lines(text)
+        if not mention and remote_shell_download(text): issue(block,'Remote script execution must be replaced by download, inspect and verify before running',field='command',text=text)
         if not mention and lines:
             # Keep newlines/continuations, but remove copied terminal prompt prefixes.
             script='\n'.join(lines)+'\n'
             if lang in SHELL_LANGS|{'bash'} and all(shell_language(x)=='bash' for x in lines):
                 status=bash_parse(script)
                 syntax.append({'block_id':block,'command':text,'status':status,'scope':'bash parse only'})
-                if status=='invalid': errors.append(f'{block}: Invalid shell syntax: {text[:160]}')
+                if status=='invalid': issue(block,'Invalid shell syntax: '+text[:160],field='command',text=text)
             else: syntax.append({'block_id':block,'command':text,'status':'not_tested','scope':lang})
         for line in (segment for raw in lines for segment in shell_segments(raw)):
             # Explicit template placeholders are not runnable examples. Quoting
@@ -246,7 +279,7 @@ def technical_checks(article,evidence,product=''):
             if key in seen: continue
             seen.add(key)
             if not mention and PLACEHOLDER.search(line):
-                errors.append(f'{block}: Unresolved CLI placeholder: {line[:160]}')
+                issue(block,'Unresolved CLI placeholder: '+line[:160],field='command',text=line)
             if not specific_command(line,names): continue
             a=argv(line)
             if mention:
@@ -256,11 +289,11 @@ def technical_checks(article,evidence,product=''):
             ids=list(dict.fromkeys(matches)); row={'block_id':block,'command':line,'source_ids':ids,'scope':'mention' if mention else 'complete_invocation','status':'documented' if ids else 'unconfirmed'}
             commands.append(row)
             if not ids and not mention:
-                errors.append(f'{block}: Product CLI command not found in collected documentation: {line[:180]}')
+                issue(block,'Product CLI command not found in collected documentation: '+line[:180],field='command',text=line)
     # Provide context, including negative constraints and requirements, to the
     # existing semantic reviewer. These are untrusted contiguous source lines,
     # not automatic approvals and not another knowledge source.
-    return {'errors':list(dict.fromkeys(errors)),'command_evidence':commands,'workflow_classification':kinds,'syntax_checks':syntax,
+    return {'errors':list(dict.fromkeys(errors)),'command_evidence':commands,'workflow_classification':kinds,'syntax_checks':syntax,'locations':locations,
             'scope':'Static classification, complete documentary command matching and Bash syntax only. No product execution; semantic compatibility and prerequisites require review.'}
 
 

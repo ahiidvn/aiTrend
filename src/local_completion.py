@@ -200,7 +200,7 @@ def complete_local(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint
         from .completion import repair_workflow_step
         import re
         initial=diagnostics(a,t,ev,history,s,brief)['errors']
-        targets={int(m.group(1)) for e in initial if (m:=re.match(r'workflow_(\d+): (?:Command step lacks a recognizable executable invocation|Workflow kind mismatch)',e))}
+        targets={int(m.group(1)) for e in initial if (m:=re.match(r'workflow_(\d+): (?:Command step lacks a recognizable executable invocation|Workflow kind mismatch|Remote script execution)',e))}
         targets.update(int(x['block_id'].split('_')[1]) for x in formatting_locations(a,ev,s) if x['block_id'].startswith('workflow_'))
         for index in sorted(targets):
             if not 1<=index<=len(a.workflow_steps): continue
@@ -242,7 +242,7 @@ def complete_local(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint
         payload={**_compact_context(t,brief,plan),'article':a.model_dump(),
             'local_errors':before['errors'],'error_occurrences':before['counts'],
             'depth':{'contract':m['contract'],'narrative_words':m['narrative_words'],'sections':m['sections'],'errors':m['errors']},
-            'repair_attempt':attempt,'overlap_locations':before['source_overlap_locations'], 'technical_qa':technical_checks(a,ev,t.product),'format_locations':formatting_locations(a,ev,s)}
+            'repair_attempt':attempt,'section_slot_contract':{'existing_indices':list(range(1,len(a.sections)+1)),'missing_planned_slots':ai.report.get('drafting_slots',{}).get(topic_key(t),{}).get('missing',[]),'rule':'sections is replacement only. For missing sections return additional_sections, never an out-of-range index. Avoid undocumented commands; explain grounded concepts instead.'},'overlap_locations':before['source_overlap_locations'], 'technical_qa':technical_checks(a,ev,t.product),'format_locations':formatting_locations(a,ev,s)}
         try:
             patch=ai.ask(p,bounded_data(ev,payload,p,s,LocalPatch),LocalPatch,max_output=8000)
         except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,InvalidRequest,CandidateBudget): raise

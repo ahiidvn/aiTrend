@@ -20,7 +20,7 @@ from .depth import enabled as deep_enabled, measure as measure_depth
 from .published import sync as sync_published, check as check_published
 from .release_qa import required as release_qa_required, contract as release_qa_contract, errors as release_qa_errors, risk_diagnostics
 
-APPLICATION_VERSION='3.2.8'
+APPLICATION_VERSION='3.2.9'
 
 STATUSES={'SUCCESS','PARTIAL_SUCCESS','NO_QUALIFIED_TOPICS','RATE_LIMITED','QUOTA_EXHAUSTED','CONFIG_ERROR','FAILED','DRY_RUN','DISCOVERY_ONLY','DEFERRED','QUALITY_REJECTED'}
 def report_base(run,mode):
@@ -49,6 +49,7 @@ def generation_metrics(report,active):
             'model_transport_successes':sum(x.get('outcome')=='success' for x in attempts),
             'model_contract_failures':sum(x.get('contract_valid') is False for x in attempts),
             'candidate_deferrals':len(report.get('candidate_deferrals',[])),
+            'same_run_completion_attempts':sum(x.get('action')=='admitted' for x in report.get('current_run_recovery',[])),
             'cumulative_wait_seconds':report.get('recovery_budget',{}).get('run_wait_seconds',0),
             'provider_failed_seconds':round(sum(x.get('duration_seconds',0) for x in attempts if x.get('outcome')!='success'),2),
             'recovery_wait_seconds':round(sum(x.get('wait_seconds',0) for x in report.get('recovery_retries',[])),2),
@@ -131,38 +132,47 @@ def evaluate(root,s,t,a,ev,brief,ai,history,scoring,stage,plan=None):
         # not send the same table twice to the semantic reviewer.
         contract={k:v for k,v in contract.items() if k!='depth_measurement'}
     payload={'stage':stage,'topic':t.model_dump(),'research_brief':brief.model_dump(),'article':a.model_dump(),'deterministic_errors':errs,'content_audit':audit,'writing_contract':contract,'source_policy':source_policy(t,ev,s),**({'editorial_plan':plan.model_dump()} if plan else {})}
-    split=False
-    try:
-        data=bounded_data(ev,payload,p,s,response_schema)
-        review=ai.ask(p,data,response_schema,max_output=6500 if strict_qa else 6000)
-    except (PayloadTooLarge,OutputTruncated) as exc:
-        if not strict_qa: raise
-        # Keep the entire article, negative diagnostics and related records.
-        # Risk assessments can be returned independently in smaller batches.
-        from .payload import compact_projection
-        split=True
-        payload=compact_projection(payload)
-        payload['content_audit']={**payload['content_audit'],'risk_passages':[],'risk_review_deferred':True}
-        p=prompt(root,'quality_review')+'\nOversize transport fallback: assess the ENTIRE article and all publication criteria as usual. Risk records are requested in separate evidence batches; return risk_checks=[] in this call. No automatic release approval. Report unsupported facts and negative findings even though risk records are deferred.'
-        ai.report.setdefault('payload_recovery',[]).append({'topic_id':topic_key(t),'stage':stage,'strategy':'split_risk_records','required_bytes':getattr(exc,'required_bytes',None),'cap_bytes':getattr(exc,'cap_bytes',None),'trigger':type(exc).__name__,'risk_count':len(audit['risk_passages'])})
-        data=bounded_data(ev,payload,p,s,response_schema)
-        ai.stage=stage+'_core'
+    use_records=bool(strict_qa and plan is not None and fresh_only(s) and stage.startswith('final_review'))
+    core_key=digest([t.model_dump(),a.model_dump(),brief.model_dump(),[(e.public(),digest(e.text)) for e in ev],plan.model_dump() if plan else None,audit.get('related_posts',[]),errs])
+    if use_records and not hasattr(ai,'_current_quality_records'): ai._current_quality_records={}
+    saved=getattr(ai,'_current_quality_records',{}).get(core_key) if use_records else None
+    conflicts=[]
+    if saved:
+        review=response_schema.model_validate(saved['review']); split=False; conflicts=list(saved['conflicts'])
+        ai.report.setdefault('quality_record_reuses',[]).append({'topic_id':topic_key(t),'article_digest':digest(a.model_dump()),'policy':'same_run_exact_dossier_and_article'})
+    else:
+        split=False
         try:
-            review=ai.ask(p,data,response_schema,max_output=6500)
-        except OutputTruncated:
-            # The remaining output can still be too large for a full reviewer.
-            # Split only the response contract, not the manuscript or evidence.
-            from .schemas import QualityScoreResponse,PublicationDecisionsResponse
-            qprompt=p+'\nReturn ONLY scores, reader value and factual/editorial issues. Read the entire article. Do not return publication or risk records.'
-            ai.stage=stage+'_scores'
-            qresponse=ai.ask(qprompt,bounded_data(ev,payload,qprompt,s,QualityScoreResponse),QualityScoreResponse,max_output=4500)
-            checkpoint(root,ai.run_id,t,ev,ai.stage,qresponse,ai.report)
-            pprompt=p+'\nReturn ONLY six publication_qa and all related_checks. Read the entire article, including all deterministic and negative findings. No scores or risk records.'
-            ai.stage=stage+'_publication'
-            pub=ai.ask(pprompt,bounded_data(ev,payload,pprompt,s,PublicationDecisionsResponse),PublicationDecisionsResponse,max_output=4500)
-            checkpoint(root,ai.run_id,t,ev,ai.stage,pub,ai.report)
-            review=ReleaseReview.model_validate({**qresponse.model_dump(),**pub.model_dump(),'risk_checks':[]})
-            ai.report.setdefault('payload_recovery',[]).append({'topic_id':topic_key(t),'stage':stage,'strategy':'split_scores_publication_risks','trigger':'OutputTruncated'})
+            data=bounded_data(ev,payload,p,s,response_schema)
+            review=ai.ask(p,data,response_schema,max_output=6500 if strict_qa else 6000)
+        except (PayloadTooLarge,OutputTruncated) as exc:
+            if not strict_qa: raise
+            # Keep the entire article, negative diagnostics and related records.
+            # Risk assessments can be returned independently in smaller batches.
+            from .payload import compact_projection
+            split=True
+            payload=compact_projection(payload)
+            payload['content_audit']={**payload['content_audit'],'risk_passages':[],'risk_review_deferred':True}
+            p=prompt(root,'quality_review')+'\nOversize transport fallback: assess the ENTIRE article and all publication criteria as usual. Risk records are requested in separate evidence batches; return risk_checks=[] in this call. No automatic release approval. Report unsupported facts and negative findings even though risk records are deferred.'
+            ai.report.setdefault('payload_recovery',[]).append({'topic_id':topic_key(t),'stage':stage,'strategy':'split_risk_records','required_bytes':getattr(exc,'required_bytes',None),'cap_bytes':getattr(exc,'cap_bytes',None),'trigger':type(exc).__name__,'risk_count':len(audit['risk_passages'])})
+            data=bounded_data(ev,payload,p,s,response_schema)
+            ai.stage=stage+'_core'
+            try:
+                review=ai.ask(p,data,response_schema,max_output=6500)
+            except OutputTruncated:
+                # The remaining output can still be too large for a full reviewer.
+                # Split only the response contract, not the manuscript or evidence.
+                from .schemas import QualityScoreResponse,PublicationDecisionsResponse
+                qprompt=p+'\nReturn ONLY scores, reader value and factual/editorial issues. Read the entire article. Do not return publication or risk records.'
+                ai.stage=stage+'_scores'
+                qresponse=ai.ask(qprompt,bounded_data(ev,payload,qprompt,s,QualityScoreResponse),QualityScoreResponse,max_output=4500)
+                checkpoint(root,ai.run_id,t,ev,ai.stage,qresponse,ai.report)
+                pprompt=p+'\nReturn ONLY six publication_qa and all related_checks. Read the entire article, including all deterministic and negative findings. No scores or risk records.'
+                ai.stage=stage+'_publication'
+                pub=ai.ask(pprompt,bounded_data(ev,payload,pprompt,s,PublicationDecisionsResponse),PublicationDecisionsResponse,max_output=4500)
+                checkpoint(root,ai.run_id,t,ev,ai.stage,pub,ai.report)
+                review=ReleaseReview.model_validate({**qresponse.model_dump(),**pub.model_dump(),'risk_checks':[]})
+                ai.report.setdefault('payload_recovery',[]).append({'topic_id':topic_key(t),'stage':stage,'strategy':'split_scores_publication_risks','trigger':'OutputTruncated'})
     code_errors=list(errs)
     if strict_qa:
         from .evidence_release import bind_passages,errors as risk_errors
@@ -176,6 +186,19 @@ def evaluate(root,s,t,a,ev,brief,ai,history,scoring,stage,plan=None):
             # and final export validator, even when transport was split.
             review=repair_risks(root,s,t,a,ev,review,ai,prompt,bounded_data,checkpoint)
 
+        if use_records:
+            from .release_qa import invalid_decisions
+            if invalid_decisions(review,a):
+                if not saved:
+                    mark=getattr(ai,'mark_contract',None)
+                    if mark: mark(False)
+                    discard=getattr(ai,'discard_last_cached_response',None)
+                    if discard: discard()
+                from .release_recovery import repair_publication
+                review,new_conflicts=repair_publication(root,s,t,a,ev,review,ai,bounded_data,checkpoint)
+                conflicts=list(dict.fromkeys([*conflicts,*new_conflicts]))
+            ai._current_quality_records[core_key]={'review':review.model_dump(),'conflicts':conflicts}
+    errs.extend(conflicts)
     q=weighted(review.scores,scoring['quality'],QUALITY_MAX)
     if not review.supported: errs.append('AI reviewer found unsupported claims')
     if not review.original: errs.append('AI reviewer found insufficient originality')
@@ -187,7 +210,7 @@ def evaluate(root,s,t,a,ev,brief,ai,history,scoring,stage,plan=None):
     floors={'accuracy':s.min_accuracy_score,'sources':s.min_source_score,'depth':s.min_depth_score,'utility':s.min_utility_score,'originality':s.min_originality_score,'seo':s.min_seo_score,'vietnamese':s.min_vietnamese_score,'formatting':s.min_formatting_score}
     for dimension,minimum in floors.items():
         if getattr(review.scores,dimension)<minimum: errs.append(f'{dimension} score below mandatory floor {minimum}')
-    result={**review.model_dump(),'quality_article_digest':digest(a.model_dump()),'quality_score':q,'stage':stage,'deterministic_errors':code_errors,'gate_errors':list(errs),'word_count':count,'content_audit':audit,'writing_contract':writing_contract(a,t,s),'editorial_version':EDITORIAL_VERSION,'score_floors':floors,'gate_passed':not errs}
+    result={**review.model_dump(),'quality_article_digest':digest(a.model_dump()),'quality_score':q,'stage':stage,'deterministic_errors':code_errors,'gate_errors':list(errs),'word_count':count,'content_audit':audit,'writing_contract':writing_contract(a,t,s),'editorial_version':EDITORIAL_VERSION,'score_floors':floors,'gate_passed':not errs,'audit_incomplete':any(e.startswith(('Publication QA record invalid:','Publication QA conflicting negative record:','Publication QA decisions missing')) for e in errs)}
     if plan is not None and stage.startswith('final_review'):
         ai.report.setdefault('latest_quality_reviews',{})[topic_key(t)]={'score':q,'article_digest':result['quality_article_digest'],'stage':stage,'gate_errors':list(errs),'score_floors':floors}
         checkpoint(root,ai.run_id,t,ev,'quality_core_result',result,ai.report,list(errs))
@@ -323,6 +346,9 @@ def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring,resumed=False,plan=
                 a=repair_claims(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint)
             except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,InvalidRequest,CandidateBudget): raise
             except AIError: ai.report['warnings'].append('Citation patch request failed; continuing current-run local repair')
+        if fresh_only(s) and s.draft_generation_policy=='section_first' and s.prompt_format_policy=='adaptive':
+            from .drafting import restore_missing_slots
+            a=restore_missing_slots(root,s,t,a,ev,brief,plan,ai,history,bounded_data,checkpoint)
         a=complete(a,'resumed' if resumed else 'draft')
         def local_result(article):
             errors=sorted(local_errors(article,t,ev,history,s,brief))
@@ -373,7 +399,7 @@ def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring,resumed=False,plan=
             # Retain the article and resume its audit rather than rewriting it.
             if final.get('audit_incomplete'):
                 from .strict_release import content_issues
-                if not content_issues(final.get('strict_release',{})): break
+                if not content_issues(final.get('strict_release',{})) and not any(e.startswith('Publication QA requires revision:') for e in errs): break
             from .risk_completion import REPAIRABLE
             if errs and all(e.startswith((*tuple(x for x in REPAIRABLE if not x.startswith('Risk evidence misclassified')),'Risk evidence assessment unknown ID: ')) for e in errs):
                 # No content defect was established; a failed evidence record
@@ -591,11 +617,23 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                 pending_remove(state,t); state.save()
                 return True
             return False
-        for score,t,evidence in scored:
+        from .current_completion import CurrentCompletionQueue
+        recovery_enabled=bool(clean_run and deep_enabled(s) and s.prompt_format_policy=='adaptive' and s.draft_generation_policy=='section_first' and s.max_repairs and getattr(ai,'deadline',None) is not None)
+        current_queue=CurrentCompletionQueue(run,limit=3)
+        fresh_admission_closed=False
+        def work_items():
+            for score,t,evidence in scored:
+                if fresh_admission_closed or report['generated_articles']>=limit: break
+                if deep_enabled(s) and (active>=candidate_limit or research_trials>=research_limit): break
+                yield score,t,evidence,None
+            while recovery_enabled and report['generated_articles']<limit:
+                item=current_queue.take(ai.remaining_seconds())
+                if item is None: break
+                yield item.score,item.topic,list(item.evidence),item
+        for score,t,evidence,recovery_item in work_items():
             if ai is not None: ai.end_candidate(); ai.ensure_time(30)
-            if deep_enabled(s) and (active>=candidate_limit or research_trials>=research_limit): break
             if report['generated_articles']>=limit: break
-            if active>=primary_limit and not fallback_announced:
+            if recovery_item is None and active>=primary_limit and not fallback_announced:
                 report['candidate_budget']['fallback_started']=True; fallback_announced=True
             if duplicate(t,state.data['history']): report['duplicate_topics']+=1; pending_remove(state,t); continue
             if skip_published(t,evidence,'before_research'): continue
@@ -603,22 +641,24 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
             if clean_run and getattr(ai,'deadline',None) is not None:
                 remaining=ai.remaining_seconds()
                 completed_costs=[x['elapsed_seconds'] for x in report.get('candidate_runtime',[]) if x.get('reached_review')]
-                estimate=max(300.,min(720.,min(completed_costs)*.65)) if completed_costs else 300.
+                estimate=180. if recovery_item is not None else max(300.,min(720.,min(completed_costs)*.65)) if completed_costs else 300.
                 if remaining<estimate:
                     report.setdefault('candidate_admission',[]).append({'topic_id':topic_key(t),'decision':'not_started_insufficient_completion_time','remaining_seconds':round(remaining,2),'estimated_minimum_seconds':round(estimate,2)})
-                    break
+                    if recovery_item is None: fresh_admission_closed=True
+                    continue
                 # Reserve time for another candidate if possible, while giving
                 # the current manuscript a substantial completion window.
-                cap=min(1050.,remaining-60.)
+                cap=min(480. if recovery_item is not None else 1050.,remaining-60.)
                 ai.begin_candidate(topic_key(t),cap)
-                report.setdefault('candidate_admission',[]).append({'topic_id':topic_key(t),'decision':'admitted','remaining_seconds':round(remaining,2),'candidate_seconds':round(cap,2),'estimated_minimum_seconds':round(estimate,2)})
+                report.setdefault('candidate_admission',[]).append({'topic_id':topic_key(t),'decision':'admitted','remaining_seconds':round(remaining,2),'candidate_seconds':round(cap,2),'estimated_minimum_seconds':round(estimate,2),'current_run_recovery':recovery_item is not None})
+                if recovery_item is not None: report.setdefault('current_run_recovery',[]).append({**current_queue.detail(recovery_item),'action':'admitted','budget_seconds':round(cap,2)})
             else: ai.begin_candidate(topic_key(t))
             candidate_started=time.monotonic(); candidate_requests=report['api_requests']
             pending_add(state,t,evidence,'qualified',s)
             state.save()
-            research_trials+=1
+            research_trials+=int(recovery_item is None)
             ai.published_posts=state.published_posts
-            if clean_run and s.prompt_format_policy=='adaptive':
+            if recovery_item is None and clean_run and s.prompt_format_policy=='adaptive':
                 from .project_docs import supplement
                 evidence=supplement(t,evidence,fetcher,s,report)
                 ai.current_scan_evidence=list({x.id:x for x in [*ev,*getattr(ai,'current_scan_evidence',[]),*evidence]}.values())
@@ -626,78 +666,83 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                 checkpoint(root,run,t,evidence,'evidence_snapshot',[{'source':e.public(),'text':e.text,'sha256':digest(e.text)} for e in evidence],report)
             p=prompt(root,'article_writer')
             try:
-                restored=recoverable.get(topic_key(t))
-                if restored:
-                    brief,article,checkpoint_path=restored
-                    report['resumed_checkpoints'].append({'topic_id':topic_key(t),'path':checkpoint_path,'fresh_evidence_validated':not bool(validate_claims(article,evidence)),'local_claim_errors':validate_claims(article,evidence)})
-                    checkpoint(root,run,t,evidence,'research_brief',brief,report)
-                    checkpoint(root,run,t,evidence,'revision',article,report)
-                    report['research_reports'].append({'topic':t.title,'status':'verified_structure_resumed','errors':[],**dossier_info(evidence)})
+                if recovery_item is not None:
+                    restored=None
+                    brief,article,plan=recovery_item.brief,recovery_item.article,recovery_item.plan
+                    checkpoint(root,run,t,evidence,'same_run_completion_entry',{'article_digest':digest(article.model_dump()),'previous_errors':list(recovery_item.errors),'previous_path':recovery_item.path},report)
                 else:
-                    rp=prompt(root,'research_brief')
-                    policy=source_policy(t,evidence,s)
-                    rd={'topic':t.model_dump(),'source_dossier':dossier_info(evidence),'source_policy':policy}
-                    if clean_run:
-                        from .trends import editorial_discovery_class
-                        label,reason=editorial_discovery_class(evidence[0],s)
-                        rd['discovery_classification']={'class':label,'reason':reason}
-                    from .published import research_related
-                    rd['published_related']=research_related(t,evidence,getattr(ai,'published_posts',[]))
-                    ai.stage='research_brief'
-                    research_data=bounded_data(evidence,rd,rp,s,ResearchBrief)
-                    if clean_run:
-                        from .research import prepare_research_request,resolve_research_anchors
-                        rp+='\nIf research_anchor_registry is present, prefer exact anchor_id in excerpt with the matching source ID. Raw exact quotations remain allowed; do not invent IDs.'
-                        research_data=prepare_research_request(evidence,bounded_data(evidence,rd,rp,s,ResearchBrief),rp,s,ResearchBrief)
-                    raw_brief=ai.ask(rp,research_data,ResearchBrief,max_output=8000)
-                    if clean_run: raw_brief=resolve_research_anchors(raw_brief,research_data,evidence)
-                    brief,fixes=normalize_brief(raw_brief,evidence)
-                    report.setdefault('citation_normalizations',[]).extend({'topic_id':topic_key(t),'stage':ai.stage,**f} for f in fixes)
-                    brief_errors=validate_brief(brief,t,evidence,s)
-                    checkpoint(root,run,t,evidence,ai.stage,brief,report,brief_errors)
-                    report['research_reports'].append({'topic':t.title,'status':'rejected' if brief_errors else 'verified_structure','errors':brief_errors,**dossier_info(evidence)})
-                    if brief_errors and clean_run:
-                        from .research import repair_findings
-                        brief=repair_findings(root,s,t,brief,evidence,ai,bounded_data,checkpoint)
-                        brief_errors=validate_brief(brief,t,evidence,s)
-                        checkpoint(root,run,t,evidence,'research_finding_result',brief,report,brief_errors)
-                        report['research_reports'].append({'topic':t.title,'status':'rejected' if brief_errors else 'verified_structure_after_repair','errors':brief_errors,**dossier_info(evidence)})
-                    # Legacy or structure-only fallback. Do not regenerate all
-                    # already-good factual findings after a failed anchor repair.
-                    if brief_errors and (not clean_run or all('structure' in x or 'concrete reader outcome' in x or 'search intent' in x or 'concrete goal' in x for x in brief_errors)):
-                        # One targeted correction instead of abandoning the candidate for a fixable schema/evidence mistake.
-                        ai.stage='research_repair'
-                        correction={**rd,'previous_brief':brief.model_dump(),'validation_errors':brief_errors}
-                        repair_prompt=rp+'\nSửa chính xác các lỗi kiểm tra; không thêm dữ kiện không có trong nguồn.'
-                        fixed=ai.ask(repair_prompt,bounded_data(evidence,correction,repair_prompt,s,ResearchBrief),ResearchBrief,max_output=8000)
-                        if clean_run: fixed=fixed.model_copy(update={'findings':brief.findings})
-                        brief,fixes=normalize_brief(fixed,evidence)
+                    restored=recoverable.get(topic_key(t))
+                    if restored:
+                        brief,article,checkpoint_path=restored
+                        report['resumed_checkpoints'].append({'topic_id':topic_key(t),'path':checkpoint_path,'fresh_evidence_validated':not bool(validate_claims(article,evidence)),'local_claim_errors':validate_claims(article,evidence)})
+                        checkpoint(root,run,t,evidence,'research_brief',brief,report)
+                        checkpoint(root,run,t,evidence,'revision',article,report)
+                        report['research_reports'].append({'topic':t.title,'status':'verified_structure_resumed','errors':[],**dossier_info(evidence)})
+                    else:
+                        rp=prompt(root,'research_brief')
+                        policy=source_policy(t,evidence,s)
+                        rd={'topic':t.model_dump(),'source_dossier':dossier_info(evidence),'source_policy':policy}
+                        if clean_run:
+                            from .trends import editorial_discovery_class
+                            label,reason=editorial_discovery_class(evidence[0],s)
+                            rd['discovery_classification']={'class':label,'reason':reason}
+                        from .published import research_related
+                        rd['published_related']=research_related(t,evidence,getattr(ai,'published_posts',[]))
+                        ai.stage='research_brief'
+                        research_data=bounded_data(evidence,rd,rp,s,ResearchBrief)
+                        if clean_run:
+                            from .research import prepare_research_request,resolve_research_anchors
+                            rp+='\nIf research_anchor_registry is present, prefer exact anchor_id in excerpt with the matching source ID. Raw exact quotations remain allowed; do not invent IDs.'
+                            research_data=prepare_research_request(evidence,bounded_data(evidence,rd,rp,s,ResearchBrief),rp,s,ResearchBrief)
+                        raw_brief=ai.ask(rp,research_data,ResearchBrief,max_output=8000)
+                        if clean_run: raw_brief=resolve_research_anchors(raw_brief,research_data,evidence)
+                        brief,fixes=normalize_brief(raw_brief,evidence)
                         report.setdefault('citation_normalizations',[]).extend({'topic_id':topic_key(t),'stage':ai.stage,**f} for f in fixes)
                         brief_errors=validate_brief(brief,t,evidence,s)
                         checkpoint(root,run,t,evidence,ai.stage,brief,report,brief_errors)
-                        report['research_reports'].append({'topic':t.title,'status':'rejected' if brief_errors else 'verified_structure_after_repair','errors':brief_errors,**dossier_info(evidence)})
-                    if brief_errors:
+                        report['research_reports'].append({'topic':t.title,'status':'rejected' if brief_errors else 'verified_structure','errors':brief_errors,**dossier_info(evidence)})
+                        if brief_errors and clean_run:
+                            from .research import repair_findings
+                            brief=repair_findings(root,s,t,brief,evidence,ai,bounded_data,checkpoint)
+                            brief_errors=validate_brief(brief,t,evidence,s)
+                            checkpoint(root,run,t,evidence,'research_finding_result',brief,report,brief_errors)
+                            report['research_reports'].append({'topic':t.title,'status':'rejected' if brief_errors else 'verified_structure_after_repair','errors':brief_errors,**dossier_info(evidence)})
+                        # Legacy or structure-only fallback. Do not regenerate all
+                        # already-good factual findings after a failed anchor repair.
+                        if brief_errors and (not clean_run or all('structure' in x or 'concrete reader outcome' in x or 'search intent' in x or 'concrete goal' in x for x in brief_errors)):
+                            # One targeted correction instead of abandoning the candidate for a fixable schema/evidence mistake.
+                            ai.stage='research_repair'
+                            correction={**rd,'previous_brief':brief.model_dump(),'validation_errors':brief_errors}
+                            repair_prompt=rp+'\nSửa chính xác các lỗi kiểm tra; không thêm dữ kiện không có trong nguồn.'
+                            fixed=ai.ask(repair_prompt,bounded_data(evidence,correction,repair_prompt,s,ResearchBrief),ResearchBrief,max_output=8000)
+                            if clean_run: fixed=fixed.model_copy(update={'findings':brief.findings})
+                            brief,fixes=normalize_brief(fixed,evidence)
+                            report.setdefault('citation_normalizations',[]).extend({'topic_id':topic_key(t),'stage':ai.stage,**f} for f in fixes)
+                            brief_errors=validate_brief(brief,t,evidence,s)
+                            checkpoint(root,run,t,evidence,ai.stage,brief,report,brief_errors)
+                            report['research_reports'].append({'topic':t.title,'status':'rejected' if brief_errors else 'verified_structure_after_repair','errors':brief_errors,**dossier_info(evidence)})
+                        if brief_errors:
+                            report['rejected_topics']+=1; rejected_hold(state,t,evidence); pending_remove(state,t); state.save(); continue
+                    if restored and skip_published(t,evidence,'restored_draft',article): continue
+                    brief,plan,plan_errors=prepare_plan(root,s,t,brief,evidence,ai,prompt,bounded_data,checkpoint)
+                    if plan_errors:
+                        report['research_reports'].append({'topic':t.title,'status':'prewrite_rejected','errors':plan_errors,**dossier_info(evidence)})
                         report['rejected_topics']+=1; rejected_hold(state,t,evidence); pending_remove(state,t); state.save(); continue
-                if restored and skip_published(t,evidence,'restored_draft',article): continue
-                brief,plan,plan_errors=prepare_plan(root,s,t,brief,evidence,ai,prompt,bounded_data,checkpoint)
-                if plan_errors:
-                    report['research_reports'].append({'topic':t.title,'status':'prewrite_rejected','errors':plan_errors,**dossier_info(evidence)})
-                    report['rejected_topics']+=1; rejected_hold(state,t,evidence); pending_remove(state,t); state.save(); continue
-                if not restored:
-                    if clean_run and deep_enabled(s) and s.prompt_format_policy=='adaptive' and s.draft_generation_policy=='section_first':
-                        from .drafting import draft_article
-                        raw=draft_article(root,s,t,evidence,brief,plan,ai,prompt,bounded_data,checkpoint)
-                    else:
-                        data=bounded_data(evidence,{'topic':t.model_dump(),'research_brief':brief.model_dump(),'editorial_plan':plan.model_dump(),'website':s.target_website,'language':s.language,'writing_contract':writing_contract(None,t,s),'source_policy':source_policy(t,evidence,s)},p,s,Article)
-                        ai.stage='draft'
-                        raw=ai.ask(p,data,Article)
-                    article,fixes=normalize_article(raw,evidence,canonicalize=s.prompt_format_policy!='adaptive')
-                    report.setdefault('citation_normalizations',[]).extend({'topic_id':topic_key(t),'stage':ai.stage,**f} for f in fixes)
-                    checkpoint(root,run,t,evidence,'draft',article,report)
-                active+=1
+                    if not restored:
+                        if clean_run and deep_enabled(s) and s.prompt_format_policy=='adaptive' and s.draft_generation_policy=='section_first':
+                            from .drafting import draft_article
+                            raw=draft_article(root,s,t,evidence,brief,plan,ai,prompt,bounded_data,checkpoint)
+                        else:
+                            data=bounded_data(evidence,{'topic':t.model_dump(),'research_brief':brief.model_dump(),'editorial_plan':plan.model_dump(),'website':s.target_website,'language':s.language,'writing_contract':writing_contract(None,t,s),'source_policy':source_policy(t,evidence,s)},p,s,Article)
+                            ai.stage='draft'
+                            raw=ai.ask(p,data,Article)
+                        article,fixes=normalize_article(raw,evidence,canonicalize=s.prompt_format_policy!='adaptive')
+                        report.setdefault('citation_normalizations',[]).extend({'topic_id':topic_key(t),'stage':ai.stage,**f} for f in fixes)
+                        checkpoint(root,run,t,evidence,'draft',article,report)
+                    active+=1
                 if skip_published(t,evidence,'before_review',article): continue
                 starting_deficit=measure_depth(article,t,s)['deficit'] if deep_enabled(s) else 0
-                report['completion_queue'].append({'topic_id':topic_key(t),'title':t.title,'resumed':bool(restored),'starting_deficit':starting_deficit})
+                report['completion_queue'].append({'topic_id':topic_key(t),'title':t.title,'resumed':bool(restored),'current_run_recovery':recovery_item is not None,'starting_deficit':starting_deficit})
                 article,review,errors,warnings,count=repair_and_review(root,s,t,article,evidence,brief,ai,state.data['history'],scoring,resumed=bool(restored),plan=plan)
                 if skip_published(t,evidence,'before_export',article):
                     report['completion_queue'][-1].update(status='duplicate',disposition='published_skip')
@@ -719,6 +764,10 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                 report['completion_queue'][-1].update(status=status,ending_deficit=measure_depth(article,t,s)['deficit'] if deep_enabled(s) else 0)
                 from .lifecycle import record_attempt
                 record_attempt(state,t,article,path,status,run)
+                if recovery_item is not None:
+                    report.setdefault('current_run_recovery',[]).append({**current_queue.detail(recovery_item),'action':'finished','outcome':status,'path':path,'new_digest':digest(article.model_dump()),'remaining_errors':errors})
+                    for prev in report['completion_queue'][:-1]:
+                        if prev['topic_id']==topic_key(t) and prev.get('disposition')=='current_run_recovery_candidate': prev['disposition']='recovered_in_current_run' if status=='ready' else 'recovery_attempt_finished'
                 if status=='ready':
                     report['ready_output_paths'].append(path)
                     if topic_key(t) in report['editorial_progress']: report['editorial_progress'][topic_key(t)].update(publishable=False,machine_accepted=True,human_approval_status='pending',ready_path=path,last_quality_score=review.get('quality_score',0),remaining_errors=[])
@@ -728,9 +777,14 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                     state.data.get('completion_stalls',{}).pop(topic_key(t),None)
                 else:
                     report['rejected_output_paths'].append(path)
-                    report['rejected_topics']+=1
+                    report['rejected_topics']+=int(recovery_item is None)
                     if clean_run:
                         report['completion_queue'][-1]['disposition']='archived_not_queued'
+                        if recovery_enabled and recovery_item is None:
+                            item=current_queue.offer(score,t,evidence,article,brief,plan,review,errors,measure_depth(article,t,s)['deficit'],path,s.min_article_quality_score)
+                            if item is not None:
+                                report['completion_queue'][-1]['disposition']='current_run_recovery_candidate'
+                                report.setdefault('current_run_recovery',[]).append({**current_queue.detail(item),'action':'offered'})
                     elif deep_enabled(s):
                         key=topic_key(t); stalls=state.data.setdefault('completion_stalls',{})
                         ending=measure_depth(article,t,s)['deficit']; prior=stalls.get(key,{})
@@ -794,14 +848,19 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
             finally:
                 if clean_run:
                     key=topic_key(t)
-                    report.setdefault('candidate_runtime',[]).append({'topic_id':key,'elapsed_seconds':round(time.monotonic()-candidate_started,2),'api_requests':report['api_requests']-candidate_requests,'reached_review':key in report.get('latest_quality_reviews',{}),'remaining_seconds':round(ai.remaining_seconds(),2) if getattr(ai,'deadline',None) is not None else None})
+                    report.setdefault('candidate_runtime',[]).append({'topic_id':key,'elapsed_seconds':round(time.monotonic()-candidate_started,2),'api_requests':report['api_requests']-candidate_requests,'reached_review':key in report.get('latest_quality_reviews',{}),'current_run_recovery':recovery_item is not None,'remaining_seconds':round(ai.remaining_seconds(),2) if getattr(ai,'deadline',None) is not None else None})
                 ai.end_candidate()
-        report['candidate_budget'].update(manuscripts_attempted=active,research_attempted=research_trials,goal_met=report['generated_articles']>=limit)
+        report['candidate_budget'].update(manuscripts_attempted=active,research_attempted=research_trials,same_run_recovery_attempts=len(current_queue.attempted),goal_met=report['generated_articles']>=limit)
         report['generation_metrics']=generation_metrics(report,active)
         if not report['generated_articles'] and not report['quality_gate_results'] and report.get('published_duplicates_skipped',0) and not any(x.get('status') in ('processing_failed','prewrite_rejected','rejected') for x in report['research_reports']):
             report['status']='NO_QUALIFIED_TOPICS'; return
         report['status']='SUCCESS' if report['generated_articles'] and not report['sources_failed'] and not any(x['status']!='ready' for x in report['quality_gate_results']) and not any(x['status']=='processing_failed' for x in report['research_reports']) else 'PARTIAL_SUCCESS' if report['generated_articles'] else 'FAILED' if any(x['status']=='processing_failed' for x in report['research_reports']) else 'DEFERRED' if report.get('candidate_deferrals') or (deep_enabled(s) and any(x.get('disposition')=='resume' for x in report['completion_queue'])) else 'QUALITY_REJECTED' if report['quality_gate_results'] or report['research_reports'] else 'FAILED'
     finally:
+        if 'current_queue' in locals():
+            for row in report.get('completion_queue',[]):
+                if row.get('disposition')=='current_run_recovery_candidate':
+                    row['disposition']='archived_not_queued'
+                    report.setdefault('current_run_recovery',[]).append({'topic_id':row['topic_id'],'action':'closed','reason':'goal_met' if report['generated_articles']>=limit else 'runtime_or_recovery_bound_or_interruption'})
         if 'active' in locals():
             report['generation_metrics']=generation_metrics(report,active)
             if 'candidate_budget' in report: report['candidate_budget'].update(manuscripts_attempted=active,research_attempted=research_trials,goal_met=report['generated_articles']>=limit)

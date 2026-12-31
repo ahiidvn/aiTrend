@@ -84,7 +84,7 @@ def material_quantity_spans(text):
 # Output actions have distinct semantics. An editing claim may be supported by
 # editing documentation, but editing alone cannot establish export of SVG.
 ACTION_PAIRS={
- 'edit':(r'\b(?:chinh sua|sua anh|bien tap|thay doi)\b',r'\b(?:edit\w*|modify\w*|adjust\w*|chinh sua|thay doi)\b'),
+ 'edit':(r'\b(?:chinh sua|sua anh|bien tap|thay doi (?:tep|file|cau hinh|noi dung|hinh anh|anh|du lieu|doi tuong))\b',r'\b(?:edit\w*|modify\w*|adjust\w*|chinh sua|thay doi)\b'),
  'split':(r'\b(?:tach lop|tach doi tuong|tach thanh phan|co lap)\b',r'\b(?:split\w*|separat\w*|isolat\w*|detach\w*|tach lop|co lap)\b'),
  'export':(r'\b(?:xuat (?:tep|file|svg|pdf|png|jpeg|json|csv)|xuat ra|tai xuong)\b',r'\b(?:export\w*|download\w*|save as|output\w*|xuat|tai xuong)\b'),
  'generate':(r'\b(?:tao (?:anh|video|tep|hinh anh|noi dung|ma nguon)|sinh (?:anh|ma|noi dung))\b',r'\b(?:generat\w*|creat\w*|produc\w*|render\w*|tao|sinh)\b'),
@@ -104,9 +104,31 @@ def action_defects(claim,quote):
     return out
 
 
+def documented_setup_action(quote):
+    # Explicit user-invoked commands, including flattened README passages.
+    # Read-only flags override a generic executable name. Never infer that an
+    # application can edit user data simply because it can be installed/run.
+    v=fold(quote)
+    return bool(re.search(r'(?<![\w-])(?:git\s+clone\s+\S+|(?:pnpm|npm|yarn|bun)\s+(?:install|run\s+build|build|add\s+\S+)|docker\s+(?:volume\s+create|network\s+create|run|compose\s+up)\b|mkdir\s+\S+|pip3?\s+install\s+\S+|(?:pnpm|npm)\s+(?:run\s+)?(?:start|dev)\b)',v))
+
+
 def write_action_present(quote):
     v=fold(quote)
+    if documented_setup_action(quote): return True
     return any(re.search(source,v) for _,source in ACTION_PAIRS.values()) or bool(re.search(r'\b(?:add\w*|writ\w*|updat\w*|delet\w*|cancel\w*|book\w*|schedul\w*|sync\w*|them|cap nhat|xoa|huy|gui|dong bo)\b',v))
+
+
+def write_supports_claim(claim,quote,statement_class='factual_claim'):
+    """Reject an installation-only source for an unrelated product write claim."""
+    if documented_setup_action(quote):
+        if statement_class=='documented_instruction' and re.search(r'\b(?:clone|clon|sao chep kho|cai dat|tai (?:cac )?phu thuoc|build|bien dich|khoi chay|tao volume|tao thu muc|pnpm|npm|git|docker)\b',fold(claim)) and not re.search(r'\btu dong\b',fold(claim)):
+            return True
+        # A setup command alone is not an action performed by the product.
+        # Remove the narrow literal setup cue before testing other source verbs.
+        # Positive lexical evidence for the actual requested action is still
+        # only a necessary condition; independent entailment is mandatory.
+        return not action_defects(claim,quote) and any(re.search(article,fold(claim)) and re.search(source,fold(quote)) for article,source in ACTION_PAIRS.values())
+    return write_action_present(quote)
 
 
 def evidence_options(text,evidence,preferred=(),limit=12):

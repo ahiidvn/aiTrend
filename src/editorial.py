@@ -47,7 +47,13 @@ def _code_urls_allowed(text,evidence,*,allow_loopback=False):
                 if u.hostname in ('localhost','127.0.0.1','::1') and u.scheme in ('http','https') and not u.username and not u.password and '\\' not in raw:
                     # Only a literal code example; network.Fetcher still rejects loopback.
                     if u.port is None or 1<=u.port<=65535: continue
-            if canonical_url(raw) not in allowed: return False
+            u=urlsplit(raw)
+            if u.username or u.password or '\\' in raw: return False
+            canon=canonical_url(raw)
+            if canon not in allowed:
+                # Artifact URL must occur literally in a collected document.
+                # Do not treat Markdown links or arbitrary same-host URLs as permission.
+                if u.scheme!='https' or not any(raw in re.findall(r'https?://[^\s\"\'<>`]+',e.text,re.I) for e in evidence): return False
         except (FetchError,ValueError): return False
     return True
 
@@ -76,6 +82,24 @@ def _allowed_markdown_content(text,evidence,*,adaptive=False):
     return not re.search(r'https?://|\[[^\]]*\]\s*\(|<\s*/?\s*(?:script|iframe|img|div|p|a|h[1-6]|style|form|object|svg)\b',''.join(visible),re.I)
 
 
+def workflow_format_reason(step,field,evidence):
+    value=getattr(step,field)
+    if '\r' in value or re.search(r'<\s*/?\s*(?:script|iframe|img|style|object|svg|form|a)\b',value,re.I): return 'Unsafe workflow markup'
+    if field!='prompt' and '```' in value: return 'Fence outside workflow prompt'
+    if step.kind=='action' and field=='prompt' and ('```' in value or re.search(r'https?://',value,re.I)): return 'Action must not contain executable URL'
+    if not re.search(r'https?://',value,re.I): return ''
+    if field=='title': return 'URL in workflow title'
+    if field=='prompt' and step.kind!='action':
+        return '' if _code_urls_allowed(value,evidence,allow_loopback=True) else 'Unverified literal URL in workflow prompt'
+    # A command duplicated in input is literal display, not a second instruction.
+    from .technical_qa import logical_lines,shell_like,product_names
+    if step.kind=='command' and field=='input' and logical_lines(value)==logical_lines(step.prompt) and all(shell_like(x,product_names(evidence)) for x in logical_lines(value)):
+        return '' if _code_urls_allowed(value,evidence,allow_loopback=True) else 'Unverified command URL'
+    # Other fields are prose: URLs must be explicitly delimited literal code.
+    stripped=re.sub(r'`([^`\n]+)`',lambda m: '' if _code_urls_allowed(m[1],evidence,allow_loopback=True) else m[0],value)
+    return 'Workflow URL outside approved literal context' if re.search(r'https?://',stripped,re.I) else ''
+
+
 def formatting_locations(a,evidence,s):
     """Report exact fields, not ambiguous aggregate URL/HTML messages."""
     rows=[]
@@ -87,8 +111,8 @@ def formatting_locations(a,evidence,s):
     for i,step in enumerate(a.workflow_steps,1):
         for field in ('title','input','prompt','expected_output','validation','handoff'):
             value=getattr(step,field)
-            if re.search(r'https?://|<[^>]+>|```',value,re.I) and (field!='prompt' or not _code_urls_allowed(value,evidence,allow_loopback=True) or step.kind=='action'):
-                rows.append({'block_id':f'workflow_{i}','field':field,'text':value[:500],'reason':'Workflow URL/markup outside allowed literal context'})
+            reason=workflow_format_reason(step,field,evidence)
+            if reason: rows.append({'block_id':f'workflow_{i}','field':field,'text':value[:500],'reason':reason})
     return rows
 
 
@@ -141,10 +165,7 @@ def validate_article(a,t,evidence,history,s=None,*,raw_errors=False):
                 if not flexible and step.kind=='ai_prompt' and len(words(step.prompt))<35: errors.append('Prompt step too short to be actionable')
                 if not flexible and step.kind in ('command','action') and (len(words(step.input))+len(words(step.expected_output))+len(words(step.validation))+len(words(step.handoff))<20 or len(words(step.validation))<4): errors.append('Practical step lacks concrete context or verification')
                 if flexible:
-                    outside=(step.title,step.input,step.expected_output,step.validation,step.handoff)
-                    if any('```' in x or '\r' in x or re.search(r'https?://|<\s*/?\s*(?:script|iframe|img|style)\b',x,re.I) for x in outside) or '\r' in step.prompt or not _code_urls_allowed(step.prompt,evidence,allow_loopback=True):
-                        errors.append('Invalid prompt formatting or unsafe URL')
-                    if step.kind=='action' and ('```' in step.prompt or re.search(r'<\s*/?\s*(?:script|iframe|img|style)\b|https?://',step.prompt,re.I)):
+                    if any(workflow_format_reason(step,field,evidence) for field in ('title','input','prompt','expected_output','validation','handoff')):
                         errors.append('Invalid prompt formatting or unsafe URL')
                 else:
                     if any('```' in x or '\r' in x or re.search(r'https?://|<\s*/?\s*(?:script|iframe|img|style)\b',x,re.I) for x in (step.title,step.input,step.expected_output,step.validation,step.handoff)) or '```' in step.prompt or '\r' in step.prompt or re.search(r'<\s*/?\s*(?:script|iframe|img|style)\b',step.prompt,re.I) or (not _code_urls_allowed(step.prompt,evidence) if step.kind=='command' else bool(re.search(r'https?://',step.prompt,re.I))): errors.append('Invalid prompt formatting or unsafe URL')
@@ -353,7 +374,7 @@ def quality_markdown(report):
         for k,x in r['publication_qa'].items(): lines.append('- '+markdown_escape(k+': '+x['verdict']+' — '+x['block_id']+' — '+x['reason']))
     strict=r.get('strict_release') or {}
     if strict:
-        lines.extend(['','## Kiểm tra phát hành độc lập v3.2.8', '- Kết quả: '+('Đạt' if strict.get('passed') else 'Không đạt'), '- Đơn vị văn bản: '+str(strict.get('unit_count',0)), '- Bản kiểm tra gắn với digest bài và nguồn; không thay thế kiểm duyệt con người.'])
+        lines.extend(['','## Kiểm tra phát hành độc lập v3.2.9', '- Kết quả: '+('Đạt' if strict.get('passed') else 'Không đạt'), '- Đơn vị văn bản: '+str(strict.get('unit_count',0)), '- Bản kiểm tra gắn với digest bài và nguồn; không thay thế kiểm duyệt con người.'])
         for batch in strict.get('batches',[]):
             for g in batch.get('gates',[]): lines.append('- '+markdown_escape(g['gate_id']+': '+g['verdict']+' — '+g['reason']))
             for f in batch.get('features',[]): lines.append('- '+markdown_escape(f['name']+' — Việt Nam: '+f['vietnam']+' — '+f['verdict']))

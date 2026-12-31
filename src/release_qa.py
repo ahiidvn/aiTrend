@@ -25,15 +25,24 @@ def contract(article):
             'rule':'Every decision must be pass or revise, identify a real block and a specific reason. No quotation copying, no additional word threshold, no score compensation.'}
 
 
-def errors(review,article,evidence=None,related=None):
+def invalid_decisions(review,article):
     qa=getattr(review,'publication_qa',None)
-    if qa is None: return ['Publication QA decisions missing']
+    if qa is None: return list(CRITERIA)
     ids=set(contract(article)['block_ids']); out=[]
     for key in CRITERIA:
         item=getattr(qa,key)
         reason=item.reason.strip()
-        if item.block_id not in ids or not reason or reason.casefold() in {'pass','ok','yes','good','đạt','tốt','hợp lệ'}:
-            out.append('Publication QA record invalid: '+key)
+        if item.block_id not in ids or not reason or reason.casefold() in {'pass','ok','yes','good','đạt','tốt','hợp lệ'}: out.append(key)
+    return out
+
+
+def errors(review,article,evidence=None,related=None):
+    qa=getattr(review,'publication_qa',None)
+    if qa is None: return ['Publication QA decisions missing']
+    invalid=set(invalid_decisions(review,article)); out=[]
+    for key in CRITERIA:
+        item=getattr(qa,key)
+        if key in invalid: out.append('Publication QA record invalid: '+key)
         if item.verdict!='pass': out.append('Publication QA requires revision: '+key+' at '+item.block_id)
     if evidence is not None:
         from .evidence_release import errors as evidence_errors
