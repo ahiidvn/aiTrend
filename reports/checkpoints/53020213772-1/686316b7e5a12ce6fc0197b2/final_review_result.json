@@ -1,0 +1,692 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "final_review_result",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T18:51:59.916990+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T18:54:58.793255+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [
+    "Risk evidence requires revision: section_4:003836ad99ff",
+    "Quality score below threshold"
+  ],
+  "data": {
+    "scores": {
+      "accuracy": 18,
+      "sources": 14,
+      "depth": 13,
+      "utility": 13,
+      "originality": 8,
+      "seo": 8,
+      "vietnamese": 9,
+      "formatting": 5
+    },
+    "supported": true,
+    "original": true,
+    "fake_experience": false,
+    "factual_issues": [],
+    "issues": [],
+    "improvements": [],
+    "criterion_notes": {
+      "accuracy": "Các thông tin và nhận định trong bài bám sát nguồn chính thức từ GitHub Blog và phỏng vấn Niels Provos, không có lỗi thực tế.",
+      "sources": "Sử dụng nguồn chính thức duy nhất là bài phỏng vấn Niels Provos trên GitHub Blog với các đoạn trích dẫn được đối chiếu chính xác.",
+      "depth": "Phân tích có chiều sâu về tư duy bảo mật hệ thống, từ cơ chế bcrypt thích ứng đến honeypot và hệ thống bất biến.",
+      "utility": "Cung cấp góc nhìn thực tiễn về việc rà soát mã nguồn cũ và phương pháp vận hành honeypot để quan sát prompt injection.",
+      "originality": "Lập luận mạch lạc, tổ chức góc nhìn phân tích từ nguồn thay vì sao chép thô, mang lại giá trị tổng hợp tốt.",
+      "seo": "Tiêu đề, mô tả và cấu trúc bài viết đáp ứng tốt nhu cầu tìm kiếm thông tin về bảo mật và tư duy thiết kế hệ thống.",
+      "vietnamese": "Ngôn ngữ tiếng Việt tự nhiên, mạch lạc, thuật ngữ kỹ thuật chính xác và giữ được giọng điệu trao đổi chuyên môn.",
+      "formatting": "Bố cục Markdown rõ ràng, các phần được chia tách hợp lý, sẵn sàng cho việc xuất bản trên blog công nghệ."
+    },
+    "reader_value": {
+      "answer_complete": true,
+      "specific_analysis": true,
+      "actionable": true,
+      "coherent": true,
+      "natural_language": true,
+      "metadata_faithful": true
+    },
+    "blocking_issues": [],
+    "publication_qa": {
+      "technical_accuracy": {
+        "verdict": "pass",
+        "block_id": "section_2",
+        "reason": "Các cơ chế kỹ thuật như bcrypt và honeypot được mô tả chính xác theo nội dung nguồn."
+      },
+      "reader_journey": {
+        "verdict": "pass",
+        "block_id": "intro",
+        "reason": "Mạch văn dẫn dắt người đọc từ vấn đề thực tế đến giải pháp và bài học tư duy một cách logic."
+      },
+      "data_and_cost": {
+        "verdict": "pass",
+        "block_id": "section_3",
+        "reason": "Không có tuyên bố sai lệch về chi phí hay dữ liệu nhạy cảm."
+      },
+      "scope_and_title": {
+        "verdict": "pass",
+        "block_id": "metadata",
+        "reason": "Tiêu đề và mô tả phản ánh đúng phạm vi phân tích cuộc phỏng vấn."
+      },
+      "editorial_contribution": {
+        "verdict": "pass",
+        "block_id": "section_5",
+        "reason": "Đóng góp góc nhìn phân tích sắc sảo về việc thiết kế hệ thống bất biến."
+      },
+      "voice_and_density": {
+        "verdict": "pass",
+        "block_id": "conclusion",
+        "reason": "Giọng văn blog tự nhiên, cấu trúc chặt chẽ, không chứa thông tin lan man."
+      }
+    },
+    "risk_checks": [
+      {
+        "risk_id": "section_4:003836ad99ff",
+        "verdict": "insufficient",
+        "source_id": "fa13e0a87dca4e65",
+        "excerpt": "of projects like curl and FFmpeg have been flooded with low-quality AI-generated security reports. Many maintain their projects on the side, so money alone won’t help. They need a way to tell real vulnerabilities from false alarms. The point is not, can you find potential",
+        "rationale": "The provided passages discuss the need to distinguish real vulnerabilities from false alarms using automated workflows or proof-of-concept exploits, but they do not explicitly contain the exact claim that automated workflows specifically ensure long-term system sustainability as stated in the passage.",
+        "correction": "Bổ sung hoặc điều chỉnh tuyên bố để phản ánh chính xác nội dung nguồn rằng các công cụ tự động giúp phân biệt lỗ hổng thực tế và cảnh báo sai."
+      }
+    ],
+    "related_checks": [],
+    "quality_article_digest": "8988c2cb6044dce27271eb95c7965a541ac90ceb695dc65472e18ef18b168b39",
+    "quality_score": 88.0,
+    "stage": "final_review_after_semantic_patch_1",
+    "deterministic_errors": [],
+    "gate_errors": [
+      "Risk evidence requires revision: section_4:003836ad99ff",
+      "Quality score below threshold"
+    ],
+    "word_count": 1724,
+    "content_audit": {
+      "depth": {
+        "contract": {
+          "minimum_narrative_words": 1350,
+          "target_narrative_words": 1800,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 135,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 324,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": false,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 5,
+          "maximum_sections": 7
+        },
+        "narrative_words": 1508,
+        "introduction_words": 114,
+        "conclusion_words": 118,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Khi mã nguồn cũ trở thành gánh nặng",
+            "words": 229,
+            "paragraph_words": [
+              118,
+              111
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Bcrypt và triết lý thích ứng trong bảo mật",
+            "words": 223,
+            "paragraph_words": [
+              113,
+              110
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Honeypot: Từ bẫy mạng đến lá chắn cho AI",
+            "words": 207,
+            "paragraph_words": [
+              89,
+              118
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Xác thực lỗ hổng trong kỷ nguyên AI",
+            "words": 325,
+            "paragraph_words": [
+              122,
+              128,
+              75
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 5,
+            "heading": "Xây dựng hệ thống bằng các bất biến",
+            "words": 292,
+            "paragraph_words": [
+              147,
+              145
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 5,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Rà soát mã nguồn cũ trong dự án",
+            "kind": "action",
+            "context_words": {
+              "input": 14,
+              "expected_output": 17,
+              "validation": 21,
+              "handoff": 16
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Thiết lập môi trường honeypot để giám sát",
+            "kind": "action",
+            "context_words": {
+              "input": 13,
+              "expected_output": 18,
+              "validation": 18,
+              "handoff": 14
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "policy_version": "3.3.4",
+      "narrative_words": 1508,
+      "section_narrative_words": [
+        229,
+        223,
+        207,
+        325,
+        292
+      ],
+      "prompt_words": 69,
+      "repeated_long_sentence_count": 0,
+      "near_duplicate_paragraphs": 0,
+      "repeated_word_ratio": 0.0,
+      "generic_headings": [],
+      "potential_boilerplate_count": 0,
+      "keyword": "Niels Provos bcrypt honeypots AI agents",
+      "exact_keyword_occurrences": 0,
+      "errors": [],
+      "warnings": [
+        "Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition"
+      ],
+      "source_overlap": {
+        "method": "12-token contiguous overlap; prose only; collected evidence only",
+        "narrative_tokens": 1508,
+        "matched_tokens": 12,
+        "matched_ratio": 0.008,
+        "sources": [
+          {
+            "source_id": "fa13e0a87dca4e65",
+            "matched_words": 12
+          }
+        ],
+        "errors": [],
+        "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+      },
+      "verbatim_overlap_locations": {
+        "threshold_tokens": 20,
+        "matched_token_count": 0,
+        "locations": [],
+        "blocking_blocks": [],
+        "errors": []
+      },
+      "publication_checks": {
+        "errors": [],
+        "command_evidence": [],
+        "workflow_classification": [
+          {
+            "block_id": "workflow_1",
+            "declared_kind": "action",
+            "detected_kind": "action"
+          },
+          {
+            "block_id": "workflow_2",
+            "declared_kind": "action",
+            "detected_kind": "action"
+          }
+        ],
+        "syntax_checks": [],
+        "locations": [],
+        "scope": "Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim."
+      },
+      "style_diagnostics": {
+        "possible_repeated_ideas": [
+          {
+            "blocks": [
+              "section_4",
+              "section_4"
+            ],
+            "containment": 0.0,
+            "lexical_containment": 0.48,
+            "passages": [
+              "Thay vì đối mặt thủ công với sự quá tải thông tin, việc tích hợp quy trình phát hiện lỗ hổng dựa trên công cụ như Iron Curtain giúp tự động hóa quá trình xác thực và tái hiện các lỗ hổng thực sự. Niels Provos đã kiểm chứng điều này bằng cách xây dựng quy trình trong Iron Curtain và đã \"rediscovered the 16-year-old FFmpeg vulnerability\" (fa13e0a87dca4e65), từ đó giúp phân biệt giữa các vấn đề thực tế và các cảnh báo không xác định. Đối với những n",
+              "Quy trình nghiệm thu hiện đại đòi hỏi khả năng tái hiện lỗi bằng công cụ, biến báo cáo lý thuyết thành bằng chứng xác thực. Thay vì dành thời gian kiểm tra từng cảnh báo mơ hồ, việc sử dụng các workflow tự động giúp người bảo trì tập trung nguồn lực vào những lỗ hổng có khả năng gây hại thực sự, đảm bảo tính bền vững cho hệ thống trong dài hạn."
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          }
+        ],
+        "absolute_language_blocks": [
+          "section_4",
+          "section_5"
+        ],
+        "scope": "Advisory lexical cues only; reviewer must assess context, not penalize terms or impose a formula."
+      },
+      "planned_section_contributions": [
+        {
+          "index": 1,
+          "heading": "Khi mã nguồn cũ trở thành gánh nặng",
+          "reader_question": "Tại sao code đã vận hành ổn định hàng chục năm vẫn tiềm ẩn nguy cơ?",
+          "contribution": "Phân tích sự chủ quan của con người khi đánh giá mã cũ và tầm quan trọng của việc kiểm tra lại các commit lâu đời trong dự án.",
+          "knowledge_ids": [
+            "K001:1"
+          ]
+        },
+        {
+          "index": 2,
+          "heading": "Bcrypt và triết lý thích ứng trong bảo mật",
+          "reader_question": "Tại sao bcrypt lại trở thành tiêu chuẩn lâu dài cho mật khẩu?",
+          "contribution": "Giải thích cơ chế điều chỉnh độ trễ của bcrypt, một ví dụ tiêu biểu cho tư duy thiết kế hệ thống có tính đến sự phát triển của phần cứng.",
+          "knowledge_ids": [
+            "K003:1",
+            "K011:1"
+          ]
+        },
+        {
+          "index": 3,
+          "heading": "Honeypot: Từ bẫy mạng đến lá chắn cho AI",
+          "reader_question": "Làm sao để bảo vệ các AI agents trước tấn công prompt injection?",
+          "contribution": "Trình bày cách sử dụng honeypot làm mồi nhử kẻ tấn công và tại sao cần các chính sách xác định thay vì chỉ dựa vào LLM.",
+          "knowledge_ids": [
+            "K006:1",
+            "K007:1",
+            "K007:2"
+          ]
+        },
+        {
+          "index": 4,
+          "heading": "Xác thực lỗ hổng trong kỷ nguyên AI",
+          "reader_question": "Làm thế nào để phân biệt giữa cảnh báo bảo mật thật và nhiễu từ AI?",
+          "contribution": "Đề xuất quy trình rà soát dựa trên công cụ thay vì thủ công để quản lý các báo cáo từ mô hình AI, giúp người bảo trì tiết kiệm thời gian.",
+          "knowledge_ids": [
+            "K008:1",
+            "K008:2",
+            "K008:3"
+          ]
+        },
+        {
+          "index": 5,
+          "heading": "Xây dựng hệ thống bằng các bất biến",
+          "reader_question": "Phương pháp bảo mật nào hiệu quả nhất để ngăn chặn tấn công?",
+          "contribution": "Lập luận rằng việc thiết lập các bất biến (invariants) trong thiết kế hệ thống để loại bỏ hoàn toàn các loại hình tấn công hiệu quả hơn là cố gắng phát hiện chúng một cách hoàn hảo.",
+          "knowledge_ids": [
+            "K005:1",
+            "K009:1"
+          ]
+        }
+      ],
+      "current_scan_overlap": {
+        "documents_compared": 55,
+        "narrative_tokens": 1508,
+        "matched_words": 12,
+        "matched_ratio": 0.008,
+        "matches": [
+          {
+            "source_id": "fa13e0a87dca4e65",
+            "matched_words": 12,
+            "block_ids": [
+              "section_4"
+            ]
+          }
+        ],
+        "blocking_blocks": [],
+        "errors": [],
+        "limitations": "Only documents collected this run; exact same-language overlap, not all paraphrases/translations or unseen websites."
+      },
+      "release_qa_contract": {
+        "criteria": {
+          "technical_accuracy": "Correct capabilities, complete command/flag combinations, supported versions and inputs, prerequisites and negative constraints.",
+          "reader_journey": "A reader can follow the promised scope from preparation to an observable result, with failure handling; distinguish documented examples from actual execution.",
+          "data_and_cost": "Scope claims about keys, privacy, retention, security, networking and costs to the correct mode and provider; no unsupported guarantees.",
+          "scope_and_title": "Title, SEO, user questions and trend claims match evidenced scope; no implied full PCB checks from netlist-only analysis or popularity from novelty.",
+          "editorial_contribution": "Concrete original reasoning, fair alternatives/tradeoffs, useful scenario or decision method, not a translation, rewritten README or stitched sources.",
+          "voice_and_density": "Natural Vietnamese blogger voice, distinct purpose per section; no invented experience, bureaucratic filler, generic praise or repeated ideas."
+        },
+        "block_ids": [
+          "metadata",
+          "intro",
+          "section_1",
+          "section_2",
+          "section_3",
+          "section_4",
+          "section_5",
+          "workflow_1",
+          "workflow_2",
+          "conclusion",
+          "limitations"
+        ],
+        "rule": "Every decision must be pass or revise, identify a real block and a specific reason. No quotation copying, no additional word threshold, no score compensation."
+      },
+      "risk_passages": [
+        {
+          "risk_id": "section_4:003836ad99ff",
+          "block_id": "section_4",
+          "passage": "Thay vì dành thời gian kiểm tra từng cảnh báo mơ hồ, việc sử dụng các workflow tự động giúp người bảo trì tập trung nguồn lực vào những lỗ hổng có khả năng gây hại thực sự, đảm bảo tính bền vững cho hệ thống trong dài hạn.",
+          "kinds": [
+            "capability_or_cost"
+          ],
+          "context_hint": "ambiguous_guarantee"
+        }
+      ],
+      "access_conflicts": [],
+      "related_posts": []
+    },
+    "writing_contract": {
+      "minimum_total_words": 1350,
+      "target_total_words": 1800,
+      "minimum_narrative_words": 1350,
+      "target_narrative_words": 1800,
+      "minimum_sections": 4,
+      "target_sections": 6,
+      "target_words_per_section": 324,
+      "workflow_required": false,
+      "require_three_ai_prompts": false,
+      "minimum_ai_prompt_words": 0,
+      "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+      "minimum_developed_sections": 4,
+      "minimum_section_words": 135,
+      "minimum_paragraph_words": 35,
+      "minimum_developed_paragraphs": 2,
+      "target_ai_prompt_words": null,
+      "prompt_fields": {},
+      "minimum_ai_steps": 0,
+      "minimum_workflow_steps": 1,
+      "minimum_workflow_context_words": 0,
+      "prompt_format_policy": "adaptive",
+      "preferred_sections": 5,
+      "maximum_sections": 7,
+      "depth_profile": "deep",
+      "depth_measurement": {
+        "contract": {
+          "minimum_narrative_words": 1350,
+          "target_narrative_words": 1800,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 135,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 324,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": false,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 5,
+          "maximum_sections": 7
+        },
+        "narrative_words": 1508,
+        "introduction_words": 114,
+        "conclusion_words": 118,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Khi mã nguồn cũ trở thành gánh nặng",
+            "words": 229,
+            "paragraph_words": [
+              118,
+              111
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Bcrypt và triết lý thích ứng trong bảo mật",
+            "words": 223,
+            "paragraph_words": [
+              113,
+              110
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Honeypot: Từ bẫy mạng đến lá chắn cho AI",
+            "words": 207,
+            "paragraph_words": [
+              89,
+              118
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Xác thực lỗ hổng trong kỷ nguyên AI",
+            "words": 325,
+            "paragraph_words": [
+              122,
+              128,
+              75
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 5,
+            "heading": "Xây dựng hệ thống bằng các bất biến",
+            "words": 292,
+            "paragraph_words": [
+              147,
+              145
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 5,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Rà soát mã nguồn cũ trong dự án",
+            "kind": "action",
+            "context_words": {
+              "input": 14,
+              "expected_output": 17,
+              "validation": 21,
+              "handoff": 16
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Thiết lập môi trường honeypot để giám sát",
+            "kind": "action",
+            "context_words": {
+              "input": 13,
+              "expected_output": 18,
+              "validation": 18,
+              "handoff": 14
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "actual_total_words": 1724,
+      "actual_narrative_words": 1508,
+      "missing_total_words": 0,
+      "missing_narrative_words": 0,
+      "section_words": [
+        229,
+        223,
+        207,
+        325,
+        292
+      ],
+      "workflow_steps": [
+        {
+          "index": 1,
+          "kind": "action",
+          "words": 36,
+          "context_words": 68,
+          "validation_words": 21
+        },
+        {
+          "index": 2,
+          "kind": "action",
+          "words": 33,
+          "context_words": 63,
+          "validation_words": 18
+        }
+      ]
+    },
+    "editorial_version": "3.3.4",
+    "score_floors": {
+      "accuracy": 18,
+      "sources": 12,
+      "depth": 12,
+      "utility": 12,
+      "originality": 8,
+      "seo": 8,
+      "vietnamese": 8,
+      "formatting": 4
+    },
+    "gate_passed": false,
+    "audit_incomplete": false
+  }
+}

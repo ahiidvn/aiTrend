@@ -1,0 +1,215 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "research_finding_result",
+  "topic": {
+    "product": "f/prompts.chat",
+    "event": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+    "feature": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub prompt engineering projects"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "710168462d8390c6",
+      "63a9922cb422652d",
+      "24ef577624969e5e"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 11,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "710168462d8390c6",
+      "url": "https://github.com/f/prompts.chat",
+      "title": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+      "source": "GitHub prompt engineering projects",
+      "source_id": "github_prompts",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2022-12-05T13:54:13+00:00",
+      "updated": "2026-12-31T18:50:46+00:00",
+      "accessed": "2026-12-31T18:51:35.912061+00:00",
+      "author": "",
+      "signal": 181888,
+      "publisher": "github:f",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/f/prompts.chat",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2026-12-30T08:54:26+00:00",
+        "comments": 0,
+        "star_change": 15,
+        "observation_hours": 9.37
+      },
+      "technical_links": [
+        "https://github.com/f/prompts.chat/blob/main/SELF-HOSTING.md",
+        "https://github.com/f/prompts.chat/blob/main/DOCKER.md",
+        "https://github.com/f/prompts.chat/blob/main/CLAUDE-PLUGIN.md"
+      ]
+    },
+    {
+      "id": "63a9922cb422652d",
+      "url": "https://github.com/f/prompts.chat/blob/main/SELF-HOSTING.md",
+      "title": "prompts.chat/SELF-HOSTING.md at main · f/prompts.chat",
+      "source": "GitHub prompt engineering projects",
+      "source_id": "github_prompts",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T19:00:01.526820+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:f",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true,
+        "supplemental_official_doc": false,
+        "document_role": "project_documentation"
+      }
+    },
+    {
+      "id": "24ef577624969e5e",
+      "url": "https://github.com/f/prompts.chat/blob/main/DOCKER.md",
+      "title": "prompts.chat/DOCKER.md at main · f/prompts.chat",
+      "source": "GitHub prompt engineering projects",
+      "source_id": "github_prompts",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T19:00:02.609531+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:f",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true,
+        "supplemental_official_doc": false,
+        "document_role": "project_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "audience": "Lập trình viên và kỹ sư AI muốn tự triển khai thư viện quản lý prompt nội bộ cho tổ chức.",
+    "reader_problem": "Làm thế nào để tự host và cấu hình thư viện prompts.chat trên hạ tầng riêng với PostgreSQL hoặc Docker mà vẫn đảm bảo tính riêng tư và bảo mật?",
+    "distinct_angle": "Phân tích quy trình triển khai thực tế, cấu hình biến môi trường và các giới hạn kỹ thuật dựa trên tài liệu mã nguồn mở.",
+    "findings": [
+      {
+        "statement": "Thư viện prompts.chat hỗ trợ cài đặt nhanh qua lệnh npx hoặc cài đặt thủ công bằng cách clone repository.",
+        "evidence_ids": [
+          "63a9922cb422652d"
+        ],
+        "excerpt": "prompts.chat instance: npx prompts.chat new my-prompt-library cd my-prompt-library This will: Clone a clean copy of the repository (without",
+        "excerpt_source_id": "63a9922cb422652d",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Hệ thống yêu cầu cơ sở dữ liệu PostgreSQL và hỗ trợ cấu hình xác thực qua OAuth như GitHub hoặc Google.",
+        "evidence_ids": [
+          "63a9922cb422652d"
+        ],
+        "excerpt": "prompts.chat requires PostgreSQL. For a hosted PostgreSQL database, we recommend Neon : it provides serverless Postgres",
+        "excerpt_source_id": "63a9922cb422652d",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Có thể chạy ứng dụng qua Docker Compose sử dụng image dựng sẵn từ ghcr.io hoặc build cục bộ.",
+        "evidence_ids": [
+          "24ef577624969e5e"
+        ],
+        "excerpt": "compose.yml supports both the pre-built container image being fetched from ghcr.io, or being built locally.",
+        "excerpt_source_id": "24ef577624969e5e",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Prompts.chat là thư viện prompt nguồn mở lớn nhất thế giới hoạt động với các mô hình AI như ChatGPT, Claude, Gemini, Llama và Mistral.",
+        "evidence_ids": [
+          "710168462d8390c6"
+        ],
+        "excerpt": "prompts.chat The world's largest open-source prompt library for AI Works with ChatGPT, Claude, Gemini, Llama, Mistral, and more",
+        "excerpt_source_id": "710168462d8390c6",
+        "certainty": "verified"
+      }
+    ],
+    "uncertainties": [
+      "Chưa rõ chi tiết hiệu năng khi vận hành ở quy mô lớn với hàng nghìn prompt đồng thời trên các cấu hình server tối thiểu.",
+      "Khả năng tương thích mở rộng với các nhà cung cấp cơ sở dữ liệu ngoài PostgreSQL chưa được tài liệu hóa chi tiết."
+    ],
+    "outline": [
+      "Tổng quan về prompts.chat và nhu cầu tự host trong tổ chức",
+      "Chuẩn bị hạ tầng: Yêu cầu về Node.js và PostgreSQL",
+      "Quy trình cài đặt nhanh qua npx và thiết lập biến môi trường",
+      "Triển khai bằng Docker Compose và tùy chỉnh thương hiệu",
+      "Kiểm tra kết quả và phương án xử lý sự cố khởi động"
+    ],
+    "practical_examples": [
+      "Chạy lệnh npx prompts.chat new my-prompt-library để khởi tạo dự án",
+      "Cấu hình file .env với chuỗi kết nối DATABASE_URL và khóa xác thực AUTH_SECRET",
+      "Sử dụng Docker Compose để build và chạy container ở cổng 4444"
+    ],
+    "editorial_risks": [
+      "Nhầm lẫn giữa phiên bản công khai trên web và phiên bản tự host trong nội bộ tổ chức.",
+      "Thiếu cấu hình biến môi trường bảo mật dẫn đến lỗi khởi động container."
+    ],
+    "source_assessment": "Sử dụng tài liệu chính thức từ repository dự án trên GitHub gồm file README, hướng dẫn Self-Hosting và Docker Guide.",
+    "workflow_goal": "Triển khai thành công một instance prompts.chat riêng tư trên hạ tầng Docker hoặc Node.js.",
+    "workflow_plan": [
+      "Kiểm tra môi trường và cài đặt Node.js hoặc Docker",
+      "Clone mã nguồn hoặc sử dụng lệnh khởi tạo npx",
+      "Cấu hình cơ sở dữ liệu PostgreSQL và các biến môi trường xác thực",
+      "Chạy ứng dụng và kiểm tra giao diện trên trình duyệt"
+    ],
+    "trend_assessment": "Dự án thu hút lượng lớn sự quan tâm trên GitHub, phù hợp với xu hướng tự chủ công cụ AI trong doanh nghiệp.",
+    "reader_outcome": "Độc giả nắm rõ các bước kỹ thuật để dựng hệ thống quản lý prompt riêng tư và biết cách cấu hình các tham số cần thiết.",
+    "must_answer": [
+      "Cần chuẩn bị những gì trước khi cài đặt prompts.chat?",
+      "Làm thế nào để cấu hình Docker Compose cho prompts.chat?"
+    ],
+    "practical_scenario": "Một đội ngũ kỹ thuật muốn dựng kho prompt nội bộ cho 50 lập trình viên mà không muốn lộ dữ liệu ra ngoài, sử dụng Docker Compose và cơ sở dữ liệu PostgreSQL sẵn có.",
+    "verification_plan": "Truy cập vào địa chỉ cục bộ (ví dụ: http://localhost:4444), kiểm tra khả năng đăng nhập và tạo prompt mới thành công.",
+    "excluded_claims": [
+      "Không khẳng định ứng dụng có sẵn trên mọi nền tảng đám mây ngoài các hướng dẫn Docker và Node.js đã nêu."
+    ],
+    "seo_primary_keyword": "prompts.chat self host",
+    "seo_secondary_keywords": [
+      "huong dan cai dat prompts.chat",
+      "tu host prompt library",
+      "docker prompts chat"
+    ],
+    "seo_search_intent": "Tutorial"
+  }
+}

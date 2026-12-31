@@ -1,0 +1,156 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "evidence_snapshot",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "feature": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "37abc29db99404e1",
+      "b03f81d279930ba0"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "37abc29db99404e1",
+      "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+      "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-30T16:00:00+00:00",
+      "updated": "2026-12-30T16:00:00+00:00",
+      "accessed": "2026-12-31T18:51:33.890371+00:00",
+      "author": "Natalie Guevara",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/application-security/ai-powered-fuzzing-with-the-github-security-lab-taskflow-agent/"
+      ]
+    },
+    {
+      "id": "b03f81d279930ba0",
+      "url": "https://blog.github.com/security/application-security/ai-powered-fuzzing-with-the-github-security-lab-taskflow-agent/",
+      "title": "AI-powered fuzzing with the GitHub Security Lab Taskflow Agent",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-09-24T18:26:12+00:00",
+      "updated": "2026-09-24T18:26:15+00:00",
+      "accessed": "2026-12-31T19:02:58.993763+00:00",
+      "author": "Natalie Guevara",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": [
+    {
+      "source": {
+        "id": "37abc29db99404e1",
+        "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+        "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+        "source": "GitHub Blog",
+        "source_id": "githubblog",
+        "category": "coding",
+        "official": true,
+        "reliability": 90,
+        "published": "2026-12-30T16:00:00+00:00",
+        "updated": "2026-12-30T16:00:00+00:00",
+        "accessed": "2026-12-31T18:51:33.890371+00:00",
+        "author": "Natalie Guevara",
+        "signal": 0,
+        "publisher": "github",
+        "signal_type": "",
+        "evergreen": false,
+        "signal_url": "",
+        "signal_details": {
+          "fresh_observation": true,
+          "comments": 0
+        },
+        "technical_links": [
+          "https://blog.github.com/security/application-security/ai-powered-fuzzing-with-the-github-security-lab-taskflow-agent/"
+        ]
+      },
+      "text": "Coding agents, automation, and Git under the hood: Top blog posts of 2026\n\nRevisit the stories GitHub Blog readers turned to for building with agents and automating the busywork.\n\nWhen you give several coding agents work in the same repository, you may hear yourself ask some familiar questions: How do I keep changes separate? Who checks the work? And what happens when everyone tries to push at once?\n\nAs the content manager of the GitHub Blog, I have a front-row seat to what's happening at GitHub and what you all are most interested in exploring. I saw these questions run through some of our most-read stories of 2026.\n\nYou read about how agents remember what they learn and when it helps to get a second opinion. You also explored Git and Git architecture. Lots of readers returned to the basics.\n\nGrab a hot beverage and a warm blanket, then let's dig into the stories that stood out this year.\n\nBring an agent into your app or repository\n\nIf you're building a tool of your own, the GitHub Copilot SDK lets you give it an agent that can plan a task, call tools, and edit files. If the work already happens in a GitHub repository, GitHub Agentic Workflows takes a different approach: run a coding agent in GitHub Actions to help with recurring jobs like sorting incoming issues or keeping documentation up to date.\n\nHow coding agents work behind the scenes\n\nWhat can an agent learn from one task that will help it on the next? In Building an agentic memory system for GitHub Copilot , check out how coding agent, CLI, and code review can share what they learn.\n\nThen, explore what happens when models work together. Project HydraFusion tested how to split coding work across models.\n\nCopilot Fusion grew out of Project HydraFusion. It takes the model-selection question a step further by choosing the model, workflow, and reasoning effort as a coding task unfolds. This post explains how the team built it and how it placed first on the Artificial Analysis Coding Agent Index.\n\nAnother example of models working together comes in with Rubber Duck in GitHub Copilot CLI . This post demonstrates how a model from a different family can review the first one's work.\n\nThen there was a project that put Copilot to work on Copilot itself. Our Copilot runtime migration write-up tells the story of porting the agent runtime to Rust with help from the tool the team was rebuilding.\n\nPractical reads to take into 2027\n\nI automated my job (and it made me a better leader) . Ashley Willis shares what she hands off to roughly 40 automations, from meeting prep to follow-up reminders, and what she keeps for herself.\n\nGitHub for Beginners: Your roadmap to mastering the GitHub essentials . Start here if you're new to repositories, version control, or pull requests, or pass it along to someone opening their first pull request.\n\nWhat are git worktrees, and why should I use them? Check out different branches in separate directories so you can switch tasks without stopping to stash your work.\n\nHighlights from Git 2.54 . Catch up on what's new, including an experimental way to reword or split commits and a way to configure Git hooks without dropping scripts into each repository's hooks directory.\n\nA deeper look\n\nWhat does it take for thousands of agents to push to the same repository? In Inside GitHub's new Git storage architecture , take a closer look at the architecture behind the scale. Storing immutable Git objects doesn't require writers to coordinate, but updating a branch or tag does.\n\nFor the bigger picture of how developers built this year, the 2026 Octoverse report follows the record-setting momentum: 17.9 billion pushes and 34.3 billion commits in the 12 months ending September 30, alongside a sharp rise in agent-led work.\n\nSee you in 2027\n\nSoftware development is at its best when building together. Thanks for reading, trying things out, and sharing what worked. We'll be back next year with more practical guides and stories about how the tools you use every day are built.\n\nStay connected in the New Year! Check out the GitHub Podcast for insights, stories, and updates from the world of open source.",
+      "sha256": "7e74137933d27d12b398a06276b00d74d096d82f3873bbfcca5d434aedbc1ea2"
+    },
+    {
+      "source": {
+        "id": "b03f81d279930ba0",
+        "url": "https://blog.github.com/security/application-security/ai-powered-fuzzing-with-the-github-security-lab-taskflow-agent/",
+        "title": "AI-powered fuzzing with the GitHub Security Lab Taskflow Agent",
+        "source": "GitHub Blog",
+        "source_id": "githubblog",
+        "category": "coding",
+        "official": true,
+        "reliability": 90,
+        "published": "2026-09-24T18:26:12+00:00",
+        "updated": "2026-09-24T18:26:15+00:00",
+        "accessed": "2026-12-31T19:02:58.993763+00:00",
+        "author": "Natalie Guevara",
+        "signal": 0,
+        "publisher": "github",
+        "signal_type": "",
+        "evergreen": false,
+        "signal_url": "",
+        "signal_details": {
+          "fresh_observation": true,
+          "supplemental_project_doc": false,
+          "supplemental_official_doc": true,
+          "document_role": "official_documentation"
+        }
+      },
+      "text": "AI-powered fuzzing with the GitHub Security Lab Taskflow Agent\n\nIn this blog post, I explain how to use the new fuzzing taskflow based on the GitHub Security Lab Taskflow Agent AI framework.\n\nIf you’re new to fuzzing and want to learn the fundamentals first, check out our Fuzzing 101 course at gh.io/fuzzing101 .\n\nContinuous fuzzing is not a magic solution that solves all your problems . Even projects that have been enrolled in OSS-Fuzz for years can still hide critical bugs, and the reason is almost always the same: someone needs to keep an eye on coverage, write new harnesses for the code that nobody is reaching, and triage the crashes that come out the other end. In other words, fuzzing still needs a human in the loop.\n\nSo the natural question I kept asking myself was: how much of that human work can we actually hand over to an LLM agent?\n\nThat is what led me to build the Fuzzing Taskflow, an autonomous fuzzing pipeline for C/C++ projects. You only need to point it at a GitHub repository, and it does the rest: it identifies the suitable entrypoints, analyzes the build system, writes the harnesses, runs AFL++, reads the coverage reports, improves the harnesses, triages every crash, and writes a vulnerability report for each unique bug, all without a human babysitting it.\n\nThe Fuzzing Taskflow is built on top of the GitHub Security Lab Taskflow Agent , our framework for writing LLM-driven security automation, so the pipeline is expressed as a set of taskflows that an agent runs end to end.\n\nIn this post, I’ll walk you through how it works and the design decisions behind it. Let’s get going!\n\nHow to run it\n\nThe simplest way to run it’s just to go to https://github.com/GitHubSecurityLab/seclab-taskflows-fuzzing and start a codespace.\n\nThen, run the script like this:\n\n./scripts/fuzzing/run_fuzzing.sh PROJECT\n\nSo, for example:\n\n./scripts/fuzzing/run_fuzzing.sh tukaani-project/xz\n\nThat’s it. The argument is just a GitHub owner/repo slug. Then, the agent, takes care of all the preliminary steps on its own:\n\nInstalling software such as AFL\n\nCloning the repository\n\nIdentifying the most relevant functions in the code\n\nCreating fuzz targets for those functions\n\nIf you just want a quick smoke test before committing to a long campaign, point it at something small:\n\n./scripts/fuzzing/run_fuzzing.sh DaveGamble/cJSON\n\nA word of warning before you run it: this taskflow runs afl-fuzz , clang , and arbitrary build commands chosen by the LLM directly on the host, with no container in between. A prompt-injected agent could, in principle, do anything your user can. So please run it only inside a disposable environment (e.g., a Codespace or a throwaway VM), without elevated privileges .\n\nModel selection\n\nSome frontier models impose security guardrails on their outputs. For the fuzzing task flow, we use Claude Sonnet 5 by default because it passed all of our internal tests without issues. You can choose a different model by modifying the following file: src/seclab_taskflows_fuzzing/configs/model_config.yaml .\n\nThe architecture in one minute\n\nBefore getting into the interesting parts, it helps to know how the pieces fit together. There are three layers:\n\nA shell driver ( run_fuzzing.sh) that chains the pipeline stages together.\n\nA set of taskflow YAMLs , one per stage, which are essentially the prompts that tell the LLM agent what to do at each step.\n\nA set of MCP tools that the agent calls to actually do the work: run AFL, compile a harness, store a crash, read a coverage report, and so on.\n\nThe design rule I cared about most is a clean separation of responsibility: the LLM agent owns the decisions, and the MCP tools own the execution . The agent decides what to fuzz, what harness to write, and what coverage gap to chase next. The tools just expose primitives like run_afl_for or compile_harness . The agent never calls AFL or clang directly; it composes the pipeline out of these building blocks. All the state lives in a SQLite database ( fuzz_context.db ), so the stages never hand data to each other in memory, only through the database.\n\nOne small but important detail: each harness is built twice. AFL’s edge instrumentation is great for guiding the fuzzer but useless for human-readable coverage reports. So every harness becomes both a .afl binary (built with afl-clang-lto -fsanitize=address,undefined ) and a .cov binary (built with clang -fprofile-instr-generate -fcoverage-mapping ). The .afl binary does the fuzzing; the .cov binary replays AFL’s queue afterwards to produce real source-line and branch coverage.\n\nThe coverage-feedback loop\n\nThis is the heart of the whole pipeline, and it’s the part that most directly automates the manual workflow I described at the start.\n\nIf you have ever tried to improve fuzzing coverage by hand, you’ll know that it’s an iterative process that looks like this:\n\nThe “check the coverage” step used to be completed by me, manually reading an LCOV report looking for uncovered branches. The “improve the coverage” step was also completed by me, this time, writing a new harness or crafting a new input. The Fuzzing Taskflow hands both of those steps to the agent.\n\nEach iteration, for each harness, the agent runs AFL for a time budget, replays the queue against the .cov binary to get a real coverage report, and then reads the list of uncovered branches. Based on what it finds, it picks one of a handful of actions:\n\nAdd a new seed crafted to reach an uncovered branch\n\nEdit the harness source to call an additional API\n\nAuto-enrich the AFL dictionary with the magic constants a guard is comparing against\n\nSimply skip the gap if it’s a cold error path or vendor code that isn’t worth chasing\n\nThe time budgets double every iteration:\n\n30s → 60s → 120s → 240s → 480s → 960s (≈ 32 min/target)\n\nThe idea is to spend cheap, short rounds early (when there’s lots of low-hanging coverage to grab) and longer rounds later (when the fuzzer needs more time to break through a hard guard).\n\nAnd just like in my manual workflow, I need an answer to the question: when do we stop? Here, the loop uses plateau detection : once two consecutive iterations each gain less than a configurable threshold (1% absolute line coverage by default), the loop decides it has hit diminishing returns and moves on. This keeps the agent from burning hours of compute squeezing out the last fraction of a percent.\n\nStructure-aware fuzzing\n\nAFL’s default byte-level mutators (bit flips, arithmetic, block splicing) do a great job on binary formats but struggle with structured, text-based inputs. The classic solution is to hand-write custom mutators for each format, which is tedious work. This time I want the pipeline to do that work for me, so it ships four complementary mechanisms for producing structure-aware inputs.\n\n1. Per-format dictionaries and custom mutators . For targets whose input format is recognized (JSON, XML, regex, PNG, length-prefixed binary TLV), the taskflow ships pre-built AFL dictionaries and LLVMFuzzerCustomMutator C files. The JSON mutator does token splicing and balanced-bracket duplication; the XML one knows about tags, entities, and billion-laughs tokens; the regex one carries real ReDoS patterns. Each mutator delegates half of its mutations back to AFL’s default byte mutator, so we keep the engine’s randomization instead of fighting it.\n\n2. A source level dictionary. For formats the pipeline doesn’t recognize, it generates a custom mutator on the fly by scanning the target’s own .c/.h files. It extracts string literals and 32-bit numeric constants (from #define , case , and enum ), filters out the noise, and uses them as splice tokens. The intuition is simple: the most interesting magic values that a parser checks for are usually written down somewhere in its own source.\n\n3. A dynamically generated AFL dictionary with coverage-driven enrichment . The same source-token set is also emitted as an AFL classic dictionary before iteration 1 (numeric constants in both endiannesses, so the fuzzer can satisfy a memcmp against a 4-byte magic regardless of host byte order). Then, after every coverage step, the pipeline looks at the guards near the uncovered lines ( strncmp , memcmp , case 0xN , == ‘X’ ) and appends any new tokens it finds. The dictionary literally grows toward the code the fuzzer can’t yet reach.\n\n4. A corpus-splice operator . The smart mutator can also load files from a corpus directory and splice random sub-regions of them into the input, a recombination-style operator that AFL’s stock havoc doesn’t do well.\n\nEvolving corpus\n\nOne of the things that quietly kills fuzzing efficiency is throwing away progress. If every run starts from the original seeds, you re-pay the cost of rediscovering the same paths over and over.\n\nTo avoid that, every harness gets a stable corpus directory that survives across iterations and across entire campaigns:\n\n<workspace>/corpus/harness_<id>/\n\nAt the end of each iteration, AFL’s queue is merged into this directory and run through afl-cmin to keep its size bounded. The effect is that yesterday’s interesting inputs carry into today’s run, and the inputs you found in last week’s campaign carry into this one. If you stop and restart a campaign, you lose nothing.\n\nTriage and vulnerability reports\n\nFinding a crash is only half the job. As anyone who has done root-cause analysis knows, triaging is often the most tedious part of the whole process. This is the other place where the agent shines.\n\nAfter the fuzzing loop finishes, three stages run automatically. First, every crash is minimized with afl-tmin , replayed under ASan to capture a stack trace, and deduplicated by a stack-top hash (the top normalized frames, with templates, inline namespaces, and LTO suffixes stripped so semantically identical crashes collapse together). Second, previously known crashes are replayed against the current binary to see whether an upstream fix has resolved them. Third, the agent reads the harness source and the crashing function, walks the call chain back from the public API, and writes a per-crash markdown report.\n\nEach report assigns one of the following verdicts:\n\nvulnerability\n\nlibrary_hardening\n\nharness_bug\n\nOOM\n\ntimeout\n\nassertion_failure\n\nduplicate\n\nThe distinction between a real vulnerability (reachable and exploitable through a public API) and a mere harness_bug (the bug is in our own harness, not the library) is exactly the kind of judgment call that used to require me to sit down and trace the code by hand. Every report includes a root-cause analysis with file:line references, a reachability argument, an exploitability assessment, a suggested fix as a unified diff and a regression-test sketch.\n\nJust as clarification: the suggested patches are marked “review required” for a reason. The agent’s analysis is limited by the model’s understanding of the target code, and it does get things wrong. Treat the verdicts as a very well-prepared starting point for a human, not as final result.\n\nLive dashboard\n\nRunning an autonomous campaign and not being able to see what it’s doing is uncomfortable, so the pipeline publishes everything to a live HTML dashboard. It auto-starts in the background as soon as you launch a campaign, on port 8765 . In a Codespace that port is auto-forwarded, so you can open it in any browser and watch the campaign progress in real time on the dashboard.\n\nThe page shows amongst others:\n\na per-harness “running” pulse\n\na coverage-trend table with inline sparklines\n\na crash heatmap\n\nan iteration timeline\n\nConclusion\n\nI started this project motivated by the limitations that any security researcher knows well: fuzzing works, but it doesn’t scale without human attention, and that human attention is the bottleneck. The Fuzzing Taskflow is my attempt to push that bottleneck back by handing the repetitive parts (writing harnesses, reading coverage, chasing gaps, triaging crashes) to an LLM agent, while keeping a clean separation between the agent’s judgment and the tools that do the real work.\n\nIf you’re the maintainer of C/C++ project, then please give it a try . If your project has never been fuzzed before, then this tool will help you to get started quickly. Or if your project has been fuzzed before, then this tool might help to find new bugs by increasing your fuzzing coverage.\n\nThe source code is open source, so please create an issue if you encounter any bugs. Contributions are also welcome!",
+      "sha256": "520014e23457566ab161126686c336dcb5fff9a88f454dfc4c105ce77d2575f1"
+    }
+  ]
+}

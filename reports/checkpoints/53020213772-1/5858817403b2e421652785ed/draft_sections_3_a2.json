@@ -1,0 +1,120 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_sections_3_a2",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "feature": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "37abc29db99404e1",
+      "b03f81d279930ba0"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "37abc29db99404e1",
+      "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+      "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-30T16:00:00+00:00",
+      "updated": "2026-12-30T16:00:00+00:00",
+      "accessed": "2026-12-31T18:51:33.890371+00:00",
+      "author": "Natalie Guevara",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/application-security/ai-powered-fuzzing-with-the-github-security-lab-taskflow-agent/"
+      ]
+    },
+    {
+      "id": "b03f81d279930ba0",
+      "url": "https://blog.github.com/security/application-security/ai-powered-fuzzing-with-the-github-security-lab-taskflow-agent/",
+      "title": "AI-powered fuzzing with the GitHub Security Lab Taskflow Agent",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-09-24T18:26:12+00:00",
+      "updated": "2026-09-24T18:26:15+00:00",
+      "accessed": "2026-12-31T19:02:58.993763+00:00",
+      "author": "Natalie Guevara",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "sections": [
+      {
+        "index": 3,
+        "markdown": "Khi số lượng nhánh làm việc trong một kho lưu trữ tăng lên nhờ sự hỗ trợ của tự động hóa, việc chuyển đổi qua lại giữa các nhiệm vụ mà không làm gián đoạn trạng thái hiện tại trở thành một bài toán thực tế. Thay vì sử dụng lệnh stash truyền thống vốn dễ gây nhầm lẫn khi làm việc với nhiều tiến trình song song, việc sử dụng các thư mục riêng biệt cho từng nhánh qua git worktrees mang lại giải pháp kiểm soát rõ ràng hơn. Cơ chế này cho phép các tác vụ độc lập chạy đồng thời trên các không gian đĩa cứng khác nhau mà không đè lên trạng thái làm việc của thư mục chính.\n\nBên cạnh đó, việc cấu hình các hook tự động hóa thường gặp rủi ro nếu ghi đè trực tiếp vào thư mục mặc định của kho lưu trữ. Các cập nhật trong Git, đặc biệt là khi quản lý các nhánh hoặc thẻ (tag), đòi hỏi sự phối hợp chặt chẽ do tính chất không phải là đối tượng bất biến của chúng. Việc tách biệt các script cấu hình giúp duy trì sự ổn định của hệ thống khi nhiều tác vụ tự động cùng thao tác trên một cơ sở mã nguồn. Đây là phương pháp giúp thiết lập các hook mà không cần ghi đè trực tiếp vào thư mục mặc định của mỗi repository, giảm thiểu khả năng lỗi hệ thống khi triển khai quy trình làm việc phức tạp.",
+        "claims": [
+          {
+            "claim": "Sử dụng các thư mục riêng biệt cho các nhánh giúp chuyển đổi tác vụ mà không làm gián đoạn công việc hiện tại.",
+            "source_id": "37abc29db99404e1",
+            "excerpt": "why should I use them? Check out different branches in separate directories"
+          },
+          {
+            "claim": "Cần cấu hình các hook mà không cần ghi đè trực tiếp vào thư mục mặc định của repository để quản lý tự động hóa.",
+            "source_id": "37abc29db99404e1",
+            "excerpt": "way to reword or split commits and a way to configure Git hooks without dropping scripts into each repository's hooks"
+          },
+          {
+            "claim": "Việc cập nhật các thành phần tham chiếu trong Git yêu cầu sự phối hợp ghi do tính chất không phải là đối tượng bất biến.",
+            "source_id": "37abc29db99404e1",
+            "excerpt": "Storing immutable Git objects doesn't require writers to coordinate, but updating a branch or tag does."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,125 @@
+[
+  {
+    "source": {
+      "id": "3516acb941ae08e8",
+      "url": "https://github.com/n8n-io/n8n",
+      "title": "GitHub - n8n-io/n8n: Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+      "source": "AI automation projects recently pushed",
+      "source_id": "v30_workflows_recent",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2019-06-22T09:24:21+00:00",
+      "updated": "2026-12-31T18:49:40+00:00",
+      "accessed": "2026-12-31T18:51:56.950302+00:00",
+      "author": "",
+      "signal": 216138,
+      "publisher": "github:n8n-io",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/n8n-io/n8n",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2026-12-31T14:27:10+00:00",
+        "comments": 0,
+        "star_change": 26,
+        "observation_hours": 9.37
+      },
+      "technical_links": [
+        "https://github.com/n8n-io/n8n/blob/master/LICENSE.md",
+        "https://github.com/n8n-io/n8n/blob/master/LICENSE_EE.md",
+        "https://github.com/n8n-io/n8n/blob/master/CONTRIBUTING.md"
+      ]
+    },
+    "text": "n8n – The Platform for AI Agents and Workflow Automation\n\nFair-code platform to build and deploy AI agents and workflows. Combine a visual canvas with custom code, run it self-hosted or in the cloud , and connect to 1500+ integrations. AI automation you can trust with real work, from prototype to production.\n\nKey Capabilities\n\nAI-Native Automation Platform : Build and operationalize AI workflows and multi-step agents using your own data, models, and tools\n\nModel Flexibility, No Lock-In : Connect to OpenAI, Anthropic, Google, or open-source models and switch providers without changing your architecture\n\nFrom Prototype to Production : Design multi-step AI workflows with logic, tool use, human approvals, and full observability\n\nCode When You Need It : Combine visual building with JavaScript, Python, and npm packages for advanced AI workflows\n\nEnterprise-Ready AI : Self-host or deploy securely with role-based access, audit trails, and support for sensitive data\n\nLeverage What Already Exists : 1500+ integrations and 9,000+ workflow templates to connect AI with your existing systems\n\nQuick Start\n\nTry n8n instantly with our install script (requires Docker ):\n\ncurl -fsSL https://get.n8n.io | sh\n\nOr deploy manually with Docker :\n\ndocker volume create n8n_data\ndocker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n\n\nAccess the editor at http://localhost:5678\n\nResources\n\n📚 Documentation\n\n🔧 1500+ Integrations\n\n💡 Example Workflows\n\n🤖 AI & LangChain Guide\n\n👥 Community Forum\n\n📖 Community Tutorials\n\nSupport\n\nNeed help? Our community forum is the place to get support and connect with other users: community.n8n.io\n\nLicense\n\nn8n is fair-code distributed under the Sustainable Use License and n8n Enterprise License .\n\nSource Available : Always visible source code\n\nSelf-Hostable : Deploy anywhere\n\nExtensible : Add your own nodes and functionality\n\nEnterprise Licenses available for additional features and support.\n\nAdditional information about the license model can be found in the docs .\n\nContributing\n\nFound a bug 🐛 or have a feature idea ✨? Check our Contributing Guide for a setup guide & best practices.\n\nJoin the Team\n\nWant to shape the future of automation? Check out our job posts and join our team!\n\nWhat does n8n mean?\n\nShort answer: It means \"nodemation\" and is pronounced as n-eight-n.\n\nLong answer: \"I get that question quite often (more often than I expected) so I decided it is probably best to answer it here. While looking for a good name for the project with a free domain I realized very quickly that all the good ones I could think of were already taken. So, in the end, I chose nodemation. 'node-' in the sense that it uses a Node-View and that it uses Node.js and '-mation' for 'automation' which is what the project is supposed to help with. However, I did not like how long the name was and I could not imagine writing something that long every time in the CLI. That is when I then ended up on 'n8n'.\" - Jan Oberhauser, Founder and CEO, n8n.io",
+    "sha256": "f5e09a25e551a3c7eb7e78baff639bc46f0e9ad7267a2cdbe531937d97345111"
+  },
+  {
+    "source": {
+      "id": "7fa05085dd0f96df",
+      "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.22",
+      "title": "Release n8n@2.50.22 · n8n-io/n8n",
+      "source": "n8n official release notes",
+      "source_id": "v30_n8n_releases",
+      "category": "prompts",
+      "official": true,
+      "reliability": 95,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T18:52:24.783220+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:n8n-io",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://docs.github.com/github/authenticating-to-github/displaying-verification-statuses-for-all-of-your-commits"
+      ]
+    },
+    "text": "n8n@2.50.22\n\nChoose a tag to compare\n\nSorry, something went wrong.\n\nUh oh!\n\nThere was an error while loading. Please reload this page .\n\nNo results found\n\n2.50.22 (2026-12-30)\n\nBug Fixes\n\ncore, editor: Fix slow workflow lists that filter by trigger node type ( #48914 ) ( 4e405b0 )\n\neditor: Keep expressions when typing with an IME ( #48895 ) ( 48cc127 )\n\nMicrosoft SQL Node: Update tedious to 20.6.0 ( #48588 ) ( 9e34c79 )",
+    "sha256": "9cfd059e55f0ca6e1764e53bb0c1271180d3beeee96c10b5ce6c04e5084095a1"
+  },
+  {
+    "source": {
+      "id": "6c98f24f0b1d3b0b",
+      "url": "https://github.com/n8n-io/n8n/blob/master/LICENSE.md",
+      "title": "n8n/LICENSE.md at master · n8n-io/n8n",
+      "source": "AI automation projects recently pushed",
+      "source_id": "v30_workflows_recent",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T18:56:55.639717+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:n8n-io",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true,
+        "supplemental_official_doc": false,
+        "document_role": "project_documentation"
+      }
+    },
+    "text": "License\n\nPortions of this software are licensed as follows:\n\nContent of branches other than the main branch (i.e. \"master\") are not licensed.\n\nSource code files that contain \".ee.\" in their filename or \".ee\" in their dirname are NOT licensed under the Sustainable Use License. To use source code files that contain \".ee.\" in their filename or \".ee\" in their dirname you must hold a valid n8n Enterprise License specifically allowing you access to such source code files and as defined in \"LICENSE_EE.md\".\n\nAll third party components incorporated into the n8n Software are licensed under the original license provided by the owner of the applicable component.\n\nContent outside of the above mentioned files or restrictions is available under the \"Sustainable Use License\" as defined below.\n\nSustainable Use License\n\nVersion 1.0\n\nAcceptance\n\nBy using the software, you agree to all of the terms and conditions below.\n\nCopyright License\n\nThe licensor grants you a non-exclusive, royalty-free, worldwide, non-sublicensable, non-transferable license to use, copy, distribute, make available, and prepare derivative works of the software, in each case subject to the limitations below.\n\nLimitations\n\nYou may use or modify the software only for your own internal business purposes or for non-commercial or personal use. You may distribute the software or provide it to others only if you do so free of charge for non-commercial purposes. You may not alter, remove, or obscure any licensing, copyright, or other notices of the licensor in the software. Any use of the licensor’s trademarks is subject to applicable law.\n\nPatents\n\nThe licensor grants you a license, under any patent claims the licensor can license, or becomes able to license, to make, have made, use, sell, offer for sale, import and have imported the software, in each case subject to the limitations and conditions in this license. This license does not cover any patent claims that you cause to be infringed by modifications or additions to the software. If you or your company make any written claim that the software infringes or contributes to infringement of any patent, your patent license for the software granted under these terms ends immediately. If your company makes such a claim, your patent license ends immediately for work on behalf of your company.\n\nNotices\n\nYou must ensure that anyone who gets a copy of any part of the software from you also gets a copy of these terms. If you modify the software, you must include in any modified copies of the software a prominent notice stating that you have modified the software.\n\nNo Other Rights\n\nThese terms do not imply any licenses other than those expressly granted in these terms.\n\nTermination\n\nIf you use the software in violation of these terms, such use is not licensed, and your license will automatically terminate. If the licensor provides you with a notice of your violation, and you cease all violation of this license no later than 30 days after you receive that notice, your license will be reinstated retroactively. However, if you violate these terms after such reinstatement, any additional violation of these terms will cause your license to terminate automatically and permanently.\n\nNo Liability\n\nAs far as the law allows, the software comes as is, without any warranty or condition, and the licensor will not be liable to you for any damages arising out of these terms or the use or nature of the software, under any kind of legal claim.\n\nDefinitions\n\nThe “licensor” is the entity offering these terms.\n\nThe “software” is the software the licensor makes available under these terms, including any portion of it.\n\n“You” refers to the individual or entity agreeing to these terms.\n\n“Your company” is any legal entity, sole proprietorship, or other kind of organization that you work for, plus all organizations that have control over, are under the control of, or are under common control with that organization. Control means ownership of substantially all the assets of an entity, or the power to direct its management and policies by vote, contract, or otherwise. Control can be direct or indirect.\n\n“Your license” is the license granted to you for the software under these terms.\n\n“Use” means anything you do with the software requiring your license.\n\n“Trademark” means trademarks, service marks, and similar rights.",
+    "sha256": "18a1621f61977a3aee3df58911f67562fdf126c3dae730e36e134712440237b7"
+  },
+  {
+    "source": {
+      "id": "823534e3b8c6d4c4",
+      "url": "https://github.com/n8n-io/n8n/blob/master/LICENSE_EE.md",
+      "title": "n8n/LICENSE_EE.md at master · n8n-io/n8n",
+      "source": "AI automation projects recently pushed",
+      "source_id": "v30_workflows_recent",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T18:56:56.651252+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:n8n-io",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true,
+        "supplemental_official_doc": false,
+        "document_role": "project_documentation"
+      }
+    },
+    "text": "The n8n Enterprise License (the “Enterprise License”)\n\nCopyright (c) 2022-present n8n GmbH.\n\nWith regard to the n8n Software:\n\nThis software and associated documentation files (the \"Software\") may only be used in production, if you (and any entity that you represent) hold a valid n8n Enterprise license corresponding to your usage. Subject to the foregoing sentence, you are free to modify this Software and publish patches to the Software. You agree that n8n and/or its licensors (as applicable) retain all right, title and interest in and to all such modifications and/or patches, and all such modifications and/or patches may only be used, copied, modified, displayed, distributed, or otherwise exploited with a valid n8n Enterprise license for the corresponding usage. Notwithstanding the foregoing, you may copy and modify the Software for development and testing purposes, without requiring a subscription. You agree that n8n and/or its licensors (as applicable) retain all right, title and interest in and to all such modifications. You are not granted any other rights beyond what is expressly stated herein. Subject to the foregoing, it is forbidden to copy, merge, publish, distribute, sublicense, and/or sell the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n\nFor all third party components incorporated into the n8n Software, those components are licensed under the original license provided by the owner of the applicable component.",
+    "sha256": "a097f5cfeda95621096a6eeab9d049db415027ddeabf98cf4ee0074e45946cdc"
+  }
+]

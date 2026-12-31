@@ -1,0 +1,195 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "substance_review_2",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T18:51:59.916990+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T18:54:58.793255+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [
+    "Source substance content CORE_KNOWLEDGE_MISSING at section_5: K009:1: The most durable security approach is to implement system invariants that render entire categories of attacks impossible rather than attempting perfect detection. — absent named concepts: Security"
+  ],
+  "data": {
+    "knowledge_checks": [
+      {
+        "requirement_id": "K007:1",
+        "verdict": "covered",
+        "block_id": "section_3",
+        "excerpt": "honeypot cho AI hiện đại đóng vai trò là mồi nhử tinh vi, giả dạng thành các nhà cung cấp nội dung hợp lệ",
+        "rationale": "The section accurately explains the purpose of modern honeypots in identifying AI-specific risks like prompt injection.",
+        "correction": "None required."
+      },
+      {
+        "requirement_id": "K007:2",
+        "verdict": "covered",
+        "block_id": "section_3",
+        "excerpt": "Cơ chế của Iron Curtain chuyển đổi một bản hiến pháp bảo mật viết bằng tiếng Anh thông thường thành các chính sách xác định",
+        "rationale": "The text explains the shift to deterministic policies via Iron Curtain as a way to avoid unreliable LLM-based guardrails.",
+        "correction": "None required."
+      },
+      {
+        "requirement_id": "K008:1",
+        "verdict": "covered",
+        "block_id": "section_4",
+        "excerpt": "Mục tiêu cốt lõi ở đây là tránh việc đặt LLM làm lớp rào cản bảo vệ duy nhất",
+        "rationale": "The block correctly identifies the instability of relying on LLMs for judgment.",
+        "correction": "None required."
+      },
+      {
+        "requirement_id": "K008:2",
+        "verdict": "covered",
+        "block_id": "section_4",
+        "excerpt": "tích hợp quy trình phát hiện lỗ hổng dựa trên công cụ như Iron Curtain giúp tự động hóa quá trình xác thực và tái hiện các lỗ hổng thực sự",
+        "rationale": "The text describes using Iron Curtain to automate verification rather than manual inspection.",
+        "correction": "None required."
+      },
+      {
+        "requirement_id": "K008:3",
+        "verdict": "covered",
+        "block_id": "section_4",
+        "excerpt": "thách thức lớn nhất của người bảo trì không còn là tìm ra lỗ hổng, mà là phân biệt đâu là nguy cơ thực tế và đâu là nhiễu",
+        "rationale": "The section highlights the struggle of project maintainers facing noise from AI-generated reports.",
+        "correction": "None required."
+      },
+      {
+        "requirement_id": "K009:1",
+        "verdict": "covered",
+        "block_id": "section_5",
+        "excerpt": "xây dựng các bất biến (invariants) trong thiết kế hệ thống. Bằng cách thiết lập những cấu trúc mà tại đó các loại hình tấn công trở nên bất khả thi",
+        "rationale": "The block explains the design of systems to prevent attack categories fundamentally.",
+        "correction": "None required."
+      },
+      {
+        "requirement_id": "K011:1",
+        "verdict": "covered",
+        "block_id": "section_2",
+        "excerpt": "bcrypt cho phép người dùng tăng độ phức tạp của việc băm mà không cần thay đổi thuật toán cốt lõi. Đây chính là cách thiết kế hệ thống giảm thiểu các điểm yếu",
+        "rationale": "The text links bcrypt design to the necessity of adapting to changing hardware capabilities.",
+        "correction": "None required."
+      }
+    ],
+    "scope_checks": [
+      {
+        "chunk_id": "K007",
+        "verdict": "appropriate",
+        "block_id": "section_3",
+        "rationale": "Covers AI honeypots and Iron Curtain, aligning with reader questions about AI protection.",
+        "correction": "None."
+      },
+      {
+        "chunk_id": "K008",
+        "verdict": "appropriate",
+        "block_id": "section_4",
+        "rationale": "Addresses the verification of AI-discovered vulnerabilities.",
+        "correction": "None."
+      },
+      {
+        "chunk_id": "K009",
+        "verdict": "appropriate",
+        "block_id": "section_5",
+        "rationale": "Covers the invariant-based design principle.",
+        "correction": "None."
+      },
+      {
+        "chunk_id": "K010",
+        "verdict": "appropriate",
+        "block_id": "conclusion",
+        "rationale": "Uses biographical background to support the overarching career theme.",
+        "correction": "None."
+      },
+      {
+        "chunk_id": "K011",
+        "verdict": "appropriate",
+        "block_id": "section_2",
+        "rationale": "Correctly summarizes the career-spanning strategy of minimizing failure points.",
+        "correction": "None."
+      }
+    ],
+    "section_checks": []
+  }
+}

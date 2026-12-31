@@ -1,0 +1,443 @@
+{
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "claims": [
+    {
+      "claim": "Niels Provos là đồng sáng tác viên của bcrypt và từng dẫn dắt mảng bảo mật tại Stripe.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "The co-creator of bcrypt talks about writing crypto code in Canada"
+    },
+    {
+      "claim": "Mô hình Mythos của Anthropic đã tìm thấy lỗ hổng nghiêm trọng tồn tại 27 năm trong OpenBSD.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD"
+    },
+    {
+      "claim": "Mô hình Mythos của Anthropic đã phát hiện lỗ hổng tồn tại 27 năm trong OpenBSD từ những đoạn mã cũ.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open"
+    },
+    {
+      "claim": "Bcrypt được thiết kế để cho phép điều chỉnh độ trễ băm mật khẩu nhằm thích ứng với sự gia tăng tốc độ của máy tính.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "While at Michigan, Niels designed bcrypt with David Mazières. The password hashing algorithm is built around a"
+    },
+    {
+      "claim": "Các phương pháp bảo mật lịch sử như bcrypt được tạo ra để phản hồi lại sự tiến bộ của phần cứng, thiết lập nên mô hình giảm thiểu các điểm yếu hệ thống.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "Niels saw that faster computers would erode password hashing and built bcrypt to adapt. He saw attackers using search"
+    },
+    {
+      "claim": "Honeypot hoạt động như các mồi nhử kỹ thuật số để thu hút và quan sát hành vi kẻ tấn công.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "honeypots, which are decoys, like fake servers, files, or websites, that exist only to attract attackers."
+    },
+    {
+      "claim": "Honeypot cho AI được thiết kế để dụ và bẫy các agent dễ bị tấn công bởi prompt injection.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "a website designed to lure them: I basically created a website with compelling-looking articles and lots of different prompt injections"
+    },
+    {
+      "claim": "Framework Iron Curtain sử dụng chính sách xác định thay vì rào cản LLM để bảo mật.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "in plain English, and an LLM turns it into a deterministic policy for a human to review. The goal is"
+    },
+    {
+      "claim": "Việc sử dụng LLM làm rào cản bảo vệ (guardrail) không ổn định do tính chất suy luận thiếu nhất quán của chúng.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "to avoid relying on an LLM as the guardrail, since its judgments about what’s allowed can be unpredictable. AI bug"
+    },
+    {
+      "claim": "Công cụ Iron Curtain hỗ trợ tự động hóa việc phát hiện và xác thực lỗ hổng thay vì chỉ dựa vào phân tích thủ công.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "he built a vulnerability discovery workflow into Iron Curtain . It rediscovered the 16-year-old FFmpeg vulnerability"
+    },
+    {
+      "claim": "Người bảo trì cần các phương pháp xác thực để phân biệt lỗ hổng thực sự với cảnh báo sai từ AI.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "They need a way to tell real vulnerabilities from false alarms."
+    },
+    {
+      "claim": "Niels Provos đã giảm thiểu tác động của các search worms bằng cách viết một bot tự động gia nhập kênh IRC của kẻ tấn công để chặn truy vấn của chúng.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "own that joined their channels, picked up their new search queries, and blocked them right away. It worked. As Niels"
+    },
+    {
+      "claim": "Cách tiếp cận bảo mật bền vững nhất là xây dựng các bất biến hệ thống để loại bỏ hoàn toàn các loại hình tấn công thay vì chỉ cố gắng phát hiện chúng.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "place: build systems so that whole categories of attack aren’t possible in the first place. Spreading security education through music"
+    },
+    {
+      "claim": "Cách tiếp cận bảo mật bền vững nhất là xây dựng hệ thống sao cho toàn bộ loại hình tấn công không thể xảy ra ngay từ đầu.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "The most durable approach is to put invariants in place: build systems so that whole categories of attack aren’t possible"
+    },
+    {
+      "claim": "Honeypot hoạt động như các mục tiêu giả lập giúp quan sát hành vi của kẻ tấn công.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "A honeypot has no real users, so anyone poking at it is probably up to no good"
+    }
+  ],
+  "limitations": [
+    "Bài viết dựa trên phân tích từ nguồn phỏng vấn, không thể thay thế cho các đánh giá bảo mật chuyên sâu trên hệ thống thực tế.",
+    "Khả năng ứng dụng honeypot cho AI agents yêu cầu tùy chỉnh cao và không phải là giải pháp bảo mật vạn năng.",
+    "Thông tin về các công cụ bảo mật hiện đại như Iron Curtain được mô tả từ góc nhìn tư duy, không phải là hướng dẫn cấu hình kỹ thuật chi tiết.",
+    "Bài viết dựa trên tài liệu của dự án hoặc nhà phát triển; chưa có kiểm chứng độc lập cho các nhận định về sản phẩm."
+  ],
+  "editorial_notes": [
+    "Tập trung làm nổi bật sự chuyển dịch tư duy từ 'phát hiện lỗ hổng' sang 'thiết kế hệ thống bất biến'.",
+    "Đảm bảo các ví dụ về honeypot và bcrypt được kết nối chặt chẽ với bài toán bảo mật AI agents hiện nay.",
+    "Không đưa ra các lệnh dòng lệnh giả mạo hoặc kết quả test hệ thống không xác thực."
+  ],
+  "research_brief": {
+    "audience": "Lập trình viên và chuyên gia bảo mật quan tâm đến lịch sử mã nguồn, tư duy thiết kế hệ thống và bảo mật AI agents.",
+    "reader_problem": "Làm sao để học hỏi tư duy phòng thủ từ những chuyên gia kỳ cựu và áp dụng vào việc bảo mật các hệ thống AI agents hiện đại?",
+    "distinct_angle": "Phân tích bài phỏng vấn Niels Provos trên GitHub Blog để rút ra bài học về tư duy dự đoán rủi ro từ bcrypt đến honeypot cho AI agents.",
+    "findings": [
+      {
+        "statement": "Niels Provos là đồng sáng tác viên của bcrypt và từng dẫn dắt mảng bảo mật tại Stripe.",
+        "evidence_ids": [
+          "fa13e0a87dca4e65"
+        ],
+        "excerpt": "The co-creator of bcrypt talks about writing crypto code in Canada",
+        "excerpt_source_id": "fa13e0a87dca4e65",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Anthropic đã phát hiện ra lỗ hổng nghiêm trọng tồn tại 27 năm trong hệ điều hành OpenBSD bằng mô hình Mythos.",
+        "evidence_ids": [
+          "fa13e0a87dca4e65"
+        ],
+        "excerpt": "The bug sat undiscovered for 27 years, but that didn't make it harmless.",
+        "excerpt_source_id": "fa13e0a87dca4e65",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Honeypot hoạt động như một hệ thống giả lập không có người dùng thật, giúp quan sát hành vi của kẻ tấn công.",
+        "evidence_ids": [
+          "fa13e0a87dca4e65"
+        ],
+        "excerpt": "A honeypot has no real users, so anyone poking at it is probably up to no good",
+        "excerpt_source_id": "fa13e0a87dca4e65",
+        "certainty": "verified"
+      }
+    ],
+    "uncertainties": [
+      "Chi tiết kỹ thuật vận hành mô hình Mythos của Anthropic không được nêu đầy đủ trong nguồn.",
+      "Các thông tin chi tiết về mã nguồn của các công cụ honeypot hiện đại chưa được mô tả sâu."
+    ],
+    "outline": [
+      "Giới thiệu nhân vật Niels Provos và bối cảnh phỏng vấn bảo mật",
+      "Từ mật khẩu cũ đến sự ra đời của bcrypt",
+      "Bài học từ lỗ hổng 27 năm trong mã nguồn mở OpenBSD",
+      "Ứng dụng honeypot trong việc bảo vệ AI agents hiện đại"
+    ],
+    "practical_examples": [
+      "Xây dựng bẫy dữ liệu (honeypot) để phát hiện prompt injection trên web application",
+      "Kiểm tra lại các đoạn mã cũ lâu năm trong dự án để rà soát rủi ro tiềm ẩn"
+    ],
+    "editorial_risks": [
+      "Tránh suy diễn quá đà về khả năng tự động hóa hoàn toàn của AI agents mà không có kiểm soát.",
+      "Không biến bài phỏng vấn thành tài liệu hướng dẫn kỹ thuật cấu hình mã hóa."
+    ],
+    "source_assessment": "Sử dụng nguồn chính thức từ GitHub Blog với độ tin cậy cao, phù hợp cho việc phân tích công nghệ.",
+    "workflow_goal": "Đánh giá rủi ro tiềm ẩn trong hệ thống cũ và ứng dụng mô hình honeypot cho AI agents.",
+    "workflow_plan": [
+      "Xác định các thành phần cũ trong hệ thống chưa được kiểm tra lại.",
+      "Thiết lập cơ chế honeypot giả lập để theo dõi hành vi tấn công.",
+      "Đánh giá kết quả quan sát để củng cố chính sách bảo mật."
+    ],
+    "trend_assessment": "Chủ đề bảo mật AI agents và rủi ro từ mã nguồn cũ đang nhận được nhiều quan tâm từ cộng đồng phát triển.",
+    "reader_outcome": "Độc giả hiểu được tư duy dự đoán rủi ro hệ thống và cách áp dụng honeypot bảo vệ AI agents.",
+    "must_answer": [
+      "Niels Provos có những đóng góp gì đáng chú ý trong lịch sử bảo mật?",
+      "Honeypot được ứng dụng như thế nào đối với AI agents trong bối cảnh hiện tại?"
+    ],
+    "practical_scenario": "Một kỹ sư bảo mật muốn kiểm tra mức độ an toàn của hệ thống AI agents trước các cuộc tấn công prompt injection thông qua việc triển khai website giả lập.",
+    "verification_plan": "Kiểm tra log truy cập từ các honeypot để phát hiện hành vi truy vấn bất thường hoặc prompt injection.",
+    "excluded_claims": [
+      "Không khẳng định AI agents có thể tự động vá mọi lỗi bảo mật.",
+      "Không đưa ra số liệu đo lường hiệu năng của các công cụ mã hóa ngoài thực tế."
+    ],
+    "seo_primary_keyword": "Niels Provos bcrypt honeypots AI agents",
+    "seo_secondary_keywords": [
+      "bảo mật AI agents",
+      "lịch sử mã hóa bcrypt",
+      "honeypot bảo mật"
+    ],
+    "seo_search_intent": "Informational"
+  },
+  "editorial_plan": {
+    "thesis": "Tư duy dự đoán rủi ro từ những chuyên gia kỳ cựu như Niels Provos là bài học cốt lõi để bảo mật các hệ thống AI agents và mã nguồn cũ trước các mối đe dọa tiềm ẩn.",
+    "reader_decision": "Lựa chọn phương án rà soát mã nguồn cũ và cân nhắc áp dụng bẫy dữ liệu (honeypot) để quan sát hành vi tấn công prompt injection vào AI agents.",
+    "counterargument": "Nhiều người cho rằng mã nguồn cũ không bị khai thác nếu vẫn hoạt động ổn định, nhưng thực tế các lỗ hổng ẩn giấu lâu năm vẫn có thể bị phát hiện bởi các mô hình AI hiện đại.",
+    "tradeoff": "Việc triển khai honeypot giúp quan sát hành vi kẻ tấn công nhưng đòi hỏi công sức thiết lập hệ thống giả lập và không thể tự động vá mọi lỗi bảo mật.",
+    "original_contribution": "Đề xuất quy trình rà soát mã nguồn lâu năm kết hợp thiết lập website giả lập chứa prompt injection để kiểm tra và ghi nhận hành vi truy vấn bất thường.",
+    "verification_method": "Kiểm tra log truy cập từ các hệ thống honeypot giả lập để phát hiện các dấu hiệu tấn công prompt injection hoặc truy vấn bất thường.",
+    "finding_assessments": [
+      {
+        "finding_index": 0,
+        "verdict": "supported",
+        "safe_statement": "",
+        "boundary": "",
+        "rationale": "Nguồn chính thức từ GitHub Blog xác nhận Niels Provos là đồng sáng tác viên của bcrypt và từng dẫn dắt mảng bảo mật tại Stripe."
+      },
+      {
+        "finding_index": 1,
+        "verdict": "supported",
+        "safe_statement": "",
+        "boundary": "",
+        "rationale": "Nguồn xác nhận Anthropic thông báo mô hình Mythos đã phát hiện lỗ hổng nghiêm trọng trong OpenBSD tồn tại 27 năm."
+      },
+      {
+        "finding_index": 2,
+        "verdict": "supported",
+        "safe_statement": "",
+        "boundary": "",
+        "rationale": "Nguồn mô tả honeypot không có người dùng thật, giúp quan sát hành vi của những đối tượng cố tình xâm nhập."
+      }
+    ],
+    "excluded_claims": [
+      "Không khẳng định AI agents có thể tự động vá mọi lỗi bảo mật.",
+      "Không đưa ra số liệu đo lường hiệu năng của các công cụ mã hóa ngoài thực tế."
+    ],
+    "scope_revisions": [],
+    "knowledge_map": {
+      "chunks": [
+        {
+          "chunk_id": "K001",
+          "disposition": "core",
+          "rationale": "Describes the historical context of security vulnerabilities discovered in old code and Niels Provos's background.",
+          "requirements": [
+            {
+              "explanation": "Anthropic's Mythos model discovered a serious vulnerability in OpenBSD that originated from old code.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "forge. In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open",
+              "terms": [
+                "OpenBSD",
+                "Mythos"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K002",
+          "disposition": "context",
+          "rationale": "Provides biographical background on Niels Provos and early cryptographic coding in Canada.",
+          "requirements": []
+        },
+        {
+          "chunk_id": "K003",
+          "disposition": "core",
+          "rationale": "Explains the password hashing mechanism design behind bcrypt and how tunable slowness addresses faster computers.",
+          "requirements": [
+            {
+              "explanation": "Bcrypt was designed by Niels Provos and David Mazières to allow tuning hashing to be slower as computers get faster.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "data,” he said. While at Michigan, Niels designed bcrypt with David Mazières. The password hashing algorithm is built around a",
+              "terms": [
+                "bcrypt",
+                "David Mazières"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K004",
+          "disposition": "context",
+          "rationale": "Discusses the origins and terminology of the hackathon event within the OpenBSD community.",
+          "requirements": []
+        },
+        {
+          "chunk_id": "K005",
+          "disposition": "core",
+          "rationale": "Details mitigation strategies against search worms and distributed denial-of-service threats at Google.",
+          "requirements": [
+            {
+              "explanation": "Niels Provos mitigated search worms by writing a bot to join attacker channels and block queries.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "noticed the attackers coordinating their bots over IRC, so he wrote a bot of his own that joined their channels,",
+              "terms": [
+                "Google",
+                "IRC"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K006",
+          "disposition": "core",
+          "rationale": "Introduces the concept of honeypots as decoys used by defenders to monitor malicious activity.",
+          "requirements": [
+            {
+              "explanation": "Honeypots function as decoys like fake servers, files, or websites to attract and monitor attackers.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "to his work on honeypots, which are decoys, like fake servers, files, or websites, that exist only to attract attackers.",
+              "terms": [
+                "HoneyD"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K007",
+          "disposition": "core",
+          "rationale": "Describes the evolution of honeypots from legacy network deception to modern AI-specific defense mechanisms.",
+          "requirements": [
+            {
+              "explanation": "Modern honeypots for AI agents are designed to lure and trap agents susceptible to prompt injection and intent drift by masquerading as legitimate content providers.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "In 2026, he wondered what a modern honeypot for AI agents would look like. Agents can misbehave because of prompt",
+              "terms": [
+                "Honeypot",
+                "AI agents",
+                "Prompt injection"
+              ]
+            },
+            {
+              "explanation": "Security-first agent frameworks like Iron Curtain move away from LLM-based guardrails by enforcing deterministic policies derived from human-written constitutions.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "a constitution in plain English, and an LLM turns it into a deterministic policy for a human to review.",
+              "terms": [
+                "Iron Curtain",
+                "LLM",
+                "Deterministic policy"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K008",
+          "disposition": "core",
+          "rationale": "Cung cấp cách tiếp cận kỹ thuật để tự động hóa phát hiện lỗ hổng bằng công cụ thay vì chỉ dựa vào LLM, giúp người bảo trì phân biệt lỗ hổng thực tế với cảnh báo giả.",
+          "requirements": [
+            {
+              "explanation": "Tránh phụ thuộc vào LLM làm rào cản bảo vệ vì khả năng đánh giá của chúng không ổn định.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "The goal is to avoid relying on an LLM as the guardrail,",
+              "terms": [
+                "LLM"
+              ]
+            },
+            {
+              "explanation": "Sử dụng các công cụ như Iron Curtain để tự động hóa quy trình phát hiện lỗ hổng thay vì quy trình thủ công.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "test that idea, he built a vulnerability discovery workflow into Iron Curtain . It rediscovered the 16-year-old FFmpeg vulnerability that",
+              "terms": [
+                "Iron Curtain"
+              ]
+            },
+            {
+              "explanation": "Người bảo trì cần phương pháp xác thực lỗ hổng để phân biệt giữa các báo cáo bảo mật thực tế và cảnh báo sai từ AI.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "projects on the side, so money alone won’t help. They need a way to tell real vulnerabilities from false alarms.",
+              "terms": [
+                "FFmpeg",
+                "curl"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K009",
+          "disposition": "core",
+          "rationale": "Highlights the philosophical shift from reactive detection to proactive system design through invariant-based security.",
+          "requirements": [
+            {
+              "explanation": "The most durable security approach is to implement system invariants that render entire categories of attacks impossible rather than attempting perfect detection.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "place: build systems so that whole categories of attack aren’t possible in the first place. Spreading security education through music",
+              "terms": [
+                "Security",
+                "Invariants"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K010",
+          "disposition": "context",
+          "rationale": "Provides personal biographical background on Niels Provos, including his music projects and mindfulness practices, which contextualize his professional career.",
+          "requirements": []
+        },
+        {
+          "chunk_id": "K011",
+          "disposition": "core",
+          "rationale": "Summarizes the long-term career strategy of anticipating failure modes to design more resilient systems.",
+          "requirements": [
+            {
+              "explanation": "Historical security practices like bcrypt were created in response to hardware advancements, establishing a paradigm of designing systems to minimize failure points.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "up. Niels saw that faster computers would erode password hashing and built bcrypt to adapt. He saw attackers using search",
+              "terms": [
+                "bcrypt"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dossier": {
+    "source_count": 2,
+    "independent_publishers": [
+      "github"
+    ],
+    "official_count": 2,
+    "observed_signals": []
+  },
+  "workflow_steps": [
+    {
+      "kind": "action",
+      "title": "Rà soát mã nguồn cũ trong dự án",
+      "input": "Danh sách các module hoặc commit chưa được thay đổi trong hơn 5 năm.",
+      "prompt": "Kiểm tra các đoạn mã cũ, đặc biệt là các phần xử lý mạng hoặc xác thực, để xác định những logic có thể đã lỗi thời hoặc chứa rủi ro tương tự lỗ hổng OpenBSD.",
+      "expected_output": "Danh sách các module cần kiểm tra lại logic bảo mật và đánh giá tính an toàn.",
+      "validation": "So sánh với các chuẩn mã hóa hiện đại và các lỗ hổng đã được biết đến trong cùng thư viện.",
+      "handoff": "Lập kế hoạch vá lỗi hoặc viết test mới cho các thành phần đã xác định."
+    },
+    {
+      "kind": "action",
+      "title": "Thiết lập môi trường honeypot để giám sát",
+      "input": "Danh sách các endpoint nhạy cảm thường bị tấn công bởi prompt injection.",
+      "prompt": "Xây dựng một website giả lập hoặc endpoint phản hồi có nội dung hấp dẫn để thu hút các AI agents truy vấn, sau đó ghi log lại các hành vi tấn công.",
+      "expected_output": "Log truy cập chi tiết ghi lại các chuỗi query có dấu hiệu tấn công hoặc prompt injection.",
+      "validation": "Kiểm tra các đoạn truy vấn trong log có khớp với mẫu tấn công đã biết hay không.",
+      "handoff": "Phân tích log để củng cố chính sách bảo mật cho AI agent thật."
+    }
+  ]
+}

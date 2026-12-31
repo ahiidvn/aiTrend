@@ -1,0 +1,128 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "semantic_block_patch_1_1",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T18:51:59.916990+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T18:54:58.793255+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "patch": {
+      "metadata": [],
+      "lists": [],
+      "prose": [],
+      "sections": [
+        {
+          "index": 5,
+          "section": {
+            "heading": "Xây dựng hệ thống bằng các bất biến",
+            "markdown": "Trong tư duy phòng thủ, việc cố gắng phát hiện mọi cuộc tấn công là một cuộc chạy đua không hồi kết và thường dẫn đến kết quả không hoàn hảo. Thay vì dồn toàn bộ nguồn lực vào việc giám sát và chặn lọc, Niels Provos đề xuất một cách tiếp cận bền vững hơn: xây dựng các bất biến (invariants) trong thiết kế hệ thống. Phương pháp bảo vệ tốt nhất là thiết kế các hệ thống sao cho các loại hình tấn công trở nên bất khả thi ngay từ bước đầu thay vì cố gắng phát hiện hoàn hảo, giúp định hình tiêu chuẩn an toàn cho security ở mức độ nền tảng. Bằng cách thiết lập những cấu trúc mà tại đó các rủi ro không thể phát sinh, nhà phát triển có thể giảm thiểu đáng kể phạm vi sự cố.\n\nLịch sử thực tế đã chứng minh hiệu quả của tư duy này thông qua các giải pháp như việc ứng phó với các 'search worms' tại Google. Khi nhận thấy kẻ tấn công điều phối bot qua kênh IRC, thay vì chỉ cố gắng chặn từng truy vấn lẻ tẻ, Niels đã viết một bot tự động gia nhập kênh của chính kẻ tấn công để nắm bắt chuỗi truy vấn và chặn chúng ngay tại nguồn. Hành động chủ động này chuyển dịch lợi thế từ phía phòng thủ sang việc làm suy yếu khả năng thực hiện của kẻ tấn công, khiến chúng buộc phải từ bỏ mục tiêu. Đây chính là bài học về việc xây dựng hệ thống bền bỉ: ưu tiên loại bỏ các cơ hội tấn công thay vì chạy theo các cảnh báo bảo mật đơn thuần.",
+            "claims": [
+              {
+                "claim": "Niels Provos đã giảm thiểu tác động của các search worms bằng cách viết một bot tự động gia nhập kênh IRC của kẻ tấn công để chặn truy vấn của chúng.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "own that joined their channels, picked up their new search queries, and blocked them right away. It worked. As Niels"
+              },
+              {
+                "claim": "Cách tiếp cận bảo mật bền vững nhất là xây dựng các bất biến hệ thống để loại bỏ hoàn toàn các loại hình tấn công thay vì chỉ cố gắng phát hiện chúng.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "place: build systems so that whole categories of attack aren’t possible in the first place. Spreading security education through music"
+              }
+            ]
+          }
+        }
+      ],
+      "steps": [],
+      "additional_sections": [],
+      "additional_steps": []
+    },
+    "transaction": [],
+    "candidate_digest": "8988c2cb6044dce27271eb95c7965a541ac90ceb695dc65472e18ef18b168b39"
+  }
+}

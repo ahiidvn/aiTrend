@@ -1,0 +1,131 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_sections_1_2_a1",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "feature": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "37abc29db99404e1",
+      "b03f81d279930ba0"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "37abc29db99404e1",
+      "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+      "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-30T16:00:00+00:00",
+      "updated": "2026-12-30T16:00:00+00:00",
+      "accessed": "2026-12-31T18:51:33.890371+00:00",
+      "author": "Natalie Guevara",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/application-security/ai-powered-fuzzing-with-the-github-security-lab-taskflow-agent/"
+      ]
+    },
+    {
+      "id": "b03f81d279930ba0",
+      "url": "https://blog.github.com/security/application-security/ai-powered-fuzzing-with-the-github-security-lab-taskflow-agent/",
+      "title": "AI-powered fuzzing with the GitHub Security Lab Taskflow Agent",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-09-24T18:26:12+00:00",
+      "updated": "2026-09-24T18:26:15+00:00",
+      "accessed": "2026-12-31T19:02:58.993763+00:00",
+      "author": "Natalie Guevara",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "sections": [
+      {
+        "index": 1,
+        "markdown": "Khi đứng trước nhu cầu tự động hóa các tác vụ lặp lại, việc lựa chọn giữa GitHub Copilot SDK và GitHub Agentic Workflows không chỉ là vấn đề sở thích cá nhân, mà là bài toán xác định phạm vi hoạt động của agent. Nếu bạn đang phát triển một công cụ tùy chỉnh (custom tool) phục vụ công việc chuyên biệt trên máy cục bộ, GitHub Copilot SDK là lựa chọn phù hợp nhất để xây dựng một agent có khả năng lập kế hoạch, gọi công cụ và chỉnh sửa tệp tin theo ý muốn. Điều này mang lại sự linh hoạt tối đa cho người lập trình viên trong việc tùy biến luồng làm việc cá nhân.\n\nNgược lại, khi mục tiêu của bạn là giải quyết các công việc lặp lại ngay trong hệ sinh thái repository, chẳng hạn như phân loại issue đến hoặc cập nhật tài liệu định kỳ, GitHub Agentic Workflows sẽ là phương án tối ưu. Thay vì xây dựng một công cụ rời rạc, phương pháp này cho phép triển khai agent trực tiếp thông qua GitHub Actions. Cách tiếp cận này tận dụng hạ tầng sẵn có của dự án, giúp việc duy trì các tác vụ hành chính trở nên đồng bộ và ít tốn kém thời gian quản trị hơn so với việc vận hành các ứng dụng bên ngoài.",
+        "claims": [
+          {
+            "claim": "GitHub Copilot SDK cung cấp khả năng xây dựng agent với các chức năng lập kế hoạch, gọi công cụ và sửa file.",
+            "source_id": "37abc29db99404e1",
+            "excerpt": "the GitHub Copilot SDK lets you give it an agent that can plan a task, call tools, and edit files."
+          },
+          {
+            "claim": "GitHub Agentic Workflows tích hợp agent vào GitHub Actions để xử lý các việc lặp lại như phân loại issue.",
+            "source_id": "37abc29db99404e1",
+            "excerpt": "run a coding agent in GitHub Actions to help with recurring jobs like sorting incoming issues or keeping documentation up to date."
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "markdown": "Trong các quy trình tự động hóa kiểm thử bảo mật phức tạp như fuzzing, việc để AI tự vận hành mà không có cơ chế quản lý ngưỡng dừng có thể dẫn đến lãng phí tài nguyên tính toán nghiêm trọng. Cơ chế 'plateau detection' đóng vai trò quan trọng trong việc quyết định khi nào agent nên dừng lại thay vì tiếp tục tìm kiếm những cải thiện nhỏ không đáng kể. Cụ thể, khi độ phủ mã (line coverage) trong hai lần lặp liên tiếp không tăng thêm quá ngưỡng cấu hình mặc định là 1%, hệ thống sẽ tự hiểu rằng hiệu suất đã đạt giới hạn và dừng chiến dịch fuzzing hiện tại.\n\nViệc hiểu rõ cơ chế này giúp người dùng tránh tình trạng agent tiêu tốn hàng giờ đồng hồ chỉ để tối ưu thêm một phần trăm nhỏ độ phủ mã. Điều này phản ánh đặc tính của Git khi quản lý các cập nhật tham chiếu, nơi mà việc cập nhật các thành phần như nhánh hay tag đòi hỏi sự phối hợp ghi thay vì các thao tác với đối tượng bất biến. Khi tự động hóa các tác vụ này, việc xác lập ngưỡng dừng không chỉ giúp tiết kiệm chi phí tính toán mà còn đảm bảo sự ổn định cho các cấu trúc dữ liệu bên trong repository trước sự can thiệp liên tục của các agent tự động.",
+        "claims": [
+          {
+            "claim": "Cơ chế plateau detection sẽ dừng vòng lặp khi độ phủ mã giữa hai lần liên tiếp tăng ít hơn ngưỡng 1%.",
+            "source_id": "b03f81d279930ba0",
+            "excerpt": "once two consecutive iterations each gain less than a configurable threshold (1% absolute line coverage by default), the loop decides it has hit diminishing returns and moves on."
+          },
+          {
+            "claim": "Việc cập nhật branch hoặc tag trong Git đòi hỏi sự phối hợp ghi khác với các đối tượng bất biến.",
+            "source_id": "37abc29db99404e1",
+            "excerpt": "Storing immutable Git objects doesn't require writers to coordinate, but updating a branch or tag does."
+          }
+        ]
+      }
+    ]
+  }
+}

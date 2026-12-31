@@ -1,0 +1,120 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_sections_4_a2",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T18:51:59.916990+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T18:54:58.793255+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "sections": [
+      {
+        "index": 4,
+        "markdown": "Trong bối cảnh các dự án mã nguồn mở liên tục nhận được hàng loạt báo cáo bảo mật từ AI, thách thức lớn nhất của người bảo trì không còn là tìm ra lỗ hổng, mà là phân biệt đâu là nguy cơ thực tế và đâu là nhiễu từ các cảnh báo sai. Việc phụ thuộc vào LLM để thực hiện vai trò 'gác cổng' tự động là phương án không ổn định do bản chất suy luận thiếu nhất quán của chính các mô hình này. Mục tiêu cốt lõi ở đây là tránh việc đặt LLM làm lớp rào cản bảo vệ duy nhất vì \"The goal is to avoid relying on an LLM as the guardrail\" (fa13e0a87dca4e65).\n\nThay vì đối mặt thủ công với sự quá tải thông tin, việc tích hợp quy trình phát hiện lỗ hổng dựa trên công cụ như Iron Curtain giúp tự động hóa quá trình xác thực và tái hiện các lỗ hổng thực sự. Niels Provos đã kiểm chứng điều này bằng cách xây dựng quy trình trong Iron Curtain và đã \"rediscovered the 16-year-old FFmpeg vulnerability\" (fa13e0a87dca4e65), từ đó giúp phân biệt giữa các vấn đề thực tế và các cảnh báo không xác định. Đối với những người duy trì các dự án quan trọng như curl hay FFmpeg, họ \"need a way to tell real vulnerabilities from false alarms\" (fa13e0a87dca4e65) thay vì chỉ nhận được các báo cáo thiếu chất lượng từ AI.\n\nQuy trình nghiệm thu hiện đại đòi hỏi khả năng tái hiện lỗi bằng công cụ, biến báo cáo lý thuyết thành bằng chứng xác thực. Thay vì dành thời gian kiểm tra từng cảnh báo mơ hồ, việc sử dụng các workflow tự động giúp người bảo trì tập trung nguồn lực vào những lỗ hổng có khả năng gây hại thực sự, đảm bảo tính bền vững cho hệ thống trong dài hạn.",
+        "claims": [
+          {
+            "claim": "Việc sử dụng LLM làm rào cản bảo vệ (guardrail) không ổn định do tính chất suy luận thiếu nhất quán của chúng.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "The goal is to avoid relying on an LLM as the guardrail, since its judgments about what’s allowed can be unpredictable."
+          },
+          {
+            "claim": "Công cụ Iron Curtain hỗ trợ tự động hóa việc phát hiện và xác thực lỗ hổng thay vì chỉ dựa vào phân tích thủ công.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "he built a vulnerability discovery workflow into Iron Curtain . It rediscovered the 16-year-old FFmpeg vulnerability"
+          },
+          {
+            "claim": "Người bảo trì cần các phương pháp xác thực để phân biệt lỗ hổng thực sự với cảnh báo sai từ AI.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "They need a way to tell real vulnerabilities from false alarms."
+          }
+        ]
+      }
+    ]
+  }
+}

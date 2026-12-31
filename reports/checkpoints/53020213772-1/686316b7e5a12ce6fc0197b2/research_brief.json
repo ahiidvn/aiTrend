@@ -1,0 +1,173 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "research_brief",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T18:51:59.916990+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T18:54:58.793255+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "audience": "Lập trình viên và chuyên gia bảo mật quan tâm đến lịch sử mã nguồn, tư duy thiết kế hệ thống và bảo mật AI agents.",
+    "reader_problem": "Làm sao để học hỏi tư duy phòng thủ từ những chuyên gia kỳ cựu và áp dụng vào việc bảo mật các hệ thống AI agents hiện đại?",
+    "distinct_angle": "Phân tích bài phỏng vấn Niels Provos trên GitHub Blog để rút ra bài học về tư duy dự đoán rủi ro từ bcrypt đến honeypot cho AI agents.",
+    "findings": [
+      {
+        "statement": "Niels Provos là đồng sáng tác viên của bcrypt và từng dẫn dắt mảng bảo mật tại Stripe.",
+        "evidence_ids": [
+          "fa13e0a87dca4e65"
+        ],
+        "excerpt": "The co-creator of bcrypt talks about writing crypto code in Canada",
+        "excerpt_source_id": "fa13e0a87dca4e65",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Anthropic đã phát hiện ra lỗ hổng nghiêm trọng tồn tại 27 năm trong hệ điều hành OpenBSD bằng mô hình Mythos.",
+        "evidence_ids": [
+          "fa13e0a87dca4e65"
+        ],
+        "excerpt": "The bug sat undiscovered for 27 years, but that didn't make it harmless.",
+        "excerpt_source_id": "fa13e0a87dca4e65",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Honeypot hoạt động như một hệ thống giả lập không có người dùng thật, giúp quan sát hành vi của kẻ tấn công.",
+        "evidence_ids": [
+          "fa13e0a87dca4e65"
+        ],
+        "excerpt": "A honeypot has no real users, so anyone poking at it is probably up to no good",
+        "excerpt_source_id": "fa13e0a87dca4e65",
+        "certainty": "verified"
+      }
+    ],
+    "uncertainties": [
+      "Chi tiết kỹ thuật vận hành mô hình Mythos của Anthropic không được nêu đầy đủ trong nguồn.",
+      "Các thông tin chi tiết về mã nguồn của các công cụ honeypot hiện đại chưa được mô tả sâu."
+    ],
+    "outline": [
+      "Giới thiệu nhân vật Niels Provos và bối cảnh phỏng vấn bảo mật",
+      "Từ mật khẩu cũ đến sự ra đời của bcrypt",
+      "Bài học từ lỗ hổng 27 năm trong mã nguồn mở OpenBSD",
+      "Ứng dụng honeypot trong việc bảo vệ AI agents hiện đại"
+    ],
+    "practical_examples": [
+      "Xây dựng bẫy dữ liệu (honeypot) để phát hiện prompt injection trên web application",
+      "Kiểm tra lại các đoạn mã cũ lâu năm trong dự án để rà soát rủi ro tiềm ẩn"
+    ],
+    "editorial_risks": [
+      "Tránh suy diễn quá đà về khả năng tự động hóa hoàn toàn của AI agents mà không có kiểm soát.",
+      "Không biến bài phỏng vấn thành tài liệu hướng dẫn kỹ thuật cấu hình mã hóa."
+    ],
+    "source_assessment": "Sử dụng nguồn chính thức từ GitHub Blog với độ tin cậy cao, phù hợp cho việc phân tích công nghệ.",
+    "workflow_goal": "Đánh giá rủi ro tiềm ẩn trong hệ thống cũ và ứng dụng mô hình honeypot cho AI agents.",
+    "workflow_plan": [
+      "Xác định các thành phần cũ trong hệ thống chưa được kiểm tra lại.",
+      "Thiết lập cơ chế honeypot giả lập để theo dõi hành vi tấn công.",
+      "Đánh giá kết quả quan sát để củng cố chính sách bảo mật."
+    ],
+    "trend_assessment": "Chủ đề bảo mật AI agents và rủi ro từ mã nguồn cũ đang nhận được nhiều quan tâm từ cộng đồng phát triển.",
+    "reader_outcome": "Độc giả hiểu được tư duy dự đoán rủi ro hệ thống và cách áp dụng honeypot bảo vệ AI agents.",
+    "must_answer": [
+      "Niels Provos có những đóng góp gì đáng chú ý trong lịch sử bảo mật?",
+      "Honeypot được ứng dụng như thế nào đối với AI agents trong bối cảnh hiện tại?"
+    ],
+    "practical_scenario": "Một kỹ sư bảo mật muốn kiểm tra mức độ an toàn của hệ thống AI agents trước các cuộc tấn công prompt injection thông qua việc triển khai website giả lập.",
+    "verification_plan": "Kiểm tra log truy cập từ các honeypot để phát hiện hành vi truy vấn bất thường hoặc prompt injection.",
+    "excluded_claims": [
+      "Không khẳng định AI agents có thể tự động vá mọi lỗi bảo mật.",
+      "Không đưa ra số liệu đo lường hiệu năng của các công cụ mã hóa ngoài thực tế."
+    ],
+    "seo_primary_keyword": "Niels Provos bcrypt honeypots AI agents",
+    "seo_secondary_keywords": [
+      "bảo mật AI agents",
+      "lịch sử mã hóa bcrypt",
+      "honeypot bảo mật"
+    ],
+    "seo_search_intent": "Informational"
+  }
+}

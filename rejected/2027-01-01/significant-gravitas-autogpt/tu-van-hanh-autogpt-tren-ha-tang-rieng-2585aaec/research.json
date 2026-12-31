@@ -1,0 +1,422 @@
+{
+  "topic": {
+    "product": "significant-gravitas/autogpt",
+    "event": "GitHub - Significant-Gravitas/AutoGPT: AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+    "feature": "GitHub - Significant-Gravitas/AutoGPT: AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - Significant-Gravitas/AutoGPT: AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - Significant-Gravitas/AutoGPT: AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "AI automation projects recently pushed"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "16c9f5497dae09c1",
+      "4e46fb638ffabee8",
+      "845a79631c540ab9"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 10,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "claims": [
+    {
+      "claim": "AutoGPT cung cấp đội ngũ chuyên gia AI cho nhiều nhiệm vụ khác nhau được điều phối bởi Otto.",
+      "source_id": "16c9f5497dae09c1",
+      "excerpt": "Bring in specialists for content, sales, research, and recurring work. Brief them in plain English. Let Otto coordinate."
+    },
+    {
+      "claim": "Việc lựa chọn giữa nền tảng được quản lý và tự host phụ thuộc vào nhu cầu về hạ tầng và quản lý dữ liệu.",
+      "source_id": "16c9f5497dae09c1",
+      "excerpt": "Run AutoGPT on your own infrastructure. You provide model credentials, configure the deployment, and manage its updates and operation."
+    },
+    {
+      "claim": "AutoGPT phân chia công việc cho các chuyên gia AI chuyên trách như nội dung, bán hàng, nghiên cứu dưới sự điều phối của Otto.",
+      "source_id": "16c9f5497dae09c1",
+      "excerpt": "Bring in specialists for content, sales, research, and recurring work. Brief them in plain English. Let Otto coordinate."
+    },
+    {
+      "claim": "Mỗi chuyên gia AI có vai trò và kỹ năng cụ thể có thể tùy chỉnh thông qua hướng dẫn, bối cảnh và ứng dụng kết nối.",
+      "source_id": "16c9f5497dae09c1",
+      "excerpt": "Each Expert has a role you can shape with your instructions, context, skills, and connected apps."
+    },
+    {
+      "claim": "Nền tảng được quản lý (Hosted Platform) là dịch vụ trả phí giúp chạy đội ngũ mà không phải quản lý hạ tầng hay cung cấp khóa API mô hình.",
+      "source_id": "16c9f5497dae09c1",
+      "excerpt": "without managing the infrastructure or supplying model API keys. Sign up for a trial → The hosted Platform is a"
+    },
+    {
+      "claim": "Tự host AutoGPT (Self-host) yêu cầu người dùng tự cung cấp thông tin đăng nhập mô hình, cấu hình triển khai và quản lý cập nhật trên hạ tầng riêng.",
+      "source_id": "16c9f5497dae09c1",
+      "excerpt": ". Self-host AutoGPT Run AutoGPT on your own infrastructure. You provide model credentials, configure the deployment, and manage its updates"
+    },
+    {
+      "claim": "Cách nhanh nhất để tự host AutoGPT là sử dụng hình ảnh một container trên Docker Hub thông qua lệnh Docker được cung cấp.",
+      "source_id": "16c9f5497dae09c1",
+      "excerpt": "The quickest way to self-host is the single-container image on Docker Hub, significantgravitas/autogpt"
+    },
+    {
+      "claim": "Sau khi khởi động container, người dùng cần truy cập cổng 3000 để tạo tài khoản và thực hiện lệnh thăng quyền quản trị viên.",
+      "source_id": "16c9f5497dae09c1",
+      "excerpt": "create your account, and make it the administrator: docker exec autogpt autogpt-admin promote [redacted-email] Requirements, closing signup, ports, model providers,"
+    },
+    {
+      "claim": "Visual builder cho phép người dùng kết nối các khối, phân nhánh logic và kiểm soát quy trình làm việc.",
+      "source_id": "16c9f5497dae09c1",
+      "excerpt": "Visual builder : connect blocks, branch logic, and control the"
+    },
+    {
+      "claim": "Người dùng có thể sử dụng thị trường để khám phá hoặc tùy chỉnh các workflow cho công việc.",
+      "source_id": "16c9f5497dae09c1",
+      "excerpt": "Marketplace : discover workflows you can adapt to your work."
+    },
+    {
+      "claim": "Các yêu cầu tiên quyết bao gồm Docker, Docker Compose V2, make và Python 3.",
+      "source_id": "845a79631c540ab9",
+      "excerpt": "Prerequisites Docker Docker Compose V2 (comes with Docker Desktop, or can be installed separately) make and Python 3"
+    },
+    {
+      "claim": "Mã nguồn nền tảng sử dụng giấy phép Polyform Shield cho phép dùng nội bộ miễn phí nhưng không được bán như dịch vụ lưu trữ cạnh tranh.",
+      "source_id": "16c9f5497dae09c1",
+      "excerpt": "means autogpt_platform/ Polyform Shield Free for personal and internal business use; cannot be sold as a competing hosted service classic/"
+    },
+    {
+      "claim": "Tự host yêu cầu người dùng tự quản lý mô hình và cập nhật hệ thống.",
+      "source_id": "16c9f5497dae09c1",
+      "excerpt": "Run AutoGPT on your own infrastructure. You provide model credentials, configure the deployment, and manage its updates and operation."
+    },
+    {
+      "claim": "Nền tảng được quản lý giúp người dùng không cần quản lý hạ tầng hay API keys.",
+      "source_id": "16c9f5497dae09c1",
+      "excerpt": "See how it works → Get started AutoGPT Platform Use the hosted Platform to get your team running without managing"
+    }
+  ],
+  "limitations": [
+    "Dữ liệu về chi phí API chi tiết cho các tác vụ dài hạn chưa được định mức cụ thể.",
+    "Khả năng hiệu năng thực tế phụ thuộc hoàn toàn vào hạ tầng phần cứng của người dùng khi tự host.",
+    "Hướng dẫn này dựa trên tài liệu dự án, không bao gồm các thử nghiệm hiệu suất tùy chỉnh.",
+    "Bài viết dựa trên tài liệu của dự án hoặc nhà phát triển; chưa có kiểm chứng độc lập cho các nhận định về sản phẩm."
+  ],
+  "editorial_notes": [
+    "Bài viết tập trung vào các quy trình kỹ thuật có bằng chứng xác thực từ tài liệu dự án.",
+    "Giọng văn được điều chỉnh để phản ánh sự phân tích kỹ thuật của người dùng chuyên nghiệp thay vì hướng dẫn cài đặt cơ bản."
+  ],
+  "research_brief": {
+    "audience": "Lập trình viên, người sáng tạo nội dung và kỹ sư tự động hóa muốn tìm hiểu cách vận hành hệ thống AutoGPT trên hạ tầng riêng hoặc nền tảng quản lý.",
+    "reader_problem": "Cần biết AutoGPT hỗ trợ các tác vụ tự động hóa nào, cách triển khai qua Docker hoặc tự cấu hình, và những yêu cầu/giới hạn thực tế trước khi áp dụng.",
+    "distinct_angle": "Phân tích quy trình vận hành thực tế, cách phân công chuyên gia AI và các điều kiện triển khai self-host dựa trên tài liệu dự án.",
+    "findings": [
+      {
+        "statement": "Maria là quản lý nội dung SEO, có nhiệm vụ biến từ khóa mục tiêu thành bản tóm tắt nội dung và bản nháp bài viết.",
+        "evidence_ids": [
+          "16c9f5497dae09c1"
+        ],
+        "excerpt": "bring their work back to you. Maria · SEO Content Manager Turn a target keyword into a content",
+        "excerpt_source_id": "16c9f5497dae09c1",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Người dùng có thể triển khai nhanh chóng AutoGPT bằng một lệnh Docker đơn giản trên một container duy nhất với Docker Hub image chính thức.",
+        "evidence_ids": [
+          "16c9f5497dae09c1"
+        ],
+        "excerpt": "The quickest way to self-host is the single-container image on Docker Hub, significantgravitas/autogpt : docker run -d",
+        "excerpt_source_id": "16c9f5497dae09c1",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Nền tảng tự chủ hosting yêu cầu người dùng tự cung cấp thông tin xác thực mô hình hoặc sử dụng mô hình nội bộ.",
+        "evidence_ids": [
+          "16c9f5497dae09c1"
+        ],
+        "excerpt": "Managed by you Model access Built in Bring your own model credentials or a local model Cost Paid",
+        "excerpt_source_id": "16c9f5497dae09c1",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Các yêu cầu tiên quyết để chạy hệ thống bao gồm Docker, Docker Compose V2, make và Python 3.",
+        "evidence_ids": [
+          "845a79631c540ab9"
+        ],
+        "excerpt": "Prerequisites Docker Docker Compose V2 (comes with Docker Desktop, or can be installed separately) make and Python 3",
+        "excerpt_source_id": "845a79631c540ab9",
+        "certainty": "verified"
+      }
+    ],
+    "uncertainties": [
+      "Chưa có dữ liệu đánh giá hiệu năng thực tế khi chạy các tác vụ dài hạn trên hạ tầng tự quản lý.",
+      "Chi phí sử dụng mô hình API bên thứ ba khi tự host chưa được định mức cụ thể trong tài liệu dự án."
+    ],
+    "outline": [
+      "Giới thiệu mô hình đội ngũ chuyên gia AI trong AutoGPT",
+      "Phân tích cơ chế phối hợp giữa các chuyên gia và Otto",
+      "Hướng dẫn triển khai nhanh AutoGPT bằng Docker single-container",
+      "Cấu hình và vận hành hệ thống tự host qua Docker Compose",
+      "Các giới hạn, chi phí và tiêu chí lựa chọn giải pháp phù hợp"
+    ],
+    "practical_examples": [
+      "Giao nhiệm vụ cho chuyên gia Maria phân tích từ khóa SEO thành dàn ý và bản thảo bài viết.",
+      "Khởi chạy container AutoGPT cục bộ bằng lệnh docker run với cấu hình tài nguyên giới hạn.",
+      "Sử dụng lệnh make init-env để tự động tạo các biến môi trường và khóa mã hóa bảo mật."
+    ],
+    "editorial_risks": [
+      "Dễ nhầm lẫn giữa tính năng tự host miễn phí về mã nguồn và chi phí vận hành API model đi kèm.",
+      "Nhầm tưởng hệ thống tự động hoàn toàn mà không cần cấu hình tài khoản kết nối và phân quyền."
+    ],
+    "source_assessment": "Tài liệu từ dự án chính thức trên GitHub cung cấp đầy đủ thông tin về mã nguồn, lệnh Docker, biến môi trường và mô hình triển khai, đóng vai trò là nguồn xác thực chính.",
+    "workflow_goal": "Thiết lập và vận hành một phiên bản AutoGPT tự host trên Docker để tự động hóa các tác vụ nghiên cứu hoặc tạo nội dung thông qua hệ thống đại lý AI.",
+    "workflow_plan": [
+      "Chuẩn bị môi trường Docker và Docker Compose V2 trên máy chủ hoặc máy cá nhân.",
+      "Kéo bản dựng Docker container chính thức hoặc nhân bản kho lưu trữ mã nguồn.",
+      "Khởi tạo tệp cấu hình môi trường và sinh khóa mã hóa bảo mật cần thiết cho backend.",
+      "Chạy lệnh docker compose up -d để khởi động các dịch vụ nền tảng.",
+      "Truy cập giao diện web cục bộ tại cổng 3000 để thiết lập tài khoản quản trị viên đầu tiên."
+    ],
+    "trend_assessment": "Dự án thu hút sự quan tâm ổn định trong cộng đồng lập trình mã nguồn mở với lượng sao GitHub lớn, là lựa chọn phổ biến cho các giải pháp tự động hóa cá nhân và doanh nghiệp.",
+    "reader_outcome": "Độc giả nắm rõ cấu trúc vận hành của AutoGPT, biết cách chọn giữa nền tảng trả phí hay tự host, và nắm được các bước triển khai kỹ thuật cơ bản bằng Docker.",
+    "must_answer": [
+      "AutoGPT phân chia các chuyên gia AI như thế nào để xử lý công việc?",
+      "Cần chuẩn bị những điều kiện gì để tự host AutoGPT trên hạ tầng riêng?"
+    ],
+    "practical_scenario": "Người dùng muốn tự động hóa công việc lập kế hoạch nội dung hàng tuần có thể sử dụng AutoGPT thông qua bản cài đặt Docker cục bộ, kết nối khóa API mô hình riêng và giao nhiệm vụ phác thảo nội dung cho chuyên gia chuyên trách.",
+    "verification_plan": "Kiểm tra trạng thái sẵn sàng của các dịch vụ qua lệnh docker compose ps, truy cập thành công giao diện web tại http://localhost:3000 và xác thực tài khoản quản trị viên qua lệnh quản trị container.",
+    "excluded_claims": [
+      "Không khẳng định hệ thống tự động hoàn toàn không cần can thiệp con người trong việc phê duyệt đầu ra.",
+      "Không cam kết hiệu quả SEO hay doanh số cụ thể từ các tác vụ của chuyên gia AI.",
+      "Không khẳng định hệ thống tự động hoàn toàn không cần sự giám sát của con người.",
+      "Không cam kết hiệu quả SEO hoặc tăng trưởng doanh số cụ thể từ các tác vụ của đại lý AI.",
+      "Không suy diễn chi phí vận hành chi tiết nếu không có dữ liệu định mức."
+    ],
+    "seo_primary_keyword": "GitHub AutoGPT tự host",
+    "seo_secondary_keywords": [
+      "hướng dẫn cài đặt AutoGPT Docker",
+      "AutoGPT AI experts platform",
+      "chạy AutoGPT trên server riêng"
+    ],
+    "seo_search_intent": "Tutorial"
+  },
+  "editorial_plan": {
+    "thesis": "AutoGPT cung cấp khung làm việc cho các đại lý AI chuyên trách, yêu cầu người dùng cân nhắc kỹ giữa giải pháp nền tảng được quản lý (trả phí) và việc tự host (tự quản lý hạ tầng và chi phí mô hình).",
+    "reader_decision": "Người dùng cần quyết định xem họ muốn sự tiện lợi của nền tảng được quản lý bởi AutoGPT hay muốn kiểm soát toàn bộ hạ tầng, dữ liệu và mô hình thông qua phương thức tự host.",
+    "counterargument": "Việc tự host AutoGPT có thể trở nên phức tạp hơn dự kiến do đòi hỏi người dùng tự cấu hình, quản lý khóa API mô hình, cập nhật hệ thống và bảo mật dữ liệu thay vì chỉ sử dụng dịch vụ sẵn có.",
+    "tradeoff": "Sử dụng nền tảng trả phí giúp tiết kiệm thời gian vận hành và quản lý mô hình, trong khi tự host mang lại sự tự chủ hoàn toàn về hạ tầng và chi phí mô hình nhưng kèm theo trách nhiệm quản trị hệ thống.",
+    "original_contribution": "Đề xuất quy trình nghiệm thu AutoGPT: (1) Kiểm tra kết nối API và biến môi trường sau khi chạy make init-env, (2) Xác thực quyền truy cập thông qua lệnh promote cho quản trị viên, (3) Theo dõi log dịch vụ qua docker compose logs trước khi đưa vào các tác vụ tự động hóa thực tế để tránh lỗi runtime.",
+    "verification_method": "Kiểm tra bằng cách chạy docker compose ps để đảm bảo các dịch vụ đang hoạt động, truy cập giao diện web tại http://localhost:3000 và xác thực bằng tài khoản quản trị đã thiết lập.",
+    "finding_assessments": [
+      {
+        "finding_index": 0,
+        "verdict": "supported",
+        "safe_statement": "Maria là một đại lý AI chuyên trách trong AutoGPT, được thiết kế để hỗ trợ quản lý nội dung SEO.",
+        "boundary": "",
+        "rationale": "Tài liệu dự án nêu rõ Maria là SEO Content Manager và mô tả nhiệm vụ cụ thể của chuyên gia này."
+      },
+      {
+        "finding_index": 1,
+        "verdict": "supported",
+        "safe_statement": "Việc tự host AutoGPT có thể thực hiện nhanh chóng thông qua Docker với hình ảnh chứa đơn lẻ từ Docker Hub.",
+        "boundary": "Yêu cầu cấu hình Docker và các tham số khởi chạy phù hợp.",
+        "rationale": "Tài liệu cung cấp lệnh docker run để triển khai nhanh một container duy nhất."
+      },
+      {
+        "finding_index": 2,
+        "verdict": "supported",
+        "safe_statement": "Đối với nền tảng tự host, người dùng chịu trách nhiệm cung cấp thông tin xác thực cho các mô hình AI hoặc sử dụng mô hình nội bộ.",
+        "boundary": "Chi phí sử dụng mô hình phụ thuộc vào việc cung cấp API của người dùng.",
+        "rationale": "Tài liệu dự án nêu rõ sự khác biệt giữa Managed (内置) và Self-host (Bring your own model credentials)."
+      },
+      {
+        "finding_index": 3,
+        "verdict": "supported",
+        "safe_statement": "Các yêu cầu tiên quyết để chạy hệ thống bao gồm Docker, Docker Compose V2, make và Python 3.",
+        "boundary": "",
+        "rationale": "Dựa trên phần Prerequisites trong tài liệu hướng dẫn kỹ thuật của dự án."
+      }
+    ],
+    "excluded_claims": [
+      "Không khẳng định hệ thống tự động hoàn toàn không cần sự giám sát của con người.",
+      "Không cam kết hiệu quả SEO hoặc tăng trưởng doanh số cụ thể từ các tác vụ của đại lý AI.",
+      "Không suy diễn chi phí vận hành chi tiết nếu không có dữ liệu định mức."
+    ],
+    "scope_revisions": [
+      {
+        "field": "workflow_goal",
+        "text": "Thiết lập và vận hành một phiên bản AutoGPT tự host trên Docker để tự động hóa các tác vụ nghiên cứu hoặc tạo nội dung thông qua hệ thống đại lý AI."
+      }
+    ],
+    "knowledge_map": {
+      "chunks": [
+        {
+          "chunk_id": "K001",
+          "disposition": "core",
+          "rationale": "Cung cấp cái nhìn tổng quan về cách AutoGPT phân chia công việc cho các chuyên gia AI chuyên trách và vai trò điều phối của Otto.",
+          "requirements": [
+            {
+              "explanation": "Hệ thống sử dụng các chuyên gia AI khác nhau cho các công việc như nội dung, bán hàng và nghiên cứu dưới sự điều phối của Otto.",
+              "source_id": "16c9f5497dae09c1",
+              "excerpt": "· Português · Русский Bring in specialists for content, sales, research, and recurring work. Brief them in plain English. Let",
+              "terms": [
+                "AutoGPT",
+                "Otto"
+              ]
+            },
+            {
+              "explanation": "Mỗi chuyên gia có vai trò cụ thể được định hình bằng hướng dẫn, bối cảnh, kỹ năng và ứng dụng được kết nối.",
+              "source_id": "16c9f5497dae09c1",
+              "excerpt": "details. Each Expert has a role you can shape with your instructions, context, skills, and connected apps. Start with a",
+              "terms": [
+                "Expert"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K002",
+          "disposition": "core",
+          "rationale": "Làm rõ sự khác biệt vận hành giữa nền tảng trả phí được quản lý và hình thức tự host trên hạ tầng riêng.",
+          "requirements": [
+            {
+              "explanation": "Nền tảng được quản lý (Hosted Platform) là dịch vụ trả phí giúp chạy đội ngũ mà không phải quản lý hạ tầng hay cung cấp khóa API mô hình.",
+              "source_id": "16c9f5497dae09c1",
+              "excerpt": "without managing the infrastructure or supplying model API keys. Sign up for a trial → The hosted Platform is a",
+              "terms": [
+                "Platform"
+              ]
+            },
+            {
+              "explanation": "Tự host AutoGPT (Self-host) yêu cầu người dùng tự cung cấp thông tin đăng nhập mô hình, cấu hình triển khai và quản lý cập nhật trên hạ tầng riêng.",
+              "source_id": "16c9f5497dae09c1",
+              "excerpt": ". Self-host AutoGPT Run AutoGPT on your own infrastructure. You provide model credentials, configure the deployment, and manage its updates",
+              "terms": [
+                "AutoGPT"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K003",
+          "disposition": "core",
+          "rationale": "Trình bày chi tiết lệnh triển khai kỹ thuật bằng Docker cho việc tự host AutoGPT.",
+          "requirements": [
+            {
+              "explanation": "Cách nhanh nhất để tự host là sử dụng hình ảnh một container trên Docker Hub thông qua lệnh Docker được cung cấp.",
+              "source_id": "16c9f5497dae09c1",
+              "excerpt": "The quickest way to self-host is the single-container image on Docker Hub, significantgravitas/autogpt : docker run -d \\ --name autogpt",
+              "terms": [
+                "Docker Hub",
+                "Docker"
+              ]
+            },
+            {
+              "explanation": "Sau khi khởi động, người dùng mở cổng 3000 để tạo tài khoản và thực hiện lệnh thăng quyền quản trị viên.",
+              "source_id": "16c9f5497dae09c1",
+              "excerpt": "the first boot a few minutes, then open http://localhost:3000 , create your account, and make it the administrator: docker exec",
+              "terms": [
+                "autogpt-admin"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K004",
+          "disposition": "core",
+          "rationale": "Mô tả các thành phần nâng cao như trình dựng trực quan, thị trường và thông tin về giấy phép nguồn mở.",
+          "requirements": [
+            {
+              "explanation": "Trình dựng trực quan cho phép kết nối các khối, phân nhánh logic và kiểm soát các bước trong quy trình làm việc.",
+              "source_id": "16c9f5497dae09c1",
+              "excerpt": "with a workflow from the marketplace or build your own. Visual builder : connect blocks, branch logic, and control the",
+              "terms": [
+                "Visual builder",
+                "Marketplace"
+              ]
+            },
+            {
+              "explanation": "Mã nguồn của nền tảng sử dụng giấy phép Polyform Shield miễn phí cho cá nhân và doanh nghiệp nội bộ nhưng không được bán như dịch vụ lưu trữ cạnh tranh.",
+              "source_id": "16c9f5497dae09c1",
+              "excerpt": "means autogpt_platform/ Polyform Shield Free for personal and internal business use; cannot be sold as a competing hosted service classic/",
+              "terms": [
+                "Polyform Shield",
+                "MIT"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K005",
+          "disposition": "out_of_scope",
+          "rationale": "Chỉ là lời cảm ơn đến đơn vị rà soát mã nguồn, không chứa thông tin kỹ thuật hay hướng dẫn cốt lõi.",
+          "requirements": []
+        }
+      ]
+    }
+  },
+  "dossier": {
+    "source_count": 3,
+    "independent_publishers": [
+      "github:significant-gravitas"
+    ],
+    "official_count": 0,
+    "observed_signals": [
+      {
+        "source_id": "16c9f5497dae09c1",
+        "type": "github_repository_stars",
+        "count": 188851,
+        "observed_at": "2026-12-31T18:52:26.970353+00:00",
+        "signal_url": "https://github.com/Significant-Gravitas/AutoGPT",
+        "signal_details": {
+          "fresh_observation": true,
+          "activity_at": "2026-12-31T18:50:59+00:00",
+          "comments": 0,
+          "star_change": 7,
+          "observation_hours": 9.37
+        }
+      }
+    ]
+  },
+  "workflow_steps": [
+    {
+      "kind": "action",
+      "title": "Chuẩn bị môi trường Docker",
+      "input": "Cài đặt Docker, Docker Compose V2, make và Python 3.",
+      "prompt": "Kiểm tra các thành phần đã cài đặt qua terminal.",
+      "expected_output": "Docker và các công cụ hỗ trợ hoạt động bình thường.",
+      "validation": "Sử dụng lệnh kiểm tra phiên bản trên terminal.",
+      "handoff": "Đã sẵn sàng để khởi chạy container AutoGPT."
+    },
+    {
+      "kind": "command",
+      "title": "Khởi chạy container AutoGPT",
+      "input": "Cần cấu hình Docker và các quyền hệ thống tương ứng trên máy chủ.",
+      "prompt": "docker run -d --name autogpt --restart unless-stopped --shm-size 2g --ulimit nofile=65536:65536 --log-driver json-file --log-opt max-size=50m --log-opt max-file=5 -p 127.0.0.1:3000:3000 -e AUTOGPT_PUBLIC_URL=http://localhost:3000 -v autogpt-data:/data significantgravitas/autogpt:latest",
+      "expected_output": "Container AutoGPT được khởi tạo và chạy ở chế độ nền (detached mode).",
+      "validation": "Sử dụng lệnh 'docker ps' để xác nhận container 'autogpt' đang trong trạng thái 'Up'.",
+      "handoff": "Chờ vài phút cho quá trình khởi tạo hoàn tất, sau đó truy cập `http://localhost:3000` để tạo tài khoản và thiết lập quyền quản trị."
+    },
+    {
+      "kind": "command",
+      "title": "Thiết lập quyền quản trị viên",
+      "input": "Địa chỉ email đã đăng ký tại giao diện web localhost:3000.",
+      "prompt": "docker exec autogpt autogpt-admin promote [email-cua-ban]",
+      "expected_output": "Thông báo xác nhận thăng quyền thành công hiển thị trong terminal sau khi lệnh được thực thi.",
+      "validation": "Sử dụng lệnh docker logs autogpt để kiểm tra thông tin ghi lại trong log container, xác nhận không có lỗi runtime và quyền quản trị viên đã được áp dụng.",
+      "handoff": "Sau khi xác thực quyền, bạn có thể bắt đầu cấu hình các chuyên gia AI trong giao diện web AutoGPT để thực hiện công việc tự động hóa."
+    }
+  ]
+}

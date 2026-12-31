@@ -1,0 +1,131 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_sections_3_4_a1",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "feature": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "37abc29db99404e1",
+      "b03f81d279930ba0"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "37abc29db99404e1",
+      "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+      "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-30T16:00:00+00:00",
+      "updated": "2026-12-30T16:00:00+00:00",
+      "accessed": "2026-12-31T18:51:33.890371+00:00",
+      "author": "Natalie Guevara",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/application-security/ai-powered-fuzzing-with-the-github-security-lab-taskflow-agent/"
+      ]
+    },
+    {
+      "id": "b03f81d279930ba0",
+      "url": "https://blog.github.com/security/application-security/ai-powered-fuzzing-with-the-github-security-lab-taskflow-agent/",
+      "title": "AI-powered fuzzing with the GitHub Security Lab Taskflow Agent",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-09-24T18:26:12+00:00",
+      "updated": "2026-09-24T18:26:15+00:00",
+      "accessed": "2026-12-31T19:02:58.993763+00:00",
+      "author": "Natalie Guevara",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "sections": [
+      {
+        "index": 3,
+        "markdown": "Khi số lượng nhánh làm việc trong một kho lưu trữ tăng lên nhờ sự hỗ trợ của tự động hóa, việc chuyển đổi qua lại giữa các nhiệm vụ mà không làm gián đoạn trạng thái hiện tại trở thành một bài toán thực tế. Thay vì sử dụng lệnh stash truyền thống vốn dễ gây nhầm lẫn khi làm việc với nhiều tiến trình song song, việc sử dụng các thư mục riêng biệt cho từng nhánh qua git worktrees mang lại giải pháp kiểm soát rõ ràng hơn. Cơ chế này cho phép các tác vụ độc lập chạy đồng thời trên các không gian đĩa cứng khác nhau mà không đè lên trạng thái làm việc của thư mục chính.\n\nBên cạnh đó, việc cấu hình các hook tự động hóa thường gặp rủi ro nếu ghi đè trực tiếp vào thư mục mặc định của kho lưu trữ. Các cập nhật trong Git, đặc biệt là khi quản lý các nhánh hoặc thẻ (tag), đòi hỏi sự phối hợp chặt chẽ do tính chất không phải là đối tượng bất biến của chúng. Việc tách biệt các script cấu hình giúp duy trì sự ổn định của hệ thống khi nhiều tác vụ tự động cùng thao tác trên một cơ sở mã nguồn.",
+        "claims": [
+          {
+            "claim": "Sử dụng các thư mục riêng biệt cho các nhánh giúp chuyển đổi tác vụ mà không làm gián đoạn công việc hiện tại.",
+            "source_id": "37abc29db99404e1",
+            "excerpt": "why should I use them? Check out different branches in separate directories"
+          },
+          {
+            "claim": "Cần cấu hình các hook mà không cần ghi đè trực tiếp vào thư mục mặc định của repository để quản lý tự động hóa.",
+            "source_id": "37abc29db99404e1",
+            "excerpt": "way to reword or split commits and a way to configure Git hooks without dropping scripts into each repository's hooks"
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "markdown": "Việc giao phó các nhiệm vụ phức tạp cho coding agent đòi hỏi những cơ chế kiểm soát rõ ràng để đảm bảo an toàn và độ tin cậy của mã nguồn. Khi xây dựng các công cụ tùy chỉnh, bộ công cụ phát triển chuyên dụng cho phép trang bị cho agent khả năng lập kế hoạch, gọi các công cụ cần thiết và chỉnh sửa tệp tin trực tiếp trong môi trường làm việc. Điều này giúp định hình rõ ràng phạm vi hoạt động của agent thay vì để chúng tự do thao tác trên toàn bộ hệ thống.\n\nỞ cấp độ cấu hình nâng cao, việc áp dụng mô hình cộng tác đa mô hình cho phép lựa chọn các mô hình chuyên biệt dựa trên yêu cầu cụ thể của từng tác vụ và mức độ nỗ lực suy luận. Cách tiếp cận này giúp tối ưu hóa hiệu suất xử lý trong suốt quá trình thực thi mã, giảm thiểu rủi ro phát sinh lỗi do giới hạn của một mô hình đơn lẻ.",
+        "claims": [
+          {
+            "claim": "Bộ công cụ phát triển chuyên dụng cho phép trang bị cho agent khả năng lập kế hoạch, gọi công cụ và chỉnh sửa tệp nguồn.",
+            "source_id": "37abc29db99404e1",
+            "excerpt": "you give it an agent that can plan a task, call tools, and edit files."
+          },
+          {
+            "claim": "Cấu hình nâng cao cho phép cộng tác đa mô hình bằng cách lựa chọn các mô hình chuyên biệt theo yêu cầu tác vụ và mức độ suy luận.",
+            "source_id": "37abc29db99404e1",
+            "excerpt": "takes the model-selection question a step further by choosing the model, workflow, and reasoning effort as a coding task unfolds."
+          }
+        ]
+      }
+    ]
+  }
+}
