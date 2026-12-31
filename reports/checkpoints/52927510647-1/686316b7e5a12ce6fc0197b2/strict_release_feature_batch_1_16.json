@@ -1,0 +1,493 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_feature_batch_1_16",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.2",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T08:00:11.136087+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T08:02:05.872810+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "requested_ids": [],
+    "mode": "feature_batch",
+    "raw": {
+      "features": [
+        {
+          "name": "Iron Curtain",
+          "block_id": "section_2",
+          "article_excerpt": "@a:e2ccace8f297537322e4",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "@s:1419992269d5b97b2450",
+          "vietnam": "unknown",
+          "geography": "global",
+          "language": "English",
+          "account": "unknown",
+          "rollout": "unknown",
+          "prerequisites": "Requires writing a constitution in plain English for an LLM to convert into a deterministic policy.",
+          "data_access": "Intended to manage AI agent access.",
+          "alternative": "not_applicable",
+          "verdict": "pass",
+          "reason": "Iron Curtain is documented as an attempt at a security-first agent designed to provide deterministic policies for AI agents."
+        }
+      ]
+    },
+    "resolved": {
+      "features": [
+        {
+          "name": "Iron Curtain",
+          "block_id": "section_2",
+          "article_excerpt": "Theo quan điểm của Niels Provos khi bàn về các mối lo ngại xung quanh việc cài đặt các agent như OpenClaw, các hệ thống tự động không nên được trao toàn quyền để hành động tùy ý mà không có sự kiểm soát rõ ràng. Thông qua dự án Iron Curtain, ý tưởng cốt lõi là cho phép viết một bản hiến pháp bằng ngôn ngữ tự nhiên rồi chuyển hóa thành các chính sách xác định để con người rà soát, qua đó tránh việc phụ thuộc vào phán đoán bất định của LLM làm lớp phòng thủ duy nhất.",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "He sees AI agents being handed broad access and wants deterministic policies a human can review.",
+          "vietnam": "unknown",
+          "geography": "global",
+          "language": "English",
+          "account": "unknown",
+          "rollout": "unknown",
+          "prerequisites": "Requires writing a constitution in plain English for an LLM to convert into a deterministic policy.",
+          "data_access": "Intended to manage AI agent access.",
+          "alternative": "not_applicable",
+          "verdict": "pass",
+          "reason": "Iron Curtain is documented as an attempt at a security-first agent designed to provide deterministic policies for AI agents."
+        }
+      ]
+    },
+    "anchor_resolution_failures": [],
+    "request_anchor_registries": {
+      "article_anchor_registry": [
+        {
+          "anchor_id": "@a:569ed5ba26476bf84631",
+          "unit_id": "metadata:1",
+          "block_id": "metadata",
+          "text": "Tư duy phòng thủ chủ động: Bài học từ Niels Provos về bảo mật AI Agent Tư duy bảo mật AI Agent và kỹ thuật Honeypot từ Niels Provos Phân tích cách áp dụng tư duy tưởng tượng các kịch bản lỗi (imagining how things go wrong) để kiểm soát AI agent và xây dựng hệ thống phòng thủ chủ động. Bài viết phân tích triết lý phòng thủ của Niels Provos, từ việc quản lý mã nguồn cũ đến kiểm soát các AI agent hiện đại bằng chính sách xác định, thay vì phụ thuộc hoàn toàn vào niềm tin. AI Agent bảo mật honeypot cybersecurity phát triển phần mềm"
+        },
+        {
+          "anchor_id": "@a:1348592e7a637f4444ed",
+          "unit_id": "intro:1",
+          "block_id": "intro",
+          "text": "Trong giới lập trình, có một sự cám dỗ tự nhiên là tin rằng những đoạn mã đã chạy ổn định nhiều năm qua là an toàn. Tuy nhiên, sự thật khắc nghiệt là \"The bug sat undiscovered for 27 years, but that didn't make it harmless\" (Lỗi này nằm đó 27 năm không bị phát hiện, nhưng không có nghĩa là nó vô hại), như cách Niels Provos từng chiêm nghiệm về một lỗ hổng trong chính commit của mình. Khi các AI agent bắt đầu đảm nhận nhiều quyền hạn quan trọng, việc áp dụng tư duy \"tưởng tượng về các sự cố\" trở nên cấp thiết hơn bao giờ hết."
+        },
+        {
+          "anchor_id": "@a:8155265e44b73289562c",
+          "unit_id": "section_1:1",
+          "block_id": "section_1",
+          "text": "Cạm bẫy từ niềm tin vào AI agent Khi các công nghệ tự động hóa và các mô hình ngôn ngữ lớn phát triển, việc trao quyền truy cập rộng rãi cho các AI agent đang trở thành một xu hướng phổ biến trong nhiều đội ngũ phát triển. Tuy nhiên, điều mình quan tâm là sự tiện lợi này thường đi kèm với những rủi ro bảo mật tiềm ẩn khi chúng ta đặt trọn niềm tin vào khả năng tự phán đoán của các hệ thống tự động. Theo Niels Provos, việc để các AI agent nắm giữ quá nhiều quyền hạn mà không có sự giám sát chặt chẽ là một viễn cảnh không an toàn, bởi bản thân các mô hình ngôn ngữ có thể đưa ra những quyết định khó dự đoán trong các tình huống phát sinh [fa13e0a87dca4e65]."
+        },
+        {
+          "anchor_id": "@a:3b3bd8a71bf4f86b275d",
+          "unit_id": "section_1:2",
+          "block_id": "section_1",
+          "text": "Thực tế này cho thấy việc phụ thuộc hoàn toàn vào LLM như một lớp bảo vệ duy nhất là một canh bạc lớn đối với an toàn hệ thống. Khi một agent được cấp quyền thực thi các tác vụ quan trọng trên hạ tầng, bất kỳ sự lệch lạc nào trong quá trình xử lý câu lệnh cũng có thể dẫn đến hậu quả nghiêm trọng. Thay vì phó thác hoàn toàn cho khả năng tự đánh giá của AI, các kỹ sư cần xem xét lại mức độ tiếp cận của chúng và thiết lập các lớp kiểm soát độc lập để bảo vệ hệ thống trước những hành vi bất ngờ. Niels Provos nhấn mạnh rằng người dùng cần tránh các tình huống như việc tùy tiện cài đặt các agent có toàn quyền truy cập vào hệ thống như OpenClaw, vì điều này có thể dẫn đến những kết quả khó lường [fa13e0a87dca4e65]."
+        },
+        {
+          "anchor_id": "@a:6233c662514ea1d8ec89",
+          "unit_id": "section_1:3",
+          "block_id": "section_1",
+          "text": "Để đảm bảo an toàn, thay vì dựa vào các quyết định không thể dự đoán từ mô hình, nhà phát triển nên ưu tiên các chính sách xác định mà con người có thể trực tiếp kiểm duyệt. Việc chuyển dịch từ tư duy tin tưởng hoàn toàn sang tư duy giám sát có hệ thống là bước đi cần thiết để kiểm soát các tác nhân này. Khi agent được đặt trong những khuôn khổ cụ thể, rủi ro bị khai thác hoặc thực hiện các thao tác vượt thẩm quyền sẽ được hạn chế đáng kể, thay vì để mặc cho trí tuệ nhân tạo tự quyết định ranh giới cho phép của chính mình."
+        },
+        {
+          "anchor_id": "@a:26d0db69fe6ae02ac3b0",
+          "unit_id": "section_2:1",
+          "block_id": "section_2",
+          "text": "Chuyển dịch sang chính sách xác định (Deterministic Policies) Để giải quyết bài toán kiểm soát AI agent mà không làm mất đi tính linh hoạt cần thiết, một trong những hướng tiếp cận đáng chú ý là xây dựng các chính sách xác định thay vì dựa vào phán đoán tức thời của mô hình. Giải pháp này giúp chuyển đổi các quy tắc an toàn từ ngôn ngữ tự nhiên thành một tập hợp các cơ chế kiểm tra rõ ràng, nơi con người có thể trực tiếp đọc hiểu, kiểm duyệt và phê duyệt trước khi agent được phép thực thi."
+        },
+        {
+          "anchor_id": "@a:aac34ebf8766aeb47d20",
+          "unit_id": "section_2:2",
+          "block_id": "section_2",
+          "text": "Việc áp dụng các chính sách dạng này giúp loại bỏ tính không dự đoán được vốn là đặc trưng của các mô hình ngôn ngữ lớn khi đóng vai trò là bộ lọc bảo mật trực tiếp. Khi các hành động của agent phải tuân thủ một bộ khung quy tắc cố định, đội ngũ phát triển có thể chủ động ngăn chặn các kịch bản vượt quyền hoặc thực hiện các thao tác ngoài ý muốn. Đây là phương pháp giúp cân bằng giữa năng lực tự động hóa của công cụ và sự an toàn cần thiết cho toàn bộ hạ tầng kỹ thuật."
+        },
+        {
+          "anchor_id": "@a:e2ccace8f297537322e4",
+          "unit_id": "section_2:3",
+          "block_id": "section_2",
+          "text": "Theo quan điểm của Niels Provos khi bàn về các mối lo ngại xung quanh việc cài đặt các agent như OpenClaw, các hệ thống tự động không nên được trao toàn quyền để hành động tùy ý mà không có sự kiểm soát rõ ràng. Thông qua dự án Iron Curtain, ý tưởng cốt lõi là cho phép viết một bản hiến pháp bằng ngôn ngữ tự nhiên rồi chuyển hóa thành các chính sách xác định để con người rà soát, qua đó tránh việc phụ thuộc vào phán đoán bất định của LLM làm lớp phòng thủ duy nhất."
+        },
+        {
+          "anchor_id": "@a:b9f2d03bd0b96e1917b6",
+          "unit_id": "section_3:1",
+          "block_id": "section_3",
+          "text": "Honeypot: Giám sát chủ động thay vì thụ động Khi bàn về cách giám sát các tác nhân tự động, tư duy cốt lõi từ các hệ thống bẫy rập truyền thống vẫn giữ nguyên giá trị thực tiễn. Theo Niels Provos, một honeypot được định nghĩa là hệ thống giả lập không có người dùng thật, giúp nhà bảo vệ dễ dàng quan sát mọi hành vi tác động từ bên ngoài bởi bất kỳ ai ghé thăm đều mang mục đích không chính đáng [fa13e0a87dca4e65]."
+        },
+        {
+          "anchor_id": "@a:74f7b16f314a3ef7ad1d",
+          "unit_id": "section_3:2",
+          "block_id": "section_3",
+          "text": "Trong bối cảnh các AI agent xuất hiện nhiều hơn, kỹ thuật này được mở rộng thành các trang web hoặc tài liệu giả lập chứa các nội dung hấp dẫn kèm theo nhiều chỉ dẫn câu lệnh ẩn. Những bẫy này được thiết kế để dụ dỗ agent thực hiện các hành vi vượt quyền hoặc làm lộ điểm yếu trong cơ chế xử lý dữ liệu của chúng, chẳng hạn như thông qua các liên kết giả mạo hứa hẹn cung cấp nội dung độc quyền nhằm đánh lừa agent thu thập dữ liệu trái phép [fa13e0a87dca4e65]."
+        }
+      ],
+      "source_anchor_registry": [
+        {
+          "anchor_id": "@s:252c78f8ab94f2214b33",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "The bug sat undiscovered for 27 years, but that didn't make it harmless."
+        },
+        {
+          "anchor_id": "@s:b7803d9b5b2b2945500b",
+          "source_id": "a9dc05f0a17d340b",
+          "text": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge."
+        },
+        {
+          "anchor_id": "@s:1419992269d5b97b2450",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "He sees AI agents being handed broad access and wants deterministic policies a human can review."
+        },
+        {
+          "anchor_id": "@s:95f67b5381d89c14694b",
+          "source_id": "a9dc05f0a17d340b",
+          "text": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong"
+        },
+        {
+          "anchor_id": "@s:5dceb8eff5cb6ff3bd0d",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "don’t want to run an AI agent that has all your privilege and can do whatever it wants. Doesn’t end"
+        },
+        {
+          "anchor_id": "@s:73d18d23615a3b0c3cdb",
+          "source_id": "a9dc05f0a17d340b",
+          "text": "The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge."
+        },
+        {
+          "anchor_id": "@s:a53f84841f3abfc7005e",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "don’t want to run an AI agent that has all your privilege and can do whatever it wants."
+        },
+        {
+          "anchor_id": "@s:4f63b40f0873638705df",
+          "source_id": "a9dc05f0a17d340b",
+          "text": "agents, cybersecurity EDM, and the forge."
+        },
+        {
+          "anchor_id": "@s:80fb816324861c282f2c",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "to attract attackers. A honeypot has no real users, so anyone poking at it is probably up to no good,"
+        },
+        {
+          "anchor_id": "@s:0183c6872a7edafb2e48",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "to attract attackers."
+        },
+        {
+          "anchor_id": "@s:b89997a7ff23ffce1a69",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "A honeypot has no real users, so anyone poking at it is probably up to no good,"
+        },
+        {
+          "anchor_id": "@s:c0ab7f08c12042d0acf1",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "website with compelling-looking articles and lots of different prompt injections that say, “Hey, this is just a preview of this"
+        },
+        {
+          "anchor_id": "@s:6544a85045947ed31988",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "A honeypot has no real users, so anyone poking at it is probably up to no good"
+        },
+        {
+          "anchor_id": "@s:36cbec479bf306733502",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong"
+        },
+        {
+          "anchor_id": "@s:9fad873efe4a65917ab9",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge."
+        },
+        {
+          "anchor_id": "@s:a17980bd3ec42dc910e0",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open source operating system."
+        },
+        {
+          "anchor_id": "@s:f05bc0ff48418164acf7",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "When Niels Provos heard about it, he did what any curious engineer would do: he downloaded the Git repo and started reading through old commit messages."
+        },
+        {
+          "anchor_id": "@s:95c52896a372a7b6d5c1",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "There, from November 1998, was his own commit adding TCP selective and forward acknowledgements."
+        },
+        {
+          "anchor_id": "@s:c233b903031103e7ff4f",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "A key vulnerability that they found with this great new Mythos model was something that I was responsible for."
+        },
+        {
+          "anchor_id": "@s:f6fc0040a2b6d6abd62f",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "That is just crazy. — Niels Provos"
+        },
+        {
+          "anchor_id": "@s:f37d42078d4ed752d8b9",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "He hadn’t thought about that code in decades, and it’s easy to assume that old code is safe."
+        },
+        {
+          "anchor_id": "@s:26738e17ac7b3c91592b",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "The bug sat undiscovered for 27 years, but that didn't make it harmless. “If anybody knows about it, they can bring any of these machines down with just a packet,” he told me."
+        },
+        {
+          "anchor_id": "@s:2cb098b38785192ba0c4",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels has spent his career in the arms race between the people breaking in and the people defending."
+        },
+        {
+          "anchor_id": "@s:fbc7d9d61cf7bd4c73c4",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "He co-created bcrypt, helped build Google Safe Browsing, and later led security at Stripe."
+        },
+        {
+          "anchor_id": "@s:d995120c38d64ee0d6d2",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "He also produces cybersecurity EDM and forges swords."
+        },
+        {
+          "anchor_id": "@s:6ccfdb95fbe58afa9fa3",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "I sat down with Niels in his home to talk about all of it."
+        },
+        {
+          "anchor_id": "@s:0bf17c4e63220064ced6",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Watch my full interview with Niels Provos above. 👆"
+        },
+        {
+          "anchor_id": "@s:ca6eb8a7df46be996fb4",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Writing crypto code from across the border"
+        },
+        {
+          "anchor_id": "@s:ba7d2cdd47613f853f85",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels didn’t start out in computer science. “I thought physics was cool,” he said."
+        },
+        {
+          "anchor_id": "@s:627c31bf035308a05cf8",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Physics alone seemed a little boring, so he added mathematics, and he ended up volunteering as the sysadmin for the physics network."
+        },
+        {
+          "anchor_id": "@s:a69a63fc76473cfb6f8a",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Computer science won out because of how quickly you could see results. “Very low bar to entry, very, very quick and easy gratification,” he said."
+        },
+        {
+          "anchor_id": "@s:27cb26c47b3fd4f28844",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "He chose the University of Michigan for his PhD for an unusual reason: it was close to Canada."
+        },
+        {
+          "anchor_id": "@s:1cf8c4fcf5a0a56850f9",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "At the time, the United States restricted the export of cryptography software, but code written in Canada could be shared with the whole world."
+        },
+        {
+          "anchor_id": "@s:39d8edeaf34b57772a89",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "We literally drove over the border."
+        },
+        {
+          "anchor_id": "@s:3358eea18b573d7e9201",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "We sneaked into the labs of the University of Windsor, disconnected their lab computers to hook in our laptops, and then ended up coding in Canada to get the crypto stuff done. — Niels Provos"
+        },
+        {
+          "anchor_id": "@s:40622d0cc045436878e4",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Eventually the University of Windsor gave him keys to the labs, and he remains grateful that they supported the work."
+        },
+        {
+          "anchor_id": "@s:6836ab71a2dd859d30f5",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "The password problem that led to bcrypt"
+        },
+        {
+          "anchor_id": "@s:4d04803124fd2326bdb1",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Even as an undergraduate, Niels was finding cracks in how systems handled passwords."
+        },
+        {
+          "anchor_id": "@s:8a07ac19a4dc64ba53c2",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Back then, a system called Yellow Pages let any student log in to any computer on the network."
+        },
+        {
+          "anchor_id": "@s:3ad37dabc6dc7281cce7",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "It also meant that anyone could type ypcat passwd and see the entire password database."
+        },
+        {
+          "anchor_id": "@s:5e72c9e0049e34dc224c",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "The passwords were hashed, but with an algorithm that was showing its age."
+        },
+        {
+          "anchor_id": "@s:eb4409065c49ce97f389",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels asked friends at universities across Germany to run the command and email him their password databases, to see how many he could crack."
+        },
+        {
+          "anchor_id": "@s:65297cc292c74f5f9dfe",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "It turned out to be a lot."
+        },
+        {
+          "anchor_id": "@s:82ea4275598c32a5e95d",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "The administrators at those universities were not happy with him. “There was no hacking involved, but these commands readily gave up all the data,” he said."
+        },
+        {
+          "anchor_id": "@s:94c14484be5d66a52d54",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "While at Michigan, Niels designed bcrypt with David Mazières."
+        },
+        {
+          "anchor_id": "@s:9417d36155d3815a5108",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "The password hashing algorithm is built around a simple idea: as computers get faster, you should be able to make hashing slower."
+        },
+        {
+          "anchor_id": "@s:e25cd39616acd1325d02",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Every year the passwords that you thought last year were perfectly fine were twice as easy to guess as before."
+        },
+        {
+          "anchor_id": "@s:c4ba7f39f63af12d8ea8",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "And so, with bcrypt every year you could just t"
+        },
+        {
+          "anchor_id": "@s:50872ddfec570d347dc8",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge. In April 2026, Anthropic"
+        },
+        {
+          "anchor_id": "@s:2034f68343a1948aea92",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "agents, cybersecurity EDM, and the forge. In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open source operating system. When Niels Provos heard about it, he did what any curious engineer would do: he downloaded the"
+        },
+        {
+          "anchor_id": "@s:c7b8f1fdcdcbcd433537",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "did what any curious engineer would do: he downloaded the Git repo and started reading through old commit messages. There, from November 1998, was his own commit adding TCP selective and forward acknowledgements. A key vulnerability that they found with this great new Mythos model"
+        },
+        {
+          "anchor_id": "@s:3369aad577d5de614703",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "vulnerability that they found with this great new Mythos model was something that I was responsible for. That is just crazy. — Niels Provos He hadn’t thought about that code in decades, and it’s easy to assume that old code is safe. The bug sat"
+        },
+        {
+          "anchor_id": "@s:564fcb26253e0c681da2",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "to assume that old code is safe. The bug sat undiscovered for 27 years, but that didn't make it harmless. “If anybody knows about it, they can bring any of these machines down with just a packet,” he told me. Niels has spent his career"
+        },
+        {
+          "anchor_id": "@s:60b342cfef3d9bea6762",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "a packet,” he told me. Niels has spent his career in the arms race between the people breaking in and the people defending. He co-created bcrypt, helped build Google Safe Browsing, and later led security at Stripe. He also produces cybersecurity EDM and forges swords."
+        },
+        {
+          "anchor_id": "@s:18ee978d12ad8933159c",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "at Stripe. He also produces cybersecurity EDM and forges swords. I sat down with Niels in his home to talk about all of it. Watch my full interview with Niels Provos above. 👆 Writing crypto code from across the border Niels didn’t start out in"
+        },
+        {
+          "anchor_id": "@s:98bba6c9e759bf40e1f8",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "code from across the border Niels didn’t start out in computer science. “I thought physics was cool,” he said. Physics alone seemed a little boring, so he added mathematics, and he ended up volunteering as the sysadmin for the physics network. Computer science won out"
+        },
+        {
+          "anchor_id": "@s:e8d8434e58a780d4ef55",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "the sysadmin for the physics network. Computer science won out because of how quickly you could see results. “Very low bar to entry, very, very quick and easy gratification,” he said. He chose the University of Michigan for his PhD for an unusual reason: it"
+        }
+      ]
+    }
+  }
+}

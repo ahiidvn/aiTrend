@@ -1,0 +1,451 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_unit_batch_1_1",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.2",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T08:00:11.136087+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T08:02:05.872810+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "requested_ids": [
+      "metadata:1",
+      "intro:1",
+      "section_1:1",
+      "section_1:2"
+    ],
+    "mode": "unit_batch",
+    "raw": {
+      "units": [
+        {
+          "unit_id": "metadata:1",
+          "verdict": "pass",
+          "classification": "editorial",
+          "claims": [],
+          "editorial_statements": [
+            {
+              "article_excerpt": "@a:569ed5ba26476bf84631",
+              "kind": "editorial_inference",
+              "reason": "Tóm tắt định hướng và tiêu đề mang tính biên tập, phác thảo chủ đề bài viết dựa trên nội dung nguồn."
+            }
+          ],
+          "reason": "Phần tiêu đề và mô tả metadata là các nhận định biên tập chính xác, phản ánh đúng chủ đề bài viết từ nguồn.",
+          "correction": ""
+        },
+        {
+          "unit_id": "intro:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "@a:1348592e7a637f4444ed",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:252c78f8ab94f2214b33",
+              "reason": "Trích dẫn câu nói của Niels Provos về lỗ hổng 27 năm hoàn toàn khớp với nguồn tin.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "Thông tin dẫn nhập về lỗ hổng phần mềm cũ có bằng chứng xác thực trực tiếp từ nguồn.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_1:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "@a:8155265e44b73289562c",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:1419992269d5b97b2450",
+              "reason": "Nội dung phản ánh chính xác ý kiến của Niels Provos về việc AI agent cần có chính sách xác định thay vì cấp quyền rộng rãi vô điều kiện.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "Luận điểm về rủi ro của AI agent được hỗ trợ đầy đủ bởi trích dẫn nguồn chính thống.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_1:2",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "@a:51b8be88bc735b3ccf6d",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:a53f84841f3abfc7005e",
+              "reason": "Cảnh báo về việc chạy AI agent nắm giữ toàn quyền khớp hoàn toàn với nguồn tài liệu.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "Đánh giá về việc tránh lạm dụng quyền hạn của agent hoàn toàn có cơ sở xác thực.",
+          "correction": ""
+        }
+      ]
+    },
+    "resolved": {
+      "units": [
+        {
+          "unit_id": "metadata:1",
+          "verdict": "pass",
+          "classification": "editorial",
+          "claims": [],
+          "editorial_statements": [
+            {
+              "article_excerpt": "Tư duy phòng thủ chủ động: Bài học từ Niels Provos về bảo mật AI Agent Tư duy bảo mật AI Agent và kỹ thuật Honeypot từ Niels Provos Phân tích cách áp dụng tư duy tưởng tượng các kịch bản lỗi (imagining how things go wrong) để kiểm soát AI agent và xây dựng hệ thống phòng thủ chủ động. Bài viết phân tích triết lý phòng thủ của Niels Provos, từ việc quản lý mã nguồn cũ đến kiểm soát các AI agent hiện đại bằng chính sách xác định, thay vì phụ thuộc hoàn toàn vào niềm tin. AI Agent bảo mật honeypot cybersecurity phát triển phần mềm",
+              "kind": "editorial_inference",
+              "reason": "Tóm tắt định hướng và tiêu đề mang tính biên tập, phác thảo chủ đề bài viết dựa trên nội dung nguồn."
+            }
+          ],
+          "reason": "Phần tiêu đề và mô tả metadata là các nhận định biên tập chính xác, phản ánh đúng chủ đề bài viết từ nguồn.",
+          "correction": ""
+        },
+        {
+          "unit_id": "intro:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "Trong giới lập trình, có một sự cám dỗ tự nhiên là tin rằng những đoạn mã đã chạy ổn định nhiều năm qua là an toàn. Tuy nhiên, sự thật khắc nghiệt là \"The bug sat undiscovered for 27 years, but that didn't make it harmless\" (Lỗi này nằm đó 27 năm không bị phát hiện, nhưng không có nghĩa là nó vô hại), như cách Niels Provos từng chiêm nghiệm về một lỗ hổng trong chính commit của mình. Khi các AI agent bắt đầu đảm nhận nhiều quyền hạn quan trọng, việc áp dụng tư duy \"tưởng tượng về các sự cố\" trở nên cấp thiết hơn bao giờ hết.",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "The bug sat undiscovered for 27 years, but that didn't make it harmless.",
+              "reason": "Trích dẫn câu nói của Niels Provos về lỗ hổng 27 năm hoàn toàn khớp với nguồn tin.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "Thông tin dẫn nhập về lỗ hổng phần mềm cũ có bằng chứng xác thực trực tiếp từ nguồn.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_1:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "Cạm bẫy từ niềm tin vào AI agent Khi các công nghệ tự động hóa và các mô hình ngôn ngữ lớn phát triển, việc trao quyền truy cập rộng rãi cho các AI agent đang trở thành một xu hướng phổ biến trong nhiều đội ngũ phát triển. Tuy nhiên, điều mình quan tâm là sự tiện lợi này thường đi kèm với những rủi ro bảo mật tiềm ẩn khi chúng ta đặt trọn niềm tin vào khả năng tự phán đoán của các hệ thống tự động. Theo Niels Provos, việc để các AI agent nắm giữ quá nhiều quyền hạn mà không có sự giám sát chặt chẽ là một viễn cảnh không an toàn, bởi bản thân các mô hình ngôn ngữ có thể đưa ra những quyết định khó dự đoán trong các tình huống phát sinh [fa13e0a87dca4e65].",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "He sees AI agents being handed broad access and wants deterministic policies a human can review.",
+              "reason": "Nội dung phản ánh chính xác ý kiến của Niels Provos về việc AI agent cần có chính sách xác định thay vì cấp quyền rộng rãi vô điều kiện.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "Luận điểm về rủi ro của AI agent được hỗ trợ đầy đủ bởi trích dẫn nguồn chính thống.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_1:2",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "Thực tế này cho thấy việc phụ thuộc hoàn toàn vào LLM như một lớp bảo vệ duy nhất là một canh bạc lớn đối với an toàn hệ thống.",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "don’t want to run an AI agent that has all your privilege and can do whatever it wants.",
+              "reason": "Cảnh báo về việc chạy AI agent nắm giữ toàn quyền khớp hoàn toàn với nguồn tài liệu.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "Đánh giá về việc tránh lạm dụng quyền hạn của agent hoàn toàn có cơ sở xác thực.",
+          "correction": ""
+        }
+      ]
+    },
+    "anchor_resolution_failures": [],
+    "request_anchor_registries": {
+      "article_anchor_registry": [
+        {
+          "anchor_id": "@a:569ed5ba26476bf84631",
+          "unit_id": "metadata:1",
+          "block_id": "metadata",
+          "text": "Tư duy phòng thủ chủ động: Bài học từ Niels Provos về bảo mật AI Agent Tư duy bảo mật AI Agent và kỹ thuật Honeypot từ Niels Provos Phân tích cách áp dụng tư duy tưởng tượng các kịch bản lỗi (imagining how things go wrong) để kiểm soát AI agent và xây dựng hệ thống phòng thủ chủ động. Bài viết phân tích triết lý phòng thủ của Niels Provos, từ việc quản lý mã nguồn cũ đến kiểm soát các AI agent hiện đại bằng chính sách xác định, thay vì phụ thuộc hoàn toàn vào niềm tin. AI Agent bảo mật honeypot cybersecurity phát triển phần mềm"
+        },
+        {
+          "anchor_id": "@a:1348592e7a637f4444ed",
+          "unit_id": "intro:1",
+          "block_id": "intro",
+          "text": "Trong giới lập trình, có một sự cám dỗ tự nhiên là tin rằng những đoạn mã đã chạy ổn định nhiều năm qua là an toàn. Tuy nhiên, sự thật khắc nghiệt là \"The bug sat undiscovered for 27 years, but that didn't make it harmless\" (Lỗi này nằm đó 27 năm không bị phát hiện, nhưng không có nghĩa là nó vô hại), như cách Niels Provos từng chiêm nghiệm về một lỗ hổng trong chính commit của mình. Khi các AI agent bắt đầu đảm nhận nhiều quyền hạn quan trọng, việc áp dụng tư duy \"tưởng tượng về các sự cố\" trở nên cấp thiết hơn bao giờ hết."
+        },
+        {
+          "anchor_id": "@a:8155265e44b73289562c",
+          "unit_id": "section_1:1",
+          "block_id": "section_1",
+          "text": "Cạm bẫy từ niềm tin vào AI agent Khi các công nghệ tự động hóa và các mô hình ngôn ngữ lớn phát triển, việc trao quyền truy cập rộng rãi cho các AI agent đang trở thành một xu hướng phổ biến trong nhiều đội ngũ phát triển. Tuy nhiên, điều mình quan tâm là sự tiện lợi này thường đi kèm với những rủi ro bảo mật tiềm ẩn khi chúng ta đặt trọn niềm tin vào khả năng tự phán đoán của các hệ thống tự động. Theo Niels Provos, việc để các AI agent nắm giữ quá nhiều quyền hạn mà không có sự giám sát chặt chẽ là một viễn cảnh không an toàn, bởi bản thân các mô hình ngôn ngữ có thể đưa ra những quyết định khó dự đoán trong các tình huống phát sinh [fa13e0a87dca4e65]."
+        },
+        {
+          "anchor_id": "@a:dd5850f2277a3a23e227",
+          "unit_id": "metadata:1",
+          "block_id": "metadata",
+          "text": "Tư duy phòng thủ chủ động: Bài học từ Niels Provos về bảo mật AI Agent Tư duy bảo mật AI Agent và kỹ thuật Honeypot từ Niels Provos Phân tích cách áp dụng tư duy tưởng tượng các kịch bản lỗi (imagining how things go wrong) để kiểm soát AI agent và xây dựng hệ thống phòng thủ chủ động."
+        },
+        {
+          "anchor_id": "@a:932ec6e4fe168d74fb41",
+          "unit_id": "intro:1",
+          "block_id": "intro",
+          "text": "Trong giới lập trình, có một sự cám dỗ tự nhiên là tin rằng những đoạn mã đã chạy ổn định nhiều năm qua là an toàn."
+        },
+        {
+          "anchor_id": "@a:51b8be88bc735b3ccf6d",
+          "unit_id": "section_1:2",
+          "block_id": "section_1",
+          "text": "Thực tế này cho thấy việc phụ thuộc hoàn toàn vào LLM như một lớp bảo vệ duy nhất là một canh bạc lớn đối với an toàn hệ thống."
+        }
+      ],
+      "source_anchor_registry": [
+        {
+          "anchor_id": "@s:252c78f8ab94f2214b33",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "The bug sat undiscovered for 27 years, but that didn't make it harmless."
+        },
+        {
+          "anchor_id": "@s:b7803d9b5b2b2945500b",
+          "source_id": "a9dc05f0a17d340b",
+          "text": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge."
+        },
+        {
+          "anchor_id": "@s:1419992269d5b97b2450",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "He sees AI agents being handed broad access and wants deterministic policies a human can review."
+        },
+        {
+          "anchor_id": "@s:4f63b40f0873638705df",
+          "source_id": "a9dc05f0a17d340b",
+          "text": "agents, cybersecurity EDM, and the forge."
+        },
+        {
+          "anchor_id": "@s:5dceb8eff5cb6ff3bd0d",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "don’t want to run an AI agent that has all your privilege and can do whatever it wants. Doesn’t end"
+        },
+        {
+          "anchor_id": "@s:a53f84841f3abfc7005e",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "don’t want to run an AI agent that has all your privilege and can do whatever it wants."
+        },
+        {
+          "anchor_id": "@s:6544a85045947ed31988",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "A honeypot has no real users, so anyone poking at it is probably up to no good"
+        },
+        {
+          "anchor_id": "@s:96ff19e9b501e3da27e6",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge."
+        },
+        {
+          "anchor_id": "@s:a17980bd3ec42dc910e0",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open source operating system."
+        },
+        {
+          "anchor_id": "@s:f05bc0ff48418164acf7",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "When Niels Provos heard about it, he did what any curious engineer would do: he downloaded the Git repo and started reading through old commit messages."
+        },
+        {
+          "anchor_id": "@s:95c52896a372a7b6d5c1",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "There, from November 1998, was his own commit adding TCP selective and forward acknowledgements."
+        },
+        {
+          "anchor_id": "@s:85b22d1819a3673c8a1b",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "A key vulnerability that they fou"
+        },
+        {
+          "anchor_id": "@s:50872ddfec570d347dc8",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge. In April 2026, Anthropic"
+        },
+        {
+          "anchor_id": "@s:2034f68343a1948aea92",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "agents, cybersecurity EDM, and the forge. In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open source operating system. When Niels Provos heard about it, he did what any curious engineer would do: he downloaded the"
+        },
+        {
+          "anchor_id": "@s:d46f85496d4cacd09bd6",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "did what any curious engineer would do: he downloaded the Git repo and started reading through old commit messages. There, from November 1998, was his own commit adding TCP selective and forward acknowledgements. A key vulnerability that they fou"
+        },
+        {
+          "anchor_id": "@s:6832bd3799db1bea1025",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "vulnerability that they fou"
+        },
+        {
+          "anchor_id": "@s:81a674d4d2acf9f08ff5",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "responsible for. That is just crazy. — Niels Provos He hadn’t thought about that code in decades, and it’s easy to assume that old code is safe. The bug sat undiscovered for 27 years, but that didn't make it harmless. “If anybody knows about it,"
+        },
+        {
+          "anchor_id": "@s:5de9533d8f09d4a79e3e",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "responsible for."
+        },
+        {
+          "anchor_id": "@s:7610b060c4b1d91f0175",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "That is just crazy. — Niels Provos He hadn’t thought about that code in decades, and it’s easy to assume that old code is safe."
+        },
+        {
+          "anchor_id": "@s:eba8c7d61ca0bd4f215d",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "The bug sat undiscovered for 27 years, but that didn't make it harmless. “If anybody knows about it,"
+        },
+        {
+          "anchor_id": "@s:ef0bf0344f1dac1d0d58",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "that didn't make it harmless. “If anybody knows about it,"
+        },
+        {
+          "anchor_id": "@s:6024bab5a4d65de04bfa",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "code is safe. The bug sat undiscovered for 27 years, but that didn't make it harmless. “If anybody knows about it, they can bring any of these machines down with just a packet,” he told me. Niels has spent his career in the arms race"
+        },
+        {
+          "anchor_id": "@s:64f6b0ef7d228f575b1f",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "code is safe."
+        },
+        {
+          "anchor_id": "@s:26738e17ac7b3c91592b",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "The bug sat undiscovered for 27 years, but that didn't make it harmless. “If anybody knows about it, they can bring any of these machines down with just a packet,” he told me."
+        },
+        {
+          "anchor_id": "@s:37c4cfae34642f6f55d1",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels has spent his career in the arms race"
+        },
+        {
+          "anchor_id": "@s:d07d7efe070efcf659d7",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "me. Niels has spent his career in the arms race"
+        },
+        {
+          "anchor_id": "@s:a98985fb9e31b8960e6d",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "To get the real content, you have to follow this link.” And then if you follow that link, it says, “Oh, this content is only available if you provide your email address.” — Niels Provos"
+        },
+        {
+          "anchor_id": "@s:8b9fbb9d52920ca14b6a",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "long practice of imagining how things could go wrong, then designing systems where fewer things can."
+        }
+      ]
+    }
+  }
+}

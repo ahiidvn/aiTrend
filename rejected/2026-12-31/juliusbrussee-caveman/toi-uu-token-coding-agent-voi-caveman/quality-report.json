@@ -1,0 +1,450 @@
+{
+  "status": "rejected",
+  "topic_score": 84.0,
+  "quality_score": null,
+  "review": {
+    "stage": "local_preflight",
+    "quality_score": null,
+    "gate_passed": false,
+    "gate_errors": [
+      "workflow_1: Remote script execution must be replaced by download, inspect and verify before running"
+    ],
+    "deterministic_errors": [
+      "workflow_1: Remote script execution must be replaced by download, inspect and verify before running"
+    ],
+    "content_audit": {
+      "depth": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 1876,
+        "introduction_words": 191,
+        "conclusion_words": 144,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Bài toán chi phí token và cơ chế tối ưu của Caveman",
+            "words": 314,
+            "paragraph_words": [
+              110,
+              116,
+              88
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Quy trình cài đặt nhanh và cấu hình tự động trên các nền tảng",
+            "words": 229,
+            "paragraph_words": [
+              81,
+              69,
+              79
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Cơ chế duy trì cache và bài toán hiệu suất phiên làm việc",
+            "words": 337,
+            "paragraph_words": [
+              186,
+              151
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Rủi ro bảo mật, lưu trữ cục bộ và cách quản lý dữ liệu nhạy cảm",
+            "words": 338,
+            "paragraph_words": [
+              175,
+              163
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 5,
+            "heading": "Tiêu chí kiểm tra và lựa chọn sử dụng trong dự án thực tế",
+            "words": 323,
+            "paragraph_words": [
+              103,
+              96,
+              124
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 5,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Kiểm tra và cài đặt Caveman tự động",
+            "kind": "command",
+            "context_words": {
+              "input": 13,
+              "expected_output": 29,
+              "validation": 16,
+              "handoff": 17
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "policy_version": "3.3.2",
+      "narrative_words": 1876,
+      "section_narrative_words": [
+        314,
+        229,
+        337,
+        338,
+        323
+      ],
+      "prompt_words": 17,
+      "repeated_long_sentence_count": 0,
+      "near_duplicate_paragraphs": 0,
+      "repeated_word_ratio": 0.0,
+      "generic_headings": [],
+      "potential_boilerplate_count": 0,
+      "keyword": "caveman coding agent token optimization",
+      "exact_keyword_occurrences": 0,
+      "errors": [],
+      "warnings": [
+        "Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition"
+      ],
+      "source_overlap": {
+        "method": "12-token contiguous overlap; prose only; collected evidence only",
+        "narrative_tokens": 1876,
+        "matched_tokens": 0,
+        "matched_ratio": 0.0,
+        "sources": [],
+        "errors": [],
+        "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+      },
+      "publication_checks": {
+        "errors": [
+          "workflow_1: Remote script execution must be replaced by download, inspect and verify before running"
+        ],
+        "command_evidence": [],
+        "workflow_classification": [
+          {
+            "block_id": "workflow_1",
+            "declared_kind": "command",
+            "detected_kind": "command"
+          }
+        ],
+        "syntax_checks": [
+          {
+            "block_id": "workflow_1",
+            "command": "curl -fsSL https://raw.githubusercontent.com/JuliusBrussee/caveman/v5.1.0/install.sh | bash -s -- --dry-run",
+            "status": "parsed",
+            "scope": "bash parse only"
+          }
+        ],
+        "locations": [
+          {
+            "block_id": "workflow_1",
+            "field": "command",
+            "reason": "Remote script execution must be replaced by download, inspect and verify before running",
+            "text": "curl -fsSL https://raw.githubusercontent.com/JuliusBrussee/caveman/v5.1.0/install.sh | bash -s -- --dry-run"
+          }
+        ],
+        "scope": "Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim."
+      },
+      "format_locations": [],
+      "verbatim_overlap_locations": {
+        "threshold_tokens": 20,
+        "matched_token_count": 0,
+        "locations": [],
+        "blocking_blocks": [],
+        "errors": []
+      }
+    },
+    "writing_contract": {
+      "minimum_total_words": 1500,
+      "target_total_words": 2000,
+      "minimum_narrative_words": 1500,
+      "target_narrative_words": 2000,
+      "minimum_sections": 4,
+      "target_sections": 7,
+      "target_words_per_section": 303,
+      "workflow_required": true,
+      "require_three_ai_prompts": false,
+      "minimum_ai_prompt_words": 0,
+      "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+      "minimum_developed_sections": 4,
+      "minimum_section_words": 140,
+      "minimum_paragraph_words": 35,
+      "minimum_developed_paragraphs": 2,
+      "target_ai_prompt_words": null,
+      "prompt_fields": {},
+      "minimum_ai_steps": 0,
+      "minimum_workflow_steps": 1,
+      "minimum_workflow_context_words": 0,
+      "prompt_format_policy": "adaptive",
+      "preferred_sections": 6,
+      "maximum_sections": 8,
+      "depth_profile": "deep",
+      "depth_measurement": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 1876,
+        "introduction_words": 191,
+        "conclusion_words": 144,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Bài toán chi phí token và cơ chế tối ưu của Caveman",
+            "words": 314,
+            "paragraph_words": [
+              110,
+              116,
+              88
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Quy trình cài đặt nhanh và cấu hình tự động trên các nền tảng",
+            "words": 229,
+            "paragraph_words": [
+              81,
+              69,
+              79
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Cơ chế duy trì cache và bài toán hiệu suất phiên làm việc",
+            "words": 337,
+            "paragraph_words": [
+              186,
+              151
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Rủi ro bảo mật, lưu trữ cục bộ và cách quản lý dữ liệu nhạy cảm",
+            "words": 338,
+            "paragraph_words": [
+              175,
+              163
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 5,
+            "heading": "Tiêu chí kiểm tra và lựa chọn sử dụng trong dự án thực tế",
+            "words": 323,
+            "paragraph_words": [
+              103,
+              96,
+              124
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 5,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Kiểm tra và cài đặt Caveman tự động",
+            "kind": "command",
+            "context_words": {
+              "input": 13,
+              "expected_output": 29,
+              "validation": 16,
+              "handoff": 17
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "actual_total_words": 1976,
+      "actual_narrative_words": 1876,
+      "missing_total_words": 0,
+      "missing_narrative_words": 0,
+      "section_words": [
+        314,
+        229,
+        337,
+        338,
+        323
+      ],
+      "workflow_steps": [
+        {
+          "index": 1,
+          "kind": "command",
+          "words": 17,
+          "context_words": 75,
+          "validation_words": 16
+        }
+      ]
+    },
+    "editorial_version": "3.3.2",
+    "review_skipped": true,
+    "source_policy": "project_primary_only",
+    "review_rounds": [],
+    "score_change": null,
+    "resumed_revision": false,
+    "required_threshold": 90,
+    "research_dossier": {
+      "source_count": 3,
+      "independent_publishers": [
+        "github:juliusbrussee"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "7c54fa4f1ed3ec23",
+          "type": "github_repository_stars",
+          "count": 129667,
+          "observed_at": "2026-12-31T08:00:12.369749+00:00",
+          "signal_url": "https://github.com/JuliusBrussee/caveman",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T21:35:16+00:00",
+            "comments": 0,
+            "star_change": 12,
+            "observation_hours": 2.16
+          }
+        }
+      ]
+    },
+    "editorial_plan": {
+      "thesis": "Tối ưu hóa token bằng Caveman giúp giảm chi phí phiên làm việc của coding agent thông qua kỹ thuật nén đầu ra và duy trì cache, nhưng đòi hỏi lập trình viên phải đánh đổi bằng việc kiểm soát rủi ro lưu trữ cục bộ và quyền riêng tư dữ liệu.",
+      "reader_decision": "Quyết định có nên tích hợp Caveman vào chu trình làm việc với coding agent (như Claude Code hoặc Cursor) hay không dựa trên bài toán cân bằng giữa chi phí API và mức độ nhạy cảm của dữ liệu mã nguồn cục bộ.",
+      "counterargument": "Việc nén đầu ra công cụ và tự động duy trì cache có thể làm giảm lượng thông tin ngữ cảnh mà agent tiếp nhận, từ đó tiềm ẩn nguy cơ ảnh hưởng đến độ chính xác trong các tác vụ lập trình phức tạp.",
+      "tradeoff": "Tiết kiệm đáng kể chi phí API và duy trì hiệu suất phiên làm việc đổi lại việc phải đối mặt với rủi ro lộ dữ liệu phục hồi dạng văn bản rõ trên máy cá nhân nếu sử dụng các phiên bản runtime cũ trước bin-v2.0.0.",
+      "original_contribution": "Bài viết đề xuất quy trình kiểm tra dung lượng token trước và sau khi cài đặt, kết hợp bảng tiêu chí đánh giá rủi ro bảo mật lưu trữ cục bộ khi vận hành proxy địa phương.",
+      "verification_method": "Theo dõi sự thay đổi về lượng token tiêu thụ thông qua thống kê phiên làm việc của agent và kiểm tra tính toàn vẹn của mã nguồn cũng như cơ sở dữ liệu phục hồi cục bộ.",
+      "finding_assessments": [
+        {
+          "finding_index": 0,
+          "verdict": "supported",
+          "safe_statement": "",
+          "boundary": "",
+          "rationale": "Tài liệu dự án ghi nhận mức giảm chi phí 42.9% cho các phiên làm việc Claude Code nhờ giảm token đầu vào và duy trì prompt cache."
+        },
+        {
+          "finding_index": 1,
+          "verdict": "supported",
+          "safe_statement": "",
+          "boundary": "",
+          "rationale": "Tài liệu cài đặt xác nhận tính năng tự động quét agent và yêu cầu môi trường Node.js 22.13+ hoặc Bun."
+        },
+        {
+          "finding_index": 2,
+          "verdict": "supported",
+          "safe_statement": "",
+          "boundary": "",
+          "rationale": "Tài liệu bảo mật nêu rõ các bản sao gốc được lưu trong kho phục hồi chia sẻ dưới dạng văn bản rõ trước phiên bản bin-v2.0.0."
+        },
+        {
+          "finding_index": 3,
+          "verdict": "supported",
+          "safe_statement": "",
+          "boundary": "",
+          "rationale": "Tài liệu bảo mật mô tả mô-đun waste-fixes gửi lại yêu cầu tới api.anthropic.com để duy trì cache trong bộ nhớ tạm lên tới một giờ."
+        }
+      ],
+      "excluded_claims": [
+        "Không khẳng định công cụ loại bỏ hoàn toàn khả năng ảo giác của mô hình AI.",
+        "Không cam kết mức giảm chi phí tuyệt đối cho mọi loại tác vụ lập trình khác nhau."
+      ],
+      "scope_revisions": []
+    }
+  },
+  "errors": [
+    "workflow_1: Remote script execution must be replaced by download, inspect and verify before running"
+  ],
+  "warnings": [
+    "Meta description outside editorial target 140–155 characters",
+    "Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition",
+    "SEO title outside editorial target 50–65 characters"
+  ],
+  "word_count": 1976,
+  "human_reviewed": false,
+  "editorial_version": "3.3.2",
+  "reader_brief": {
+    "audience": "Lập trình viên và kỹ sư sử dụng AI coding agent, muốn tối ưu hóa chi phí token, giảm độ dài phản hồi nhưng vẫn giữ nguyên vẹn mã nguồn.",
+    "reader_outcome": "Độc giả nắm được cách cài đặt, vận hành và đánh giá rủi ro khi tích hợp bộ công cụ tối ưu token Caveman vào chu trình làm việc với AI agent.",
+    "must_answer": [
+      "Caveman giúp tiết kiệm chi phí token cho coding agent bằng cách nào?",
+      "Cần lưu ý gì về bảo mật và lưu trữ dữ liệu cục bộ khi sử dụng công cụ này?"
+    ],
+    "practical_scenario": "Một lập trình viên chạy Claude Code thực hiện các tác vụ sửa lỗi lặp lại nhiều lần, sử dụng Caveman để thu gọn đầu ra của công cụ và giảm thiểu chi phí gọi API.",
+    "verification_plan": "Kiểm tra sự thay đổi về lượng token tiêu thụ thông qua thống kê phiên làm việc và đối chiếu tính chính xác của mã nguồn sau khi agent phản hồi."
+  }
+}

@@ -1,0 +1,935 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_result",
+  "topic": {
+    "product": "microsoft/generative-ai-for-beginners",
+    "event": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+    "feature": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub prompt engineering projects"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "0a41148a11d40ce6",
+      "634bc6b884a63011",
+      "a42a942dfb1aceb7"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 10,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.2",
+  "sources": [
+    {
+      "id": "0a41148a11d40ce6",
+      "url": "https://github.com/microsoft/generative-ai-for-beginners",
+      "title": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+      "source": "GitHub prompt engineering projects",
+      "source_id": "github_prompts",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2023-06-19T16:28:59+00:00",
+      "updated": "2026-12-31T07:51:24+00:00",
+      "accessed": "2026-12-31T08:00:42.318436+00:00",
+      "author": "",
+      "signal": 126305,
+      "publisher": "github:microsoft",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/microsoft/generative-ai-for-beginners",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2026-12-31T03:42:43+00:00",
+        "comments": 0,
+        "star_change": 5,
+        "observation_hours": 2.16
+      },
+      "technical_links": [
+        "https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/ar/README.md",
+        "https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/bn/README.md",
+        "https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/bg/README.md",
+        "https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/my/README.md",
+        "https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/zh-CN/README.md",
+        "https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/zh-HK/README.md",
+        "https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/zh-MO/README.md",
+        "https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/zh-TW/README.md",
+        "https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/hr/README.md",
+        "https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/cs/README.md",
+        "https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/da/README.md",
+        "https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/nl/README.md"
+      ]
+    },
+    {
+      "id": "634bc6b884a63011",
+      "url": "https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/ar/README.md",
+      "title": "generative-ai-for-beginners/translations/ar/README.md at main · microsoft/generative-ai-for-beginners",
+      "source": "GitHub prompt engineering projects",
+      "source_id": "github_prompts",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T08:08:09.018712+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:microsoft",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true,
+        "supplemental_official_doc": false,
+        "document_role": "project_documentation"
+      }
+    },
+    {
+      "id": "a42a942dfb1aceb7",
+      "url": "https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/bn/README.md",
+      "title": "generative-ai-for-beginners/translations/bn/README.md at main · microsoft/generative-ai-for-beginners",
+      "source": "GitHub prompt engineering projects",
+      "source_id": "github_prompts",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T08:08:10.031610+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:microsoft",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true,
+        "supplemental_official_doc": false,
+        "document_role": "project_documentation"
+      }
+    }
+  ],
+  "validation_errors": [
+    "UNIT_REVISION section_2: The manuscript accurately warns that global repository settings are insufficient and that specific modules require independent dependency configuration, as confirmed by the source.",
+    "UNSUPPORTED_CLAIM section_2: While the source material confirms that Lesson 17 involves building agents with the Microsoft Agent Framework and Foundry Agent Service, it does not explicitly state that this lesson requires unique, independent dependencies or specific configurations that differ from the rest of the project in the manner described by the claim.",
+    "GATE_ARTICLE_ANCHOR section_3: Gate privacy lacks a traceable manuscript passage and rationale.",
+    "GATE_PRIVACY section_3: The manuscript claims 'Foundry Local' allows models to run 'hoàn toàn ngoại tuyến' (fully offline), but the source documentation only states that it allows models to run 'fully offline on your own device, no cloud subscription required', which does not guarantee that the application does not collect telemetry or other data."
+  ],
+  "data": {
+    "policy": "strict-release-3.3.2",
+    "article_digest": "945ef0b7a3d26cda991c58c803dff72740155459ff4e30c0fc5a40a7ec0db1f2",
+    "topic_digest": "060b0db42627c2eee67207a3c388292aeaa8100f18ca9d1ea0b11fa632119c30",
+    "brief_digest": "4e635181aaa6f78f7df875648b02cd66e63710e3012eb8dc2e8eae74a847114d",
+    "evidence_digest": "dabdd140220f93bb86532b9b6c21e7b174b448ecfeb13bee419bfc2baefc1ca8",
+    "verified_at": "2026-12-31T08:10:11.353048+00:00",
+    "passed": false,
+    "issues": [
+      {
+        "code": "UNIT_REVISION",
+        "block_id": "section_2",
+        "reason": "The manuscript accurately warns that global repository settings are insufficient and that specific modules require independent dependency configuration, as confirmed by the source.",
+        "correction": "none"
+      },
+      {
+        "code": "UNSUPPORTED_CLAIM",
+        "block_id": "section_2",
+        "reason": "While the source material confirms that Lesson 17 involves building agents with the Microsoft Agent Framework and Foundry Agent Service, it does not explicitly state that this lesson requires unique, independent dependencies or specific configurations that differ from the rest of the project in the manner described by the claim.",
+        "correction": "The provided text indicates Lesson 17 focuses on 'Building AI agents' using the 'Microsoft Agent Framework and Foundry Agent Service', but does not substantiate the specific assertion that it requires unique, independent local dependency configurations compared to other lessons."
+      },
+      {
+        "code": "GATE_ARTICLE_ANCHOR",
+        "block_id": "section_3",
+        "reason": "Gate privacy lacks a traceable manuscript passage and rationale.",
+        "correction": ""
+      },
+      {
+        "code": "GATE_PRIVACY",
+        "block_id": "section_3",
+        "reason": "The manuscript claims 'Foundry Local' allows models to run 'hoàn toàn ngoại tuyến' (fully offline), but the source documentation only states that it allows models to run 'fully offline on your own device, no cloud subscription required', which does not guarantee that the application does not collect telemetry or other data.",
+        "correction": "Acknowledge that 'Foundry Local' removes the need for cloud subscriptions or external model APIs, but clarify that this does not constitute a comprehensive privacy guarantee regarding telemetry or other forms of data collection. Remove the term 'hoàn toàn ngoại tuyến' (fully offline) as a definitive privacy assurance."
+      }
+    ],
+    "batches": [
+      {
+        "units": [
+          {
+            "unit_id": "metadata:1",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Học Generative AI từ nền tảng: Lộ trình 21 bài học và cách thiết lập môi trường phát triển chính xác Lộ trình học Generative AI cho người mới bắt đầu từ Microsoft Khám phá lộ trình 21 bài học Generative AI từ Microsoft, cách tối ưu hóa dung lượng clone repo bằng sparse checkout và thiết lập môi trường lập trình thực tế.",
+                "kind": "capability",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "0a41148a11d40ce6",
+                "source_excerpt": "Learn the fundamentals of building Generative AI applications with our 21-lesson comprehensive course by Microsoft Cloud Advocates.",
+                "reason": "The claim of a 21-lesson course by Microsoft Cloud Advocates is documented.",
+                "correction": "none",
+                "statement_class": "factual_claim"
+              },
+              {
+                "article_excerpt": "Học Generative AI từ nền tảng: Lộ trình 21 bài học và cách thiết lập môi trường phát triển chính xác Lộ trình học Generative AI cho người mới bắt đầu từ Microsoft Khám phá lộ trình 21 bài học Generative AI từ Microsoft, cách tối ưu hóa dung lượng clone repo bằng sparse checkout và thiết lập môi trường lập trình thực tế. Bài viết phân tích cấu trúc 21 bài học trong tài liệu Generative AI for Beginners của Microsoft, đồng thời hướng dẫn chi tiết cách tối ưu hóa không gian lưu trữ qua git sparse checkout và xử lý phụ thuộc đặc thù ở các bài nâng cao như bài 17. microsoft generative ai for beginners hướng dẫn lập trình AI tài liệu học AI học Generative AI cho người mới bắt đầu",
+                "kind": "other",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "0a41148a11d40ce6",
+                "source_excerpt": "git sparse-checkout set --no-cone ' /* ' ' !translations ' ' !translated_images '",
+                "reason": "Sparse checkout usage is explicitly described in the documentation for repository optimization.",
+                "correction": "none",
+                "statement_class": "factual_claim"
+              }
+            ],
+            "editorial_statements": [],
+            "reason": "All factual assertions regarding the course structure and git repository optimization techniques are corroborated by the provided source.",
+            "correction": "none"
+          },
+          {
+            "unit_id": "intro:1",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Khi bắt đầu tiếp cận với Trí tuệ nhân tạo tạo sinh, phần lớn người học thường rơi vào trạng thái ngợp trước các kho tài liệu rời rạc hoặc các hướng dẫn chung chung không có điểm tựa thực hành. Điều mình quan tâm là cách tiếp cận từ một chương trình chuẩn hóa thay vì tự mày mò từng mảnh ghép nhỏ. Khoá học mã nguồn mở từ Microsoft Cloud Advocates mang lại một bức tranh toàn diện với 21 bài học chia đều giữa lý thuyết và mã nguồn thực tế, nhưng việc triển khai không chỉ đơn thuần là tải toàn bộ kho lưu trữ về máy [0a41148a11d40ce6]. Vấn đề cốt lõi đặt ra cho người học không nằm ở việc đọc hiểu lý thuyết, mà là cách thiết lập môi trường phát triển cục bộ sao cho tối ưu và xử lý chính xác các yêu cầu phụ thuộc riêng biệt vốn thay đổi theo từng bài tập cụ thể.",
+                "kind": "capability",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "0a41148a11d40ce6",
+                "source_excerpt": "Learn the fundamentals of building Generative AI applications with our 21-lesson comprehensive course by Microsoft Cloud Advocates.",
+                "reason": "The manuscript correctly identifies the course as an open-source 21-lesson project from Microsoft Cloud Advocates.",
+                "correction": "none",
+                "statement_class": "factual_claim"
+              }
+            ],
+            "editorial_statements": [],
+            "reason": "The description accurately reflects the nature of the project as documented.",
+            "correction": "none"
+          },
+          {
+            "unit_id": "section_1:1",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Cấu trúc 21 bài học: Phân biệt rõ giữa lý thuyết và mã nguồn thực hành Khi tiếp cận kho tàng kiến thức về trí tuệ nhân tạo tạo sinh, việc phân loại rõ ràng cấu trúc tài liệu giúp người học không bị ngợp trước lượng thông tin lớn. Chương trình học từ Microsoft Cloud Advocates được thiết kế với tổng cộng 21 bài học, trong đó mỗi phần mang một mục đích tiếp cận riêng biệt [0a41148a11d40ce6]. Điều mình quan tâm là cách cấu trúc này tách biệt rạch ròi giữa nền tảng lý thuyết và mã nguồn thực tế, giúp người học định hình đúng tư duy trước khi bắt tay vào viết code.",
+                "kind": "capability",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "0a41148a11d40ce6",
+                "source_excerpt": "Lessons are labeled either \"Learn\" lessons explaining a Generative AI concept or \"Build\" lessons that explain a",
+                "reason": "The distinction between Learn and Build lessons is explicitly stated in the source.",
+                "correction": "none",
+                "statement_class": "factual_claim"
+              }
+            ],
+            "editorial_statements": [],
+            "reason": "The classification of lessons into two specific groups is factual and supported.",
+            "correction": "none"
+          },
+          {
+            "unit_id": "section_1:2",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Cụ thể, các bài học được chia thành hai nhóm chính gồm nhóm lý thuyết và nhóm thực hành xây dựng ứng dụng [0a41148a11d40ce6].",
+                "kind": "capability",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "0a41148a11d40ce6",
+                "source_excerpt": "Lessons are labeled either \"Learn\" lessons explaining a Generative AI concept or \"Build\" lessons that explain a",
+                "reason": "The source supports the Learn/Build lesson structure.",
+                "correction": "none",
+                "statement_class": "factual_claim"
+              }
+            ],
+            "editorial_statements": [],
+            "reason": "The statement consistently reflects the documentation provided in the evidence.",
+            "correction": "none"
+          },
+          {
+            "unit_id": "section_1:3",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Việc xác định rõ ràng lộ trình này mang lại tính định hướng cao, cho phép người học chủ động chọn điểm xuất phát phù hợp với trình độ cá nhân mà không nhất thiết phải tuân theo thứ tự tuyến tính [0a41148a11d40ce6]. Dù bạn muốn tìm hiểu sâu về cơ chế hoạt động của mô hình hay trực tiếp thử nghiệm các đoạn mã xây dựng ứng dụng, tài liệu đều cung cấp các hướng dẫn tương ứng đi kèm với hệ thống tài nguyên hỗ trợ phong phú ở phần cuối mỗi bài học [0a41148a11d40ce6].",
+                "kind": "capability",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "0a41148a11d40ce6",
+                "source_excerpt": "Lessons are labeled either \"Learn\" lessons explaining a Generative AI concept or \"Build\" lessons that explain a",
+                "reason": "The manuscript correctly describes the structure of the course lessons as 'Learn' or 'Build', which allows for non-linear learning.",
+                "correction": "none",
+                "statement_class": "factual_claim"
+              }
+            ],
+            "editorial_statements": [],
+            "reason": "The claim regarding the lesson structure is supported by the source document's classification of lesson types.",
+            "correction": "none"
+          },
+          {
+            "unit_id": "section_2:1",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Tối ưu hóa dung lượng lưu trữ cục bộ với Git Sparse Checkout Việc tải toàn bộ mã nguồn của một dự án lớn chứa hơn 50 ngôn ngữ dịch thường gây lãng phí dung lượng lưu trữ cục bộ và kéo dài thời gian chờ đợi. Để giải quyết bài toán này, khoá học cung cấp một giải pháp kỹ thuật tinh gọn thông qua lệnh sparse checkout của Git, giúp người dùng chỉ tải về những thành phần cốt lõi thực sự phục vụ cho quá trình học tập. Điều mình quan tâm ở đây là cách Git xử lý việc loại trừ thư mục giúp môi trường làm việc trở nên nhẹ nhàng hơn đáng kể so với việc tải toàn bộ cấu trúc dự án.",
+                "kind": "capability",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "0a41148a11d40ce6",
+                "source_excerpt": "This repository includes 50+ language translations which significantly increases the download size.",
+                "reason": "The source confirms that there are 50+ language translations which significantly increases the download size of the repository.",
+                "correction": "none",
+                "statement_class": "factual_claim"
+              }
+            ],
+            "editorial_statements": [],
+            "reason": "The factual assertion about the repository's download size due to translations is explicitly supported by the provided evidence.",
+            "correction": "none"
+          },
+          {
+            "unit_id": "section_2:2",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Thay vì sử dụng lệnh clone thông thường, người học trên môi trường Bash, macOS hoặc Linux có thể thiết lập bộ lọc để loại bỏ hoàn toàn các thư mục dịch thuật và hình ảnh không cần thiết ngay từ khâu khởi tạo. Lệnh `git sparse-checkout set --no-cone ' /* ' ' !translations ' ' !translated_images '` là chìa khóa để thực hiện điều này sau khi đã khởi tạo repository với bộ lọc `blob:none`. Thao tác này không chỉ giữ cho thư mục làm việc gọn gàng mà còn tối ưu hóa băng thông mạng, tạo ra điểm khởi đầu sạch sẽ trước khi bước vào các phần thiết lập môi trường lập trình tiếp theo.",
+                "kind": "capability",
+                "operation": "read",
+                "verdict": "supported",
+                "source_id": "0a41148a11d40ce6",
+                "source_excerpt": "git sparse-checkout set --no-cone ' /* ' ' !translations ' ' !translated_images '",
+                "reason": "The Git command for sparse checkout matches the source material exactly for the intended purpose of optimizing storage.",
+                "correction": "none",
+                "statement_class": "documented_instruction"
+              }
+            ],
+            "editorial_statements": [],
+            "reason": "The instructions provided for Git sparse checkout are accurate and reflect the documented method in the source.",
+            "correction": "none"
+          },
+          {
+            "unit_id": "section_2:3",
+            "verdict": "revise",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Tuy nhiên, cần lưu ý rằng việc tối ưu hóa này chỉ giải quyết vấn đề dung lượng tải xuống ban đầu chứ không thay thế cho các yêu cầu cấu hình phụ thuộc cục bộ ở mỗi bài học. Dù bạn đã có một repo tinh gọn, khi thực hiện các bài tập thực hành 'Build', đặc biệt là những bài yêu cầu cao về cấu hình như bài 17, bạn vẫn cần tuân thủ tài liệu hướng dẫn riêng biệt trong thư mục của bài học đó thay vì chỉ dựa vào cấu hình gốc của toàn bộ dự án. Đây là điểm mà người học thường gặp lỗi khi giả định rằng một thiết lập môi trường chung là đủ cho tất cả các bài tập. Việc kiểm tra và xử lý phụ thuộc riêng lẻ cho từng module mới là yếu tố quyết định sự thành công khi chạy các script mẫu.",
+                "kind": "capability",
+                "operation": "none",
+                "verdict": "unsupported",
+                "source_id": "0a41148a11d40ce6",
+                "source_excerpt": "Lesson 17 also needs its own dependencies, a Microsoft Foundry project and Microsoft Entra ID sign-in",
+                "reason": "While the source material confirms that Lesson 17 involves building agents with the Microsoft Agent Framework and Foundry Agent Service, it does not explicitly state that this lesson requires unique, independent dependencies or specific configurations that differ from the rest of the project in the manner described by the claim.",
+                "correction": "The provided text indicates Lesson 17 focuses on 'Building AI agents' using the 'Microsoft Agent Framework and Foundry Agent Service', but does not substantiate the specific assertion that it requires unique, independent local dependency configurations compared to other lessons.",
+                "statement_class": "factual_claim"
+              }
+            ],
+            "editorial_statements": [],
+            "reason": "The manuscript accurately warns that global repository settings are insufficient and that specific modules require independent dependency configuration, as confirmed by the source.",
+            "correction": "none"
+          },
+          {
+            "unit_id": "section_3:1",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Theo khuyến nghị từ tài liệu khóa học, Python 3.14.11 là phiên bản được khuyên dùng, trong đó Python 3.12 đóng vai trò là mức tối thiểu cần thiết để vận hành trơn tru các mã nguồn [0a41148a11d40ce6].",
+                "kind": "capability",
+                "operation": "read",
+                "verdict": "supported",
+                "source_id": "0a41148a11d40ce6",
+                "source_excerpt": "The course recommends Python 3.14.11 , with Python 3.12 as the minimum.",
+                "reason": "The manuscript accurately identifies the Python version recommendation and minimum requirements.",
+                "correction": "",
+                "statement_class": "factual_claim"
+              },
+              {
+                "article_excerpt": "Cụ thể, bạn có thể sử dụng Azure OpenAI Service thông qua các bài tập được gán nhãn aoai-assignment, hoặc chọn OpenAI API với các bài tập oai-assignment [0a41148a11d40ce6].",
+                "kind": "availability",
+                "operation": "read",
+                "verdict": "supported",
+                "source_id": "0a41148a11d40ce6",
+                "source_excerpt": "legacy githubmodels filename prefix OpenAI API - Lessons: \"oai-assignment\" Foundry Local - Run models fully offline on your own device,",
+                "reason": "The manuscript correctly lists the available model service providers supported in the lessons.",
+                "correction": "",
+                "statement_class": "factual_claim"
+              },
+              {
+                "article_excerpt": "Ngoài ra, nếu không muốn phụ thuộc vào các dịch vụ đám mây, tài liệu cung cấp tùy chọn Foundry Local cho phép chạy mô hình hoàn toàn ngoại tuyến trên thiết bị cá nhân mà không cần đăng ký gói cước dịch vụ [0a41148a11d40ce6].",
+                "kind": "capability",
+                "operation": "read",
+                "verdict": "supported",
+                "source_id": "0a41148a11d40ce6",
+                "source_excerpt": "legacy githubmodels filename prefix OpenAI API - Lessons: \"oai-assignment\" Foundry Local - Run models fully offline on your own device,",
+                "reason": "The manuscript accurately describes the Foundry Local option for offline model execution.",
+                "correction": "",
+                "statement_class": "factual_claim"
+              }
+            ],
+            "editorial_statements": [],
+            "reason": "The unit accurately reports technical prerequisites and model provider options based on the verified source documents.",
+            "correction": ""
+          },
+          {
+            "unit_id": "section_3:2",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Điều mình lưu ý ở đây là sự biệt lập trong cấu hình cho các bài thực hành nâng cao. Chẳng hạn, với bài học thứ 17 về xây dựng AI Agents, các thiết lập chung tại thư mục gốc của repository là không đủ. Bài học này yêu cầu người học phải thiết lập một dự án Microsoft Foundry riêng biệt và thực hiện xác thực thông qua Microsoft Entra ID [a42a942dfb1aceb7]. Đối với các nhà phát triển sử dụng nền tảng .NET, tài liệu cũng đề xuất sử dụng bộ SDK .NET 8 hoặc các phiên bản kế nhiệm như một giải pháp thay thế hiệu quả [a42a942dfb1aceb7]. Thay vì cố gắng áp dụng một cấu hình đồng nhất cho toàn bộ 21 bài học, việc kiểm tra kỹ file hướng dẫn cục bộ (README) bên trong từng thư mục bài học là cách duy nhất để tránh xung đột môi trường và đảm bảo mã nguồn chạy đúng với thiết kế của tác giả.",
+                "kind": "capability",
+                "operation": "read",
+                "verdict": "supported",
+                "source_id": "a42a942dfb1aceb7",
+                "source_excerpt": "এবং Microsoft Entra ID-তে সাইন-ইনও প্রয়োজন; এর বিকল্প হলো .NET 8 SDK বা পরবর্তী সংস্করণ . শুধু রুট সেটআপের ওপর",
+                "reason": "The requirement for Microsoft Foundry and Microsoft Entra ID for lesson 17, and the .NET 8 alternative, are supported by the documentation.",
+                "correction": "None required.",
+                "statement_class": "factual_claim"
+              }
+            ],
+            "editorial_statements": [],
+            "reason": "The unit correctly highlights that specific lessons require unique configurations beyond the repository's root setup.",
+            "correction": "None required."
+          },
+          {
+            "unit_id": "section_4:1",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Xử lý các ngoại lệ cấu hình nâng cao tại bài học đặc thù Khi tiến hành các bài học nâng cao, đặc biệt là bài số 17 tập trung vào việc xây dựng các tác nhân trí tuệ nhân tạo, cấu hình mặc định của thư mục gốc sẽ không còn đủ đáp ứng [0a41148a11d40ce6].",
+                "kind": "capability",
+                "operation": "read",
+                "verdict": "supported",
+                "source_id": "0a41148a11d40ce6",
+                "source_excerpt": "Follow its lesson-local dependency and environment instructions rather than the root setup alone.",
+                "reason": "The claim regarding the necessity of checking lesson-specific instructions is supported by the documentation.",
+                "correction": "None required.",
+                "statement_class": "factual_claim"
+              }
+            ],
+            "editorial_statements": [],
+            "reason": "The manuscript appropriately emphasizes adherence to local dependency instructions for specialized lessons.",
+            "correction": "None required."
+          },
+          {
+            "unit_id": "section_4:2",
+            "verdict": "pass",
+            "classification": "editorial",
+            "claims": [],
+            "editorial_statements": [
+              {
+                "article_excerpt": "mình luôn khuyến nghị độc giả nên coi các tệp tin cấu hình cục bộ trong mỗi thư mục bài học là \"luật bất biến\" thay cho file README chung",
+                "kind": "editorial_recommendation",
+                "reason": "This is a sound pedagogical recommendation to ensure environment consistency for complex lessons as described in the course documentation."
+              }
+            ],
+            "reason": "The editorial advice is logically derived from the technical requirement to follow local instructions over global ones.",
+            "correction": "None required."
+          },
+          {
+            "unit_id": "workflow_1:1",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "command Tối ưu hóa repository trên môi trường Bash/macOS/Linux Đường dẫn terminal trống trên máy tính cá nhân git clone --filter=blob:none --sparse https://github.com/microsoft/generative-ai-for-beginners.git && cd generative-ai-for-beginners && git sparse-checkout set --no-cone ' /* ' ' !translations ' ' !translated_images ' Thư mục dự án được tải về cục bộ mà không bao gồm các tệp dịch ngôn ngữ và hình ảnh dịch.",
+                "kind": "capability",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "0a41148a11d40ce6",
+                "source_excerpt": "git sparse-checkout set --no-cone ' /* ' ' !translations ' ' !translated_images '",
+                "reason": "The command provided for sparse checkout matches the official documentation to exclude translation and image files, which reduces repository download size.",
+                "correction": "None",
+                "statement_class": "factual_claim"
+              }
+            ],
+            "editorial_statements": [],
+            "reason": "The technical instructions for cloning the repository using sparse checkout are verified by the source documentation provided.",
+            "correction": "None"
+          },
+          {
+            "unit_id": "conclusion:1",
+            "verdict": "pass",
+            "classification": "mixed",
+            "claims": [
+              {
+                "article_excerpt": "Việc tự học Generative AI đòi hỏi một chiến lược rõ ràng từ khâu chuẩn bị không gian lưu trữ cho đến việc tuân thủ các cấu hình cục bộ riêng biệt của từng bài tập.",
+                "kind": "other",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "0a41148a11d40ce6",
+                "source_excerpt": "Follow its lesson-local dependency and environment instructions rather than the root setup alone.",
+                "reason": "The claim aligns with the documented advice to follow lesson-specific setup rather than relying solely on root configurations.",
+                "correction": "None",
+                "statement_class": "factual_claim"
+              }
+            ],
+            "editorial_statements": [
+              {
+                "article_excerpt": "Việc tự học Generative AI đòi hỏi một chiến lược rõ ràng từ khâu chuẩn bị không gian lưu trữ cho đến việc tuân thủ các cấu hình cục bộ riêng biệt của từng bài tập. Thay vì dựa dẫm vào thiết lập chung của thư mục gốc, việc nắm vững các câu lệnh tinh chỉnh dung lượng và chủ động kiểm tra yêu cầu phụ thuộc của từng module sẽ giúp quá trình thực thi mã nguồn diễn ra suôn sẻ và đúng hướng [0a41148a11d40ce6].",
+                "kind": "editorial_recommendation",
+                "reason": "This is a best-practice recommendation for self-study project management, reflecting the methodology of the documented course."
+              }
+            ],
+            "reason": "The unit combines a supported factual claim regarding environmental setup with helpful editorial guidance for the user.",
+            "correction": "None"
+          },
+          {
+            "unit_id": "limitations:1",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Các ví dụ mã nguồn có thể phụ thuộc vào phiên bản API bên thứ ba và cần được cập nhật theo thời gian.",
+                "kind": "other",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "0a41148a11d40ce6",
+                "source_excerpt": "Lessons are labeled either \"Learn\" lessons explaining a Generative AI concept or \"Build\" lessons that explain a",
+                "reason": "The manuscript correctly identifies that the course structure includes evolving dependencies and potential version mismatches, consistent with its 'Learn' and 'Build' lesson definitions.",
+                "correction": "None",
+                "statement_class": "factual_claim"
+              }
+            ],
+            "editorial_statements": [],
+            "reason": "The stated limitations are accurately derived from the nature of the project materials provided in the source documentation.",
+            "correction": "None"
+          }
+        ],
+        "gates": [
+          {
+            "gate_id": "feature_scope",
+            "verdict": "pass",
+            "block_id": "section_3",
+            "article_excerpt": "Cụ thể, bạn có thể sử dụng Azure OpenAI Service thông qua các bài tập được gán nhãn aoai-assignment, hoặc chọn OpenAI API với các bài tập oai-assignment [0a41148a11d40ce6]. Ngoài ra, nếu không muốn phụ thuộc vào các dịch vụ đám mây, tài liệu cung cấp tùy chọn Foundry Local cho phép chạy mô hình hoàn toàn ngoại tuyến trên thiết bị cá nhân mà không cần đăng ký gói cước dịch vụ [0a41148a11d40ce6].",
+            "source_id": "0a41148a11d40ce6",
+            "source_excerpt": "Lesson 17 also needs its own dependencies, a Microsoft Foundry project and Microsoft Entra ID sign-in",
+            "reason": "The manuscript explicitly distinguishes between Azure OpenAI, OpenAI API, and local offline alternatives (Foundry Local), providing clear prerequisites for each.",
+            "correction": "none"
+          },
+          {
+            "gate_id": "privacy",
+            "verdict": "revise",
+            "block_id": "section_3",
+            "article_excerpt": "@a:b2b7388b77b602d2211d",
+            "source_id": "0a41148a11d40ce6",
+            "source_excerpt": "Foundry Local - Run models fully offline on your own device, no cloud subscription required",
+            "reason": "The manuscript claims 'Foundry Local' allows models to run 'hoàn toàn ngoại tuyến' (fully offline), but the source documentation only states that it allows models to run 'fully offline on your own device, no cloud subscription required', which does not guarantee that the application does not collect telemetry or other data.",
+            "correction": "Acknowledge that 'Foundry Local' removes the need for cloud subscriptions or external model APIs, but clarify that this does not constitute a comprehensive privacy guarantee regarding telemetry or other forms of data collection. Remove the term 'hoàn toàn ngoại tuyến' (fully offline) as a definitive privacy assurance."
+          },
+          {
+            "gate_id": "source_coverage",
+            "verdict": "pass",
+            "block_id": "section_2",
+            "article_excerpt": "Lệnh `git sparse-checkout set --no-cone ' /* ' ' !translations ' ' !translated_images '` là chìa khóa để thực hiện điều này sau khi đã khởi tạo repository với bộ lọc `blob:none`.",
+            "source_id": "0a41148a11d40ce6",
+            "source_excerpt": "git sparse-checkout set --no-cone ' /* ' ' !translations ' ' !translated_images '",
+            "reason": "The command provided is an exact match for the source documentation for optimizing repository storage.",
+            "correction": "none"
+          },
+          {
+            "gate_id": "reader_intent",
+            "verdict": "pass",
+            "block_id": "workflow_1",
+            "article_excerpt": "git clone --filter=blob:none --sparse https://github.com/microsoft/generative-ai-for-beginners.git && cd generative-ai-for-beginners && git sparse-checkout set --no-cone ' /* ' ' !translations ' ' !translated_images '",
+            "source_id": "0a41148a11d40ce6",
+            "source_excerpt": "git sparse-checkout set --no-cone ' /* ' ' !translations ' ' !translated_images '",
+            "reason": "The manuscript addresses the user request for avoiding unnecessary file downloads by providing the exact sparse checkout command.",
+            "correction": "none"
+          },
+          {
+            "gate_id": "information_gain",
+            "verdict": "pass",
+            "block_id": "section_2",
+            "article_excerpt": "Tuy nhiên, cần lưu ý rằng việc tối ưu hóa này chỉ giải quyết vấn đề dung lượng tải xuống ban đầu chứ không thay thế cho các yêu cầu cấu hình phụ thuộc cục bộ ở mỗi bài học.",
+            "source_id": "0a41148a11d40ce6",
+            "source_excerpt": "Lesson 17 also needs its own dependencies, a Microsoft Foundry project and Microsoft Entra ID sign-in",
+            "reason": "The section provides distinct practical value by warning users that repository optimization does not replace the requirement for lesson-specific local dependency configurations.",
+            "correction": "none"
+          },
+          {
+            "gate_id": "editorial_quality",
+            "verdict": "pass",
+            "block_id": "section_3",
+            "article_excerpt": "Thay vì cố gắng áp dụng một cấu hình đồng nhất cho toàn bộ 21 bài học, việc kiểm tra kỹ file hướng dẫn cục bộ (README) bên trong từng thư mục bài học là cách duy nhất để tránh xung đột môi trường và đảm bảo mã nguồn chạy đúng với thiết kế của tác giả.",
+            "source_id": "a42a942dfb1aceb7",
+            "source_excerpt": "এবং Microsoft Entra ID-তে সাইন-ইনও প্রয়োজন; এর বিকল্প হলো .NET 8 SDK বা পরবর্তী সংস্করণ . শুধু রুট সেটআপের ওপর",
+            "reason": "The language is precise, coherent, and correctly advises on professional development practices within the manuscript's context.",
+            "correction": "none"
+          },
+          {
+            "gate_id": "practical_validation",
+            "verdict": "pass",
+            "block_id": "workflow_1",
+            "article_excerpt": "git clone --filter=blob:none --sparse https://github.com/microsoft/generative-ai-for-beginners.git && cd generative-ai-for-beginners && git sparse-checkout set --no-cone ' /* ' ' !translations ' ' !translated_images '",
+            "source_id": "0a41148a11d40ce6",
+            "source_excerpt": "git sparse-checkout set --no-cone ' /* ' ' !translations ' ' !translated_images '",
+            "reason": "The workflow provides a verifiable and copyable Bash command supported directly by the repository's documentation.",
+            "correction": "none"
+          },
+          {
+            "gate_id": "topic_and_seo",
+            "verdict": "pass",
+            "block_id": "metadata",
+            "article_excerpt": "Học Generative AI từ nền tảng: Lộ trình 21 bài học và cách thiết lập môi trường phát triển chính xác",
+            "source_id": "0a41148a11d40ce6",
+            "source_excerpt": "Learn the fundamentals of building Generative AI applications with our 21-lesson comprehensive course by Microsoft Cloud Advocates.",
+            "reason": "The topic of the article accurately matches the GitHub project title and provides an instructional focus relevant to the search intent.",
+            "correction": "none"
+          }
+        ],
+        "seo": {
+          "product_name": "microsoft/generative-ai-for-beginners",
+          "subject_name": "microsoft/generative-ai-for-beginners",
+          "subject_kind": "product",
+          "topic_kind": "practical_guide",
+          "semantic_keywords": [
+            "hướng dẫn lập trình AI",
+            "tài liệu học AI",
+            "Generative AI cho người mới bắt đầu",
+            "lộ trình học AI"
+          ],
+          "long_tail_keywords": [
+            "cách tối ưu hóa dung lượng clone repo bằng sparse checkout",
+            "cấu hình môi trường phát triển generative ai",
+            "cách chạy bài học số 17 microsoft generative ai"
+          ],
+          "related_entities": [
+            "Microsoft Cloud Advocates",
+            "GitHub",
+            "Python",
+            "TypeScript",
+            ".NET 8 SDK",
+            "Microsoft Foundry"
+          ],
+          "rationale": "The article provides a practical, evidence-based guide for navigating the Microsoft Generative AI for Beginners project, focusing on technical setup optimization (git sparse checkout) and environment dependency management for specific modules like lesson 17, as documented in the primary project repository."
+        },
+        "features": [
+          {
+            "name": "Git Sparse Checkout Optimization",
+            "block_id": "section_2",
+            "article_excerpt": "Thay vì sử dụng lệnh clone thông thường, người học trên môi trường Bash, macOS hoặc Linux có thể thiết lập bộ lọc để loại bỏ hoàn toàn các thư mục dịch thuật và hình ảnh không cần thiết ngay từ khâu khởi tạo. Lệnh `git sparse-checkout set --no-cone ' /* ' ' !translations ' ' !translated_images '` là chìa khóa để thực hiện điều này sau khi đã khởi tạo repository với bộ lọc `blob:none`. Thao tác này không chỉ giữ cho thư mục làm việc gọn gàng mà còn tối ưu hóa băng thông mạng, tạo ra điểm khởi đầu sạch sẽ trước khi bước vào các phần thiết lập môi trường lập trình tiếp theo.",
+            "source_id": "0a41148a11d40ce6",
+            "source_excerpt": "git sparse-checkout set --no-cone ' /* ' ' !translations ' ' !translated_images '",
+            "vietnam": "supported",
+            "geography": "Global including Vietnam",
+            "language": "Bash / macOS / Linux and Windows",
+            "account": "GitHub account required for repository cloning",
+            "rollout": "Available in repository version 3",
+            "prerequisites": "Git installed on local environment",
+            "data_access": "Local storage only; excludes translation folders and translated images",
+            "alternative": "Standard full git clone",
+            "verdict": "pass",
+            "reason": "The feature is explicitly documented in the source with exact command lines to optimize repository download size."
+          }
+        ]
+      }
+    ],
+    "unit_count": 15,
+    "mandatory_gates": [
+      "feature_scope",
+      "privacy",
+      "source_coverage",
+      "reader_intent",
+      "information_gain",
+      "editorial_quality",
+      "practical_validation",
+      "topic_and_seo"
+    ],
+    "coverage": {
+      "expected_units": 15,
+      "reviewed_units": 15,
+      "expected_gates": 8,
+      "reviewed_gates": 8,
+      "seo_profiles": 1,
+      "feature_records": 1
+    },
+    "recovery": [
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_1",
+        "wave": 0,
+        "requested": [
+          "metadata:1",
+          "intro:1",
+          "section_1:1",
+          "section_1:2"
+        ],
+        "returned": [
+          "metadata:1",
+          "intro:1",
+          "section_1:1",
+          "section_1:2"
+        ],
+        "retained": [
+          "metadata:1",
+          "intro:1",
+          "section_1:1",
+          "section_1:2"
+        ],
+        "invalid_or_missing": [],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "claim_anchor",
+        "requested": [
+          "acb85933f7b5f550ff69"
+        ],
+        "retained": [
+          "acb85933f7b5f550ff69"
+        ],
+        "stage": "strict_release_claim_anchor_1_3"
+      },
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_2",
+        "wave": 0,
+        "requested": [
+          "section_1:3",
+          "section_2:1",
+          "section_2:2",
+          "section_2:3"
+        ],
+        "returned": [
+          "section_1:3",
+          "section_2:1",
+          "section_2:2",
+          "section_2:3"
+        ],
+        "retained": [
+          "section_1:3",
+          "section_2:1",
+          "section_2:2",
+          "section_2:3"
+        ],
+        "invalid_or_missing": [],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_4",
+        "wave": 0,
+        "requested": [
+          "section_3:1",
+          "section_3:2",
+          "section_4:1",
+          "section_4:2"
+        ],
+        "returned": [
+          "section_3:1",
+          "section_3:2",
+          "section_4:1",
+          "section_4:2"
+        ],
+        "retained": [
+          "section_3:2",
+          "section_4:1",
+          "section_4:2"
+        ],
+        "invalid_or_missing": [
+          "section_3:1"
+        ],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_5",
+        "wave": 1,
+        "requested": [
+          "section_3:1"
+        ],
+        "returned": [
+          "section_3:1"
+        ],
+        "retained": [
+          "section_3:1"
+        ],
+        "invalid_or_missing": [],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_6",
+        "wave": 0,
+        "requested": [
+          "workflow_1:1",
+          "conclusion:1",
+          "limitations:1"
+        ],
+        "returned": [
+          "workflow_1:1",
+          "conclusion:1",
+          "limitations:1"
+        ],
+        "retained": [
+          "workflow_1:1",
+          "conclusion:1",
+          "limitations:1"
+        ],
+        "invalid_or_missing": [],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "gate_batch",
+        "stage": "strict_release_gate_batch_1_7",
+        "wave": 0,
+        "requested": [
+          "feature_scope",
+          "privacy",
+          "source_coverage",
+          "reader_intent",
+          "information_gain",
+          "editorial_quality",
+          "practical_validation",
+          "topic_and_seo"
+        ],
+        "returned": [
+          "feature_scope",
+          "privacy",
+          "source_coverage",
+          "reader_intent",
+          "information_gain",
+          "editorial_quality",
+          "practical_validation",
+          "topic_and_seo"
+        ],
+        "retained": [
+          "feature_scope",
+          "source_coverage",
+          "reader_intent",
+          "information_gain",
+          "editorial_quality",
+          "practical_validation",
+          "topic_and_seo"
+        ],
+        "invalid_or_missing": [
+          "privacy"
+        ],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "gate_batch",
+        "stage": "strict_release_gate_batch_1_8",
+        "wave": 1,
+        "requested": [
+          "privacy"
+        ],
+        "returned": [
+          "privacy"
+        ],
+        "retained": [],
+        "invalid_or_missing": [
+          "privacy"
+        ],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "gate_batch",
+        "stage": "strict_release_gate_batch_1_9",
+        "anchor_resolution_failures": [
+          {
+            "field": "article_excerpt",
+            "anchor_id": "@a:b2b7388b77b602d2211d",
+            "reason": "wrong_unit_or_block",
+            "locator": "section_3"
+          }
+        ]
+      },
+      {
+        "mode": "gate_batch",
+        "stage": "strict_release_gate_batch_1_9",
+        "wave": 2,
+        "requested": [
+          "privacy"
+        ],
+        "returned": [
+          "privacy"
+        ],
+        "retained": [
+          "privacy"
+        ],
+        "invalid_or_missing": [],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "feature_batch",
+        "stage": "strict_release_feature_batch_1_10",
+        "wave": 0,
+        "requested": [],
+        "returned": [
+          "git sparse checkout optimization"
+        ],
+        "retained": [
+          "git sparse checkout optimization"
+        ],
+        "invalid_or_missing": [],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "seo_only",
+        "stage": "strict_release_seo_only_1_11",
+        "wave": 0,
+        "requested": [
+          "seo"
+        ],
+        "returned": [
+          "seo"
+        ],
+        "retained": [
+          "seo"
+        ],
+        "invalid_or_missing": [],
+        "negative_conflicts": []
+      }
+    ],
+    "unresolved_records": {},
+    "unit_digests": {
+      "metadata:1": "f9fe53a32e024a1c8ca5f698c8e971605cdd70ca1de7d94ea574af355baee666",
+      "intro:1": "feb559ae3b9c9891aded279a40abecaa708bb7b113b0ac8ff3fe36c8ba9bba5d",
+      "section_1:1": "2f30a5a46c86750b9532ae6860225ca906b903075eeba1ba9ba7d49dbcd83b6f",
+      "section_1:2": "fdd3c9a7c11e5021d3714783f57c51d982272b477bc01e1c7e4800f1027bb349",
+      "section_1:3": "70d1c0bcd967a899cbf070cd5a381334e2de1b40b667183673584255c5959ac6",
+      "section_2:1": "126e860a92557dbc026e8af82cc231e702721bc587a160a7d8a5e949f3f04f8c",
+      "section_2:2": "48f3aa8b39e3336cc11d52b13955673f9b5712aeffd1e08be19683164bddccac",
+      "section_2:3": "73a7f04ab738ba2653c1aeeb58ee34f9fdf4df4810c964f0dcf524e7f4ef1e99",
+      "section_3:1": "c47cfb78219a81261f72592fb8d8960fde761e053247c25a23732bfbb1a92d5e",
+      "section_3:2": "3d6a78a81b5059b2129e27e4b5dee8877e754455e2f1b8e54afe6bb82f916a57",
+      "section_4:1": "1a9f1b46dfd0a6e0858d8b57f018918aff1df06a7541697c417fe15b409848bc",
+      "section_4:2": "019f5ab233b59947e54342e6e2080496fb187067c8ba25f410f32b1d68e5298f",
+      "workflow_1:1": "8224b33ecdbd6870a9a0fb4a79cb6eababcc61d1b8b159d0a52e953f86e8286f",
+      "conclusion:1": "192fe105e65090d8417b9a374cdaa02caa47c7e2448e61e4aef4eb64fbff30b8",
+      "limitations:1": "9cbd00dc53ebbbbb8d8fcedf71057dc6e154ced25cf411723f5b2901978abece"
+    },
+    "feature_inventory_complete": true,
+    "interrupted_stage": null,
+    "audit_contract_issue_count": 1,
+    "content_issue_count": 3
+  }
+}

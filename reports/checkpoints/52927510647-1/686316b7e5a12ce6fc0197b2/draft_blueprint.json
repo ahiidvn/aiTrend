@@ -1,0 +1,178 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_blueprint",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.2",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T08:00:11.136087+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T08:02:05.872810+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "title": "Tư duy phòng thủ chủ động: Bài học từ Niels Provos về bảo mật AI Agent",
+    "seo_title": "Tư duy bảo mật AI Agent và kỹ thuật Honeypot từ Niels Provos",
+    "description": "Phân tích cách áp dụng tư duy tưởng tượng các kịch bản lỗi (imagining how things go wrong) để kiểm soát AI agent và xây dựng hệ thống phòng thủ chủ động.",
+    "slug": "tu-duy-phong-thu-ai-agent-niels-provos",
+    "category": "coding",
+    "tags": [
+      "AI Agent",
+      "bảo mật",
+      "honeypot",
+      "cybersecurity",
+      "phát triển phần mềm"
+    ],
+    "summary": "Bài viết phân tích triết lý phòng thủ của Niels Provos, từ việc quản lý mã nguồn cũ đến kiểm soát các AI agent hiện đại bằng chính sách xác định, thay vì phụ thuộc hoàn toàn vào niềm tin.",
+    "introduction": "Trong giới lập trình, có một sự cám dỗ tự nhiên là tin rằng những đoạn mã đã chạy ổn định nhiều năm qua là an toàn. Tuy nhiên, sự thật khắc nghiệt là \"The bug sat undiscovered for 27 years, but that didn't make it harmless\" (Lỗi này nằm đó 27 năm không bị phát hiện, nhưng không có nghĩa là nó vô hại), như cách Niels Provos từng chiêm nghiệm về một lỗ hổng trong chính commit của mình. Khi các AI agent bắt đầu đảm nhận nhiều quyền hạn quan trọng, việc áp dụng tư duy \"tưởng tượng về các sự cố\" trở nên cấp thiết hơn bao giờ hết.",
+    "introduction_claims": [
+      {
+        "claim": "Mã nguồn cũ có thể tiềm ẩn lỗ hổng bảo mật nghiêm trọng dù đã tồn tại nhiều thập kỷ.",
+        "source_id": "fa13e0a87dca4e65",
+        "excerpt": "The bug sat undiscovered for 27 years, but that didn't make it harmless."
+      }
+    ],
+    "section_plans": [
+      {
+        "heading": "Cạm bẫy từ niềm tin vào AI agent",
+        "reader_question": "Tại sao việc cấp toàn quyền cho AI agent lại nguy hiểm?",
+        "contribution": "Phân tích rủi ro khi AI agent có quyền truy cập không giới hạn và tại sao Niels Provos đề xuất tránh các cơ chế bảo mật dựa hoàn toàn vào đánh giá của LLM."
+      },
+      {
+        "heading": "Chuyển dịch sang chính sách xác định (Deterministic Policies)",
+        "reader_question": "Làm thế nào để kiểm soát AI một cách an toàn?",
+        "contribution": "Giải thích khái niệm Iron Curtain, nơi một bản hiến pháp bằng ngôn ngữ tự nhiên được chuyển đổi thành chính sách mà con người có thể kiểm duyệt."
+      },
+      {
+        "heading": "Honeypot: Giám sát chủ động thay vì thụ động",
+        "reader_question": "Honeypot giúp ích gì trong việc phát hiện hành vi xấu của AI agent?",
+        "contribution": "Làm rõ vai trò của honeypot như các decoys không có người dùng thật, cho phép nhà phát triển theo dõi hành vi tấn công hoặc prompt injection."
+      },
+      {
+        "heading": "Tư duy 'Imagine how things go wrong'",
+        "reader_question": "Làm sao để áp dụng tư duy này vào quy trình phát triển?",
+        "contribution": "Đề xuất cách thiết kế quy trình nghiệm thu AI agent bằng cách xây dựng môi trường thử nghiệm giả lập để đo lường phản ứng của chúng trước các đầu vào độc hại."
+      }
+    ],
+    "conclusion": "Bảo mật không phải là trạng thái tĩnh, mà là cuộc đua không hồi kết giữa kẻ tấn công và người bảo vệ. Quyết định quan trọng nhất mà nhà phát triển cần thực hiện lúc này là chuyển từ việc đặt niềm tin vào khả năng của AI sang việc thiết lập các lớp kiểm soát (guardrails) dựa trên chính sách xác định. \"He sees AI agents being handed broad access and wants deterministic policies a human can review\" (Ông thấy các AI agent được cấp quyền truy cập rộng và muốn các chính sách xác định mà con người có thể kiểm duyệt). Hãy bắt đầu bằng việc tự hỏi hệ thống sẽ sụp đổ thế nào nếu agent của bạn bị lạm dụng.",
+    "conclusion_claims": [
+      {
+        "claim": "Niels Provos khuyến nghị sử dụng các chính sách xác định mà con người có thể kiểm duyệt cho AI agent thay vì tin tưởng hoàn toàn vào chúng.",
+        "source_id": "fa13e0a87dca4e65",
+        "excerpt": "He sees AI agents being handed broad access and wants deterministic policies a human can review."
+      }
+    ],
+    "limitations": [
+      "Bài viết không cung cấp chi tiết kỹ thuật chuyên sâu về cấu hình cụ thể của Iron Curtain.",
+      "Khái niệm honeypot cần được áp dụng thận trọng để tránh gây hiểu lầm hoặc rủi ro trong môi trường sản xuất.",
+      "Các khuyến nghị dựa trên tư duy của chuyên gia, không phải là hướng dẫn vận hành kỹ thuật chi tiết."
+    ],
+    "editorial_notes": [
+      "Giữ giọng văn blog cá nhân, không liệt kê danh mục nguồn.",
+      "Nhấn mạnh vào tư duy quản trị rủi ro thay vì cài đặt công cụ.",
+      "Đảm bảo sự phân biệt rõ ràng giữa các khẳng định từ nguồn và nhận định biên tập."
+    ],
+    "workflow_steps": [
+      {
+        "kind": "ai_prompt",
+        "title": "Thiết lập cấu trúc chính sách xác định cho AI agent",
+        "input": "Danh sách các quyền hạn hiện tại của AI agent trong hệ thống.",
+        "prompt": "Hãy đóng vai trò là kiến trúc sư an ninh, chuyển đổi danh sách các quyền hạn sau thành một bộ quy tắc (policy) nghiêm ngặt, liệt kê rõ ràng các hành vi bị cấm và các điều kiện bắt buộc mà con người cần review trước khi cấp phép thực thi.",
+        "expected_output": "Một tài liệu chính sách xác định dạng văn bản hoặc cấu hình JSON có thể kiểm duyệt được.",
+        "validation": "Con người kiểm tra tính logic và các lỗ hổng thực thi trước khi áp dụng vào agent.",
+        "handoff": "Chuyển sang bước thiết lập hệ thống honeypot để thử nghiệm chính sách vừa định nghĩa."
+      },
+      {
+        "kind": "action",
+        "title": "Xây dựng Honeypot giả lập truy vấn",
+        "input": "Các endpoint hoặc tệp tin quan trọng trong hệ thống.",
+        "prompt": "Tạo một trang web hoặc tệp tin giả với nội dung hấp dẫn, chứa các prompt injection tiềm ẩn để theo dõi xem AI agent có cố gắng truy cập dữ liệu trái phép hay không.",
+        "expected_output": "Nhật ký truy cập từ các agent lạ hoặc hành vi ngoài thẩm quyền.",
+        "validation": "So sánh nhật ký hoạt động giữa môi trường honeypot và hệ thống chính.",
+        "handoff": "Kết thúc quy trình giám sát và hiệu chỉnh chính sách dựa trên log thu được."
+      }
+    ]
+  }
+}
