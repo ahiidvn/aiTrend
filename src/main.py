@@ -5,7 +5,7 @@ from .config import ROOT,load_config,allowed_models,ConfigError,require_live_cre
 from .storage import State,StateError,atomic_json,atomic_text,stamp,digest,slug,now
 from .network import Fetcher
 from .collect import collect,sitemap_links
-from .ai import Gemini,AIError,QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,PayloadTooLarge,OutputTruncated,estimate_tokens,GUARD,budget_snapshot
+from .ai import Gemini,AIError,QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,PayloadTooLarge,OutputTruncated,estimate_tokens,GUARD,budget_snapshot,InvalidRequest,CandidateBudget
 from .schemas import TopicBatch,Article,Review,ReleaseReview,ResearchBrief,Expansion
 from .research import validate_brief, dossier_info, source_policy, citation_contract
 from .evidence_ids import normalize_brief, normalize_article
@@ -20,7 +20,7 @@ from .depth import enabled as deep_enabled, measure as measure_depth
 from .published import sync as sync_published, check as check_published
 from .release_qa import required as release_qa_required, contract as release_qa_contract, errors as release_qa_errors, risk_diagnostics
 
-APPLICATION_VERSION='3.2.7'
+APPLICATION_VERSION='3.2.8'
 
 STATUSES={'SUCCESS','PARTIAL_SUCCESS','NO_QUALIFIED_TOPICS','RATE_LIMITED','QUOTA_EXHAUSTED','CONFIG_ERROR','FAILED','DRY_RUN','DISCOVERY_ONLY','DEFERRED','QUALITY_REJECTED'}
 def report_base(run,mode):
@@ -49,6 +49,7 @@ def generation_metrics(report,active):
             'model_transport_successes':sum(x.get('outcome')=='success' for x in attempts),
             'model_contract_failures':sum(x.get('contract_valid') is False for x in attempts),
             'candidate_deferrals':len(report.get('candidate_deferrals',[])),
+            'cumulative_wait_seconds':report.get('recovery_budget',{}).get('run_wait_seconds',0),
             'provider_failed_seconds':round(sum(x.get('duration_seconds',0) for x in attempts if x.get('outcome')!='success'),2),
             'recovery_wait_seconds':round(sum(x.get('wait_seconds',0) for x in report.get('recovery_retries',[])),2),
             'stage_costs':stage_costs(attempts),
@@ -280,7 +281,7 @@ def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring,resumed=False,plan=
                 if not indices and not additional: break
                 try:
                     article,used=deepen_if_needed(root,s,t,article,ev,brief,ai,history,label,prompt,bounded_data,checkpoint,plan=plan,focus=stalled,attempt=attempt)
-                except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable): raise
+                except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,InvalidRequest,CandidateBudget): raise
                 except AIError:
                     ai.report['warnings'].append('Prose repair response failed; retaining current-run manuscript')
                     used=1
@@ -302,7 +303,7 @@ def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring,resumed=False,plan=
                 index=targets[0]; attempts[index]=attempts.get(index,0)+1
                 try:
                     article,_=repair_workflow_step(root,s,t,article,ev,brief,ai,history,label,index,prompt,bounded_data,checkpoint,plan,attempts[index])
-                except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable): raise
+                except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,InvalidRequest,CandidateBudget): raise
                 except AIError:
                     ai.report['warnings'].append('Workflow repair response failed; retaining current-run manuscript')
             return article
@@ -320,7 +321,7 @@ def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring,resumed=False,plan=
             from .precision_repair import repair_claims
             try:
                 a=repair_claims(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint)
-            except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable): raise
+            except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,InvalidRequest,CandidateBudget): raise
             except AIError: ai.report['warnings'].append('Citation patch request failed; continuing current-run local repair')
         a=complete(a,'resumed' if resumed else 'draft')
         def local_result(article):
@@ -591,13 +592,28 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                 return True
             return False
         for score,t,evidence in scored:
-            if ai is not None: ai.ensure_time(30)
+            if ai is not None: ai.end_candidate(); ai.ensure_time(30)
             if deep_enabled(s) and (active>=candidate_limit or research_trials>=research_limit): break
             if report['generated_articles']>=limit: break
             if active>=primary_limit and not fallback_announced:
                 report['candidate_budget']['fallback_started']=True; fallback_announced=True
             if duplicate(t,state.data['history']): report['duplicate_topics']+=1; pending_remove(state,t); continue
             if skip_published(t,evidence,'before_research'): continue
+            # Do not start a full new editorial cycle with only a few calls' time.
+            if clean_run and getattr(ai,'deadline',None) is not None:
+                remaining=ai.remaining_seconds()
+                completed_costs=[x['elapsed_seconds'] for x in report.get('candidate_runtime',[]) if x.get('reached_review')]
+                estimate=max(300.,min(720.,min(completed_costs)*.65)) if completed_costs else 300.
+                if remaining<estimate:
+                    report.setdefault('candidate_admission',[]).append({'topic_id':topic_key(t),'decision':'not_started_insufficient_completion_time','remaining_seconds':round(remaining,2),'estimated_minimum_seconds':round(estimate,2)})
+                    break
+                # Reserve time for another candidate if possible, while giving
+                # the current manuscript a substantial completion window.
+                cap=min(1050.,remaining-60.)
+                ai.begin_candidate(topic_key(t),cap)
+                report.setdefault('candidate_admission',[]).append({'topic_id':topic_key(t),'decision':'admitted','remaining_seconds':round(remaining,2),'candidate_seconds':round(cap,2),'estimated_minimum_seconds':round(estimate,2)})
+            else: ai.begin_candidate(topic_key(t))
+            candidate_started=time.monotonic(); candidate_requests=report['api_requests']
             pending_add(state,t,evidence,'qualified',s)
             state.save()
             research_trials+=1
@@ -628,17 +644,34 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                     from .published import research_related
                     rd['published_related']=research_related(t,evidence,getattr(ai,'published_posts',[]))
                     ai.stage='research_brief'
-                    brief,fixes=normalize_brief(ai.ask(rp,bounded_data(evidence,rd,rp,s,ResearchBrief),ResearchBrief,max_output=8000),evidence)
+                    research_data=bounded_data(evidence,rd,rp,s,ResearchBrief)
+                    if clean_run:
+                        from .research import prepare_research_request,resolve_research_anchors
+                        rp+='\nIf research_anchor_registry is present, prefer exact anchor_id in excerpt with the matching source ID. Raw exact quotations remain allowed; do not invent IDs.'
+                        research_data=prepare_research_request(evidence,bounded_data(evidence,rd,rp,s,ResearchBrief),rp,s,ResearchBrief)
+                    raw_brief=ai.ask(rp,research_data,ResearchBrief,max_output=8000)
+                    if clean_run: raw_brief=resolve_research_anchors(raw_brief,research_data,evidence)
+                    brief,fixes=normalize_brief(raw_brief,evidence)
                     report.setdefault('citation_normalizations',[]).extend({'topic_id':topic_key(t),'stage':ai.stage,**f} for f in fixes)
                     brief_errors=validate_brief(brief,t,evidence,s)
                     checkpoint(root,run,t,evidence,ai.stage,brief,report,brief_errors)
                     report['research_reports'].append({'topic':t.title,'status':'rejected' if brief_errors else 'verified_structure','errors':brief_errors,**dossier_info(evidence)})
-                    if brief_errors:
+                    if brief_errors and clean_run:
+                        from .research import repair_findings
+                        brief=repair_findings(root,s,t,brief,evidence,ai,bounded_data,checkpoint)
+                        brief_errors=validate_brief(brief,t,evidence,s)
+                        checkpoint(root,run,t,evidence,'research_finding_result',brief,report,brief_errors)
+                        report['research_reports'].append({'topic':t.title,'status':'rejected' if brief_errors else 'verified_structure_after_repair','errors':brief_errors,**dossier_info(evidence)})
+                    # Legacy or structure-only fallback. Do not regenerate all
+                    # already-good factual findings after a failed anchor repair.
+                    if brief_errors and (not clean_run or all('structure' in x or 'concrete reader outcome' in x or 'search intent' in x or 'concrete goal' in x for x in brief_errors)):
                         # One targeted correction instead of abandoning the candidate for a fixable schema/evidence mistake.
                         ai.stage='research_repair'
                         correction={**rd,'previous_brief':brief.model_dump(),'validation_errors':brief_errors}
                         repair_prompt=rp+'\nSửa chính xác các lỗi kiểm tra; không thêm dữ kiện không có trong nguồn.'
-                        brief,fixes=normalize_brief(ai.ask(repair_prompt,bounded_data(evidence,correction,repair_prompt,s,ResearchBrief),ResearchBrief,max_output=8000),evidence)
+                        fixed=ai.ask(repair_prompt,bounded_data(evidence,correction,repair_prompt,s,ResearchBrief),ResearchBrief,max_output=8000)
+                        if clean_run: fixed=fixed.model_copy(update={'findings':brief.findings})
+                        brief,fixes=normalize_brief(fixed,evidence)
                         report.setdefault('citation_normalizations',[]).extend({'topic_id':topic_key(t),'stage':ai.stage,**f} for f in fixes)
                         brief_errors=validate_brief(brief,t,evidence,s)
                         checkpoint(root,run,t,evidence,ai.stage,brief,report,brief_errors)
@@ -682,7 +715,7 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                 try: path=export(root,s,t,article,evidence,score,review,errors,warnings,count,internal,status,brief=brief)
                 except (ValueError,FileExistsError) as e:
                     errors.append('Render/validation failed: '+str(e)); review['gate_passed']=False; review['gate_errors']=list(errors); status='rejected'; path=export(root,s,t,article,evidence,score,review,errors,warnings,count,[],status,brief=brief)
-                report['output_paths'].append(path); report['quality_gate_results'].append({'topic':t.title,'score':review.get('quality_score',0),'status':status,'errors':errors,'reader_value':review.get('reader_value',{}),'publication_qa':review.get('publication_qa'),'strict_release':{k:v for k,v in review.get('strict_release',{}).items() if k!='batches'},'risk_checks':review.get('risk_checks',[]),'related_checks':review.get('related_checks',[]),'quality_article_digest':review.get('quality_article_digest'),'integrity_details':{k:v for k,v in review.get('integrity_audit',{}).items() if k in ('article_digest','passed','errors','fact_checks','block_checks','depth_checks','answer_checks','issues','coverage','thesis','counterargument','conditional_judgment','original_contribution')},'editorial_version':EDITORIAL_VERSION,'word_count':count,'content_audit':review.get('content_audit',{}),'writing_contract':writing_contract(article,t,s),'integrity_passed':review.get('integrity_audit',{}).get('passed',False),'audit_incomplete':review.get('audit_incomplete',False),'integrity_coverage':review.get('integrity_audit',{}).get('coverage',{}),'prompt_trial_status':[{'index':x['index'],'status':x['status']} for x in review.get('prompt_trials',[])]})
+                report['output_paths'].append(path); report['quality_gate_results'].append({'topic_id':topic_key(t),'topic':t.title,'score':review.get('quality_score',0),'status':status,'errors':errors,'reader_value':review.get('reader_value',{}),'publication_qa':review.get('publication_qa'),'strict_release':{k:v for k,v in review.get('strict_release',{}).items() if k!='batches'},'risk_checks':review.get('risk_checks',[]),'related_checks':review.get('related_checks',[]),'quality_article_digest':review.get('quality_article_digest'),'integrity_details':{k:v for k,v in review.get('integrity_audit',{}).items() if k in ('article_digest','passed','errors','fact_checks','block_checks','depth_checks','answer_checks','issues','coverage','thesis','counterargument','conditional_judgment','original_contribution')},'editorial_version':EDITORIAL_VERSION,'word_count':count,'content_audit':review.get('content_audit',{}),'writing_contract':writing_contract(article,t,s),'integrity_passed':review.get('integrity_audit',{}).get('passed',False),'audit_incomplete':review.get('audit_incomplete',False),'integrity_coverage':review.get('integrity_audit',{}).get('coverage',{}),'prompt_trial_status':[{'index':x['index'],'status':x['status']} for x in review.get('prompt_trials',[])]})
                 report['completion_queue'][-1].update(status=status,ending_deficit=measure_depth(article,t,s)['deficit'] if deep_enabled(s) else 0)
                 from .lifecycle import record_attempt
                 record_attempt(state,t,article,path,status,run)
@@ -722,6 +755,11 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                     else:
                         rejected_hold(state,t,evidence); pending_remove(state,t)
                 state.prune(s); state.save()
+            except CandidateBudget as exc:
+                if not clean_run: raise
+                record_deferral(report,t,exc,ai)
+                state.save()
+                continue
             except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,ConfigError) as exc:
                 if clean_run:
                     record_deferral(report,t,exc,ai)
@@ -733,18 +771,31 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                         if delay is not None and delay<=s.transient_wait_seconds and ai.remaining_seconds()>delay+180 and research_trials<research_limit and active<candidate_limit:
                             report['provider_candidate_switches']=report.get('provider_candidate_switches',0)+1
                             report.setdefault('candidate_recovery',[]).append({'topic_id':topic_key(t),'action':'switch_current_candidate','wait_seconds':round(delay,2)})
-                            if delay: ai._wait(delay+.25)
+                            ai.end_candidate()
+                            if delay:
+                                try: ai._wait(delay+.25)
+                                except ProviderUnavailable: raise exc
                             continue
                 pending_add(state,t,evidence,'resume interrupted editorial stages',s); state.save(); raise
             except AIError as exc:
                 stage=getattr(ai,'stage','unspecified')
                 failure={'topic_id':topic_key(t),'topic':t.title,'status':'processing_failed','stage':stage,'errors':[str(exc)],'failure_type':type(exc).__name__}
                 if isinstance(exc,PayloadTooLarge): failure.update(required_bytes=exc.required_bytes,cap_bytes=exc.cap_bytes)
+                if isinstance(exc,InvalidRequest):
+                    failure.update(request_error_category=exc.category,request_signature=exc.signature)
+                    if clean_run:
+                        report.setdefault('quality_gate_results',[]).append({'topic_id':topic_key(t),'topic':t.title,'score':None,'status':'processing_failed','stage':stage,'errors':[str(exc)],'failure_type':'InvalidRequest','audit_incomplete':True,'editorial_version':EDITORIAL_VERSION})
+                        report.setdefault('editorial_progress',{}).setdefault(topic_key(t),{}).update(publishable=False,status='processing_failed',stage=stage,remaining_errors=[str(exc)])
                 report['warnings'].append(str(exc)); report['research_reports'].append(failure)
                 for entry in reversed(report['completion_queue']):
                     if entry['topic_id']==topic_key(t):
                         entry.update(status='processing_failed',disposition='archived_not_queued' if clean_run else 'resume',failed_stage=stage,failure_type=type(exc).__name__); break
                 pending_add(state,t,evidence,'AI generation/review failure',s)
+            finally:
+                if clean_run:
+                    key=topic_key(t)
+                    report.setdefault('candidate_runtime',[]).append({'topic_id':key,'elapsed_seconds':round(time.monotonic()-candidate_started,2),'api_requests':report['api_requests']-candidate_requests,'reached_review':key in report.get('latest_quality_reviews',{}),'remaining_seconds':round(ai.remaining_seconds(),2) if getattr(ai,'deadline',None) is not None else None})
+                ai.end_candidate()
         report['candidate_budget'].update(manuscripts_attempted=active,research_attempted=research_trials,goal_met=report['generated_articles']>=limit)
         report['generation_metrics']=generation_metrics(report,active)
         if not report['generated_articles'] and not report['quality_gate_results'] and report.get('published_duplicates_skipped',0) and not any(x.get('status') in ('processing_failed','prewrite_rejected','rejected') for x in report['research_reports']):
@@ -754,6 +805,13 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
         if 'active' in locals():
             report['generation_metrics']=generation_metrics(report,active)
             if 'candidate_budget' in report: report['candidate_budget'].update(manuscripts_attempted=active,research_attempted=research_trials,goal_met=report['generated_articles']>=limit)
+            if clean_run:
+                q={x['topic_id']:x['status'] for x in report.get('quality_gate_results',[]) if 'topic_id' in x}
+                r={x.get('topic'):x['status'] for x in report.get('research_reports',[])}
+                for row in report.get('topic_decisions',[]):
+                    if row.get('status')!='selected': continue
+                    key=row['topic_id']; title=row['topic']
+                    row['execution_status']=q.get(key) or r.get(title) or ('not_started_goal_met' if report['generated_articles']>=limit else 'not_started')
         state.prune(s); state.save()
         report['budget']=budget_snapshot(state,s,run,models)
         report['pending_topics']=len(state.data['pending'])
@@ -766,7 +824,7 @@ def record_deferral(report,t,exc,ai):
     current=report.get('current_review_digests',{}).get(key)
     if current and core.get('article_digest')!=current: core={}
     if current and audit.get('article_digest')!=current: audit={};stage=getattr(ai,'stage','unspecified')
-    status='deferred_runtime' if isinstance(exc,RequestBudget) else 'deferred_quota' if isinstance(exc,QuotaExhausted) else 'deferred_config' if isinstance(exc,ConfigError) else 'deferred_provider'
+    status='deferred_candidate_budget' if isinstance(exc,CandidateBudget) else 'deferred_runtime' if isinstance(exc,RequestBudget) else 'deferred_quota' if isinstance(exc,QuotaExhausted) else 'deferred_config' if isinstance(exc,ConfigError) else 'deferred_provider'
     issues=[f"Strict release {x['code']} at {x['block_id']}: {x['reason']}" for x in audit.get('issues',[])]
     errors=list(dict.fromkeys([*core.get('gate_errors',[]),*issues,str(exc)]))
     row={'topic_id':key,'topic':t.title,'score':core.get('score'),'status':status,'stage':stage,'errors':errors,'failure_type':type(exc).__name__,'audit_incomplete':True,'quality_article_digest':core.get('article_digest'),'strict_release':{k:v for k,v in audit.items() if k!='batches'},'editorial_version':EDITORIAL_VERSION}

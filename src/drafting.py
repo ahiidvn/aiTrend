@@ -11,7 +11,7 @@ from .depth import paragraphs, section_metrics, profile, measure
 from .evidence_ids import normalize_article, grounded
 from .intelligence import words, similarity, topic_key
 from .research import source_policy
-from .ai import AIError, QuotaExhausted, RateLimited, RequestBudget, ProviderUnavailable
+from .ai import AIError, QuotaExhausted, RateLimited, RequestBudget, ProviderUnavailable,InvalidRequest,CandidateBudget,PayloadTooLarge,OutputTruncated
 
 
 class SectionPlan(Strict):
@@ -49,6 +49,10 @@ class DraftSection(Strict):
 
 class DraftBatch(Strict):
     sections: list[DraftSection]
+
+class DraftSingle(Strict):
+    markdown:str
+    claims:list[Claim]
 
 
 def blueprint_errors(blueprint, contract):
@@ -91,7 +95,7 @@ def draft_article(root,s,t,ev,brief,plan,ai,prompt,bounded_data,checkpoint):
         ai.stage='draft_blueprint' if attempt==1 else 'draft_blueprint_retry'
         try:
             response=ai.ask(p,bounded_data(ev,{**payload,'validation_errors':issues,'attempt':attempt,**({'previous_blueprint':response.model_dump()} if attempt==2 and 'response' in locals() else {})},p,s,Blueprint),Blueprint,max_output=6000)
-        except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable): raise
+        except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,InvalidRequest,CandidateBudget): raise
         except AIError:
             issues=['Blueprint response could not be obtained']; continue
         issues=blueprint_errors(response,contract)
@@ -117,8 +121,13 @@ def draft_article(root,s,t,ev,brief,plan,ai,prompt,bounded_data,checkpoint):
         if i not in accepted: return False
         m=section_metrics(accepted[i].markdown,contract)
         return m['developed'] and m['words']>=minimum
-    def request(ids,attempt):
-        p=prompt(root,'draft_sections'); ai.stage='draft_sections_'+'_'.join(map(str,ids))+f'_a{attempt}'
+    compact_only=False
+    def request(ids,attempt,compact=False):
+        nonlocal compact_only
+        if compact_only and not compact:
+            for i in ids: request([i],attempt,compact=True)
+            return
+        p=prompt(root,'draft_sections'); ai.stage='draft_sections_'+'_'.join(map(str,ids))+f'_a{attempt}'+('_compact' if compact else '')
         # Provide the full plan and earlier sections for continuity, but no
         # redundant serialized article/audit reports. Generate only requested slots.
         data={**payload,'article_title':article.title,'introduction':article.introduction,
@@ -131,8 +140,22 @@ def draft_article(root,s,t,ev,brief,plan,ai,prompt,bounded_data,checkpoint):
               'other_sections':[{'index':i,'heading':x.heading,'contribution':section_plans[i-1].contribution,'markdown':x.markdown[:600]} for i,x in sorted(accepted.items()) if i not in ids],
               'attempt':attempt}
         try:
-            response=ai.ask(p,bounded_data(ev,data,p,s,DraftBatch),DraftBatch,max_output=min(s.max_output_tokens,max(4500,len(ids)*target*5)))
-        except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable): raise
+            if compact:
+                # Different wire schema and reduced context, not an unchanged
+                # retry of a rejected batch. Code binds the single slot.
+                p+='\nReturn exactly one JSON object with markdown and claims for the sole target; no sections array or index.'
+                data['other_sections']=[{k:v for k,v in x.items() if k!='markdown'} for x in data['other_sections']]
+                response=ai.ask(p,bounded_data(ev,data,p,s,DraftSingle),DraftSingle,max_output=min(s.max_output_tokens,4500))
+                response=DraftBatch(sections=[DraftSection(index=ids[0],**response.model_dump())])
+            else:
+                response=ai.ask(p,bounded_data(ev,data,p,s,DraftBatch),DraftBatch,max_output=min(s.max_output_tokens,max(4500,len(ids)*target*5)))
+        except (InvalidRequest,PayloadTooLarge,OutputTruncated) as exc:
+            if compact or (isinstance(exc,InvalidRequest) and exc.category not in ('output_schema','context_size','output_limit')): raise
+            ai.report.setdefault('draft_request_recovery',[]).append({'topic_id':topic_key(t),'stage':ai.stage,'requested':ids,'trigger':type(exc).__name__,'strategy':'single_slot_narrow_schema'})
+            compact_only=True
+            for i in ids: request([i],attempt,compact=True)
+            return
+        except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,CandidateBudget): raise
         except AIError:
             for i in ids: notes[i]=['Section request failed; retry only this slot']
             ai.report.setdefault('draft_section_attempts',[]).append({'topic_id':topic_key(t),'stage':ai.stage,'requested':ids,'accepted':[],'reason':'AI request failed'})
@@ -189,7 +212,7 @@ def draft_article(root,s,t,ev,brief,plan,ai,prompt,bounded_data,checkpoint):
             if not old: break
             try:
                 fixed=repair_claims(root,s,t,shell,ev,brief,ai,[],prompt,bounded_data,checkpoint,record_progress=False,stage=f'draft_claim_records_{wave}_{batch}')
-            except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable): raise
+            except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,InvalidRequest,CandidateBudget): raise
             except AIError: break
             if len(validate_claims(fixed,ev))>=len(old): break
             shell=fixed

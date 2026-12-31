@@ -151,29 +151,37 @@ def append_prose(root,s,t,a,ev,brief,ai,history,label,prompt,bounded_data,checkp
     # developed, and the only structural error is total narrative length.
     if before['errors']!=['Deep editorial prose insufficient'] or missing<=0: return None
     n=min(3,len(a.sections),max(1,math.ceil(missing/130)))
-    indices=[x['index'] for x in sorted(before['sections'],key=lambda x:x['words'])[:n]]
+    previous=[x for x in ai.report.get('prose_append_repairs',[]) if x['topic_id']==topic_key(t)]
+    failed={i for x in previous[-2:] for i in x['target_indices'] if i not in x['accepted_indices']}
+    indices=[x['index'] for x in sorted(before['sections'],key=lambda x:(x['index'] in failed,x['words']))[:n]]
     per=math.ceil((missing+60)/n)
     ai.stage='append_prose_'+label
     p=prompt(root,'append_prose')
     payload={**_compact_context(t,brief,plan),'article_title':a.title,'section_headings':[x.heading for x in a.sections],'existing_narrative':[{'heading':x.heading,'text':x.markdown[:1000]} for x in a.sections],
              'target_sections':[{'index':i,'section':a.sections[i-1].model_dump(),'minimum_added_prose_words':per} for i in indices],
-             'remaining_narrative_words':missing,'repair_attempt':attempt,'source_policy':source_policy(t,ev,s)}
+             'remaining_narrative_words':missing,'repair_attempt':attempt,'previous_rejected_additions':previous[-1].get('rejection_details',[]) if previous else [],'source_policy':source_policy(t,ev,s)}
     patch=ai.ask(p,bounded_data(ev,payload,p,s,ProseAdditionPatch),ProseAdditionPatch,max_output=min(8000,max(2500,per*n*5)))
-    counts=Counter(x.section_index for x in patch.additions); candidate=a; accepted=[]; m=before
+    counts=Counter(x.section_index for x in patch.additions); candidate=a; accepted=[]; rejected=[]; m=before
     errors=local_errors(a,t,ev,history,s,brief)
     if set(counts)<=set(indices) and all(v==1 for v in counts.values()):
         for x in patch.additions:
-            if not x.markdown.strip(): continue
+            if not x.markdown.strip(): rejected.append({'index':x.section_index,'reason':'empty_addition'}); continue
             from .publication import redundant_addition
-            if redundant_addition(candidate,x.markdown): continue
+            if redundant_addition(candidate,x.markdown): rejected.append({'index':x.section_index,'reason':'redundant_addition'}); continue
             proposed=candidate.model_copy(deep=True); sec=proposed.sections[x.section_index-1]
             sec.markdown+='\n\n'+x.markdown.strip(); sec.claims.extend(x.claims)
             proposed,_=normalize_article(proposed,ev,canonicalize=False)
             nm=measure(proposed,t,s); ne=local_errors(proposed,t,ev,history,s,brief)
-            if nm['deficit']<m['deficit'] and nm['developed_sections']>=m['developed_sections'] and len(validate_claims(proposed,ev))<=len(validate_claims(candidate,ev)) and not ({error_family(e) for e in ne}-{error_family(e) for e in errors}):
+            from .local_completion import diagnostics, improves
+            if improves(diagnostics(candidate,t,ev,history,s,brief),diagnostics(proposed,t,ev,history,s,brief)):
                 candidate,m,errors=proposed,nm,ne; accepted.append(x.section_index)
                 _record_progress(root,s,t,candidate,ev,brief,ai,history,checkpoint)
-    ai.report.setdefault('prose_append_repairs',[]).append({'topic_id':topic_key(t),'target_indices':indices,'accepted_indices':accepted,'before_words':before['narrative_words'],'after_words':m['narrative_words'],'remaining_deficit':m['deficit']})
+            else:
+                rejected.append({'index':x.section_index,'reason':'no_safe_measurable_progress','new_error_families':sorted({error_family(e) for e in ne}-{error_family(e) for e in errors}),'added_narrative_words':nm['narrative_words']-m['narrative_words'],'proposed_deficit':nm['deficit']})
+    else: rejected.append({'reason':'duplicate_or_unrequested_section_ids','returned_indices':list(counts)})
+    for i in indices:
+        if i not in counts: rejected.append({'index':i,'reason':'missing_section_id'})
+    ai.report.setdefault('prose_append_repairs',[]).append({'topic_id':topic_key(t),'target_indices':indices,'accepted_indices':accepted,'rejection_details':rejected,'before_words':before['narrative_words'],'after_words':m['narrative_words'],'remaining_deficit':m['deficit']})
     checkpoint(root,ai.run_id,t,ev,ai.stage,patch,ai.report,sorted(errors))
     if len(accepted)!=len(indices):
         discard=getattr(ai,'discard_last_cached_response',None)

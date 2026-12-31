@@ -144,14 +144,14 @@ def prepare_plan(root,s,t,brief,ev,ai,prompt,bounded_data,checkpoint):
         conflicts=plan_issues(plan,approved,ev)
         if conflicts:
             # One current-run correction of the plan, not a manuscript restart.
-            from .ai import AIError,QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable
+            from .ai import AIError,QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,InvalidRequest,CandidateBudget
             ai.report.setdefault('prewrite_access_conflicts',[]).extend({'topic_id':topic_key(t),**x} for x in conflicts)
             ai.stage='prewrite_access_repair'
             try:
                 plan=ai.ask(p,bounded_data(ev,{**payload,'access_conflicts':conflicts,'previous_plan':plan.model_dump()},p,s,EditorialPlan),EditorialPlan,max_output=6000)
                 approved,errors=verify_plan(plan,brief,t,ev,s)
                 conflicts=plan_issues(plan,approved,ev)
-            except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable): raise
+            except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,InvalidRequest,CandidateBudget): raise
             except AIError: pass
             errors.extend('Prewrite access restriction omitted: '+x['block_id'] for x in conflicts)
     # Related-post novelty is assessed before spending tokens on a full draft.

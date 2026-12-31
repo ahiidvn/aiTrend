@@ -3,9 +3,10 @@
 A patch is a candidate change, not approval. The caller must rerun the complete
 quality, runtime and integrity checks on the changed article before export.
 """
-from .local_completion import LocalPatch, _edits, _apply, diagnostics
+from .local_completion import LocalPatch, _edits, _apply, diagnostics, SectionReplacement, StepReplacement, ProseEdit, TextEdit, ListEdit
+from .schemas import Strict, Section, WorkflowStep, Claim
 from .completion import _compact_context, _record_progress, local_errors
-from .ai import AIError, QuotaExhausted, RateLimited, RequestBudget, ProviderUnavailable
+from .ai import AIError, QuotaExhausted, RateLimited, RequestBudget, ProviderUnavailable,InvalidRequest,CandidateBudget
 from .intelligence import topic_key
 from .depth import measure
 import re
@@ -52,7 +53,7 @@ def repair_groups(review,article):
         from .strict_release import content_issues
         if review.get('strict_release',{}).get('issues') and not content_issues(review['strict_release']): return []
         return [[]]
-    return [targets[i:i+3] for i in range(0,len(targets),3)]
+    return [[target] for target in targets]
 
 
 def targeted_feedback(feedback,targets):
@@ -71,16 +72,68 @@ def targeted_feedback(feedback,targets):
     return out
 
 
+class ProseContent(Strict):
+    markdown:str
+    claims:list[Claim]
+
+class MetadataContent(Strict):
+    title:str
+    seo_title:str
+    slug:str
+    description:str
+    summary:str
+    tags:list[str]
+
+class LimitationsContent(Strict):
+    limitations:list[str]
+
+
+def block_contract(article,block):
+    """Code, not the model, chooses the sole editable block/index."""
+    if block.startswith('section_'):
+        index=int(block.split('_')[1]); return Section, article.sections[index-1].model_dump()
+    if block.startswith('workflow_'):
+        index=int(block.split('_')[1]); return WorkflowStep,article.workflow_steps[index-1].model_dump()
+    if block in ('intro','conclusion'):
+        name='introduction' if block=='intro' else block
+        return ProseContent,{'markdown':getattr(article,name),'claims':[c.model_dump() for c in getattr(article,name+'_claims')]}
+    if block=='metadata': return MetadataContent,{k:getattr(article,k) for k in MetadataContent.model_fields}
+    if block=='limitations': return LimitationsContent,{'limitations':article.limitations}
+    raise ValueError('Unknown semantic repair block')
+
+
+def bind_block(block,value):
+    patch=LocalPatch(metadata=[],lists=[],prose=[],sections=[],steps=[],additional_sections=[],additional_steps=[])
+    if block.startswith('section_'): patch.sections=[SectionReplacement(index=int(block.split('_')[1]),section=value)]
+    elif block.startswith('workflow_'): patch.steps=[StepReplacement(index=int(block.split('_')[1]),step=value)]
+    elif block in ('intro','conclusion'): patch.prose=[ProseEdit(block=block,**value.model_dump())]
+    elif block=='metadata':
+        patch.metadata=[TextEdit(field=k,value=getattr(value,k)) for k in ('title','seo_title','slug','description','summary')]
+        patch.lists=[ListEdit(field='tags',values=value.tags)]
+    elif block=='limitations': patch.lists=[ListEdit(field='limitations',values=value.limitations)]
+    else: raise ValueError('Unknown semantic repair block')
+    return patch
+
+
 def semantic_patch(root,s,t,a,ev,brief,plan,ai,history,review,feedback,prompt,bounded_data,checkpoint,attempt,targets=None):
-    allowed=reviewed_targets(review,a)[:3] if targets is None else targets; ai.stage=f'semantic_block_patch_{attempt}'
+    allowed=reviewed_targets(review,a)[:1] if targets is None else targets; ai.stage=f'semantic_block_patch_{attempt}'
+    if len(allowed)!=1:
+        ai.report.setdefault('semantic_patch_attempts',[]).append({'topic_id':topic_key(t),'stage':ai.stage,'accepted':False,'requested_blocks':allowed,'reason':'No single explicit reader-facing target'})
+        return a
+    block=allowed[0]; schema,content=block_contract(a,block)
     p=prompt(root,'semantic_patch')
-    payload={**_compact_context(t,brief,plan),'article':a.model_dump(),'review_feedback':targeted_feedback(feedback,allowed),
-             'explicit_targets':allowed,'maximum_changed_blocks':3,'writing_contract':measure(a,t,s)['contract'],
-             'attempt':attempt}
+    from .integrity import article_manifest
+    payload={**_compact_context(t,brief,plan),'article_title':a.title,'target_block_id':block,'target_block':content,
+             'continuity':[{'block_id':b['block_id'],'text':b['text'][:450]} for b in article_manifest(a)['blocks'] if b['block_id']!=block],
+             'review_feedback':targeted_feedback(feedback,allowed),'explicit_targets':allowed,'maximum_changed_blocks':1,'writing_contract':measure(a,t,s)['contract'],'attempt':attempt,
+             'previous_attempt':next((x for x in reversed(ai.report.get('semantic_patch_attempts',[])) if x.get('topic_id')==topic_key(t) and x.get('requested_blocks')==allowed and not x.get('accepted')),None)}
     try:
-        patch=ai.ask(p,bounded_data(ev,payload,p,s,LocalPatch),LocalPatch,max_output=6500)
-    except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable): raise
-    except AIError:
+        response=ai.ask(p,bounded_data(ev,payload,p,s,schema),schema,max_output=4500)
+        # Test clients must also honor the concrete response contract.
+        response=schema.model_validate(response.model_dump())
+        patch=bind_block(block,response)
+    except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,InvalidRequest,CandidateBudget): raise
+    except (AIError,ValueError):
         ai.report.setdefault('semantic_patch_attempts',[]).append({'topic_id':topic_key(t),'stage':ai.stage,'accepted':False,'reason':'AI patch request failed'})
         return a
     reason=''; candidate=a; keys=[]
@@ -92,11 +145,12 @@ def semantic_patch(root,s,t,a,ev,brief,plan,ai,history,review,feedback,prompt,bo
         for key,kind,_ in ops:
             group='metadata' if key in ('title','seo_title','slug','description','summary','tags') else key
             groups.append(group)
-        if not ops or len(set(groups))>3: raise ValueError('Patch must change one to three reader-facing blocks')
+        if not ops or len(set(groups))!=1: raise ValueError('Patch must change exactly one reader-facing block')
         if allowed and not set(groups)<=set(allowed): raise ValueError('Patch changes a block outside explicit review feedback')
         proposed=_apply(a,ops,ev)
         if proposed==a: raise ValueError('No content change')
-        if local_errors(proposed,t,ev,history,s,brief): raise ValueError('Patch introduces deterministic content blockers')
+        introduced=sorted(local_errors(proposed,t,ev,history,s,brief))
+        if introduced: raise ValueError('Patch introduces deterministic content blockers: '+ '; '.join(introduced[:5]))
         old,new=before['depth'],measure(proposed,t,s)
         if new['narrative_words']<min(old['narrative_words'],old['contract']['minimum_narrative_words']) or new['developed_sections']<min(old['developed_sections'],old['required_developed_sections']) or new['deficit']>old['deficit']:
             raise ValueError('Patch loses required editorial depth')
@@ -104,7 +158,7 @@ def semantic_patch(root,s,t,a,ev,brief,plan,ai,history,review,feedback,prompt,bo
     except ValueError as exc:
         reason=str(exc)
     checkpoint(root,ai.run_id,t,ev,ai.stage,patch,ai.report,[reason] if reason else [])
-    ai.report.setdefault('semantic_patch_attempts',[]).append({'topic_id':topic_key(t),'stage':ai.stage,'accepted':candidate!=a,'changed_blocks':keys,'requested_blocks':allowed,'reason':reason})
+    ai.report.setdefault('semantic_patch_attempts',[]).append({'topic_id':topic_key(t),'stage':ai.stage,'accepted':candidate!=a,'changed_blocks':keys,'returned_blocks':list(dict.fromkeys(groups)) if 'groups' in locals() else [],'requested_blocks':allowed,'reason':reason})
     if candidate!=a:
         _record_progress(root,s,t,candidate,ev,brief,ai,history,checkpoint)
     else:

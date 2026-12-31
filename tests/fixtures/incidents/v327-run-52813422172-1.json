@@ -1,0 +1,3210 @@
+{
+  "run_id": "52813422172-1",
+  "application_version": "3.2.7",
+  "git_sha": "13d27e2af6f727a9adfa42d29fc36f54cc26d159",
+  "status": "DEFERRED",
+  "duration_seconds": 2209.91,
+  "api_requests": 125,
+  "token_usage": 842615,
+  "model_attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "input_bytes": 47827,
+      "max_output_tokens": 8000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 1.2
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "input_bytes": 47827,
+      "max_output_tokens": 8000,
+      "reported_tokens": 12115,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.87
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "input_bytes": 44359,
+      "max_output_tokens": 6000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 2.59
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "input_bytes": 44359,
+      "max_output_tokens": 6000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 40.09
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "input_bytes": 44359,
+      "max_output_tokens": 6000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 3.09
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "input_bytes": 44359,
+      "max_output_tokens": 6000,
+      "reported_tokens": 11048,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.98
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_blueprint",
+      "input_bytes": 42948,
+      "max_output_tokens": 6000,
+      "reported_tokens": 11361,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 6.0
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_1_2_a1",
+      "input_bytes": 46146,
+      "max_output_tokens": 4500,
+      "reported_tokens": 11521,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 6.92
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_3_4_a1",
+      "input_bytes": 47214,
+      "max_output_tokens": 4500,
+      "reported_tokens": 11746,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.3
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_5_a1",
+      "input_bytes": 47048,
+      "max_output_tokens": 4500,
+      "reported_tokens": 11540,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.66
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_claim_records_1_1",
+      "input_bytes": 33121,
+      "max_output_tokens": 2300,
+      "reported_tokens": 8396,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.01
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_1_a2",
+      "input_bytes": 51672,
+      "max_output_tokens": 4500,
+      "reported_tokens": 12096,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.37
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_2_a2",
+      "input_bytes": 51557,
+      "max_output_tokens": 4500,
+      "reported_tokens": 12206,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.41
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "claim_anchor_repair",
+      "input_bytes": 24491,
+      "max_output_tokens": 1500,
+      "outcome": "HTTP_503",
+      "duration_seconds": 3.26
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "attempt": 1,
+      "stage": "claim_anchor_repair",
+      "input_bytes": 24491,
+      "max_output_tokens": 1500,
+      "outcome": "HTTP_504",
+      "duration_seconds": 88.58
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "claim_anchor_repair",
+      "input_bytes": 24491,
+      "max_output_tokens": 1500,
+      "reported_tokens": 6255,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.41
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "deepen_step_local_2_1",
+      "input_bytes": 33548,
+      "max_output_tokens": 4000,
+      "reported_tokens": 8190,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.06
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "deepen_step_local_2_2",
+      "input_bytes": 34161,
+      "max_output_tokens": 4000,
+      "reported_tokens": 8356,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.5
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "deepen_step_local_3_1",
+      "input_bytes": 33644,
+      "max_output_tokens": 4000,
+      "reported_tokens": 8144,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 7.3
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "local_blocker_patch_1",
+      "input_bytes": 58498,
+      "max_output_tokens": 8000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 3.65
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "local_blocker_patch_1",
+      "input_bytes": 58498,
+      "max_output_tokens": 8000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 4.28
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "attempt": 1,
+      "stage": "local_blocker_patch_1",
+      "input_bytes": 58498,
+      "max_output_tokens": 8000,
+      "outcome": "HTTP_429",
+      "duration_seconds": 0.19
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "local_blocker_patch_1",
+      "input_bytes": 58498,
+      "max_output_tokens": 8000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 0.29
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "local_blocker_patch_1",
+      "input_bytes": 58498,
+      "max_output_tokens": 8000,
+      "outcome": "HTTP_504",
+      "duration_seconds": 87.42
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "local_blocker_patch_1",
+      "input_bytes": 58498,
+      "max_output_tokens": 8000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 4.36
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "input_bytes": 35796,
+      "max_output_tokens": 8000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 0.72
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "input_bytes": 35796,
+      "max_output_tokens": 8000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 4.17
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "input_bytes": 35796,
+      "max_output_tokens": 8000,
+      "reported_tokens": 8720,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.44
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "input_bytes": 33139,
+      "max_output_tokens": 6000,
+      "reported_tokens": 7845,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.09
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_blueprint",
+      "input_bytes": 30840,
+      "max_output_tokens": 6000,
+      "reported_tokens": 7879,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.51
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_1_2_a1",
+      "input_bytes": 33998,
+      "max_output_tokens": 4500,
+      "outcome": "HTTP_503",
+      "duration_seconds": 0.59
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_1_2_a1",
+      "input_bytes": 33998,
+      "max_output_tokens": 4500,
+      "outcome": "HTTP_503",
+      "duration_seconds": 1.92
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_1_2_a1",
+      "input_bytes": 33998,
+      "max_output_tokens": 4500,
+      "outcome": "HTTP_503",
+      "duration_seconds": 1.93
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_1_2_a1",
+      "input_bytes": 33998,
+      "max_output_tokens": 4500,
+      "outcome": "HTTP_503",
+      "duration_seconds": 0.66
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_1_2_a1",
+      "input_bytes": 33998,
+      "max_output_tokens": 4500,
+      "reported_tokens": 8177,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.61
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_3_4_a1",
+      "input_bytes": 35099,
+      "max_output_tokens": 4500,
+      "reported_tokens": 8472,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.56
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_claim_records_1_1",
+      "input_bytes": 19269,
+      "max_output_tokens": 1800,
+      "reported_tokens": 4671,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.49
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_1_a2",
+      "input_bytes": 38630,
+      "max_output_tokens": 4500,
+      "outcome": "HTTP_503",
+      "duration_seconds": 0.49
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_1_a2",
+      "input_bytes": 38630,
+      "max_output_tokens": 4500,
+      "reported_tokens": 8683,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 6.27
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_2_a2",
+      "input_bytes": 38625,
+      "max_output_tokens": 4500,
+      "reported_tokens": 8805,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.95
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_3_a2",
+      "input_bytes": 38907,
+      "max_output_tokens": 4500,
+      "reported_tokens": 8759,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.65
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_4_a2",
+      "input_bytes": 38840,
+      "max_output_tokens": 4500,
+      "reported_tokens": 8753,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.49
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "append_prose_draft",
+      "input_bytes": 25952,
+      "max_output_tokens": 2500,
+      "reported_tokens": 5861,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.14
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "local_blocker_patch_1",
+      "input_bytes": 41916,
+      "max_output_tokens": 8000,
+      "reported_tokens": 11899,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 6.81
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "local_blocker_patch_2",
+      "input_bytes": 41421,
+      "max_output_tokens": 8000,
+      "reported_tokens": 11688,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 9.12
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "final_review",
+      "input_bytes": 69121,
+      "max_output_tokens": 6500,
+      "reported_tokens": 15569,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 8.29
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_unit_batch_1_1",
+      "input_bytes": 25741,
+      "max_output_tokens": 8400,
+      "reported_tokens": 7256,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.65,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_unit_batch_1_2",
+      "input_bytes": 23179,
+      "max_output_tokens": 3800,
+      "reported_tokens": 6152,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.29,
+      "contract_valid": true
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_unit_batch_1_3",
+      "input_bytes": 25625,
+      "max_output_tokens": 8400,
+      "reported_tokens": 7276,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.04,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_unit_batch_1_4",
+      "input_bytes": 24158,
+      "max_output_tokens": 4800,
+      "reported_tokens": 6532,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.55,
+      "contract_valid": true
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_unit_batch_1_5",
+      "input_bytes": 25767,
+      "max_output_tokens": 8400,
+      "reported_tokens": 6750,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.66,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_unit_batch_1_6",
+      "input_bytes": 25980,
+      "max_output_tokens": 6600,
+      "reported_tokens": 6975,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.36,
+      "contract_valid": true
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_unit_batch_1_7",
+      "input_bytes": 24168,
+      "max_output_tokens": 6600,
+      "outcome": "HTTP_503",
+      "duration_seconds": 3.84
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_unit_batch_1_7",
+      "input_bytes": 24168,
+      "max_output_tokens": 6600,
+      "reported_tokens": 6532,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.02,
+      "contract_valid": true
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_gate_batch_1_8",
+      "input_bytes": 70323,
+      "max_output_tokens": 9800,
+      "reported_tokens": 18250,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 9.97,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_gate_batch_1_9",
+      "input_bytes": 53308,
+      "max_output_tokens": 4300,
+      "outcome": "HTTP_503",
+      "duration_seconds": 0.86
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_gate_batch_1_9",
+      "input_bytes": 53308,
+      "max_output_tokens": 4300,
+      "outcome": "HTTP_503",
+      "duration_seconds": 1.14
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_gate_batch_1_9",
+      "input_bytes": 53308,
+      "max_output_tokens": 4300,
+      "outcome": "HTTP_503",
+      "duration_seconds": 0.56
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_gate_batch_1_9",
+      "input_bytes": 53308,
+      "max_output_tokens": 4300,
+      "outcome": "HTTP_503",
+      "duration_seconds": 1.32
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_gate_batch_1_9",
+      "input_bytes": 53308,
+      "max_output_tokens": 4300,
+      "reported_tokens": 13922,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.75,
+      "contract_valid": true
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_gate_batch_1_10",
+      "input_bytes": 52953,
+      "max_output_tokens": 3200,
+      "outcome": "HTTP_503",
+      "duration_seconds": 0.73
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_gate_batch_1_10",
+      "input_bytes": 52953,
+      "max_output_tokens": 3200,
+      "reported_tokens": 13605,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.95,
+      "contract_valid": true
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_feature_batch_1_11",
+      "input_bytes": 52608,
+      "max_output_tokens": 9000,
+      "reported_tokens": 13405,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.39,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_feature_batch_1_12",
+      "input_bytes": 53020,
+      "max_output_tokens": 9000,
+      "reported_tokens": 13541,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.44,
+      "contract_valid": true
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_seo_only_1_13",
+      "input_bytes": 32534,
+      "max_output_tokens": 1800,
+      "outcome": "HTTP_503",
+      "duration_seconds": 0.76
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_seo_only_1_13",
+      "input_bytes": 32534,
+      "max_output_tokens": 1800,
+      "reported_tokens": 7372,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.97,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_seo_only_1_14",
+      "input_bytes": 32715,
+      "max_output_tokens": 1800,
+      "reported_tokens": 7408,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.02,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "strict_release_seo_only_1_15",
+      "input_bytes": 32715,
+      "max_output_tokens": 1800,
+      "reported_tokens": 7412,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.16,
+      "contract_valid": false
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "semantic_block_patch_1_1",
+      "input_bytes": 50347,
+      "max_output_tokens": 6500,
+      "outcome": "HTTP_503",
+      "duration_seconds": 6.42
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "semantic_block_patch_1_1",
+      "input_bytes": 50347,
+      "max_output_tokens": 6500,
+      "reported_tokens": 13002,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 10.97
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "semantic_block_patch_1_2",
+      "input_bytes": 45140,
+      "max_output_tokens": 6500,
+      "reported_tokens": 9612,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.96
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "input_bytes": 45351,
+      "max_output_tokens": 8000,
+      "reported_tokens": 11613,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 6.33
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "research_repair",
+      "input_bytes": 51182,
+      "max_output_tokens": 8000,
+      "reported_tokens": 12924,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.57
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "input_bytes": 73201,
+      "max_output_tokens": 8000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 1.39
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "input_bytes": 73201,
+      "max_output_tokens": 8000,
+      "reported_tokens": 19093,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 6.62
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_repair",
+      "input_bytes": 80095,
+      "max_output_tokens": 8000,
+      "reported_tokens": 20537,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.21
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "input_bytes": 57092,
+      "max_output_tokens": 8000,
+      "reported_tokens": 12689,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 6.15
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "input_bytes": 57929,
+      "max_output_tokens": 6000,
+      "reported_tokens": 12306,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.1
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_novelty",
+      "input_bytes": 46160,
+      "max_output_tokens": 3000,
+      "reported_tokens": 9175,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 0.91
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_blueprint",
+      "input_bytes": 56351,
+      "max_output_tokens": 6000,
+      "reported_tokens": 12297,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 10.05
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_1_2_a1",
+      "input_bytes": 59064,
+      "max_output_tokens": 4780,
+      "reported_tokens": 12700,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.66
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_3_4_a1",
+      "input_bytes": 61125,
+      "max_output_tokens": 4780,
+      "reported_tokens": 13352,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.46
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_claim_records_1_1",
+      "input_bytes": 41865,
+      "max_output_tokens": 1800,
+      "reported_tokens": 8520,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.86
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_1_a2",
+      "input_bytes": 63605,
+      "max_output_tokens": 4500,
+      "reported_tokens": 14259,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.92
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_2_a2",
+      "input_bytes": 63403,
+      "max_output_tokens": 4500,
+      "reported_tokens": 13234,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.92
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_3_a2",
+      "input_bytes": 63956,
+      "max_output_tokens": 4500,
+      "reported_tokens": 13404,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.92
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_4_a2",
+      "input_bytes": 63788,
+      "max_output_tokens": 4500,
+      "reported_tokens": 13416,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.25
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_claim_records_2_1",
+      "input_bytes": 37597,
+      "max_output_tokens": 1500,
+      "reported_tokens": 7485,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.6
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "append_prose_draft",
+      "input_bytes": 48976,
+      "max_output_tokens": 2500,
+      "outcome": "HTTP_503",
+      "duration_seconds": 10.83
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "append_prose_draft",
+      "input_bytes": 48976,
+      "max_output_tokens": 2500,
+      "reported_tokens": 9771,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.11
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "append_prose_draft",
+      "input_bytes": 48976,
+      "max_output_tokens": 2500,
+      "reported_tokens": 10173,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.02
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "local_blocker_patch_1",
+      "input_bytes": 64394,
+      "max_output_tokens": 8000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 1.85
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "local_blocker_patch_1",
+      "input_bytes": 64394,
+      "max_output_tokens": 8000,
+      "reported_tokens": 15212,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.79
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "local_blocker_patch_2",
+      "input_bytes": 64394,
+      "max_output_tokens": 8000,
+      "reported_tokens": 15537,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 6.08
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "input_bytes": 56576,
+      "max_output_tokens": 8000,
+      "reported_tokens": 14332,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.66
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_repair",
+      "input_bytes": 62312,
+      "max_output_tokens": 8000,
+      "reported_tokens": 15403,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 7.11
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "input_bytes": 35485,
+      "max_output_tokens": 8000,
+      "reported_tokens": 8754,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.29
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "input_bytes": 31137,
+      "max_output_tokens": 6000,
+      "reported_tokens": 7517,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.07
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_blueprint",
+      "input_bytes": 29539,
+      "max_output_tokens": 6000,
+      "reported_tokens": 7710,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.06
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_1_2_a1",
+      "input_bytes": 33005,
+      "max_output_tokens": 4500,
+      "reported_tokens": 8130,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.18
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_3_4_a1",
+      "input_bytes": 34163,
+      "max_output_tokens": 4500,
+      "reported_tokens": 8092,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.68
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_5_6_a1",
+      "input_bytes": 35214,
+      "max_output_tokens": 4500,
+      "reported_tokens": 8131,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.27
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_claim_records_1_1",
+      "input_bytes": 16099,
+      "max_output_tokens": 1800,
+      "reported_tokens": 3972,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 1.52
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "deepen_step_local_2_1",
+      "input_bytes": 20924,
+      "max_output_tokens": 4000,
+      "reported_tokens": 4848,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.08
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "deepen_step_local_2_2",
+      "input_bytes": 21382,
+      "max_output_tokens": 4000,
+      "reported_tokens": 5012,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.35
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "local_blocker_patch_1",
+      "input_bytes": 41749,
+      "max_output_tokens": 8000,
+      "reported_tokens": 8636,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.05
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "local_blocker_patch_2",
+      "input_bytes": 41749,
+      "max_output_tokens": 8000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 2.76
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "local_blocker_patch_2",
+      "input_bytes": 41749,
+      "max_output_tokens": 8000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 1.18
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "local_blocker_patch_2",
+      "input_bytes": 41749,
+      "max_output_tokens": 8000,
+      "reported_tokens": 8644,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.99
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "input_bytes": 51675,
+      "max_output_tokens": 8000,
+      "reported_tokens": 13113,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 7.35
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_repair",
+      "input_bytes": 58165,
+      "max_output_tokens": 8000,
+      "reported_tokens": 14244,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.59
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "input_bytes": 35275,
+      "max_output_tokens": 8000,
+      "reported_tokens": 8552,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 4.98
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "input_bytes": 33652,
+      "max_output_tokens": 6000,
+      "reported_tokens": 7912,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 7.59
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_blueprint",
+      "input_bytes": 32977,
+      "max_output_tokens": 6000,
+      "reported_tokens": 8159,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 5.19
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_1_2_a1",
+      "input_bytes": 36186,
+      "max_output_tokens": 4500,
+      "outcome": "HTTP_400",
+      "duration_seconds": 0.13
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_3_4_a1",
+      "input_bytes": 36186,
+      "max_output_tokens": 4500,
+      "outcome": "HTTP_400",
+      "duration_seconds": 0.11
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_5_a1",
+      "input_bytes": 36020,
+      "max_output_tokens": 4500,
+      "outcome": "HTTP_400",
+      "duration_seconds": 0.12
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_1_a2",
+      "input_bytes": 36066,
+      "max_output_tokens": 4500,
+      "outcome": "HTTP_400",
+      "duration_seconds": 0.11
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_2_a2",
+      "input_bytes": 36066,
+      "max_output_tokens": 4500,
+      "outcome": "HTTP_400",
+      "duration_seconds": 0.13
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_3_a2",
+      "input_bytes": 36066,
+      "max_output_tokens": 4500,
+      "outcome": "HTTP_400",
+      "duration_seconds": 0.12
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_4_a2",
+      "input_bytes": 36066,
+      "max_output_tokens": 4500,
+      "outcome": "HTTP_400",
+      "duration_seconds": 0.13
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_5_a2",
+      "input_bytes": 36066,
+      "max_output_tokens": 4500,
+      "outcome": "HTTP_400",
+      "duration_seconds": 0.12
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_1_a3",
+      "input_bytes": 36066,
+      "max_output_tokens": 4500,
+      "outcome": "HTTP_400",
+      "duration_seconds": 0.12
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_2_a3",
+      "input_bytes": 36066,
+      "max_output_tokens": 4500,
+      "outcome": "HTTP_400",
+      "duration_seconds": 0.12
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_3_a3",
+      "input_bytes": 36066,
+      "max_output_tokens": 4500,
+      "outcome": "HTTP_400",
+      "duration_seconds": 0.12
+    }
+  ],
+  "recovery_retries": [
+    {
+      "stage": "prewrite_integrity",
+      "wave": 1,
+      "wait_seconds": 71.7,
+      "kind": "normal_retry",
+      "remaining_seconds": 2023.69
+    },
+    {
+      "stage": "prewrite_integrity",
+      "wave": 2,
+      "wait_seconds": 5.34,
+      "kind": "normal_retry",
+      "remaining_seconds": 1948.88
+    },
+    {
+      "stage": "claim_anchor_repair",
+      "wave": 1,
+      "wait_seconds": 2.19,
+      "kind": "normal_retry",
+      "remaining_seconds": 1904.42
+    },
+    {
+      "stage": "local_blocker_patch_1",
+      "wave": 1,
+      "wait_seconds": 4.4,
+      "kind": "normal_retry",
+      "remaining_seconds": 1787.98
+    },
+    {
+      "stage": "local_blocker_patch_1",
+      "wave": 2,
+      "wait_seconds": 86.57,
+      "kind": "normal_retry",
+      "remaining_seconds": 1779.27
+    },
+    {
+      "stage": "local_blocker_patch_1",
+      "wave": 3,
+      "wait_seconds": 24.88,
+      "kind": "deadline_recovery",
+      "remaining_seconds": 1692.49
+    },
+    {
+      "stage": "local_blocker_patch_1",
+      "wave": 4,
+      "wait_seconds": 8.74,
+      "kind": "deadline_recovery",
+      "remaining_seconds": 1667.29
+    },
+    {
+      "stage": "local_blocker_patch_1",
+      "wave": 5,
+      "wait_seconds": 24.67,
+      "kind": "deadline_recovery",
+      "remaining_seconds": 1571.11
+    },
+    {
+      "stage": "research_brief",
+      "wave": 1,
+      "wait_seconds": 27.77,
+      "kind": "normal_retry",
+      "remaining_seconds": 1449.45
+    },
+    {
+      "stage": "research_brief",
+      "wave": 2,
+      "wait_seconds": 87.81,
+      "kind": "normal_retry",
+      "remaining_seconds": 1417.5
+    },
+    {
+      "stage": "draft_sections_1_2_a1",
+      "wave": 1,
+      "wait_seconds": 17.02,
+      "kind": "normal_retry",
+      "remaining_seconds": 1313.56
+    },
+    {
+      "stage": "draft_sections_1_2_a1",
+      "wave": 2,
+      "wait_seconds": 101.58,
+      "kind": "normal_retry",
+      "remaining_seconds": 1294.6
+    },
+    {
+      "stage": "draft_sections_1_2_a1",
+      "wave": 3,
+      "wait_seconds": 16.77,
+      "kind": "deadline_recovery",
+      "remaining_seconds": 1191.06
+    },
+    {
+      "stage": "draft_sections_1_2_a1",
+      "wave": 4,
+      "wait_seconds": 102.64,
+      "kind": "deadline_recovery",
+      "remaining_seconds": 1173.61
+    },
+    {
+      "stage": "draft_sections_1_a2",
+      "wave": 1,
+      "wait_seconds": 7.86,
+      "kind": "normal_retry",
+      "remaining_seconds": 1060.55
+    },
+    {
+      "stage": "strict_release_unit_batch_1_7",
+      "wave": 1,
+      "wait_seconds": 43.06,
+      "kind": "normal_retry",
+      "remaining_seconds": 982.67
+    },
+    {
+      "stage": "strict_release_gate_batch_1_9",
+      "wave": 1,
+      "wait_seconds": 64.19,
+      "kind": "normal_retry",
+      "remaining_seconds": 926.62
+    },
+    {
+      "stage": "strict_release_gate_batch_1_9",
+      "wave": 2,
+      "wait_seconds": 55.46,
+      "kind": "normal_retry",
+      "remaining_seconds": 861.26
+    },
+    {
+      "stage": "strict_release_gate_batch_1_9",
+      "wave": 3,
+      "wait_seconds": 64.88,
+      "kind": "deadline_recovery",
+      "remaining_seconds": 805.23
+    },
+    {
+      "stage": "strict_release_gate_batch_1_9",
+      "wave": 4,
+      "wait_seconds": 54.19,
+      "kind": "deadline_recovery",
+      "remaining_seconds": 739.01
+    },
+    {
+      "stage": "strict_release_gate_batch_1_10",
+      "wave": 1,
+      "wait_seconds": 59.38,
+      "kind": "normal_retry",
+      "remaining_seconds": 678.03
+    },
+    {
+      "stage": "strict_release_seo_only_1_13",
+      "wave": 1,
+      "wait_seconds": 54.88,
+      "kind": "normal_retry",
+      "remaining_seconds": 612.92
+    },
+    {
+      "stage": "semantic_block_patch_1_1",
+      "wave": 1,
+      "wait_seconds": 53.77,
+      "kind": "normal_retry",
+      "remaining_seconds": 546.36
+    },
+    {
+      "stage": "research_brief",
+      "wave": 1,
+      "wait_seconds": 37.96,
+      "kind": "normal_retry",
+      "remaining_seconds": 464.12
+    },
+    {
+      "stage": "append_prose_draft",
+      "wave": 1,
+      "wait_seconds": 14.11,
+      "kind": "normal_retry",
+      "remaining_seconds": 357.88
+    },
+    {
+      "stage": "local_blocker_patch_1",
+      "wave": 1,
+      "wait_seconds": 95.71,
+      "kind": "normal_retry",
+      "remaining_seconds": 332.78
+    },
+    {
+      "stage": "local_blocker_patch_2",
+      "wave": 1,
+      "wait_seconds": 119.55,
+      "kind": "normal_retry",
+      "remaining_seconds": 167.05
+    }
+  ],
+  "quality_gate_results": [
+    {
+      "topic": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "status": "deferred_provider",
+      "score": null,
+      "errors": [
+        "No configured model returned a valid response; current-run recovery exhausted; checkpoint retained for inspection"
+      ],
+      "strict_release": {}
+    },
+    {
+      "topic": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "status": "rejected",
+      "score": 91.0,
+      "errors": [
+        "Strict release RELEASE_AUDIT_INCOMPLETE at metadata: seo_only: unresolved record IDs ['seo']; {'seo': ['SEO_PRODUCT_IDENTITY: SEO product identity or rationale is not grounded.', 'SEO_ENTITY_UNGROUNDED: Related entity not found in manuscript or source context.']}",
+        "Strict release UNIT_REVISION at section_1: The unit contains general editorial reflections that blend subjective commentary with factual background about legacy vulnerabilities.",
+        "Strict release INCONSISTENT_CLASSIFICATION at section_1: Editorial-only unit contains declared factual claims.",
+        "Strict release UNIT_REVISION at section_1: Đơn vị chứa các khuyến nghị kỹ thuật chưa được chứng thực đầy đủ từ nguồn.",
+        "Strict release UNSUPPORTED_CLAIM at section_1: The source discusses Niels Provos downloading an old Git repository after hearing about an OpenBSD vulnerability, but does not state that engineers must proactively catalog and run automated scans on untouched core code using modern security tools.",
+        "Strict release UNIT_REVISION at section_2: Unit contains editorial thoughts blended with factual application promises that require careful classification alignment as requested in the record errors.",
+        "Strict release UNIT_REVISION at section_2: Unit mixes editorial analysis with factual assertions about agent automation risks, triggering classification consistency review.",
+        "Strict release UNIT_REVISION at section_3: Contains unsupported claims regarding universal implementation methods without strict source mapping.",
+        "Strict release UNMAPPED_CAPABILITY_SENTENCE at section_3: Explicit material assertion has no matching claim excerpt.",
+        "Strict release UNSUPPORTED_CLAIM at section_3: The source discusses Iron Curtain turning a plain English constitution into a deterministic policy, but the text generalizes this as a required method without proper context or proof of universal applicability.",
+        "Strict release UNIT_REVISION at section_4: Unit contains generalized recommendations presented as absolute verification steps.",
+        "Strict release INCONSISTENT_CLASSIFICATION at section_4: Editorial-only unit contains declared factual claims.",
+        "Strict release UNSUPPORTED_CLAIM at section_4: The checklist format is editorial advice and cannot be fully deduced as an official specification from the source.",
+        "Strict release GATE_FEATURE_SCOPE at section_3: The manuscript suggests implementing deterministic policies as a security measure for AI agents without defining the operational scope, prerequisites, or platform compatibility in the context of Vietnam or specific AI environments.",
+        "Strict release GATE_SOURCE_COVERAGE at section_1: The manuscript asserts that engineers must proactively catalog and run automated scans on core code as a standard, which is not supported by the cited source that describes a specific manual investigation performed by Niels Provos.",
+        "Strict release GATE_ARTICLE_ANCHOR at section_4: Gate reader_intent lacks a traceable manuscript passage and rationale.",
+        "Strict release GATE_READER_INTENT at section_4: The reader intent to know how to apply these concepts and what to check is met with high-level advice rather than actionable steps or concrete failure handling documentation.",
+        "Strict release SEO_PROFILE_COVERAGE at metadata: Exactly one independently reviewed SEO profile is required."
+      ],
+      "strict_release": {
+        "policy": "strict-release-3.2.7",
+        "passed": false,
+        "issues": [
+          {
+            "code": "RELEASE_AUDIT_INCOMPLETE",
+            "block_id": "metadata",
+            "reason": "seo_only: unresolved record IDs ['seo']; {'seo': ['SEO_PRODUCT_IDENTITY: SEO product identity or rationale is not grounded.', 'SEO_ENTITY_UNGROUNDED: Related entity not found in manuscript or source context.']}",
+            "correction": ""
+          },
+          {
+            "code": "UNIT_REVISION",
+            "block_id": "section_1",
+            "reason": "The unit contains general editorial reflections that blend subjective commentary with factual background about legacy vulnerabilities.",
+            "correction": "Ensure all factual implications are explicitly tied to the documented historical case."
+          },
+          {
+            "code": "INCONSISTENT_CLASSIFICATION",
+            "block_id": "section_1",
+            "reason": "Editorial-only unit contains declared factual claims.",
+            "correction": ""
+          },
+          {
+            "code": "UNIT_REVISION",
+            "block_id": "section_1",
+            "reason": "Đơn vị chứa các khuyến nghị kỹ thuật chưa được chứng thực đầy đủ từ nguồn.",
+            "correction": "Hiệu chỉnh lại các bước kiểm tra mã nguồn cũ cho sát với ngữ cảnh thực tế của bài viết gốc."
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "block_id": "section_1",
+            "reason": "The source discusses Niels Provos downloading an old Git repository after hearing about an OpenBSD vulnerability, but does not state that engineers must proactively catalog and run automated scans on untouched core code using modern security tools.",
+            "correction": "Bỏ hoặc sửa lại khẳng định về việc bắt buộc chạy quét tự động dựa trên nguồn được cung cấp."
+          },
+          {
+            "code": "UNIT_REVISION",
+            "block_id": "section_2",
+            "reason": "Unit contains editorial thoughts blended with factual application promises that require careful classification alignment as requested in the record errors.",
+            "correction": "Phân loại lại đoạn này hoàn toàn là biên tập hoặc tách rõ ràng các tuyên bố thực tế thành các claim cụ thể."
+          },
+          {
+            "code": "UNIT_REVISION",
+            "block_id": "section_2",
+            "reason": "Unit mixes editorial analysis with factual assertions about agent automation risks, triggering classification consistency review.",
+            "correction": "Điều chỉnh cách diễn đạt để tuân thủ phân loại mixed/editorial một cách minh bạch."
+          },
+          {
+            "code": "UNIT_REVISION",
+            "block_id": "section_3",
+            "reason": "Contains unsupported claims regarding universal implementation methods without strict source mapping.",
+            "correction": "Anchor claims strictly to provided source text about Iron Curtain and deterministic policies."
+          },
+          {
+            "code": "UNMAPPED_CAPABILITY_SENTENCE",
+            "block_id": "section_3",
+            "reason": "Explicit material assertion has no matching claim excerpt.",
+            "correction": "Điểm hay của cách tiếp cận này là nó cho phép con người kiểm duyệt chính xác agent được phép làm gì trước khi bất kỳ yêu cầu nào được thực thi."
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "block_id": "section_3",
+            "reason": "The source discusses Iron Curtain turning a plain English constitution into a deterministic policy, but the text generalizes this as a required method without proper context or proof of universal applicability.",
+            "correction": "Revise the claim to accurately reflect that tools like Iron Curtain translate natural language constitutions into deterministic policies."
+          },
+          {
+            "code": "UNIT_REVISION",
+            "block_id": "section_4",
+            "reason": "Unit contains generalized recommendations presented as absolute verification steps.",
+            "correction": "Clarify that the checklist is an editorial recommendation."
+          },
+          {
+            "code": "INCONSISTENT_CLASSIFICATION",
+            "block_id": "section_4",
+            "reason": "Editorial-only unit contains declared factual claims.",
+            "correction": ""
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "block_id": "section_4",
+            "reason": "The checklist format is editorial advice and cannot be fully deduced as an official specification from the source.",
+            "correction": "Frame the checklist strictly as suggested editorial guidelines rather than mandatory requirements."
+          },
+          {
+            "code": "GATE_FEATURE_SCOPE",
+            "block_id": "section_3",
+            "reason": "The manuscript suggests implementing deterministic policies as a security measure for AI agents without defining the operational scope, prerequisites, or platform compatibility in the context of Vietnam or specific AI environments.",
+            "correction": "Explicitly state that these policies are conceptual frameworks dependent on specific architectural implementations and clarify that no automated enforcement tools are currently provided."
+          },
+          {
+            "code": "GATE_SOURCE_COVERAGE",
+            "block_id": "section_1",
+            "reason": "The manuscript asserts that engineers must proactively catalog and run automated scans on core code as a standard, which is not supported by the cited source that describes a specific manual investigation performed by Niels Provos.",
+            "correction": "Reframing the suggestion as an editorial recommendation rather than a required engineering standard, aligned with the source's description of personal investigative practices."
+          },
+          {
+            "code": "GATE_ARTICLE_ANCHOR",
+            "block_id": "section_4",
+            "reason": "Gate reader_intent lacks a traceable manuscript passage and rationale.",
+            "correction": ""
+          },
+          {
+            "code": "GATE_READER_INTENT",
+            "block_id": "section_4",
+            "reason": "The reader intent to know how to apply these concepts and what to check is met with high-level advice rather than actionable steps or concrete failure handling documentation.",
+            "correction": "Include a disclaimer that the checklist provided is a heuristic approach and define specific failure handling or verification triggers as indicated in the source material."
+          },
+          {
+            "code": "SEO_PROFILE_COVERAGE",
+            "block_id": "metadata",
+            "reason": "Exactly one independently reviewed SEO profile is required.",
+            "correction": ""
+          }
+        ],
+        "coverage": {
+          "expected_units": 15,
+          "reviewed_units": 15,
+          "expected_gates": 8,
+          "reviewed_gates": 8,
+          "seo_profiles": 0,
+          "feature_records": 1
+        }
+      },
+      "word_count": 1507,
+      "writing_contract": {
+        "minimum_total_words": 1350,
+        "target_total_words": 1800,
+        "minimum_narrative_words": 1350,
+        "target_narrative_words": 1800,
+        "minimum_sections": 4,
+        "target_sections": 6,
+        "target_words_per_section": 324,
+        "workflow_required": false,
+        "require_three_ai_prompts": false,
+        "minimum_ai_prompt_words": 0,
+        "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+        "minimum_developed_sections": 4,
+        "minimum_section_words": 135,
+        "minimum_paragraph_words": 35,
+        "minimum_developed_paragraphs": 2,
+        "target_ai_prompt_words": null,
+        "prompt_fields": {},
+        "minimum_ai_steps": 0,
+        "minimum_workflow_steps": 1,
+        "minimum_workflow_context_words": 0,
+        "prompt_format_policy": "adaptive",
+        "preferred_sections": 5,
+        "maximum_sections": 7,
+        "depth_profile": "deep",
+        "depth_measurement": {
+          "contract": {
+            "minimum_narrative_words": 1350,
+            "target_narrative_words": 1800,
+            "minimum_sections": 4,
+            "minimum_developed_sections": 4,
+            "minimum_section_words": 135,
+            "minimum_paragraph_words": 35,
+            "minimum_developed_paragraphs": 2,
+            "target_words_per_section": 324,
+            "minimum_ai_prompt_words": 0,
+            "target_ai_prompt_words": null,
+            "prompt_fields": {},
+            "minimum_ai_steps": 0,
+            "workflow_required": false,
+            "minimum_workflow_steps": 1,
+            "minimum_workflow_context_words": 0,
+            "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+            "prompt_format_policy": "adaptive",
+            "preferred_sections": 5,
+            "maximum_sections": 7
+          },
+          "narrative_words": 1420,
+          "introduction_words": 102,
+          "conclusion_words": 79,
+          "sections": [
+            {
+              "index": 1,
+              "heading": "Cái bẫy của 'Mã nguồn an toàn'",
+              "words": 369,
+              "paragraph_words": [
+                105,
+                141,
+                123
+              ],
+              "developed_paragraphs": 3,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 2,
+              "heading": "Honeypot trong thời đại AI: Từ bẫy server đến bẫy suy luận",
+              "words": 328,
+              "paragraph_words": [
+                75,
+                134,
+                119
+              ],
+              "developed_paragraphs": 3,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 3,
+              "heading": "Chuyển dịch sang chính sách xác định (Deterministic Policies)",
+              "words": 265,
+              "paragraph_words": [
+                124,
+                141
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 4,
+              "heading": "Checklist nghiệm thu: Kiểm soát quyền hạn AI",
+              "words": 277,
+              "paragraph_words": [
+                119,
+                158
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            }
+          ],
+          "developed_sections": 4,
+          "required_developed_sections": 4,
+          "thin_section_indices": [],
+          "very_thin_section_indices": [],
+          "workflow_steps": [
+            {
+              "index": 1,
+              "title": "Kiểm kê quyền hạn Agent",
+              "kind": "action",
+              "context_words": {
+                "input": 14,
+                "expected_output": 14,
+                "validation": 20,
+                "handoff": 11
+              },
+              "context_deficit": 0,
+              "prompt": null
+            }
+          ],
+          "deficit": 0,
+          "errors": []
+        },
+        "actual_total_words": 1507,
+        "actual_narrative_words": 1420,
+        "missing_total_words": 0,
+        "missing_narrative_words": 0,
+        "section_words": [
+          369,
+          328,
+          265,
+          277
+        ],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "kind": "action",
+            "words": 23,
+            "context_words": 59,
+            "validation_words": 20
+          }
+        ]
+      }
+    },
+    {
+      "topic": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+      "status": "rejected",
+      "score": null,
+      "errors": [
+        "Deep editorial prose insufficient"
+      ],
+      "strict_release": {},
+      "word_count": 1559,
+      "writing_contract": {
+        "minimum_total_words": 1500,
+        "target_total_words": 2000,
+        "minimum_narrative_words": 1500,
+        "target_narrative_words": 2000,
+        "minimum_sections": 4,
+        "target_sections": 7,
+        "target_words_per_section": 303,
+        "workflow_required": true,
+        "require_three_ai_prompts": false,
+        "minimum_ai_prompt_words": 0,
+        "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+        "minimum_developed_sections": 4,
+        "minimum_section_words": 140,
+        "minimum_paragraph_words": 35,
+        "minimum_developed_paragraphs": 2,
+        "target_ai_prompt_words": null,
+        "prompt_fields": {},
+        "minimum_ai_steps": 0,
+        "minimum_workflow_steps": 1,
+        "minimum_workflow_context_words": 0,
+        "prompt_format_policy": "adaptive",
+        "preferred_sections": 6,
+        "maximum_sections": 8,
+        "depth_profile": "deep",
+        "depth_measurement": {
+          "contract": {
+            "minimum_narrative_words": 1500,
+            "target_narrative_words": 2000,
+            "minimum_sections": 4,
+            "minimum_developed_sections": 4,
+            "minimum_section_words": 140,
+            "minimum_paragraph_words": 35,
+            "minimum_developed_paragraphs": 2,
+            "target_words_per_section": 303,
+            "minimum_ai_prompt_words": 0,
+            "target_ai_prompt_words": null,
+            "prompt_fields": {},
+            "minimum_ai_steps": 0,
+            "workflow_required": true,
+            "minimum_workflow_steps": 1,
+            "minimum_workflow_context_words": 0,
+            "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+            "prompt_format_policy": "adaptive",
+            "preferred_sections": 6,
+            "maximum_sections": 8
+          },
+          "narrative_words": 1471,
+          "introduction_words": 154,
+          "conclusion_words": 71,
+          "sections": [
+            {
+              "index": 1,
+              "heading": "Tối ưu hóa tài nguyên với Sparse Checkout",
+              "words": 342,
+              "paragraph_words": [
+                92,
+                142,
+                108
+              ],
+              "developed_paragraphs": 3,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 2,
+              "heading": "Thiết lập nền tảng Python chuẩn mực",
+              "words": 304,
+              "paragraph_words": [
+                139,
+                165
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 3,
+              "heading": "Lựa chọn Provider: Cloud hay Local?",
+              "words": 309,
+              "paragraph_words": [
+                71,
+                112,
+                126
+              ],
+              "developed_paragraphs": 3,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 4,
+              "heading": "Bài học số 17: Ranh giới của cấu hình phức tạp",
+              "words": 291,
+              "paragraph_words": [
+                88,
+                109,
+                94
+              ],
+              "developed_paragraphs": 3,
+              "deficit": 0,
+              "developed": true
+            }
+          ],
+          "developed_sections": 4,
+          "required_developed_sections": 4,
+          "thin_section_indices": [],
+          "very_thin_section_indices": [],
+          "workflow_steps": [
+            {
+              "index": 1,
+              "title": "Thực hiện Sparse Checkout để tiết kiệm dung lượng",
+              "kind": "command",
+              "context_words": {
+                "input": 3,
+                "expected_output": 20,
+                "validation": 16,
+                "handoff": 12
+              },
+              "context_deficit": 0,
+              "prompt": null
+            }
+          ],
+          "deficit": 29,
+          "errors": [
+            "Deep editorial prose insufficient"
+          ]
+        },
+        "actual_total_words": 1559,
+        "actual_narrative_words": 1471,
+        "missing_total_words": 0,
+        "missing_narrative_words": 29,
+        "section_words": [
+          342,
+          304,
+          309,
+          291
+        ],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "kind": "command",
+            "words": 28,
+            "context_words": 51,
+            "validation_words": 16
+          }
+        ]
+      }
+    },
+    {
+      "topic": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+      "status": "rejected",
+      "score": null,
+      "errors": [
+        "workflow_2: Command step lacks a recognizable executable invocation"
+      ],
+      "strict_release": {},
+      "word_count": 1782,
+      "writing_contract": {
+        "minimum_total_words": 1500,
+        "target_total_words": 2000,
+        "minimum_narrative_words": 1500,
+        "target_narrative_words": 2000,
+        "minimum_sections": 4,
+        "target_sections": 7,
+        "target_words_per_section": 303,
+        "workflow_required": true,
+        "require_three_ai_prompts": false,
+        "minimum_ai_prompt_words": 0,
+        "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+        "minimum_developed_sections": 4,
+        "minimum_section_words": 140,
+        "minimum_paragraph_words": 35,
+        "minimum_developed_paragraphs": 2,
+        "target_ai_prompt_words": null,
+        "prompt_fields": {},
+        "minimum_ai_steps": 0,
+        "minimum_workflow_steps": 1,
+        "minimum_workflow_context_words": 0,
+        "prompt_format_policy": "adaptive",
+        "preferred_sections": 6,
+        "maximum_sections": 8,
+        "depth_profile": "deep",
+        "depth_measurement": {
+          "contract": {
+            "minimum_narrative_words": 1500,
+            "target_narrative_words": 2000,
+            "minimum_sections": 4,
+            "minimum_developed_sections": 4,
+            "minimum_section_words": 140,
+            "minimum_paragraph_words": 35,
+            "minimum_developed_paragraphs": 2,
+            "target_words_per_section": 303,
+            "minimum_ai_prompt_words": 0,
+            "target_ai_prompt_words": null,
+            "prompt_fields": {},
+            "minimum_ai_steps": 0,
+            "workflow_required": true,
+            "minimum_workflow_steps": 1,
+            "minimum_workflow_context_words": 0,
+            "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+            "prompt_format_policy": "adaptive",
+            "preferred_sections": 6,
+            "maximum_sections": 8
+          },
+          "narrative_words": 1645,
+          "introduction_words": 98,
+          "conclusion_words": 90,
+          "sections": [
+            {
+              "index": 1,
+              "heading": "Kiến trúc Piece-based: Sự linh hoạt cho nhà phát triển",
+              "words": 269,
+              "paragraph_words": [
+                130,
+                139
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 2,
+              "heading": "Kết nối LLM qua tiêu chuẩn MCP",
+              "words": 249,
+              "paragraph_words": [
+                108,
+                141
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 3,
+              "heading": "Tự chủ hạ tầng với mô hình Self-hosted",
+              "words": 240,
+              "paragraph_words": [
+                120,
+                120
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 4,
+              "heading": "Quy trình nghiệm thu custom piece",
+              "words": 226,
+              "paragraph_words": [
+                114,
+                112
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 5,
+              "heading": "Giới hạn và trách nhiệm vận hành",
+              "words": 245,
+              "paragraph_words": [
+                126,
+                119
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            },
+            {
+              "index": 6,
+              "heading": "Quyết định cuối cùng cho hệ thống của bạn",
+              "words": 228,
+              "paragraph_words": [
+                105,
+                123
+              ],
+              "developed_paragraphs": 2,
+              "deficit": 0,
+              "developed": true
+            }
+          ],
+          "developed_sections": 6,
+          "required_developed_sections": 4,
+          "thin_section_indices": [],
+          "very_thin_section_indices": [],
+          "workflow_steps": [
+            {
+              "index": 1,
+              "title": "Khởi tạo custom piece bằng framework TypeScript",
+              "kind": "action",
+              "context_words": {
+                "input": 2,
+                "expected_output": 12,
+                "validation": 14,
+                "handoff": 11
+              },
+              "context_deficit": 0,
+              "prompt": null
+            },
+            {
+              "index": 2,
+              "title": "Kiểm tra bằng hot reloading",
+              "kind": "command",
+              "context_words": {
+                "input": 12,
+                "expected_output": 13,
+                "validation": 17,
+                "handoff": 10
+              },
+              "context_deficit": 0,
+              "prompt": null
+            }
+          ],
+          "deficit": 0,
+          "errors": []
+        },
+        "actual_total_words": 1782,
+        "actual_narrative_words": 1645,
+        "missing_total_words": 0,
+        "missing_narrative_words": 0,
+        "section_words": [
+          269,
+          249,
+          240,
+          226,
+          245,
+          228
+        ],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "kind": "action",
+            "words": 16,
+            "context_words": 39,
+            "validation_words": 14
+          },
+          {
+            "index": 2,
+            "kind": "command",
+            "words": 18,
+            "context_words": 52,
+            "validation_words": 17
+          }
+        ]
+      }
+    },
+    {
+      "topic": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+      "topic_id": "c3acacabbe1ae697103bfcfd",
+      "status": "deferred_runtime",
+      "score": null,
+      "errors": [
+        "Safe runtime deadline reached; audit is not approved"
+      ],
+      "strict_release": {}
+    }
+  ],
+  "local_completion_attempts": [
+    {
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "stage": "format_normalization",
+      "accepted": true,
+      "before_errors": [
+        "Disclose lack of independent verification in limitations",
+        "Invalid prompt formatting or unsafe URL",
+        "Repeated workflow prompt",
+        "workflow_2: Command step lacks a recognizable executable invocation",
+        "workflow_3: Command step lacks a recognizable executable invocation"
+      ],
+      "after_errors": [
+        "Invalid prompt formatting or unsafe URL",
+        "Repeated workflow prompt",
+        "workflow_2: Command step lacks a recognizable executable invocation",
+        "workflow_3: Command step lacks a recognizable executable invocation"
+      ]
+    },
+    {
+      "topic_id": "686316b7e5a12ce6fc0197b2",
+      "stage": "format_normalization",
+      "accepted": true,
+      "before_errors": [
+        "Disclose lack of independent verification in limitations",
+        "Long verbatim source overlap"
+      ],
+      "after_errors": [
+        "Long verbatim source overlap"
+      ]
+    },
+    {
+      "topic_id": "686316b7e5a12ce6fc0197b2",
+      "stage": "local_blocker_patch_1",
+      "accepted": true,
+      "accepted_targets": [
+        "section_1"
+      ],
+      "before_errors": [
+        "Long verbatim source overlap"
+      ],
+      "after_errors": [
+        "Long verbatim source overlap"
+      ],
+      "reason": "",
+      "before_deficit": 0,
+      "after_deficit": 0,
+      "before_overlap_tokens": 47,
+      "after_overlap_tokens": 24
+    },
+    {
+      "topic_id": "686316b7e5a12ce6fc0197b2",
+      "stage": "local_blocker_patch_2",
+      "accepted": true,
+      "accepted_targets": [
+        "section_2"
+      ],
+      "before_errors": [
+        "Long verbatim source overlap"
+      ],
+      "after_errors": [],
+      "reason": "",
+      "before_deficit": 0,
+      "after_deficit": 0,
+      "before_overlap_tokens": 24,
+      "after_overlap_tokens": 0
+    },
+    {
+      "topic_id": "62308a6a578d72c251929de9",
+      "stage": "format_normalization",
+      "accepted": true,
+      "before_errors": [
+        "Deep editorial prose insufficient",
+        "Disclose lack of independent verification in limitations"
+      ],
+      "after_errors": [
+        "Deep editorial prose insufficient"
+      ]
+    },
+    {
+      "topic_id": "62308a6a578d72c251929de9",
+      "stage": "local_blocker_patch_1",
+      "accepted": false,
+      "accepted_targets": [],
+      "before_errors": [
+        "Deep editorial prose insufficient"
+      ],
+      "after_errors": [
+        "Deep editorial prose insufficient"
+      ],
+      "reason": "No measurable local improvement",
+      "before_deficit": 66,
+      "after_deficit": 66,
+      "before_overlap_tokens": 0,
+      "after_overlap_tokens": 0
+    },
+    {
+      "topic_id": "62308a6a578d72c251929de9",
+      "stage": "local_blocker_patch_2",
+      "accepted": true,
+      "accepted_targets": [
+        "intro"
+      ],
+      "before_errors": [
+        "Deep editorial prose insufficient"
+      ],
+      "after_errors": [
+        "Deep editorial prose insufficient"
+      ],
+      "reason": "",
+      "before_deficit": 66,
+      "after_deficit": 29,
+      "before_overlap_tokens": 0,
+      "after_overlap_tokens": 0
+    },
+    {
+      "topic_id": "82e95bd249f27e9b1bed9900",
+      "stage": "local_blocker_patch_1",
+      "accepted": false,
+      "accepted_targets": [],
+      "before_errors": [
+        "workflow_2: Command step lacks a recognizable executable invocation"
+      ],
+      "after_errors": [
+        "workflow_2: Command step lacks a recognizable executable invocation"
+      ],
+      "reason": "No measurable local improvement",
+      "before_deficit": 0,
+      "after_deficit": 0,
+      "before_overlap_tokens": 0,
+      "after_overlap_tokens": 0
+    },
+    {
+      "topic_id": "82e95bd249f27e9b1bed9900",
+      "stage": "local_blocker_patch_2",
+      "accepted": false,
+      "accepted_targets": [],
+      "before_errors": [
+        "workflow_2: Command step lacks a recognizable executable invocation"
+      ],
+      "after_errors": [
+        "workflow_2: Command step lacks a recognizable executable invocation"
+      ],
+      "reason": "No measurable local improvement",
+      "before_deficit": 0,
+      "after_deficit": 0,
+      "before_overlap_tokens": 0,
+      "after_overlap_tokens": 0
+    }
+  ],
+  "workflow_completion_attempts": [
+    {
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "stage": "deepen_step_local_2_1",
+      "index": 2,
+      "accepted": false,
+      "old_kind": "command",
+      "new_kind": "command",
+      "before_deficit": 0,
+      "after_deficit": 0,
+      "remaining_errors": [
+        "Invalid prompt formatting or unsafe URL",
+        "Repeated workflow prompt",
+        "workflow_2: Command step lacks a recognizable executable invocation",
+        "workflow_3: Command step lacks a recognizable executable invocation"
+      ],
+      "patch_valid": true,
+      "step_measurement": {
+        "index": 2,
+        "title": "Khởi chạy Web UI",
+        "kind": "command",
+        "context_words": {
+          "input": 5,
+          "expected_output": 23,
+          "validation": 23,
+          "handoff": 15
+        },
+        "context_deficit": 0,
+        "prompt": null
+      }
+    },
+    {
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "stage": "deepen_step_local_2_2",
+      "index": 2,
+      "accepted": true,
+      "old_kind": "command",
+      "new_kind": "command",
+      "before_deficit": 0,
+      "after_deficit": 0,
+      "remaining_errors": [
+        "Invalid prompt formatting or unsafe URL",
+        "Repeated workflow prompt",
+        "workflow_3: Command step lacks a recognizable executable invocation"
+      ],
+      "patch_valid": true,
+      "step_measurement": {
+        "index": 2,
+        "title": "Khởi chạy Web UI",
+        "kind": "command",
+        "context_words": {
+          "input": 5,
+          "expected_output": 23,
+          "validation": 18,
+          "handoff": 14
+        },
+        "context_deficit": 0,
+        "prompt": null
+      }
+    },
+    {
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "stage": "deepen_step_local_3_1",
+      "index": 3,
+      "accepted": true,
+      "old_kind": "command",
+      "new_kind": "command",
+      "before_deficit": 0,
+      "after_deficit": 0,
+      "remaining_errors": [
+        "Invalid prompt formatting or unsafe URL"
+      ],
+      "patch_valid": true,
+      "step_measurement": {
+        "index": 3,
+        "title": "Nghiệm thu cấu hình plugin",
+        "kind": "command",
+        "context_words": {
+          "input": 5,
+          "expected_output": 14,
+          "validation": 12,
+          "handoff": 6
+        },
+        "context_deficit": 0,
+        "prompt": null
+      }
+    },
+    {
+      "topic_id": "82e95bd249f27e9b1bed9900",
+      "stage": "deepen_step_local_2_1",
+      "index": 2,
+      "accepted": false,
+      "old_kind": "command",
+      "new_kind": "command",
+      "before_deficit": 0,
+      "after_deficit": 0,
+      "remaining_errors": [
+        "Invalid prompt formatting or unsafe URL"
+      ],
+      "patch_valid": true,
+      "step_measurement": {
+        "index": 2,
+        "title": "Kiểm tra bằng hot reloading",
+        "kind": "command",
+        "context_words": {
+          "input": 20,
+          "expected_output": 20,
+          "validation": 28,
+          "handoff": 23
+        },
+        "context_deficit": 0,
+        "prompt": null
+      }
+    },
+    {
+      "topic_id": "82e95bd249f27e9b1bed9900",
+      "stage": "deepen_step_local_2_2",
+      "index": 2,
+      "accepted": false,
+      "old_kind": "command",
+      "new_kind": "command",
+      "before_deficit": 0,
+      "after_deficit": 0,
+      "remaining_errors": [
+        "Invalid prompt formatting or unsafe URL"
+      ],
+      "patch_valid": true,
+      "step_measurement": {
+        "index": 2,
+        "title": "Kiểm tra bằng hot reloading",
+        "kind": "command",
+        "context_words": {
+          "input": 21,
+          "expected_output": 23,
+          "validation": 44,
+          "handoff": 24
+        },
+        "context_deficit": 0,
+        "prompt": null
+      }
+    }
+  ],
+  "semantic_patch_attempts": [
+    {
+      "topic_id": "686316b7e5a12ce6fc0197b2",
+      "stage": "semantic_block_patch_1_1",
+      "accepted": false,
+      "changed_blocks": [],
+      "requested_blocks": [
+        "section_1",
+        "section_2",
+        "section_3"
+      ],
+      "reason": "Patch must change one to three reader-facing blocks"
+    },
+    {
+      "topic_id": "686316b7e5a12ce6fc0197b2",
+      "stage": "semantic_block_patch_1_2",
+      "accepted": false,
+      "changed_blocks": [],
+      "requested_blocks": [
+        "section_4"
+      ],
+      "reason": "Patch changes a block outside explicit review feedback"
+    }
+  ],
+  "prose_append_repairs": [
+    {
+      "topic_id": "686316b7e5a12ce6fc0197b2",
+      "target_indices": [
+        1
+      ],
+      "accepted_indices": [
+        1
+      ],
+      "before_words": 1312,
+      "after_words": 1434,
+      "remaining_deficit": 0
+    },
+    {
+      "topic_id": "62308a6a578d72c251929de9",
+      "target_indices": [
+        4
+      ],
+      "accepted_indices": [],
+      "before_words": 1434,
+      "after_words": 1434,
+      "remaining_deficit": 66
+    },
+    {
+      "topic_id": "62308a6a578d72c251929de9",
+      "target_indices": [
+        4
+      ],
+      "accepted_indices": [],
+      "before_words": 1434,
+      "after_words": 1434,
+      "remaining_deficit": 66
+    }
+  ],
+  "research_reports": [
+    {
+      "topic": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+      "status": "verified_structure",
+      "errors": [],
+      "source_count": 3,
+      "independent_publishers": [
+        "github:deepseek-ai"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "88cc18d3d58e4bfd",
+          "type": "github_repository_stars",
+          "count": 302913,
+          "observed_at": "2026-12-30T18:32:01.032363+00:00",
+          "signal_url": "https://github.com/deepseek-ai/deepseek-harness",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T13:05:22+00:00",
+            "comments": 0,
+            "star_change": 36,
+            "observation_hours": 2.62
+          }
+        }
+      ]
+    },
+    {
+      "topic": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "status": "verified_structure",
+      "errors": [],
+      "source_count": 2,
+      "independent_publishers": [
+        "github"
+      ],
+      "official_count": 2,
+      "observed_signals": []
+    },
+    {
+      "topic": "GitHub - n8n-io/n8n: Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+      "status": "rejected",
+      "errors": [
+        "Research evidence excerpt is not grounded"
+      ],
+      "source_count": 4,
+      "independent_publishers": [
+        "github:n8n-io"
+      ],
+      "official_count": 1,
+      "observed_signals": [
+        {
+          "source_id": "3516acb941ae08e8",
+          "type": "github_repository_stars",
+          "count": 216055,
+          "observed_at": "2026-12-30T18:31:30.018465+00:00",
+          "signal_url": "https://github.com/n8n-io/n8n",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-30T18:26:04+00:00",
+            "comments": 0,
+            "star_change": 6,
+            "observation_hours": 2.62
+          }
+        }
+      ]
+    },
+    {
+      "topic": "GitHub - n8n-io/n8n: Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+      "status": "rejected",
+      "errors": [
+        "Research evidence excerpt is not grounded"
+      ],
+      "source_count": 4,
+      "independent_publishers": [
+        "github:n8n-io"
+      ],
+      "official_count": 1,
+      "observed_signals": [
+        {
+          "source_id": "3516acb941ae08e8",
+          "type": "github_repository_stars",
+          "count": 216055,
+          "observed_at": "2026-12-30T18:31:30.018465+00:00",
+          "signal_url": "https://github.com/n8n-io/n8n",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-30T18:26:04+00:00",
+            "comments": 0,
+            "star_change": 6,
+            "observation_hours": 2.62
+          }
+        }
+      ]
+    },
+    {
+      "topic": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+      "status": "rejected",
+      "errors": [
+        "Research evidence excerpt is not grounded"
+      ],
+      "source_count": 3,
+      "independent_publishers": [
+        "github:juliusbrussee"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "7c54fa4f1ed3ec23",
+          "type": "github_repository_stars",
+          "count": 129587,
+          "observed_at": "2026-12-30T18:31:34.352538+00:00",
+          "signal_url": "https://github.com/JuliusBrussee/caveman",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T21:35:16+00:00",
+            "comments": 0,
+            "star_change": 16,
+            "observation_hours": 2.62
+          }
+        }
+      ]
+    },
+    {
+      "topic": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+      "status": "rejected",
+      "errors": [
+        "Research evidence excerpt is not grounded"
+      ],
+      "source_count": 3,
+      "independent_publishers": [
+        "github:juliusbrussee"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "7c54fa4f1ed3ec23",
+          "type": "github_repository_stars",
+          "count": 129587,
+          "observed_at": "2026-12-30T18:31:34.352538+00:00",
+          "signal_url": "https://github.com/JuliusBrussee/caveman",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T21:35:16+00:00",
+            "comments": 0,
+            "star_change": 16,
+            "observation_hours": 2.62
+          }
+        }
+      ]
+    },
+    {
+      "topic": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+      "status": "verified_structure",
+      "errors": [],
+      "source_count": 3,
+      "independent_publishers": [
+        "github:microsoft"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "0a41148a11d40ce6",
+          "type": "github_repository_stars",
+          "count": 126276,
+          "observed_at": "2026-12-30T18:32:04.952648+00:00",
+          "signal_url": "https://github.com/microsoft/generative-ai-for-beginners",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-30T17:51:10+00:00",
+            "comments": 0,
+            "star_change": 5,
+            "observation_hours": 2.62
+          }
+        }
+      ]
+    },
+    {
+      "topic": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+      "status": "rejected",
+      "errors": [
+        "Research brief must cite the primary project repository",
+        "Research evidence excerpt is not grounded"
+      ],
+      "source_count": 3,
+      "independent_publishers": [
+        "github:f"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "710168462d8390c6",
+          "type": "github_repository_stars",
+          "count": 181852,
+          "observed_at": "2026-12-30T18:31:10.223854+00:00",
+          "signal_url": "https://github.com/f/prompts.chat",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-30T08:54:26+00:00",
+            "comments": 0,
+            "star_change": 7,
+            "observation_hours": 2.62
+          }
+        }
+      ]
+    },
+    {
+      "topic": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+      "status": "rejected",
+      "errors": [
+        "Research brief must cite the primary project repository"
+      ],
+      "source_count": 3,
+      "independent_publishers": [
+        "github:f"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "710168462d8390c6",
+          "type": "github_repository_stars",
+          "count": 181852,
+          "observed_at": "2026-12-30T18:31:10.223854+00:00",
+          "signal_url": "https://github.com/f/prompts.chat",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-30T08:54:26+00:00",
+            "comments": 0,
+            "star_change": 7,
+            "observation_hours": 2.62
+          }
+        }
+      ]
+    },
+    {
+      "topic": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+      "status": "verified_structure",
+      "errors": [],
+      "source_count": 1,
+      "independent_publishers": [
+        "github:activepieces"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "1b992a1e33483678",
+          "type": "github_repository_stars",
+          "count": 26397,
+          "observed_at": "2026-12-30T18:32:05.951186+00:00",
+          "signal_url": "https://github.com/activepieces/activepieces",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-30T17:54:23+00:00",
+            "comments": 0,
+            "star_change": 1,
+            "observation_hours": 2.62
+          }
+        }
+      ]
+    },
+    {
+      "topic": "GitHub - Significant-Gravitas/AutoGPT: AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+      "status": "rejected",
+      "errors": [
+        "Research evidence excerpt is not grounded"
+      ],
+      "source_count": 3,
+      "independent_publishers": [
+        "github:significant-gravitas"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "16c9f5497dae09c1",
+          "type": "github_repository_stars",
+          "count": 188831,
+          "observed_at": "2026-12-30T18:31:59.972239+00:00",
+          "signal_url": "https://github.com/Significant-Gravitas/AutoGPT",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-30T18:27:35+00:00",
+            "comments": 0,
+            "star_change": 0,
+            "observation_hours": 2.62
+          }
+        }
+      ]
+    },
+    {
+      "topic": "GitHub - Significant-Gravitas/AutoGPT: AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+      "status": "rejected",
+      "errors": [
+        "Research evidence excerpt is not grounded"
+      ],
+      "source_count": 3,
+      "independent_publishers": [
+        "github:significant-gravitas"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "16c9f5497dae09c1",
+          "type": "github_repository_stars",
+          "count": 188831,
+          "observed_at": "2026-12-30T18:31:59.972239+00:00",
+          "signal_url": "https://github.com/Significant-Gravitas/AutoGPT",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-30T18:27:35+00:00",
+            "comments": 0,
+            "star_change": 0,
+            "observation_hours": 2.62
+          }
+        }
+      ]
+    },
+    {
+      "topic": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+      "status": "verified_structure",
+      "errors": [],
+      "source_count": 1,
+      "independent_publishers": [
+        "github"
+      ],
+      "official_count": 1,
+      "observed_signals": []
+    }
+  ],
+  "candidate_deferrals": [
+    {
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "stage": "local_blocker_patch_1",
+      "status": "deferred_provider",
+      "failure_type": "ProviderUnavailable",
+      "disposition": "archived_not_queued"
+    },
+    {
+      "topic_id": "c3acacabbe1ae697103bfcfd",
+      "stage": "draft_sections_4_a3",
+      "status": "deferred_runtime",
+      "failure_type": "RequestBudget",
+      "disposition": "archived_not_queued"
+    }
+  ],
+  "candidate_budget": {
+    "primary_manuscripts": 3,
+    "fallback_manuscripts": 3,
+    "manuscripts": 6,
+    "research_candidates": 12,
+    "goal": 1,
+    "fallback_started": true,
+    "manuscripts_attempted": 4,
+    "research_attempted": 9,
+    "goal_met": false
+  },
+  "generation_metrics": {
+    "attempted_manuscripts": 4,
+    "machine_accepted": 0,
+    "acceptance_rate": 0.0,
+    "quality_bypass_allowed": false,
+    "human_approved": null,
+    "publication_state": "unconfirmed",
+    "strict_audits": 1,
+    "strict_audits_passed": 0,
+    "audit_record_defects": 6,
+    "strict_content_findings": 12,
+    "audit_recovery_responses": 8,
+    "model_transport_successes": 82,
+    "model_contract_failures": 8,
+    "candidate_deferrals": 2,
+    "provider_failed_seconds": 284.45,
+    "recovery_wait_seconds": 1307.08,
+    "stage_costs": {
+      "research": {
+        "requests": 17,
+        "successes": 13,
+        "contract_failures": 0,
+        "seconds": 80.65,
+        "input_bytes": 882652,
+        "reported_tokens": 172089
+      },
+      "prewrite_integrity": {
+        "requests": 8,
+        "successes": 5,
+        "contract_failures": 0,
+        "seconds": 70.6,
+        "input_bytes": 333293,
+        "reported_tokens": 46628
+      },
+      "draft_blueprint": {
+        "requests": 5,
+        "successes": 5,
+        "contract_failures": 0,
+        "seconds": 31.81,
+        "input_bytes": 192655,
+        "reported_tokens": 47406
+      },
+      "draft_sections": {
+        "requests": 36,
+        "successes": 20,
+        "contract_failures": 0,
+        "seconds": 72.37,
+        "input_bytes": 1516601,
+        "reported_tokens": 215476
+      },
+      "draft_claim_records": {
+        "requests": 5,
+        "successes": 5,
+        "contract_failures": 0,
+        "seconds": 10.48,
+        "input_bytes": 147951,
+        "reported_tokens": 33044
+      },
+      "claim_anchor_repair": {
+        "requests": 3,
+        "successes": 1,
+        "contract_failures": 0,
+        "seconds": 97.25,
+        "input_bytes": 73473,
+        "reported_tokens": 6255
+      },
+      "deepen_step_local_2_1": {
+        "requests": 2,
+        "successes": 2,
+        "contract_failures": 0,
+        "seconds": 3.14,
+        "input_bytes": 54472,
+        "reported_tokens": 13038
+      },
+      "deepen_step_local_2_2": {
+        "requests": 2,
+        "successes": 2,
+        "contract_failures": 0,
+        "seconds": 9.85,
+        "input_bytes": 55543,
+        "reported_tokens": 13368
+      },
+      "deepen_step_local_3_1": {
+        "requests": 1,
+        "successes": 1,
+        "contract_failures": 0,
+        "seconds": 7.3,
+        "input_bytes": 33644,
+        "reported_tokens": 8144
+      },
+      "local_blocker_patch": {
+        "requests": 15,
+        "successes": 6,
+        "contract_failures": 0,
+        "seconds": 140.82,
+        "input_bytes": 794503,
+        "reported_tokens": 71616
+      },
+      "append_prose_draft": {
+        "requests": 4,
+        "successes": 3,
+        "contract_failures": 0,
+        "seconds": 22.1,
+        "input_bytes": 172880,
+        "reported_tokens": 25805
+      },
+      "final_review": {
+        "requests": 1,
+        "successes": 1,
+        "contract_failures": 0,
+        "seconds": 8.29,
+        "input_bytes": 69121,
+        "reported_tokens": 15569
+      },
+      "strict_release_unit_batch": {
+        "requests": 8,
+        "successes": 7,
+        "contract_failures": 3,
+        "seconds": 27.41,
+        "input_bytes": 198786,
+        "reported_tokens": 47473
+      },
+      "strict_release_gate_batch": {
+        "requests": 8,
+        "successes": 3,
+        "contract_failures": 1,
+        "seconds": 22.28,
+        "input_bytes": 442769,
+        "reported_tokens": 45777
+      },
+      "strict_release_feature_batch": {
+        "requests": 2,
+        "successes": 2,
+        "contract_failures": 1,
+        "seconds": 2.83,
+        "input_bytes": 105628,
+        "reported_tokens": 26946
+      },
+      "strict_release_seo_only": {
+        "requests": 4,
+        "successes": 3,
+        "contract_failures": 3,
+        "seconds": 5.91,
+        "input_bytes": 130498,
+        "reported_tokens": 22192
+      },
+      "semantic_block_patch": {
+        "requests": 3,
+        "successes": 2,
+        "contract_failures": 0,
+        "seconds": 19.35,
+        "input_bytes": 145834,
+        "reported_tokens": 22614
+      },
+      "prewrite_novelty": {
+        "requests": 1,
+        "successes": 1,
+        "contract_failures": 0,
+        "seconds": 0.91,
+        "input_bytes": 46160,
+        "reported_tokens": 9175
+      }
+    },
+    "source_overlap_rejections": 0,
+    "api_requests_per_ready_article": null,
+    "tokens_per_ready_article": null
+  }
+}

@@ -1,8 +1,8 @@
-# AI Trend & Blog Intelligence v3.2.7 — Evidence Integrity & Resilient Execution
+# AI Trend & Blog Intelligence v3.2.8 — Completion-first Editorial Engine
 
 Nghiên cứu công nghệ AI và biên tập bài tiếng Việt cho **ahi.id.vn** bằng Gemini Developer API Free Tier trên GitHub Actions. Không cần server, giao diện hay cài đặt local; không tự động đăng Blogger. Bài `ready` vẫn cần aHí kiểm tra trước khi đăng.
 
-## Nâng cấp mã nguồn đầy đủ từ v3.2.6
+## Nâng cấp mã nguồn đầy đủ từ v3.2.7
 
 Giải nén ZIP vào thư mục gốc repository hiện tại, ghi đè các file được cung cấp. Gói không chứa cấu hình sản xuất, state, output, rejected hoặc báo cáo cũ. Không xóa dữ liệu quota hay lịch sử bài đã tạo.
 
@@ -33,6 +33,14 @@ completion_fallback_candidates: 3
 
 Giữ `GEMINI_API_KEY` trong Actions Secrets; xác minh project không billing và model/rate profile theo AI Studio trước khi đặt `FREE_TIER_CONFIRMED=true`. Không fallback trả phí. Lịch chạy hiện tại và cấu hình model/quota không đổi. Chế độ `validate`, `preflight`, `dry-run`, `smoke-test` vẫn hoạt động như trước; chúng không phải lượt phát hiện chủ đề.
 
+## v3.2.8: hoàn thành bản thảo trong ngân sách thực tế
+
+- Phân loại HTTP 400, không lặp lại cùng request; thử schema đơn giản cho lỗi schema/kích thước có thể phục hồi, không dùng lại schema lỗi cho các section tiếp theo.
+- Giới hạn chờ tích lũy 480 giây/run, 240 giây/ứng viên; admission dựa trên thời gian còn lại, ưu tiên sửa bản thảo gần đạt. Không vượt giới hạn Free Tier hoặc deadline.
+- Tiếp tục sửa thiếu chiều sâu khi có tiến bộ; sửa workflow theo lỗi cụ thể, giữ lại phản hồi bị từ chối để sửa tiếp trong cùng run. Semantic patch chỉ sửa một block mỗi request.
+- Research anchor và finding-level repair, giữ bằng chứng hợp lệ; SEO theo đối tượng trung tâm thực tế, không ép bài phân tích phải có tên sản phẩm. Tách dữ kiện, khuyến nghị và suy luận; kiểm chứng lại toàn bài khi nội dung đổi.
+- Không thay đổi điểm sàn, điều kiện xuất bài, chính sách fresh-only hoặc production configuration. Xem [thiết kế](docs/COMPLETION-FIRST-v3.2.8.md) và [QA](docs/QA-v3.2.8.md). Nghiệm thu production vẫn cần run `full` thực tế và `python -m src.qa_acceptance reports/<run-id>.json`.
+
 ## v3.2.7: kiểm chứng đúng dữ kiện, phục hồi trong cùng lần chạy
 
 - Nếu tất cả model đang cooldown tạm thời, giữ nguyên lời gọi và hồ sơ đã hoàn tất; chờ cửa sổ khả dụng theo ngân sách còn lại. Thêm tối đa ba vòng phục hồi theo deadline, giới hạn tổng thời gian chờ mở rộng 360 giây mỗi lời gọi, giữ ít nhất 90 giây xử lý cuối; không chờ reset quota hay gọi vòng qua giới hạn chung. Model đang cooldown không đứng đầu danh sách khả dụng.
@@ -52,9 +60,9 @@ Giữ `GEMINI_API_KEY` trong Actions Secrets; xác minh project không billing v
 
 ## Kiểm tra kết quả
 
-Báo cáo JSON có `application_version: 3.2.7`, `editorial_run_policy: fresh_only`, `previous_work_ignored`, `topic_decisions[].current_signal_band`, `topic_decisions[].discovery_rank` (ứng viên được chọn), `resumed_checkpoints: []`, `pending_topics: 0`. Cache hit cùng lượt chạy vẫn có thể lớn hơn 0. Chỉ `ready_output_paths` và `generated_articles` xác nhận bài tự động đã xuất thành công. Không coi checkpoint/rejected là bài ready.
+Báo cáo JSON có `application_version: 3.2.8`, `editorial_run_policy: fresh_only`, `previous_work_ignored`, `topic_decisions[].current_signal_band`, `topic_decisions[].discovery_rank` (ứng viên được chọn), `resumed_checkpoints: []`, `pending_topics: 0`. Cache hit cùng lượt chạy vẫn có thể lớn hơn 0. Chỉ `ready_output_paths` và `generated_articles` xác nhận bài tự động đã xuất thành công. Không coi checkpoint/rejected là bài ready.
 
-Chi tiết: [FRESH-DISCOVERY-v3.1.0.md](docs/FRESH-DISCOVERY-v3.1.0.md), [QA-v3.1.0.md](docs/QA-v3.1.0.md). Các tài liệu phiên bản trước mô tả chính sách lịch sử; khi có khác biệt, README và tài liệu v3.2.7 được ưu tiên.
+Chi tiết: [FRESH-DISCOVERY-v3.1.0.md](docs/FRESH-DISCOVERY-v3.1.0.md), [QA-v3.1.0.md](docs/QA-v3.1.0.md). Các tài liệu phiên bản trước mô tả chính sách lịch sử; khi có khác biệt, README và tài liệu v3.2.8 được ưu tiên.
 
 ## v3.1.1: hoàn thiện bản nháp trong chính lượt chạy
 
@@ -64,7 +72,7 @@ Nếu bản nháp chưa vượt kiểm tra cục bộ, ứng dụng chuẩn hóa
 
 Mặc định `section_first` trong chế độ fresh/deep/adaptive. Khung bài xác định câu hỏi và đóng góp của từng mục; Gemini viết từng nhóm hai mục theo mục tiêu văn xuôi; giữ lại mục hợp lệ, chỉ thử lại mục thiếu hoặc yếu. Mọi sửa đổi sau đánh giá chất lượng vẫn qua kiểm duyệt đầy đủ, thử prompt và kiểm tra digest trước xuất. Không đổi ngưỡng chất lượng, model hoặc quota. `whole_article` còn là chính sách tương thích có chủ đích và phương án fallback khi khung bài không sử dụng được.
 
-Để tránh chạy nhầm commit, đặt `AI_TREND_EXPECTED_VERSION: "3.2.7"` trong env của job hiện tại (tùy chọn). Validate/full sẽ chặn phiên bản không khớp trước khi gọi API. Kiểm tra `git_sha` của báo cáo, `draft_generation_policy`, `draft_section_attempts`, `drafting_contracts` và `ready_output_paths` của run mới. Không dùng output cũ để nghiệm thu run mới.
+Để tránh chạy nhầm commit, đặt `AI_TREND_EXPECTED_VERSION: "3.2.8"` trong env của job hiện tại (tùy chọn). Validate/full sẽ chặn phiên bản không khớp trước khi gọi API. Kiểm tra `git_sha` của báo cáo, `draft_generation_policy`, `draft_section_attempts`, `drafting_contracts` và `ready_output_paths` của run mới. Không dùng output cũ để nghiệm thu run mới.
 
 Đọc [Báo cáo rà soát hệ thống](docs/SYSTEM-AUDIT-v3.2.0.md) và [QA](docs/QA-v3.2.0.md). Kiểm thử offline không thay thế thử nghiệm Gemini/GitHub Actions thực tế. Nếu nguồn hoặc chất lượng không đạt, vẫn không xuất bài. Không tự động đăng.
 

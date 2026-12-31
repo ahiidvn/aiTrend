@@ -241,6 +241,8 @@ def _record_progress(root,s,t,a,ev,brief,ai,history,checkpoint):
     from .depth import measure
     m=measure(a,t,s)
     errs=sorted(local_errors(a,t,ev,history,s,brief))
+    protect=getattr(ai,'protect_completion',None)
+    if protect: protect(m['deficit'],len(errs))
     checkpoint(root,ai.run_id,t,ev,'best_revision',a,ai.report,errs)
     from .storage import safe_path, atomic_text
     from .editorial import assemble, markdown_escape
@@ -279,7 +281,8 @@ def deepen_if_needed(root,s,t,a,ev,brief,ai,history,label,prompt,bounded_data,ch
     if s.prompt_format_policy=='adaptive':
         from .precision_repair import append_prose
         appended=append_prose(root,s,t,a,ev,brief,ai,history,label,prompt,bounded_data,checkpoint,plan,attempt)
-        if appended is not None: return appended
+        if appended is not None and (appended[0]!=a or not focus): return appended
+        # When an append stalls, try a different targeted section replacement.
     indices,additional=narrative_targets(before)
     if not indices and not additional: return a,0
     if focus:
@@ -384,10 +387,14 @@ def repair_workflow_step(root,s,t,a,ev,brief,ai,history,label,index,prompt,bound
     p=prompt(root,'workflow_step' if adaptive(s) else 'legacy_workflow_step')
     response_schema=WorkflowStep if adaptive(s) else StructuredStep
     if local_feedback:
-        p+='\nFix the concrete local_errors for this step. Use command only for a complete executable invocation documented in current evidence. If the task is genuinely a manual check, use action with concrete instructions and verification; never hide a command or required AI prompt by relabelling it.'
+        p+='\nContext fields (title,input,expected_output,validation,handoff) must be plain text, no URLs or fences. In a command step put ONLY the complete documented invocation in prompt; in an action step use plain instructions, no URLs/fences. Fix the concrete local_errors for this step. Use command only for a complete executable invocation documented in current evidence. If the task is genuinely a manual check, use action with concrete instructions and verification; never hide a command or required AI prompt by relabelling it.'
     if integrity_feedback:
         p+='\nFix the concrete negative integrity assessment in integrity_feedback. Supply a changed, usable step with observable validation and a correct handoff. Do not invent UI access, runtime state or product capability.'
     context=_compact_context(t,brief,plan)
+    from .storage import digest
+    repair_key=(topic_key(t),digest(a.model_dump()),index)
+    failed_steps=getattr(ai,'failed_workflow_steps',{})
+    previous_failed=failed_steps.get(repair_key)
     data=bounded_data(ev,{**context,'article_title':a.title,'section_headings':[x.heading for x in a.sections],
         'target_step_index':index,'step_to_replace':old.model_dump() if old else None,
         'step_measurement':before['workflow_steps'][index-1] if old else None,
@@ -401,7 +408,7 @@ def repair_workflow_step(root,s,t,a,ev,brief,ai,history,label,index,prompt,bound
         **({'local_feedback':local_feedback} if local_feedback else {}),
         'repository_command_missing':'Repository installation title lacks a concrete executable command' in before['errors'],
         'source_policy':source_policy(t,ev,s),'attempt':attempt,
-        'previous_attempt':next((x for x in reversed(ai.report.get('workflow_completion_attempts',[])) if x['topic_id']==topic_key(t) and x['index']==index and not x['accepted']),None)},p,s,response_schema)
+        'previous_attempt':next((x for x in reversed(ai.report.get('workflow_completion_attempts',[])) if x['topic_id']==topic_key(t) and x['index']==index and not x['accepted']),None),'previous_rejected_step':previous_failed},p,s,response_schema)
     response=ai.ask(p,data,response_schema,max_output=4000)
     try:
         step=response if adaptive(s) else response.to_step()
@@ -417,6 +424,8 @@ def repair_workflow_step(root,s,t,a,ev,brief,ai,history,label,index,prompt,bound
         # A real manual check must instead describe a concrete manual action.
         if re.match(r'^\s*(?:hãy\s+)?(?:chạy\s+lệnh|thực\s+thi\s+lệnh|run\s+(?:the\s+)?command|execute\s+(?:the\s+)?command)\b',step.prompt,re.I):
             valid=False
+    # Normalize only line endings. Never rewrite or invent a command.
+    step=step.model_copy(update={k:getattr(step,k).replace('\r\n','\n').replace('\r','\n') for k in ('title','input','prompt','expected_output','validation','handoff')})
     candidate=a.model_copy(deep=True)
     if adding: candidate.workflow_steps.append(step)
     else: candidate.workflow_steps[index-1]=step
@@ -424,7 +433,13 @@ def repair_workflow_step(root,s,t,a,ev,brief,ai,history,label,index,prompt,bound
     after=measure(candidate,t,s); new_errors=local_errors(candidate,t,ev,history,s,brief)
     local_fixed=bool(local_feedback and old and new_errors<original_errors and after['deficit']<=before['deficit'] and not any(e.startswith(f'workflow_{index}:') for e in new_errors))
     accepted=bool(valid and (local_fixed or after['deficit']<before['deficit'] or (old and step.kind==old.kind and ((runtime_failure and step.prompt!=old.prompt) or (integrity_feedback and step!=old)) and after['deficit']<=before['deficit'])) and not ({error_family(v) for v in new_errors}-{error_family(v) for v in original_errors}))
-    ai.report.setdefault('workflow_completion_attempts',[]).append({'topic_id':topic_key(t),'stage':ai.stage,'index':index,'accepted':accepted,'old_kind':old.kind if old else None,'new_kind':step.kind,'before_deficit':before['deficit'],'after_deficit':after['deficit'],'remaining_errors':sorted(new_errors),'patch_valid':valid,'step_measurement':after['workflow_steps'][index-1]})
+    from .editorial import formatting_locations
+    format_fields=[{'field':x.get('field'),'reason':x['reason']} for x in formatting_locations(candidate,ev,s) if x['block_id']==f'workflow_{index}']
+    if not accepted:
+        failed_steps[repair_key]={'step':step.model_dump(),'new_errors':sorted(new_errors-original_errors),'format_fields':format_fields}
+    else: failed_steps.pop(repair_key,None)
+    ai.failed_workflow_steps=failed_steps
+    ai.report.setdefault('workflow_completion_attempts',[]).append({'topic_id':topic_key(t),'stage':ai.stage,'index':index,'accepted':accepted,'before_errors':sorted(original_errors),'introduced_errors':sorted(new_errors-original_errors),'format_fields':format_fields,'old_kind':old.kind if old else None,'new_kind':step.kind,'before_deficit':before['deficit'],'after_deficit':after['deficit'],'remaining_errors':sorted(new_errors),'patch_valid':valid,'step_measurement':after['workflow_steps'][index-1]})
     checkpoint(root,ai.run_id,t,ev,ai.stage,step,ai.report,sorted(new_errors))
     if not accepted:
         discard=getattr(ai,'discard_last_cached_response',None)

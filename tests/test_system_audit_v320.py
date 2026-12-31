@@ -122,7 +122,7 @@ def test_section_first_pipeline_repairs_missing_slot_and_exports(root,production
     b=Blueprint(**a.model_dump(exclude={'sections'}),section_plans=[SectionPlan(heading=x.heading,reader_question=f'What problem is addressed by section {i}?',contribution=x.heading) for i,x in enumerate(a.sections,1)])
     class Provider(Fake):
         def __init__(self):
-            super().__init__([brief.model_dump_json(),bad.model_dump_json(),correction.model_dump_json(),review.model_dump_json(),trial_plan().model_dump_json(),trial_output().model_dump_json(),trial_verdict().model_dump_json()],integrity_reply=audit_reply)
+            super().__init__([brief.model_dump_json(),bad.model_dump_json(),revised.model_dump_json(),review.model_dump_json(),trial_plan().model_dump_json(),trial_output().model_dump_json(),trial_verdict().model_dump_json()],integrity_reply=audit_reply)
             self.section_requests=[]; self.failed_once=False
         def generate_content(self,**kw):
             props=kw['config'].get('response_json_schema',{}).get('properties',{})

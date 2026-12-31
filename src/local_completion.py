@@ -178,7 +178,7 @@ def complete_local(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint
     from .completion import _compact_context, _record_progress
     from .editorial import validate_claims
     from .precision_repair import repair_claims
-    from .ai import AIError,QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable
+    from .ai import AIError,QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,InvalidRequest,CandidateBudget
     before=diagnostics(a,t,ev,history,s,brief)
     normalized=format_only(a,t,ev)
     from .research import source_policy, PRIMARY_POLICIES
@@ -194,29 +194,48 @@ def complete_local(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint
     if s.max_repairs and validate_claims(a,ev):
         try:
             a=repair_claims(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint)
-        except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable): raise
+        except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,InvalidRequest,CandidateBudget): raise
         except AIError: ai.report['warnings'].append('Citation repair request failed; continuing local patches')
     if s.max_repairs and s.draft_generation_policy=='section_first':
         from .completion import repair_workflow_step
         import re
         initial=diagnostics(a,t,ev,history,s,brief)['errors']
         targets={int(m.group(1)) for e in initial if (m:=re.match(r'workflow_(\d+): (?:Command step lacks a recognizable executable invocation|Workflow kind mismatch)',e))}
+        targets.update(int(x['block_id'].split('_')[1]) for x in formatting_locations(a,ev,s) if x['block_id'].startswith('workflow_'))
         for index in sorted(targets):
             if not 1<=index<=len(a.workflow_steps): continue
-            for attempt in (1,2):
+            for attempt in (1,2,3):
+                if attempt==3:
+                    last=next((x for x in reversed(ai.report.get('workflow_completion_attempts',[])) if x['topic_id']==topic_key(t) and x['index']==index),{})
+                    if last.get('accepted') or not last.get('introduced_errors') or set(last['introduced_errors'])!={'Invalid prompt formatting or unsafe URL'} or any(e.startswith(f'workflow_{index}:') for e in last.get('remaining_errors',[])): break
                 remaining=[e for e in diagnostics(a,t,ev,history,s,brief)['errors'] if e.startswith(f'workflow_{index}:')]
-                if not remaining: break
+                fields=[{'field':x.get('field'),'reason':x['reason']} for x in formatting_locations(a,ev,s) if x['block_id']==f'workflow_{index}']
+                if not remaining and not fields: break
                 try:
-                    a,_=repair_workflow_step(root,s,t,a,ev,brief,ai,history,'local',index,prompt,bounded_data,checkpoint,plan,attempt,local_feedback={'errors':remaining})
-                except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable): raise
+                    a,_=repair_workflow_step(root,s,t,a,ev,brief,ai,history,'local',index,prompt,bounded_data,checkpoint,plan,attempt,local_feedback={'errors':remaining,'format_fields':fields})
+                except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,InvalidRequest,CandidateBudget): raise
                 except AIError: break
     # More targeted passes only while actual blocker counts improve.
     stalled=0
     initial_locations=diagnostics(a,t,ev,history,s,brief)['source_overlap_locations']
-    max_local=max(s.max_repairs+1,min(6,len(initial_locations['blocking_blocks'])+2)) if s.max_repairs and initial_locations['locations'] else s.max_repairs+1 if s.max_repairs else 0
-    for attempt in range(1,max_local+1):
+    baseline=s.max_repairs+1 if s.max_repairs else 0
+    # Extra rounds are earned by measurable progress, never an unconditional
+    # retry allowance. Retain the existing maximum of six for local repair.
+    max_local=max(baseline,min(6,len(initial_locations['blocking_blocks'])+2)) if baseline and initial_locations['locations'] else baseline
+    previous_improved=False
+    for attempt in range(1,7 if max_local else 1):
+        if attempt>max_local and not previous_improved: break
         before=diagnostics(a,t,ev,history,s,brief)
         if not before['errors']: break
+        if attempt>max_local and before['depth']['errors']==['Deep editorial prose insufficient']:
+            from .precision_repair import append_prose
+            old=a
+            appended=append_prose(root,s,t,a,ev,brief,ai,history,'local',prompt,bounded_data,checkpoint,plan,attempt)
+            if appended is not None: a=appended[0]
+            previous_improved=a!=old
+            if previous_improved: continue
+            # A failed append is followed by one focused replacement, not a
+            # return to another whole-article append of identical material.
         ai.stage=f'local_blocker_patch_{attempt}'
         p=prompt(root,'local_completion')
         m=before['depth']
@@ -226,15 +245,18 @@ def complete_local(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint
             'repair_attempt':attempt,'overlap_locations':before['source_overlap_locations'], 'technical_qa':technical_checks(a,ev,t.product),'format_locations':formatting_locations(a,ev,s)}
         try:
             patch=ai.ask(p,bounded_data(ev,payload,p,s,LocalPatch),LocalPatch,max_output=8000)
-        except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable): raise
+        except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,InvalidRequest,CandidateBudget): raise
         except AIError:
             # A malformed/unavailable patch must not erase an existing draft.
             ai.report.setdefault('local_completion_attempts',[]).append({'topic_id':topic_key(t),'stage':ai.stage,'accepted':False,'before_errors':before['errors'],'after_errors':before['errors'],'reason':'Patch request failed'})
+            previous_improved=False; stalled+=1
+            if stalled>=2: break
             continue
         candidate,accepted,reason=apply_patch(a,patch,t,ev,history,s,brief)
         after=diagnostics(candidate,t,ev,history,s,brief)
         ai.report.setdefault('local_completion_attempts',[]).append({'topic_id':topic_key(t),'stage':ai.stage,'accepted':bool(accepted),'accepted_targets':accepted,'before_errors':before['errors'],'after_errors':after['errors'],'reason':reason or ('No measurable local improvement' if not accepted else ''),'before_deficit':m['deficit'],'after_deficit':after['depth']['deficit'],'before_overlap_tokens':before['source_overlap_locations']['matched_token_count'],'after_overlap_tokens':after['source_overlap_locations']['matched_token_count']})
         checkpoint(root,ai.run_id,t,ev,ai.stage,patch,ai.report,after['errors'])
+        previous_improved=bool(accepted)
         if accepted:
             stalled=0
             a=candidate; _record_progress(root,s,t,a,ev,brief,ai,history,checkpoint)

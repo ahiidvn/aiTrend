@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import pytest
 from src.claim_evidence import missing_quantities,quantity_signatures,action_defects,write_action_present,evidence_options
 from src.strict_release import ClaimAnchorResponse,UnitAuditResponse,GateAuditResponse,ReleaseBatch,units,_issues,validate_record,identity,run_audit,GATES
-from src.main import report_base,record_deferral,bounded_data,checkpoint,evaluate,stage_costs
+from src.main import report_base,record_deferral,bounded_data,checkpoint,evaluate,stage_costs,APPLICATION_VERSION
 from src.ai import Gemini,RequestBudget,ProviderUnavailable,OutputTruncated,routed_models
 from src.storage import State,digest,stamp
 from src.intelligence import topic_key
@@ -221,11 +221,11 @@ def test_acceptance_checker_consistent_synthetic_output(root):
     from src.qa_acceptance import assess,FLOORS
     from src.strict_release import POLICY,GATES
     d=root/'output'/'fixture';d.mkdir();key='fixture-digest';cov=dict(expected_units=13,reviewed_units=13,expected_gates=len(GATES),reviewed_gates=len(GATES),seo_profiles=1)
-    meta=dict(article_digest=key,editorial_version='3.2.7',human_approval_status='pending',publication_state='unconfirmed',release_state='machine_accepted',strict_release_audit_passed=True,integrity_review_passed=True,publication_qa_passed=True,risk_review_passed=True)
+    meta=dict(article_digest=key,editorial_version=APPLICATION_VERSION,human_approval_status='pending',publication_state='unconfirmed',release_state='machine_accepted',strict_release_audit_passed=True,integrity_review_passed=True,publication_qa_passed=True,risk_review_passed=True)
     q=dict(status='ready',errors=[],quality_score=96,review=dict(gate_passed=True,gate_errors=[],scores=FLOORS,quality_article_digest=key,strict_release=dict(policy=POLICY,passed=True,issues=[],coverage=cov,article_digest=key),integrity_audit=dict(passed=True,article_digest=key)))
     for name,obj in [('metadata.json',meta),('quality-report.json',q)]: (d/name).write_text(json.dumps(obj))
     for name in ('article.md','article.html','evidence-snapshot.json','research.json','sources.json'):(d/name).write_text('synthetic fixture only')
-    r=dict(application_version='3.2.7',mode='full',editorial_run_policy='fresh_only',pending_topics=0,status='SUCCESS',generated_articles=1,ready_output_paths=['output/fixture'],quality_gate_results=[dict(status='ready',quality_article_digest=key,strict_release={'passed':True},integrity_passed=True)])
+    r=dict(application_version=APPLICATION_VERSION,mode='full',editorial_run_policy='fresh_only',pending_topics=0,status='SUCCESS',generated_articles=1,ready_output_paths=['output/fixture'],quality_gate_results=[dict(status='ready',quality_article_digest=key,strict_release={'passed':True},integrity_passed=True)])
     assert assess(r,root)['machine_output_acceptance']
     cov['reviewed_units']=12;(d/'quality-report.json').write_text(json.dumps(q))
     assert not assess(r,root)['machine_output_acceptance']

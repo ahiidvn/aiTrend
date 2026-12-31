@@ -16,9 +16,9 @@ from .evidence_ids import normalized
 from .publication import fold
 from .intelligence import words
 from .claim_evidence import missing_quantities, material_quantity_spans, quantity_signatures, action_defects, write_action_present, evidence_options, targeted_context
-from .ai import PayloadTooLarge, AIError, QuotaExhausted, RateLimited, RequestBudget, ProviderUnavailable
+from .ai import PayloadTooLarge, AIError, QuotaExhausted, RateLimited, RequestBudget, ProviderUnavailable,InvalidRequest,CandidateBudget
 
-POLICY='strict-release-3.2.7'
+POLICY='strict-release-3.2.8'
 GATES={
  'feature_scope':'Every material feature has precise capability, geography, language, account, release and prerequisite boundaries; if unknown, narrow the claim and give a usable manual alternative when relevant. Base product availability is not feature availability.',
  'privacy':'For sensitive or connected data, explain what is accessed, who may access it, permission/consent, how to disconnect or manage access, minimization and meaningful limitations. Do not invent policy; cite specific documentation.',
@@ -38,12 +38,19 @@ class ClaimCheck(Strict):
     source_excerpt:str
     reason:str
     correction:str
+    statement_class:Literal['factual_claim','documented_instruction']='factual_claim'
+
+class EditorialStatement(Strict):
+    article_excerpt:str
+    kind:Literal['editorial_inference','editorial_recommendation','hypothetical_example']
+    reason:str
 
 class UnitCheck(Strict):
     unit_id:str
     verdict:Literal['pass','revise']
     classification:Literal['factual','mixed','editorial']
     claims:list[ClaimCheck]
+    editorial_statements:list[EditorialStatement]=Field(default_factory=list)
     reason:str
     correction:str
 
@@ -58,7 +65,9 @@ class GateCheck(Strict):
     correction:str
 
 class SEOProfile(Strict):
-    product_name:str
+    product_name:str=''
+    subject_name:str=''
+    subject_kind:Literal['product','technology','method','concept','person','event','topic']='product'
     topic_kind:Literal['use_case','practical_guide','technical_explainer','news_article','release','feature_update','trend','comparison']
     semantic_keywords:list[str]
     long_tail_keywords:list[str]
@@ -172,6 +181,30 @@ def named_features(article,evidence):
     return list(selected.values())
 
 
+def invalid_feature_name(name,article,evidence,required=()):
+    value=fold(name).strip()
+    if value in {fold(x).strip() for x in required}: return False
+    headlines={fold(x).strip() for x in [article.title,article.seo_title,*[e.title for e in evidence]] if len(words(x))>=6}
+    return bool(value and value in headlines)
+
+
+def seo_subject_context(article,topic,evidence):
+    from .research import repository_key
+    repo=any(repository_key(e) for e in evidence)
+    preference='product_or_specific_technology' if repo or topic.content_type in ('Product Introduction','New Feature Analysis','Product Comparison','Free Alternatives','In-depth Review') else 'actual_subject_not_publisher'
+    manuscript=' '.join(r['text'] for r in units(article)); corpus=fold(manuscript+' '+' '.join(e.title+' '+e.text for e in evidence))
+    names=[topic.product,*topic.related_entities,article.title,article.seo_title,*[x.heading for x in article.sections],*[e.title for e in evidence]]
+    for text in (manuscript,*[e.title for e in evidence]):
+        names.extend(re.findall(r'(?<!\w)[A-Z][\w.-]*(?:[ -][A-Z][\w.-]*){0,4}',text))
+    out=[]; seen=set()
+    for n in names:
+        f=fold(n).strip()
+        if len(f)<3 or f in seen or f not in corpus: continue
+        seen.add(f);out.append(n)
+        if len(out)>=35:break
+    return {'subject_types':['product','technology','method','concept','person','event','topic'],'preference':preference,'literal_subject_and_entity_candidates':out,'policy':'exact_subject_and_entities_no_invented_product_or_search_volume'}
+
+
 def identity(article,topic,brief,evidence):
     return {'policy':POLICY,'article_digest':digest(article.model_dump()),
             'topic_digest':digest(topic.model_dump()),'brief_digest':digest(brief.model_dump()) if brief else None,
@@ -225,6 +258,11 @@ def _issues(article,evidence,rows,batches,expected_gates):
                 covered=set().union(*(quantity_signatures(c.article_excerpt) for c in x.claims if _quote(c.article_excerpt,span)))
                 if quantity_signatures(span)-covered: err('UNMAPPED_QUANTITY_SENTENCE',block,'Material quantity has no matching claim excerpt.',span[:400])
         if x.classification=='editorial' and x.claims: err('INCONSISTENT_CLASSIFICATION',block,'Editorial-only unit contains declared factual claims.')
+        for e in x.editorial_statements:
+            if not _quote(e.article_excerpt,row['text']) or len(words(e.reason))<5:
+                err('EDITORIAL_STATEMENT_ANCHOR',block,'Editorial statement lacks a precise manuscript anchor or specific explanation.')
+            if any(normalized(e.article_excerpt)==normalized(c.article_excerpt) for c in x.claims):
+                err('INCONSISTENT_CLASSIFICATION',block,'Same exact assertion labelled both factual and editorial.')
         if len({normalized(c.article_excerpt) for c in x.claims})!=len(x.claims): err('DUPLICATE_CLAIM',block,'Duplicate claim anchors do not establish coverage.')
         for c in x.claims:
             if c.verdict!='supported': err('UNSUPPORTED_CLAIM',block,c.reason,c.correction)
@@ -263,6 +301,8 @@ def _issues(article,evidence,rows,batches,expected_gates):
         if fold(name) not in scope_names:
             err('FEATURE_SCOPE_MISSING','metadata','No independent feature-specific conditions for '+name,'Research and qualify the exact feature, or remove its recommendation.')
     for f in scopes:
+        if invalid_feature_name(f.name,article,evidence,required_features):
+            err('FEATURE_INVENTORY_IDENTITY','metadata','An article headline is not a named product feature.')
         key=f.block_id if f.block_id in blocks else 'metadata'
         source=index.get(f.source_id)
         if not _quote(f.article_excerpt,blocks.get(f.block_id,'')) or len(words(f.reason))<5:
@@ -287,8 +327,13 @@ def _issues(article,evidence,rows,batches,expected_gates):
         profile=profiles[0]
         manuscript=fold(' '.join(x['text'] for x in rows))
         corpus=manuscript+' '+fold(' '.join(e.title+' '+e.text for e in evidence))
-        if not profile.product_name.strip() or fold(profile.product_name) not in corpus or len(words(profile.rationale))<5:
-            err('SEO_PRODUCT_IDENTITY','metadata','SEO product identity or rationale is not grounded.')
+        subject=profile.subject_name.strip() or profile.product_name.strip()
+        if not subject or fold(subject) not in corpus or len(words(profile.rationale))<5:
+            err('SEO_PRODUCT_IDENTITY','metadata','SEO central subject identity or rationale is not grounded.')
+        if profile.subject_kind!='product' and (not profile.subject_name.strip() or fold(subject) not in manuscript):
+            err('SEO_SUBJECT_SCOPE','metadata','Non-product subject must be explicitly present in the reader-facing manuscript.')
+        if profile.subject_kind!='product' and profile.product_name.strip():
+            err('SEO_SUBJECT_SCOPE','metadata','Non-product profile must not invent a product identity.')
         for field in ('semantic_keywords','long_tail_keywords','related_entities'):
             vals=getattr(profile,field)
             if not vals or any(not x.strip() for x in vals) or len({fold(x) for x in vals})!=len(vals):
@@ -323,7 +368,7 @@ def topic_issues(topic,batches):
 AUDIT_CODES=frozenset({'UNIT_COVERAGE','GATE_COVERAGE','UNIT_RATIONALE','CLAIM_RATIONALE',
  'CLAIM_ARTICLE_ANCHOR','CLAIM_SOURCE_ANCHOR','CLAIM_QUANTITY_ANCHOR','CLAIM_ACTION_ANCHOR','GATE_ARTICLE_ANCHOR','GATE_SOURCE_ANCHOR',
  'UNMAPPED_MATERIAL_CLAIM','UNMAPPED_CAPABILITY_SENTENCE','UNMAPPED_QUANTITY_SENTENCE','INCONSISTENT_CLASSIFICATION',
- 'DUPLICATE_CLAIM','FEATURE_SCOPE_MISSING','FEATURE_SCOPE_DUPLICATE','FEATURE_SCOPE_ANCHOR',
+ 'DUPLICATE_CLAIM','EDITORIAL_STATEMENT_ANCHOR','FEATURE_INVENTORY_IDENTITY','SEO_SUBJECT_SCOPE','FEATURE_SCOPE_MISSING','FEATURE_SCOPE_DUPLICATE','FEATURE_SCOPE_ANCHOR',
  'FEATURE_SCOPE_SOURCE','FEATURE_SCOPE_INCOMPLETE','SEO_PROFILE_COVERAGE','SEO_PRODUCT_IDENTITY',
  'SEO_PROFILE_INCOMPLETE','SEO_ENTITY_UNGROUNDED','RELEASE_AUDIT_INCOMPLETE','INVALID_NOT_APPLICABLE',
  'AUDIT_UNEXPECTED_RECORD','AUDIT_NEGATIVE_CONFLICT'})
@@ -346,6 +391,11 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
     from .ai import OutputTruncated
     from .intelligence import topic_key
     from .payload import request_size
+    exact=identity(a,t,brief,ev)
+    for prior in reversed(ai.report.get('strict_release_audits',[])):
+        if prior.get('topic_id')==topic_key(t) and prior.get('passed') is True and all(prior.get(k)==v for k,v in exact.items()) and not validate_record(prior,a,t,brief,ev):
+            ai.report.setdefault('audit_reuses',[]).append({'topic_id':topic_key(t),'article_digest':exact['article_digest'],'policy':'same_run_exact_validated_digest'})
+            return prior,[]
     manuscript=article_manifest(a)
     rows=units(a); required=named_features(a,ev)
     p=(root/'prompts'/'strict_release.md').read_text(encoding='utf-8')
@@ -366,6 +416,8 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
                  'requested_ids':list(ids),'repair_wave':wave,'record_errors':list(feedback),
                  'mapped_claim_candidates':[c for c in manuscript['claims'] if c['block_id'] in {r['block_id'] for r in group}],
                  'verified_research_findings':[f.model_dump() for f in brief.findings]}
+        if mode=='seo_only': payload['seo_subject_contract']=seo_subject_context(a,t,ev)
+        if mode=='feature_batch': payload['feature_inventory_contract']='Only actual specific product capabilities with manuscript anchors; a source/article headline, a person, method or generic discussion is not itself a feature. Empty list is correct when no material named feature exists.'
         # The registry is scoped to what this request can actually see. It
         # never guesses a source or rewrites a provider-selected quote.
         # Unit calls need scoped evidence, not copies of the full dossier and
@@ -392,14 +444,14 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
         if mode=='unit_batch':
             group=[r for r in rows if r['unit_id']==x.unit_id]
             issues=_issues(a,ev,group,[ReleaseBatch(units=[x],gates=[])],[])
-            prefixes=('UNIT_','CLAIM_','UNMAPPED_','INCONSISTENT_','DUPLICATE_CLAIM')
+            prefixes=('UNIT_','CLAIM_','UNMAPPED_','INCONSISTENT_','DUPLICATE_CLAIM','EDITORIAL_STATEMENT_')
             return [v for v in issues if (v['code'].startswith(prefixes) and v['code']!='UNIT_COVERAGE') or v['code'] in ('READ_TO_WRITE','AUTOMATION_EXTRAPOLATION','UNSUPPORTED_CLAIM')]
         if mode=='gate_batch':
             issues=_issues(a,ev,rows,[ReleaseBatch(units=unit_records,gates=[x])],[x.gate_id])
             return [v for v in issues if v['code'].startswith('GATE_') or v['code']=='INVALID_NOT_APPLICABLE']
         if mode=='feature_batch':
             issues=_issues(a,ev,rows,[ReleaseBatch(units=[],gates=[],features=[x])],[])
-            return [v for v in issues if v['code'].startswith('FEATURE_SCOPE_') and v['code']!='FEATURE_SCOPE_MISSING']
+            return [v for v in issues if (v['code'].startswith('FEATURE_SCOPE_') and v['code']!='FEATURE_SCOPE_MISSING') or v['code']=='FEATURE_INVENTORY_IDENTITY']
         return [v for v in _issues(a,ev,rows,[ReleaseBatch(units=[],gates=[],seo=x)],[]) if v['code'].startswith('SEO_')]+topic_issues(t,[ReleaseBatch(units=[],gates=[],seo=x)])
     def repair_claim_records(unit, defects):
         # Restrict to an exact existing claim excerpt and one positive mapping
@@ -430,7 +482,7 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
             if request_size(repair_prompt,payload,ClaimAnchorResponse)+128>s.max_input_tokens:
                 telemetry.append({'mode':'claim_anchor','requested':sorted(ids),'outcome':'PayloadTooLarge'});continue
             try: patch=ai.ask(repair_prompt,payload,ClaimAnchorResponse,max_output=2400)
-            except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable): raise
+            except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,InvalidRequest,CandidateBudget): raise
             except AIError: continue
             counts=Counter(x.claim_id for x in patch.claims); accepted=[]
             for x in patch.claims:
@@ -470,7 +522,7 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
                     mid=len(part)//2; request(part[:mid],wave); request(part[mid:],wave); return
                 telemetry.append({'mode':mode,'requested':part,'wave':wave,'outcome':type(exc).__name__})
                 return
-            except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable): raise
+            except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,InvalidRequest,CandidateBudget): raise
             except AIError as exc:
                 telemetry.append({'mode':mode,'requested':part,'wave':wave,'outcome':type(exc).__name__})
                 return
@@ -495,6 +547,9 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
                 if k not in part and not (extras and wave==0 and k not in expected):
                     if any(_negative(v) for v in vs): conflicts.append(k)
                     else: bad.append(k); unexpected.add(k)
+                    continue
+                if extras and mode=='feature_batch' and all(not _negative(v) for v in vs) and any(invalid_feature_name(v.name,a,ev,required) for v in vs):
+                    bad.append(k); unexpected.add(k); completed_inventory=False
                     continue
                 if extras and k not in expected: expected.append(k)
                 if k in accepted:
@@ -537,6 +592,7 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
         try:
             request(pending,0)
             if extras and not completed_inventory:
+                pending=[k for k in expected if k not in accepted]
                 request(pending,0)
             # Two bounded recovery waves, with single-record requests on the
             # last wave. Only unresolved IDs are sent again.
@@ -566,7 +622,7 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
         # material named subfeatures. Subsequent retries target only missing IDs.
         collect('feature_batch',[fold(x) for x in required],rows,FeatureAuditResponse,'features',feature_records,lambda x:fold(x.name),extras=True)
         collect('seo_only',['seo'],rows,SEOAuditResponse,'seo',seo_records,lambda x:'seo')
-    except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable) as exc:
+    except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,InvalidRequest,CandidateBudget) as exc:
         interrupted_stage=ai.stage
         ai.report.setdefault('audit_interruptions',[]).append({'topic_id':topic_key(t),'stage':interrupted_stage,'failure_type':type(exc).__name__})
         # Save the partial audit before the caller handles a provider deferral.

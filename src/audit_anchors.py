@@ -74,5 +74,8 @@ def resolve(response,anchors):
         if entry and entry[0]==x.source_id: x.source_excerpt=entry[1]
     for u in getattr(result,'units',[]):
         for c in u.claims: bind(c,unit=u.unit_id)
+        for statement in getattr(u,'editorial_statements',[]):
+            entry=a.get(statement.article_excerpt)
+            if entry and entry[0]==u.unit_id: statement.article_excerpt=entry[2]
     for x in [*getattr(result,'gates',[]),*getattr(result,'features',[])]: bind(x,block=x.block_id)
     return result

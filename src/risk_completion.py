@@ -12,7 +12,7 @@ from .evidence_ids import normalized
 from .evidence_release import inventory, errors, source_passages, article_blocks, risk_context
 from .precision_repair import windows
 from .publication import fold
-from .ai import AIError, QuotaExhausted, RateLimited, RequestBudget, ProviderUnavailable
+from .ai import AIError, QuotaExhausted, RateLimited, RequestBudget, ProviderUnavailable,InvalidRequest,CandidateBudget
 
 
 class RiskPatch(Strict):
@@ -122,7 +122,7 @@ def repair_risks(root,s,t,a,ev,review,ai,prompt,bounded_data,checkpoint):
                     focused={**payload,'evidence':targeted_context({},ev,[{'text':x['block_text']} for x in targets]),'context_policy':'risk_scoped_exact_passages'}
                     data=focused if request_size(p,focused,RiskPatch)+128<=s.max_input_tokens else bounded_data(ev,payload,p,s,RiskPatch)
                     patch=ai.ask(p,data,RiskPatch,max_output=min(s.max_output_tokens,max(2200,900*len(ids))))
-                except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable): raise
+                except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,InvalidRequest,CandidateBudget): raise
                 except AIError as exc:
                     ai.report.setdefault('risk_record_repairs',[]).append({'topic_id':topic_key(t),'stage':ai.stage,'requested_ids':ids,'accepted_ids':[],'reason':str(exc)})
                     continue

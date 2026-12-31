@@ -19,6 +19,26 @@ class RateLimited(AIError): pass
 class RequestBudget(AIError): pass
 class ProviderUnavailable(AIError): pass
 class OutputTruncated(AIError): pass
+class InvalidRequest(AIError):
+    """Permanent rejection of the current request, not a model outage."""
+    def __init__(self, category, signature):
+        super().__init__('Gemini rejected current request (HTTP 400; '+category+'); no unchanged retry')
+        self.category=category; self.signature=signature
+
+class CandidateBudget(AIError): pass
+
+
+def invalid_request_category(detail):
+    # Never persist provider message, arbitrary field values, request text or secrets.
+    for label,pattern in (
+        ('output_schema',r'response[_ ]?(?:json[_ ]?)?schema|\bgrammar\b|schema complexity|schema is too'),
+        ('output_limit',r'max[_ ]?output[_ ]?tokens|output token limit'),
+        ('context_size',r'context length|input token|too many tokens|request too large|token limit'),
+        ('request_parameter',r'invalid argument|invalid value|unknown field|unsupported parameter'),
+    ):
+        if re.search(pattern,detail): return label
+    return 'unspecified_invalid_request'
+
 
 
 def stage_family(stage):
@@ -135,6 +155,11 @@ class Gemini:
             client=genai.Client(api_key=key,http_options=types.HttpOptions(timeout=s.gemini_timeout_seconds*1000,retry_options=types.HttpRetryOptions(attempts=1)))
         self.client=client
         self.deadline=None
+        self.candidate_deadline=None
+        self.candidate_wait_seconds=0.
+        self.recovery_wait_seconds=0.
+        self.invalid_requests=set()
+        self.candidate_key=None
         self.shared_rate_until=None
         # Cache only within this client/execution in fresh-only mode. Never
         # read an old editorial response even if prompts and evidence match.
@@ -162,13 +187,46 @@ class Gemini:
     def remaining_seconds(self):
         return float('inf') if self.deadline is None else max(0.,self.deadline-time.monotonic())
 
+    def begin_candidate(self,key,seconds=None):
+        self.candidate_key=key; self.candidate_wait_seconds=0.; self.completion_grace_used=False
+        self.candidate_deadline=None if seconds is None else time.monotonic()+seconds
+        self.invalid_requests.clear()
+
+    def protect_completion(self,deficit,error_count):
+        # Give a near-complete manuscript a single bounded opportunity before
+        # switching topics. Never borrow the final runner reserve.
+        if self.candidate_deadline is None or getattr(self,'completion_grace_used',False) or deficit>100 or error_count>2: return
+        available=self.remaining_seconds()-180-self.candidate_remaining()
+        if self.candidate_remaining()<240 and available>=60:
+            extra=min(150.,available)
+            self.candidate_deadline+=extra; self.completion_grace_used=True
+            self.report.setdefault('completion_priority_events',[]).append({'topic_id':self.candidate_key,'action':'extend_near_complete_current_candidate','remaining_deficit':deficit,'error_count':error_count,'additional_seconds':round(extra,2)})
+
+    def end_candidate(self):
+        self.candidate_deadline=None; self.candidate_key=None
+
+    def candidate_remaining(self):
+        return float('inf') if self.candidate_deadline is None else max(0.,self.candidate_deadline-time.monotonic())
+
     def ensure_time(self,seconds=0):
         if self.remaining_seconds()<=seconds:
             raise RequestBudget('Safe runtime deadline reached; audit is not approved')
+        if self.candidate_remaining()<=seconds:
+            raise CandidateBudget('Current candidate runtime budget reached; no approval')
 
     def _wait(self,seconds):
         self.ensure_time(seconds+5)
+        # Only deadline-bound fresh production runs use the cumulative cap.
+        # Rate-window waits also count; never skip a required provider wait.
+        bounded=fresh_only(self.s) and self.deadline is not None
+        if bounded and (self.recovery_wait_seconds+seconds>480 or (self.candidate_key is not None and self.candidate_wait_seconds+seconds>240)):
+            self.report.setdefault('recovery_budget_events',[]).append({'stage':self.stage,'candidate':self.candidate_key,'requested_wait_seconds':round(seconds,2),'run_wait_seconds':round(self.recovery_wait_seconds,2),'candidate_wait_seconds':round(self.candidate_wait_seconds,2),'decision':'defer_without_bypassing_rate_limit'})
+            raise ProviderUnavailable('Cumulative recovery wait budget exhausted; rate and quota limits preserved')
         time.sleep(seconds)
+        if bounded:
+            self.recovery_wait_seconds+=seconds
+            if self.candidate_key is not None: self.candidate_wait_seconds+=seconds
+            self.report['recovery_budget']={'run_limit_seconds':480,'candidate_limit_seconds':240,'run_wait_seconds':round(self.recovery_wait_seconds,2),'candidate_wait_seconds':round(self.candidate_wait_seconds,2)}
 
     def mark_contract(self,valid):
         # Only mark the current transport attempt, not an older cache hit.
@@ -257,9 +315,9 @@ class Gemini:
                 # An extended epoch waits for a genuine availability window,
                 # with enough time for a call and the final report.
                 if wave>=regular and (not extended or wait_total+delay>max_wait_total or self.remaining_seconds()<=delay+90): raise
+                self.state.save(); self._wait(delay)
                 wait_total+=delay
                 self.report.setdefault('recovery_retries',[]).append({'stage':self.stage,'wave':wave+1,'wait_seconds':round(delay,2),'kind':'deadline_recovery' if wave>=regular else 'normal_retry','remaining_seconds':round(self.remaining_seconds(),2) if self.deadline is not None else None})
-                self.state.save(); self._wait(delay)
 
     def _ask_once(self,prompt,data,schema,max_output=None):
         self.last_cache_key=None
@@ -278,6 +336,8 @@ class Gemini:
         provider_schema=wire_schema(schema)
         n=estimate_tokens(prompt_text+json.dumps(provider_schema,ensure_ascii=False))
         if n>self.s.max_input_tokens: raise PayloadTooLarge('Prompt exceeds payload size; reduce source size',n,self.s.max_input_tokens)
+        signature=digest([stage_family(self.stage),prompt_text,provider_schema,max_output or self.s.max_output_tokens])
+        if signature in self.invalid_requests: raise InvalidRequest('previously_rejected',signature)
         failures=[]
         progress={'stage':self.stage,'status':'started','input_bytes':n,'attempts_before':self.report['api_requests']}
         if data.get('context_policy'): progress['context_policy']=data['context_policy']
@@ -339,7 +399,7 @@ class Gemini:
                         # per-request HTTP options override the client's timeout.
                         from google.genai import types
                         stage_cap=60 if self.stage.startswith(('strict_release_unit_batch','draft_claim_records','risk_record_repair')) else 90
-                        timeout=max(1,min(self.s.gemini_timeout_seconds,stage_cap,int(self.remaining_seconds()-5)))
+                        timeout=max(1,min(self.s.gemini_timeout_seconds,stage_cap,int(min(self.remaining_seconds(),self.candidate_remaining())-5)))
                         config['http_options']=types.HttpOptions(timeout=timeout*1000,retry_options=types.HttpRetryOptions(attempts=1))
                     response=self.client.models.generate_content(model=model,contents=prompt_text,config=config)
                     usage=getattr(response,'usage_metadata',None)
@@ -364,7 +424,7 @@ class Gemini:
                         # Report only field paths/types, never raw response or secret values.
                         self.report['model_attempts'][-1]['validation_errors']=[{'field':'.'.join(str(x) for x in err['loc']),'type':err['type']} for err in exc.errors(include_input=False,include_context=False,include_url=False)[:8]]
                     if isinstance(exc,ResponseError): self.report['model_attempts'][-1]['response_error']=exc.reason
-                    if isinstance(exc,ResponseError) and exc.reason=='truncated_output' and self.stage.startswith(('strict_release_','draft_claim_records_','final_review','risk_record_repair_')) and fresh_only(self.s):
+                    if isinstance(exc,ResponseError) and exc.reason=='truncated_output' and self.stage.startswith(('strict_release_','draft_claim_records_','draft_sections_','final_review','risk_record_repair_')) and fresh_only(self.s):
                         # Rebatch at the caller, not across the full model pool.
                         done('failed',model); raise OutputTruncated('Structured response truncated; split the requested records') from None
                     detail=provider_error_text(exc)
@@ -378,11 +438,13 @@ class Gemini:
                         done('deferred',model); raise RateLimited('Provider reported a shared rate limit; do not rotate models to bypass it') from None
                     if code==401: done('failed',model); raise ConfigError('Gemini API authentication failed (HTTP 401)') from None
                     if code==403 and not (model.lower() in detail and any(x in detail for x in ('model','not available','not supported','access'))): done('failed',model); raise ConfigError('Gemini API authorization or eligibility failed (HTTP 403)') from None
-                    if code in (403,404) or (code==400 and any(x in detail for x in ('not supported','unsupported','not found','not available','does not support'))):
+                    if code in (403,404) or (code==400 and model.lower() in detail and any(x in detail for x in ('not supported','unsupported','not found','not available','does not support')) and not any(x in detail for x in ('schema','parameter','token'))):
                         self.unavailable.add(model); failures.append('unavailable'); self._cooldown(model,f'HTTP_{code}',1440 if code==404 else self.s.model_cooldown_minutes); self.report['warnings'].append(f'{model}: unavailable/incompatible HTTP {code}; trying next configured model'); break
-                    if code==400 and any(x in detail for x in ('schema','response_json_schema','response schema','grammar')):
-                        self.unavailable.add(model); failures.append('schema'); self._cooldown(model,'schema_rejected'); self.report['warnings'].append(f'{model}: provider schema rejected; trying next configured model'); break
-                    if code==400: done('failed',model); raise AIError('Gemini rejected request (HTTP 400); check payload/schema') from None
+                    if code==400:
+                        category=invalid_request_category(detail)
+                        self.invalid_requests.add(signature)
+                        self.report['model_attempts'][-1].update(request_error_category=category,request_signature=signature)
+                        done('failed',model); raise InvalidRequest(category,signature) from None
                     temporary=code in (429,408,500,502,503,504) or isinstance(exc,(TimeoutError,OSError,ValueError,ValidationError)) or 'timeout' in type(exc).__name__.lower() or 'connect' in type(exc).__name__.lower()
                     if not temporary: done('failed',model); raise AIError(f'Gemini call failed ({type(exc).__name__})') from None
                     # An overloaded or timed-out model should not consume three attempts before rotation.
