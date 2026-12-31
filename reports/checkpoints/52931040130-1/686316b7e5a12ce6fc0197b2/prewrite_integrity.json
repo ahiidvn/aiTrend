@@ -1,0 +1,271 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "prewrite_integrity",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.3",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T08:26:41.481820+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T08:28:22.126071+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [
+    "Knowledge requirement lacks exact chunk evidence: K001",
+    "Knowledge requirement lacks exact chunk evidence: K006",
+    "Knowledge requirement lacks exact chunk evidence: K008"
+  ],
+  "data": {
+    "thesis": "Bảo mật cho AI agent cần một tư duy chủ động: thay vì chỉ vá lỗi thụ động, người vận hành hệ thống nên ứng dụng kỹ thuật honeypot để giám sát hành vi bất thường và áp dụng các chính sách truy cập tất định (deterministic policies) nhằm hạn chế rủi ro lạm quyền.",
+    "reader_decision": "Người đọc cần quyết định liệu hệ thống của họ có đang cấp quyền truy cập quá rộng cho các AI agent hay không và có sẵn sàng xây dựng các lớp giám sát 'mồi' để quan sát các nỗ lực tấn công hoặc thao túng (prompt injection) hay không.",
+    "counterargument": "Việc thiết lập honeypot cho AI agent là một chiến thuật giám sát chuyên biệt, không thay thế được các biện pháp bảo mật căn bản như kiểm soát quyền truy cập chặt chẽ (least privilege) và xác thực đầu vào.",
+    "tradeoff": "Xây dựng honeypot giúp phát hiện sớm các hành vi độc hại từ AI agent mà không ảnh hưởng người dùng thực, nhưng đòi hỏi công sức duy trì các tài nguyên giả định và phân tích log liên tục để tránh nhầm lẫn với các truy cập hợp lệ.",
+    "original_contribution": "Đề xuất quy trình 'Giám sát chủ động' bao gồm ba bước: 1. Tạo các tệp tin hoặc trang web decoy với nội dung dẫn dụ (prompt injection) được thiết kế riêng; 2. Thiết lập log truy cập riêng biệt cho các tài nguyên này; 3. Áp dụng chính sách truy cập tất định dựa trên bằng chứng thu thập được thay vì cho phép AI agent truy cập tự do.",
+    "verification_method": "Kiểm tra hiệu quả thông qua việc phân tích log truy cập hệ thống để so sánh tần suất và bản chất các yêu cầu giữa tài nguyên thật và tài nguyên decoy, xác định liệu AI agent có thực hiện các thao tác vượt quá phạm vi công việc hay không.",
+    "finding_assessments": [
+      {
+        "finding_index": 0,
+        "verdict": "supported",
+        "safe_statement": "Honeypot được thiết kế không dành cho người dùng thật, giúp người phòng thủ theo dõi các tương tác không hợp lệ.",
+        "boundary": "",
+        "rationale": "Nguồn xác nhận rõ ràng honeypot không có người dùng thật và dùng để quan sát kẻ tấn công."
+      },
+      {
+        "finding_index": 1,
+        "verdict": "supported",
+        "safe_statement": "Mô hình AI mới như Mythos có thể phát hiện các lỗ hổng tồn tại lâu năm trong mã nguồn.",
+        "boundary": "",
+        "rationale": "Nguồn trích dẫn ví dụ cụ thể về việc mô hình Mythos phát hiện lỗ hổng trong OpenBSD từ năm 1998."
+      },
+      {
+        "finding_index": 2,
+        "verdict": "qualified",
+        "safe_statement": "Việc tạo website với nội dung dẫn dụ và prompt injection là một kỹ thuật được đề xuất để theo dõi hành vi của AI agent.",
+        "boundary": "Đây là phương pháp mang tính tư duy bảo mật từ chuyên gia, chưa phải là hướng dẫn triển khai kỹ thuật cụ thể.",
+        "rationale": "Nguồn mô tả hành động của Niels Provos như một ví dụ thực tế về tư duy phòng thủ, không phải tài liệu kỹ thuật hướng dẫn thực hành."
+      }
+    ],
+    "excluded_claims": [
+      "Không khẳng định việc sử dụng honeypot sẽ ngăn chặn 100% tấn công từ AI.",
+      "Không giả định mô hình Mythos là công cụ sẵn có cho mọi người dùng.",
+      "Không cho rằng việc phát hiện lỗ hổng cũ bằng AI là một quy trình tự động hóa hoàn toàn dễ dàng."
+    ],
+    "scope_revisions": [],
+    "knowledge_map": {
+      "chunks": [
+        {
+          "chunk_id": "K001",
+          "disposition": "core",
+          "rationale": "Identifies the risk of latent vulnerabilities in legacy codebases when subjected to modern AI analysis.",
+          "requirements": [
+            {
+              "explanation": "The assumption that older code is inherently safe is flawed; legacy systems may contain vulnerabilities exploitable by modern analysis models, requiring proactive auditing.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "it’s easy to assume that old code is safe. The bug sat undiscovered for 27 years, but that didn't make it harmless.",
+              "terms": []
+            }
+          ]
+        },
+        {
+          "chunk_id": "K002",
+          "disposition": "context",
+          "rationale": "Provides biographical context on Niels Provos, which is peripheral to the technical core of AI security and honeypot methodologies.",
+          "requirements": []
+        },
+        {
+          "chunk_id": "K003",
+          "disposition": "context",
+          "rationale": "Provides historical background on bcrypt development; while essential for crypto history, it does not detail current AI security or honeypot application.",
+          "requirements": []
+        },
+        {
+          "chunk_id": "K004",
+          "disposition": "out_of_scope",
+          "rationale": "Discusses the origins of the term 'hackathon' and OpenBSD history, which does not contribute to the security of AI agents or defense strategy.",
+          "requirements": []
+        },
+        {
+          "chunk_id": "K005",
+          "disposition": "core",
+          "rationale": "Establishes a defense philosophy focused on increasing attacker costs, which serves as a foundation for modern AI security modeling.",
+          "requirements": [
+            {
+              "explanation": "Defensive strategies should prioritize raising the barrier to entry for attackers, forcing them to shift focus to other targets.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "You need to raise the bar just high enough that the bad guys give up and go somewhere else",
+              "terms": []
+            }
+          ]
+        },
+        {
+          "chunk_id": "K006",
+          "disposition": "core",
+          "rationale": "Defines the fundamental mindset required for security engineering and the role of honeypots as monitoring tools.",
+          "requirements": [
+            {
+              "explanation": "Security engineering requires an intentional mindset of predicting failure modes to anticipate how systems can be compromised.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "you need “the aptitude to imagine how can things go wrong.”",
+              "terms": []
+            },
+            {
+              "explanation": "Honeypots function as isolated, non-production assets that serve as reliable indicators of malicious intent.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "A honeypot has no real users, so anyone poking at it is probably up to no good, and defenders can watch what they do.",
+              "terms": [
+                "HoneyD"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K007",
+          "disposition": "core",
+          "rationale": "Explains how modern honeypots and deterministic policies are designed to handle misbehaving AI agents and prevent excessive privileges.",
+          "requirements": [
+            {
+              "explanation": "Understand how a honeypot lures AI agents to catch prompt injection behaviors.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "he built a website designed to lure them",
+              "terms": [
+                "OpenClaw"
+              ]
+            },
+            {
+              "explanation": "Explain how plain English constitutions are converted into deterministic policies for human review.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "an LLM turns it into a deterministic policy for a human to review",
+              "terms": [
+                "LLM",
+                "Iron Curtain"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K008",
+          "disposition": "core",
+          "rationale": "Details vulnerability discovery workflows and the need for proof of concept exploits to combat false alarms.",
+          "requirements": [
+            {
+              "explanation": "Describe the need for models to write proofs of concept so maintainers can verify real security issues.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "requires actually the models to write a proof of concept exploit",
+              "terms": [
+                "FFmpeg"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K009",
+          "disposition": "context",
+          "rationale": "Provides background on security invariants and creative side projects, omitting it would not mislead the reader about technical agent policies.",
+          "requirements": []
+        },
+        {
+          "chunk_id": "K010",
+          "disposition": "out_of_scope",
+          "rationale": "Covers personal hobbies like bladesmithing and music, which do not directly impact technical AI agent security policies.",
+          "requirements": []
+        },
+        {
+          "chunk_id": "K011",
+          "disposition": "core",
+          "rationale": "Summarizes the overarching career mindset of anticipating failures and designing resilient systems.",
+          "requirements": [
+            {
+              "explanation": "Understand the core career practice of imagining system failures and designing preventative structures.",
+              "source_id": "fa13e0a87dca4e65",
+              "excerpt": "imagining how things could go wrong, then designing systems where fewer things can",
+              "terms": [
+                "bcrypt"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

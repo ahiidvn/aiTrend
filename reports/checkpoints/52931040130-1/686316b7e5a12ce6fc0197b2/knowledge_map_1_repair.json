@@ -1,0 +1,167 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "knowledge_map_1_repair",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.3",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T08:26:41.481820+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T08:28:22.126071+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [
+    "Knowledge requirement lacks exact chunk evidence: K001",
+    "Knowledge requirement lacks exact chunk evidence: K006"
+  ],
+  "data": {
+    "chunks": [
+      {
+        "chunk_id": "K001",
+        "disposition": "core",
+        "rationale": "Identifies the risk of latent vulnerabilities in legacy codebases when subjected to modern AI analysis.",
+        "requirements": [
+          {
+            "explanation": "The assumption that older code is inherently safe is flawed; legacy systems may contain vulnerabilities exploitable by modern analysis models, requiring proactive auditing.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "it’s easy to assume that old code is safe. The bug sat undiscovered for 27 years, but that didn't make it harmless.",
+            "terms": []
+          }
+        ]
+      },
+      {
+        "chunk_id": "K002",
+        "disposition": "context",
+        "rationale": "Provides biographical context on Niels Provos, which is peripheral to the technical core of AI security and honeypot methodologies.",
+        "requirements": []
+      },
+      {
+        "chunk_id": "K003",
+        "disposition": "context",
+        "rationale": "Provides historical background on bcrypt development; while essential for crypto history, it does not detail current AI security or honeypot application.",
+        "requirements": []
+      },
+      {
+        "chunk_id": "K004",
+        "disposition": "out_of_scope",
+        "rationale": "Discusses the origins of the term 'hackathon' and OpenBSD history, which does not contribute to the security of AI agents or defense strategy.",
+        "requirements": []
+      },
+      {
+        "chunk_id": "K005",
+        "disposition": "core",
+        "rationale": "Establishes a defense philosophy focused on increasing attacker costs, which serves as a foundation for modern AI security modeling.",
+        "requirements": [
+          {
+            "explanation": "Defensive strategies should prioritize raising the barrier to entry for attackers, forcing them to shift focus to other targets.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "You need to raise the bar just high enough that the bad guys give up and go somewhere else",
+            "terms": []
+          }
+        ]
+      },
+      {
+        "chunk_id": "K006",
+        "disposition": "core",
+        "rationale": "Defines the fundamental mindset required for security engineering and the role of honeypots as monitoring tools.",
+        "requirements": [
+          {
+            "explanation": "Security engineering requires an intentional mindset of predicting failure modes to anticipate how systems can be compromised.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "you need “the aptitude to imagine how can things go wrong.”",
+            "terms": []
+          },
+          {
+            "explanation": "Honeypots function as isolated, non-production assets that serve as reliable indicators of malicious intent.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "A honeypot has no real users, so anyone poking at it is probably up to no good, and defenders can watch what they do.",
+            "terms": [
+              "HoneyD"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

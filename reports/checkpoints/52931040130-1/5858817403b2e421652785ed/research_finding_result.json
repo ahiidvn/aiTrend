@@ -1,0 +1,174 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "research_finding_result",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "feature": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "37abc29db99404e1",
+      "b03f81d279930ba0"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.3",
+  "sources": [
+    {
+      "id": "37abc29db99404e1",
+      "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+      "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-30T16:00:00+00:00",
+      "updated": "2026-12-30T16:00:00+00:00",
+      "accessed": "2026-12-31T08:26:16.648085+00:00",
+      "author": "Natalie Guevara",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/application-security/ai-powered-fuzzing-with-the-github-security-lab-taskflow-agent/"
+      ]
+    },
+    {
+      "id": "b03f81d279930ba0",
+      "url": "https://blog.github.com/security/application-security/ai-powered-fuzzing-with-the-github-security-lab-taskflow-agent/",
+      "title": "AI-powered fuzzing with the GitHub Security Lab Taskflow Agent",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-09-24T18:26:12+00:00",
+      "updated": "2026-09-24T18:26:15+00:00",
+      "accessed": "2026-12-31T08:45:36.301047+00:00",
+      "author": "Natalie Guevara",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "audience": "Các lập trình viên và kỹ sư DevOps đang tìm cách tối ưu hóa quy trình làm việc bằng AI và tự động hóa.",
+    "reader_problem": "Độc giả cảm thấy quá tải với sự phát triển của các công cụ AI coding agent và muốn biết cách áp dụng chúng hiệu quả thay vì chỉ đọc thông tin lý thuyết.",
+    "distinct_angle": "Phân tích các bài học thực tế từ GitHub năm 2026 về việc tích hợp AI agent vào quy trình làm việc, tập trung vào tính thực dụng của workflow hơn là thông số kỹ thuật đơn thuần.",
+    "findings": [
+      {
+        "statement": "Việc chạy một coding agent trong GitHub Actions giúp hỗ trợ các công việc lặp đi lặp lại như phân loại các issue mới đến hoặc cập nhật tài liệu.",
+        "evidence_ids": [
+          "37abc29db99404e1"
+        ],
+        "excerpt": "takes a different approach: run a coding agent in GitHub Actions to help with recurring jobs like sorting",
+        "excerpt_source_id": "37abc29db99404e1",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Cơ chế 'plateau detection' trong Fuzzing Taskflow tự động dừng khi đạt mức cải thiện coverage dưới ngưỡng 1% để tránh lãng phí tài nguyên.",
+        "evidence_ids": [
+          "b03f81d279930ba0"
+        ],
+        "excerpt": "once two consecutive iterations each gain less than a configurable threshold (1% absolute line coverage by default), the loop decides",
+        "excerpt_source_id": "b03f81d279930ba0",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Việc sử dụng các agent chuyên biệt như Rubber Duck trong Copilot CLI cho phép mô hình từ các họ khác nhau kiểm tra chéo công việc của nhau.",
+        "evidence_ids": [
+          "37abc29db99404e1"
+        ],
+        "excerpt": "This post demonstrates how a model from a different family can review the first one's work.",
+        "excerpt_source_id": "37abc29db99404e1",
+        "certainty": "verified"
+      }
+    ],
+    "uncertainties": [
+      "Khả năng tương thích thực tế của các workflow này với các dự án có cấu trúc build phức tạp ngoài ví dụ cJSON.",
+      "Hiệu năng và chi phí thực thi khi chạy hàng loạt agent trong các repo quy mô lớn."
+    ],
+    "outline": [
+      "Tiếp cận tự động hóa: Từ khái niệm đến workflow thực tế trong GitHub Actions.",
+      "Cơ chế tự giám sát: Tối ưu hóa công việc fuzzing với ngưỡng dừng tự động.",
+      "Chiến lược kiểm tra chéo: Sử dụng đa mô hình để tăng độ tin cậy của code.",
+      "Bài học kinh nghiệm: Khi nào nên để agent làm việc và khi nào con người cần can thiệp."
+    ],
+    "practical_examples": [
+      "Triển khai agent trong GitHub Actions để phân loại và gắn nhãn issue tự động dựa trên nội dung mô tả.",
+      "Áp dụng fuzzing tự động cho một module C/C++ nhỏ để kiểm tra lỗ hổng trước khi merge code vào nhánh chính."
+    ],
+    "editorial_risks": [
+      "Việc quá phụ thuộc vào kết quả của agent mà không có bước kiểm tra thủ công (human-in-the-loop).",
+      "Khả năng hiểu nhầm các tính năng thử nghiệm trong báo cáo thành công cụ ổn định cho sản xuất."
+    ],
+    "source_assessment": "Các nguồn là tài liệu chính thức từ blog của GitHub, cung cấp thông tin cập nhật về xu hướng công nghệ 2026. Độ tin cậy cao vì phản ánh định hướng và công cụ do chính đơn vị phát triển.",
+    "workflow_goal": "Hướng dẫn cách thiết lập một luồng làm việc với agent để tự động hóa các tác vụ lặp lại trong repo.",
+    "workflow_plan": [
+      "Xác định tác vụ lặp lại phù hợp (ví dụ: quản lý issue).",
+      "Cấu hình GitHub Actions để chạy agentic workflow.",
+      "Đặt các ngưỡng (threshold) kiểm soát để dừng agent đúng lúc.",
+      "Thiết lập quy trình kiểm tra chéo bằng agent thứ hai nếu cần."
+    ],
+    "trend_assessment": "Xu hướng chuyển dịch mạnh mẽ sang sử dụng agentic workflows trong năm 2026, dựa trên dữ liệu về khối lượng commits và pulls khổng lồ được đề cập.",
+    "reader_outcome": "Độc giả biết cách bắt đầu thử nghiệm các agent trong workflow hiện có và hiểu rõ các giới hạn cần lưu ý khi tự động hóa.",
+    "must_answer": [
+      "Làm sao để tách biệt các thay đổi khi nhiều agent cùng làm việc trên một repository?",
+      "Tại sao cần con người vẫn phải giám sát quá trình fuzzing dù đã dùng AI?"
+    ],
+    "practical_scenario": "Sử dụng Fuzzing Taskflow cho dự án `DaveGamble/cJSON` để nhận báo cáo lỗ hổng tự động thay vì phải tự viết harness thủ công.",
+    "verification_plan": "Đánh giá dựa trên báo cáo đầu ra của agent (vulnerability report) và khả năng duy trì coverage qua các phiên chạy bằng cách quan sát ngưỡng plateau detection.",
+    "excluded_claims": [
+      "Không khẳng định AI có thể thay thế hoàn toàn kỹ sư trong việc bảo mật dự án.",
+      "Không giả định kết quả của các dự án thử nghiệm là tiêu chuẩn bắt buộc cho mọi người dùng."
+    ],
+    "seo_primary_keyword": "tự động hóa với coding agent",
+    "seo_secondary_keywords": [
+      "GitHub Actions workflow",
+      "AI-powered fuzzing",
+      "quản lý mã nguồn 2026"
+    ],
+    "seo_search_intent": "Informational - Độc giả muốn tìm hiểu cách ứng dụng AI agent vào công việc thực tế trong môi trường lập trình."
+  }
+}

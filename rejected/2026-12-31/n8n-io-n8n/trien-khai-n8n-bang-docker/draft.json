@@ -1,0 +1,109 @@
+{
+  "title": "Hướng dẫn triển khai n8n bằng Docker: Quy trình và giới hạn pháp lý",
+  "seo_title": "Triển khai n8n bằng Docker: Quy trình tự host và lưu ý bản quyền",
+  "description": "Tự host n8n bằng Docker giúp bạn làm chủ quy trình tự động hóa AI. Tìm hiểu cách cài đặt, vận hành và các yêu cầu về giấy phép Enterprise cho doanh nghiệp.",
+  "slug": "trien-khai-n8n-bang-docker",
+  "category": "prompts",
+  "tags": [
+    "n8n",
+    "docker",
+    "automation",
+    "ai",
+    "self-host"
+  ],
+  "summary": "n8n cung cấp nền tảng tự động hóa mạnh mẽ với khả năng tích hợp AI linh hoạt. Bài viết hướng dẫn bạn cách thiết lập môi trường self-hosted bằng Docker, đồng thời làm rõ sự khác biệt giữa quyền sử dụng cá nhân và yêu cầu cấp phép Enterprise khi triển khai trong môi trường sản xuất.",
+  "introduction": "Trong kỷ nguyên tự động hóa, việc xây dựng các tác tử AI (AI agents) không còn bị giới hạn bởi các dịch vụ đám mây khép kín. n8n nổi lên như một nền tảng cho phép kết hợp giữa giao diện trực quan và khả năng tùy chỉnh mã nguồn mạnh mẽ, giúp lập trình viên kiểm soát toàn diện luồng công việc. Tuy nhiên, việc vận hành n8n đòi hỏi sự hiểu biết kỹ lưỡng về cả quy trình cài đặt lẫn các điều khoản pháp lý đi kèm để đảm bảo tính tuân thủ.",
+  "introduction_claims": [
+    {
+      "claim": "n8n là nền tảng fair-code hỗ trợ xây dựng và triển khai AI agents kết hợp giữa giao diện trực quan và mã tùy chỉnh.",
+      "source_id": "3516acb941ae08e8",
+      "excerpt": "Fair-code platform to build and deploy AI agents and workflows. Combine a visual canvas with custom code"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Khả năng tích hợp AI và linh hoạt trong thiết kế",
+      "markdown": "n8n cung cấp một nền tảng tự động hóa hướng AI, cho phép bạn thiết kế các luồng công việc phức tạp thông qua giao diện trực quan thay vì chỉ dựa vào mã lệnh truyền thống. Điểm mạnh cốt lõi nằm ở khả năng kết nối linh hoạt với nhiều nhà cung cấp mô hình ngôn ngữ lớn như OpenAI, Anthropic hay Google mà không yêu cầu thay đổi kiến trúc hệ thống cốt lõi. Sự linh hoạt này giúp bạn dễ dàng chuyển đổi hoặc kết hợp các mô hình khác nhau tùy theo yêu cầu của dự án.\n\nNgoài giao diện đồ họa, nền tảng còn cho phép các lập trình viên can thiệp sâu thông qua các nút xử lý tùy chỉnh. Bạn có thể tận dụng JavaScript, Python và các gói npm để thực hiện các logic xử lý dữ liệu nâng cao ngay trong luồng công việc. Việc kết hợp giữa tính trực quan và khả năng tùy chỉnh mã nguồn giúp n8n trở thành một giải pháp đáng cân nhắc khi bạn muốn xây dựng các hệ thống AI chuyên biệt từ giai đoạn nguyên mẫu (prototype) đến triển khai thực tế mà không bị ràng buộc vào hạ tầng của một bên thứ ba.",
+      "claims": [
+        {
+          "claim": "Người dùng có thể kết nối với nhiều mô hình AI khác nhau mà không cần thay đổi kiến trúc hệ thống.",
+          "source_id": "3516acb941ae08e8",
+          "excerpt": "Connect to OpenAI, Anthropic, Google, or open-source models and switch providers without changing your architecture"
+        },
+        {
+          "claim": "Kết hợp xây dựng trực quan với mã lập trình tùy chỉnh để xử lý các luồng công việc nâng cao.",
+          "source_id": "3516acb941ae08e8",
+          "excerpt": "Combine visual building with JavaScript, Python, and npm packages for advanced AI workflows"
+        }
+      ]
+    },
+    {
+      "heading": "Triển khai n8n cục bộ với Docker",
+      "markdown": "Việc thiết lập n8n trên môi trường tự host bằng Docker mang lại quyền kiểm soát dữ liệu hoàn toàn cho người dùng cá nhân hoặc doanh nghiệp. Để triển khai, quy trình tối ưu là tạo một volume Docker tách biệt bằng lệnh 'docker volume create n8n_data' nhằm đảm bảo mọi dữ liệu cấu hình, workflow và các thành phần trạng thái hệ thống đều được lưu trữ bền vững ngoài container. Điều này giúp tránh mất mát thông tin khi bạn cập nhật hoặc tái khởi động container n8n.\n\nKhi khởi chạy với lệnh 'docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n', hệ thống sẽ ánh xạ cổng 5678 để bạn truy cập trình soạn thảo qua trình duyệt tại địa chỉ cục bộ. Việc kiểm chứng cài đặt thành công đơn giản là xác nhận giao diện trình soạn thảo phản hồi tại localhost:5678. Sau khi truy cập được, người dùng nên thực hiện bước kiểm tra volume bằng cách kiểm tra nội dung bên trong thư mục dữ liệu đã ánh xạ để đảm bảo hệ thống ghi chép trạng thái đúng cấu trúc yêu cầu.",
+      "claims": [
+        {
+          "claim": "Triển khai nhanh chóng thông qua Docker với lệnh tạo volume và khởi chạy container.",
+          "source_id": "3516acb941ae08e8",
+          "excerpt": "docker volume create n8n_data docker run -it --rm --name n8n -p 5678:5678"
+        }
+      ]
+    },
+    {
+      "heading": "Ranh giới pháp lý và giấy phép Enterprise",
+      "markdown": "Hiểu rõ giấy phép là yếu tố sống còn khi đưa n8n vào môi trường sản xuất. Phần mềm này áp dụng mô hình 'fair-code', phân tách rõ ràng quyền lợi giữa mục đích cá nhân/nội bộ và mục đích thương mại sản xuất. Theo Sustainable Use License, bạn có quyền sử dụng và sửa đổi cho các hoạt động nội bộ mà không cần trả phí. Tuy nhiên, ranh giới này kết thúc khi bạn đưa hệ thống vào môi trường sản xuất; lúc này, việc sở hữu giấy phép n8n Enterprise là yêu cầu bắt buộc để tuân thủ điều kiện cung cấp dịch vụ của n8n GmbH.\n\nĐặc biệt, sự phân tách về mã nguồn là một điểm cần chú ý chặt chẽ trong quản trị hạ tầng. Các tệp mã có đuôi '.ee.' hoặc nằm trong thư mục '.ee' không thuộc phạm vi Sustainable Use License. Việc sử dụng, sửa đổi hay triển khai bất kỳ thành phần nào thuộc các tệp này đều yêu cầu bản quyền Enterprise tương ứng. Đối với đội ngũ kỹ thuật, quy trình nghiệm thu bắt buộc phải bao gồm bước rà soát cấu trúc tệp trong dự án triển khai để đảm bảo không vô tình sử dụng các chức năng chỉ dành riêng cho bản Enterprise khi chưa có giấy phép hợp lệ.",
+      "claims": [
+        {
+          "claim": "Phần mềm được phân phối theo mô hình fair-code với các điều khoản từ Sustainable Use License và n8n Enterprise License.",
+          "source_id": "3516acb941ae08e8",
+          "excerpt": "n8n is fair-code distributed under the Sustainable Use License and n8n Enterprise License"
+        },
+        {
+          "claim": "Việc sử dụng trong môi trường sản xuất yêu cầu giấy phép Enterprise hợp lệ.",
+          "source_id": "823534e3b8c6d4c4",
+          "excerpt": "only be used in production, if you (and any entity that you represent) hold a valid n8n Enterprise"
+        },
+        {
+          "claim": "Các tệp mã nguồn chứa đuôi .ee. yêu cầu giấy phép Enterprise cụ thể.",
+          "source_id": "6c98f24f0b1d3b0b",
+          "excerpt": "Source code files that contain \".ee.\" in their filename or \".ee\" in their dirname are NOT licensed"
+        }
+      ]
+    },
+    {
+      "heading": "Quy trình nghiệm thu và vận hành",
+      "markdown": "Để đảm bảo hệ thống vận hành đúng quy định, bạn nên tuân thủ quy trình 3 bước: (1) Kiểm tra môi trường bằng cách chạy container trong môi trường tách biệt (sandbox) để làm quen; (2) Đối chiếu cấu trúc thư mục để đảm bảo không sử dụng nhầm các tính năng hoặc tệp thuộc phân vùng Enterprise khi chưa có giấy phép; và (3) Xây dựng lộ trình chuyển đổi từ hạ tầng tự quản lý sang hệ thống có hỗ trợ Enterprise khi quy mô vượt quá nhu cầu cá nhân. Điều này không chỉ giúp bạn tuân thủ giấy phép mà còn giúp ổn định hệ thống khi số lượng tác vụ tự động hóa tăng lên.",
+      "claims": []
+    }
+  ],
+  "conclusion": "Triển khai n8n bằng Docker là bước khởi đầu lý tưởng để làm chủ tự động hóa AI. Tuy nhiên, sự tự do này đi kèm với trách nhiệm tuân thủ giấy phép. Hãy luôn xác định rõ nhu cầu sử dụng của bạn—cá nhân hay thương mại—để lựa chọn phương án bản quyền phù hợp, đảm bảo sự phát triển bền vững cho dự án của bạn.",
+  "conclusion_claims": [],
+  "limitations": [
+    "Thông tin về chi tiết giá cụ thể cho từng gói Enterprise không được công bố công khai.",
+    "Hiệu năng thực tế của nền tảng khi xử lý khối lượng lớn chưa được kiểm chứng độc lập thông qua các benchmark chuẩn hóa.",
+    "Bài viết chỉ dừng ở mức độ hướng dẫn triển khai dựa trên tài liệu dự án, chưa đối chiếu với các tình huống pháp lý phức tạp ngoài thực tế sản xuất."
+  ],
+  "editorial_notes": [
+    "Cần lưu ý độc giả về việc phân biệt rõ giữa việc sử dụng thử nghiệm và sử dụng sản xuất.",
+    "Đảm bảo không đưa ra các cam kết miễn phí vĩnh viễn cho mục đích thương mại quy mô lớn."
+  ],
+  "workflow_steps": [
+    {
+      "kind": "command",
+      "title": "Tạo volume lưu trữ dữ liệu n8n",
+      "input": "Cần có Docker đã cài đặt sẵn trên hệ thống.",
+      "prompt": "docker volume create n8n_data",
+      "expected_output": "Docker tạo thành công volume có tên n8n_data.",
+      "validation": "Kiểm tra bằng lệnh 'docker volume ls' để xem volume đã tồn tại.",
+      "handoff": "Tiếp tục chạy container n8n bằng volume vừa tạo."
+    },
+    {
+      "kind": "command",
+      "title": "Khởi chạy container n8n",
+      "input": "Volume n8n_data đã được tạo ở bước trước.",
+      "prompt": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
+      "expected_output": "Dịch vụ n8n khởi động và lắng nghe tại port 5678.",
+      "validation": "Truy cập `http://localhost:5678` trên trình duyệt để kiểm tra giao diện biên tập.",
+      "handoff": "Bắt đầu thiết lập quy trình tự động hóa AI của bạn."
+    }
+  ]
+}

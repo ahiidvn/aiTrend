@@ -1,0 +1,200 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "knowledge_map_1",
+  "topic": {
+    "product": "haelan-ai/ouro-linux",
+    "event": "GitHub - haelan-ai/ouro-linux",
+    "feature": "GitHub - haelan-ai/ouro-linux",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "GitHub - haelan-ai/ouro-linux",
+    "category": "productivity",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "GitHub - haelan-ai/ouro-linux",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Recent automation discussions"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "053413239db406a8",
+      "a427695f4889095d",
+      "ee5ed084d1de28b4"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.3",
+  "sources": [
+    {
+      "id": "053413239db406a8",
+      "url": "https://github.com/haelan-ai/ouro-linux",
+      "title": "GitHub - haelan-ai/ouro-linux",
+      "source": "Recent automation discussions",
+      "source_id": "v30_hn_automation",
+      "category": "productivity",
+      "official": false,
+      "reliability": 75,
+      "published": "2026-12-29T13:04:04+00:00",
+      "updated": null,
+      "accessed": "2026-12-31T08:26:40.162585+00:00",
+      "author": "",
+      "signal": 2,
+      "publisher": "github:haelan-ai",
+      "signal_type": "hacker_news_points",
+      "evergreen": false,
+      "signal_url": "https://news.ycombinator.com/item?id=51103057",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://github.com/haelan-ai/ouro-linux/blob/main/os/docs/01-architecture.md",
+        "https://github.com/haelan-ai/ouro-linux/blob/main/cli/README.md",
+        "https://github.com/haelan-ai/ouro-linux/blob/main/os/src/boot/init/README.md",
+        "https://github.com/haelan-ai/ouro-linux/blob/main/lib/README.md",
+        "https://github.com/haelan-ai/ouro-linux/blob/main/os/README.md",
+        "https://github.com/haelan-ai/ouro-linux/blob/main/gui/README.md",
+        "https://github.com/haelan-ai/ouro-linux/blob/main/mcp/README.md",
+        "https://github.com/haelan-ai/ouro-linux/blob/main/os/Start.md",
+        "https://github.com/haelan-ai/ouro-linux/blob/main/os/docs/02-building.md",
+        "https://github.com/haelan-ai/ouro-linux/blob/main/os/LICENSES/GPL-2.0-only.txt"
+      ]
+    },
+    {
+      "id": "a427695f4889095d",
+      "url": "https://github.com/haelan-ai/ouro-linux/blob/main/os/docs/01-architecture.md",
+      "title": "ouro-linux/os/docs/01-architecture.md at main · haelan-ai/ouro-linux",
+      "source": "Recent automation discussions",
+      "source_id": "v30_hn_automation",
+      "category": "productivity",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T08:46:07.653818+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:haelan-ai",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true,
+        "supplemental_official_doc": false,
+        "document_role": "project_documentation"
+      }
+    },
+    {
+      "id": "ee5ed084d1de28b4",
+      "url": "https://github.com/haelan-ai/ouro-linux/blob/main/cli/README.md",
+      "title": "ouro-linux/cli/README.md at main · haelan-ai/ouro-linux",
+      "source": "Recent automation discussions",
+      "source_id": "v30_hn_automation",
+      "category": "productivity",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T08:46:08.555155+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:haelan-ai",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true,
+        "supplemental_official_doc": false,
+        "document_role": "project_documentation"
+      }
+    }
+  ],
+  "validation_errors": [
+    "Knowledge map must classify every source chunk exactly once",
+    "Core disposition requires substantive requirements only: K004"
+  ],
+  "data": {
+    "chunks": [
+      {
+        "chunk_id": "K001",
+        "disposition": "core",
+        "rationale": "Explains the fundamental loop of the system and the requirement for user verification.",
+        "requirements": [
+          {
+            "explanation": "Ouro Linux functions as an operator-based system that requires human signature to authorize any proposed changes to the system state.",
+            "source_id": "053413239db406a8",
+            "excerpt": "The operator is an agent whose model runs on the machine. Nothing changes until you sign it.",
+            "terms": [
+              "Ouro Linux"
+            ]
+          }
+        ]
+      },
+      {
+        "chunk_id": "K002",
+        "disposition": "core",
+        "rationale": "Details the system's architecture and the specialized user space that replaces traditional Linux components.",
+        "requirements": [
+          {
+            "explanation": "The system replaces standard Linux user space components with a minimal set of custom programs written in Rust to facilitate record-based management.",
+            "source_id": "053413239db406a8",
+            "excerpt": "Ouro Linux has none of these. The system image for a Spark holds about twenty programs, all written in Rust",
+            "terms": [
+              "Ouro Linux",
+              "Rust"
+            ]
+          }
+        ]
+      },
+      {
+        "chunk_id": "K003",
+        "disposition": "core",
+        "rationale": "Outlines security limitations and mechanisms, specifically the reliance on Secure Boot and hardware-backed identity.",
+        "requirements": [
+          {
+            "explanation": "System integrity is maintained through Secure Boot and hardware-bound encryption via the TPM, which prevents unauthorized modifications or image swaps.",
+            "source_id": "053413239db406a8",
+            "excerpt": "With Secure Boot on, the firmware refuses an image your organization didn't sign. The TPM measures what started",
+            "terms": [
+              "Secure Boot",
+              "TPM"
+            ]
+          }
+        ]
+      },
+      {
+        "chunk_id": "K004",
+        "disposition": "context",
+        "rationale": "Provides installation instructions and setup context, necessary for initial environmental preparation.",
+        "requirements": [
+          {
+            "explanation": "The system requires specific hardware or virtualized environments like QEMU to initiate the Ouro CLI management workflow.",
+            "source_id": "053413239db406a8",
+            "excerpt": "Without either machine, try it in QEMU . Get the ouro command.",
+            "terms": [
+              "QEMU",
+              "ouro"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

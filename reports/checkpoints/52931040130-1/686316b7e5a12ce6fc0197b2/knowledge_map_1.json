@@ -1,0 +1,186 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "knowledge_map_1",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.3",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T08:26:41.481820+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T08:28:22.126071+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [
+    "Core disposition requires substantive requirements only: K002",
+    "Knowledge requirement lacks exact chunk evidence: K002",
+    "Core disposition requires substantive requirements only: K003"
+  ],
+  "data": {
+    "chunks": [
+      {
+        "chunk_id": "K001",
+        "disposition": "core",
+        "rationale": "Illustrates the risk of long-standing vulnerabilities in legacy code being identified by modern AI models, emphasizing the necessity of proactive security review for old systems.",
+        "requirements": [
+          {
+            "explanation": "Modern AI models can identify security vulnerabilities in legacy code that has remained dormant and unexamined for decades, posing a significant threat to existing systems.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "A key vulnerability that they found with this great new Mythos model was something that I was responsible for.",
+            "terms": [
+              "Mythos"
+            ]
+          }
+        ]
+      },
+      {
+        "chunk_id": "K005",
+        "disposition": "core",
+        "rationale": "Defines a pragmatic security philosophy focused on raising the barrier to entry for attackers, a foundational concept for designing defense systems.",
+        "requirements": [
+          {
+            "explanation": "Effective security does not necessarily require total elimination of all threats; rather, it involves creating enough friction and barriers so that attackers shift their efforts toward easier targets.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "You need to raise the bar just high enough that the bad guys give up and go somewhere else",
+            "terms": []
+          }
+        ]
+      },
+      {
+        "chunk_id": "K006",
+        "disposition": "core",
+        "rationale": "Introduces the core mechanism of honeypots as a proactive defensive tool and identifies the essential cognitive approach for security engineering.",
+        "requirements": [
+          {
+            "explanation": "A honeypot functions by providing a decoy environment with no legitimate user activity, allowing defenders to isolate, observe, and study attacker behavior in a controlled manner.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "honeypots, which are decoys, like fake servers, files, or websites, that exist only to attract attackers",
+            "terms": [
+              "HoneyD"
+            ]
+          },
+          {
+            "explanation": "Effective security work requires an intentional cognitive process of analyzing systems to anticipate potential failure modes and exploit vectors before they are realized.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "the aptitude to imagine how can things go wrong",
+            "terms": []
+          }
+        ]
+      },
+      {
+        "chunk_id": "K002",
+        "disposition": "context",
+        "rationale": "Provides biographical information about Niels Provos, establishing his background in cryptography and security engineering, which contextualizes his expertise.",
+        "requirements": [
+          {
+            "explanation": "Historical context on cryptography export restrictions informs the origins of early decentralized software development.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "the United States restricted the export of cryptography software, but code written in Canada could be shared with the whole world",
+            "terms": []
+          }
+        ]
+      },
+      {
+        "chunk_id": "K003",
+        "disposition": "context",
+        "rationale": "Describes the historical rationale for designing bcrypt, demonstrating how security mechanisms must be tunable to compensate for increasing computational power.",
+        "requirements": [
+          {
+            "explanation": "Security algorithms like bcrypt are designed with a parameter to increase computational costs over time, ensuring they remain robust as hardware speed improves.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "as computers get faster, you should be able to make hashing slower",
+            "terms": [
+              "bcrypt"
+            ]
+          }
+        ]
+      },
+      {
+        "chunk_id": "K004",
+        "disposition": "out_of_scope",
+        "rationale": "This chunk focuses on the social history of the term 'hackathon' and the OpenBSD project. While biographical, it does not provide actionable security mechanisms or defensive strategies for AI agents.",
+        "requirements": []
+      }
+    ]
+  }
+}
