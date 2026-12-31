@@ -1,0 +1,167 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_blueprint",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.0",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T04:38:39.314757+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T04:43:15.697886+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "title": "Tư duy phòng thủ hệ thống và bài học từ Niels Provos: Từ mã cũ đến AI agents",
+    "seo_title": "Tư duy phòng thủ bảo mật Niels Provos bcrypt honeypots AI agents",
+    "description": "Phân tích tư duy thiết kế hệ thống và phòng thủ trước các rủi ro từ mã nguồn cũ đến AI agents dựa trên góc nhìn của chuyên gia Niels Provos.",
+    "slug": "niels-provos-bcrypt-honeypots-ai-agents-bao-mat",
+    "category": "coding",
+    "tags": [
+      "Niels Provos",
+      "bcrypt",
+      "honeypots",
+      "AI agents",
+      "GitHub security blog"
+    ],
+    "summary": "Bài viết phân tích góc nhìn của Niels Provos về rủi ro từ mã nguồn tồn đọng 27 năm, cách thức vận hành honeypot từ HoneyD đến các hệ thống bẫy AI agents hiện đại, và tầm quan trọng của việc chủ động dự liệu lỗi trong thiết kế hệ thống.",
+    "introduction": "Khi mô hình Anthropic Mythos phát hiện lỗ hổng nghiêm trọng trong OpenBSD vào tháng 4 năm 2026, Niels Provos - đồng sáng tạo viên của bcrypt - đã kiểm tra lại lịch sử mã nguồn và phát hiện ra đó chính là đoạn mã TCP do ông viết từ tháng 11 năm 1998. Điều này đặt ra câu hỏi lớn cho các kỹ sư: liệu những đoạn mã cũ kỹ tồn tại hàng chục năm có đang âm thầm đe dọa hệ thống hiện đại, và khi công nghệ chuyển dịch sang các tác nhân AI, tư duy phòng thủ cần thay đổi ra sao?",
+    "introduction_claims": [
+      {
+        "claim": "Niels Provos phát hiện lỗ hổng do ông viết năm 1998 trong OpenBSD nhờ mô hình Anthropic Mythos.",
+        "source_id": "fa13e0a87dca4e65",
+        "excerpt": "key vulnerability that they found with this great new Mythos model was something that I was responsible for."
+      }
+    ],
+    "section_plans": [
+      {
+        "heading": "Bài học từ mã nguồn tồn đọng 27 năm và rủi ro ẩn giấu",
+        "reader_question": "Tại sao mã nguồn cũ từ thập niên 90 vẫn có thể gây nguy hiểm cho các hệ thống hiện đại?",
+        "contribution": "Phân tích thực tế rằng mã cũ không tự động an toàn theo thời gian và việc kiểm tra lịch sử commit là bước rà soát cần thiết."
+      },
+      {
+        "heading": "Từ lịch sử viết mã xuyên biên giới đến bài toán mật khẩu với bcrypt",
+        "reader_question": "Bối cảnh nào đã thúc đẩy việc ra đời của thuật toán bcrypt?",
+        "contribution": "Làm rõ bối cảnh lịch sử khi hệ thống lưu trữ mật khẩu cũ dễ bị khai thác bằng các lệnh đơn giản, đòi hỏi một cơ chế mã hóa có thể điều chỉnh độ trễ theo tốc độ phần cứng."
+      },
+      {
+        "heading": "Tiến hóa của honeypot: Từ HoneyD đến bẫy dữ liệu cho AI agents",
+        "reader_question": "Honeypot đóng vai trò gì trong việc kiểm soát hành vi của các tác nhân AI hiện đại?",
+        "contribution": "Trình bày sự chuyển dịch từ HoneyD mô phỏng máy chủ sang các trang web bẫy dữ liệu giả lập nhằm phát hiện prompt injection hoặc hành vi trôi dạt ý định của AI agents."
+      },
+      {
+        "heading": "Tư duy phòng thủ: Tưởng tượng kịch bản lỗi để thiết kế hệ thống an toàn",
+        "reader_question": "Làm thế nào để duy trì sự cảnh giác và thiết kế hệ thống chịu lỗi tốt hơn trước các rủi ro mới?",
+        "contribution": "Đúc kết nguyên tắc chủ động dự liệu sai sót trong thiết kế hệ thống, kết hợp các biện pháp quản lý căng thẳng và tập trung vào kiểm soát thực tế thay vì chạy theo xu hướng."
+      }
+    ],
+    "conclusion": "Góc nhìn của Niels Provos cho thấy bảo mật không chỉ là áp dụng công nghệ mới mà là quá trình liên tục giả định những điểm có thể hỏng hóc theo thời gian. Việc rà soát mã nguồn cũ, hiểu rõ giới hạn của công cụ và thiết lập các lớp giám sát như honeypot giúp kỹ sư chủ động kiểm soát rủi ro từ cả mã nguồn lâu năm lẫn các tác nhân AI tự động.",
+    "conclusion_claims": [
+      {
+        "claim": "Sự nghiệp của Niels Provos phản ánh quá trình liên tục dự liệu lỗi và thiết kế hệ thống an toàn.",
+        "source_id": "fa13e0a87dca4e65",
+        "excerpt": "His career is a long practice of imagining how things could go wrong, then designing systems where fewer things can."
+      }
+    ],
+    "limitations": [
+      "Thông tin dựa trên bài phỏng vấn gốc từ GitHub Blog, không bao gồm mã nguồn chi tiết của mô hình Mythos hay toàn bộ kiến trúc nội bộ tại Stripe.",
+      "Các giải pháp honeypot và rà soát mã cũ mang tính định hướng tư duy thiết kế, đòi hỏi kỹ sư tự triển khai phù hợp với ngữ cảnh thực tế của từng tổ chức."
+    ],
+    "editorial_notes": [
+      "Bài viết giữ vững góc nhìn phân tích chuyên sâu, tập trung vào tư duy hệ thống thay vì hướng dẫn cài đặt kỹ thuật chi tiết.",
+      "Không suy đoán mở rộng về các tính năng chưa được công bố chính thức."
+    ],
+    "workflow_steps": [
+      {
+        "kind": "action",
+        "title": "Rà soát lịch sử kho lưu trữ Git",
+        "input": "Kho lưu trữ mã nguồn dự án cũ",
+        "prompt": "Kiểm tra lịch sử commit trong kho lưu trữ Git để xác định các đoạn mã tồn đọng lâu năm.",
+        "expected_output": "Danh sách các commit cũ chưa được kiểm tra định kỳ.",
+        "validation": "Đối chiếu lịch sử thay đổi mã nguồn với tài liệu kỹ thuật hiện hành.",
+        "handoff": "Chuyển sang bước đánh giá rủi ro bảo mật cho các đoạn mã được khoanh vùng."
+      }
+    ]
+  }
+}

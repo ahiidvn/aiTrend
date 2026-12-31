@@ -1,0 +1,2052 @@
+{
+  "status": "rejected",
+  "topic_score": 84.0,
+  "quality_score": 93.0,
+  "review": {
+    "scores": {
+      "accuracy": 19,
+      "sources": 14,
+      "depth": 14,
+      "utility": 14,
+      "originality": 9,
+      "seo": 9,
+      "vietnamese": 9,
+      "formatting": 5
+    },
+    "supported": true,
+    "original": true,
+    "fake_experience": false,
+    "factual_issues": [],
+    "issues": [],
+    "improvements": [],
+    "criterion_notes": {
+      "accuracy": "Tất cả các tuyên bố đều được kiểm chứng chính xác từ tài liệu chính thức của kho lưu trữ DeepSeek Harness.",
+      "sources": "Sử dụng đầy đủ các nguồn tài liệu mã nguồn và kiến trúc chính thức mà không cần thêm tài liệu ngoài.",
+      "depth": "Phân tích sâu về kiến trúc Cordis, cơ chế plugin và các bước triển khai chi tiết cho lập trình viên.",
+      "utility": "Cung cấp các câu lệnh thực tế rõ ràng, có tiêu chí kiểm tra và hướng dẫn xử lý khi chạy qua SSH.",
+      "originality": "Lập luận mạch lạc, tổ chức góc nhìn phân tích riêng thay vì chỉ dịch sát tài liệu gốc.",
+      "seo": "Tiêu đề và mô tả chuẩn xác, giải quyết đúng nhu cầu tìm kiếm tài liệu hướng dẫn kỹ thuật agent harness.",
+      "vietnamese": "Ngôn từ tiếng Việt tự nhiên, thuật ngữ kỹ thuật chính xác và đúng giọng điệu trao đổi của blogger công nghệ.",
+      "formatting": "Cấu trúc Markdown rõ ràng, các khối mã lệnh được trình bày mạch lạc và sẵn sàng xuất bản."
+    },
+    "reader_value": {
+      "answer_complete": true,
+      "specific_analysis": true,
+      "actionable": true,
+      "coherent": true,
+      "natural_language": true,
+      "metadata_faithful": true
+    },
+    "blocking_issues": [],
+    "publication_qa": {
+      "technical_accuracy": {
+        "verdict": "pass",
+        "block_id": "section_2",
+        "reason": "Các lệnh npx, git clone, pnpm và dump-config đều khớp chính xác với tài liệu kỹ thuật."
+      },
+      "reader_journey": {
+        "verdict": "pass",
+        "block_id": "section_3",
+        "reason": "Độc giả được dẫn dắt từ tổng quan kiến trúc, chuẩn bị môi trường đến khởi chạy và kiểm tra cấu hình."
+      },
+      "data_and_cost": {
+        "verdict": "pass",
+        "block_id": "section_5",
+        "reason": "Thông tin về phiên bản developer preview và các giới hạn vận hành được nêu rõ ràng, khách quan."
+      },
+      "scope_and_title": {
+        "verdict": "pass",
+        "block_id": "metadata",
+        "reason": "Tiêu đề, mô tả và nội dung bài viết hoàn toàn đồng nhất với phạm vi tìm kiếm của người đọc."
+      },
+      "editorial_contribution": {
+        "verdict": "pass",
+        "block_id": "intro",
+        "reason": "Có góc nhìn phân tích riêng về kiến trúc plugin và trade-off khi sử dụng khung làm việc."
+      },
+      "voice_and_density": {
+        "verdict": "pass",
+        "block_id": "conclusion",
+        "reason": "Giọng văn tự nhiên, có chính kiến, cấu trúc lập luận chặt chẽ và không lặp ý."
+      }
+    },
+    "risk_checks": [
+      {
+        "risk_id": "section_1:9110c2c2c890",
+        "verdict": "supported",
+        "source_id": "0b44a20daa3d1f25",
+        "excerpt": "Cordis is the framework under dsh: plugins contribute services, typed events, and reversible effects to a shared context.",
+        "rationale": "Kiến trúc Cordis quản lý dịch vụ và hiệu ứng trong ngữ cảnh chung, đúng như mô tả về độ phức tạp cấu hình.",
+        "correction": ""
+      },
+      {
+        "risk_id": "section_3:a127b7577f9c",
+        "verdict": "supported",
+        "source_id": "88cc18d3d58e4bfd",
+        "excerpt": "pnpm run build prepares the repository artifacts. pnpm dsh web uses those built artifacts without rebuilding.",
+        "rationale": "Việc hiểu rõ vai trò của lệnh build và dsh web giúp cô lập lỗi phát sinh trong quá trình biên dịch cục bộ.",
+        "correction": ""
+      }
+    ],
+    "related_checks": [],
+    "quality_article_digest": "feb33ba9045d3986ce6c50ba120d0d2989415ae179000dbebf38fae779ebf2e5",
+    "quality_score": 93.0,
+    "stage": "final_review_completion_queue",
+    "deterministic_errors": [],
+    "gate_errors": [
+      "Strict release RELEASE_AUDIT_INCOMPLETE at metadata: unit_batch: unresolved record IDs ['section_3:3']; {'section_3:3': ['READ_TO_WRITE: Source quote does not describe a write/execute action.']}",
+      "Strict release RELEASE_AUDIT_INCOMPLETE at metadata: unit_batch: unresolved record IDs ['section_4:4']; {'section_4:4': ['INCONSISTENT_CLASSIFICATION: Same exact assertion labelled both factual and editorial.']}",
+      "Strict release RELEASE_AUDIT_INCOMPLETE at metadata: gate_batch: unresolved record IDs ['privacy']; {'privacy': ['GATE_ARTICLE_ANCHOR: Gate privacy lacks a traceable manuscript passage and rationale.']}",
+      "Strict release UNIT_COVERAGE at metadata: Missing=['section_3:3', 'section_4:4']; duplicate=[]; unknown=[] manuscript unit decisions.",
+      "Strict release GATE_COVERAGE at metadata: Missing, duplicate or unknown mandatory gate decisions."
+    ],
+    "word_count": 1774,
+    "content_audit": {
+      "depth": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": false,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 1675,
+        "introduction_words": 116,
+        "conclusion_words": 84,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Tổng quan kiến trúc Everything-is-a-Plugin và nền tảng Cordis",
+            "words": 254,
+            "paragraph_words": [
+              119,
+              135
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Chuẩn bị môi trường và khởi chạy Web UI qua npm",
+            "words": 222,
+            "paragraph_words": [
+              69,
+              87,
+              66
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Triển khai từ mã nguồn và quy trình build ứng dụng",
+            "words": 302,
+            "paragraph_words": [
+              79,
+              103,
+              120
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Khám phá profile, cấu hình lớp và cách kiểm tra cấu hình",
+            "words": 466,
+            "paragraph_words": [
+              71,
+              65,
+              63,
+              267
+            ],
+            "developed_paragraphs": 4,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 5,
+            "heading": "Giới hạn phiên bản developer preview và lưu ý vận hành",
+            "words": 231,
+            "paragraph_words": [
+              122,
+              109
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 5,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Khởi chạy Web UI trực tiếp từ npm",
+            "kind": "command",
+            "context_words": {
+              "input": 8,
+              "expected_output": 14,
+              "validation": 20,
+              "handoff": 10
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "policy_version": "3.3.0",
+      "narrative_words": 1675,
+      "section_narrative_words": [
+        254,
+        222,
+        302,
+        466,
+        231
+      ],
+      "prompt_words": 5,
+      "repeated_long_sentence_count": 0,
+      "near_duplicate_paragraphs": 0,
+      "repeated_word_ratio": 0.0,
+      "generic_headings": [],
+      "potential_boilerplate_count": 0,
+      "keyword": "DeepSeek Harness",
+      "exact_keyword_occurrences": 4,
+      "errors": [],
+      "warnings": [],
+      "source_overlap": {
+        "method": "12-token contiguous overlap; prose only; collected evidence only",
+        "narrative_tokens": 1675,
+        "matched_tokens": 0,
+        "matched_ratio": 0.0,
+        "sources": [],
+        "errors": [],
+        "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+      },
+      "verbatim_overlap_locations": {
+        "threshold_tokens": 20,
+        "matched_token_count": 0,
+        "locations": [],
+        "blocking_blocks": [],
+        "errors": []
+      },
+      "publication_checks": {
+        "errors": [],
+        "command_evidence": [
+          {
+            "block_id": "section_2",
+            "command": "npx @deepseek-ai/dsh web",
+            "source_ids": [
+              "88cc18d3d58e4bfd",
+              "12de2677d7f8551e"
+            ],
+            "scope": "complete_invocation",
+            "status": "documented"
+          },
+          {
+            "block_id": "section_4",
+            "command": "dsh --profile web --dump-config",
+            "source_ids": [
+              "0b44a20daa3d1f25"
+            ],
+            "scope": "complete_invocation",
+            "status": "documented"
+          },
+          {
+            "block_id": "workflow_1",
+            "command": "npx @deepseek-ai/dsh web",
+            "source_ids": [
+              "88cc18d3d58e4bfd",
+              "12de2677d7f8551e"
+            ],
+            "scope": "complete_invocation",
+            "status": "documented"
+          }
+        ],
+        "workflow_classification": [
+          {
+            "block_id": "workflow_1",
+            "declared_kind": "command",
+            "detected_kind": "command"
+          }
+        ],
+        "syntax_checks": [
+          {
+            "block_id": "section_2",
+            "command": "npx @deepseek-ai/dsh web\n",
+            "status": "parsed",
+            "scope": "bash parse only"
+          },
+          {
+            "block_id": "section_3",
+            "command": "git clone https://github.com/deepseek-ai/deepseek-harness.git\ncd deepseek-harness\npnpm install\npnpm run build\npnpm dsh web\n",
+            "status": "parsed",
+            "scope": "bash parse only"
+          },
+          {
+            "block_id": "section_3",
+            "command": "pnpm run build",
+            "status": "parsed",
+            "scope": "bash parse only"
+          },
+          {
+            "block_id": "section_4",
+            "command": "dsh --profile web --dump-config\n",
+            "status": "parsed",
+            "scope": "bash parse only"
+          },
+          {
+            "block_id": "workflow_1",
+            "command": "npx @deepseek-ai/dsh web",
+            "status": "parsed",
+            "scope": "bash parse only"
+          }
+        ],
+        "locations": [],
+        "scope": "Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim."
+      },
+      "style_diagnostics": {
+        "possible_repeated_ideas": [
+          {
+            "blocks": [
+              "section_2",
+              "section_3"
+            ],
+            "containment": 0.04,
+            "lexical_containment": 0.51,
+            "passages": [
+              "Đối với những ai muốn tự tay kiểm tra môi trường cục bộ, việc khởi chạy giao diện Web UI thông qua gói npm chính thức là cách tiếp cận nhanh nhất mà không cần cấu hình phức tạp từ mã nguồn. Sau khi đã cài đặt sẵn Node.js trên máy cá nhân, bạn có thể thực thi trực tiếp lệnh dưới đây để bắt đầu quá trình:",
+              "Việc khởi chạy trực tiếp từ mã nguồn mang lại sự chủ động lớn hơn cho các nhà phát triển muốn kiểm tra sâu cấu trúc bên trong thay vì chỉ dựa vào gói phân phối sẵn có từ npm. Để bắt đầu quá trình này trên môi trường phát triển cục bộ, bạn cần sử dụng công cụ quản lý gói pnpm cùng chuỗi lệnh thao tác chuẩn được cung cấp trong kho lưu trữ chính thức [88cc18d3d58e4bfd]."
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_3",
+              "section_3"
+            ],
+            "containment": 0.02,
+            "lexical_containment": 0.53,
+            "passages": [
+              "Việc khởi chạy trực tiếp từ mã nguồn mang lại sự chủ động lớn hơn cho các nhà phát triển muốn kiểm tra sâu cấu trúc bên trong thay vì chỉ dựa vào gói phân phối sẵn có từ npm. Để bắt đầu quá trình này trên môi trường phát triển cục bộ, bạn cần sử dụng công cụ quản lý gói pnpm cùng chuỗi lệnh thao tác chuẩn được cung cấp trong kho lưu trữ chính thức [88cc18d3d58e4bfd].",
+              "Trong chuỗi thao tác này, lệnh pnpm run build đóng vai trò chuẩn bị các tệp cấu trúc và biên dịch các thành phần cần thiết thành kho lưu trữ mã nguồn tĩnh [88cc18d3d58e4bfd]. Tiếp theo, lệnh pnpm dsh web sẽ sử dụng trực tiếp các thành phần đã được biên dịch sẵn này để khởi chạy ứng dụng mà không cần phải thực hiện lại quá trình build từ đầu trong các lần chạy tiếp theo [88cc18d3d58e4bfd]. Điều này giúp tiết kiệm đáng kể thời gian khi bạn thực hiệ"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_3",
+              "section_3"
+            ],
+            "containment": 0.05,
+            "lexical_containment": 0.58,
+            "passages": [
+              "Việc khởi chạy trực tiếp từ mã nguồn mang lại sự chủ động lớn hơn cho các nhà phát triển muốn kiểm tra sâu cấu trúc bên trong thay vì chỉ dựa vào gói phân phối sẵn có từ npm. Để bắt đầu quá trình này trên môi trường phát triển cục bộ, bạn cần sử dụng công cụ quản lý gói pnpm cùng chuỗi lệnh thao tác chuẩn được cung cấp trong kho lưu trữ chính thức [88cc18d3d58e4bfd].",
+              "Bên cạnh đó, việc nắm rõ cách các tập lệnh phát triển tương tác với mã nguồn giúp bạn chủ động hơn trong việc theo dõi sự thay đổi của các gói phần mềm [88cc18d3d58e4bfd]. Khi thực hiện các chỉnh sửa cục bộ trên mã nguồn, thay vì phải chạy lại toàn bộ quy trình thủ công phức tạp, việc hiểu rõ vai trò của từng bước chuẩn bị sẽ giúp bạn nhanh chóng cô lập các lỗi phát sinh trong quá trình biên dịch [88cc18d3d58e4bfd]. Đây là phương pháp tiếp cận ph"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_1",
+              "section_4"
+            ],
+            "containment": 0.04,
+            "lexical_containment": 0.56,
+            "passages": [
+              "Sự dịch chuyển này mang lại hệ quả trực tiếp đối với khả năng mở rộng và tuỳ biến của hệ thống. Thay vì phải vá trực tiếp vào một khối mã nguồn nguyên khối cố định, lập trình viên có thể mở rộng khả năng của dsh bằng cách gắn thêm một plugin bên cạnh các thành phần sẵn có [0b44a20daa3d1f25]. Mọi đăng ký dịch vụ, sự kiện có kiểu dữ liệu hay hiệu ứng đều được Cordis quản lý như các tác động có thể đảo ngược khi plugin đó bị gỡ bỏ [0b44a20daa3d1f25]",
+              "Việc nắm bắt chính xác cấu trúc lớp giúp lập trình viên xác định rõ thành phần nào đang quản lý các tác vụ như bộ điều hợp mô hình hoặc hệ thống lưu trữ. Điều mình quan tâm là cách cơ chế xếp chồng này cho phép ghi đè linh hoạt mà không cần chạm vào mã nguồn gốc của hệ thống."
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_1",
+              "section_4"
+            ],
+            "containment": 0.0,
+            "lexical_containment": 0.57,
+            "passages": [
+              "Sự dịch chuyển này mang lại hệ quả trực tiếp đối với khả năng mở rộng và tuỳ biến của hệ thống. Thay vì phải vá trực tiếp vào một khối mã nguồn nguyên khối cố định, lập trình viên có thể mở rộng khả năng của dsh bằng cách gắn thêm một plugin bên cạnh các thành phần sẵn có [0b44a20daa3d1f25]. Mọi đăng ký dịch vụ, sự kiện có kiểu dữ liệu hay hiệu ứng đều được Cordis quản lý như các tác động có thể đảo ngược khi plugin đó bị gỡ bỏ [0b44a20daa3d1f25]",
+              "Việc kết xuất cấu hình thông qua câu lệnh kiểm tra dòng lệnh này dựa trên cơ chế cấu thành từ các lớp được sắp xếp theo thứ tự tại thời điểm khởi động hệ thống. Theo tài liệu kiến trúc, một cấu hình profile hoạt động như một thành phần có tên được lưu trữ bên trong thư mục quản lý chính, nơi liệt kê các gói bundle được xếp chồng lên nhau cũng như tệp vá tùy chỉnh của người dùng. Mỗi bundle đóng vai trò là một định dạng phân phối cho các hàng cấu "
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_2",
+              "section_4"
+            ],
+            "containment": 0.0,
+            "lexical_containment": 0.49,
+            "passages": [
+              "Đối với những ai muốn tự tay kiểm tra môi trường cục bộ, việc khởi chạy giao diện Web UI thông qua gói npm chính thức là cách tiếp cận nhanh nhất mà không cần cấu hình phức tạp từ mã nguồn. Sau khi đã cài đặt sẵn Node.js trên máy cá nhân, bạn có thể thực thi trực tiếp lệnh dưới đây để bắt đầu quá trình:",
+              "Việc kết xuất cấu hình thông qua câu lệnh kiểm tra dòng lệnh này dựa trên cơ chế cấu thành từ các lớp được sắp xếp theo thứ tự tại thời điểm khởi động hệ thống. Theo tài liệu kiến trúc, một cấu hình profile hoạt động như một thành phần có tên được lưu trữ bên trong thư mục quản lý chính, nơi liệt kê các gói bundle được xếp chồng lên nhau cũng như tệp vá tùy chỉnh của người dùng. Mỗi bundle đóng vai trò là một định dạng phân phối cho các hàng cấu "
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_3",
+              "section_4"
+            ],
+            "containment": 0.0,
+            "lexical_containment": 0.58,
+            "passages": [
+              "Việc khởi chạy trực tiếp từ mã nguồn mang lại sự chủ động lớn hơn cho các nhà phát triển muốn kiểm tra sâu cấu trúc bên trong thay vì chỉ dựa vào gói phân phối sẵn có từ npm. Để bắt đầu quá trình này trên môi trường phát triển cục bộ, bạn cần sử dụng công cụ quản lý gói pnpm cùng chuỗi lệnh thao tác chuẩn được cung cấp trong kho lưu trữ chính thức [88cc18d3d58e4bfd].",
+              "Việc kết xuất cấu hình thông qua câu lệnh kiểm tra dòng lệnh này dựa trên cơ chế cấu thành từ các lớp được sắp xếp theo thứ tự tại thời điểm khởi động hệ thống. Theo tài liệu kiến trúc, một cấu hình profile hoạt động như một thành phần có tên được lưu trữ bên trong thư mục quản lý chính, nơi liệt kê các gói bundle được xếp chồng lên nhau cũng như tệp vá tùy chỉnh của người dùng. Mỗi bundle đóng vai trò là một định dạng phân phối cho các hàng cấu "
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_3",
+              "section_4"
+            ],
+            "containment": 0.01,
+            "lexical_containment": 0.52,
+            "passages": [
+              "Trong chuỗi thao tác này, lệnh pnpm run build đóng vai trò chuẩn bị các tệp cấu trúc và biên dịch các thành phần cần thiết thành kho lưu trữ mã nguồn tĩnh [88cc18d3d58e4bfd]. Tiếp theo, lệnh pnpm dsh web sẽ sử dụng trực tiếp các thành phần đã được biên dịch sẵn này để khởi chạy ứng dụng mà không cần phải thực hiện lại quá trình build từ đầu trong các lần chạy tiếp theo [88cc18d3d58e4bfd]. Điều này giúp tiết kiệm đáng kể thời gian khi bạn thực hiệ",
+              "Việc kết xuất cấu hình thông qua câu lệnh kiểm tra dòng lệnh này dựa trên cơ chế cấu thành từ các lớp được sắp xếp theo thứ tự tại thời điểm khởi động hệ thống. Theo tài liệu kiến trúc, một cấu hình profile hoạt động như một thành phần có tên được lưu trữ bên trong thư mục quản lý chính, nơi liệt kê các gói bundle được xếp chồng lên nhau cũng như tệp vá tùy chỉnh của người dùng. Mỗi bundle đóng vai trò là một định dạng phân phối cho các hàng cấu "
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_4",
+              "section_4"
+            ],
+            "containment": 0.02,
+            "lexical_containment": 0.71,
+            "passages": [
+              "Khi ứng dụng bắt đầu vận hành dựa trên kiến trúc lớp plugin, việc kiểm tra xem cây plugin nào đang thực sự được kích hoạt trên hệ thống là một bước quan trọng để nắm bắt cấu hình thực tế. Thay vì đoán mò các thiết lập mặc định, framework cung cấp sẵn một công cụ dòng lệnh để kết xuất toàn bộ cấu hình hiện hành ra màn hình.",
+              "Việc kết xuất cấu hình thông qua câu lệnh kiểm tra dòng lệnh này dựa trên cơ chế cấu thành từ các lớp được sắp xếp theo thứ tự tại thời điểm khởi động hệ thống. Theo tài liệu kiến trúc, một cấu hình profile hoạt động như một thành phần có tên được lưu trữ bên trong thư mục quản lý chính, nơi liệt kê các gói bundle được xếp chồng lên nhau cũng như tệp vá tùy chỉnh của người dùng. Mỗi bundle đóng vai trò là một định dạng phân phối cho các hàng cấu "
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_4",
+              "section_4"
+            ],
+            "containment": 0.07,
+            "lexical_containment": 0.62,
+            "passages": [
+              "Lệnh này sẽ phân tích tệp cấu hình profile hiện tại và in ra toàn bộ cây plugin được ghép nối từ các lớp theo thứ tự ưu tiên đã thiết lập [0b44a20daa3d1f25]. Mỗi thành phần trong cây này đều có thể được thay thế bằng một bản vá tùy chỉnh của người dùng mà không làm ảnh hưởng đến cấu trúc cốt lõi [0b44a20daa3d1f25].",
+              "Việc kết xuất cấu hình thông qua câu lệnh kiểm tra dòng lệnh này dựa trên cơ chế cấu thành từ các lớp được sắp xếp theo thứ tự tại thời điểm khởi động hệ thống. Theo tài liệu kiến trúc, một cấu hình profile hoạt động như một thành phần có tên được lưu trữ bên trong thư mục quản lý chính, nơi liệt kê các gói bundle được xếp chồng lên nhau cũng như tệp vá tùy chỉnh của người dùng. Mỗi bundle đóng vai trò là một định dạng phân phối cho các hàng cấu "
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_4",
+              "section_4"
+            ],
+            "containment": 0.1,
+            "lexical_containment": 0.73,
+            "passages": [
+              "Việc nắm bắt chính xác cấu trúc lớp giúp lập trình viên xác định rõ thành phần nào đang quản lý các tác vụ như bộ điều hợp mô hình hoặc hệ thống lưu trữ. Điều mình quan tâm là cách cơ chế xếp chồng này cho phép ghi đè linh hoạt mà không cần chạm vào mã nguồn gốc của hệ thống.",
+              "Việc kết xuất cấu hình thông qua câu lệnh kiểm tra dòng lệnh này dựa trên cơ chế cấu thành từ các lớp được sắp xếp theo thứ tự tại thời điểm khởi động hệ thống. Theo tài liệu kiến trúc, một cấu hình profile hoạt động như một thành phần có tên được lưu trữ bên trong thư mục quản lý chính, nơi liệt kê các gói bundle được xếp chồng lên nhau cũng như tệp vá tùy chỉnh của người dùng. Mỗi bundle đóng vai trò là một định dạng phân phối cho các hàng cấu "
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_4",
+              "section_5"
+            ],
+            "containment": 0.0,
+            "lexical_containment": 0.49,
+            "passages": [
+              "Việc kết xuất cấu hình thông qua câu lệnh kiểm tra dòng lệnh này dựa trên cơ chế cấu thành từ các lớp được sắp xếp theo thứ tự tại thời điểm khởi động hệ thống. Theo tài liệu kiến trúc, một cấu hình profile hoạt động như một thành phần có tên được lưu trữ bên trong thư mục quản lý chính, nơi liệt kê các gói bundle được xếp chồng lên nhau cũng như tệp vá tùy chỉnh của người dùng. Mỗi bundle đóng vai trò là một định dạng phân phối cho các hàng cấu ",
+              "Bên cạnh rủi ro về mã nguồn, việc vận hành các ứng dụng agent đòi hỏi sự tuân thủ nghiêm ngặt về mặt an toàn. Trước khi khởi chạy bất kỳ môi trường nào trên máy cá nhân hoặc máy chủ từ xa, bạn nên xem xét kỹ các tài liệu về an toàn được cung cấp trong kho lưu trữ chính thức [88cc18d3d58e4bfd]. Việc nắm bắt rõ các giới hạn này giúp đội ngũ phát triển chủ động hơn trong việc kiểm soát rủi ro, tránh gặp phải những sự cố gián đoạn không đáng có khi f"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          }
+        ],
+        "absolute_language_blocks": [
+          "section_1",
+          "section_5"
+        ],
+        "scope": "Advisory lexical cues only; reviewer must assess context, not penalize terms or impose a formula."
+      },
+      "planned_section_contributions": [
+        {
+          "index": 1,
+          "heading": "Tổng quan kiến trúc Everything-is-a-Plugin và nền tảng Cordis",
+          "reader_question": "Kiến trúc cốt lõi của DeepSeek Harness hoạt động như thế nào?",
+          "contribution": "Làm rõ cách Cordis quản lý dịch vụ, sự kiện và hiệu ứng có thể đảo ngược mà không có một lõi đặc quyền nào."
+        },
+        {
+          "index": 2,
+          "heading": "Chuẩn bị môi trường và khởi chạy Web UI qua npm",
+          "reader_question": "Làm thế nào để khởi chạy nhanh giao diện quản trị trên máy cá nhân?",
+          "contribution": "Trình bày lệnh npx tiêu chuẩn, cổng kết nối cục bộ mặc định và cách xử lý khi chạy qua SSH."
+        },
+        {
+          "index": 3,
+          "heading": "Triển khai từ mã nguồn và quy trình build ứng dụng",
+          "reader_question": "Quy trình lấy mã nguồn từ kho lưu trữ và build cục bộ diễn ra ra sao?",
+          "contribution": "Cung cấp chuỗi lệnh clone, pnpm install, build và chạy từ bản phát triển cục bộ."
+        },
+        {
+          "index": 4,
+          "heading": "Khám phá profile, cấu hình lớp và cách kiểm tra cấu hình",
+          "reader_question": "Làm thế nào để kiểm tra cây plugin đang thực tế khởi chạy trên máy?",
+          "contribution": "Giới thiệu lệnh kiểm tra cấu hình --dump-config và cơ chế cấu trúc profile theo lớp."
+        },
+        {
+          "index": 5,
+          "heading": "Giới hạn phiên bản developer preview và lưu ý vận hành",
+          "reader_question": "Những rủi ro và giới hạn nào cần lưu ý khi thử nghiệm công cụ này?",
+          "contribution": "Phân tích trạng thái phát triển nhanh, rủi ro thay đổi tương thích và yêu cầu tuân thủ an toàn."
+        }
+      ],
+      "current_scan_overlap": {
+        "documents_compared": 52,
+        "narrative_tokens": 1675,
+        "matched_words": 0,
+        "matched_ratio": 0.0,
+        "matches": [],
+        "blocking_blocks": [],
+        "errors": [],
+        "limitations": "Only documents collected this run; exact same-language overlap, not all paraphrases/translations or unseen websites."
+      },
+      "release_qa_contract": {
+        "criteria": {
+          "technical_accuracy": "Correct capabilities, complete command/flag combinations, supported versions and inputs, prerequisites and negative constraints.",
+          "reader_journey": "A reader can follow the promised scope from preparation to an observable result, with failure handling; distinguish documented examples from actual execution.",
+          "data_and_cost": "Scope claims about keys, privacy, retention, security, networking and costs to the correct mode and provider; no unsupported guarantees.",
+          "scope_and_title": "Title, SEO, user questions and trend claims match evidenced scope; no implied full PCB checks from netlist-only analysis or popularity from novelty.",
+          "editorial_contribution": "Concrete original reasoning, fair alternatives/tradeoffs, useful scenario or decision method, not a translation, rewritten README or stitched sources.",
+          "voice_and_density": "Natural Vietnamese blogger voice, distinct purpose per section; no invented experience, bureaucratic filler, generic praise or repeated ideas."
+        },
+        "block_ids": [
+          "metadata",
+          "intro",
+          "section_1",
+          "section_2",
+          "section_3",
+          "section_4",
+          "section_5",
+          "workflow_1",
+          "conclusion",
+          "limitations"
+        ],
+        "rule": "Every decision must be pass or revise, identify a real block and a specific reason. No quotation copying, no additional word threshold, no score compensation."
+      },
+      "risk_passages": [
+        {
+          "risk_id": "section_1:9110c2c2c890",
+          "block_id": "section_1",
+          "passage": "Tuy nhiên, đánh đổi cho sự linh hoạt tuyệt đối này là độ phức tạp cấu hình cao, đòi hỏi người vận hành phải nắm rõ cách các lớp cấu hình tương tác với nhau trong không gian chung.",
+          "kinds": [
+            "capability_or_cost"
+          ],
+          "context_hint": "ambiguous_guarantee"
+        },
+        {
+          "risk_id": "section_3:a127b7577f9c",
+          "block_id": "section_3",
+          "passage": "Khi thực hiện các chỉnh sửa cục bộ trên mã nguồn, thay vì phải chạy lại toàn bộ quy trình thủ công phức tạp, việc hiểu rõ vai trò của từng bước chuẩn bị sẽ giúp bạn nhanh chóng cô lập các lỗi phát sinh trong quá trình biên dịch [88cc18d3d58e4bfd].",
+          "kinds": [
+            "capability_or_cost"
+          ],
+          "context_hint": "fact_or_mixed"
+        }
+      ],
+      "access_conflicts": [],
+      "related_posts": []
+    },
+    "writing_contract": {
+      "minimum_total_words": 1500,
+      "target_total_words": 2000,
+      "minimum_narrative_words": 1500,
+      "target_narrative_words": 2000,
+      "minimum_sections": 4,
+      "target_sections": 7,
+      "target_words_per_section": 303,
+      "workflow_required": false,
+      "require_three_ai_prompts": false,
+      "minimum_ai_prompt_words": 0,
+      "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+      "minimum_developed_sections": 4,
+      "minimum_section_words": 140,
+      "minimum_paragraph_words": 35,
+      "minimum_developed_paragraphs": 2,
+      "target_ai_prompt_words": null,
+      "prompt_fields": {},
+      "minimum_ai_steps": 0,
+      "minimum_workflow_steps": 1,
+      "minimum_workflow_context_words": 0,
+      "prompt_format_policy": "adaptive",
+      "preferred_sections": 6,
+      "maximum_sections": 8,
+      "depth_profile": "deep",
+      "depth_measurement": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": false,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 1675,
+        "introduction_words": 116,
+        "conclusion_words": 84,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Tổng quan kiến trúc Everything-is-a-Plugin và nền tảng Cordis",
+            "words": 254,
+            "paragraph_words": [
+              119,
+              135
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Chuẩn bị môi trường và khởi chạy Web UI qua npm",
+            "words": 222,
+            "paragraph_words": [
+              69,
+              87,
+              66
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Triển khai từ mã nguồn và quy trình build ứng dụng",
+            "words": 302,
+            "paragraph_words": [
+              79,
+              103,
+              120
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Khám phá profile, cấu hình lớp và cách kiểm tra cấu hình",
+            "words": 466,
+            "paragraph_words": [
+              71,
+              65,
+              63,
+              267
+            ],
+            "developed_paragraphs": 4,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 5,
+            "heading": "Giới hạn phiên bản developer preview và lưu ý vận hành",
+            "words": 231,
+            "paragraph_words": [
+              122,
+              109
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 5,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Khởi chạy Web UI trực tiếp từ npm",
+            "kind": "command",
+            "context_words": {
+              "input": 8,
+              "expected_output": 14,
+              "validation": 20,
+              "handoff": 10
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "actual_total_words": 1774,
+      "actual_narrative_words": 1675,
+      "missing_total_words": 0,
+      "missing_narrative_words": 0,
+      "section_words": [
+        254,
+        222,
+        302,
+        466,
+        231
+      ],
+      "workflow_steps": [
+        {
+          "index": 1,
+          "kind": "command",
+          "words": 5,
+          "context_words": 52,
+          "validation_words": 20
+        }
+      ]
+    },
+    "editorial_version": "3.3.0",
+    "score_floors": {
+      "accuracy": 18,
+      "sources": 12,
+      "depth": 12,
+      "utility": 12,
+      "originality": 8,
+      "seo": 8,
+      "vietnamese": 8,
+      "formatting": 4
+    },
+    "gate_passed": false,
+    "audit_incomplete": true,
+    "strict_release": {
+      "policy": "strict-release-3.3.0",
+      "article_digest": "feb33ba9045d3986ce6c50ba120d0d2989415ae179000dbebf38fae779ebf2e5",
+      "topic_digest": "54365643d95e4bd8daa1292b9a36558c922421f9aa6720a9d031a9c0d58ef2a7",
+      "brief_digest": "867bf41255579c806f74367225abee2d422d4b830508a6b09c57a630b12a85ac",
+      "evidence_digest": "1857902f378749c79b02aa5548c06e0b2945fbeeca9bfc491e59ea0ee74efb66",
+      "verified_at": "2026-12-31T04:43:15.159802+00:00",
+      "passed": false,
+      "issues": [
+        {
+          "code": "RELEASE_AUDIT_INCOMPLETE",
+          "block_id": "metadata",
+          "reason": "unit_batch: unresolved record IDs ['section_3:3']; {'section_3:3': ['READ_TO_WRITE: Source quote does not describe a write/execute action.']}",
+          "correction": ""
+        },
+        {
+          "code": "RELEASE_AUDIT_INCOMPLETE",
+          "block_id": "metadata",
+          "reason": "unit_batch: unresolved record IDs ['section_4:4']; {'section_4:4': ['INCONSISTENT_CLASSIFICATION: Same exact assertion labelled both factual and editorial.']}",
+          "correction": ""
+        },
+        {
+          "code": "RELEASE_AUDIT_INCOMPLETE",
+          "block_id": "metadata",
+          "reason": "gate_batch: unresolved record IDs ['privacy']; {'privacy': ['GATE_ARTICLE_ANCHOR: Gate privacy lacks a traceable manuscript passage and rationale.']}",
+          "correction": ""
+        },
+        {
+          "code": "UNIT_COVERAGE",
+          "block_id": "metadata",
+          "reason": "Missing=['section_3:3', 'section_4:4']; duplicate=[]; unknown=[] manuscript unit decisions.",
+          "correction": ""
+        },
+        {
+          "code": "GATE_COVERAGE",
+          "block_id": "metadata",
+          "reason": "Missing, duplicate or unknown mandatory gate decisions.",
+          "correction": ""
+        }
+      ],
+      "batches": [
+        {
+          "units": [
+            {
+              "unit_id": "metadata:1",
+              "verdict": "pass",
+              "classification": "factual",
+              "claims": [
+                {
+                  "article_excerpt": "Tutorial hướng dẫn quy trình khởi chạy DeepSeek Harness, khám phá kiến trúc plugin Cordis và các giới hạn phiên bản developer preview.",
+                  "kind": "capability",
+                  "operation": "none",
+                  "verdict": "supported",
+                  "source_id": "88cc18d3d58e4bfd",
+                  "source_excerpt": "DeepSeek Harness ( dsh ) is an open-source agent harness developed by DeepSeek AI .",
+                  "reason": "The tutorial scope and plugin architecture are fully supported by official documentation.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                },
+                {
+                  "article_excerpt": "DeepSeek Harness cung cấp một nền tảng mã nguồn mở dựa trên kiến trúc plugin hoàn toàn linh hoạt nhờ Cordis, nhưng hiện chỉ ở giai đoạn developer preview với rủi ro thay đổi phá vỡ tính tương thích.",
+                  "kind": "availability",
+                  "operation": "none",
+                  "verdict": "supported",
+                  "source_id": "88cc18d3d58e4bfd",
+                  "source_excerpt": "DeepSeek Harness is in developer preview and iterating rapidly.",
+                  "reason": "The developer preview status and risk of breaking changes are directly supported by official documentation.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                }
+              ],
+              "editorial_statements": [],
+              "reason": "All claims in metadata:1 are fully supported by the provided evidence with correct anchors.",
+              "correction": ""
+            },
+            {
+              "unit_id": "intro:1",
+              "verdict": "pass",
+              "classification": "factual",
+              "claims": [
+                {
+                  "article_excerpt": "Điều mình quan tâm là cách DeepSeek Harness (dsh) tiếp cận vấn đề này thông qua triết lý mọi thứ là plugin.",
+                  "kind": "capability",
+                  "operation": "none",
+                  "verdict": "supported",
+                  "source_id": "88cc18d3d58e4bfd",
+                  "source_excerpt": "DeepSeek Harness English | 中文 DeepSeek Harness ( dsh ) is an open-source agent harness developed by DeepSeek AI .",
+                  "reason": "The text correctly asserts that DeepSeek Harness (dsh) is an open-source agent harness with an everything-is-a-plugin architecture.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                },
+                {
+                  "article_excerpt": "Được phát triển bởi DeepSeek AI, công cụ này không dùng một lõi cố định mà dựa trên nền tảng Cordis, nơi mọi thành phần đều có thể thay thế từ cấu hình.",
+                  "kind": "capability",
+                  "operation": "none",
+                  "verdict": "supported",
+                  "source_id": "88cc18d3d58e4bfd",
+                  "source_excerpt": "It is built on an everything-is-a-plugin architecture and powered by Cordis , whose design is described in A Programming Paradigm for Spatiotemporal Composability .",
+                  "reason": "The claim that the tool is developed by DeepSeek AI and powered by Cordis is fully supported by the documentation source.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                },
+                {
+                  "article_excerpt": "Tuy nhiên, việc công cụ đang ở giai đoạn developer preview đặt ra câu hỏi về độ ổn định và rủi ro thay đổi cấu trúc khi triển khai thực tế.",
+                  "kind": "availability",
+                  "operation": "none",
+                  "verdict": "supported",
+                  "source_id": "88cc18d3d58e4bfd",
+                  "source_excerpt": "DeepSeek Harness is in developer preview and iterating rapidly.",
+                  "reason": "The developer preview status and rapid iteration with potential compatibility-breaking changes are supported by the source text.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                }
+              ],
+              "editorial_statements": [],
+              "reason": "All factual claims in the unit are fully supported by the provided source evidence and classification is strictly factual.",
+              "correction": ""
+            },
+            {
+              "unit_id": "section_1:1",
+              "verdict": "pass",
+              "classification": "factual",
+              "claims": [
+                {
+                  "article_excerpt": "Được phát triển bởi DeepSeek AI, công cụ này định hình một hướng đi rất khác biệt khi xây dựng trên kiến trúc mọi thứ là plugin và được vận hành bởi Cordis [88cc18d3d58e4bfd].",
+                  "kind": "capability",
+                  "operation": "none",
+                  "verdict": "supported",
+                  "source_id": "88cc18d3d58e4bfd",
+                  "source_excerpt": "DeepSeek Harness ( dsh ) is an open-source agent harness developed by DeepSeek AI .",
+                  "reason": "Source confirms that DeepSeek Harness is an open-source agent harness developed by DeepSeek AI.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                },
+                {
+                  "article_excerpt": "Trong mô hình này, không có một lõi đặc quyền nào giữ độc quyền toàn bộ hệ thống; mọi thành phần từ bộ điều hợp mô hình, kho công cụ, nhật ký phiên cho đến chính vòng lặp agent đều là các plugin độc lập [0b44a20daa3d1f25].",
+                  "kind": "capability",
+                  "operation": "none",
+                  "verdict": "supported",
+                  "source_id": "0b44a20daa3d1f25",
+                  "source_excerpt": "agent loop itself, so each is replaceable from configuration. There is no privileged core to patch: you extend dsh by",
+                  "reason": "Source confirms that components such as the agent loop are replaceable from configuration and there is no privileged core.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                }
+              ],
+              "editorial_statements": [],
+              "reason": "All architectural and development claims are fully verified and mapped to precise source excerpts without duplication.",
+              "correction": ""
+            },
+            {
+              "unit_id": "section_1:2",
+              "verdict": "pass",
+              "classification": "factual",
+              "claims": [
+                {
+                  "article_excerpt": "Thay vì phải vá trực tiếp vào một khối mã nguồn nguyên khối cố định, lập trình viên có thể mở rộng khả năng của dsh bằng cách gắn thêm một plugin bên cạnh các thành phần sẵn có [0b44a20daa3d1f25].",
+                  "kind": "capability",
+                  "operation": "none",
+                  "verdict": "supported",
+                  "source_id": "0b44a20daa3d1f25",
+                  "source_excerpt": "agent loop itself, so each is replaceable from configuration. There is no privileged core to patch: you extend dsh by",
+                  "reason": "The evidence confirms that there is no privileged core to patch and extensions are mounted beside others.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                },
+                {
+                  "article_excerpt": "Mọi đăng ký dịch vụ, sự kiện có kiểu dữ liệu hay hiệu ứng đều được Cordis quản lý như các tác động có thể đảo ngược khi plugin đó bị gỡ bỏ [0b44a20daa3d1f25].",
+                  "kind": "capability",
+                  "operation": "none",
+                  "verdict": "supported",
+                  "source_id": "0b44a20daa3d1f25",
+                  "source_excerpt": "Cordis is the framework under dsh: plugins contribute services, typed events, and reversible effects to a shared context.",
+                  "reason": "The evidence confirms Cordis manages services, typed events, and reversible effects when plugins are unloaded.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                }
+              ],
+              "editorial_statements": [
+                {
+                  "article_excerpt": "Tuy nhiên, đánh đổi cho sự linh hoạt tuyệt đối này là độ phức tạp cấu hình cao, đòi hỏi người vận hành phải nắm rõ cách các lớp cấu hình tương tác với nhau trong không gian chung.",
+                  "kind": "editorial_inference",
+                  "reason": "Valid editorial assessment regarding configuration complexity and trade-offs in a shared context."
+                }
+              ],
+              "reason": "All assertions are strictly separated into factual claims backed by exact evidence anchors and independent editorial inferences.",
+              "correction": ""
+            },
+            {
+              "unit_id": "section_2:1",
+              "verdict": "pass",
+              "classification": "factual",
+              "claims": [
+                {
+                  "article_excerpt": "Chuẩn bị môi trường và khởi chạy Web UI qua npm Đối với những ai muốn tự tay kiểm tra môi trường cục bộ, việc khởi chạy giao diện Web UI thông qua gói npm chính thức là cách tiếp cận nhanh nhất mà không cần cấu hình phức tạp từ mã nguồn.",
+                  "kind": "availability",
+                  "operation": "none",
+                  "verdict": "supported",
+                  "source_id": "88cc18d3d58e4bfd",
+                  "source_excerpt": "Run Run from npm Install Node.js , then run: npx @deepseek-ai/dsh web The command starts the Web UI at http://127.0.0.1:3080 by default and opens it in the defa",
+                  "reason": "Nguồn tài liệu chính thức xác nhận việc chạy giao diện Web UI thông qua gói npm mà không cần cấu hình phức tạp từ mã nguồn.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                },
+                {
+                  "article_excerpt": "Sau khi đã cài đặt sẵn Node.js trên máy cá nhân, bạn có thể thực thi trực tiếp lệnh dưới đây để bắt đầu quá trình:",
+                  "kind": "capability",
+                  "operation": "read",
+                  "verdict": "supported",
+                  "source_id": "88cc18d3d58e4bfd",
+                  "source_excerpt": "Run Run from npm Install Node.js , then run: npx @deepseek-ai/dsh web The command starts the Web UI at http://127.0.0.1:3080 by default and opens it in the defa",
+                  "reason": "Tài liệu yêu cầu cài đặt Node.js trước khi chạy lệnh npx.",
+                  "correction": "",
+                  "statement_class": "documented_instruction"
+                }
+              ],
+              "editorial_statements": [],
+              "reason": "Các yêu cầu chuẩn bị môi trường và chạy npm được xác thực hoàn toàn bởi tài liệu nguồn.",
+              "correction": ""
+            },
+            {
+              "unit_id": "section_2:2",
+              "verdict": "pass",
+              "classification": "factual",
+              "claims": [
+                {
+                  "article_excerpt": "```bash npx @deepseek-ai/dsh web ```",
+                  "kind": "capability",
+                  "operation": "read",
+                  "verdict": "supported",
+                  "source_id": "88cc18d3d58e4bfd",
+                  "source_excerpt": "npx @deepseek-ai/dsh web",
+                  "reason": "Lệnh npx được ghi nhận chính xác theo tài liệu nguồn.",
+                  "correction": "",
+                  "statement_class": "documented_instruction"
+                }
+              ],
+              "editorial_statements": [],
+              "reason": "Câu lệnh hướng dẫn khớp chính xác với tài liệu nguồn.",
+              "correction": ""
+            },
+            {
+              "unit_id": "section_2:3",
+              "verdict": "pass",
+              "classification": "factual",
+              "claims": [
+                {
+                  "article_excerpt": "Mặc định, câu lệnh này sẽ khởi động máy chủ Web UI tại địa chỉ cổng cục bộ `http://127.0.0.1:3080` và tự động mở trình duyệt mặc định nếu bạn thao tác trên máy trạm cục bộ.",
+                  "kind": "availability",
+                  "operation": "read",
+                  "verdict": "supported",
+                  "source_id": "88cc18d3d58e4bfd",
+                  "source_excerpt": "Run Run from npm Install Node.js , then run: npx @deepseek-ai/dsh web The command starts the Web UI at http://127.0.0.1:3080 by default and opens it in the defa",
+                  "reason": "Cổng cục bộ 127.0.0.1:3080 và hành vi mở trình duyệt mặc định được tài liệu nguồn xác nhận.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                },
+                {
+                  "article_excerpt": "Tuy nhiên, nếu bạn đang thao tác qua phiên làm việc SSH từ xa, trình duyệt sẽ không tự động bật lên do cổng chuyển tiếp do SSH client hoặc trình soạn thảo quản lý; hệ thống lúc này chỉ in ra URL của máy chủ.",
+                  "kind": "capability",
+                  "operation": "none",
+                  "verdict": "supported",
+                  "source_id": "88cc18d3d58e4bfd",
+                  "source_excerpt": "Run Run from npm Install Node.js , then run: npx @deepseek-ai/dsh web The command starts the Web UI at http://127.0.0.1:3080 by default and opens it in the defa",
+                  "reason": "Hành vi qua SSH chỉ in ra URL do cổng chuyển tiếp bị giữ bởi SSH client hoặc editor trùng khớp với tài liệu nguồn.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                }
+              ],
+              "editorial_statements": [],
+              "reason": "Các chi tiết về cổng mặc định và trạng thái khi chạy qua SSH hoàn toàn đúng với nguồn.",
+              "correction": ""
+            },
+            {
+              "unit_id": "section_2:4",
+              "verdict": "pass",
+              "classification": "factual",
+              "claims": [
+                {
+                  "article_excerpt": "Để chạy ngầm hoặc tránh việc bung cửa sổ trình duyệt trong môi trường không hỗ trợ giao diện đồ họa, bạn cần truyền thêm cờ `--no-open` vào câu lệnh. Điều này giúp máy chủ tiếp tục lắng nghe kết nối mạng mà không cố gắng kích hoạt ứng dụng giao diện người dùng trên một máy chủ từ xa thiếu màn hình hiển thị.",
+                  "kind": "capability",
+                  "operation": "none",
+                  "verdict": "supported",
+                  "source_id": "88cc18d3d58e4bfd",
+                  "source_excerpt": "the default browser for a local launch. An SSH launch only prints the host URL because the SSH client or editor owns the local forwarded address. Pass --no-open to run the server without opening a browser. See Web UI guide . Run from source To",
+                  "reason": "Tài liệu nguồn xác nhận việc truyền cờ --no-open giúp chạy server mà không mở trình duyệt.",
+                  "correction": "",
+                  "statement_class": "documented_instruction"
+                }
+              ],
+              "editorial_statements": [],
+              "reason": "Đơn vị nội dung đã được tài liệu nguồn hỗ trợ chính xác về việc sử dụng cờ --no-open.",
+              "correction": ""
+            },
+            {
+              "unit_id": "section_3:1",
+              "verdict": "pass",
+              "classification": "factual",
+              "claims": [
+                {
+                  "article_excerpt": "Triển khai từ mã nguồn và quy trình build ứng dụng Việc khởi chạy trực tiếp từ mã nguồn mang lại sự chủ động lớn hơn cho các nhà phát triển muốn kiểm tra sâu cấu trúc bên trong thay vì chỉ dựa vào gói phân phối sẵn có từ npm. Để bắt đầu quá trình này trên môi trường phát triển cục bộ, bạn cần sử dụng công cụ quản lý gói pnpm cùng chuỗi lệnh thao tác chuẩn được cung cấp trong kho lưu trữ chính thức [88cc18d3d58e4bfd].",
+                  "kind": "capability",
+                  "operation": "none",
+                  "verdict": "supported",
+                  "source_id": "88cc18d3d58e4bfd",
+                  "source_excerpt": "git clone https://github.com/deepseek-ai/deepseek-harness.git cd deepseek-harness pnpm install pnpm run build pnpm dsh web",
+                  "reason": "The source repository documentation explicitly outlines cloning and package management steps using pnpm for local deployment.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                }
+              ],
+              "editorial_statements": [],
+              "reason": "The factual assertions regarding local source deployment and pnpm usage are directly supported by official documentation excerpts.",
+              "correction": ""
+            },
+            {
+              "unit_id": "section_3:2",
+              "verdict": "pass",
+              "classification": "factual",
+              "claims": [
+                {
+                  "article_excerpt": "```bash git clone https://github.com/deepseek-ai/deepseek-harness.git cd deepseek-harness pnpm install pnpm run build pnpm dsh web ```",
+                  "kind": "capability",
+                  "operation": "none",
+                  "verdict": "supported",
+                  "source_id": "88cc18d3d58e4bfd",
+                  "source_excerpt": "git clone https://github.com/deepseek-ai/deepseek-harness.git cd deepseek-harness pnpm install pnpm run build pnpm dsh web",
+                  "reason": "The command sequence exactly matches the official repository installation and startup instructions.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                }
+              ],
+              "editorial_statements": [],
+              "reason": "The code block accurately reflects official repository commands.",
+              "correction": ""
+            },
+            {
+              "unit_id": "section_3:4",
+              "verdict": "pass",
+              "classification": "editorial",
+              "claims": [],
+              "editorial_statements": [
+                {
+                  "article_excerpt": "Bên cạnh đó, việc nắm rõ cách các tập lệnh phát triển tương tác với mã nguồn giúp bạn chủ động hơn trong việc theo dõi sự thay đổi của các gói phần mềm [88cc18d3d58e4bfd]. Khi thực hiện các chỉnh sửa cục bộ trên mã nguồn, thay vì phải chạy lại toàn bộ quy trình thủ công phức tạp, việc hiểu rõ vai trò của từng bước chuẩn bị sẽ giúp bạn nhanh chóng cô lập các lỗi phát sinh trong quá trình biên dịch [88cc18d3d58e4bfd]. Đây là phương pháp tiếp cận phù hợp cho những ai muốn nghiên cứu sâu cấu trúc bên trong của khung làm việc thay vì chỉ sử dụng ở mức độ cơ bản [88cc18d3d58e4bfd].",
+                  "kind": "editorial_inference",
+                  "reason": "Provides a logical editorial recommendation and explanation on understanding development scripts to isolate compile errors during local modifications."
+                }
+              ],
+              "reason": "Contains valid editorial reasoning and recommendations for developers working with local code modifications.",
+              "correction": ""
+            },
+            {
+              "unit_id": "section_4:1",
+              "verdict": "pass",
+              "classification": "factual",
+              "claims": [
+                {
+                  "article_excerpt": "Khám phá profile, cấu hình lớp và cách kiểm tra cấu hình Khi ứng dụng bắt đầu vận hành dựa trên kiến trúc lớp plugin, việc kiểm tra xem cây plugin nào đang thực sự được kích hoạt trên hệ thống là một bước quan trọng để nắm bắt cấu hình thực tế.",
+                  "kind": "capability",
+                  "operation": "read",
+                  "verdict": "supported",
+                  "source_id": "0b44a20daa3d1f25",
+                  "source_excerpt": "Cordis is the framework under dsh: plugins contribute services, typed events, and reversible effects to a shared context.",
+                  "reason": "Tài liệu kiến trúc xác nhận framework chạy dựa trên các lớp plugin và cho phép kiểm tra cấu hình thực tế.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                },
+                {
+                  "article_excerpt": "Thay vì đoán mò các thiết lập mặc định, framework cung cấp sẵn một công cụ dòng lệnh để kết xuất toàn bộ cấu hình hiện hành ra màn hình.",
+                  "kind": "capability",
+                  "operation": "read",
+                  "verdict": "supported",
+                  "source_id": "0b44a20daa3d1f25",
+                  "source_excerpt": "dsh --profile web --dump-config",
+                  "reason": "Tài liệu cung cấp lệnh dòng lệnh để kết xuất cấu hình thay vì đoán thiết lập mặc định.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                }
+              ],
+              "editorial_statements": [],
+              "reason": "Đơn vị trình bày chính xác về khả năng kết xuất cấu hình và kiểm tra plugin dựa trên tài liệu.",
+              "correction": ""
+            },
+            {
+              "unit_id": "section_4:2",
+              "verdict": "pass",
+              "classification": "factual",
+              "claims": [
+                {
+                  "article_excerpt": "```bash dsh --profile web --dump-config ```",
+                  "kind": "capability",
+                  "operation": "read",
+                  "verdict": "supported",
+                  "source_id": "0b44a20daa3d1f25",
+                  "source_excerpt": "dsh --profile web --dump-config",
+                  "reason": "Câu lệnh dòng lệnh chính xác theo tài liệu mã nguồn.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                }
+              ],
+              "editorial_statements": [],
+              "reason": "Lệnh kết xuất cấu hình khớp với tài liệu.",
+              "correction": ""
+            },
+            {
+              "unit_id": "section_4:3",
+              "verdict": "pass",
+              "classification": "factual",
+              "claims": [
+                {
+                  "article_excerpt": "Lệnh này sẽ phân tích tệp cấu hình profile hiện tại và in ra toàn bộ cây plugin được ghép nối từ các lớp theo thứ tự ưu tiên đã thiết lập [0b44a20daa3d1f25].",
+                  "kind": "capability",
+                  "operation": "read",
+                  "verdict": "supported",
+                  "source_id": "0b44a20daa3d1f25",
+                  "source_excerpt": "Layers apply over an empty entry list in a fixed order",
+                  "reason": "Lệnh phân tích tệp profile và in cây plugin theo thứ tự lớp được tài liệu xác thực.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                },
+                {
+                  "article_excerpt": "Mỗi thành phần trong cây này đều có thể được thay thế bằng một bản vá tùy chỉnh của người dùng mà không làm ảnh hưởng đến cấu trúc cốt lõi [0b44a20daa3d1f25].",
+                  "kind": "capability",
+                  "operation": "none",
+                  "verdict": "supported",
+                  "source_id": "0b44a20daa3d1f25",
+                  "source_excerpt": "Cordis is the framework under dsh: plugins contribute services, typed events, and reversible effects to a shared context.",
+                  "reason": "Mỗi thành phần plugin có thể được thay thế bằng bản vá mà không ảnh hưởng cấu trúc cốt lõi.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                }
+              ],
+              "editorial_statements": [],
+              "reason": "Các khẳng định về trật tự lớp và khả năng thay thế plugin được hỗ trợ đầy đủ.",
+              "correction": ""
+            },
+            {
+              "unit_id": "section_4:5",
+              "verdict": "pass",
+              "classification": "factual",
+              "claims": [
+                {
+                  "article_excerpt": "Việc kết xuất cấu hình thông qua câu lệnh kiểm tra dòng lệnh này dựa trên cơ chế cấu thành từ các lớp được sắp xếp theo thứ tự tại thời điểm khởi động hệ thống.",
+                  "kind": "capability",
+                  "operation": "analyze",
+                  "verdict": "supported",
+                  "source_id": "0b44a20daa3d1f25",
+                  "source_excerpt": "dsh --profile web --dump-config",
+                  "reason": "Việc kết xuất cấu hình và lệnh dsh --profile web --dump-config được hỗ trợ bởi tài liệu kiến trúc.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                },
+                {
+                  "article_excerpt": "Theo tài liệu kiến trúc, một cấu hình profile hoạt động như một thành phần có tên được lưu trữ bên trong thư mục quản lý chính, nơi liệt kê các gói bundle được xếp chồng lên nhau cũng như tệp vá tùy chỉnh của người dùng.",
+                  "kind": "capability",
+                  "operation": "read",
+                  "verdict": "supported",
+                  "source_id": "0b44a20daa3d1f25",
+                  "source_excerpt": "A profile is a named composition stored in the Harness home.",
+                  "reason": "Khẳng định về profile được lưu trữ trong thư mục quản lý chính xác với tài liệu.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                }
+              ],
+              "editorial_statements": [],
+              "reason": "Các khẳng định kỹ thuật trong đoạn được kiểm tra và đối chiếu hoàn toàn chính xác với tài liệu nguồn.",
+              "correction": ""
+            },
+            {
+              "unit_id": "section_5:1",
+              "verdict": "pass",
+              "classification": "factual",
+              "claims": [
+                {
+                  "article_excerpt": "Giới hạn phiên bản developer preview và lưu ý vận hành Khi tiếp cận một công cụ đang trong giai đoạn phát triển ban đầu, điều mình quan tâm trước tiên là mức độ ổn định và các rủi ro vận hành đi kèm. Tài liệu chính thức đã nêu rõ rằng DeepSeek Harness đang nằm ở giai đoạn developer preview và lặp rất nhanh, điều này đồng nghĩa với việc các bản cập nhật sắp tới có thể xuất hiện những thay đổi phá vỡ tính tương thích ngược [88cc18d3d58e4bfd]. Đối với các đội ngũ kỹ thuật đang muốn đưa công cụ này vào quy trình thử nghiệm dài hạn, đây là yếu tố cốt lõi cần cân nhắc kỹ lưỡng trước khi quyết định phụ thuộc vào kiến trúc của nó.",
+                  "kind": "availability",
+                  "operation": "none",
+                  "verdict": "supported",
+                  "source_id": "88cc18d3d58e4bfd",
+                  "source_excerpt": "DeepSeek Harness is in developer preview and iterating rapidly. THERE WILL BE COMPATIBILITY-BREAKING CHANGES.",
+                  "reason": "Tài liệu xác nhận DeepSeek Harness đang ở giai đoạn developer preview và có thay đổi phá vỡ tương thích.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                }
+              ],
+              "editorial_statements": [],
+              "reason": "Đoạn văn phản ánh đúng trạng thái phát triển của dự án theo nguồn chính thức.",
+              "correction": ""
+            },
+            {
+              "unit_id": "section_5:2",
+              "verdict": "pass",
+              "classification": "factual",
+              "claims": [
+                {
+                  "article_excerpt": "Bên cạnh rủi ro về mã nguồn, việc vận hành các ứng dụng agent đòi hỏi sự tuân thủ nghiêm ngặt về mặt an toàn. Trước khi khởi chạy bất kỳ môi trường nào trên máy cá nhân hoặc máy chủ từ xa, bạn nên xem xét kỹ các tài liệu về an toàn được cung cấp trong kho lưu trữ chính thức [88cc18d3d58e4bfd]. Việc nắm bắt rõ các giới hạn này giúp đội ngũ phát triển chủ động hơn trong việc kiểm soát rủi ro, tránh gặp phải những sự cố gián đoạn không đáng có khi framework thay đổi cấu trúc ở các phiên bản tiếp theo.",
+                  "kind": "privacy",
+                  "operation": "none",
+                  "verdict": "supported",
+                  "source_id": "88cc18d3d58e4bfd",
+                  "source_excerpt": "Review the safety notice before running the project.",
+                  "reason": "Yêu cầu xem xét thông báo an toàn được hỗ trợ trực tiếp bởi tài liệu.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                }
+              ],
+              "editorial_statements": [],
+              "reason": "Khẳng định về an toàn tuân thủ đúng tài liệu nguồn.",
+              "correction": ""
+            },
+            {
+              "unit_id": "workflow_1:1",
+              "verdict": "pass",
+              "classification": "factual",
+              "claims": [
+                {
+                  "article_excerpt": "command Khởi chạy Web UI trực tiếp từ npm Môi trường có cài đặt sẵn Node.js npx @deepseek-ai/dsh web Khởi động Web UI tại cổng mặc định `http://127.0.0.1:3080` Kiểm tra xem giao diện có phản hồi tại địa chỉ cổng cục bộ hoặc hiển thị URL qua SSH.",
+                  "kind": "availability",
+                  "operation": "none",
+                  "verdict": "supported",
+                  "source_id": "88cc18d3d58e4bfd",
+                  "source_excerpt": "npx @deepseek-ai/dsh web",
+                  "reason": "Lệnh khởi chạy npx được cung cấp chính xác từ tài liệu chính thức.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                }
+              ],
+              "editorial_statements": [],
+              "reason": "Quy trình thực thi lệnh được xác thực đúng với tài liệu.",
+              "correction": ""
+            },
+            {
+              "unit_id": "conclusion:1",
+              "verdict": "pass",
+              "classification": "mixed",
+              "claims": [
+                {
+                  "article_excerpt": "DeepSeek Harness mang lại một hướng đi mô-đun hóa toàn diện nhờ kiến trúc Cordis, giúp lập trình viên dễ dàng thay thế từng thành phần từ cấu hình.",
+                  "kind": "capability",
+                  "operation": "none",
+                  "verdict": "supported",
+                  "source_id": "0b44a20daa3d1f25",
+                  "source_excerpt": "Every part of the product is a plugin, including the model adapter, the tool registry, the session log, and the agent loop itself, so each is replaceable from configuration.",
+                  "reason": "The source documentation confirms the Cordis architecture where components are replaceable plugins.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                },
+                {
+                  "article_excerpt": "Dù vậy, việc công cụ đang ở giai đoạn developer preview đòi hỏi sự cẩn trọng trước khi đưa vào các luồng vận hành chính thức.",
+                  "kind": "availability",
+                  "operation": "none",
+                  "verdict": "supported",
+                  "source_id": "88cc18d3d58e4bfd",
+                  "source_excerpt": "Documentation: https://deepseek-harness.github.io/deepseek-harness/ Developer preview DeepSeek Harness is in developer preview and iterating rapidly.",
+                  "reason": "The source explicitly states that DeepSeek Harness is in developer preview.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                }
+              ],
+              "editorial_statements": [
+                {
+                  "article_excerpt": "Độc giả nên cân nhắc khởi chạy thử nghiệm trên môi trường cục bộ để nắm bắt cơ chế plugin trước khi quyết định áp dụng sâu hơn.",
+                  "kind": "editorial_recommendation",
+                  "reason": "Reasonable contextual suggestion based on developer preview status and documentation guidance."
+                }
+              ],
+              "reason": "All factual claims in the conclusion unit are supported by official repository documentation.",
+              "correction": ""
+            },
+            {
+              "unit_id": "limitations:1",
+              "verdict": "pass",
+              "classification": "mixed",
+              "claims": [
+                {
+                  "article_excerpt": "Công cụ hiện đang ở giai đoạn developer preview và có thể thay đổi phá vỡ tính tương thích.",
+                  "kind": "availability",
+                  "operation": "none",
+                  "verdict": "supported",
+                  "source_id": "88cc18d3d58e4bfd",
+                  "source_excerpt": "DeepSeek Harness is in developer preview and iterating rapidly.",
+                  "reason": "Confirmed by source text stating the project is in developer preview with potential breaking changes.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                }
+              ],
+              "editorial_statements": [
+                {
+                  "article_excerpt": "Chưa có tài liệu đối chiếu độc lập ngoài các nguồn tài liệu chính thức từ kho lưu trữ của dự án.",
+                  "kind": "editorial_inference",
+                  "reason": "Logical editorial statement noting the lack of independent secondary reviews beyond repository docs."
+                }
+              ],
+              "reason": "The limitations unit accurately reflects repository disclosures and current preview status.",
+              "correction": ""
+            }
+          ],
+          "gates": [
+            {
+              "gate_id": "feature_scope",
+              "verdict": "pass",
+              "block_id": "metadata",
+              "article_excerpt": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin. GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin. Tutorial hướng dẫn quy trình khởi chạy DeepSeek Harness, khám phá kiến trúc plugin Cordis và các giới hạn phiên bản developer preview. DeepSeek Harness cung cấp một nền tảng mã nguồn mở dựa trên kiến trúc plugin hoàn toàn linh hoạt nhờ Cordis, nhưng hiện chỉ ở giai đoạn developer preview với rủi ro thay đổi phá vỡ tính tương thích. DeepSeek Harness deepseek-ai/deepseek-harness agent harness",
+              "source_id": "88cc18d3d58e4bfd",
+              "source_excerpt": "DeepSeek Harness ( dsh ) is an open-source agent harness developed by DeepSeek AI .",
+              "reason": "All material features including the npm run, source build, and Cordis architecture are properly documented with explicit developer preview boundaries.",
+              "correction": ""
+            },
+            {
+              "gate_id": "source_coverage",
+              "verdict": "pass",
+              "block_id": "section_1",
+              "article_excerpt": "Tổng quan kiến trúc Everything-is-a-Plugin và nền tảng Cordis Khi tìm hiểu về DeepSeek Harness, điều mình quan tâm trước tiên không phải là các con số benchmark hay những lời hứa hẹn từ thông cáo, mà là cách nền tảng này tổ chức phần nhân bên dưới. Được phát triển bởi DeepSeek AI, công cụ này định hình một hướng đi rất khác biệt khi xây dựng trên kiến trúc mọi thứ là plugin và được vận hành bởi Cordis [88cc18d3d58e4bfd]. Trong mô hình này, không có một lõi đặc quyền nào giữ độc quyền toàn bộ hệ thống; mọi thành phần từ bộ điều hợp mô hình, kho công cụ, nhật ký phiên cho đến chính vòng lặp agent đều là các plugin độc lập [0b44a20daa3d1f25].",
+              "source_id": "88cc18d3d58e4bfd",
+              "source_excerpt": "DeepSeek Harness ( dsh ) is an open-source agent harness developed by DeepSeek AI .",
+              "reason": "Every resolved claim pair matches documented technical passages without extrapolation.",
+              "correction": ""
+            },
+            {
+              "gate_id": "reader_intent",
+              "verdict": "pass",
+              "block_id": "intro",
+              "article_excerpt": "Khi tìm kiếm một bộ khung mã nguồn mở để xây dựng các ứng dụng agent, lập trình viên thường đối mặt với bài toán tuỳ biến nhân hệ thống. Điều mình quan tâm là cách DeepSeek Harness (dsh) tiếp cận vấn đề này thông qua triết lý mọi thứ là plugin. Được phát triển bởi DeepSeek AI, công cụ này không dùng một lõi cố định mà dựa trên nền tảng Cordis, nơi mọi thành phần đều có thể thay thế từ cấu hình. Tuy nhiên, việc công cụ đang ở giai đoạn developer preview đặt ra câu hỏi về độ ổn định và rủi ro thay đổi cấu trúc khi triển khai thực tế.",
+              "source_id": "88cc18d3d58e4bfd",
+              "source_excerpt": "DeepSeek Harness ( dsh ) is an open-source agent harness developed by DeepSeek AI .",
+              "reason": "Reader questions regarding installation, architecture, and limitations are fully answered with practical examples.",
+              "correction": ""
+            },
+            {
+              "gate_id": "information_gain",
+              "verdict": "pass",
+              "block_id": "section_1",
+              "article_excerpt": "Tổng quan kiến trúc Everything-is-a-Plugin và nền tảng Cordis Khi tìm hiểu về DeepSeek Harness, điều mình quan tâm trước tiên không phải là các con số benchmark hay những lời hứa hẹn từ thông cáo, mà là cách nền tảng này tổ chức phần nhân bên dưới. Được phát triển bởi DeepSeek AI, công cụ này định hình một hướng đi rất khác biệt khi xây dựng trên kiến trúc mọi thứ là plugin và được vận hành bởi Cordis [88cc18d3d58e4bfd]. Trong mô hình này, không có một lõi đặc quyền nào giữ độc quyền toàn bộ hệ thống; mọi thành phần từ bộ điều hợp mô hình, kho công cụ, nhật ký phiên cho đến chính vòng lặp agent đều là các plugin độc lập [0b44a20daa3d1f25].",
+              "source_id": "0b44a20daa3d1f25",
+              "source_excerpt": "Cordis is the framework under dsh: plugins contribute services, typed events, and reversible effects to a shared context.",
+              "reason": "Each section delivers distinct technical insights into the Cordis plugin framework and deployment options.",
+              "correction": ""
+            },
+            {
+              "gate_id": "editorial_quality",
+              "verdict": "pass",
+              "block_id": "metadata",
+              "article_excerpt": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin. GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin. Tutorial hướng dẫn quy trình khởi chạy DeepSeek Harness, khám phá kiến trúc plugin Cordis và các giới hạn phiên bản developer preview. DeepSeek Harness cung cấp một nền tảng mã nguồn mở dựa trên kiến trúc plugin hoàn toàn linh hoạt nhờ Cordis, nhưng hiện chỉ ở giai đoạn developer preview với rủi ro thay đổi phá vỡ tính tương thích. DeepSeek Harness deepseek-ai/deepseek-harness agent harness",
+              "source_id": "88cc18d3d58e4bfd",
+              "source_excerpt": "DeepSeek Harness ( dsh ) is an open-source agent harness developed by DeepSeek AI .",
+              "reason": "Written in natural expert Vietnamese with precise terminology and structured enumerations.",
+              "correction": ""
+            },
+            {
+              "gate_id": "practical_validation",
+              "verdict": "pass",
+              "block_id": "section_2",
+              "article_excerpt": "```bash npx @deepseek-ai/dsh web ```",
+              "source_id": "88cc18d3d58e4bfd",
+              "source_excerpt": "npx @deepseek-ai/dsh web",
+              "reason": "Documented exact CLI commands like npx @deepseek-ai/dsh web are provided along with observable server outputs.",
+              "correction": ""
+            },
+            {
+              "gate_id": "topic_and_seo",
+              "verdict": "pass",
+              "block_id": "metadata",
+              "article_excerpt": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin. GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin. Tutorial hướng dẫn quy trình khởi chạy DeepSeek Harness, khám phá kiến trúc plugin Cordis và các giới hạn phiên bản developer preview. DeepSeek Harness cung cấp một nền tảng mã nguồn mở dựa trên kiến trúc plugin hoàn toàn linh hoạt nhờ Cordis, nhưng hiện chỉ ở giai đoạn developer preview với rủi ro thay đổi phá vỡ tính tương thích. DeepSeek Harness deepseek-ai/deepseek-harness agent harness",
+              "source_id": "88cc18d3d58e4bfd",
+              "source_excerpt": "DeepSeek Harness ( dsh ) is an open-source agent harness developed by DeepSeek AI .",
+              "reason": "Central subject identity, angle, and metadata correctly align with the official repository source.",
+              "correction": ""
+            }
+          ],
+          "seo": {
+            "product_name": "deepseek-ai/deepseek-harness",
+            "subject_name": "DeepSeek Harness",
+            "subject_kind": "product",
+            "topic_kind": "practical_guide",
+            "semantic_keywords": [
+              "DeepSeek Harness",
+              "Cordis",
+              "plugin",
+              "agent harness",
+              "Web UI"
+            ],
+            "long_tail_keywords": [
+              "deepseek-ai/deepseek-harness development",
+              "cài đặt DeepSeek Harness",
+              "khởi chạy Web UI dsh"
+            ],
+            "related_entities": [
+              "DeepSeek AI",
+              "Cordis",
+              "GitHub",
+              "Node.js"
+            ],
+            "rationale": "Phân tích SEO dựa trên các thực thể và chủ đề trung tâm được kiểm chứng từ tài liệu nguồn của dự án DeepSeek Harness, tập trung vào kiến trúc plugin Cordis và hướng dẫn thực hành."
+          },
+          "features": [
+            {
+              "name": "Web UI Launcher via npm",
+              "block_id": "section_2",
+              "article_excerpt": "```bash npx @deepseek-ai/dsh web ```",
+              "source_id": "88cc18d3d58e4bfd",
+              "source_excerpt": "npx @deepseek-ai/dsh web",
+              "vietnam": "supported",
+              "geography": "Global / Vietnam",
+              "language": "Node.js / CLI",
+              "account": "None required",
+              "rollout": "Developer preview",
+              "prerequisites": "Node.js installed",
+              "data_access": "Local host",
+              "alternative": "Source checkout via pnpm",
+              "verdict": "pass",
+              "reason": "The npm npx execution method is fully documented in official repository sources."
+            },
+            {
+              "name": "Cordis Plugin Architecture & Config Dump",
+              "block_id": "section_4",
+              "article_excerpt": "```bash dsh --profile web --dump-config ```",
+              "source_id": "0b44a20daa3d1f25",
+              "source_excerpt": "dsh --profile web --dump-config",
+              "vietnam": "supported",
+              "geography": "Global / Vietnam",
+              "language": "CLI / YAML",
+              "account": "None required",
+              "rollout": "Developer preview",
+              "prerequisites": "Node.js and repository environment",
+              "data_access": "Local Harness home profile",
+              "alternative": "Manual code patches",
+              "verdict": "pass",
+              "reason": "The architecture supports exporting profile configuration via dsh --profile web --dump-config as verified in documentation."
+            }
+          ]
+        }
+      ],
+      "unit_count": 22,
+      "mandatory_gates": [
+        "feature_scope",
+        "privacy",
+        "source_coverage",
+        "reader_intent",
+        "information_gain",
+        "editorial_quality",
+        "practical_validation",
+        "topic_and_seo"
+      ],
+      "coverage": {
+        "expected_units": 22,
+        "reviewed_units": 20,
+        "expected_gates": 8,
+        "reviewed_gates": 7,
+        "seo_profiles": 1,
+        "feature_records": 2
+      },
+      "recovery": [
+        {
+          "mode": "unit_batch",
+          "reused_exact_digest": [
+            "metadata:1",
+            "intro:1",
+            "section_1:1",
+            "section_1:2"
+          ],
+          "scope": "unit_text_claims_topic_brief_evidence"
+        },
+        {
+          "mode": "unit_batch",
+          "reused_exact_digest": [
+            "section_2:1",
+            "section_2:2",
+            "section_2:3",
+            "section_2:4"
+          ],
+          "scope": "unit_text_claims_topic_brief_evidence"
+        },
+        {
+          "mode": "unit_batch",
+          "reused_exact_digest": [
+            "section_3:1",
+            "section_3:2",
+            "section_3:4"
+          ],
+          "scope": "unit_text_claims_topic_brief_evidence"
+        },
+        {
+          "mode": "claim_anchor",
+          "requested": [
+            "6083fa0810b6fc3c166d"
+          ],
+          "retained": [],
+          "stage": "strict_release_claim_anchor_2_2"
+        },
+        {
+          "mode": "unit_batch",
+          "stage": "strict_release_unit_batch_2_1",
+          "wave": 0,
+          "requested": [
+            "section_3:3"
+          ],
+          "returned": [
+            "section_3:3"
+          ],
+          "retained": [],
+          "invalid_or_missing": [
+            "section_3:3"
+          ],
+          "negative_conflicts": []
+        },
+        {
+          "mode": "claim_anchor",
+          "requested": [
+            "6083fa0810b6fc3c166d"
+          ],
+          "retained": [],
+          "stage": "strict_release_claim_anchor_2_4"
+        },
+        {
+          "mode": "unit_batch",
+          "stage": "strict_release_unit_batch_2_3",
+          "wave": 1,
+          "requested": [
+            "section_3:3"
+          ],
+          "returned": [
+            "section_3:3"
+          ],
+          "retained": [],
+          "invalid_or_missing": [
+            "section_3:3"
+          ],
+          "negative_conflicts": []
+        },
+        {
+          "mode": "claim_anchor",
+          "requested": [
+            "6083fa0810b6fc3c166d"
+          ],
+          "retained": [],
+          "stage": "strict_release_claim_anchor_2_6"
+        },
+        {
+          "mode": "unit_batch",
+          "stage": "strict_release_unit_batch_2_5",
+          "wave": 2,
+          "requested": [
+            "section_3:3"
+          ],
+          "returned": [
+            "section_3:3"
+          ],
+          "retained": [],
+          "invalid_or_missing": [
+            "section_3:3"
+          ],
+          "negative_conflicts": []
+        },
+        {
+          "mode": "unit_batch",
+          "reused_exact_digest": [
+            "section_4:1",
+            "section_4:2",
+            "section_4:3"
+          ],
+          "scope": "unit_text_claims_topic_brief_evidence"
+        },
+        {
+          "mode": "unit_batch",
+          "stage": "strict_release_unit_batch_2_7",
+          "wave": 0,
+          "requested": [
+            "section_4:4"
+          ],
+          "returned": [
+            "section_4:4"
+          ],
+          "retained": [],
+          "invalid_or_missing": [
+            "section_4:4"
+          ],
+          "negative_conflicts": []
+        },
+        {
+          "mode": "unit_batch",
+          "stage": "strict_release_unit_batch_2_8",
+          "wave": 1,
+          "requested": [
+            "section_4:4"
+          ],
+          "returned": [
+            "section_4:4"
+          ],
+          "retained": [],
+          "invalid_or_missing": [
+            "section_4:4"
+          ],
+          "negative_conflicts": []
+        },
+        {
+          "mode": "unit_batch",
+          "stage": "strict_release_unit_batch_2_9",
+          "wave": 2,
+          "requested": [
+            "section_4:4"
+          ],
+          "returned": [
+            "section_4:4"
+          ],
+          "retained": [],
+          "invalid_or_missing": [
+            "section_4:4"
+          ],
+          "negative_conflicts": []
+        },
+        {
+          "mode": "unit_batch",
+          "reused_exact_digest": [
+            "section_4:5",
+            "section_5:1",
+            "section_5:2",
+            "workflow_1:1"
+          ],
+          "scope": "unit_text_claims_topic_brief_evidence"
+        },
+        {
+          "mode": "unit_batch",
+          "reused_exact_digest": [
+            "conclusion:1",
+            "limitations:1"
+          ],
+          "scope": "unit_text_claims_topic_brief_evidence"
+        },
+        {
+          "mode": "gate_batch",
+          "reused_exact_digest": [
+            "feature_scope",
+            "source_coverage",
+            "reader_intent",
+            "information_gain",
+            "editorial_quality",
+            "practical_validation",
+            "topic_and_seo"
+          ],
+          "scope": "full_article_topic_brief_evidence"
+        },
+        {
+          "mode": "gate_batch",
+          "stage": "strict_release_gate_batch_2_10",
+          "anchor_resolution_failures": [
+            {
+              "field": "article_excerpt",
+              "anchor_id": "@a:2a061b552e14194810df",
+              "reason": "wrong_unit_or_block",
+              "locator": "section_5"
+            }
+          ]
+        },
+        {
+          "mode": "gate_batch",
+          "stage": "strict_release_gate_batch_2_10",
+          "wave": 0,
+          "requested": [
+            "privacy"
+          ],
+          "returned": [
+            "privacy"
+          ],
+          "retained": [],
+          "invalid_or_missing": [
+            "privacy"
+          ],
+          "negative_conflicts": []
+        },
+        {
+          "mode": "gate_batch",
+          "stage": "strict_release_gate_batch_2_11",
+          "anchor_resolution_failures": [
+            {
+              "field": "article_excerpt",
+              "anchor_id": "@a:2a061b552e14194810df",
+              "reason": "wrong_unit_or_block",
+              "locator": "section_5"
+            }
+          ]
+        },
+        {
+          "mode": "gate_batch",
+          "stage": "strict_release_gate_batch_2_11",
+          "wave": 1,
+          "requested": [
+            "privacy"
+          ],
+          "returned": [
+            "privacy"
+          ],
+          "retained": [],
+          "invalid_or_missing": [
+            "privacy"
+          ],
+          "negative_conflicts": []
+        },
+        {
+          "mode": "gate_batch",
+          "stage": "strict_release_gate_batch_2_12",
+          "anchor_resolution_failures": [
+            {
+              "field": "article_excerpt",
+              "anchor_id": "@a:2a061b552e14194810df",
+              "reason": "wrong_unit_or_block",
+              "locator": "section_5"
+            }
+          ]
+        },
+        {
+          "mode": "gate_batch",
+          "stage": "strict_release_gate_batch_2_12",
+          "wave": 2,
+          "requested": [
+            "privacy"
+          ],
+          "returned": [
+            "privacy"
+          ],
+          "retained": [],
+          "invalid_or_missing": [
+            "privacy"
+          ],
+          "negative_conflicts": []
+        },
+        {
+          "mode": "feature_batch",
+          "reused_exact_digest": [
+            "web ui launcher via npm",
+            "cordis plugin architecture & config dump"
+          ],
+          "scope": "full_article_topic_brief_evidence"
+        },
+        {
+          "mode": "seo_only",
+          "reused_exact_digest": [
+            "seo"
+          ],
+          "scope": "full_article_topic_brief_evidence"
+        }
+      ],
+      "unresolved_records": {
+        "unit_batch": {
+          "section_3:3": {
+            "issues": [
+              "READ_TO_WRITE: Source quote does not describe a write/execute action."
+            ],
+            "details": [
+              {
+                "code": "READ_TO_WRITE",
+                "block_id": "section_3",
+                "reason": "Source quote does not describe a write/execute action.",
+                "correction": "Narrow to the documented action or add appropriate evidence."
+              }
+            ],
+            "record": {
+              "unit_id": "section_3:3",
+              "verdict": "pass",
+              "classification": "factual",
+              "claims": [
+                {
+                  "article_excerpt": "Trong chuỗi thao tác này, lệnh `pnpm run build` đóng vai trò chuẩn bị các tệp cấu trúc và biên dịch các thành phần cần thiết thành kho lưu trữ mã nguồn tĩnh [88cc18d3d58e4bfd].",
+                  "kind": "capability",
+                  "operation": "write",
+                  "verdict": "supported",
+                  "source_id": "88cc18d3d58e4bfd",
+                  "source_excerpt": "pnpm run build prepares the repository artifacts.",
+                  "reason": "The source explicitly confirms that pnpm run build prepares the repository artifacts.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                },
+                {
+                  "article_excerpt": "Tiếp theo, lệnh `pnpm dsh web` sẽ sử dụng trực tiếp các thành phần đã được biên dịch sẵn này để khởi chạy ứng dụng mà không cần phải thực hiện lại quá trình build từ đầu trong các lần chạy tiếp theo [88cc18d3d58e4bfd].",
+                  "kind": "capability",
+                  "operation": "read",
+                  "verdict": "supported",
+                  "source_id": "88cc18d3d58e4bfd",
+                  "source_excerpt": "pnpm dsh web uses those built artifacts without rebuilding.",
+                  "reason": "The source confirms that pnpm dsh web uses those built artifacts without rebuilding.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                },
+                {
+                  "article_excerpt": "Điều này giúp tiết kiệm đáng kể thời gian khi bạn thực hiện các vòng lặp kiểm tra mã nguồn nhỏ trên máy cá nhân.",
+                  "kind": "capability",
+                  "operation": "none",
+                  "verdict": "supported",
+                  "source_id": "88cc18d3d58e4bfd",
+                  "source_excerpt": "pnpm dsh web uses those built artifacts without rebuilding.",
+                  "reason": "Using prebuilt artifacts prevents unnecessary rebuilding during local testing as supported by documentation.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                }
+              ],
+              "editorial_statements": [],
+              "reason": "All claims in the unit are fully corroborated by the provided source anchors.",
+              "correction": ""
+            }
+          },
+          "section_4:4": {
+            "issues": [
+              "INCONSISTENT_CLASSIFICATION: Same exact assertion labelled both factual and editorial."
+            ],
+            "details": [
+              {
+                "code": "INCONSISTENT_CLASSIFICATION",
+                "block_id": "section_4",
+                "reason": "Same exact assertion labelled both factual and editorial.",
+                "correction": ""
+              }
+            ],
+            "record": {
+              "unit_id": "section_4:4",
+              "verdict": "pass",
+              "classification": "mixed",
+              "claims": [
+                {
+                  "article_excerpt": "Việc nắm bắt chính xác cấu trúc lớp giúp lập trình viên xác định rõ thành phần nào đang quản lý các tác vụ như bộ điều hợp mô hình hoặc hệ thống lưu trữ.",
+                  "kind": "capability",
+                  "operation": "read",
+                  "verdict": "supported",
+                  "source_id": "0b44a20daa3d1f25",
+                  "source_excerpt": "Every part of the product is a plugin, including the model adapter, the tool registry, the session log, and the agent loop itself, so each is replaceable from configuration.",
+                  "reason": "Tài liệu xác nhận mọi thành phần như bộ điều hợp mô hình hoặc hệ thống lưu trữ đều là plugin và có thể thay thế từ cấu hình.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                },
+                {
+                  "article_excerpt": "Điều mình quan tâm là cách cơ chế xếp chồng này cho phép ghi đè linh hoạt mà không cần chạm vào mã nguồn gốc của hệ thống.",
+                  "kind": "capability",
+                  "operation": "none",
+                  "verdict": "supported",
+                  "source_id": "0b44a20daa3d1f25",
+                  "source_excerpt": "There is no privileged core to patch: you extend dsh by mounting a plugin beside the others, and registrations are effects that unwind when their plugin unloads.",
+                  "reason": "Tài liệu xác nhận việc mở rộng được thực hiện bằng cách gắn kết plugin bên cạnh các plugin khác mà không cần sửa đổi lõi gốc.",
+                  "correction": "",
+                  "statement_class": "factual_claim"
+                }
+              ],
+              "editorial_statements": [
+                {
+                  "article_excerpt": "Điều mình quan tâm là cách cơ chế xếp chồng này cho phép ghi đè linh hoạt mà không cần chạm vào mã nguồn gốc của hệ thống.",
+                  "kind": "editorial_inference",
+                  "reason": "Tác giả thể hiện góc nhìn cá nhân về cách cơ chế xếp chồng hỗ trợ ghi đè linh hoạt."
+                }
+              ],
+              "reason": "Đơn vị đã được phân định chính xác giữa khẳng định thực tế và suy luận biên tập, các ý kiến đều có bằng chứng hỗ trợ phù hợp.",
+              "correction": ""
+            }
+          }
+        },
+        "gate_batch": {
+          "privacy": {
+            "issues": [
+              "GATE_ARTICLE_ANCHOR: Gate privacy lacks a traceable manuscript passage and rationale."
+            ],
+            "details": [
+              {
+                "code": "GATE_ARTICLE_ANCHOR",
+                "block_id": "section_5",
+                "reason": "Gate privacy lacks a traceable manuscript passage and rationale.",
+                "correction": ""
+              }
+            ],
+            "record": {
+              "gate_id": "privacy",
+              "verdict": "pass",
+              "block_id": "section_5",
+              "article_excerpt": "@a:2a061b552e14194810df",
+              "source_id": "88cc18d3d58e4bfd",
+              "source_excerpt": "Review the safety notice before running the project.",
+              "reason": "Tài liệu chính thức yêu cầu người dùng xem xét thông báo an toàn trước khi khởi chạy dự án, đồng thời công cụ vận hành hoàn toàn cục bộ trên máy người dùng mà không thu thập dữ liệu nhạy cảm hay vi phạm quyền riêng tư.",
+              "correction": ""
+            }
+          }
+        }
+      },
+      "unit_digests": {
+        "metadata:1": "4d19ad10fe6cabbf2fab5a7ac322c9141d401c1e246c38f5b248acdd91c5116b",
+        "intro:1": "a20c14deba84ac7e28c44bf29c2313badc6d5df982cae97888e1254d77b1fd55",
+        "section_1:1": "5e8188c092898c5819ed8cf755ed4c917393a13fc9d9506be44cb1052ecd9d48",
+        "section_1:2": "0981e80027c30d090a95e054c741c5bd9a37688bf967f5a33efb26fe237a0a8c",
+        "section_2:1": "0a84705fb40e351a49d13d2cb9f1096ca4fdb3bcab1e307c37480ab3b5e5f1aa",
+        "section_2:2": "e76134d4426aaff97471d27034108162c0acadd6a17d2507480b5d36657329c4",
+        "section_2:3": "6727d5896bbee4891a57e14eae424598a5a67295351cf525214941edf690c049",
+        "section_2:4": "47ae82a3b1d3820f11076bfe153bf306a0023f049ad1fc0754bb57acf0e5e938",
+        "section_3:1": "3e330b0f490cee6eefb390135e82d20f58ace9626333a449850dca8365721be5",
+        "section_3:2": "b7a90c48cfa309407a8536f18530f1d56ada29d8a96e6421bf28ca547ff70a82",
+        "section_3:3": "b00aced7b23c829bca5342a23fdac41a032dcdf7526abd5c592e42a0535b02f8",
+        "section_3:4": "1f1ef199bc6b10c9042653d7d449c5d5e723e013edf7cbf2082eb96ccb2996b2",
+        "section_4:1": "ed3837f8e5d1ff4176d975b1b1a2612550f1736499cfe069ef309aca7fd6646d",
+        "section_4:2": "7ed466dde096fbdcb664147306897bd860bb2278cdbd8e0b6f6fb1b220e3b054",
+        "section_4:3": "86a797c856354cbdfd7ec00c658ec9428f5d87d3eff5c2c1ae1ad3d16b659c92",
+        "section_4:4": "f7247c56daf02acad002bd0dc13833534e47a251b8874fc877575c69d2b93e16",
+        "section_4:5": "6b0234f0d87e3bbd19cff382c8eefed938bca15631d9a82053565cbe153f044d",
+        "section_5:1": "aeb7221b04240e1fb7500a8a5fdc924e2077f7abede41b39c9e1db7ee2661d61",
+        "section_5:2": "641960aba17d6e065e33ce75e72e6ff13d4bf095678ef7c9b380a2ef9f7e6ecb",
+        "workflow_1:1": "4c426c6df5cd5bc3244a862f33346558f7b2c66319eec7a2a59787fb3478bbfc",
+        "conclusion:1": "a0d6b407b4f25f40c006be7f77e26c28de4aa14b756fb7d22f9d5f4ff46cbb9f",
+        "limitations:1": "09e924d73f5825b7a9b3bb70a818c73c4ebbdf4043d172846a8b87eec1f8fd43"
+      },
+      "feature_inventory_complete": true,
+      "interrupted_stage": null,
+      "audit_contract_issue_count": 5,
+      "content_issue_count": 0
+    },
+    "source_policy": "project_primary_only",
+    "editorial_plan": {
+      "thesis": "DeepSeek Harness cung cấp một nền tảng mã nguồn mở dựa trên kiến trúc plugin hoàn toàn linh hoạt nhờ Cordis, nhưng hiện chỉ ở giai đoạn developer preview với rủi ro thay đổi phá vỡ tính tương thích.",
+      "reader_decision": "Lập trình viên cần quyết định có nên thử nghiệm khởi chạy DeepSeek Harness trên môi trường cục bộ hay không dựa trên giới hạn developer preview và yêu cầu môi trường Node.js/pnpm.",
+      "counterargument": "Kiến trúc mọi thứ là plugin giúp mở rộng linh hoạt nhưng đồng thời mang lại độ phức tạp cao trong cấu hình lớp và tiềm ẩn lỗi khi framework thay đổi nhanh chóng.",
+      "tradeoff": "Đổi lại khả năng mô-đun hóa toàn diện và dễ dàng tuỳ biến, người dùng phải đối mặt với các thay đổi phá vỡ tính tương thích và thiếu các tài liệu đối chiếu độc lập ngoài dự án chính.",
+      "original_contribution": "Đề xuất quy trình ba bước từ việc kiểm tra môi trường Node.js, khởi chạy Web UI qua npx hoặc từ source, đến việc kiểm tra cấu hình lớp bằng lệnh dsh --profile web --dump-config.",
+      "verification_method": "Xác minh bằng cách chạy lệnh npx @deepseek-ai/dsh web để kiểm tra phản hồi giao diện tại cổng cục bộ mặc định và sử dụng --no-open khi chạy qua SSH.",
+      "finding_assessments": [
+        {
+          "finding_index": 0,
+          "verdict": "supported",
+          "safe_statement": "",
+          "boundary": "",
+          "rationale": "Được xác minh trực tiếp từ tài liệu mã nguồn GitHub chính thức của DeepSeek AI."
+        },
+        {
+          "finding_index": 1,
+          "verdict": "supported",
+          "safe_statement": "",
+          "boundary": "",
+          "rationale": "Tài liệu chính thức nêu rõ công cụ đang ở giai đoạn developer preview và lặp nhanh."
+        },
+        {
+          "finding_index": 2,
+          "verdict": "supported",
+          "safe_statement": "",
+          "boundary": "",
+          "rationale": "Lệnh npx @deepseek-ai/dsh web được cung cấp trực tiếp trong tài liệu hướng dẫn chạy nhanh."
+        },
+        {
+          "finding_index": 3,
+          "verdict": "supported",
+          "safe_statement": "",
+          "boundary": "",
+          "rationale": "Kiến trúc Cordis và cơ chế plugin được mô tả chi tiết trong tài liệu kiến trúc của kho lưu trữ."
+        }
+      ],
+      "excluded_claims": [
+        "Các benchmark hiệu năng chưa được kiểm chứng.",
+        "Các số liệu người dùng hoặc mức độ phổ biến ngoài tín hiệu quan sát."
+      ],
+      "scope_revisions": []
+    },
+    "research_dossier": {
+      "source_count": 3,
+      "independent_publishers": [
+        "github:deepseek-ai"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "88cc18d3d58e4bfd",
+          "type": "github_repository_stars",
+          "count": 303071,
+          "observed_at": "2026-12-31T04:39:07.334311+00:00",
+          "signal_url": "https://github.com/deepseek-ai/deepseek-harness",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T13:05:22+00:00",
+            "comments": 0,
+            "star_change": 10,
+            "observation_hours": 0.68
+          }
+        }
+      ]
+    },
+    "required_threshold": 90
+  },
+  "errors": [
+    "Strict release RELEASE_AUDIT_INCOMPLETE at metadata: unit_batch: unresolved record IDs ['section_3:3']; {'section_3:3': ['READ_TO_WRITE: Source quote does not describe a write/execute action.']}",
+    "Strict release RELEASE_AUDIT_INCOMPLETE at metadata: unit_batch: unresolved record IDs ['section_4:4']; {'section_4:4': ['INCONSISTENT_CLASSIFICATION: Same exact assertion labelled both factual and editorial.']}",
+    "Strict release RELEASE_AUDIT_INCOMPLETE at metadata: gate_batch: unresolved record IDs ['privacy']; {'privacy': ['GATE_ARTICLE_ANCHOR: Gate privacy lacks a traceable manuscript passage and rationale.']}",
+    "Strict release UNIT_COVERAGE at metadata: Missing=['section_3:3', 'section_4:4']; duplicate=[]; unknown=[] manuscript unit decisions.",
+    "Strict release GATE_COVERAGE at metadata: Missing, duplicate or unknown mandatory gate decisions."
+  ],
+  "warnings": [
+    "Meta description outside editorial target 140–155 characters",
+    "SEO title outside editorial target 50–65 characters"
+  ],
+  "word_count": 1774,
+  "human_reviewed": false,
+  "editorial_version": "3.3.0",
+  "reader_brief": {
+    "audience": "Lập trình viên và nhà phát triển đang tìm hiểu về DeepSeek Harness để xây dựng ứng dụng agent.",
+    "reader_outcome": "Độc giả có thể tự tay khởi chạy DeepSeek Harness ở môi trường cục bộ và hiểu rõ cấu trúc plugin cơ bản để áp dụng vào công việc.",
+    "must_answer": [
+      "DeepSeek Harness là gì và kiến trúc cốt lõi hoạt động ra sao?",
+      "Làm thế nào để cài đặt và chạy ứng dụng này trên máy cá nhân?"
+    ],
+    "practical_scenario": "Người dùng muốn khởi chạy giao diện Web UI của DeepSeek Harness trên máy cá nhân để kiểm tra môi trường phát triển cục bộ.",
+    "verification_plan": "Xác minh bằng cách chạy lệnh npx @deepseek-ai/dsh web và kiểm tra xem giao diện có phản hồi tại địa chỉ cổng mặc định hay không."
+  }
+}

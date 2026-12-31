@@ -1,0 +1,242 @@
+{
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "claims": [
+    {
+      "claim": "Niels Provos phát hiện lỗ hổng do ông viết năm 1998 trong OpenBSD nhờ mô hình Anthropic Mythos.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "key vulnerability that they found with this great new Mythos model was something that I was responsible for."
+    },
+    {
+      "claim": "Niels Provos phát hiện lỗ hổng OpenBSD do ông viết từ tháng 11 năm 1998 sau khi mô hình Mythos chỉ ra.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "Git repo and started reading through old commit messages. There, from November 1998, was his own commit adding TCP selective"
+    },
+    {
+      "claim": "Mô hình Anthropic Mythos phát hiện lỗ hổng từ mã nguồn cũ",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "key vulnerability that they found with this great new Mythos model"
+    },
+    {
+      "claim": "Hệ thống cũ cho phép trích xuất cơ sở dữ liệu mật khẩu qua các lệnh đơn giản",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "ypcat passwd"
+    },
+    {
+      "claim": "Bcrypt được thiết kế để điều chỉnh độ trễ băm mật khẩu theo phần cứng",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "Niels designed bcrypt with David Mazières. The password hashing algorithm is built around a simple idea: as computers get faster,"
+    },
+    {
+      "claim": "Niels thiết kế bcrypt cùng David Mazières với khả năng điều chỉnh độ trễ",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "Niels designed bcrypt with David Mazières. The password hashing algorithm is built around a simple idea"
+    },
+    {
+      "claim": "Các tác nhân AI có thể hoạt động sai lệch do prompt injection hoặc trôi dạt ý định qua nhiều lượt tương tác.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "Agents can misbehave because of prompt injection or intent drift over multiple turns, and many people run"
+    },
+    {
+      "claim": "HoneyD cho phép một máy tính duy nhất giả mạo hàng nghìn máy chủ với hệ điều hành và dịch vụ riêng biệt.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "HoneyD let a single computer pretend to be thousands of them, each with its own convincing operating system and services."
+    },
+    {
+      "claim": "Honeypot không có người dùng thật nên bất kỳ ai tương tác đều có thể có ý đồ xấu và bị giám sát.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "to attract attackers. A honeypot has no real users, so anyone poking at it is probably up to no good,"
+    },
+    {
+      "claim": "Bcrypt được thiết kế dựa trên ý tưởng máy tính càng nhanh thì thuật toán băm càng có thể làm cho chậm đi.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "Niels designed bcrypt with David Mazières. The password hashing algorithm is built around a simple idea: as computers get faster,"
+    },
+    {
+      "claim": "Sự nghiệp của Niels Provos là quá trình dài tưởng tượng những điều có thể sai hỏng để thiết kế hệ thống hạn chế rủi ro.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "His career is a long practice of imagining how things could go wrong, then designing systems where fewer things can."
+    },
+    {
+      "claim": "Sự nghiệp của Niels Provos phản ánh quá trình liên tục dự liệu lỗi và thiết kế hệ thống an toàn.",
+      "source_id": "fa13e0a87dca4e65",
+      "excerpt": "His career is a long practice of imagining how things could go wrong, then designing systems where fewer things can."
+    }
+  ],
+  "limitations": [
+    "Thông tin dựa trên bài phỏng vấn gốc từ GitHub Blog, không bao gồm mã nguồn chi tiết của mô hình Mythos hay toàn bộ kiến trúc nội bộ tại Stripe.",
+    "Các giải pháp honeypot và rà soát mã cũ mang tính định hướng tư duy thiết kế, đòi hỏi kỹ sư tự triển khai phù hợp với ngữ cảnh thực tế của từng tổ chức.",
+    "Bài viết dựa trên tài liệu của dự án hoặc nhà phát triển; chưa có kiểm chứng độc lập cho các nhận định về sản phẩm."
+  ],
+  "editorial_notes": [
+    "Bài viết giữ vững góc nhìn phân tích chuyên sâu, tập trung vào tư duy hệ thống thay vì hướng dẫn cài đặt kỹ thuật chi tiết.",
+    "Không suy đoán mở rộng về các tính năng chưa được công bố chính thức."
+  ],
+  "research_brief": {
+    "audience": "Lập trình viên và kỹ sư bảo mật quan tâm đến tiến hóa bảo mật, mã hóa, cơ chế phòng thủ hiện đại và ứng dụng AI agent.",
+    "reader_problem": "Độc giả muốn hiểu cách duy trì tư duy bảo mật hệ thống khi công nghệ và tác nhân AI thay đổi, rút kinh nghiệm từ các chuyên gia kỳ cựu như Niels Provos.",
+    "distinct_angle": "Phân tích tư duy thiết kế hệ thống và phòng thủ trước các rủi ro từ mã cũ đến AI agents dựa trên bài phỏng vấn gốc của GitHub Blog.",
+    "findings": [
+      {
+        "statement": "Niels Provos, đồng sáng tạo viên của bcrypt, phát hiện một lỗ hổng trong mã nguồn OpenBSD do ông viết từ tháng 11 năm 1998 sau khi mô hình Anthropic Mythos phân tích và chỉ ra.",
+        "evidence_ids": [
+          "fa13e0a87dca4e65"
+        ],
+        "excerpt": "key vulnerability that they found with this great new Mythos model was something that I was responsible for.",
+        "excerpt_source_id": "fa13e0a87dca4e65",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Niels’s early foray into honeypots was HoneyD.",
+        "evidence_ids": [
+          "fa13e0a87dca4e65"
+        ],
+        "excerpt": "no good, and defenders can watch what they do. Niels’s early foray into honeypots was HoneyD in the",
+        "excerpt_source_id": "fa13e0a87dca4e65",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Agents can misbehave because of prompt injection or intent drift over multiple turns.",
+        "evidence_ids": [
+          "fa13e0a87dca4e65"
+        ],
+        "excerpt": "like. Agents can misbehave because of prompt injection or intent drift over multiple turns, and many people run",
+        "excerpt_source_id": "fa13e0a87dca4e65",
+        "certainty": "verified"
+      }
+    ],
+    "uncertainties": [
+      "Phạm vi chi tiết về các dự án honeypot mã nguồn mở hiện tại mà Niels Provos đang xây dựng ngoài các nguyên mẫu thử nghiệm.",
+      "Các thông số kỹ thuật đầy đủ của mô hình Mythos liên quan đến phát hiện lỗi OpenBSD."
+    ],
+    "outline": [
+      "Mở đầu: Bài học từ mã nguồn 27 năm trước và góc nhìn của Niels Provos",
+      "Hành trình lịch sử: Từ việc viết mã mã hóa ở Canada đến bcrypt",
+      "Bảo mật hiện đại: Từ HoneyD đến honeypot dành cho AI agents",
+      "Tư duy phòng thủ: Tưởng tượng các kịch bản lỗi để xây dựng hệ thống an toàn"
+    ],
+    "practical_examples": [
+      "Xây dựng bẫy honeypot trang web với nội dung giả lập để phát hiện hành vi quét mã độc hoặc prompt injection của bot/AI agent.",
+      "Rà soát lại các đoạn mã cũ lâu năm trong kho lưu trữ Git để kiểm tra các lỗ hổng tiềm ẩn."
+    ],
+    "editorial_risks": [
+      "Có thể bị nhầm lẫn đây là một bài hướng dẫn kỹ thuật lập trình bcrypt thay vì bài phân tích tư duy bảo mật và phỏng vấn.",
+      "Tránh suy diễn mở rộng về hiệu năng của mô hình Mythos ngoài dữ liệu được cung cấp."
+    ],
+    "source_assessment": "Dữ liệu được lấy từ nguồn chính thức của GitHub Blog, độ tin cậy cao, tập trung vào bài phỏng vấn và quan sát chuyên môn.",
+    "workflow_goal": "Phân tích tư duy phòng thủ bảo mật trước rủi ro từ AI agents và mã nguồn cũ.",
+    "workflow_plan": [
+      "Xác định bối cảnh xuất hiện lỗ hổng phần mềm qua lịch sử commit.",
+      "Đánh giá cách honeypot hoạt động để đối phó với tác nhân AI.",
+      "Đúc kết nguyên tắc thiết kế hệ thống an toàn dựa trên kinh nghiệm thực tế."
+    ],
+    "trend_assessment": "Chủ đề mang tính chuyên sâu và định hướng tư duy (evergreen/tech explained), không phải xu hướng lan truyền đột ngột.",
+    "reader_outcome": "Độc giả nắm được cách tư duy phòng thủ hệ thống trước các rủi ro từ mã cũ và hành vi sai lệch của AI agent.",
+    "must_answer": [
+      "Làm thế nào mã cũ từ thập niên 90 vẫn tiềm ẩn rủi ro sau hàng chục năm?",
+      "Honeypot đóng vai trò gì trong việc bảo vệ hệ thống trước các tác nhân AI hiện đại?"
+    ],
+    "practical_scenario": "Một kỹ sư bảo mật muốn kiểm tra mức độ an toàn của hệ thống khi tích hợp AI agent có quyền truy cập rộng, cần thiết kế các lớp kiểm tra và bẫy dữ liệu (honeypot) để phát hiện prompt injection.",
+    "verification_plan": "Kiểm tra tài liệu commit cũ trong Git repository và theo dõi hành vi truy cập của các bot hoặc agent trên môi trường thử nghiệm độc lập.",
+    "excluded_claims": [
+      "Không khẳng định mã hóa bcrypt hiện tại không thể bị bẻ khóa.",
+      "Không suy đoán chi tiết về toàn bộ kiến trúc nội bộ của các công cụ bảo mật tại Stripe."
+    ],
+    "seo_primary_keyword": "Niels Provos bcrypt honeypots AI agents",
+    "seo_secondary_keywords": [
+      "GitHub security blog",
+      "bảo mật AI agent",
+      "phòng thủ hệ thống mã nguồn cũ"
+    ],
+    "seo_search_intent": "Informational"
+  },
+  "editorial_plan": {
+    "thesis": "Tư duy phòng thủ hệ thống từ góc nhìn của Niels Provos cho thấy mã cũ và AI agents đều đòi hỏi khả năng dự liệu rủi ro dài hạn thay vì chỉ dựa vào công nghệ mới.",
+    "reader_decision": "Độc giả cần quyết định xem có nên rà soát lại các đoạn mã cũ lâu năm trong dự án và thiết lập các lớp giám sát, bẫy dữ liệu (honeypot) để kiểm soát hành vi của AI agents hay không.",
+    "counterargument": "Nhiều người cho rằng mã nguồn cũ không còn chạy trực tiếp trên các hệ thống cốt lõi hiện đại thì không đáng bận tâm, hoặc các công cụ AI tự động có thể tự khắc phục lỗi.",
+    "tradeoff": "Việc dành thời gian kiểm tra mã cũ và thiết lập honeypot tiêu tốn nguồn lực vận hành, nhưng bù lại giúp phát hiện sớm các lỗ hổng tiềm ẩn kéo dài hàng chục năm hoặc hành vi lệch hướng của AI agents.",
+    "original_contribution": "Đề xuất quy trình rà soát mã nguồn lưu trữ lâu năm kết hợp thiết lập trang web bẫy dữ liệu giả lập để quan sát cách các tác nhân AI hoặc bot tương tác và phản ứng trước prompt injection.",
+    "verification_method": "Kiểm tra lịch sử commit trong kho lưu trữ Git để rà soát mã cũ và theo dõi nhật ký truy cập trên môi trường thử nghiệm độc lập khi triển khai honeypot cho AI agent.",
+    "finding_assessments": [
+      {
+        "finding_index": 0,
+        "verdict": "supported",
+        "safe_statement": "",
+        "boundary": "",
+        "rationale": "Nguồn chính thức từ GitHub Blog xác nhận Niels Provos tìm thấy đoạn mã ông viết từ tháng 11 năm 1998 có lỗ hổng sau khi mô hình Anthropic Mythos chỉ ra."
+      },
+      {
+        "finding_index": 1,
+        "verdict": "supported",
+        "safe_statement": "",
+        "boundary": "",
+        "rationale": "Nguồn xác nhận HoneyD là dự án honeypot ban đầu của Niels trong giai đoạn đầu những năm 2000."
+      },
+      {
+        "finding_index": 2,
+        "verdict": "supported",
+        "safe_statement": "",
+        "boundary": "",
+        "rationale": "Nguồn ghi nhận các tác nhân AI có thể hoạt động sai lệch do prompt injection hoặc trôi dạt ý định qua nhiều lượt tương tác."
+      }
+    ],
+    "excluded_claims": [
+      "Không khẳng định mã hóa bcrypt hiện tại không thể bị bẻ khóa.",
+      "Không suy đoán chi tiết về toàn bộ kiến trúc nội bộ của các công cụ bảo mật tại Stripe."
+    ],
+    "scope_revisions": []
+  },
+  "dossier": {
+    "source_count": 2,
+    "independent_publishers": [
+      "github"
+    ],
+    "official_count": 2,
+    "observed_signals": []
+  },
+  "workflow_steps": [
+    {
+      "kind": "action",
+      "title": "Rà soát lịch sử kho lưu trữ Git",
+      "input": "Kho lưu trữ mã nguồn dự án cũ",
+      "prompt": "Kiểm tra lịch sử commit trong kho lưu trữ Git để xác định các đoạn mã tồn đọng lâu năm.",
+      "expected_output": "Danh sách các commit cũ chưa được kiểm tra định kỳ.",
+      "validation": "Đối chiếu lịch sử thay đổi mã nguồn với tài liệu kỹ thuật hiện hành.",
+      "handoff": "Chuyển sang bước đánh giá rủi ro bảo mật cho các đoạn mã được khoanh vùng."
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_unit_batch_1_9",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.0",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T04:38:39.314757+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T04:43:15.697886+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "requested_ids": [
+      "section_4:1"
+    ],
+    "mode": "unit_batch",
+    "raw": {
+      "units": [
+        {
+          "unit_id": "section_4:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "@a:76bf4abe7490b3662937",
+              "kind": "capability",
+              "operation": "analyze",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:62ea087c4413be13473b",
+              "reason": "The source supports that the password hashing algorithm bcrypt is built around adjusting as computers get faster.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "The factual claim regarding bcrypt's design has been correctly separated and supported by evidence.",
+          "correction": ""
+        }
+      ]
+    },
+    "resolved": {
+      "units": [
+        {
+          "unit_id": "section_4:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "Khi nhận thấy máy tính ngày càng mạnh lên, các tác giả của bcrypt đã chủ động thiết kế một thuật toán có thể điều chỉnh độ chậm theo tốc độ phần cứng để bảo vệ cơ sở dữ liệu mật khẩu khỏi các cuộc tấn công dò quét.",
+              "kind": "capability",
+              "operation": "analyze",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "The password hashing algorithm is built around a simple idea: as computers get faster,",
+              "reason": "The source supports that the password hashing algorithm bcrypt is built around adjusting as computers get faster.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "The factual claim regarding bcrypt's design has been correctly separated and supported by evidence.",
+          "correction": ""
+        }
+      ]
+    },
+    "anchor_resolution_failures": [],
+    "request_anchor_registries": {
+      "article_anchor_registry": [
+        {
+          "anchor_id": "@a:8c7276c577967dcca1e0",
+          "unit_id": "section_4:1",
+          "block_id": "section_4",
+          "text": "Tư duy phòng thủ: Tưởng tượng kịch bản lỗi để thiết kế hệ thống an toàn Xuyên suốt hành trình bảo mật từ những năm thập niên 90 cho đến kỷ nguyên trí tuệ nhân tạo hiện tại, nguyên tắc cốt lõi giúp hệ thống đứng vững là khả năng chủ động tưởng tượng ra các kịch bản sai sót trước khi chúng thực sự xảy ra. Khi nhận thấy máy tính ngày càng mạnh lên, các tác giả của bcrypt đã chủ động thiết kế một thuật toán có thể điều chỉnh độ chậm theo tốc độ phần cứng để bảo vệ cơ sở dữ liệu mật khẩu khỏi các cuộc tấn công dò quét. Tương tự như vậy, việc đối phó với các mối đe dọa từ mã nguồn cũ hay sự dịch chuyển của công nghệ đòi hỏi người làm kỹ thuật phải luôn giữ cái nhìn hoài nghi lành mạnh đối với mọi đoạn mã đang vận hành trong hệ thống."
+        },
+        {
+          "anchor_id": "@a:b74c95570d7d0f5468ea",
+          "unit_id": "section_4:1",
+          "block_id": "section_4",
+          "text": "Tư duy phòng thủ: Tưởng tượng kịch bản lỗi để thiết kế hệ thống an toàn Xuyên suốt hành trình bảo mật từ những năm thập niên 90 cho đến kỷ nguyên trí tuệ nhân tạo hiện tại, nguyên tắc cốt lõi giúp hệ thống đứng vững là khả năng chủ động tưởng tượng ra các kịch bản sai sót trước khi chúng thực sự xảy ra."
+        },
+        {
+          "anchor_id": "@a:76bf4abe7490b3662937",
+          "unit_id": "section_4:1",
+          "block_id": "section_4",
+          "text": "Khi nhận thấy máy tính ngày càng mạnh lên, các tác giả của bcrypt đã chủ động thiết kế một thuật toán có thể điều chỉnh độ chậm theo tốc độ phần cứng để bảo vệ cơ sở dữ liệu mật khẩu khỏi các cuộc tấn công dò quét."
+        },
+        {
+          "anchor_id": "@a:acc283de5e9ce3b67d81",
+          "unit_id": "section_4:1",
+          "block_id": "section_4",
+          "text": "Tương tự như vậy, việc đối phó với các mối đe dọa từ mã nguồn cũ hay sự dịch chuyển của công nghệ đòi hỏi người làm kỹ thuật phải luôn giữ cái nhìn hoài nghi lành mạnh đối với mọi đoạn mã đang vận hành trong hệ thống."
+        },
+        {
+          "anchor_id": "@a:ae2d65321372a51610bc",
+          "unit_id": "section_4:1",
+          "block_id": "section_4",
+          "text": "Tư duy phòng thủ: Tưởng tượng kịch bản lỗi để thiết kế hệ thống an toàn Xuyên suốt hành trình bảo mật từ những năm thập niên 90 cho đến kỷ nguyên trí tuệ"
+        },
+        {
+          "anchor_id": "@a:e0faae4f64a125f365bf",
+          "unit_id": "section_4:1",
+          "block_id": "section_4",
+          "text": "năm thập niên 90 cho đến kỷ nguyên trí tuệ nhân tạo hiện tại, nguyên tắc cốt lõi giúp hệ thống đứng vững là khả năng chủ động tưởng tượng ra các kịch bản"
+        },
+        {
+          "anchor_id": "@a:7024d5689915e371bbb0",
+          "unit_id": "section_4:1",
+          "block_id": "section_4",
+          "text": "khả năng chủ động tưởng tượng ra các kịch bản sai sót trước khi chúng thực sự xảy ra. Khi nhận thấy máy tính ngày càng mạnh lên, các tác giả của bcrypt đã"
+        }
+      ],
+      "source_anchor_registry": [
+        {
+          "anchor_id": "@s:5f2d9739ee0564e3e9e9",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels designed bcrypt with David Mazières. The password hashing algorithm is built around a simple idea: as computers get faster,"
+        },
+        {
+          "anchor_id": "@s:b7803d9b5b2b2945500b",
+          "source_id": "a9dc05f0a17d340b",
+          "text": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge."
+        },
+        {
+          "anchor_id": "@s:b05d3fa15506a96e23be",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels designed bcrypt with David Mazières."
+        },
+        {
+          "anchor_id": "@s:4f63b40f0873638705df",
+          "source_id": "a9dc05f0a17d340b",
+          "text": "agents, cybersecurity EDM, and the forge."
+        },
+        {
+          "anchor_id": "@s:62ea087c4413be13473b",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "The password hashing algorithm is built around a simple idea: as computers get faster,"
+        },
+        {
+          "anchor_id": "@s:606d8408efc8e1a80455",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "His career is a long practice of imagining how things could go wrong, then designing systems where fewer things can."
+        },
+        {
+          "anchor_id": "@s:de3c89a395e50eb2d2f6",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "key vulnerability that they found with this great new Mythos model was something that I was responsible for."
+        },
+        {
+          "anchor_id": "@s:22137bcfe51e286ebec5",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "no good, and defenders can watch what they do. Niels’s early foray into honeypots was HoneyD in the"
+        },
+        {
+          "anchor_id": "@s:f07e1d8b5e58cdcf6307",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "no good, and defenders can watch what they do."
+        },
+        {
+          "anchor_id": "@s:85997627f2ddf72d2f2e",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels’s early foray into honeypots was HoneyD in the"
+        },
+        {
+          "anchor_id": "@s:f4b981b4b35cdf97ff3f",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "like. Agents can misbehave because of prompt injection or intent drift over multiple turns, and many people run"
+        },
+        {
+          "anchor_id": "@s:7ef8b8c21a1c8ce551e7",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Agents can misbehave because of prompt injection or intent drift over multiple turns, and many people run"
+        },
+        {
+          "anchor_id": "@s:96ff19e9b501e3da27e6",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge."
+        },
+        {
+          "anchor_id": "@s:a17980bd3ec42dc910e0",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open source operating system."
+        },
+        {
+          "anchor_id": "@s:f05bc0ff48418164acf7",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "When Niels Provos heard about it, he did what any curious engineer would do: he downloaded the Git repo and started reading through old commit messages."
+        },
+        {
+          "anchor_id": "@s:95c52896a372a7b6d5c1",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "There, from November 1998, was his own commit adding TCP selective and forward acknowledgements."
+        },
+        {
+          "anchor_id": "@s:85b22d1819a3673c8a1b",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "A key vulnerability that they fou"
+        },
+        {
+          "anchor_id": "@s:50872ddfec570d347dc8",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge. In April 2026, Anthropic"
+        },
+        {
+          "anchor_id": "@s:2034f68343a1948aea92",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "agents, cybersecurity EDM, and the forge. In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open source operating system. When Niels Provos heard about it, he did what any curious engineer would do: he downloaded the"
+        },
+        {
+          "anchor_id": "@s:d46f85496d4cacd09bd6",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "did what any curious engineer would do: he downloaded the Git repo and started reading through old commit messages. There, from November 1998, was his own commit adding TCP selective and forward acknowledgements. A key vulnerability that they fou"
+        },
+        {
+          "anchor_id": "@s:6832bd3799db1bea1025",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "vulnerability that they fou"
+        },
+        {
+          "anchor_id": "@s:5dd5037c4b83c6890c2e",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "years,” he said. Today, bcrypt is still in use “almost everywhere.” The original \"hackathon\"? Niels got involved with the OpenBSD project organically, drawn in by the same thing that still keeps him in security: “people trying to break in and people trying to defend. And"
+        },
+        {
+          "anchor_id": "@s:e5a090db896111adad8e",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "years,” he said."
+        },
+        {
+          "anchor_id": "@s:be107c9357e33f274ad9",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Today, bcrypt is still in use “almost everywhere.” The original \"hackathon\"?"
+        },
+        {
+          "anchor_id": "@s:084e2f91de6cbcf672fe",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels got involved with the OpenBSD project organically, drawn in by the same thing that still keeps him in security: “people trying to break in and people trying to defend."
+        },
+        {
+          "anchor_id": "@s:b8d79ff2cefb070e4070",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "trying to break in and people trying to defend. And"
+        },
+        {
+          "anchor_id": "@s:baf6eeb181e0d4726783",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "think that is what we should be focusing on even in the corporate workplace. — Niels Provos Imagining what could go wrong Across all of these stories, the same instinct keeps showing up. Niels saw that faster computers would erode password hashing and built bcrypt"
+        },
+        {
+          "anchor_id": "@s:59075514dec5ade8a470",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "of these stories, the same instinct keeps showing up."
+        }
+      ]
+    }
+  }
+}

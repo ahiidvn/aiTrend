@@ -1,0 +1,1005 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_result_1",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.0",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T04:38:39.314757+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T04:43:15.697886+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [
+    "UNIT_REVISION section_3: Unit contains unsupported factual claims regarding bot attraction and log monitoring workflows that lack direct source entailment.",
+    "UNMAPPED_CAPABILITY_SENTENCE section_3: Explicit material assertion has no matching claim excerpt.",
+    "UNSUPPORTED_CLAIM section_3: The text asserts a factual practice regarding data traps and AI bot attraction, but the source passage only mentions that AI agents can misbehave due to prompt injection or intent drift without documenting specific data trap design or bot attraction mechanisms.",
+    "UNSUPPORTED_CLAIM section_3: The source passage states defenders can watch what attackers do in a honeypot, but does not support the specific workflow of monitoring log files on an independent test environment to record safety boundary crossings as stated."
+  ],
+  "data": {
+    "policy": "strict-release-3.3.0",
+    "article_digest": "b17b9ec6b8a4c16ab040dad1844b3a6eef8b797cd697fa731faf63975b4cb5af",
+    "topic_digest": "261d9b9462922e0f22ac08482ef2ed055a06391d8062b94406686f575f750431",
+    "brief_digest": "f9ea318904dca2aa634958cd9f086eaa06eff662da4a7b0101c4c6eb982f16fd",
+    "evidence_digest": "21d2bc06441b2c7bedc34e6abc85d68166eadbb4f7841dda271ebe20723ece1a",
+    "verified_at": "2026-12-31T04:45:46.362641+00:00",
+    "passed": false,
+    "issues": [
+      {
+        "code": "UNIT_REVISION",
+        "block_id": "section_3",
+        "reason": "Unit contains unsupported factual claims regarding bot attraction and log monitoring workflows that lack direct source entailment.",
+        "correction": "Cung cấp tài liệu nguồn xác thực cho các khẳng định kỹ thuật hoặc chuyển đổi thành hướng dẫn giả định có điều kiện."
+      },
+      {
+        "code": "UNMAPPED_CAPABILITY_SENTENCE",
+        "block_id": "section_3",
+        "reason": "Explicit material assertion has no matching claim excerpt.",
+        "correction": "Đây là phương pháp giúp chủ động kiểm soát rủi ro từ các công cụ tự động hóa trước khi chúng được cấp quyền truy cập sâu vào hệ thống nội bộ cốt lõi.",
+        "unit_id": "section_3:2",
+        "missing_span": "Đây là phương pháp giúp chủ động kiểm soát rủi ro từ các công cụ tự động hóa trước khi chúng được cấp quyền truy cập sâu vào hệ thống nội bộ cốt lõi.",
+        "span_start": 544,
+        "span_end": 693
+      },
+      {
+        "code": "UNSUPPORTED_CLAIM",
+        "block_id": "section_3",
+        "reason": "The text asserts a factual practice regarding data traps and AI bot attraction, but the source passage only mentions that AI agents can misbehave due to prompt injection or intent drift without documenting specific data trap design or bot attraction mechanisms.",
+        "correction": "Cần bổ sung nguồn tài liệu xác thực mô tả chi tiết quy trình thiết kế bẫy dữ liệu hoặc điều chỉnh nội dung thành khuyến nghị giả định."
+      },
+      {
+        "code": "UNSUPPORTED_CLAIM",
+        "block_id": "section_3",
+        "reason": "The source passage states defenders can watch what attackers do in a honeypot, but does not support the specific workflow of monitoring log files on an independent test environment to record safety boundary crossings as stated.",
+        "correction": "Hiệu chỉnh đoạn mô tả hoặc liên kết chính xác với tài liệu kiểm tra nhật ký môi trường thử nghiệm."
+      }
+    ],
+    "batches": [
+      {
+        "units": [
+          {
+            "unit_id": "metadata:1",
+            "verdict": "pass",
+            "classification": "editorial",
+            "claims": [],
+            "editorial_statements": [
+              {
+                "article_excerpt": "Tư duy phòng thủ hệ thống và bài học từ Niels Provos: Từ mã cũ đến AI agents Tư duy phòng thủ bảo mật Niels Provos bcrypt honeypots AI agents Phân tích tư duy thiết kế hệ thống và phòng thủ trước các rủi ro từ mã nguồn cũ đến AI agents dựa trên góc nhìn của chuyên gia Niels Provos. Bài viết phân tích góc nhìn của Niels Provos về rủi ro từ mã nguồn tồn đọng 27 năm, cách thức vận hành honeypot từ HoneyD đến các hệ thống bẫy AI agents hiện đại, và tầm quan trọng của việc chủ động dự liệu lỗi trong thiết kế hệ thống. Niels Provos bcrypt honeypots AI agents GitHub security blog",
+                "kind": "editorial_inference",
+                "reason": "Tóm tắt nội dung và định hướng góc nhìn phân tích chuyên gia dựa trên thông tin tổng quan."
+              }
+            ],
+            "reason": "Phần siêu dữ liệu mang tính định hướng bài viết và tóm tắt chủ đề mà không chứa khẳng định thực tế độc lập nào chưa được làm rõ.",
+            "correction": ""
+          },
+          {
+            "unit_id": "intro:1",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Khi mô hình Anthropic Mythos phát hiện lỗ hổng nghiêm trọng trong OpenBSD vào tháng 4 năm 2026, Niels Provos - đồng sáng tạo viên của bcrypt - đã kiểm tra lại lịch sử mã nguồn và phát hiện ra đó chính là đoạn mã TCP do ông viết từ tháng 11 năm 1998. Điều này đặt ra câu hỏi lớn cho các kỹ sư: liệu những đoạn mã cũ kỹ tồn tại hàng chục năm có đang âm thầm đe dọa hệ thống hiện đại, và khi công nghệ chuyển dịch sang các tác nhân AI, tư duy phòng thủ cần thay đổi ra sao?",
+                "kind": "other",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "fa13e0a87dca4e65",
+                "source_excerpt": "In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open source operating system.",
+                "reason": "Khẳng định mô hình Anthropic Mythos phát hiện lỗ hổng trong OpenBSD vào tháng 4 năm 2026 và Niels Provos là đồng sáng tạo bcrypt kiểm tra lại lịch sử mã nguồn đúng với nguồn cung cấp.",
+                "correction": "",
+                "statement_class": "factual_claim"
+              }
+            ],
+            "editorial_statements": [],
+            "reason": "Thông tin trong phần mở đầu hoàn toàn khớp với các tài liệu nguồn chính thức.",
+            "correction": ""
+          },
+          {
+            "unit_id": "section_1:1",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Bài học từ mã nguồn tồn đọng 27 năm và rủi ro ẩn giấu Khi mô hình Anthropic Mythos phát hiện một lỗ hổng bảo mật trong OpenBSD vào tháng 4 năm 2026, Niels Provos đã tiến hành kiểm tra lại lịch sử mã nguồn và nhận ra đó chính là đoạn mã do chính ông viết từ tháng 11 năm 1998 [fa13e0a87dca4e65]. Điều này cho thấy mã nguồn cũ kỹ tồn tại hàng chục năm không hề tự động an toàn theo thời gian nếu thiếu đi sự rà soát toàn diện.",
+                "kind": "other",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "fa13e0a87dca4e65",
+                "source_excerpt": "There, from November 1998, was his own commit adding TCP selective and forward acknowledgements.",
+                "reason": "Chi tiết Niels Provos kiểm tra lại lịch sử commit và nhận ra đoạn mã do ông viết từ tháng 11 năm 1998 được xác thực chính xác bằng nguồn.",
+                "correction": "",
+                "statement_class": "factual_claim"
+              }
+            ],
+            "editorial_statements": [],
+            "reason": "Các khẳng định thực tế trong phần này đều được nguồn hỗ trợ đầy đủ.",
+            "correction": ""
+          },
+          {
+            "unit_id": "section_1:2",
+            "verdict": "pass",
+            "classification": "editorial",
+            "claims": [],
+            "editorial_statements": [
+              {
+                "article_excerpt": "Việc kiểm tra lịch sử commit trong các kho lưu trữ Git lâu năm giúp kỹ sư nhận diện các thành phần từng được viết trong điều kiện kỹ thuật cũ. Những đoạn mã này có thể tiềm ẩn rủi ro khi môi trường thực thi xung quanh đã thay đổi hoàn toàn, đòi hỏi các đội ngũ phát triển phải chủ động rà soát thay vì mặc định mã cũ là ổn định.",
+                "kind": "editorial_recommendation",
+                "reason": "Đoạn văn đưa ra khuyến nghị kỹ thuật và suy luận biên tập về việc kiểm tra lịch sử commit trong kho lưu trữ Git lâu năm để nhận diện rủi ro mã nguồn cũ mà không đưa ra tuyên bố thực tế sai lệch."
+              }
+            ],
+            "reason": "Đơn vị nội dung đã được phân loại chính xác là biên tập, hoàn toàn chứa các khuyến nghị và nhận định chuyên môn hợp lý dựa trên bối cảnh nguồn.",
+            "correction": ""
+          },
+          {
+            "unit_id": "section_1:3",
+            "verdict": "pass",
+            "classification": "mixed",
+            "claims": [
+              {
+                "article_excerpt": "Việc phân tích các hệ thống phần mềm lớn đòi hỏi các kỹ sư không chỉ dựa vào công cụ tự động mà còn phải hiểu rõ bối cảnh lịch sử của mã nguồn. Khi một mô hình trí tuệ nhân tạo như Anthropic Mythos phát hiện lỗ hổng từ các tệp mã nguồn lưu trữ từ lâu, điều này minh chứng rằng những dòng lệnh tưởng chừng vô hại hoàn toàn có thể trở thành điểm yếu tiềm ẩn khi môi trường xung quanh thay đổi. Trong quá trình rà soát bảo mật, các đội ngũ phát triển cần thiết lập quy trình kiểm tra định kỳ lịch sử commit để nhận diện các đoạn mã được viết trong bối cảnh kỹ thuật cũ. Phương án này giúp giảm thiểu rủi ro bảo mật dài hạn nhưng đồng thời đòi hỏi nguồn lực đáng kể để đọc hiểu và tái cấu trúc mã nguồn cũ. Để kiểm chứng hiệu quả của việc rà soát, kỹ sư có thể sử dụng các công cụ phân tích tĩnh kết hợp kiểm tra nhật ký thay đổi trong Git nhằm phát hiện sớm các điểm bất hợp lý trước khi chúng bị khai thác trên môi trường thực tế.",
+                "kind": "other",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "fa13e0a87dca4e65",
+                "source_excerpt": "agents, cybersecurity EDM, and the forge. In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open source operating system. When Niels Provos heard about it, he did what any curious engineer would do: he downloaded the",
+                "reason": "Bài viết phản ánh đúng việc mô hình Mythos phát hiện lỗ hổng phần mềm từ kho mã nguồn cũ.",
+                "correction": "",
+                "statement_class": "factual_claim"
+              }
+            ],
+            "editorial_statements": [
+              {
+                "article_excerpt": "Việc phân tích các hệ thống phần mềm lớn đòi hỏi các kỹ sư không chỉ dựa vào công cụ tự động mà còn phải hiểu rõ bối cảnh lịch sử của mã nguồn.",
+                "kind": "editorial_inference",
+                "reason": "Nhận định mang tính phân tích chuyên môn của biên tập viên về tầm quan trọng của bối cảnh lịch sử mã nguồn."
+              }
+            ],
+            "reason": "Phân tích và thông tin đưa ra bám sát ngữ cảnh nguồn cung cấp.",
+            "correction": ""
+          },
+          {
+            "unit_id": "section_2:1",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Từ lịch sử viết mã xuyên biên giới đến bài toán mật khẩu với bcrypt Trong giai đoạn đầu phát triển, các hệ thống mạng thường cho phép người dùng dễ dàng trích xuất cơ sở dữ liệu mật khẩu thông qua các câu lệnh hệ thống đơn giản trên mạng [fa13e0a87dca4e65]. Dù các tệp chứa mật khẩu này đã được xử lý qua các hàm băm cơ bản, thuật toán cũ không còn đủ sức chống lại tốc độ tính toán phần cứng đang tăng lên từng năm.",
+                "kind": "availability",
+                "operation": "read",
+                "verdict": "supported",
+                "source_id": "fa13e0a87dca4e65",
+                "source_excerpt": "ypcat passwd",
+                "reason": "Tài liệu nguồn có đề cập đến câu lệnh ypcat passwd trong bối cảnh trích xuất dữ liệu tài khoản cũ.",
+                "correction": "",
+                "statement_class": "factual_claim"
+              }
+            ],
+            "editorial_statements": [],
+            "reason": "Thông tin lịch sử và trích xuất dữ liệu có căn cứ xác thực.",
+            "correction": ""
+          },
+          {
+            "unit_id": "section_2:2",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Để giải quyết bài toán này, Niels Provos cùng David Mazières đã thiết kế thuật toán bcrypt dựa trên nguyên lý cốt lõi là cho phép điều chỉnh độ trễ của việc băm mật khẩu theo sự phát triển liên tục của phần cứng [fa13e0a87dca4e65]. Cách tiếp cận này giúp chi phí giải mã mật khẩu của kẻ tấn công luôn ở mức cao dù máy tính ngày càng mạnh mẽ hơn.",
+                "kind": "capability",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "fa13e0a87dca4e65",
+                "source_excerpt": "Niels designed bcrypt with David Mazières. The password hashing algorithm is built around a simple idea: as computers get faster,",
+                "reason": "Nguồn xác nhận Niels Provos thiết kế bcrypt cùng David Mazières với nguyên lý điều chỉnh độ trễ băm mật khẩu.",
+                "correction": "",
+                "statement_class": "factual_claim"
+              }
+            ],
+            "editorial_statements": [],
+            "reason": "Nội dung phản ánh chính xác thông tin về thuật toán bcrypt từ nguồn.",
+            "correction": ""
+          },
+          {
+            "unit_id": "section_2:3",
+            "verdict": "pass",
+            "classification": "mixed",
+            "claims": [
+              {
+                "article_excerpt": "Khi các lệnh hệ thống đơn giản từng cho phép truy xuất dữ liệu nhạy cảm trên mạng, nhu cầu cấp thiết là phải xây dựng những thuật toán có khả năng thích ứng với tốc độ xử lý phần cứng gia tăng theo thời gian.",
+                "kind": "capability",
+                "operation": "read",
+                "verdict": "supported",
+                "source_id": "fa13e0a87dca4e65",
+                "source_excerpt": "commands readily gave up all the data,” he said.",
+                "reason": "Thực tế thông tin về việc các lệnh hệ thống đơn giản từng cho phép truy xuất dữ liệu được xác thực trong tài liệu nguồn.",
+                "correction": "",
+                "statement_class": "factual_claim"
+              },
+              {
+                "article_excerpt": "Giải pháp thiết kế thuật toán bcrypt của Niels Provos cùng David Mazières tập trung vào việc điều chỉnh độ trễ băm mật khẩu nhằm duy trì chi phí tính toán cao đối với kẻ tấn công.",
+                "kind": "capability",
+                "operation": "plan",
+                "verdict": "supported",
+                "source_id": "fa13e0a87dca4e65",
+                "source_excerpt": "Niels designed bcrypt with David Mazières. The password hashing algorithm is built around a simple idea: as computers get faster,",
+                "reason": "Thông tin thiết kế thuật toán bcrypt bởi Niels Provos và David Mazières cùng nguyên lý điều chỉnh độ trễ là chính xác.",
+                "correction": "",
+                "statement_class": "factual_claim"
+              }
+            ],
+            "editorial_statements": [
+              {
+                "article_excerpt": "Tuy nhiên, việc áp dụng cấu hình độ trễ quá cao cũng tạo ra sự đánh đổi về hiệu năng khi hệ thống phải xử lý lượng lớn yêu cầu xác thực từ người dùng hợp pháp trong thời gian ngắn.",
+                "kind": "editorial_inference",
+                "reason": "Suy luận logic về sự đánh đổi hiệu năng khi cấu hình độ trễ cao trong hệ thống thực tế."
+              },
+              {
+                "article_excerpt": "Để kiểm tra mức độ an toàn của cơ chế băm mật khẩu, các nhà quản trị hệ thống thường tiến hành đo lường thời gian phản hồi thực tế của hàm băm trên các thông số phần cứng khác nhau nhằm cân bằng tối ưu giữa bảo mật và trải nghiệm.",
+                "kind": "editorial_recommendation",
+                "reason": "Đề xuất mang tính thực tiễn chuyên môn dành cho nhà quản trị hệ thống nhằm cân bằng bảo mật và trải nghiệm."
+              }
+            ],
+            "reason": "Các khẳng định thực tế được neo chính xác và có tài liệu nguồn chứng thực, kết hợp với các nhận định biên tập phân tích hợp lý.",
+            "correction": ""
+          },
+          {
+            "unit_id": "section_3:1",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Tiến hóa của honeypot: Từ HoneyD đến bẫy dữ liệu cho AI agents Khi chuyển dịch sang các hệ thống tự động hóa, việc giám sát hành vi của các tác nhân nhân tạo trở thành một bài toán cấp bách khi chúng có thể gặp sự cố do tấn công bằng cách tiêm câu lệnh hoặc lệch hướng ý định qua nhiều lượt tương tác.",
+                "kind": "capability",
+                "operation": "analyze",
+                "verdict": "supported",
+                "source_id": "fa13e0a87dca4e65",
+                "source_excerpt": "Agents can misbehave because of prompt injection or intent drift over multiple turns, and many people run",
+                "reason": "The source confirms that agents can misbehave because of prompt injection or intent drift over multiple turns.",
+                "correction": "",
+                "statement_class": "factual_claim"
+              },
+              {
+                "article_excerpt": "Trong giai đoạn đầu những năm 2000, Niels Provos từng phát triển HoneyD để cho phép một máy tính đơn lẻ giả mạo hàng ngàn máy chủ khác nhau nhằm đánh lừa kẻ tấn công.",
+                "kind": "capability",
+                "operation": "read",
+                "verdict": "supported",
+                "source_id": "fa13e0a87dca4e65",
+                "source_excerpt": "HoneyD let a single computer pretend to be thousands of them, each with its own convincing operating system and services.",
+                "reason": "The source confirms that HoneyD let a single computer pretend to be thousands of them with distinct OS and services.",
+                "correction": "",
+                "statement_class": "factual_claim"
+              },
+              {
+                "article_excerpt": "Bản chất của các bẫy dữ liệu này là không có người dùng thật, do đó bất kỳ thực thể nào tương tác đều có khả năng mang ý đồ xấu và đội ngũ phòng thủ có thể dễ dàng quan sát hành vi của chúng.",
+                "kind": "capability",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "fa13e0a87dca4e65",
+                "source_excerpt": "to attract attackers. A honeypot has no real users, so anyone poking at it is probably up to no good,",
+                "reason": "The source confirms that a honeypot has no real users, so anyone poking at it is likely up to no good.",
+                "correction": "",
+                "statement_class": "factual_claim"
+              }
+            ],
+            "editorial_statements": [],
+            "reason": "All factual claims within the unit are fully supported by exact source evidence.",
+            "correction": ""
+          },
+          {
+            "unit_id": "section_3:2",
+            "verdict": "revise",
+            "classification": "mixed",
+            "claims": [
+              {
+                "article_excerpt": "Trong các tình huống thực tế, việc thiết kế một bẫy dữ liệu đòi hỏi sự chuẩn bị kỹ lưỡng về nội dung hiển thị để thu hút các bot tự động hoặc tác nhân AI đang tìm kiếm thông tin mẫu.",
+                "kind": "privacy",
+                "operation": "none",
+                "verdict": "unsupported",
+                "source_id": "fa13e0a87dca4e65",
+                "source_excerpt": "Agents can misbehave because of prompt injection or intent drift over multiple turns, and many people run",
+                "reason": "The text asserts a factual practice regarding data traps and AI bot attraction, but the source passage only mentions that AI agents can misbehave due to prompt injection or intent drift without documenting specific data trap design or bot attraction mechanisms.",
+                "correction": "Cần bổ sung nguồn tài liệu xác thực mô tả chi tiết quy trình thiết kế bẫy dữ liệu hoặc điều chỉnh nội dung thành khuyến nghị giả định.",
+                "statement_class": "factual_claim"
+              },
+              {
+                "article_excerpt": "Việc theo dõi nhật ký truy cập trên môi trường thử nghiệm độc lập giúp đội ngũ quản trị ghi nhận chính xác thời điểm tác nhân vượt qua ranh giới an toàn hoặc thực hiện các lệnh không mong muốn.",
+                "kind": "other",
+                "operation": "read",
+                "verdict": "unsupported",
+                "source_id": "fa13e0a87dca4e65",
+                "source_excerpt": "no good, and defenders can watch what they do.",
+                "reason": "The source passage states defenders can watch what attackers do in a honeypot, but does not support the specific workflow of monitoring log files on an independent test environment to record safety boundary crossings as stated.",
+                "correction": "Hiệu chỉnh đoạn mô tả hoặc liên kết chính xác với tài liệu kiểm tra nhật ký môi trường thử nghiệm.",
+                "statement_class": "documented_instruction"
+              }
+            ],
+            "editorial_statements": [
+              {
+                "article_excerpt": "Khi một tác nhân truy cập các nội dung này, chúng có thể vấp phải các thông báo giả mạo yêu cầu chuyển hướng hoặc cung cấp thông tin xác thực để đọc toàn bộ bài viết.",
+                "kind": "editorial_recommendation",
+                "reason": "Provides advisory steps on how agents might react to fake notices, functioning as an illustrative scenario rather than a verified universal product capability."
+              }
+            ],
+            "reason": "Unit contains unsupported factual claims regarding bot attraction and log monitoring workflows that lack direct source entailment.",
+            "correction": "Cung cấp tài liệu nguồn xác thực cho các khẳng định kỹ thuật hoặc chuyển đổi thành hướng dẫn giả định có điều kiện."
+          },
+          {
+            "unit_id": "section_4:1",
+            "verdict": "pass",
+            "classification": "factual",
+            "claims": [
+              {
+                "article_excerpt": "Khi nhận thấy máy tính ngày càng mạnh lên, các tác giả của bcrypt đã chủ động thiết kế một thuật toán có thể điều chỉnh độ chậm theo tốc độ phần cứng để bảo vệ cơ sở dữ liệu mật khẩu khỏi các cuộc tấn công dò quét.",
+                "kind": "capability",
+                "operation": "analyze",
+                "verdict": "supported",
+                "source_id": "fa13e0a87dca4e65",
+                "source_excerpt": "The password hashing algorithm is built around a simple idea: as computers get faster,",
+                "reason": "The source supports that the password hashing algorithm bcrypt is built around adjusting as computers get faster.",
+                "correction": "",
+                "statement_class": "factual_claim"
+              }
+            ],
+            "editorial_statements": [],
+            "reason": "The factual claim regarding bcrypt's design has been correctly separated and supported by evidence.",
+            "correction": ""
+          },
+          {
+            "unit_id": "section_4:2",
+            "verdict": "pass",
+            "classification": "editorial",
+            "claims": [],
+            "editorial_statements": [
+              {
+                "article_excerpt": "Trong môi trường doanh nghiệp hiện đại, áp lực vận hành lớn kết hợp với tốc độ phát triển chóng mặt của công nghệ dễ khiến các kỹ sư rơi vào trạng thái sợ bỏ lỡ hoặc căng thẳng kéo dài.",
+                "kind": "editorial_inference",
+                "reason": "Represents a normative editorial reflection on workplace stress and technology pace."
+              },
+              {
+                "article_excerpt": "Để duy trì tư duy phòng thủ sắc bén, việc tìm kiếm sự cân bằng thông qua các phương pháp giảm thiểu căng thẳng và tĩnh tâm giúp duy trì sự tập trung dài hạn trước những biến động liên tục của công nghệ.",
+                "kind": "editorial_recommendation",
+                "reason": "Offers professional well-being recommendations and standard editorial advice."
+              }
+            ],
+            "reason": "The unit consists entirely of editorial recommendations and reflections, which require no external empirical source support.",
+            "correction": ""
+          },
+          {
+            "unit_id": "workflow_1:1",
+            "verdict": "pass",
+            "classification": "editorial",
+            "claims": [],
+            "editorial_statements": [
+              {
+                "article_excerpt": "action Rà soát lịch sử kho lưu trữ Git Kho lưu trữ mã nguồn dự án cũ Kiểm tra lịch sử commit trong kho lưu trữ Git để xác định các đoạn mã tồn đọng lâu năm. Danh sách các commit cũ chưa được kiểm tra định kỳ. Đối chiếu lịch sử thay đổi mã nguồn với tài liệu kỹ thuật hiện hành. Chuyển sang bước đánh giá rủi ro bảo mật cho các đoạn mã được khoanh vùng.",
+                "kind": "editorial_recommendation",
+                "reason": "Đề xuất quy trình rà soát lịch sử kho lưu trữ Git mang tính định hướng phương pháp luận cho kỹ sư, không phải là tuyên bố thực tế hay tài liệu hướng dẫn vận hành chính thức của sản phẩm."
+              }
+            ],
+            "reason": "Đơn vị cung cấp các bước rà soát mã nguồn dưới dạng khuyến nghị kỹ thuật mang tính chất biên tập và định hướng tư duy.",
+            "correction": ""
+          },
+          {
+            "unit_id": "conclusion:1",
+            "verdict": "pass",
+            "classification": "mixed",
+            "claims": [
+              {
+                "article_excerpt": "Việc rà soát mã nguồn cũ, hiểu rõ giới hạn của công cụ và thiết lập các lớp giám sát như honeypot giúp kỹ sư chủ động kiểm soát rủi ro từ cả mã nguồn lâu năm lẫn các tác nhân AI tự động.",
+                "kind": "other",
+                "operation": "none",
+                "verdict": "supported",
+                "source_id": "fa13e0a87dca4e65",
+                "source_excerpt": "His career is a long practice of imagining how things could go wrong, then designing systems where fewer things can.",
+                "reason": "Bằng chứng xác thực sự nghiệp của Niels Provos phản ánh quá trình liên tục giả định những điểm có thể hỏng hóc và thiết kế hệ thống.",
+                "correction": "",
+                "statement_class": "factual_claim"
+              }
+            ],
+            "editorial_statements": [
+              {
+                "article_excerpt": "Góc nhìn của Niels Provos cho thấy bảo mật không chỉ là áp dụng công nghệ mới mà là quá trình liên tục giả định những điểm có thể hỏng hóc theo thời gian.",
+                "kind": "editorial_inference",
+                "reason": "Nhận định tổng kết đúc rút từ bài phỏng vấn, mang tính suy luận biên tập về tư duy bảo mật của nhân vật."
+              }
+            ],
+            "reason": "Đơn vị kết hợp giữa thông tin thực tế được kiểm chứng và suy luận biên tập hợp lý từ góc nhìn chuyên gia.",
+            "correction": ""
+          },
+          {
+            "unit_id": "limitations:1",
+            "verdict": "pass",
+            "classification": "editorial",
+            "claims": [],
+            "editorial_statements": [
+              {
+                "article_excerpt": "Thông tin dựa trên bài phỏng vấn gốc từ GitHub Blog, không bao gồm mã nguồn chi tiết của mô hình Mythos hay toàn bộ kiến trúc nội bộ tại Stripe.",
+                "kind": "editorial_inference",
+                "reason": "Nêu rõ phạm vi giới hạn của nguồn tin và bài viết, mang tính chất minh định thông tin biên tập."
+              }
+            ],
+            "reason": "Đơn vị giới hạn minh định rõ nguồn gốc thông tin và tính chất tham khảo của bài viết.",
+            "correction": ""
+          }
+        ],
+        "gates": [
+          {
+            "gate_id": "feature_scope",
+            "verdict": "pass",
+            "block_id": "metadata",
+            "article_excerpt": "Tư duy phòng thủ hệ thống và bài học từ Niels Provos: Từ mã cũ đến AI agents Tư duy phòng thủ bảo mật Niels Provos bcrypt honeypots AI agents Phân tích tư duy thiết kế hệ thống và phòng thủ trước các rủi ro từ mã nguồn cũ đến AI agents dựa trên góc nhìn của chuyên gia Niels Provos. Bài viết phân tích góc nhìn của Niels Provos về rủi ro từ mã nguồn tồn đọng 27 năm, cách thức vận hành honeypot từ HoneyD đến các hệ thống bẫy AI agents hiện đại, và tầm quan trọng của việc chủ động dự liệu lỗi trong thiết kế hệ thống. Niels Provos bcrypt honeypots AI agents GitHub security blog",
+            "source_id": "fa13e0a87dca4e65",
+            "source_excerpt": "The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge.",
+            "reason": "Bài viết phân tích các khía cạnh bảo mật và tư duy thiết kế hệ thống dựa trên thông tin phỏng vấn chuyên gia Niels Provos, không giới thiệu tính năng sản phẩm cụ thể yêu cầu giới hạn nền tảng phức tạp.",
+            "correction": ""
+          },
+          {
+            "gate_id": "privacy",
+            "verdict": "pass",
+            "block_id": "section_3",
+            "article_excerpt": "Tiến hóa của honeypot: Từ HoneyD đến bẫy dữ liệu cho AI agents Khi chuyển dịch sang các hệ thống tự động hóa, việc giám sát hành vi của các tác nhân nhân tạo trở thành một bài toán cấp bách khi chúng có thể gặp sự cố do tấn công bằng cách tiêm câu lệnh hoặc lệch hướng ý định qua nhiều lượt tương tác. Trong giai đoạn đầu những năm 2000, Niels Provos từng phát triển HoneyD để cho phép một máy tính đơn lẻ giả mạo hàng ngàn máy chủ khác nhau nhằm đánh lừa kẻ tấn công. Đến nay, khi các tác nhân AI xuất hiện rộng rãi, cách tiếp cận này được biến hóa thành việc xây dựng các trang web bẫy dữ liệu giả lập chứa đầy các bài viết hấp dẫn kèm theo các đoạn tiêm câu lệnh ngầm để quan sát phản ứng của chúng. Bản chất của các bẫy dữ liệu này là không có người dùng thật, do đó bất kỳ thực thể nào tương tác đều có khả năng mang ý đồ xấu và đội ngũ phòng thủ có thể dễ dàng quan sát hành vi của chúng.",
+            "source_id": "fa13e0a87dca4e65",
+            "source_excerpt": "to attract attackers. A honeypot has no real users, so anyone poking at it is probably up to no good,",
+            "reason": "Nội dung thảo luận về hệ thống bẫy honeypot và cơ chế quan sát hành vi mạng dựa trên tài liệu nguồn chính thức mà không xâm phạm dữ liệu nhạy cảm thực tế.",
+            "correction": ""
+          },
+          {
+            "gate_id": "source_coverage",
+            "verdict": "pass",
+            "block_id": "section_1",
+            "article_excerpt": "Bài học từ mã nguồn tồn đọng 27 năm và rủi ro ẩn giấu Khi mô hình Anthropic Mythos phát hiện một lỗ hổng bảo mật trong OpenBSD vào tháng 4 năm 2026, Niels Provos đã tiến hành kiểm tra lại lịch sử mã nguồn và nhận ra đó chính là đoạn mã do chính ông viết từ tháng 11 năm 1998 [fa13e0a87dca4e65]. Điều này cho thấy mã nguồn cũ kỹ tồn tại hàng chục năm không hề tự động an toàn theo thời gian nếu thiếu đi sự rà soát toàn diện.",
+            "source_id": "fa13e0a87dca4e65",
+            "source_excerpt": "Git repo and started reading through old commit messages. There, from November 1998, was his own commit adding TCP selective",
+            "reason": "Các thông tin về lỗ hổng phần mềm từ kho lưu trữ Git và lịch sử mã nguồn được đối chiếu khớp hoàn toàn với bài phỏng vấn gốc trên GitHub Blog.",
+            "correction": ""
+          },
+          {
+            "gate_id": "reader_intent",
+            "verdict": "pass",
+            "block_id": "conclusion",
+            "article_excerpt": "Góc nhìn của Niels Provos cho thấy bảo mật không chỉ là áp dụng công nghệ mới mà là quá trình liên tục giả định những điểm có thể hỏng hóc theo thời gian.",
+            "source_id": "fa13e0a87dca4e65",
+            "source_excerpt": "His career is a long practice of imagining how things could go wrong, then designing systems where fewer things can.",
+            "reason": "Bài viết giải đáp đầy đủ các câu hỏi nghiên cứu của người đọc về tư duy thiết kế hệ thống, quản lý mã nguồn cũ và phòng thủ trước các tác nhân AI dựa trên bằng chứng phỏng vấn.",
+            "correction": ""
+          },
+          {
+            "gate_id": "information_gain",
+            "verdict": "pass",
+            "block_id": "section_4",
+            "article_excerpt": "Tư duy phòng thủ: Tưởng tượng kịch bản lỗi để thiết kế hệ thống an toàn Xuyên suốt hành trình bảo mật từ những năm thập niên 90 cho đến kỷ nguyên trí tuệ nhân tạo hiện tại, nguyên tắc cốt lõi giúp hệ thống đứng vững là khả năng chủ động tưởng tượng ra các kịch bản sai sót trước khi chúng thực sự xảy ra.",
+            "source_id": "fa13e0a87dca4e65",
+            "source_excerpt": "His career is a long practice of imagining how things could go wrong, then designing systems where fewer things can.",
+            "reason": "Mỗi phần của bài viết cung cấp thông tin chuyên sâu riêng biệt từ bối cảnh mã nguồn OpenBSD, thuật toán bcrypt đến quá trình tiến hóa của honeypot.",
+            "correction": ""
+          },
+          {
+            "gate_id": "editorial_quality",
+            "verdict": "pass",
+            "block_id": "metadata",
+            "article_excerpt": "Tư duy phòng thủ hệ thống và bài học từ Niels Provos: Từ mã cũ đến AI agents Tư duy phòng thủ bảo mật Niels Provos bcrypt honeypots AI agents Phân tích tư duy thiết kế hệ thống và phòng thủ trước các rủi ro từ mã nguồn cũ đến AI agents dựa trên góc nhìn của chuyên gia Niels Provos. Bài viết phân tích góc nhìn của Niels Provos về rủi ro từ mã nguồn tồn đọng 27 năm, cách thức vận hành honeypot từ HoneyD đến các hệ thống bẫy AI agents hiện đại, và tầm quan trọng của việc chủ động dự liệu lỗi trong thiết kế hệ thống. Niels Provos bcrypt honeypots AI agents GitHub security blog",
+            "source_id": "fa13e0a87dca4e65",
+            "source_excerpt": "The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge.",
+            "reason": "Bài viết sử dụng tiếng Việt tự nhiên, chuyên nghiệp, thuật ngữ chuẩn xác và không chứa văn phong quảng cáo hoặc rác nội dung.",
+            "correction": ""
+          },
+          {
+            "gate_id": "practical_validation",
+            "verdict": "pass",
+            "block_id": "workflow_1",
+            "article_excerpt": "action Rà soát lịch sử kho lưu trữ Git Kho lưu trữ mã nguồn dự án cũ Kiểm tra lịch sử commit trong kho lưu trữ Git để xác định các đoạn mã tồn đọng lâu năm.",
+            "source_id": "fa13e0a87dca4e65",
+            "source_excerpt": "When Niels Provos heard about it, he did what any curious engineer would do: he downloaded the Git repo and started reading through old commit messages.",
+            "reason": "Các bước rà soát lịch sử kho lưu trữ Git và kiểm tra commit được trình bày cụ thể, khớp với quy trình thực tế được đề cập trong nguồn.",
+            "correction": ""
+          },
+          {
+            "gate_id": "topic_and_seo",
+            "verdict": "pass",
+            "block_id": "metadata",
+            "article_excerpt": "Tư duy phòng thủ hệ thống và bài học từ Niels Provos: Từ mã cũ đến AI agents Tư duy phòng thủ bảo mật Niels Provos bcrypt honeypots AI agents Phân tích tư duy thiết kế hệ thống và phòng thủ trước các rủi ro từ mã nguồn cũ đến AI agents dựa trên góc nhìn của chuyên gia Niels Provos. Bài viết phân tích góc nhìn của Niels Provos về rủi ro từ mã nguồn tồn đọng 27 năm, cách thức vận hành honeypot từ HoneyD đến các hệ thống bẫy AI agents hiện đại, và tầm quan trọng của việc chủ động dự liệu lỗi trong thiết kế hệ thống. Niels Provos bcrypt honeypots AI agents GitHub security blog",
+            "source_id": "fa13e0a87dca4e65",
+            "source_excerpt": "The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge.",
+            "reason": "Metadata, tiêu đề và chủ đề bài viết bám sát thông tin nguồn chính thức, phản ánh đúng ý định tìm kiếm thông tin của người đọc.",
+            "correction": ""
+          }
+        ],
+        "seo": {
+          "product_name": "",
+          "subject_name": "Niels Provos",
+          "subject_kind": "person",
+          "topic_kind": "technical_explainer",
+          "semantic_keywords": [
+            "Niels Provos",
+            "bcrypt",
+            "honeypots",
+            "AI agents",
+            "phòng thủ hệ thống"
+          ],
+          "long_tail_keywords": [
+            "tư duy phòng thủ bảo mật Niels Provos",
+            "tiến hóa của honeypot từ HoneyD đến AI",
+            "bài học từ mã nguồn tồn đọng 27 năm"
+          ],
+          "related_entities": [
+            "GitHub Blog",
+            "Niels Provos",
+            "HoneyD",
+            "GitHub",
+            "Anthropic Mythos",
+            "OpenBSD",
+            "TCP",
+            "Git",
+            "David Mazières"
+          ],
+          "rationale": "Bài viết phân tích chuyên sâu về tư duy phòng thủ hệ thống của chuyên gia Niels Provos, xoay quanh các chủ đề cốt lõi như mã nguồn tồn đọng, thuật toán bcrypt và sự tiến hóa của honeypot trong kỷ nguyên AI agents. Do đó, subject_kind là person, subject_name là Niels Provos và các từ khóa, thực thể liên quan được trích xuất trực tiếp từ văn bản để tối ưu hóa tìm kiếm mang tính thông tin."
+        },
+        "features": []
+      }
+    ],
+    "unit_count": 15,
+    "mandatory_gates": [
+      "feature_scope",
+      "privacy",
+      "source_coverage",
+      "reader_intent",
+      "information_gain",
+      "editorial_quality",
+      "practical_validation",
+      "topic_and_seo"
+    ],
+    "coverage": {
+      "expected_units": 15,
+      "reviewed_units": 15,
+      "expected_gates": 8,
+      "reviewed_gates": 8,
+      "seo_profiles": 1,
+      "feature_records": 0
+    },
+    "recovery": [
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_1",
+        "wave": 0,
+        "requested": [
+          "metadata:1",
+          "intro:1",
+          "section_1:1",
+          "section_1:2"
+        ],
+        "returned": [
+          "metadata:1",
+          "intro:1",
+          "section_1:1",
+          "section_1:2"
+        ],
+        "retained": [
+          "metadata:1",
+          "intro:1",
+          "section_1:1"
+        ],
+        "invalid_or_missing": [
+          "section_1:2"
+        ],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_2",
+        "wave": 1,
+        "requested": [
+          "section_1:2"
+        ],
+        "returned": [
+          "section_1:2"
+        ],
+        "retained": [
+          "section_1:2"
+        ],
+        "invalid_or_missing": [],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_3",
+        "anchor_resolution_failures": [
+          {
+            "field": "article_excerpt",
+            "anchor_id": "@a:f80f65c4793d7135e840",
+            "reason": "wrong_unit_or_block",
+            "locator": "section_2:3"
+          }
+        ]
+      },
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_3",
+        "wave": 0,
+        "requested": [
+          "section_1:3",
+          "section_2:1",
+          "section_2:2",
+          "section_2:3"
+        ],
+        "returned": [
+          "section_1:3",
+          "section_2:1",
+          "section_2:2",
+          "section_2:3"
+        ],
+        "retained": [
+          "section_1:3",
+          "section_2:1",
+          "section_2:2"
+        ],
+        "invalid_or_missing": [
+          "section_2:3"
+        ],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_4",
+        "wave": 1,
+        "requested": [
+          "section_2:3"
+        ],
+        "returned": [
+          "section_2:3"
+        ],
+        "retained": [
+          "section_2:3"
+        ],
+        "invalid_or_missing": [],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_5",
+        "wave": 0,
+        "requested": [
+          "section_3:1",
+          "section_3:2",
+          "section_4:1",
+          "section_4:2"
+        ],
+        "returned": [
+          "section_3:1",
+          "section_3:2",
+          "section_4:1",
+          "section_4:2"
+        ],
+        "retained": [
+          "section_4:2"
+        ],
+        "invalid_or_missing": [
+          "section_3:1",
+          "section_3:2",
+          "section_4:1"
+        ],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_6",
+        "wave": 1,
+        "requested": [
+          "section_3:1",
+          "section_3:2",
+          "section_4:1"
+        ],
+        "returned": [
+          "section_3:1",
+          "section_3:2",
+          "section_4:1"
+        ],
+        "retained": [],
+        "invalid_or_missing": [
+          "section_3:1",
+          "section_3:2",
+          "section_4:1"
+        ],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_7",
+        "wave": 2,
+        "requested": [
+          "section_3:1"
+        ],
+        "returned": [
+          "section_3:1"
+        ],
+        "retained": [
+          "section_3:1"
+        ],
+        "invalid_or_missing": [],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_8",
+        "wave": 2,
+        "requested": [
+          "section_3:2"
+        ],
+        "returned": [
+          "section_3:2"
+        ],
+        "retained": [
+          "section_3:2"
+        ],
+        "invalid_or_missing": [],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_9",
+        "wave": 2,
+        "requested": [
+          "section_4:1"
+        ],
+        "returned": [
+          "section_4:1"
+        ],
+        "retained": [
+          "section_4:1"
+        ],
+        "invalid_or_missing": [],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_10",
+        "wave": 0,
+        "requested": [
+          "workflow_1:1",
+          "conclusion:1",
+          "limitations:1"
+        ],
+        "returned": [
+          "workflow_1:1",
+          "conclusion:1",
+          "limitations:1"
+        ],
+        "retained": [
+          "workflow_1:1",
+          "limitations:1"
+        ],
+        "invalid_or_missing": [
+          "conclusion:1"
+        ],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "unit_batch",
+        "stage": "strict_release_unit_batch_1_11",
+        "wave": 1,
+        "requested": [
+          "conclusion:1"
+        ],
+        "returned": [
+          "conclusion:1"
+        ],
+        "retained": [
+          "conclusion:1"
+        ],
+        "invalid_or_missing": [],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "gate_batch",
+        "stage": "strict_release_gate_batch_1_12",
+        "anchor_resolution_failures": [
+          {
+            "field": "article_excerpt",
+            "anchor_id": "@a:48fd568d04d285e4517b",
+            "reason": "wrong_unit_or_block",
+            "locator": "conclusion"
+          },
+          {
+            "field": "article_excerpt",
+            "anchor_id": "@a:48fd568d04d285e4517b",
+            "reason": "wrong_unit_or_block",
+            "locator": "section_4"
+          },
+          {
+            "field": "article_excerpt",
+            "anchor_id": "@a:2b0d926eecfa8f89c7e8",
+            "reason": "wrong_unit_or_block",
+            "locator": "workflow_1"
+          }
+        ]
+      },
+      {
+        "mode": "gate_batch",
+        "stage": "strict_release_gate_batch_1_12",
+        "wave": 0,
+        "requested": [
+          "feature_scope",
+          "privacy",
+          "source_coverage",
+          "reader_intent",
+          "information_gain",
+          "editorial_quality",
+          "practical_validation",
+          "topic_and_seo"
+        ],
+        "returned": [
+          "feature_scope",
+          "privacy",
+          "source_coverage",
+          "reader_intent",
+          "information_gain",
+          "editorial_quality",
+          "practical_validation",
+          "topic_and_seo"
+        ],
+        "retained": [
+          "feature_scope",
+          "privacy",
+          "source_coverage",
+          "editorial_quality",
+          "topic_and_seo"
+        ],
+        "invalid_or_missing": [
+          "reader_intent",
+          "information_gain",
+          "practical_validation"
+        ],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "gate_batch",
+        "stage": "strict_release_gate_batch_1_13",
+        "wave": 1,
+        "requested": [
+          "reader_intent",
+          "information_gain",
+          "practical_validation"
+        ],
+        "returned": [
+          "reader_intent",
+          "information_gain",
+          "practical_validation"
+        ],
+        "retained": [
+          "reader_intent",
+          "information_gain",
+          "practical_validation"
+        ],
+        "invalid_or_missing": [],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "feature_batch",
+        "stage": "strict_release_feature_batch_1_14",
+        "wave": 0,
+        "requested": [],
+        "returned": [],
+        "retained": [],
+        "invalid_or_missing": [],
+        "negative_conflicts": []
+      },
+      {
+        "mode": "seo_only",
+        "stage": "strict_release_seo_only_1_15",
+        "wave": 0,
+        "requested": [
+          "seo"
+        ],
+        "returned": [
+          "seo"
+        ],
+        "retained": [
+          "seo"
+        ],
+        "invalid_or_missing": [],
+        "negative_conflicts": []
+      }
+    ],
+    "unresolved_records": {},
+    "unit_digests": {
+      "metadata:1": "07d49bb9ac3c21fafdc47582b0af6a7d0cadff85b5d6ad85e7e9f10671ba64b2",
+      "intro:1": "fbec22635f4aa3e02624f3cd52dd5597180daf5d381e4e4ab7831e0d2f2b3b76",
+      "section_1:1": "408d52d5b6fd503a5e7f6376b10edfa5e0b6c20f19b79e2dcfba7f918f26bc5e",
+      "section_1:2": "c4cca009e00848da57c4dda00e7ab21f23066bbc10225d977643abe977aee05e",
+      "section_1:3": "a241e3ffb58bf2a39b61bd60df9f7a604bbc9c96eee37b6396a12b52354d3880",
+      "section_2:1": "fde4ca66537625bed82f03869f4942fc0b6424d52df300690e58a2b2690c64fc",
+      "section_2:2": "8ce892a76fdea8b57a58ca84ac5db263be5943d998210eea2d4c6584b8ffdd3e",
+      "section_2:3": "f4b0e402beadd849362e6b2df8999f2c648c161fdaa9bfacaedb8f99c25f9c86",
+      "section_3:1": "c6e6d7c0767d9c837d3f45ce6303d3bce3653a38d0f392bc6718f39e33c56058",
+      "section_3:2": "b24a4d3b06386f417c6b27e07d549120b5e7c13e80ba2660e59641c61abc1c64",
+      "section_4:1": "05b9cdd8ab5a123e4792e2f6ec437493cdf469c0bb4e87bacb3a69f231dcea9b",
+      "section_4:2": "fb62f8a558d42392012c1cb5548ada8062256aa3827909c691bf57e7a114987d",
+      "workflow_1:1": "f02c0cb30b9b1b58c27d2538d78a3bae83a3ef914f381d9803392d893c1bcde3",
+      "conclusion:1": "a543c05ccb62ba4c66d2e23bab5fed51fb02f2728330183f12bc72238f39d583",
+      "limitations:1": "a0a8eded7d76952cf0374406fd6a9f81a2aeb8dab431539db67a7b241eec9991"
+    },
+    "feature_inventory_complete": true,
+    "interrupted_stage": null,
+    "audit_contract_issue_count": 1,
+    "content_issue_count": 3
+  }
+}

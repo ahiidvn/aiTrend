@@ -1,0 +1,123 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "append_prose_draft",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.0",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T04:38:39.314757+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T04:43:15.697886+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [
+    "Disclose lack of independent verification in limitations"
+  ],
+  "data": {
+    "additions": [
+      {
+        "section_index": 1,
+        "markdown": "Việc phân tích các hệ thống phần mềm lớn đòi hỏi các kỹ sư không chỉ dựa vào công cụ tự động mà còn phải hiểu rõ bối cảnh lịch sử của mã nguồn. Khi một mô hình trí tuệ nhân tạo như Anthropic Mythos phát hiện lỗ hổng từ các tệp mã nguồn lưu trữ từ lâu, điều này minh chứng rằng những dòng lệnh tưởng chừng vô hại hoàn toàn có thể trở thành điểm yếu tiềm ẩn khi môi trường xung quanh thay đổi. Trong quá trình rà soát bảo mật, các đội ngũ phát triển cần thiết lập quy trình kiểm tra định kỳ lịch sử commit để nhận diện các đoạn mã được viết trong bối cảnh kỹ thuật cũ. Phương án này giúp giảm thiểu rủi ro bảo mật dài hạn nhưng đồng thời đòi hỏi nguồn lực đáng kể để đọc hiểu và tái cấu trúc mã nguồn cũ. Để kiểm chứng hiệu quả của việc rà soát, kỹ sư có thể sử dụng các công cụ phân tích tĩnh kết hợp kiểm tra nhật ký thay đổi trong Git nhằm phát hiện sớm các điểm bất hợp lý trước khi chúng bị khai thác trên môi trường thực tế.",
+        "claims": [
+          {
+            "claim": "Mô hình Anthropic Mythos phát hiện lỗ hổng từ mã nguồn cũ",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "key vulnerability that they found with this great new Mythos model"
+          }
+        ]
+      },
+      {
+        "section_index": 2,
+        "markdown": "Sự phát triển của phần cứng máy tính luôn đặt ra thách thức lớn đối với các tiêu chuẩn mã hóa và bảo mật thông tin qua từng thời kỳ. Khi các lệnh hệ thống đơn giản từng cho phép truy xuất dữ liệu nhạy cảm trên mạng, nhu cầu cấp thiết là phải xây dựng những thuật toán có khả năng thích ứng với tốc độ xử lý phần cứng gia tăng theo thời gian. Giải pháp thiết kế thuật toán bcrypt của Niels Provos cùng David Mazières tập trung vào việc điều chỉnh độ trễ băm mật khẩu nhằm duy trì chi phí tính toán cao đối với kẻ tấn công. Tuy nhiên, việc áp dụng cấu hình độ trễ quá cao cũng tạo ra sự đánh đổi về hiệu năng khi hệ thống phải xử lý lượng lớn yêu cầu xác thực từ người dùng hợp pháp trong thời gian ngắn. Để kiểm tra mức độ an toàn của cơ chế băm mật khẩu, các nhà quản trị hệ thống thường tiến hành đo lường thời gian phản hồi thực tế của hàm băm trên các thông số phần cứng khác nhau nhằm cân bằng tối ưu giữa bảo mật và trải nghiệm.",
+        "claims": [
+          {
+            "claim": "Niels thiết kế bcrypt cùng David Mazières với khả năng điều chỉnh độ trễ",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "Niels designed bcrypt with David Mazières. The password hashing algorithm is built around a simple idea"
+          }
+        ]
+      }
+    ]
+  }
+}

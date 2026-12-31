@@ -1,0 +1,458 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_unit_batch_1_1",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.0",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T04:38:39.314757+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T04:43:15.697886+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "requested_ids": [
+      "metadata:1",
+      "intro:1",
+      "section_1:1",
+      "section_1:2"
+    ],
+    "mode": "unit_batch",
+    "raw": {
+      "units": [
+        {
+          "unit_id": "metadata:1",
+          "verdict": "pass",
+          "classification": "editorial",
+          "claims": [],
+          "editorial_statements": [
+            {
+              "article_excerpt": "@a:48fd568d04d285e4517b",
+              "kind": "editorial_inference",
+              "reason": "Tóm tắt nội dung và định hướng góc nhìn phân tích chuyên gia dựa trên thông tin tổng quan."
+            }
+          ],
+          "reason": "Phần siêu dữ liệu mang tính định hướng bài viết và tóm tắt chủ đề mà không chứa khẳng định thực tế độc lập nào chưa được làm rõ.",
+          "correction": ""
+        },
+        {
+          "unit_id": "intro:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "@a:934bd78855101e0672eb",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:a17980bd3ec42dc910e0",
+              "reason": "Khẳng định mô hình Anthropic Mythos phát hiện lỗ hổng trong OpenBSD vào tháng 4 năm 2026 và Niels Provos là đồng sáng tạo bcrypt kiểm tra lại lịch sử mã nguồn đúng với nguồn cung cấp.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "Thông tin trong phần mở đầu hoàn toàn khớp với các tài liệu nguồn chính thức.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_1:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "@a:34b2214d9724d59c6726",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:95c52896a372a7b6d5c1",
+              "reason": "Chi tiết Niels Provos kiểm tra lại lịch sử commit và nhận ra đoạn mã do ông viết từ tháng 11 năm 1998 được xác thực chính xác bằng nguồn.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "Các khẳng định thực tế trong phần này đều được nguồn hỗ trợ đầy đủ.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_1:2",
+          "verdict": "pass",
+          "classification": "editorial",
+          "claims": [
+            {
+              "article_excerpt": "@a:f63740a241198d819c33",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:6f70dacb245853d029d6",
+              "reason": "Đoạn văn đưa ra khuyến nghị kỹ thuật và suy luận biên tập về việc kiểm tra lịch sử commit trong kho lưu trữ Git lâu năm để nhận diện rủi ro mã nguồn cũ.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [
+            {
+              "article_excerpt": "@a:c97e234d7d6c9ece6150",
+              "kind": "editorial_recommendation",
+              "reason": "Đưa ra lời khuyên thực tế cho các đội ngũ phát triển về việc chủ động rà soát mã nguồn cũ thay vì mặc định an toàn."
+            }
+          ],
+          "reason": "Phần này kết hợp thành công giữa thực tế lịch sử và khuyến nghị phân tích hợp lý, đúng chuẩn biên tập.",
+          "correction": ""
+        }
+      ]
+    },
+    "resolved": {
+      "units": [
+        {
+          "unit_id": "metadata:1",
+          "verdict": "pass",
+          "classification": "editorial",
+          "claims": [],
+          "editorial_statements": [
+            {
+              "article_excerpt": "Tư duy phòng thủ hệ thống và bài học từ Niels Provos: Từ mã cũ đến AI agents Tư duy phòng thủ bảo mật Niels Provos bcrypt honeypots AI agents Phân tích tư duy thiết kế hệ thống và phòng thủ trước các rủi ro từ mã nguồn cũ đến AI agents dựa trên góc nhìn của chuyên gia Niels Provos. Bài viết phân tích góc nhìn của Niels Provos về rủi ro từ mã nguồn tồn đọng 27 năm, cách thức vận hành honeypot từ HoneyD đến các hệ thống bẫy AI agents hiện đại, và tầm quan trọng của việc chủ động dự liệu lỗi trong thiết kế hệ thống. Niels Provos bcrypt honeypots AI agents GitHub security blog",
+              "kind": "editorial_inference",
+              "reason": "Tóm tắt nội dung và định hướng góc nhìn phân tích chuyên gia dựa trên thông tin tổng quan."
+            }
+          ],
+          "reason": "Phần siêu dữ liệu mang tính định hướng bài viết và tóm tắt chủ đề mà không chứa khẳng định thực tế độc lập nào chưa được làm rõ.",
+          "correction": ""
+        },
+        {
+          "unit_id": "intro:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "Khi mô hình Anthropic Mythos phát hiện lỗ hổng nghiêm trọng trong OpenBSD vào tháng 4 năm 2026, Niels Provos - đồng sáng tạo viên của bcrypt - đã kiểm tra lại lịch sử mã nguồn và phát hiện ra đó chính là đoạn mã TCP do ông viết từ tháng 11 năm 1998. Điều này đặt ra câu hỏi lớn cho các kỹ sư: liệu những đoạn mã cũ kỹ tồn tại hàng chục năm có đang âm thầm đe dọa hệ thống hiện đại, và khi công nghệ chuyển dịch sang các tác nhân AI, tư duy phòng thủ cần thay đổi ra sao?",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open source operating system.",
+              "reason": "Khẳng định mô hình Anthropic Mythos phát hiện lỗ hổng trong OpenBSD vào tháng 4 năm 2026 và Niels Provos là đồng sáng tạo bcrypt kiểm tra lại lịch sử mã nguồn đúng với nguồn cung cấp.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "Thông tin trong phần mở đầu hoàn toàn khớp với các tài liệu nguồn chính thức.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_1:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "Bài học từ mã nguồn tồn đọng 27 năm và rủi ro ẩn giấu Khi mô hình Anthropic Mythos phát hiện một lỗ hổng bảo mật trong OpenBSD vào tháng 4 năm 2026, Niels Provos đã tiến hành kiểm tra lại lịch sử mã nguồn và nhận ra đó chính là đoạn mã do chính ông viết từ tháng 11 năm 1998 [fa13e0a87dca4e65]. Điều này cho thấy mã nguồn cũ kỹ tồn tại hàng chục năm không hề tự động an toàn theo thời gian nếu thiếu đi sự rà soát toàn diện.",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "There, from November 1998, was his own commit adding TCP selective and forward acknowledgements.",
+              "reason": "Chi tiết Niels Provos kiểm tra lại lịch sử commit và nhận ra đoạn mã do ông viết từ tháng 11 năm 1998 được xác thực chính xác bằng nguồn.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "Các khẳng định thực tế trong phần này đều được nguồn hỗ trợ đầy đủ.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_1:2",
+          "verdict": "pass",
+          "classification": "editorial",
+          "claims": [
+            {
+              "article_excerpt": "Việc kiểm tra lịch sử commit trong các kho lưu trữ Git lâu năm giúp kỹ sư nhận diện các thành phần từng được viết trong điều kiện kỹ thuật cũ.",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "Git repo and started reading through old commit messages.",
+              "reason": "Đoạn văn đưa ra khuyến nghị kỹ thuật và suy luận biên tập về việc kiểm tra lịch sử commit trong kho lưu trữ Git lâu năm để nhận diện rủi ro mã nguồn cũ.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [
+            {
+              "article_excerpt": "Việc kiểm tra lịch sử commit trong các kho lưu trữ Git lâu năm giúp kỹ sư nhận diện các thành phần từng được viết trong điều kiện kỹ thuật cũ. Những đoạn mã này có thể tiềm ẩn rủi ro khi môi trường thực thi xung quanh đã thay đổi hoàn toàn, đòi hỏi các đội ngũ phát triển phải chủ động rà soát thay vì mặc định mã cũ là ổn định.",
+              "kind": "editorial_recommendation",
+              "reason": "Đưa ra lời khuyên thực tế cho các đội ngũ phát triển về việc chủ động rà soát mã nguồn cũ thay vì mặc định an toàn."
+            }
+          ],
+          "reason": "Phần này kết hợp thành công giữa thực tế lịch sử và khuyến nghị phân tích hợp lý, đúng chuẩn biên tập.",
+          "correction": ""
+        }
+      ]
+    },
+    "anchor_resolution_failures": [],
+    "request_anchor_registries": {
+      "article_anchor_registry": [
+        {
+          "anchor_id": "@a:48fd568d04d285e4517b",
+          "unit_id": "metadata:1",
+          "block_id": "metadata",
+          "text": "Tư duy phòng thủ hệ thống và bài học từ Niels Provos: Từ mã cũ đến AI agents Tư duy phòng thủ bảo mật Niels Provos bcrypt honeypots AI agents Phân tích tư duy thiết kế hệ thống và phòng thủ trước các rủi ro từ mã nguồn cũ đến AI agents dựa trên góc nhìn của chuyên gia Niels Provos. Bài viết phân tích góc nhìn của Niels Provos về rủi ro từ mã nguồn tồn đọng 27 năm, cách thức vận hành honeypot từ HoneyD đến các hệ thống bẫy AI agents hiện đại, và tầm quan trọng của việc chủ động dự liệu lỗi trong thiết kế hệ thống. Niels Provos bcrypt honeypots AI agents GitHub security blog"
+        },
+        {
+          "anchor_id": "@a:934bd78855101e0672eb",
+          "unit_id": "intro:1",
+          "block_id": "intro",
+          "text": "Khi mô hình Anthropic Mythos phát hiện lỗ hổng nghiêm trọng trong OpenBSD vào tháng 4 năm 2026, Niels Provos - đồng sáng tạo viên của bcrypt - đã kiểm tra lại lịch sử mã nguồn và phát hiện ra đó chính là đoạn mã TCP do ông viết từ tháng 11 năm 1998. Điều này đặt ra câu hỏi lớn cho các kỹ sư: liệu những đoạn mã cũ kỹ tồn tại hàng chục năm có đang âm thầm đe dọa hệ thống hiện đại, và khi công nghệ chuyển dịch sang các tác nhân AI, tư duy phòng thủ cần thay đổi ra sao?"
+        },
+        {
+          "anchor_id": "@a:34b2214d9724d59c6726",
+          "unit_id": "section_1:1",
+          "block_id": "section_1",
+          "text": "Bài học từ mã nguồn tồn đọng 27 năm và rủi ro ẩn giấu Khi mô hình Anthropic Mythos phát hiện một lỗ hổng bảo mật trong OpenBSD vào tháng 4 năm 2026, Niels Provos đã tiến hành kiểm tra lại lịch sử mã nguồn và nhận ra đó chính là đoạn mã do chính ông viết từ tháng 11 năm 1998 [fa13e0a87dca4e65]. Điều này cho thấy mã nguồn cũ kỹ tồn tại hàng chục năm không hề tự động an toàn theo thời gian nếu thiếu đi sự rà soát toàn diện."
+        },
+        {
+          "anchor_id": "@a:c97e234d7d6c9ece6150",
+          "unit_id": "section_1:2",
+          "block_id": "section_1",
+          "text": "Việc kiểm tra lịch sử commit trong các kho lưu trữ Git lâu năm giúp kỹ sư nhận diện các thành phần từng được viết trong điều kiện kỹ thuật cũ. Những đoạn mã này có thể tiềm ẩn rủi ro khi môi trường thực thi xung quanh đã thay đổi hoàn toàn, đòi hỏi các đội ngũ phát triển phải chủ động rà soát thay vì mặc định mã cũ là ổn định."
+        },
+        {
+          "anchor_id": "@a:8cf11982a9fcf581a4a3",
+          "unit_id": "metadata:1",
+          "block_id": "metadata",
+          "text": "Tư duy phòng thủ hệ thống và bài học từ Niels Provos: Từ mã cũ đến AI agents Tư duy phòng thủ bảo mật Niels Provos bcrypt honeypots AI agents Phân tích tư duy thiết kế hệ thống và phòng thủ trước các rủi ro từ mã nguồn cũ đến AI agents dựa trên góc nhìn của chuyên gia Niels Provos."
+        },
+        {
+          "anchor_id": "@a:f63740a241198d819c33",
+          "unit_id": "section_1:2",
+          "block_id": "section_1",
+          "text": "Việc kiểm tra lịch sử commit trong các kho lưu trữ Git lâu năm giúp kỹ sư nhận diện các thành phần từng được viết trong điều kiện kỹ thuật cũ."
+        }
+      ],
+      "source_anchor_registry": [
+        {
+          "anchor_id": "@s:de3c89a395e50eb2d2f6",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "key vulnerability that they found with this great new Mythos model was something that I was responsible for."
+        },
+        {
+          "anchor_id": "@s:b7803d9b5b2b2945500b",
+          "source_id": "a9dc05f0a17d340b",
+          "text": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge."
+        },
+        {
+          "anchor_id": "@s:91e6296ecdae4c3b16d0",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Git repo and started reading through old commit messages. There, from November 1998, was his own commit adding TCP selective"
+        },
+        {
+          "anchor_id": "@s:4f63b40f0873638705df",
+          "source_id": "a9dc05f0a17d340b",
+          "text": "agents, cybersecurity EDM, and the forge."
+        },
+        {
+          "anchor_id": "@s:6f70dacb245853d029d6",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Git repo and started reading through old commit messages."
+        },
+        {
+          "anchor_id": "@s:2822d3c043d032423dd5",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "There, from November 1998, was his own commit adding TCP selective"
+        },
+        {
+          "anchor_id": "@s:84e553dc079edb545598",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "key vulnerability that they found with this great new Mythos model"
+        },
+        {
+          "anchor_id": "@s:22137bcfe51e286ebec5",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "no good, and defenders can watch what they do. Niels’s early foray into honeypots was HoneyD in the"
+        },
+        {
+          "anchor_id": "@s:f07e1d8b5e58cdcf6307",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "no good, and defenders can watch what they do."
+        },
+        {
+          "anchor_id": "@s:85997627f2ddf72d2f2e",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels’s early foray into honeypots was HoneyD in the"
+        },
+        {
+          "anchor_id": "@s:f4b981b4b35cdf97ff3f",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "like. Agents can misbehave because of prompt injection or intent drift over multiple turns, and many people run"
+        },
+        {
+          "anchor_id": "@s:7ef8b8c21a1c8ce551e7",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Agents can misbehave because of prompt injection or intent drift over multiple turns, and many people run"
+        },
+        {
+          "anchor_id": "@s:96ff19e9b501e3da27e6",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge."
+        },
+        {
+          "anchor_id": "@s:a17980bd3ec42dc910e0",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open source operating system."
+        },
+        {
+          "anchor_id": "@s:f05bc0ff48418164acf7",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "When Niels Provos heard about it, he did what any curious engineer would do: he downloaded the Git repo and started reading through old commit messages."
+        },
+        {
+          "anchor_id": "@s:95c52896a372a7b6d5c1",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "There, from November 1998, was his own commit adding TCP selective and forward acknowledgements."
+        },
+        {
+          "anchor_id": "@s:85b22d1819a3673c8a1b",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "A key vulnerability that they fou"
+        },
+        {
+          "anchor_id": "@s:50872ddfec570d347dc8",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge. In April 2026, Anthropic"
+        },
+        {
+          "anchor_id": "@s:2034f68343a1948aea92",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "agents, cybersecurity EDM, and the forge. In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open source operating system. When Niels Provos heard about it, he did what any curious engineer would do: he downloaded the"
+        },
+        {
+          "anchor_id": "@s:d46f85496d4cacd09bd6",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "did what any curious engineer would do: he downloaded the Git repo and started reading through old commit messages. There, from November 1998, was his own commit adding TCP selective and forward acknowledgements. A key vulnerability that they fou"
+        },
+        {
+          "anchor_id": "@s:6832bd3799db1bea1025",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "vulnerability that they fou"
+        },
+        {
+          "anchor_id": "@s:61fec48c0bc85e77a014",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "of work? According to Niels, you need “the aptitude to imagine how can things go wrong.” Honeypots, from HoneyD to AI agents That brings us to his work on honeypots, which are decoys, like fake servers, files, or websites, that exist only to attract attackers."
+        },
+        {
+          "anchor_id": "@s:2b6e14db758c2ea9a5a0",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "According to Niels, you need “the aptitude to imagine how can things go wrong.” Honeypots, from HoneyD to AI agents That brings us to his work on honeypots, which are decoys, like fake servers, files, or websites, that exist only to attract attackers."
+        },
+        {
+          "anchor_id": "@s:1859ff1a44cacb085159",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "servers, files, or websites, that exist only to attract attackers."
+        },
+        {
+          "anchor_id": "@s:a98985fb9e31b8960e6d",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "To get the real content, you have to follow this link.” And then if you follow that link, it says, “Oh, this content is only available if you provide your email address.” — Niels Provos"
+        },
+        {
+          "anchor_id": "@s:07a67c941430b08feb01",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "I basically created a website with compelling-looking articles and lots of different prompt injections that say, “Hey, this is just a preview of this content."
+        },
+        {
+          "anchor_id": "@s:36fb4621b115b30e4d03",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "A honeypot has no real users, so anyone poking at it is probably up to no good, and defenders can watch what they do."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1588 @@
+{
+  "status": "rejected",
+  "topic_score": 83.0,
+  "quality_score": 75.0,
+  "review": {
+    "scores": {
+      "accuracy": 15,
+      "sources": 12,
+      "depth": 10,
+      "utility": 11,
+      "originality": 7,
+      "seo": 8,
+      "vietnamese": 8,
+      "formatting": 4
+    },
+    "supported": false,
+    "original": true,
+    "fake_experience": false,
+    "factual_issues": [
+      "Phần cơ chế kỹ thuật có hiện tượng lặp đoạn văn bản diễn giải mô-đun cache, dẫn đến việc giải thích bị trùng lặp ý.",
+      "Một số tuyên bố về chi phí và chỉ số token chưa được đặt trong đầy đủ ngữ cảnh phiên bản hoặc điều kiện thử nghiệm bên lề của kho lưu trữ."
+    ],
+    "issues": [
+      "Cần lược bỏ các đoạn văn bản bị lặp lại ở phần cơ chế kỹ thuật để giữ mạch lập luận chặt chẽ.",
+      "Bổ sung điều kiện cụ thể về cấu hình Node.js 22.13+ ngay trong các bước chuẩn bị trước khi cài đặt công cụ."
+    ],
+    "improvements": [
+      "Viết lại phần phân tích cơ chế proxy để tránh lặp lại nguyên văn các câu lệnh giải thích bộ nhớ đệm.",
+      "Mở 1 đoạn phân tích ngắn về trade-off khi lưu trữ tệp phục hồi dạng văn bản thuần túy trong ~/.caveman/ccr.db."
+    ],
+    "criterion_notes": {
+      "accuracy": "Các số liệu tiết kiệm chi phí phản ánh đúng tài liệu dự án nhưng cần diễn giải chặt chẽ hơn về điều kiện môi trường.",
+      "sources": "Sử dụng đầy đủ các tệp tài liệu chính thức từ kho lưu trữ GitHub của dự án (INSTALL.md, SECURITY.md và README).",
+      "depth": "Phân tích rõ bài toán token nhưng vẫn còn hiện tượng lặp lại ý ở phần cơ chế proxy khiến chiều sâu bị giảm sút.",
+      "utility": "Cung cấp lệnh cài đặt rõ ràng và cờ xem trước dry-run giúp người dùng thao tác an toàn trên máy cục bộ.",
+      "originality": "Có nỗ lực tổng hợp góc nhìn thực tế về quy trình tích hợp nhưng lập luận nhìn chung bám sát tài liệu gốc.",
+      "seo": "Tiêu đề và mô tả đáp ứng tốt từ khóa tìm kiếm chính và phục vụ đúng nhu cầu hướng dẫn kỹ thuật.",
+      "vietnamese": "Ngôn ngữ tiếng Việt tự nhiên, thuật ngữ kỹ thuật chính xác, giọng văn phù hợp với blog công nghệ.",
+      "formatting": "Cấu trúc Markdown rõ ràng, phân chia các mục hợp lý, dễ đọc và sẵn sàng cho việc xuất bản."
+    },
+    "reader_value": {
+      "answer_complete": true,
+      "specific_analysis": true,
+      "actionable": true,
+      "coherent": false,
+      "natural_language": true,
+      "metadata_faithful": true
+    },
+    "blocking_issues": [
+      "Bài viết có hiện tượng lặp đoạn văn bản cấu thành lỗi cấu trúc và mạch lạc trong phần cơ chế kỹ thuật."
+    ],
+    "publication_qa": {
+      "technical_accuracy": {
+        "verdict": "pass",
+        "block_id": "section_3",
+        "reason": "Các lệnh cài đặt và tham số --dry-run được kiểm chứng chính xác theo tài liệu INSTALL.md của dự án."
+      },
+      "reader_journey": {
+        "verdict": "revise",
+        "block_id": "section_2",
+        "reason": "Phần cơ chế kỹ thuật bị lặp nội dung giải thích mô-đun cache, cần biên tập lại để đảm bảo mạch đọc liền mạch."
+      },
+      "data_and_cost": {
+        "verdict": "pass",
+        "block_id": "section_4",
+        "reason": "Các đánh giá về dữ liệu lưu trữ cục bộ và tệp ccr.db tuân thủ đúng tài liệu bảo mật SECURITY.md."
+      },
+      "scope_and_title": {
+        "verdict": "pass",
+        "block_id": "metadata",
+        "reason": "Tiêu đề, mô tả và từ khóa bám sát phạm vi tối ưu hóa token cho các coding agent."
+      },
+      "editorial_contribution": {
+        "verdict": "pass",
+        "block_id": "conclusion",
+        "reason": "Kết bài giúp người đọc đúc kết quyết định tích hợp công cụ dựa trên cân đối chi phí và bảo mật cục bộ."
+      },
+      "voice_and_density": {
+        "verdict": "pass",
+        "block_id": "intro",
+        "reason": "Giọng văn tự nhiên, xưng hô phù hợp với phong cách trao đổi kỹ thuật của blog công nghệ."
+      }
+    },
+    "risk_checks": [
+      {
+        "risk_id": "section_1:acd8776bf13d",
+        "verdict": "supported",
+        "source_id": "7c54fa4f1ed3ec23",
+        "excerpt": "Why cost drops 42.9% when total input tokens drop 16.3% (95% bootstrap CI 5.1% to 26.6%): the system prompt and tools stay warm in Anthropic's prompt cache on both sides (0.1× read price), while fresh tool outputs pay 1.25× cache-write pricing.",
+        "rationale": "Dữ liệu đo lường 42.9% được ghi nhận chính xác trong tài liệu thử nghiệm của dự án.",
+        "correction": ""
+      },
+      {
+        "risk_id": "section_1:e3d879076ec1",
+        "verdict": "supported",
+        "source_id": "7c54fa4f1ed3ec23",
+        "excerpt": "Workload (tasks) Passed Session input tokens (Direct → Caveman) Session cost (Direct → Caveman) Cost saved Recoveries Code reading & edits: Go, Python, Rust, SQL (9) 9/9 661,774 → 503,985 $0.4041 → $0.2654 34.3% 0 UI, infra, docs & multi-file loops (9) 9/9 883,565 → 739,048 $0.5287 → $0.3199 39.5% 0 Logs, tests, JSON, CSV, YAML & CodeMode (8) 8/8 469,678 → 393,342 $0.3708 → $0.1826 50.7% 0 Ops, legal, finance, support & data science (5) 5/5 388,098 → 366,647 $0.3374 → $0.1593 52.8% 3 Fail-closed control: full-file review (1) 1/1 43,993 → 43,998 $0.0205 → $0.0210 -2.5% 0 All 32 tasks 32/32 2,447,108 → 2,047,020 (-16.3%) $1.6615 → $0.9482 42.9% 3",
+        "rationale": "Các số liệu về token đầu vào và tổng chi phí từ 1.6615 USD xuống 0.9482 USD có đầy đủ căn cứ.",
+        "correction": ""
+      },
+      {
+        "risk_id": "section_1:cbcdee9fa6e7",
+        "verdict": "supported",
+        "source_id": "7c54fa4f1ed3ec23",
+        "excerpt": "Why cost drops 42.9% when total input tokens drop 16.3% (95% bootstrap CI 5.1% to 26.6%): the system prompt and tools stay warm in Anthropic's prompt cache on both sides (0.1× read price), while fresh tool outputs pay 1.25× cache-write pricing.",
+        "rationale": "Tuyên bố về chi phí thấp hơn 42.9% được hỗ trợ trực tiếp bởi bảng dữ liệu nhiệm vụ.",
+        "correction": ""
+      },
+      {
+        "risk_id": "section_1:5010ee4c3994",
+        "verdict": "supported",
+        "source_id": "7c54fa4f1ed3ec23",
+        "excerpt": "Workload (tasks) Passed Session input tokens (Direct → Caveman) Session cost (Direct → Caveman) Cost saved Recoveries Code reading & edits: Go, Python, Rust, SQL (9) 9/9 661,774 → 503,985 $0.4041 → $0.2654 34.3% 0 UI, infra, docs & multi-file loops (9) 9/9 883,565 → 739,048 $0.5287 → $0.3199 39.5% 0 Logs, tests, JSON, CSV, YAML & CodeMode (8) 8/8 469,678 → 393,342 $0.3708 → $0.1826 50.7% 0 Ops, legal, finance, support & data science (5) 5/5 388,098 → 366,647 $0.3374 → $0.1593 52.8% 3 Fail-closed control: full-file review (1) 1/1 43,993 → 43,998 $0.0205 → $0.0210 -2.5% 0 All 32 tasks 32/32 2,447,108 → 2,047,020 (-16.3%) $1.6615 → $0.9482 42.9% 3",
+        "rationale": "Mức giảm lượng token và chi phí trùng khớp với kết quả đo lường 32 tác vụ.",
+        "correction": ""
+      },
+      {
+        "risk_id": "section_3:66a707d0cd0e",
+        "verdict": "supported",
+        "source_id": "6dea08ebda2edf28",
+        "excerpt": "Runtime binaries are checked against a checksum list signed with a key built into the CLI.",
+        "rationale": "Tài liệu cài đặt xác nhận việc đối chiếu mã băm và cơ chế dừng tiến trình khi có bất thường.",
+        "correction": ""
+      },
+      {
+        "risk_id": "conclusion:829ce7ba58fc",
+        "verdict": "supported",
+        "source_id": "8ef2df7e976ab07c",
+        "excerpt": "originals go into the shared recovery store ( ~/.caveman/ccr.db ) in plaintext",
+        "rationale": "Kết luận về việc quản lý dữ liệu lưu trữ cục bộ hoàn toàn phù hợp với các giới hạn bảo mật được tài liệu hóa.",
+        "correction": ""
+      }
+    ],
+    "related_checks": [
+      {
+        "related_id": "8ec8576edcb11303",
+        "verdict": "distinct",
+        "contribution": "Bài viết tập trung vào việc tối ưu hóa token và cài đặt proxy caveman, trong khi bài liên quan phân tích logic giám sát và kiểm tra script headless của Claude Code."
+      }
+    ],
+    "quality_article_digest": "52535d45d500146fd1a9fa7528f4828ea2b8ce8051657f4b9490a21a169bf72c",
+    "quality_score": 75.0,
+    "stage": "final_review",
+    "deterministic_errors": [],
+    "gate_errors": [
+      "AI reviewer found unsupported claims",
+      "AI reviewer flagged factual issues",
+      "Reader-value check failed: coherent",
+      "Editorial reviewer reported unresolved blocking issues",
+      "Publication QA requires revision: reader_journey at section_2",
+      "Quality score below threshold",
+      "accuracy score below mandatory floor 18",
+      "depth score below mandatory floor 12",
+      "utility score below mandatory floor 12",
+      "originality score below mandatory floor 8"
+    ],
+    "word_count": 1704,
+    "content_audit": {
+      "depth": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 1589,
+        "introduction_words": 65,
+        "conclusion_words": 48,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Bài toán tiêu tốn token và chi phí API khi vận hành coding agent",
+            "words": 339,
+            "paragraph_words": [
+              88,
+              71,
+              84,
+              96
+            ],
+            "developed_paragraphs": 4,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Cơ chế kỹ thuật của skill và local proxy trong Caveman",
+            "words": 437,
+            "paragraph_words": [
+              79,
+              69,
+              75,
+              84,
+              130
+            ],
+            "developed_paragraphs": 5,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Quy trình cài đặt tự động và tích hợp trên các agent phổ biến",
+            "words": 334,
+            "paragraph_words": [
+              162,
+              172
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Đánh giá rủi ro bảo mật, dữ liệu lưu trữ cục bộ và giới hạn kỹ thuật",
+            "words": 366,
+            "paragraph_words": [
+              141,
+              111,
+              114
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 4,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Tai va kiem tra script cai dat tu dong",
+            "kind": "command",
+            "context_words": {
+              "input": 20,
+              "expected_output": 23,
+              "validation": 24,
+              "handoff": 20
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "policy_version": "3.3.0",
+      "narrative_words": 1589,
+      "section_narrative_words": [
+        339,
+        437,
+        334,
+        366
+      ],
+      "prompt_words": 19,
+      "repeated_long_sentence_count": 1,
+      "near_duplicate_paragraphs": 0,
+      "repeated_word_ratio": 0.021,
+      "generic_headings": [],
+      "potential_boilerplate_count": 0,
+      "keyword": "caveman coding agents token optimization",
+      "exact_keyword_occurrences": 0,
+      "errors": [],
+      "warnings": [
+        "Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition"
+      ],
+      "source_overlap": {
+        "method": "12-token contiguous overlap; prose only; collected evidence only",
+        "narrative_tokens": 1589,
+        "matched_tokens": 0,
+        "matched_ratio": 0.0,
+        "sources": [],
+        "errors": [],
+        "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+      },
+      "verbatim_overlap_locations": {
+        "threshold_tokens": 20,
+        "matched_token_count": 0,
+        "locations": [],
+        "blocking_blocks": [],
+        "errors": []
+      },
+      "publication_checks": {
+        "errors": [],
+        "command_evidence": [],
+        "workflow_classification": [
+          {
+            "block_id": "workflow_1",
+            "declared_kind": "command",
+            "detected_kind": "command"
+          }
+        ],
+        "syntax_checks": [
+          {
+            "block_id": "workflow_1",
+            "command": "curl -fsSL https://raw.githubusercontent.com/JuliusBrussee/caveman/v5.1.0/install.sh -o install.sh && bash install.sh",
+            "status": "parsed",
+            "scope": "bash parse only"
+          }
+        ],
+        "locations": [],
+        "scope": "Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim."
+      },
+      "style_diagnostics": {
+        "possible_repeated_ideas": [
+          {
+            "blocks": [
+              "section_1",
+              "section_1"
+            ],
+            "containment": 0.32,
+            "lexical_containment": 0.83,
+            "passages": [
+              "Theo dữ liệu đo lường thực tế từ dự án trên 32 tác vụ mã hóa và vận hành, việc sử dụng các phiên Claude Code toàn diện kết hợp cùng công cụ này đạt chi phí thấp hơn 42,9% so với luồng tiêu chuẩn [7c54fa4f1ed3ec23]. Cụ thể, tổng lượng token đầu vào trong các phiên làm việc giảm 16,3%, giúp hạ chi phí tổng thể từ 1,6615 USD xuống còn 0,9482 USD trên tập nhiệm vụ thử nghiệm [7c54fa4f1ed3ec23].",
+              "Đánh giá hiệu năng thực tế trên một tập hợp các tác vụ tiêu chuẩn cho thấy sự cải thiện rõ rệt về mặt chi phí và số lượng token tiêu thụ. Theo dữ liệu đo lường, việc sử dụng các phiên Claude Code toàn diện cùng Caveman đạt chi phí thấp hơn 42,9% trên 32 tác vụ mã hóa và vận hành [7c54fa4f1ed3ec23]. Đồng thời, tổng lượng token đầu vào giảm 16,3% và chi phí tổng thể giảm từ 1,6615 USD xuống 0,9482 USD trên toàn bộ tập nhiệm vụ [7c54fa4f1ed3ec23]."
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_1",
+              "section_2"
+            ],
+            "containment": 0.0,
+            "lexical_containment": 0.48,
+            "passages": [
+              "Trong các phiên làm việc kéo dài, mô hình ngôn ngữ lớn liên tục tiếp nhận và xử lý lại toàn bộ lịch sử trò chuyện cùng các khối dữ liệu đầu ra từ công cụ. Sự lãng phí này xuất phát từ việc các agent phản hồi theo lối văn bản thông thường, lặp lại nhiều giải thích thừa thay vì tập trung vào phần mã thực thi cốt lõi.",
+              "Cơ chế cốt lõi của hệ thống này tập trung vào việc thu gọn văn bản phản hồi và tinh chỉnh kết quả từ công cụ trước khi chúng được đưa trở lại vào ngữ cảnh của mô hình. Thay vì để agent tạo ra các đoạn giải thích dài dòng, công cụ ép buộc cấu trúc câu trả lời ngắn gọn hơn nhưng vẫn bảo toàn hoàn toàn cấu trúc mã nguồn cần thiết cho lập trình viên."
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_2",
+              "section_2"
+            ],
+            "containment": 0.54,
+            "lexical_containment": 0.83,
+            "passages": [
+              "Bên cạnh đó, mô-đun duy trì cache tích hợp trong thành phần proxy thực hiện việc gửi lại các yêu cầu Anthropic vừa chuyển tiếp với tham số max_tokens bằng 0. Thao tác này nhằm duy trì trạng thái ấm của bộ nhớ đệm (prompt cache) trong khoảng thời gian nghỉ giữa các lượt làm việc mà không làm phát sinh chi phí xử lý nội dung lớn.",
+              "Mặt khác, việc duy trì trạng thái cache của mô hình trong các khoảng thời gian nghỉ giữa các phiên làm việc đòi hỏi các cơ chế kỹ thuật bổ trợ tại tầng proxy. Cụ thể, mô-đun duy trì cache trong proxy thực hiện việc gửi lại các yêu cầu Anthropic vừa chuyển tiếp với tham số max_tokens bằng 0 [8ef2df7e976ab07c]. Thao tác này giúp giữ ấm bộ nhớ đệm mà không làm phát sinh thêm chi phí xử lý nội dung lớn."
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_2",
+              "section_2"
+            ],
+            "containment": 0.57,
+            "lexical_containment": 0.85,
+            "passages": [
+              "Bên cạnh đó, mô-đun duy trì cache tích hợp trong thành phần proxy thực hiện việc gửi lại các yêu cầu Anthropic vừa chuyển tiếp với tham số max_tokens bằng 0. Thao tác này nhằm duy trì trạng thái ấm của bộ nhớ đệm (prompt cache) trong khoảng thời gian nghỉ giữa các lượt làm việc mà không làm phát sinh chi phí xử lý nội dung lớn.",
+              "Mặt khác, việc duy trì trạng thái cache của mô hình trong các khoảng thời gian nghỉ giữa các phiên làm việc đòi hỏi các cơ chế kỹ thuật bổ trợ tại tầng proxy. Cụ thể, mô-đun duy trì cache trong proxy thực hiện việc gửi lại các yêu cầu Anthropic vừa chuyển tiếp với tham số max_tokens bằng 0 để giữ ấm bộ nhớ đệm mà không làm phát sinh chi phí xử lý nội dung lớn [8ef2df7e976ab07c]. Phương án này nhằm ngăn chặn tình trạng mất kết nối bộ nhớ đệm khi l"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_2",
+              "section_2"
+            ],
+            "containment": 0.86,
+            "lexical_containment": 0.97,
+            "passages": [
+              "Mặt khác, việc duy trì trạng thái cache của mô hình trong các khoảng thời gian nghỉ giữa các phiên làm việc đòi hỏi các cơ chế kỹ thuật bổ trợ tại tầng proxy. Cụ thể, mô-đun duy trì cache trong proxy thực hiện việc gửi lại các yêu cầu Anthropic vừa chuyển tiếp với tham số max_tokens bằng 0 [8ef2df7e976ab07c]. Thao tác này giúp giữ ấm bộ nhớ đệm mà không làm phát sinh thêm chi phí xử lý nội dung lớn.",
+              "Mặt khác, việc duy trì trạng thái cache của mô hình trong các khoảng thời gian nghỉ giữa các phiên làm việc đòi hỏi các cơ chế kỹ thuật bổ trợ tại tầng proxy. Cụ thể, mô-đun duy trì cache trong proxy thực hiện việc gửi lại các yêu cầu Anthropic vừa chuyển tiếp với tham số max_tokens bằng 0 để giữ ấm bộ nhớ đệm mà không làm phát sinh chi phí xử lý nội dung lớn [8ef2df7e976ab07c]. Phương án này nhằm ngăn chặn tình trạng mất kết nối bộ nhớ đệm khi l"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_3",
+              "section_3"
+            ],
+            "containment": 0.02,
+            "lexical_containment": 0.5,
+            "passages": [
+              "Quá trình triển khai công cụ trên máy cục bộ được thiết kế nhằm giảm thiểu thao tác thủ công thông qua tập lệnh tự động nhận diện môi trường. Người dùng hệ điều hành macOS, Linux, WSL hoặc Git Bash có thể thực thi trực tiếp câu lệnh từ xa để hệ thống tự quét các agent đang hiện diện trên máy và cấu hình các thành phần tương ứng [6dea08ebda2edf28]. Đối với môi trường Windows sử dụng PowerShell phiên bản 5.1 trở lên, công cụ cung cấp một tập lệnh t",
+              "Việc sử dụng cờ xem trước thông qua tham số --dry-run trong quá trình gọi tập lệnh giúp người vận hành kiểm tra chính xác những thay đổi sắp diễn ra đối với các tệp cấu hình mà không làm thay đổi trực tiếp môi trường hiện tại [6dea08ebda2edf28]. Công cụ yêu cầu môi trường Node.js phiên bản từ 22.13 trở lên đối với các tính năng định tuyến và nén nâng cao, trong khi một số thành phần cài đặt cơ bản hỗ trợ Node.js từ phiên bản 18 trở lên hoặc tương"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_2",
+              "section_4"
+            ],
+            "containment": 0.02,
+            "lexical_containment": 0.5,
+            "passages": [
+              "Quy trình xử lý này giúp tối ưu hóa đáng kể số lượng token phải gửi lên nhà cung cấp dịch vụ trong mỗi lần agent thực hiện vòng lặp công cụ. Tuy nhiên, việc can thiệp vào tầng trung gian đòi hỏi đội ngũ phát triển phải theo dõi sát sao các tệp nhật ký cục bộ để phòng ngừa trường hợp thiếu hụt ngữ cảnh khi gỡ lỗi các sự cố phức tạp.",
+              "Việc tích hợp các công cụ tối ưu hóa token vào luồng làm việc đặt ra yêu cầu cần xem xét kỹ lưỡng về mặt bảo mật, quyền riêng tư dữ liệu cục bộ và các cơ chế telemetry đi kèm [8ef2df7e976ab07c]. Theo tài liệu bảo mật từ dự án, các thành phần cốt lõi như gói kỹ năng và hook đầu ra cổ điển chỉ xử lý ngữ cảnh agent và tệp tin trên máy, không trực tiếp gọi dịch vụ đám mây của bên thứ ba [8ef2df7e976ab07c]. Tuy nhiên, các tệp nội dung gốc phục vụ cho "
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_2",
+              "section_4"
+            ],
+            "containment": 0.17,
+            "lexical_containment": 0.53,
+            "passages": [
+              "Bên cạnh đó, mô-đun duy trì cache tích hợp trong thành phần proxy thực hiện việc gửi lại các yêu cầu Anthropic vừa chuyển tiếp với tham số max_tokens bằng 0. Thao tác này nhằm duy trì trạng thái ấm của bộ nhớ đệm (prompt cache) trong khoảng thời gian nghỉ giữa các lượt làm việc mà không làm phát sinh chi phí xử lý nội dung lớn.",
+              "Bên cạnh đó, các tiến trình nền như mô-đun duy trì bộ nhớ đệm thực hiện việc gửi lại các yêu cầu tới máy chủ nhà cung cấp với tham số số lượng token đầu ra bằng không nhằm giữ ấm kết nối trong khoảng thời gian nghỉ [8ef2df7e976ab07c]. Các sự kiện sử dụng không chứa nội dung văn bản nhắc lệnh cũng được thu thập mặc định bởi CLI nhằm phục vụ việc thống kê token, nhưng hoàn toàn có thể tắt bằng cách thiết lập biến môi trường chuyên dụng hoặc sử dụng"
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          },
+          {
+            "blocks": [
+              "section_4",
+              "section_4"
+            ],
+            "containment": 0.48,
+            "lexical_containment": 0.77,
+            "passages": [
+              "Việc tích hợp các công cụ tối ưu hóa token vào luồng làm việc đặt ra yêu cầu cần xem xét kỹ lưỡng về mặt bảo mật, quyền riêng tư dữ liệu cục bộ và các cơ chế telemetry đi kèm [8ef2df7e976ab07c]. Theo tài liệu bảo mật từ dự án, các thành phần cốt lõi như gói kỹ năng và hook đầu ra cổ điển chỉ xử lý ngữ cảnh agent và tệp tin trên máy, không trực tiếp gọi dịch vụ đám mây của bên thứ ba [8ef2df7e976ab07c]. Tuy nhiên, các tệp nội dung gốc phục vụ cho ",
+              "Bên cạnh các lợi ích tối ưu hóa, việc vận hành công cụ cũng cần được xem xét dưới góc độ bảo mật dữ liệu cục bộ. Các thành phần cốt lõi như gói kỹ năng và hook đầu ra không trực tiếp gọi dịch vụ đám mây của bên thứ ba [8ef2df7e976ab07c]. Tuy nhiên, các tệp nội dung gốc phục vụ cho quá trình khôi phục được lưu trữ trong cơ sở dữ liệu cục bộ dưới dạng văn bản rõ không mã hóa [8ef2df7e976ab07c]. Ngoài ra, mô-đun duy trì bộ nhớ đệm thực hiện gửi lại "
+            ],
+            "note": "Check whether these passages repeat the same idea rather than develop it."
+          }
+        ],
+        "absolute_language_blocks": [
+          "section_3"
+        ],
+        "scope": "Advisory lexical cues only; reviewer must assess context, not penalize terms or impose a formula."
+      },
+      "planned_section_contributions": [
+        {
+          "index": 1,
+          "heading": "Bài toán tiêu tốn token và chi phí API khi vận hành coding agent",
+          "reader_question": "Vì sao các coding agent lại tốn nhiều chi phí token trong các phiên làm việc dài?",
+          "contribution": "Làm rõ nguyên nhân gốc rễ của việc lãng phí token trong các phiên lập trình tự động và số liệu tiết kiệm đo lường được."
+        },
+        {
+          "index": 2,
+          "heading": "Cơ chế kỹ thuật của skill và local proxy trong Caveman",
+          "reader_question": "Công cụ này can thiệp vào luồng dữ liệu như thế nào để giảm token?",
+          "contribution": "Phân tích sáu thành phần cốt lõi và cách hệ thống xử lý nội dung trước khi mô hình đọc."
+        },
+        {
+          "index": 3,
+          "heading": "Quy trình cài đặt tự động và tích hợp trên các agent phổ biến",
+          "reader_question": "Làm thế nào để cài đặt và cấu hình Caveman một cách an toàn trên máy cục bộ?",
+          "contribution": "Trình bày các lệnh cài đặt một dòng, cách sử dụng cờ xem trước và yêu cầu môi trường Node.js."
+        },
+        {
+          "index": 4,
+          "heading": "Đánh giá rủi ro bảo mật, dữ liệu lưu trữ cục bộ và giới hạn kỹ thuật",
+          "reader_question": "Những rủi ro về quyền riêng tư và lưu trữ cục bộ cần lưu ý khi sử dụng là gì?",
+          "contribution": "Chỉ ra cách dữ liệu phục hồi được lưu trữ trong tệp cục bộ và các cơ chế telemetry đi kèm."
+        }
+      ],
+      "current_scan_overlap": {
+        "documents_compared": 55,
+        "narrative_tokens": 1589,
+        "matched_words": 0,
+        "matched_ratio": 0.0,
+        "matches": [],
+        "blocking_blocks": [],
+        "errors": [],
+        "limitations": "Only documents collected this run; exact same-language overlap, not all paraphrases/translations or unseen websites."
+      },
+      "release_qa_contract": {
+        "criteria": {
+          "technical_accuracy": "Correct capabilities, complete command/flag combinations, supported versions and inputs, prerequisites and negative constraints.",
+          "reader_journey": "A reader can follow the promised scope from preparation to an observable result, with failure handling; distinguish documented examples from actual execution.",
+          "data_and_cost": "Scope claims about keys, privacy, retention, security, networking and costs to the correct mode and provider; no unsupported guarantees.",
+          "scope_and_title": "Title, SEO, user questions and trend claims match evidenced scope; no implied full PCB checks from netlist-only analysis or popularity from novelty.",
+          "editorial_contribution": "Concrete original reasoning, fair alternatives/tradeoffs, useful scenario or decision method, not a translation, rewritten README or stitched sources.",
+          "voice_and_density": "Natural Vietnamese blogger voice, distinct purpose per section; no invented experience, bureaucratic filler, generic praise or repeated ideas."
+        },
+        "block_ids": [
+          "metadata",
+          "intro",
+          "section_1",
+          "section_2",
+          "section_3",
+          "section_4",
+          "workflow_1",
+          "conclusion",
+          "limitations"
+        ],
+        "rule": "Every decision must be pass or revise, identify a real block and a specific reason. No quotation copying, no additional word threshold, no score compensation."
+      },
+      "risk_passages": [
+        {
+          "risk_id": "section_1:acd8776bf13d",
+          "block_id": "section_1",
+          "passage": "Theo dữ liệu đo lường thực tế từ dự án trên 32 tác vụ mã hóa và vận hành, việc sử dụng các phiên Claude Code toàn diện kết hợp cùng công cụ này đạt chi phí thấp hơn 42,9% so với luồng tiêu chuẩn [7c54fa4f1ed3ec23].",
+          "kinds": [
+            "metric",
+            "capability_or_cost"
+          ],
+          "context_hint": "metric"
+        },
+        {
+          "risk_id": "section_1:e3d879076ec1",
+          "block_id": "section_1",
+          "passage": "Cụ thể, tổng lượng token đầu vào trong các phiên làm việc giảm 16,3%, giúp hạ chi phí tổng thể từ 1,6615 USD xuống còn 0,9482 USD trên tập nhiệm vụ thử nghiệm [7c54fa4f1ed3ec23].",
+          "kinds": [
+            "metric"
+          ],
+          "context_hint": "metric"
+        },
+        {
+          "risk_id": "section_1:cbcdee9fa6e7",
+          "block_id": "section_1",
+          "passage": "Theo dữ liệu đo lường, việc sử dụng các phiên Claude Code toàn diện cùng Caveman đạt chi phí thấp hơn 42,9% trên 32 tác vụ mã hóa và vận hành [7c54fa4f1ed3ec23].",
+          "kinds": [
+            "metric",
+            "capability_or_cost"
+          ],
+          "context_hint": "metric"
+        },
+        {
+          "risk_id": "section_1:5010ee4c3994",
+          "block_id": "section_1",
+          "passage": "Đồng thời, tổng lượng token đầu vào giảm 16,3% và chi phí tổng thể giảm từ 1,6615 USD xuống 0,9482 USD trên toàn bộ tập nhiệm vụ [7c54fa4f1ed3ec23].",
+          "kinds": [
+            "metric"
+          ],
+          "context_hint": "metric"
+        },
+        {
+          "risk_id": "section_3:66a707d0cd0e",
+          "block_id": "section_3",
+          "passage": "Các tệp hook và mã nhị phân khi tải xuống sẽ được đối chiếu với danh sách mã băm SHA-256 gắn liền với thẻ phát hành chính thức để đảm bảo tính toàn vẹn, đồng thời tự động dừng quá trình cài đặt nếu phát hiện bất kỳ sự bất thường nào về kết nối hoặc phiên bản [6dea08ebda2edf28].",
+          "kinds": [
+            "capability_or_cost"
+          ],
+          "context_hint": "ambiguous_guarantee"
+        },
+        {
+          "risk_id": "conclusion:829ce7ba58fc",
+          "block_id": "conclusion",
+          "passage": "Việc tích hợp Caveman mang lại hiệu quả rõ rệt trong việc tiết kiệm chi phí token cho các phiên làm việc với coding agent, nhưng đòi hỏi lập trình viên phải nắm rõ cách quản lý dữ liệu lưu trữ cục bộ và các tiến trình nền.",
+          "kinds": [
+            "capability_or_cost"
+          ],
+          "context_hint": "fact_or_mixed"
+        }
+      ],
+      "access_conflicts": [],
+      "related_posts": [
+        {
+          "related_id": "8ec8576edcb11303",
+          "url": "https://ahi.id.vn/2026/12/giam-sat-claude-code-headless-logic-dung.html",
+          "title": "Giám sát Claude Code headless: Tách biệt logic dừng và đánh giá AI",
+          "entities": [
+            "claude code"
+          ],
+          "blocks": [
+            "section_1"
+          ],
+          "headings": [
+            "Giới hạn của /goal: Vì sao bộ đánh giá AI không thể tự xác nhận hoàn tất",
+            "Cạm bẫy rate-limit trên luồng stream-json khi agent chạy qua đêm",
+            "Hai lỗ hổng logic trong script Bash và jq khi kiểm tra cổng PR",
+            "Quy trình bơm lỗi giả lập: Bài thử bắt buộc cho script giám sát agent",
+            "Mô hình giám sát hai tầng cho lập trình viên vận hành coding agent tự động"
+          ],
+          "excerpt": "Khi vận hành các công cụ lập trình tự động (coding agent) ở chế độ ẩn (headless), việc phó mặc quyền quyết định thời điểm hoàn thành cho bộ đánh giá dựa trên mô hình ngôn ngữ lớn (LLM) ẩn chứa nhiều rủi ro vận hành. Sự cố diễn ra đêm 16/12/2026 tại Selli là hình ảnh minh họa thực tế cho yêu cầu giám sát này: hai phiên Claude Code chạy tự động cùng chạm trần hạn mức tuần, trong đó phiên đã làm xong Pull Request (PR) thoát với mã lỗi 1 lúc 04:59:39. Khoảng 20 giây sau, một trình giám sát bên ngoài chạy script kiểm tra selli-goal-check xác nhận đạt yêu cầu lúc 05:00:00 và dừng tiến trình, ngăn việc khởi động lại không cần thiết trước khi PR được gộp lúc 06:01. Trường hợp trên cho thấy vai trò của lớp kiểm tra độc lập, nhưng chính tác giả bài viết cũng phát hiện ra rằng ngay cả một script giám sát 9 dòng tưởng như chặt chẽ vẫn để lọt hai lỗ hổng logic nghiêm trọng khi thử nghiệm dữ liệu giả lập. Coding agent chạy headless không bao giờ được phép tự tuyên bố hoàn tất thông qua bộ đánh giá hội thoại như /goal ; việc xác nhận hoàn thành bắt buộc phải do script tất định bên ngoài kiểm chứng trực tiếp hạ tầng (Git, CI, PR). Đồng thời, chính script kiểm tra này phải trải qua thử nghiệm bơm lỗi giả lập (synthetic testing) để triệt tiêu các bẫy logic khi jq xử lý giá trị null và nhận diện đúng phản hồi ngắt kết nối API. Giới hạn của /goal: Vì sao bộ đánh giá AI không thể tự xác nhận hoàn tất Cơ chế /goal trong Claude Code được thiết kế nhằm duy trì định hướng làm việc của agent qua nhiều",
+          "content_kind": "page_content"
+        }
+      ]
+    },
+    "writing_contract": {
+      "minimum_total_words": 1500,
+      "target_total_words": 2000,
+      "minimum_narrative_words": 1500,
+      "target_narrative_words": 2000,
+      "minimum_sections": 4,
+      "target_sections": 7,
+      "target_words_per_section": 303,
+      "workflow_required": true,
+      "require_three_ai_prompts": false,
+      "minimum_ai_prompt_words": 0,
+      "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+      "minimum_developed_sections": 4,
+      "minimum_section_words": 140,
+      "minimum_paragraph_words": 35,
+      "minimum_developed_paragraphs": 2,
+      "target_ai_prompt_words": null,
+      "prompt_fields": {},
+      "minimum_ai_steps": 0,
+      "minimum_workflow_steps": 1,
+      "minimum_workflow_context_words": 0,
+      "prompt_format_policy": "adaptive",
+      "preferred_sections": 6,
+      "maximum_sections": 8,
+      "depth_profile": "deep",
+      "depth_measurement": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 1589,
+        "introduction_words": 65,
+        "conclusion_words": 48,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Bài toán tiêu tốn token và chi phí API khi vận hành coding agent",
+            "words": 339,
+            "paragraph_words": [
+              88,
+              71,
+              84,
+              96
+            ],
+            "developed_paragraphs": 4,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Cơ chế kỹ thuật của skill và local proxy trong Caveman",
+            "words": 437,
+            "paragraph_words": [
+              79,
+              69,
+              75,
+              84,
+              130
+            ],
+            "developed_paragraphs": 5,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Quy trình cài đặt tự động và tích hợp trên các agent phổ biến",
+            "words": 334,
+            "paragraph_words": [
+              162,
+              172
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Đánh giá rủi ro bảo mật, dữ liệu lưu trữ cục bộ và giới hạn kỹ thuật",
+            "words": 366,
+            "paragraph_words": [
+              141,
+              111,
+              114
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 4,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Tai va kiem tra script cai dat tu dong",
+            "kind": "command",
+            "context_words": {
+              "input": 20,
+              "expected_output": 23,
+              "validation": 24,
+              "handoff": 20
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "actual_total_words": 1704,
+      "actual_narrative_words": 1589,
+      "missing_total_words": 0,
+      "missing_narrative_words": 0,
+      "section_words": [
+        339,
+        437,
+        334,
+        366
+      ],
+      "workflow_steps": [
+        {
+          "index": 1,
+          "kind": "command",
+          "words": 19,
+          "context_words": 87,
+          "validation_words": 24
+        }
+      ]
+    },
+    "editorial_version": "3.3.0",
+    "score_floors": {
+      "accuracy": 18,
+      "sources": 12,
+      "depth": 12,
+      "utility": 12,
+      "originality": 8,
+      "seo": 8,
+      "vietnamese": 8,
+      "formatting": 4
+    },
+    "gate_passed": false,
+    "audit_incomplete": false,
+    "source_policy": "project_primary_only",
+    "review_rounds": [
+      {
+        "scores": {
+          "accuracy": 15,
+          "sources": 12,
+          "depth": 10,
+          "utility": 11,
+          "originality": 7,
+          "seo": 8,
+          "vietnamese": 8,
+          "formatting": 4
+        },
+        "supported": false,
+        "original": true,
+        "fake_experience": false,
+        "factual_issues": [
+          "Phần cơ chế kỹ thuật có hiện tượng lặp đoạn văn bản diễn giải mô-đun cache, dẫn đến việc giải thích bị trùng lặp ý.",
+          "Một số tuyên bố về chi phí và chỉ số token chưa được đặt trong đầy đủ ngữ cảnh phiên bản hoặc điều kiện thử nghiệm bên lề của kho lưu trữ."
+        ],
+        "issues": [
+          "Cần lược bỏ các đoạn văn bản bị lặp lại ở phần cơ chế kỹ thuật để giữ mạch lập luận chặt chẽ.",
+          "Bổ sung điều kiện cụ thể về cấu hình Node.js 22.13+ ngay trong các bước chuẩn bị trước khi cài đặt công cụ."
+        ],
+        "improvements": [
+          "Viết lại phần phân tích cơ chế proxy để tránh lặp lại nguyên văn các câu lệnh giải thích bộ nhớ đệm.",
+          "Mở 1 đoạn phân tích ngắn về trade-off khi lưu trữ tệp phục hồi dạng văn bản thuần túy trong ~/.caveman/ccr.db."
+        ],
+        "criterion_notes": {
+          "accuracy": "Các số liệu tiết kiệm chi phí phản ánh đúng tài liệu dự án nhưng cần diễn giải chặt chẽ hơn về điều kiện môi trường.",
+          "sources": "Sử dụng đầy đủ các tệp tài liệu chính thức từ kho lưu trữ GitHub của dự án (INSTALL.md, SECURITY.md và README).",
+          "depth": "Phân tích rõ bài toán token nhưng vẫn còn hiện tượng lặp lại ý ở phần cơ chế proxy khiến chiều sâu bị giảm sút.",
+          "utility": "Cung cấp lệnh cài đặt rõ ràng và cờ xem trước dry-run giúp người dùng thao tác an toàn trên máy cục bộ.",
+          "originality": "Có nỗ lực tổng hợp góc nhìn thực tế về quy trình tích hợp nhưng lập luận nhìn chung bám sát tài liệu gốc.",
+          "seo": "Tiêu đề và mô tả đáp ứng tốt từ khóa tìm kiếm chính và phục vụ đúng nhu cầu hướng dẫn kỹ thuật.",
+          "vietnamese": "Ngôn ngữ tiếng Việt tự nhiên, thuật ngữ kỹ thuật chính xác, giọng văn phù hợp với blog công nghệ.",
+          "formatting": "Cấu trúc Markdown rõ ràng, phân chia các mục hợp lý, dễ đọc và sẵn sàng cho việc xuất bản."
+        },
+        "reader_value": {
+          "answer_complete": true,
+          "specific_analysis": true,
+          "actionable": true,
+          "coherent": false,
+          "natural_language": true,
+          "metadata_faithful": true
+        },
+        "blocking_issues": [
+          "Bài viết có hiện tượng lặp đoạn văn bản cấu thành lỗi cấu trúc và mạch lạc trong phần cơ chế kỹ thuật."
+        ],
+        "publication_qa": {
+          "technical_accuracy": {
+            "verdict": "pass",
+            "block_id": "section_3",
+            "reason": "Các lệnh cài đặt và tham số --dry-run được kiểm chứng chính xác theo tài liệu INSTALL.md của dự án."
+          },
+          "reader_journey": {
+            "verdict": "revise",
+            "block_id": "section_2",
+            "reason": "Phần cơ chế kỹ thuật bị lặp nội dung giải thích mô-đun cache, cần biên tập lại để đảm bảo mạch đọc liền mạch."
+          },
+          "data_and_cost": {
+            "verdict": "pass",
+            "block_id": "section_4",
+            "reason": "Các đánh giá về dữ liệu lưu trữ cục bộ và tệp ccr.db tuân thủ đúng tài liệu bảo mật SECURITY.md."
+          },
+          "scope_and_title": {
+            "verdict": "pass",
+            "block_id": "metadata",
+            "reason": "Tiêu đề, mô tả và từ khóa bám sát phạm vi tối ưu hóa token cho các coding agent."
+          },
+          "editorial_contribution": {
+            "verdict": "pass",
+            "block_id": "conclusion",
+            "reason": "Kết bài giúp người đọc đúc kết quyết định tích hợp công cụ dựa trên cân đối chi phí và bảo mật cục bộ."
+          },
+          "voice_and_density": {
+            "verdict": "pass",
+            "block_id": "intro",
+            "reason": "Giọng văn tự nhiên, xưng hô phù hợp với phong cách trao đổi kỹ thuật của blog công nghệ."
+          }
+        },
+        "risk_checks": [
+          {
+            "risk_id": "section_1:acd8776bf13d",
+            "verdict": "supported",
+            "source_id": "7c54fa4f1ed3ec23",
+            "excerpt": "Why cost drops 42.9% when total input tokens drop 16.3% (95% bootstrap CI 5.1% to 26.6%): the system prompt and tools stay warm in Anthropic's prompt cache on both sides (0.1× read price), while fresh tool outputs pay 1.25× cache-write pricing.",
+            "rationale": "Dữ liệu đo lường 42.9% được ghi nhận chính xác trong tài liệu thử nghiệm của dự án.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_1:e3d879076ec1",
+            "verdict": "supported",
+            "source_id": "7c54fa4f1ed3ec23",
+            "excerpt": "Workload (tasks) Passed Session input tokens (Direct → Caveman) Session cost (Direct → Caveman) Cost saved Recoveries Code reading & edits: Go, Python, Rust, SQL (9) 9/9 661,774 → 503,985 $0.4041 → $0.2654 34.3% 0 UI, infra, docs & multi-file loops (9) 9/9 883,565 → 739,048 $0.5287 → $0.3199 39.5% 0 Logs, tests, JSON, CSV, YAML & CodeMode (8) 8/8 469,678 → 393,342 $0.3708 → $0.1826 50.7% 0 Ops, legal, finance, support & data science (5) 5/5 388,098 → 366,647 $0.3374 → $0.1593 52.8% 3 Fail-closed control: full-file review (1) 1/1 43,993 → 43,998 $0.0205 → $0.0210 -2.5% 0 All 32 tasks 32/32 2,447,108 → 2,047,020 (-16.3%) $1.6615 → $0.9482 42.9% 3",
+            "rationale": "Các số liệu về token đầu vào và tổng chi phí từ 1.6615 USD xuống 0.9482 USD có đầy đủ căn cứ.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_1:cbcdee9fa6e7",
+            "verdict": "supported",
+            "source_id": "7c54fa4f1ed3ec23",
+            "excerpt": "Why cost drops 42.9% when total input tokens drop 16.3% (95% bootstrap CI 5.1% to 26.6%): the system prompt and tools stay warm in Anthropic's prompt cache on both sides (0.1× read price), while fresh tool outputs pay 1.25× cache-write pricing.",
+            "rationale": "Tuyên bố về chi phí thấp hơn 42.9% được hỗ trợ trực tiếp bởi bảng dữ liệu nhiệm vụ.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_1:5010ee4c3994",
+            "verdict": "supported",
+            "source_id": "7c54fa4f1ed3ec23",
+            "excerpt": "Workload (tasks) Passed Session input tokens (Direct → Caveman) Session cost (Direct → Caveman) Cost saved Recoveries Code reading & edits: Go, Python, Rust, SQL (9) 9/9 661,774 → 503,985 $0.4041 → $0.2654 34.3% 0 UI, infra, docs & multi-file loops (9) 9/9 883,565 → 739,048 $0.5287 → $0.3199 39.5% 0 Logs, tests, JSON, CSV, YAML & CodeMode (8) 8/8 469,678 → 393,342 $0.3708 → $0.1826 50.7% 0 Ops, legal, finance, support & data science (5) 5/5 388,098 → 366,647 $0.3374 → $0.1593 52.8% 3 Fail-closed control: full-file review (1) 1/1 43,993 → 43,998 $0.0205 → $0.0210 -2.5% 0 All 32 tasks 32/32 2,447,108 → 2,047,020 (-16.3%) $1.6615 → $0.9482 42.9% 3",
+            "rationale": "Mức giảm lượng token và chi phí trùng khớp với kết quả đo lường 32 tác vụ.",
+            "correction": ""
+          },
+          {
+            "risk_id": "section_3:66a707d0cd0e",
+            "verdict": "supported",
+            "source_id": "6dea08ebda2edf28",
+            "excerpt": "Runtime binaries are checked against a checksum list signed with a key built into the CLI.",
+            "rationale": "Tài liệu cài đặt xác nhận việc đối chiếu mã băm và cơ chế dừng tiến trình khi có bất thường.",
+            "correction": ""
+          },
+          {
+            "risk_id": "conclusion:829ce7ba58fc",
+            "verdict": "supported",
+            "source_id": "8ef2df7e976ab07c",
+            "excerpt": "originals go into the shared recovery store ( ~/.caveman/ccr.db ) in plaintext",
+            "rationale": "Kết luận về việc quản lý dữ liệu lưu trữ cục bộ hoàn toàn phù hợp với các giới hạn bảo mật được tài liệu hóa.",
+            "correction": ""
+          }
+        ],
+        "related_checks": [
+          {
+            "related_id": "8ec8576edcb11303",
+            "verdict": "distinct",
+            "contribution": "Bài viết tập trung vào việc tối ưu hóa token và cài đặt proxy caveman, trong khi bài liên quan phân tích logic giám sát và kiểm tra script headless của Claude Code."
+          }
+        ],
+        "quality_article_digest": "52535d45d500146fd1a9fa7528f4828ea2b8ce8051657f4b9490a21a169bf72c",
+        "quality_score": 75.0,
+        "stage": "final_review",
+        "deterministic_errors": [],
+        "gate_errors": [
+          "AI reviewer found unsupported claims",
+          "AI reviewer flagged factual issues",
+          "Reader-value check failed: coherent",
+          "Editorial reviewer reported unresolved blocking issues",
+          "Publication QA requires revision: reader_journey at section_2",
+          "Quality score below threshold",
+          "accuracy score below mandatory floor 18",
+          "depth score below mandatory floor 12",
+          "utility score below mandatory floor 12",
+          "originality score below mandatory floor 8"
+        ],
+        "word_count": 1704,
+        "content_audit": {
+          "depth": {
+            "contract": {
+              "minimum_narrative_words": 1500,
+              "target_narrative_words": 2000,
+              "minimum_sections": 4,
+              "minimum_developed_sections": 4,
+              "minimum_section_words": 140,
+              "minimum_paragraph_words": 35,
+              "minimum_developed_paragraphs": 2,
+              "target_words_per_section": 303,
+              "minimum_ai_prompt_words": 0,
+              "target_ai_prompt_words": null,
+              "prompt_fields": {},
+              "minimum_ai_steps": 0,
+              "workflow_required": true,
+              "minimum_workflow_steps": 1,
+              "minimum_workflow_context_words": 0,
+              "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+              "prompt_format_policy": "adaptive",
+              "preferred_sections": 6,
+              "maximum_sections": 8
+            },
+            "narrative_words": 1589,
+            "introduction_words": 65,
+            "conclusion_words": 48,
+            "sections": [
+              {
+                "index": 1,
+                "heading": "Bài toán tiêu tốn token và chi phí API khi vận hành coding agent",
+                "words": 339,
+                "paragraph_words": [
+                  88,
+                  71,
+                  84,
+                  96
+                ],
+                "developed_paragraphs": 4,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 2,
+                "heading": "Cơ chế kỹ thuật của skill và local proxy trong Caveman",
+                "words": 437,
+                "paragraph_words": [
+                  79,
+                  69,
+                  75,
+                  84,
+                  130
+                ],
+                "developed_paragraphs": 5,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 3,
+                "heading": "Quy trình cài đặt tự động và tích hợp trên các agent phổ biến",
+                "words": 334,
+                "paragraph_words": [
+                  162,
+                  172
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 4,
+                "heading": "Đánh giá rủi ro bảo mật, dữ liệu lưu trữ cục bộ và giới hạn kỹ thuật",
+                "words": 366,
+                "paragraph_words": [
+                  141,
+                  111,
+                  114
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              }
+            ],
+            "developed_sections": 4,
+            "required_developed_sections": 4,
+            "thin_section_indices": [],
+            "very_thin_section_indices": [],
+            "workflow_steps": [
+              {
+                "index": 1,
+                "title": "Tai va kiem tra script cai dat tu dong",
+                "kind": "command",
+                "context_words": {
+                  "input": 20,
+                  "expected_output": 23,
+                  "validation": 24,
+                  "handoff": 20
+                },
+                "context_deficit": 0,
+                "prompt": null
+              }
+            ],
+            "deficit": 0,
+            "errors": []
+          },
+          "policy_version": "3.3.0",
+          "narrative_words": 1589,
+          "section_narrative_words": [
+            339,
+            437,
+            334,
+            366
+          ],
+          "prompt_words": 19,
+          "repeated_long_sentence_count": 1,
+          "near_duplicate_paragraphs": 0,
+          "repeated_word_ratio": 0.021,
+          "generic_headings": [],
+          "potential_boilerplate_count": 0,
+          "keyword": "caveman coding agents token optimization",
+          "exact_keyword_occurrences": 0,
+          "errors": [],
+          "warnings": [
+            "Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition"
+          ],
+          "source_overlap": {
+            "method": "12-token contiguous overlap; prose only; collected evidence only",
+            "narrative_tokens": 1589,
+            "matched_tokens": 0,
+            "matched_ratio": 0.0,
+            "sources": [],
+            "errors": [],
+            "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+          },
+          "verbatim_overlap_locations": {
+            "threshold_tokens": 20,
+            "matched_token_count": 0,
+            "locations": [],
+            "blocking_blocks": [],
+            "errors": []
+          },
+          "publication_checks": {
+            "errors": [],
+            "command_evidence": [],
+            "workflow_classification": [
+              {
+                "block_id": "workflow_1",
+                "declared_kind": "command",
+                "detected_kind": "command"
+              }
+            ],
+            "syntax_checks": [
+              {
+                "block_id": "workflow_1",
+                "command": "curl -fsSL https://raw.githubusercontent.com/JuliusBrussee/caveman/v5.1.0/install.sh -o install.sh && bash install.sh",
+                "status": "parsed",
+                "scope": "bash parse only"
+              }
+            ],
+            "locations": [],
+            "scope": "Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim."
+          },
+          "style_diagnostics": {
+            "possible_repeated_ideas": [
+              {
+                "blocks": [
+                  "section_1",
+                  "section_1"
+                ],
+                "containment": 0.32,
+                "lexical_containment": 0.83,
+                "passages": [
+                  "Theo dữ liệu đo lường thực tế từ dự án trên 32 tác vụ mã hóa và vận hành, việc sử dụng các phiên Claude Code toàn diện kết hợp cùng công cụ này đạt chi phí thấp hơn 42,9% so với luồng tiêu chuẩn [7c54fa4f1ed3ec23]. Cụ thể, tổng lượng token đầu vào trong các phiên làm việc giảm 16,3%, giúp hạ chi phí tổng thể từ 1,6615 USD xuống còn 0,9482 USD trên tập nhiệm vụ thử nghiệm [7c54fa4f1ed3ec23].",
+                  "Đánh giá hiệu năng thực tế trên một tập hợp các tác vụ tiêu chuẩn cho thấy sự cải thiện rõ rệt về mặt chi phí và số lượng token tiêu thụ. Theo dữ liệu đo lường, việc sử dụng các phiên Claude Code toàn diện cùng Caveman đạt chi phí thấp hơn 42,9% trên 32 tác vụ mã hóa và vận hành [7c54fa4f1ed3ec23]. Đồng thời, tổng lượng token đầu vào giảm 16,3% và chi phí tổng thể giảm từ 1,6615 USD xuống 0,9482 USD trên toàn bộ tập nhiệm vụ [7c54fa4f1ed3ec23]."
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_1",
+                  "section_2"
+                ],
+                "containment": 0.0,
+                "lexical_containment": 0.48,
+                "passages": [
+                  "Trong các phiên làm việc kéo dài, mô hình ngôn ngữ lớn liên tục tiếp nhận và xử lý lại toàn bộ lịch sử trò chuyện cùng các khối dữ liệu đầu ra từ công cụ. Sự lãng phí này xuất phát từ việc các agent phản hồi theo lối văn bản thông thường, lặp lại nhiều giải thích thừa thay vì tập trung vào phần mã thực thi cốt lõi.",
+                  "Cơ chế cốt lõi của hệ thống này tập trung vào việc thu gọn văn bản phản hồi và tinh chỉnh kết quả từ công cụ trước khi chúng được đưa trở lại vào ngữ cảnh của mô hình. Thay vì để agent tạo ra các đoạn giải thích dài dòng, công cụ ép buộc cấu trúc câu trả lời ngắn gọn hơn nhưng vẫn bảo toàn hoàn toàn cấu trúc mã nguồn cần thiết cho lập trình viên."
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_2",
+                  "section_2"
+                ],
+                "containment": 0.54,
+                "lexical_containment": 0.83,
+                "passages": [
+                  "Bên cạnh đó, mô-đun duy trì cache tích hợp trong thành phần proxy thực hiện việc gửi lại các yêu cầu Anthropic vừa chuyển tiếp với tham số max_tokens bằng 0. Thao tác này nhằm duy trì trạng thái ấm của bộ nhớ đệm (prompt cache) trong khoảng thời gian nghỉ giữa các lượt làm việc mà không làm phát sinh chi phí xử lý nội dung lớn.",
+                  "Mặt khác, việc duy trì trạng thái cache của mô hình trong các khoảng thời gian nghỉ giữa các phiên làm việc đòi hỏi các cơ chế kỹ thuật bổ trợ tại tầng proxy. Cụ thể, mô-đun duy trì cache trong proxy thực hiện việc gửi lại các yêu cầu Anthropic vừa chuyển tiếp với tham số max_tokens bằng 0 [8ef2df7e976ab07c]. Thao tác này giúp giữ ấm bộ nhớ đệm mà không làm phát sinh thêm chi phí xử lý nội dung lớn."
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_2",
+                  "section_2"
+                ],
+                "containment": 0.57,
+                "lexical_containment": 0.85,
+                "passages": [
+                  "Bên cạnh đó, mô-đun duy trì cache tích hợp trong thành phần proxy thực hiện việc gửi lại các yêu cầu Anthropic vừa chuyển tiếp với tham số max_tokens bằng 0. Thao tác này nhằm duy trì trạng thái ấm của bộ nhớ đệm (prompt cache) trong khoảng thời gian nghỉ giữa các lượt làm việc mà không làm phát sinh chi phí xử lý nội dung lớn.",
+                  "Mặt khác, việc duy trì trạng thái cache của mô hình trong các khoảng thời gian nghỉ giữa các phiên làm việc đòi hỏi các cơ chế kỹ thuật bổ trợ tại tầng proxy. Cụ thể, mô-đun duy trì cache trong proxy thực hiện việc gửi lại các yêu cầu Anthropic vừa chuyển tiếp với tham số max_tokens bằng 0 để giữ ấm bộ nhớ đệm mà không làm phát sinh chi phí xử lý nội dung lớn [8ef2df7e976ab07c]. Phương án này nhằm ngăn chặn tình trạng mất kết nối bộ nhớ đệm khi l"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_2",
+                  "section_2"
+                ],
+                "containment": 0.86,
+                "lexical_containment": 0.97,
+                "passages": [
+                  "Mặt khác, việc duy trì trạng thái cache của mô hình trong các khoảng thời gian nghỉ giữa các phiên làm việc đòi hỏi các cơ chế kỹ thuật bổ trợ tại tầng proxy. Cụ thể, mô-đun duy trì cache trong proxy thực hiện việc gửi lại các yêu cầu Anthropic vừa chuyển tiếp với tham số max_tokens bằng 0 [8ef2df7e976ab07c]. Thao tác này giúp giữ ấm bộ nhớ đệm mà không làm phát sinh thêm chi phí xử lý nội dung lớn.",
+                  "Mặt khác, việc duy trì trạng thái cache của mô hình trong các khoảng thời gian nghỉ giữa các phiên làm việc đòi hỏi các cơ chế kỹ thuật bổ trợ tại tầng proxy. Cụ thể, mô-đun duy trì cache trong proxy thực hiện việc gửi lại các yêu cầu Anthropic vừa chuyển tiếp với tham số max_tokens bằng 0 để giữ ấm bộ nhớ đệm mà không làm phát sinh chi phí xử lý nội dung lớn [8ef2df7e976ab07c]. Phương án này nhằm ngăn chặn tình trạng mất kết nối bộ nhớ đệm khi l"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_3",
+                  "section_3"
+                ],
+                "containment": 0.02,
+                "lexical_containment": 0.5,
+                "passages": [
+                  "Quá trình triển khai công cụ trên máy cục bộ được thiết kế nhằm giảm thiểu thao tác thủ công thông qua tập lệnh tự động nhận diện môi trường. Người dùng hệ điều hành macOS, Linux, WSL hoặc Git Bash có thể thực thi trực tiếp câu lệnh từ xa để hệ thống tự quét các agent đang hiện diện trên máy và cấu hình các thành phần tương ứng [6dea08ebda2edf28]. Đối với môi trường Windows sử dụng PowerShell phiên bản 5.1 trở lên, công cụ cung cấp một tập lệnh t",
+                  "Việc sử dụng cờ xem trước thông qua tham số --dry-run trong quá trình gọi tập lệnh giúp người vận hành kiểm tra chính xác những thay đổi sắp diễn ra đối với các tệp cấu hình mà không làm thay đổi trực tiếp môi trường hiện tại [6dea08ebda2edf28]. Công cụ yêu cầu môi trường Node.js phiên bản từ 22.13 trở lên đối với các tính năng định tuyến và nén nâng cao, trong khi một số thành phần cài đặt cơ bản hỗ trợ Node.js từ phiên bản 18 trở lên hoặc tương"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_2",
+                  "section_4"
+                ],
+                "containment": 0.02,
+                "lexical_containment": 0.5,
+                "passages": [
+                  "Quy trình xử lý này giúp tối ưu hóa đáng kể số lượng token phải gửi lên nhà cung cấp dịch vụ trong mỗi lần agent thực hiện vòng lặp công cụ. Tuy nhiên, việc can thiệp vào tầng trung gian đòi hỏi đội ngũ phát triển phải theo dõi sát sao các tệp nhật ký cục bộ để phòng ngừa trường hợp thiếu hụt ngữ cảnh khi gỡ lỗi các sự cố phức tạp.",
+                  "Việc tích hợp các công cụ tối ưu hóa token vào luồng làm việc đặt ra yêu cầu cần xem xét kỹ lưỡng về mặt bảo mật, quyền riêng tư dữ liệu cục bộ và các cơ chế telemetry đi kèm [8ef2df7e976ab07c]. Theo tài liệu bảo mật từ dự án, các thành phần cốt lõi như gói kỹ năng và hook đầu ra cổ điển chỉ xử lý ngữ cảnh agent và tệp tin trên máy, không trực tiếp gọi dịch vụ đám mây của bên thứ ba [8ef2df7e976ab07c]. Tuy nhiên, các tệp nội dung gốc phục vụ cho "
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_2",
+                  "section_4"
+                ],
+                "containment": 0.17,
+                "lexical_containment": 0.53,
+                "passages": [
+                  "Bên cạnh đó, mô-đun duy trì cache tích hợp trong thành phần proxy thực hiện việc gửi lại các yêu cầu Anthropic vừa chuyển tiếp với tham số max_tokens bằng 0. Thao tác này nhằm duy trì trạng thái ấm của bộ nhớ đệm (prompt cache) trong khoảng thời gian nghỉ giữa các lượt làm việc mà không làm phát sinh chi phí xử lý nội dung lớn.",
+                  "Bên cạnh đó, các tiến trình nền như mô-đun duy trì bộ nhớ đệm thực hiện việc gửi lại các yêu cầu tới máy chủ nhà cung cấp với tham số số lượng token đầu ra bằng không nhằm giữ ấm kết nối trong khoảng thời gian nghỉ [8ef2df7e976ab07c]. Các sự kiện sử dụng không chứa nội dung văn bản nhắc lệnh cũng được thu thập mặc định bởi CLI nhằm phục vụ việc thống kê token, nhưng hoàn toàn có thể tắt bằng cách thiết lập biến môi trường chuyên dụng hoặc sử dụng"
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              },
+              {
+                "blocks": [
+                  "section_4",
+                  "section_4"
+                ],
+                "containment": 0.48,
+                "lexical_containment": 0.77,
+                "passages": [
+                  "Việc tích hợp các công cụ tối ưu hóa token vào luồng làm việc đặt ra yêu cầu cần xem xét kỹ lưỡng về mặt bảo mật, quyền riêng tư dữ liệu cục bộ và các cơ chế telemetry đi kèm [8ef2df7e976ab07c]. Theo tài liệu bảo mật từ dự án, các thành phần cốt lõi như gói kỹ năng và hook đầu ra cổ điển chỉ xử lý ngữ cảnh agent và tệp tin trên máy, không trực tiếp gọi dịch vụ đám mây của bên thứ ba [8ef2df7e976ab07c]. Tuy nhiên, các tệp nội dung gốc phục vụ cho ",
+                  "Bên cạnh các lợi ích tối ưu hóa, việc vận hành công cụ cũng cần được xem xét dưới góc độ bảo mật dữ liệu cục bộ. Các thành phần cốt lõi như gói kỹ năng và hook đầu ra không trực tiếp gọi dịch vụ đám mây của bên thứ ba [8ef2df7e976ab07c]. Tuy nhiên, các tệp nội dung gốc phục vụ cho quá trình khôi phục được lưu trữ trong cơ sở dữ liệu cục bộ dưới dạng văn bản rõ không mã hóa [8ef2df7e976ab07c]. Ngoài ra, mô-đun duy trì bộ nhớ đệm thực hiện gửi lại "
+                ],
+                "note": "Check whether these passages repeat the same idea rather than develop it."
+              }
+            ],
+            "absolute_language_blocks": [
+              "section_3"
+            ],
+            "scope": "Advisory lexical cues only; reviewer must assess context, not penalize terms or impose a formula."
+          },
+          "planned_section_contributions": [
+            {
+              "index": 1,
+              "heading": "Bài toán tiêu tốn token và chi phí API khi vận hành coding agent",
+              "reader_question": "Vì sao các coding agent lại tốn nhiều chi phí token trong các phiên làm việc dài?",
+              "contribution": "Làm rõ nguyên nhân gốc rễ của việc lãng phí token trong các phiên lập trình tự động và số liệu tiết kiệm đo lường được."
+            },
+            {
+              "index": 2,
+              "heading": "Cơ chế kỹ thuật của skill và local proxy trong Caveman",
+              "reader_question": "Công cụ này can thiệp vào luồng dữ liệu như thế nào để giảm token?",
+              "contribution": "Phân tích sáu thành phần cốt lõi và cách hệ thống xử lý nội dung trước khi mô hình đọc."
+            },
+            {
+              "index": 3,
+              "heading": "Quy trình cài đặt tự động và tích hợp trên các agent phổ biến",
+              "reader_question": "Làm thế nào để cài đặt và cấu hình Caveman một cách an toàn trên máy cục bộ?",
+              "contribution": "Trình bày các lệnh cài đặt một dòng, cách sử dụng cờ xem trước và yêu cầu môi trường Node.js."
+            },
+            {
+              "index": 4,
+              "heading": "Đánh giá rủi ro bảo mật, dữ liệu lưu trữ cục bộ và giới hạn kỹ thuật",
+              "reader_question": "Những rủi ro về quyền riêng tư và lưu trữ cục bộ cần lưu ý khi sử dụng là gì?",
+              "contribution": "Chỉ ra cách dữ liệu phục hồi được lưu trữ trong tệp cục bộ và các cơ chế telemetry đi kèm."
+            }
+          ],
+          "current_scan_overlap": {
+            "documents_compared": 55,
+            "narrative_tokens": 1589,
+            "matched_words": 0,
+            "matched_ratio": 0.0,
+            "matches": [],
+            "blocking_blocks": [],
+            "errors": [],
+            "limitations": "Only documents collected this run; exact same-language overlap, not all paraphrases/translations or unseen websites."
+          },
+          "release_qa_contract": {
+            "criteria": {
+              "technical_accuracy": "Correct capabilities, complete command/flag combinations, supported versions and inputs, prerequisites and negative constraints.",
+              "reader_journey": "A reader can follow the promised scope from preparation to an observable result, with failure handling; distinguish documented examples from actual execution.",
+              "data_and_cost": "Scope claims about keys, privacy, retention, security, networking and costs to the correct mode and provider; no unsupported guarantees.",
+              "scope_and_title": "Title, SEO, user questions and trend claims match evidenced scope; no implied full PCB checks from netlist-only analysis or popularity from novelty.",
+              "editorial_contribution": "Concrete original reasoning, fair alternatives/tradeoffs, useful scenario or decision method, not a translation, rewritten README or stitched sources.",
+              "voice_and_density": "Natural Vietnamese blogger voice, distinct purpose per section; no invented experience, bureaucratic filler, generic praise or repeated ideas."
+            },
+            "block_ids": [
+              "metadata",
+              "intro",
+              "section_1",
+              "section_2",
+              "section_3",
+              "section_4",
+              "workflow_1",
+              "conclusion",
+              "limitations"
+            ],
+            "rule": "Every decision must be pass or revise, identify a real block and a specific reason. No quotation copying, no additional word threshold, no score compensation."
+          },
+          "risk_passages": [
+            {
+              "risk_id": "section_1:acd8776bf13d",
+              "block_id": "section_1",
+              "passage": "Theo dữ liệu đo lường thực tế từ dự án trên 32 tác vụ mã hóa và vận hành, việc sử dụng các phiên Claude Code toàn diện kết hợp cùng công cụ này đạt chi phí thấp hơn 42,9% so với luồng tiêu chuẩn [7c54fa4f1ed3ec23].",
+              "kinds": [
+                "metric",
+                "capability_or_cost"
+              ],
+              "context_hint": "metric"
+            },
+            {
+              "risk_id": "section_1:e3d879076ec1",
+              "block_id": "section_1",
+              "passage": "Cụ thể, tổng lượng token đầu vào trong các phiên làm việc giảm 16,3%, giúp hạ chi phí tổng thể từ 1,6615 USD xuống còn 0,9482 USD trên tập nhiệm vụ thử nghiệm [7c54fa4f1ed3ec23].",
+              "kinds": [
+                "metric"
+              ],
+              "context_hint": "metric"
+            },
+            {
+              "risk_id": "section_1:cbcdee9fa6e7",
+              "block_id": "section_1",
+              "passage": "Theo dữ liệu đo lường, việc sử dụng các phiên Claude Code toàn diện cùng Caveman đạt chi phí thấp hơn 42,9% trên 32 tác vụ mã hóa và vận hành [7c54fa4f1ed3ec23].",
+              "kinds": [
+                "metric",
+                "capability_or_cost"
+              ],
+              "context_hint": "metric"
+            },
+            {
+              "risk_id": "section_1:5010ee4c3994",
+              "block_id": "section_1",
+              "passage": "Đồng thời, tổng lượng token đầu vào giảm 16,3% và chi phí tổng thể giảm từ 1,6615 USD xuống 0,9482 USD trên toàn bộ tập nhiệm vụ [7c54fa4f1ed3ec23].",
+              "kinds": [
+                "metric"
+              ],
+              "context_hint": "metric"
+            },
+            {
+              "risk_id": "section_3:66a707d0cd0e",
+              "block_id": "section_3",
+              "passage": "Các tệp hook và mã nhị phân khi tải xuống sẽ được đối chiếu với danh sách mã băm SHA-256 gắn liền với thẻ phát hành chính thức để đảm bảo tính toàn vẹn, đồng thời tự động dừng quá trình cài đặt nếu phát hiện bất kỳ sự bất thường nào về kết nối hoặc phiên bản [6dea08ebda2edf28].",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "ambiguous_guarantee"
+            },
+            {
+              "risk_id": "conclusion:829ce7ba58fc",
+              "block_id": "conclusion",
+              "passage": "Việc tích hợp Caveman mang lại hiệu quả rõ rệt trong việc tiết kiệm chi phí token cho các phiên làm việc với coding agent, nhưng đòi hỏi lập trình viên phải nắm rõ cách quản lý dữ liệu lưu trữ cục bộ và các tiến trình nền.",
+              "kinds": [
+                "capability_or_cost"
+              ],
+              "context_hint": "fact_or_mixed"
+            }
+          ],
+          "access_conflicts": [],
+          "related_posts": [
+            {
+              "related_id": "8ec8576edcb11303",
+              "url": "https://ahi.id.vn/2026/12/giam-sat-claude-code-headless-logic-dung.html",
+              "title": "Giám sát Claude Code headless: Tách biệt logic dừng và đánh giá AI",
+              "entities": [
+                "claude code"
+              ],
+              "blocks": [
+                "section_1"
+              ],
+              "headings": [
+                "Giới hạn của /goal: Vì sao bộ đánh giá AI không thể tự xác nhận hoàn tất",
+                "Cạm bẫy rate-limit trên luồng stream-json khi agent chạy qua đêm",
+                "Hai lỗ hổng logic trong script Bash và jq khi kiểm tra cổng PR",
+                "Quy trình bơm lỗi giả lập: Bài thử bắt buộc cho script giám sát agent",
+                "Mô hình giám sát hai tầng cho lập trình viên vận hành coding agent tự động"
+              ],
+              "excerpt": "Khi vận hành các công cụ lập trình tự động (coding agent) ở chế độ ẩn (headless), việc phó mặc quyền quyết định thời điểm hoàn thành cho bộ đánh giá dựa trên mô hình ngôn ngữ lớn (LLM) ẩn chứa nhiều rủi ro vận hành. Sự cố diễn ra đêm 16/12/2026 tại Selli là hình ảnh minh họa thực tế cho yêu cầu giám sát này: hai phiên Claude Code chạy tự động cùng chạm trần hạn mức tuần, trong đó phiên đã làm xong Pull Request (PR) thoát với mã lỗi 1 lúc 04:59:39. Khoảng 20 giây sau, một trình giám sát bên ngoài chạy script kiểm tra selli-goal-check xác nhận đạt yêu cầu lúc 05:00:00 và dừng tiến trình, ngăn việc khởi động lại không cần thiết trước khi PR được gộp lúc 06:01. Trường hợp trên cho thấy vai trò của lớp kiểm tra độc lập, nhưng chính tác giả bài viết cũng phát hiện ra rằng ngay cả một script giám sát 9 dòng tưởng như chặt chẽ vẫn để lọt hai lỗ hổng logic nghiêm trọng khi thử nghiệm dữ liệu giả lập. Coding agent chạy headless không bao giờ được phép tự tuyên bố hoàn tất thông qua bộ đánh giá hội thoại như /goal ; việc xác nhận hoàn thành bắt buộc phải do script tất định bên ngoài kiểm chứng trực tiếp hạ tầng (Git, CI, PR). Đồng thời, chính script kiểm tra này phải trải qua thử nghiệm bơm lỗi giả lập (synthetic testing) để triệt tiêu các bẫy logic khi jq xử lý giá trị null và nhận diện đúng phản hồi ngắt kết nối API. Giới hạn của /goal: Vì sao bộ đánh giá AI không thể tự xác nhận hoàn tất Cơ chế /goal trong Claude Code được thiết kế nhằm duy trì định hướng làm việc của agent qua nhiều",
+              "content_kind": "page_content"
+            }
+          ]
+        },
+        "writing_contract": {
+          "minimum_total_words": 1500,
+          "target_total_words": 2000,
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "target_sections": 7,
+          "target_words_per_section": 303,
+          "workflow_required": true,
+          "require_three_ai_prompts": false,
+          "minimum_ai_prompt_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8,
+          "depth_profile": "deep",
+          "depth_measurement": {
+            "contract": {
+              "minimum_narrative_words": 1500,
+              "target_narrative_words": 2000,
+              "minimum_sections": 4,
+              "minimum_developed_sections": 4,
+              "minimum_section_words": 140,
+              "minimum_paragraph_words": 35,
+              "minimum_developed_paragraphs": 2,
+              "target_words_per_section": 303,
+              "minimum_ai_prompt_words": 0,
+              "target_ai_prompt_words": null,
+              "prompt_fields": {},
+              "minimum_ai_steps": 0,
+              "workflow_required": true,
+              "minimum_workflow_steps": 1,
+              "minimum_workflow_context_words": 0,
+              "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+              "prompt_format_policy": "adaptive",
+              "preferred_sections": 6,
+              "maximum_sections": 8
+            },
+            "narrative_words": 1589,
+            "introduction_words": 65,
+            "conclusion_words": 48,
+            "sections": [
+              {
+                "index": 1,
+                "heading": "Bài toán tiêu tốn token và chi phí API khi vận hành coding agent",
+                "words": 339,
+                "paragraph_words": [
+                  88,
+                  71,
+                  84,
+                  96
+                ],
+                "developed_paragraphs": 4,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 2,
+                "heading": "Cơ chế kỹ thuật của skill và local proxy trong Caveman",
+                "words": 437,
+                "paragraph_words": [
+                  79,
+                  69,
+                  75,
+                  84,
+                  130
+                ],
+                "developed_paragraphs": 5,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 3,
+                "heading": "Quy trình cài đặt tự động và tích hợp trên các agent phổ biến",
+                "words": 334,
+                "paragraph_words": [
+                  162,
+                  172
+                ],
+                "developed_paragraphs": 2,
+                "deficit": 0,
+                "developed": true
+              },
+              {
+                "index": 4,
+                "heading": "Đánh giá rủi ro bảo mật, dữ liệu lưu trữ cục bộ và giới hạn kỹ thuật",
+                "words": 366,
+                "paragraph_words": [
+                  141,
+                  111,
+                  114
+                ],
+                "developed_paragraphs": 3,
+                "deficit": 0,
+                "developed": true
+              }
+            ],
+            "developed_sections": 4,
+            "required_developed_sections": 4,
+            "thin_section_indices": [],
+            "very_thin_section_indices": [],
+            "workflow_steps": [
+              {
+                "index": 1,
+                "title": "Tai va kiem tra script cai dat tu dong",
+                "kind": "command",
+                "context_words": {
+                  "input": 20,
+                  "expected_output": 23,
+                  "validation": 24,
+                  "handoff": 20
+                },
+                "context_deficit": 0,
+                "prompt": null
+              }
+            ],
+            "deficit": 0,
+            "errors": []
+          },
+          "actual_total_words": 1704,
+          "actual_narrative_words": 1589,
+          "missing_total_words": 0,
+          "missing_narrative_words": 0,
+          "section_words": [
+            339,
+            437,
+            334,
+            366
+          ],
+          "workflow_steps": [
+            {
+              "index": 1,
+              "kind": "command",
+              "words": 19,
+              "context_words": 87,
+              "validation_words": 24
+            }
+          ]
+        },
+        "editorial_version": "3.3.0",
+        "score_floors": {
+          "accuracy": 18,
+          "sources": 12,
+          "depth": 12,
+          "utility": 12,
+          "originality": 8,
+          "seo": 8,
+          "vietnamese": 8,
+          "formatting": 4
+        },
+        "gate_passed": false,
+        "audit_incomplete": false
+      }
+    ],
+    "score_change": null,
+    "resumed_revision": false,
+    "required_threshold": 90,
+    "research_dossier": {
+      "source_count": 3,
+      "independent_publishers": [
+        "github:juliusbrussee"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "7c54fa4f1ed3ec23",
+          "type": "github_repository_stars",
+          "count": 129647,
+          "observed_at": "2026-12-31T04:38:40.392550+00:00",
+          "signal_url": "https://github.com/JuliusBrussee/caveman",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T21:35:16+00:00",
+            "comments": 0,
+            "star_change": 5,
+            "observation_hours": 0.68
+          }
+        }
+      ]
+    },
+    "editorial_plan": {
+      "thesis": "Tích hợp bộ kỹ năng và local proxy Caveman giúp lập trình viên giảm chi phí token đáng kể khi vận hành các coding agent như Claude Code hay Codex mà không làm thay đổi kết quả sinh mã nguồn, nhưng đòi hỏi sự kiểm soát chặt chẽ về dữ liệu lưu trữ cục bộ và các tiến trình nền.",
+      "reader_decision": "Lập trình viên cần quyết định có nên cài đặt công cụ tối ưu hóa token Caveman vào luồng làm việc hàng ngày hay không, dựa trên cân đối giữa chi phí API tiết kiệm được và các yêu cầu về quyền riêng tư, lưu trữ cục bộ trên máy cá nhân.",
+      "counterargument": "Việc sử dụng các công cụ can thiệp vào tầng trung gian hoặc nén dữ liệu đầu ra của agent có thể làm mất đi một số ngữ cảnh chi tiết hoặc gây khó khăn trong việc gỡ lỗi khi hệ thống gặp sự cố không mong muốn.",
+      "tradeoff": "Tiết kiệm chi phí token và tăng tốc độ phản hồi nhưng phải đánh đổi bằng việc quản lý thêm các tệp cấu hình cục bộ, cơ sở dữ liệu lưu trữ bản khôi phục và các yêu cầu cấu hình môi trường Node.js nghiêm ngặt.",
+      "original_contribution": "Đề xuất quy trình 4 bước từ kiểm tra môi trường, chạy thử nghiệm với cờ dry-run, xác minh cấu hình hook cho đến theo dõi chi phí thực tế nhằm giúp lập trình viên tích hợp công cụ an toàn.",
+      "verification_method": "So sánh số lượng token đầu vào và chi phí phiên làm việc trước và sau khi kích hoạt công cụ trên các tác vụ lập trình thực tế, đồng thời kiểm tra trạng thái lưu trữ của cơ sở dữ liệu cục bộ.",
+      "finding_assessments": [
+        {
+          "finding_index": 0,
+          "verdict": "supported",
+          "safe_statement": "",
+          "boundary": "",
+          "rationale": "Báo cáo từ tài liệu kho lưu trữ ghi nhận mức chi phí thấp hơn 42,9% trên 32 tác vụ mã hóa và vận hành khi sử dụng Claude Code kết hợp Caveman."
+        },
+        {
+          "finding_index": 1,
+          "verdict": "supported",
+          "safe_statement": "",
+          "boundary": "",
+          "rationale": "Tài liệu cài đặt xác nhận bộ cài đặt tự động phát hiện các agent được hỗ trợ trên máy và thiết lập hook hoặc plugin tương ứng."
+        },
+        {
+          "finding_index": 2,
+          "verdict": "supported",
+          "safe_statement": "",
+          "boundary": "",
+          "rationale": "Tài liệu bảo mật mô tả rõ mô-đun duy trì cache trong proxy thực hiện gửi lại yêu cầu Anthropic với max_tokens bằng 0 để giữ cache trong thời gian nghỉ."
+        },
+        {
+          "finding_index": 3,
+          "verdict": "supported",
+          "safe_statement": "",
+          "boundary": "",
+          "rationale": "Kho lưu trữ cung cấp gói kỹ năng độc lập thông qua câu lệnh npx skills add JuliusBrussee/caveman."
+        }
+      ],
+      "excluded_claims": [
+        "Khẳng định công cụ tăng tốc độ xử lý của mô hình AI.",
+        "Cam kết tiết kiệm tuyệt đối cho mọi loại tác vụ mà không cần xét đến ngữ cảnh."
+      ],
+      "scope_revisions": []
+    }
+  },
+  "errors": [
+    "AI reviewer found unsupported claims",
+    "AI reviewer flagged factual issues",
+    "Reader-value check failed: coherent",
+    "Editorial reviewer reported unresolved blocking issues",
+    "Publication QA requires revision: reader_journey at section_2",
+    "Quality score below threshold",
+    "accuracy score below mandatory floor 18",
+    "depth score below mandatory floor 12",
+    "utility score below mandatory floor 12",
+    "originality score below mandatory floor 8"
+  ],
+  "warnings": [
+    "Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition"
+  ],
+  "word_count": 1704,
+  "human_reviewed": false,
+  "editorial_version": "3.3.0",
+  "reader_brief": {
+    "audience": "Lập trình viên và kỹ sư phần mềm sử dụng các coding agent (như Claude Code, Codex, Cursor) muốn tối ưu hóa chi phí token và tốc độ phản hồi.",
+    "reader_outcome": "Độc giả có thể tự quyết định việc tích hợp công cụ giảm token vào luồng làm việc lập trình của mình một cách có ý thức về mặt chi phí và bảo mật.",
+    "must_answer": [
+      "Công cụ caveman giúp tiết kiệm token và chi phí bằng cách nào?",
+      "Quá trình cài đặt và cấu hình cho các coding agent diễn ra như thế nào?",
+      "Những rủi ro về quyền riêng tư và dữ liệu cục bộ cần lưu ý là gì?"
+    ],
+    "practical_scenario": "Lập trình viên muốn giảm chi phí sử dụng Claude Code hoặc Codex trên máy cá nhân mà không làm thay đổi kết quả sinh mã nguồn.",
+    "verification_plan": "So sánh số lượng token đầu vào và chi phí phiên làm việc trước và sau khi kích hoạt công cụ trên các tác vụ lập trình thực tế."
+  }
+}

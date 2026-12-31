@@ -1,0 +1,110 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_sections_4_a2",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.0",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T04:38:39.314757+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T04:43:15.697886+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "sections": [
+      {
+        "index": 4,
+        "markdown": "Xuyên suốt hành trình bảo mật từ những năm thập niên 90 cho đến kỷ nguyên trí tuệ nhân tạo hiện tại, nguyên tắc cốt lõi giúp hệ thống đứng vững là khả năng chủ động tưởng tượng ra các kịch bản sai sót trước khi chúng thực sự xảy ra. Khi nhận thấy máy tính ngày càng mạnh lên, các tác giả của bcrypt đã chủ động thiết kế một thuật toán có thể điều chỉnh độ chậm theo tốc độ phần cứng để bảo vệ cơ sở dữ liệu mật khẩu khỏi các cuộc tấn công dò quét. Tương tự như vậy, việc đối phó với các mối đe dọa từ mã nguồn cũ hay sự dịch chuyển của công nghệ đòi hỏi người làm kỹ thuật phải luôn giữ cái nhìn hoài nghi lành mạnh đối với mọi đoạn mã đang vận hành trong hệ thống.\n\nTrong môi trường doanh nghiệp hiện đại, áp lực vận hành lớn kết hợp với tốc độ phát triển chóng mặt của công nghệ dễ khiến các kỹ sư rơi vào trạng thái sợ bỏ lỡ hoặc căng thẳng kéo dài. Để duy trì tư duy phòng thủ sắc bén, việc tìm kiếm sự cân bằng thông qua các phương pháp giảm thiểu căng thẳng giúp duy trì sự tập trung dài hạn trước những biến động liên tục của công nghệ. Cuối cùng, điều quan trọng nhất không phải là chạy đua theo mọi xu hướng mới xuất hiện hàng năm, mà là xây dựng các tiêu chuẩn thiết kế chặt chẽ, nơi con người vẫn giữ quyền kiểm soát và chủ động dự phòng cho các tình huống xấu nhất.",
+        "claims": [
+          {
+            "claim": "Niels Provos's career reflects a long practice of imagining how things could go wrong and designing systems to prevent them.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "His career is a long practice of imagining how things could go wrong, then designing systems where fewer things can."
+          }
+        ]
+      }
+    ]
+  }
+}

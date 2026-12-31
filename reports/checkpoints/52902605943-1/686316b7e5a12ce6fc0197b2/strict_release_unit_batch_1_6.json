@@ -1,0 +1,458 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_unit_batch_1_6",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.0",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T04:38:39.314757+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T04:43:15.697886+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "requested_ids": [
+      "section_3:1",
+      "section_3:2",
+      "section_4:1"
+    ],
+    "mode": "unit_batch",
+    "raw": {
+      "units": [
+        {
+          "unit_id": "section_3:1",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "@a:0f815a50323427099dfc",
+              "kind": "capability",
+              "operation": "analyze",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:7ef8b8c21a1c8ce551e7",
+              "reason": "The source confirms that agents can misbehave because of prompt injection or intent drift over multiple turns.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            },
+            {
+              "article_excerpt": "@a:0f815a50323427099dfc",
+              "kind": "capability",
+              "operation": "read",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:5e03d6f6b68d7ea1b707",
+              "reason": "The source confirms that HoneyD let a single computer pretend to be thousands of them with distinct OS and services.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            },
+            {
+              "article_excerpt": "@a:0f815a50323427099dfc",
+              "kind": "capability",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:b89997a7ff23ffce1a69",
+              "reason": "The source confirms that a honeypot has no real users, so anyone poking at it is likely up to no good.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [
+            {
+              "article_excerpt": "@a:0f815a50323427099dfc",
+              "kind": "editorial_inference",
+              "reason": "Connecting historical HoneyD usage with modern conceptual adaptations for AI agent traps is a logical editorial inference based on source statements."
+            }
+          ],
+          "reason": "The factual assertions regarding AI agent failure modes, HoneyD functionality, and honeypot usage are fully supported by the source text.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_3:2",
+          "verdict": "pass",
+          "classification": "editorial",
+          "claims": [],
+          "editorial_statements": [
+            {
+              "article_excerpt": "@a:c67c42ecbb8793c94064",
+              "kind": "editorial_recommendation",
+              "reason": "Provides practical advisory steps and recommendations for designing data traps and monitoring logs safely, which do not make unverified factual product promises."
+            }
+          ],
+          "reason": "The unit provides editorial recommendations and practical advisory workflows without making unsupported external factual assertions.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_4:1",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "@a:8c7276c577967dcca1e0",
+              "kind": "capability",
+              "operation": "analyze",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:5f2d9739ee0564e3e9e9",
+              "reason": "The source confirms that Niels designed bcrypt around the idea that password hashing adjusts as computers get faster.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [
+            {
+              "article_excerpt": "@a:8c7276c577967dcca1e0",
+              "kind": "editorial_inference",
+              "reason": "Extrapolating defensive mindset requirements from historical security practices is a valid editorial synthesis."
+            }
+          ],
+          "reason": "Factual statements about bcrypt's design are supported by evidence, and the defensive posture analysis is sound.",
+          "correction": ""
+        }
+      ]
+    },
+    "resolved": {
+      "units": [
+        {
+          "unit_id": "section_3:1",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "Tiến hóa của honeypot: Từ HoneyD đến bẫy dữ liệu cho AI agents Khi chuyển dịch sang các hệ thống tự động hóa, việc giám sát hành vi của các tác nhân nhân tạo trở thành một bài toán cấp bách khi chúng có thể gặp sự cố do tấn công bằng cách tiêm câu lệnh hoặc lệch hướng ý định qua nhiều lượt tương tác. Trong giai đoạn đầu những năm 2000, Niels Provos từng phát triển HoneyD để cho phép một máy tính đơn lẻ giả mạo hàng ngàn máy chủ khác nhau nhằm đánh lừa kẻ tấn công. Đến nay, khi các tác nhân AI xuất hiện rộng rãi, cách tiếp cận này được biến hóa thành việc xây dựng các trang web bẫy dữ liệu giả lập chứa đầy các bài viết hấp dẫn kèm theo các đoạn tiêm câu lệnh ngầm để quan sát phản ứng của chúng. Bản chất của các bẫy dữ liệu này là không có người dùng thật, do đó bất kỳ thực thể nào tương tác đều có khả năng mang ý đồ xấu và đội ngũ phòng thủ có thể dễ dàng quan sát hành vi của chúng.",
+              "kind": "capability",
+              "operation": "analyze",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "Agents can misbehave because of prompt injection or intent drift over multiple turns, and many people run",
+              "reason": "The source confirms that agents can misbehave because of prompt injection or intent drift over multiple turns.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            },
+            {
+              "article_excerpt": "Tiến hóa của honeypot: Từ HoneyD đến bẫy dữ liệu cho AI agents Khi chuyển dịch sang các hệ thống tự động hóa, việc giám sát hành vi của các tác nhân nhân tạo trở thành một bài toán cấp bách khi chúng có thể gặp sự cố do tấn công bằng cách tiêm câu lệnh hoặc lệch hướng ý định qua nhiều lượt tương tác. Trong giai đoạn đầu những năm 2000, Niels Provos từng phát triển HoneyD để cho phép một máy tính đơn lẻ giả mạo hàng ngàn máy chủ khác nhau nhằm đánh lừa kẻ tấn công. Đến nay, khi các tác nhân AI xuất hiện rộng rãi, cách tiếp cận này được biến hóa thành việc xây dựng các trang web bẫy dữ liệu giả lập chứa đầy các bài viết hấp dẫn kèm theo các đoạn tiêm câu lệnh ngầm để quan sát phản ứng của chúng. Bản chất của các bẫy dữ liệu này là không có người dùng thật, do đó bất kỳ thực thể nào tương tác đều có khả năng mang ý đồ xấu và đội ngũ phòng thủ có thể dễ dàng quan sát hành vi của chúng.",
+              "kind": "capability",
+              "operation": "read",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "HoneyD let a single computer pretend to be thousands of them, each with its own convincing operating system and services.",
+              "reason": "The source confirms that HoneyD let a single computer pretend to be thousands of them with distinct OS and services.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            },
+            {
+              "article_excerpt": "Tiến hóa của honeypot: Từ HoneyD đến bẫy dữ liệu cho AI agents Khi chuyển dịch sang các hệ thống tự động hóa, việc giám sát hành vi của các tác nhân nhân tạo trở thành một bài toán cấp bách khi chúng có thể gặp sự cố do tấn công bằng cách tiêm câu lệnh hoặc lệch hướng ý định qua nhiều lượt tương tác. Trong giai đoạn đầu những năm 2000, Niels Provos từng phát triển HoneyD để cho phép một máy tính đơn lẻ giả mạo hàng ngàn máy chủ khác nhau nhằm đánh lừa kẻ tấn công. Đến nay, khi các tác nhân AI xuất hiện rộng rãi, cách tiếp cận này được biến hóa thành việc xây dựng các trang web bẫy dữ liệu giả lập chứa đầy các bài viết hấp dẫn kèm theo các đoạn tiêm câu lệnh ngầm để quan sát phản ứng của chúng. Bản chất của các bẫy dữ liệu này là không có người dùng thật, do đó bất kỳ thực thể nào tương tác đều có khả năng mang ý đồ xấu và đội ngũ phòng thủ có thể dễ dàng quan sát hành vi của chúng.",
+              "kind": "capability",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "A honeypot has no real users, so anyone poking at it is probably up to no good,",
+              "reason": "The source confirms that a honeypot has no real users, so anyone poking at it is likely up to no good.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [
+            {
+              "article_excerpt": "Tiến hóa của honeypot: Từ HoneyD đến bẫy dữ liệu cho AI agents Khi chuyển dịch sang các hệ thống tự động hóa, việc giám sát hành vi của các tác nhân nhân tạo trở thành một bài toán cấp bách khi chúng có thể gặp sự cố do tấn công bằng cách tiêm câu lệnh hoặc lệch hướng ý định qua nhiều lượt tương tác. Trong giai đoạn đầu những năm 2000, Niels Provos từng phát triển HoneyD để cho phép một máy tính đơn lẻ giả mạo hàng ngàn máy chủ khác nhau nhằm đánh lừa kẻ tấn công. Đến nay, khi các tác nhân AI xuất hiện rộng rãi, cách tiếp cận này được biến hóa thành việc xây dựng các trang web bẫy dữ liệu giả lập chứa đầy các bài viết hấp dẫn kèm theo các đoạn tiêm câu lệnh ngầm để quan sát phản ứng của chúng. Bản chất của các bẫy dữ liệu này là không có người dùng thật, do đó bất kỳ thực thể nào tương tác đều có khả năng mang ý đồ xấu và đội ngũ phòng thủ có thể dễ dàng quan sát hành vi của chúng.",
+              "kind": "editorial_inference",
+              "reason": "Connecting historical HoneyD usage with modern conceptual adaptations for AI agent traps is a logical editorial inference based on source statements."
+            }
+          ],
+          "reason": "The factual assertions regarding AI agent failure modes, HoneyD functionality, and honeypot usage are fully supported by the source text.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_3:2",
+          "verdict": "pass",
+          "classification": "editorial",
+          "claims": [],
+          "editorial_statements": [
+            {
+              "article_excerpt": "Trong các tình huống thực tế, việc thiết kế một bẫy dữ liệu đòi hỏi sự chuẩn bị kỹ lưỡng về nội dung hiển thị để thu hút các bot tự động hoặc tác nhân AI đang tìm kiếm thông tin mẫu. Khi một tác nhân truy cập các nội dung này, chúng có thể vấp phải các thông báo giả mạo yêu cầu chuyển hướng hoặc cung cấp thông tin xác thực để đọc toàn bộ bài viết. Việc theo dõi nhật ký truy cập trên môi trường thử nghiệm độc lập giúp đội ngũ quản trị ghi nhận chính xác thời điểm tác nhân vượt qua ranh giới an toàn hoặc thực hiện các lệnh không mong muốn. Đây là phương pháp giúp chủ động kiểm soát rủi ro từ các công cụ tự động hóa trước khi chúng được cấp quyền truy cập sâu vào hệ thống nội bộ cốt lõi.",
+              "kind": "editorial_recommendation",
+              "reason": "Provides practical advisory steps and recommendations for designing data traps and monitoring logs safely, which do not make unverified factual product promises."
+            }
+          ],
+          "reason": "The unit provides editorial recommendations and practical advisory workflows without making unsupported external factual assertions.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_4:1",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "Tư duy phòng thủ: Tưởng tượng kịch bản lỗi để thiết kế hệ thống an toàn Xuyên suốt hành trình bảo mật từ những năm thập niên 90 cho đến kỷ nguyên trí tuệ nhân tạo hiện tại, nguyên tắc cốt lõi giúp hệ thống đứng vững là khả năng chủ động tưởng tượng ra các kịch bản sai sót trước khi chúng thực sự xảy ra. Khi nhận thấy máy tính ngày càng mạnh lên, các tác giả của bcrypt đã chủ động thiết kế một thuật toán có thể điều chỉnh độ chậm theo tốc độ phần cứng để bảo vệ cơ sở dữ liệu mật khẩu khỏi các cuộc tấn công dò quét. Tương tự như vậy, việc đối phó với các mối đe dọa từ mã nguồn cũ hay sự dịch chuyển của công nghệ đòi hỏi người làm kỹ thuật phải luôn giữ cái nhìn hoài nghi lành mạnh đối với mọi đoạn mã đang vận hành trong hệ thống.",
+              "kind": "capability",
+              "operation": "analyze",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "Niels designed bcrypt with David Mazières. The password hashing algorithm is built around a simple idea: as computers get faster,",
+              "reason": "The source confirms that Niels designed bcrypt around the idea that password hashing adjusts as computers get faster.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [
+            {
+              "article_excerpt": "Tư duy phòng thủ: Tưởng tượng kịch bản lỗi để thiết kế hệ thống an toàn Xuyên suốt hành trình bảo mật từ những năm thập niên 90 cho đến kỷ nguyên trí tuệ nhân tạo hiện tại, nguyên tắc cốt lõi giúp hệ thống đứng vững là khả năng chủ động tưởng tượng ra các kịch bản sai sót trước khi chúng thực sự xảy ra. Khi nhận thấy máy tính ngày càng mạnh lên, các tác giả của bcrypt đã chủ động thiết kế một thuật toán có thể điều chỉnh độ chậm theo tốc độ phần cứng để bảo vệ cơ sở dữ liệu mật khẩu khỏi các cuộc tấn công dò quét. Tương tự như vậy, việc đối phó với các mối đe dọa từ mã nguồn cũ hay sự dịch chuyển của công nghệ đòi hỏi người làm kỹ thuật phải luôn giữ cái nhìn hoài nghi lành mạnh đối với mọi đoạn mã đang vận hành trong hệ thống.",
+              "kind": "editorial_inference",
+              "reason": "Extrapolating defensive mindset requirements from historical security practices is a valid editorial synthesis."
+            }
+          ],
+          "reason": "Factual statements about bcrypt's design are supported by evidence, and the defensive posture analysis is sound.",
+          "correction": ""
+        }
+      ]
+    },
+    "anchor_resolution_failures": [],
+    "request_anchor_registries": {
+      "article_anchor_registry": [
+        {
+          "anchor_id": "@a:0f815a50323427099dfc",
+          "unit_id": "section_3:1",
+          "block_id": "section_3",
+          "text": "Tiến hóa của honeypot: Từ HoneyD đến bẫy dữ liệu cho AI agents Khi chuyển dịch sang các hệ thống tự động hóa, việc giám sát hành vi của các tác nhân nhân tạo trở thành một bài toán cấp bách khi chúng có thể gặp sự cố do tấn công bằng cách tiêm câu lệnh hoặc lệch hướng ý định qua nhiều lượt tương tác. Trong giai đoạn đầu những năm 2000, Niels Provos từng phát triển HoneyD để cho phép một máy tính đơn lẻ giả mạo hàng ngàn máy chủ khác nhau nhằm đánh lừa kẻ tấn công. Đến nay, khi các tác nhân AI xuất hiện rộng rãi, cách tiếp cận này được biến hóa thành việc xây dựng các trang web bẫy dữ liệu giả lập chứa đầy các bài viết hấp dẫn kèm theo các đoạn tiêm câu lệnh ngầm để quan sát phản ứng của chúng. Bản chất của các bẫy dữ liệu này là không có người dùng thật, do đó bất kỳ thực thể nào tương tác đều có khả năng mang ý đồ xấu và đội ngũ phòng thủ có thể dễ dàng quan sát hành vi của chúng."
+        },
+        {
+          "anchor_id": "@a:c67c42ecbb8793c94064",
+          "unit_id": "section_3:2",
+          "block_id": "section_3",
+          "text": "Trong các tình huống thực tế, việc thiết kế một bẫy dữ liệu đòi hỏi sự chuẩn bị kỹ lưỡng về nội dung hiển thị để thu hút các bot tự động hoặc tác nhân AI đang tìm kiếm thông tin mẫu. Khi một tác nhân truy cập các nội dung này, chúng có thể vấp phải các thông báo giả mạo yêu cầu chuyển hướng hoặc cung cấp thông tin xác thực để đọc toàn bộ bài viết. Việc theo dõi nhật ký truy cập trên môi trường thử nghiệm độc lập giúp đội ngũ quản trị ghi nhận chính xác thời điểm tác nhân vượt qua ranh giới an toàn hoặc thực hiện các lệnh không mong muốn. Đây là phương pháp giúp chủ động kiểm soát rủi ro từ các công cụ tự động hóa trước khi chúng được cấp quyền truy cập sâu vào hệ thống nội bộ cốt lõi."
+        },
+        {
+          "anchor_id": "@a:8c7276c577967dcca1e0",
+          "unit_id": "section_4:1",
+          "block_id": "section_4",
+          "text": "Tư duy phòng thủ: Tưởng tượng kịch bản lỗi để thiết kế hệ thống an toàn Xuyên suốt hành trình bảo mật từ những năm thập niên 90 cho đến kỷ nguyên trí tuệ nhân tạo hiện tại, nguyên tắc cốt lõi giúp hệ thống đứng vững là khả năng chủ động tưởng tượng ra các kịch bản sai sót trước khi chúng thực sự xảy ra. Khi nhận thấy máy tính ngày càng mạnh lên, các tác giả của bcrypt đã chủ động thiết kế một thuật toán có thể điều chỉnh độ chậm theo tốc độ phần cứng để bảo vệ cơ sở dữ liệu mật khẩu khỏi các cuộc tấn công dò quét. Tương tự như vậy, việc đối phó với các mối đe dọa từ mã nguồn cũ hay sự dịch chuyển của công nghệ đòi hỏi người làm kỹ thuật phải luôn giữ cái nhìn hoài nghi lành mạnh đối với mọi đoạn mã đang vận hành trong hệ thống."
+        }
+      ],
+      "source_anchor_registry": [
+        {
+          "anchor_id": "@s:7ef8b8c21a1c8ce551e7",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Agents can misbehave because of prompt injection or intent drift over multiple turns, and many people run"
+        },
+        {
+          "anchor_id": "@s:b7803d9b5b2b2945500b",
+          "source_id": "a9dc05f0a17d340b",
+          "text": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge."
+        },
+        {
+          "anchor_id": "@s:5e03d6f6b68d7ea1b707",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "HoneyD let a single computer pretend to be thousands of them, each with its own convincing operating system and services."
+        },
+        {
+          "anchor_id": "@s:4f63b40f0873638705df",
+          "source_id": "a9dc05f0a17d340b",
+          "text": "agents, cybersecurity EDM, and the forge."
+        },
+        {
+          "anchor_id": "@s:80fb816324861c282f2c",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "to attract attackers. A honeypot has no real users, so anyone poking at it is probably up to no good,"
+        },
+        {
+          "anchor_id": "@s:0183c6872a7edafb2e48",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "to attract attackers."
+        },
+        {
+          "anchor_id": "@s:b89997a7ff23ffce1a69",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "A honeypot has no real users, so anyone poking at it is probably up to no good,"
+        },
+        {
+          "anchor_id": "@s:5f2d9739ee0564e3e9e9",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels designed bcrypt with David Mazières. The password hashing algorithm is built around a simple idea: as computers get faster,"
+        },
+        {
+          "anchor_id": "@s:b05d3fa15506a96e23be",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels designed bcrypt with David Mazières."
+        },
+        {
+          "anchor_id": "@s:62ea087c4413be13473b",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "The password hashing algorithm is built around a simple idea: as computers get faster,"
+        },
+        {
+          "anchor_id": "@s:606d8408efc8e1a80455",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "His career is a long practice of imagining how things could go wrong, then designing systems where fewer things can."
+        },
+        {
+          "anchor_id": "@s:de3c89a395e50eb2d2f6",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "key vulnerability that they found with this great new Mythos model was something that I was responsible for."
+        },
+        {
+          "anchor_id": "@s:22137bcfe51e286ebec5",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "no good, and defenders can watch what they do. Niels’s early foray into honeypots was HoneyD in the"
+        },
+        {
+          "anchor_id": "@s:f07e1d8b5e58cdcf6307",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "no good, and defenders can watch what they do."
+        },
+        {
+          "anchor_id": "@s:85997627f2ddf72d2f2e",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels’s early foray into honeypots was HoneyD in the"
+        },
+        {
+          "anchor_id": "@s:f4b981b4b35cdf97ff3f",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "like. Agents can misbehave because of prompt injection or intent drift over multiple turns, and many people run"
+        },
+        {
+          "anchor_id": "@s:96ff19e9b501e3da27e6",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge."
+        },
+        {
+          "anchor_id": "@s:a17980bd3ec42dc910e0",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open source operating system."
+        },
+        {
+          "anchor_id": "@s:f05bc0ff48418164acf7",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "When Niels Provos heard about it, he did what any curious engineer would do: he downloaded the Git repo and started reading through old commit messages."
+        },
+        {
+          "anchor_id": "@s:95c52896a372a7b6d5c1",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "There, from November 1998, was his own commit adding TCP selective and forward acknowledgements."
+        },
+        {
+          "anchor_id": "@s:85b22d1819a3673c8a1b",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "A key vulnerability that they fou"
+        },
+        {
+          "anchor_id": "@s:50872ddfec570d347dc8",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge. In April 2026, Anthropic"
+        },
+        {
+          "anchor_id": "@s:2034f68343a1948aea92",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "agents, cybersecurity EDM, and the forge. In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open source operating system. When Niels Provos heard about it, he did what any curious engineer would do: he downloaded the"
+        },
+        {
+          "anchor_id": "@s:d46f85496d4cacd09bd6",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "did what any curious engineer would do: he downloaded the Git repo and started reading through old commit messages. There, from November 1998, was his own commit adding TCP selective and forward acknowledgements. A key vulnerability that they fou"
+        },
+        {
+          "anchor_id": "@s:6832bd3799db1bea1025",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "vulnerability that they fou"
+        },
+        {
+          "anchor_id": "@s:6c3300d24974207a6a25",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels Provos Those concerns led to Iron Curtain , his attempt at a security-first agent. He worries about people casually installing agents like OpenClaw. “You probably don’t want to run an AI agent that has all your privilege and can do whatever it wants. Doesn’t"
+        },
+        {
+          "anchor_id": "@s:f05febd83c7908691a14",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels Provos Those concerns led to Iron Curtain , his attempt at a security-first agent."
+        },
+        {
+          "anchor_id": "@s:c1110f14692e3dcbe8be",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "He worries about people casually installing agents like OpenClaw. “You probably don’t want to run an AI agent that has all your privilege and can do whatever it wants."
+        }
+      ]
+    }
+  }
+}

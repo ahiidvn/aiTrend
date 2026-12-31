@@ -1,0 +1,115 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_sections_2_a2",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.0",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T04:38:39.314757+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T04:43:15.697886+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "sections": [
+      {
+        "index": 2,
+        "markdown": "Trong giai đoạn đầu phát triển, các hệ thống mạng thường cho phép người dùng dễ dàng trích xuất cơ sở dữ liệu mật khẩu thông qua các câu lệnh hệ thống đơn giản trên mạng [fa13e0a87dca4e65]. Dù các tệp chứa mật khẩu này đã được xử lý qua các hàm băm cơ bản, thuật toán cũ không còn đủ sức chống lại tốc độ tính toán phần cứng đang tăng lên từng năm.\n\nĐể giải quyết bài toán này, Niels Provos cùng David Mazières đã thiết kế thuật toán bcrypt dựa trên nguyên lý cốt lõi là cho phép điều chỉnh độ trễ của việc băm mật khẩu theo sự phát triển liên tục của phần cứng [fa13e0a87dca4e65]. Cách tiếp cận này giúp chi phí giải mã mật khẩu của kẻ tấn công luôn ở mức cao dù máy tính ngày càng mạnh mẽ hơn.",
+        "claims": [
+          {
+            "claim": "Hệ thống cũ cho phép trích xuất cơ sở dữ liệu mật khẩu qua các lệnh đơn giản",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "ypcat passwd"
+          },
+          {
+            "claim": "Bcrypt được thiết kế để điều chỉnh độ trễ băm mật khẩu theo phần cứng",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "designed bcrypt with David Mazières. The password hashing algorithm is built around a simple idea: as computers get faster, you should be able to make hashing slower."
+          }
+        ]
+      }
+    ]
+  }
+}

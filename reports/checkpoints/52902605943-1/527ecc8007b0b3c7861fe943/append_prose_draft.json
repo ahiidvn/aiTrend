@@ -1,0 +1,156 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "append_prose_draft",
+  "topic": {
+    "product": "deepseek-ai/deepseek-harness",
+    "event": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "feature": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "category": "coding",
+    "content_type": "How-to Tutorial",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Agent applications recently pushed"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "88cc18d3d58e4bfd",
+      "0b44a20daa3d1f25",
+      "12de2677d7f8551e"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 10,
+      "utility": 19,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 3
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.0",
+  "sources": [
+    {
+      "id": "88cc18d3d58e4bfd",
+      "url": "https://github.com/deepseek-ai/deepseek-harness",
+      "title": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+      "source": "Agent applications recently pushed",
+      "source_id": "v30_agents_recent",
+      "category": "coding",
+      "official": false,
+      "reliability": 75,
+      "published": "2026-08-13T11:56:32+00:00",
+      "updated": "2026-12-31T04:37:04+00:00",
+      "accessed": "2026-12-31T04:39:07.334311+00:00",
+      "author": "",
+      "signal": 303071,
+      "publisher": "github:deepseek-ai",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/deepseek-ai/deepseek-harness",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2026-12-29T13:05:22+00:00",
+        "comments": 0,
+        "star_change": 10,
+        "observation_hours": 0.68
+      },
+      "technical_links": [
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/README.zh.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/index.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/CONTRIBUTING.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/development.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/AGENTS.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/THIRD_PARTY_NOTICES.md"
+      ]
+    },
+    {
+      "id": "0b44a20daa3d1f25",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md",
+      "title": "deepseek-harness/docs/architecture.md at master · deepseek-ai/deepseek-harness",
+      "source": "Agent applications recently pushed",
+      "source_id": "v30_agents_recent",
+      "category": "coding",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T04:39:45.041039+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:deepseek-ai",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true,
+        "supplemental_official_doc": false,
+        "document_role": "project_documentation"
+      }
+    },
+    {
+      "id": "12de2677d7f8551e",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/README.zh.md",
+      "title": "deepseek-harness/README.zh.md at master · deepseek-ai/deepseek-harness",
+      "source": "Agent applications recently pushed",
+      "source_id": "v30_agents_recent",
+      "category": "coding",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T04:39:46.058971+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:deepseek-ai",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true,
+        "supplemental_official_doc": false,
+        "document_role": "project_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "additions": [
+      {
+        "section_index": 4,
+        "markdown": "Việc kết xuất cấu hình thông qua câu lệnh kiểm tra dòng lệnh này dựa trên cơ chế cấu thành từ các lớp được sắp xếp theo thứ tự tại thời điểm khởi động hệ thống. Theo tài liệu kiến trúc, một cấu hình profile hoạt động như một thành phần có tên được lưu trữ bên trong thư mục quản lý chính, nơi liệt kê các gói bundle được xếp chồng lên nhau cũng như tệp vá tùy chỉnh của người dùng. Mỗi bundle đóng vai trò là một định dạng phân phối cho các hàng cấu hình Cordis và mã nguồn đi kèm để các lớp ở phía trên có thể tiếp tục vá lỗi hoặc thay đổi hành vi một cách linh hoạt. Việc áp dụng các lớp này diễn ra lần lượt theo một thứ tự cố định trên một danh sách trống, trong đó tệp YAML cuối cùng sẽ quyết định xem hệ thống có kích hoạt tính năng theo dõi cấu hình hay không. Nếu không có cấu hình này, bất kỳ sự thay đổi mã nguồn hoặc thông số nào cũng chỉ có hiệu lực sau khi người dùng tiến hành khởi động lại toàn bộ tiến trình ứng dụng. Do đó, việc sử dụng lệnh kết xuất cấu hình không chỉ giúp xác minh xem các plugin như bộ điều hợp mô hình hay hệ thống lưu trữ đã được tải đúng thứ tự hay chưa, mà còn là phương án tối ưu để gỡ lỗi trước khi đưa các thay đổi vào môi trường vận hành thực tế.",
+        "claims": [
+          {
+            "claim": "Một profile là một cấu hình có tên được lưu trữ trong thư mục Harness home.",
+            "source_id": "0b44a20daa3d1f25",
+            "excerpt": "A profile is a named composition stored in the Harness home."
+          },
+          {
+            "claim": "Các lớp áp dụng theo thứ tự cố định trên danh sách trống.",
+            "source_id": "0b44a20daa3d1f25",
+            "excerpt": "Layers apply over an empty entry list in a fixed order"
+          },
+          {
+            "claim": "Nếu không có cấu hình HMR, thay đổi chỉ có hiệu lực sau khi khởi động lại.",
+            "source_id": "0b44a20daa3d1f25",
+            "excerpt": "without it a change takes effect only after a restart"
+          }
+        ]
+      }
+    ]
+  }
+}
