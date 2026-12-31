@@ -20,7 +20,7 @@ from .depth import enabled as deep_enabled, measure as measure_depth
 from .published import sync as sync_published, check as check_published
 from .release_qa import required as release_qa_required, contract as release_qa_contract, errors as release_qa_errors, risk_diagnostics
 
-APPLICATION_VERSION='3.3.1'
+APPLICATION_VERSION='3.3.2'
 
 STATUSES={'SUCCESS','PARTIAL_SUCCESS','NO_QUALIFIED_TOPICS','RATE_LIMITED','QUOTA_EXHAUSTED','CONFIG_ERROR','FAILED','DRY_RUN','DISCOVERY_ONLY','DEFERRED','QUALITY_REJECTED'}
 def report_base(run,mode):
@@ -49,15 +49,21 @@ def generation_metrics(report,active):
             'model_transport_successes':sum(x.get('outcome')=='success' for x in attempts),
             'model_contract_failures':sum(x.get('contract_valid') is False for x in attempts),
             'candidate_deferrals':len(report.get('candidate_deferrals',[])),
+            'research_candidates_started':report.get('candidate_budget',{}).get('research_attempted',0),
             'same_run_completion_attempts':sum(x.get('action')=='admitted' for x in report.get('current_run_recovery',[])),
             'audit_to_content_escalations':len(report.get('audit_to_content_escalations',[])),
             'equivalent_retry_skips':sum(r.get('outcome') in ('same_claim_evidence_repair_already_attempted','stable_material_defect_escalate_without_equivalent_retry') for x in audits for r in x.get('recovery',[])),
             'semantic_transactions_committed':sum(x.get('accepted') is True for x in report.get('semantic_patch_attempts',[])),
             'rate_window_wait_seconds':report.get('recovery_budget',{}).get('by_reason',{}).get('local_rate_window',0),
             'reserve_rebalances':len(report.get('recovery_reserve_events',[])),
+            'stage_continuations':len(report.get('stage_continuations',[])),
+            'stage_interruptions':len(report.get('stage_interruptions',[])),
+            'wait_reallocations':len(report.get('wait_allocation_events',[])),
+            'transient_circuits_opened':sum(x.get('circuit_open') is True for x in report.get('provider_backoff_events',[])),
             'cumulative_wait_seconds':report.get('recovery_budget',{}).get('run_wait_seconds',0),
             'provider_failed_seconds':round(sum(x.get('duration_seconds',0) for x in attempts if x.get('outcome')!='success'),2),
             'recovery_wait_seconds':round(sum(x.get('wait_seconds',0) for x in report.get('recovery_retries',[])),2),
+            'wait_seconds_by_reason':dict(report.get('recovery_budget',{}).get('by_reason',{})),
             'stage_costs':stage_costs(attempts),
             'source_overlap_rejections':sum('Long verbatim source overlap' in x.get('errors',[]) for x in report.get('quality_gate_results',[])),
             'api_requests_per_ready_article':round(calls/ready,2) if ready else None,
@@ -648,7 +654,7 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
         current_queue=CurrentCompletionQueue(run,limit=3)
         fresh_admission_closed=False
         from .current_completion import priority_work_items
-        if recovery_enabled: ai.completion_wait_reserve=120.
+        if recovery_enabled: ai.rebalance_completion_reserve(current_queue.items,current_queue.attempted,current_queue.limit)
         def provider_admission(completion):
             if not recovery_enabled: return True,'legacy_or_unbounded'
             ai.end_candidate()
@@ -871,21 +877,15 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                         fresh_admission_closed=True
                         report.setdefault('candidate_recovery',[]).append({'topic_id':topic_key(t),'action':'dispatch_remaining_completion_queue','reason':type(exc).__name__})
                         continue
-                    # No rotation across shared limits. One bounded switch to
-                    # a different current candidate after stage recovery.
-                    if isinstance(exc,(ProviderUnavailable,RateLimited)) and getattr(ai,'deadline',None) is not None and not (getattr(ai,'shared_rate_until',None) and ai.shared_rate_until>now()) and report.get('provider_candidate_switches',0)<1:
-                        delay=ai.next_available_delay()
-                        if delay is not None and delay<=s.transient_wait_seconds and ai.remaining_seconds()>delay+180 and research_trials<research_limit and active<candidate_limit:
+                    if recovery_enabled and isinstance(exc,(ProviderUnavailable,RateLimited)):
+                        allowed,reason=ai.candidate_switch_decision()
+                        report.setdefault('candidate_recovery',[]).append({'topic_id':topic_key(t),'stage':getattr(ai,'stage','unspecified'),'action':'switch_current_candidate' if allowed else 'stop_after_stage_recovery','reason':reason,'wait_seconds':0.})
+                        if allowed and research_trials<research_limit and active<candidate_limit:
                             report['provider_candidate_switches']=report.get('provider_candidate_switches',0)+1
-                            report.setdefault('candidate_recovery',[]).append({'topic_id':topic_key(t),'action':'switch_current_candidate','wait_seconds':round(delay,2)})
-                            ai.end_candidate()
-                            if delay:
-                                try: ai._wait(delay+.25,reason='candidate_switch')
-                                except ProviderUnavailable:
-                                    fresh_admission_closed=True
-                                    if current_queue.items: continue
-                                    raise exc
                             continue
+                        fresh_admission_closed=True
+                        # No candidate-switch sleep for the same unavailable
+                        # model. In-place retry already retained local objects.
                 pending_add(state,t,evidence,'resume interrupted editorial stages',s); state.save(); raise
             except AIError as exc:
                 stage=getattr(ai,'stage','unspecified')
@@ -945,6 +945,10 @@ def record_deferral(report,t,exc,ai):
     row={'topic_id':key,'topic':t.title,'score':core.get('score'),'status':status,'stage':stage,'errors':errors,'failure_type':type(exc).__name__,'audit_incomplete':True,'quality_article_digest':core.get('article_digest'),'strict_release':{k:v for k,v in audit.items() if k!='batches'},'editorial_version':EDITORIAL_VERSION}
     report.setdefault('quality_gate_results',[]).append(row)
     report.setdefault('candidate_deferrals',[]).append({'topic_id':key,'stage':stage,'status':status,'failure_type':type(exc).__name__,'disposition':'archived_not_queued'})
+    if getattr(ai,'state',None) is not None:
+        rows=ai.state.data.setdefault('editorial_interruptions',[])
+        rows.append({'run_id':getattr(ai,'run_id',''),'topic_id':key,'stage':stage,'status':status,'failure_type':type(exc).__name__,'at':stamp()})
+        del rows[:-200]
     for entry in reversed(report.get('completion_queue',[])):
         if entry['topic_id']==key:
             entry.update(status=status,disposition='archived_not_queued',failed_stage=stage,failure_type=type(exc).__name__);break

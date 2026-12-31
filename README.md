@@ -1,8 +1,8 @@
-# AI Trend & Blog Intelligence v3.3.1 — Evidence-first Convergent Release Engine
+# AI Trend & Blog Intelligence v3.3.2 — Provider-resilient Execution
 
 Nghiên cứu công nghệ AI và biên tập bài tiếng Việt cho **ahi.id.vn** bằng Gemini Developer API Free Tier trên GitHub Actions. Không cần server, giao diện hay cài đặt local; không tự động đăng Blogger. Bài `ready` vẫn cần aHí kiểm tra trước khi đăng.
 
-## Nâng cấp mã nguồn đầy đủ từ v3.3.0
+## Nâng cấp mã nguồn đầy đủ từ v3.3.1
 
 Giải nén ZIP vào thư mục gốc repository hiện tại, ghi đè các file được cung cấp. Gói không chứa cấu hình sản xuất, state, output, rejected hoặc báo cáo cũ. Không xóa dữ liệu quota hay lịch sử bài đã tạo.
 
@@ -33,12 +33,21 @@ completion_fallback_candidates: 3
 
 Giữ `GEMINI_API_KEY` trong Actions Secrets; xác minh project không billing và model/rate profile theo AI Studio trước khi đặt `FREE_TIER_CONFIRMED=true`. Không fallback trả phí. Lịch chạy hiện tại và cấu hình model/quota không đổi. Chế độ `validate`, `preflight`, `dry-run`, `smoke-test` vẫn hoạt động như trước; chúng không phải lượt phát hiện chủ đề.
 
+## v3.3.2: duy trì tiến độ trong cùng run, không hạ chuẩn
+
+- Sửa sự cố `52911191222-1`: backoff gián đoạn tạm thời 5/10/20/40/60 giây trong chế độ fresh-only có deadline, reset streak khi nhận phản hồi, circuit breaker sau 5 lỗi tạm thời liên tiếp trên cùng model. Không rút ngắn HTTP Retry-After/Google RPC RetryInfo; nếu không đủ ngân sách hoặc giới hạn cấu hình thì dừng. Không thay đổi allowlist hay RPM/TPM/RPD.
+- Giữ nguyên đối tượng và dữ liệu của lời gọi đang gián đoạn khi retry ngay trong stack hiện tại. Không chuyển sang chủ đề khác chỉ để đợi cùng model; chỉ xét chuyển khi một model khác thực sự khả dụng ngay. Không nạp checkpoint cũ; nếu retry tại chỗ hết khả năng, ghi nhận deferral, không cam kết tiếp tục sau khi stack đã thoát.
+- Bỏ reserve giả khi queue trống; 480 giây tổng chờ vẫn là giới hạn. Candidate có tiến độ được điều phối từ sàn 240 lên tối đa 360 giây khi ngân sách run, deadline và reserve thực tế cho phép. Không bỏ qua chờ bắt buộc; không đòi thêm 1 giây nếu không cần chờ. Phân biệt thời gian pacing và provider backoff trong telemetry.
+- 429 chưa rõ phạm vi trong production được xử lý thận trọng như giới hạn chung; lưu cửa sổ shared rate limit trong state để không vượt khi chạy lại. Các trường `editorial_interruptions` (tối đa 200), `provider_shared_rate_until` chỉ là lịch sử kỹ thuật; không dùng làm đầu vào biên tập. Không reset state/quota, không chờ reset RPD trong cùng run.
+- Ghi `provider_backoff_events`, `stage_interruptions`, `stage_continuations`, `wait_allocation_events`, `recovery_reserve_events`, `generation_metrics.wait_seconds_by_reason` và `work_capacity_checks`. Ước tính request còn là heuristic điều phối, không phải quota thực tế hay bảo đảm đủ để hoàn thành bài.
+- Xem [thiết kế, lộ trình và điều kiện nghiệm thu v3.3.2](docs/PROVIDER-RESILIENT-v3.3.2.md) và [QA v3.3.2](docs/QA-v3.3.2.md). Bắt buộc kiểm tra artifact của run live bằng `python -m src.qa_acceptance reports/<run-id>.json` và duyệt nội dung thủ công. Kiểm thử giả lập không chứng nhận chất lượng Gemini live.
+
 ## v3.3.1: phục hồi hội tụ, kiểm chứng tác dụng và phạm vi
 
 - Phân biệt lệnh setup/build/launch với thao tác tự động trên dữ liệu; kiểm tra riêng tác dụng được tuyên bố và privacy guarantee. Không coi lệnh hợp lệ là chứng minh mọi tính năng.
 - Sửa định danh anchor chính xác, giữ record đúng cùng digest; tách mệnh đề factual khỏi cách dẫn ý kiến. Hai lần lỗi material cùng record không tiến triển dẫn tới đường sửa block, không retry tương đương vô hạn.
 - Semantic Patch có giao dịch tạm: phục hồi citation, một lượt sửa thiếu chiều sâu khi phù hợp, kiểm tra lại toàn bộ, rollback nếu lỗi. Không sửa block khác; không có quyền tự phê duyệt.
-- Ưu tiên ứng viên gần đạt theo phạm vi block, giải phóng reserve đã hết nhu cầu. Giữ hard cap chờ 480s/run, 240s/candidate, RPM/TPM/RPD và deadline; ước tính pacing chỉ là telemetry.
+- Ưu tiên ứng viên gần đạt theo phạm vi block, giải phóng reserve đã hết nhu cầu. Chính sách v3.3.1 từng giới hạn 480s/run, 240s/candidate; v3.3.2 đã thay thế cách điều phối theo mô tả trên. RPM/TPM/RPD và deadline vẫn được giữ nguyên.
 - Lưu dữ liệu replay cùng run và ghi rõ lỗi, digest, registry, bản vá. Các tệp này chỉ dùng QA, không nạp ở run tiếp theo.
 - Xem [thiết kế v3.3.1](docs/CONVERGENT-RELEASE-v3.3.1.md) và [QA v3.3.1](docs/QA-v3.3.1.md). Không chạy live Gemini trong bộ kiểm thử offline; phải nghiệm thu full run thật trước khi xác nhận production.
 
@@ -89,9 +98,9 @@ Giữ `GEMINI_API_KEY` trong Actions Secrets; xác minh project không billing v
 
 ## Kiểm tra kết quả
 
-Báo cáo JSON có `application_version: 3.3.1`, `editorial_run_policy: fresh_only`, `previous_work_ignored`, `topic_decisions[].current_signal_band`, `topic_decisions[].discovery_rank` (ứng viên được chọn), `resumed_checkpoints: []`, `pending_topics: 0`. Cache hit cùng lượt chạy vẫn có thể lớn hơn 0. Chỉ `ready_output_paths` và `generated_articles` xác nhận bài tự động đã xuất thành công. Không coi checkpoint/rejected là bài ready.
+Báo cáo JSON có `application_version: 3.3.2`, `editorial_run_policy: fresh_only`, `previous_work_ignored`, `topic_decisions[].current_signal_band`, `topic_decisions[].discovery_rank` (ứng viên được chọn), `resumed_checkpoints: []`, `pending_topics: 0`. Cache hit cùng lượt chạy vẫn có thể lớn hơn 0. Chỉ `ready_output_paths` và `generated_articles` xác nhận bài tự động đã xuất thành công. Không coi checkpoint/rejected là bài ready.
 
-Chi tiết: [FRESH-DISCOVERY-v3.1.0.md](docs/FRESH-DISCOVERY-v3.1.0.md), [QA-v3.1.0.md](docs/QA-v3.1.0.md). Các tài liệu phiên bản trước mô tả chính sách lịch sử; khi có khác biệt, README và tài liệu v3.3.1 được ưu tiên.
+Chi tiết: [FRESH-DISCOVERY-v3.1.0.md](docs/FRESH-DISCOVERY-v3.1.0.md), [QA-v3.1.0.md](docs/QA-v3.1.0.md). Các tài liệu phiên bản trước mô tả chính sách lịch sử; khi có khác biệt, README và tài liệu v3.3.2 được ưu tiên.
 
 ## v3.1.1: hoàn thiện bản nháp trong chính lượt chạy
 
@@ -101,7 +110,7 @@ Nếu bản nháp chưa vượt kiểm tra cục bộ, ứng dụng chuẩn hóa
 
 Mặc định `section_first` trong chế độ fresh/deep/adaptive. Khung bài xác định câu hỏi và đóng góp của từng mục; Gemini viết từng nhóm hai mục theo mục tiêu văn xuôi; giữ lại mục hợp lệ, chỉ thử lại mục thiếu hoặc yếu. Mọi sửa đổi sau đánh giá chất lượng vẫn qua kiểm duyệt đầy đủ, thử prompt và kiểm tra digest trước xuất. Không đổi ngưỡng chất lượng, model hoặc quota. `whole_article` còn là chính sách tương thích có chủ đích và phương án fallback khi khung bài không sử dụng được.
 
-Để tránh chạy nhầm commit, đặt `AI_TREND_EXPECTED_VERSION: "3.3.1"` trong env của job hiện tại (tùy chọn). Validate/full sẽ chặn phiên bản không khớp trước khi gọi API. Kiểm tra `git_sha` của báo cáo, `draft_generation_policy`, `draft_section_attempts`, `drafting_contracts` và `ready_output_paths` của run mới. Không dùng output cũ để nghiệm thu run mới.
+Để tránh chạy nhầm commit, đặt `AI_TREND_EXPECTED_VERSION: "3.3.2"` trong env của job hiện tại (tùy chọn). Validate/full sẽ chặn phiên bản không khớp trước khi gọi API. Kiểm tra `git_sha` của báo cáo, `draft_generation_policy`, `draft_section_attempts`, `drafting_contracts` và `ready_output_paths` của run mới. Không dùng output cũ để nghiệm thu run mới.
 
 Đọc [Báo cáo rà soát hệ thống](docs/SYSTEM-AUDIT-v3.2.0.md) và [QA](docs/QA-v3.2.0.md). Kiểm thử offline không thay thế thử nghiệm Gemini/GitHub Actions thực tế. Nếu nguồn hoặc chất lượng không đạt, vẫn không xuất bài. Không tự động đăng.
 

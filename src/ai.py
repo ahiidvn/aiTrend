@@ -1,5 +1,5 @@
 """Bounded, free-tier-only Gemini adapter. External evidence is untrusted data."""
-import json, os, time, random, re
+import json, os, time, random, re, math
 from datetime import datetime, timedelta
 from email.utils import parsedate_to_datetime
 from pydantic import ValidationError
@@ -126,7 +126,7 @@ def model_quota_error(detail,model):
 
 def retry_after(exc):
     response=getattr(exc,'response',None); headers=getattr(response,'headers',{}) or {}
-    raw=headers.get('retry-after')
+    raw=next((v for k,v in headers.items() if str(k).lower()=='retry-after'),None)
     delay=0.0
     try: delay=max(0,float(raw))
     except (ValueError,TypeError):
@@ -135,7 +135,7 @@ def retry_after(exc):
     # Google RPC RetryInfo retryDelay is a duration such as "32.5s".
     matches=re.findall(r'retry[ _-]?delay[\"\s:]+(\d+(?:\.\d+)?)s',provider_error_text(exc))
     if matches: delay=max(delay,*(float(value) for value in matches))
-    return delay
+    return delay if math.isfinite(delay) else 0.
 
 
 class Gemini:
@@ -164,6 +164,17 @@ class Gemini:
         self.invalid_requests=set()
         self.candidate_key=None
         self.shared_rate_until=None
+        # Persist an explicit shared rate window across executions, never a
+        # response or editorial checkpoint. Old model/daily blocks are intact.
+        try:
+            saved=datetime.fromisoformat(self.state.data.get('provider_shared_rate_until',''))
+            if saved.tzinfo and saved>now(): self.shared_rate_until=saved
+        except (ValueError,TypeError): pass
+        self.transient_streaks={}
+        self.circuit_open=set()
+        self.candidate_progress=0
+        self.completed_stage_ids=set()
+        self.candidate_wait_limit=240.
         # Cache only within this client/execution in fresh-only mode. Never
         # read an old editorial response even if prompts and evidence match.
         self.cache={} if fresh_only(s) else self.state.data['cache']
@@ -174,7 +185,7 @@ class Gemini:
         # Shorten those legacy cooldowns without touching 404, rate or daily blocks.
         changed=False
         for model,entry in list(self.health.items()):
-            if entry.get('reason') not in {'HTTP_503','HTTP_504','HTTP_502','HTTP_500','HTTP_408','timeout','truncated_output'} or entry.get('policy_version')==2: continue
+            if entry.get('reason') not in {'HTTP_503','HTTP_504','HTTP_502','HTTP_500','HTTP_408','timeout','truncated_output'} or entry.get('policy_version') in (2,3) or entry.get('provider_retry_after_seconds'): continue
             try:
                 old=datetime.fromisoformat(entry['until'])
                 if old.tzinfo is None: continue
@@ -192,6 +203,7 @@ class Gemini:
 
     def begin_candidate(self,key,seconds=None):
         self.candidate_key=key; self.candidate_wait_seconds=0.; self.completion_grace_used=False
+        self.candidate_progress=0; self.completed_stage_ids.clear(); self.candidate_wait_limit=240.
         self.candidate_deadline=None if seconds is None else time.monotonic()+seconds
         self.invalid_requests.clear()
 
@@ -207,6 +219,7 @@ class Gemini:
 
     def end_candidate(self):
         self.candidate_deadline=None; self.candidate_key=None
+        self.candidate_wait_limit=240.; self.candidate_wait_seconds=0.; self.candidate_progress=0; self.completed_stage_ids.clear()
 
     def candidate_remaining(self):
         return float('inf') if self.candidate_deadline is None else max(0.,self.candidate_deadline-time.monotonic())
@@ -217,18 +230,37 @@ class Gemini:
         if self.candidate_remaining()<=seconds:
             raise CandidateBudget('Current candidate runtime budget reached; no approval')
 
+    def resilient_mode(self):
+        return fresh_only(self.s) and self.deadline is not None
+
     def wait_capacity(self,completion=None):
         completion=self.completion_mode if completion is None else completion
         limit=480. if completion else 480.-self.completion_wait_reserve
-        return max(0.,min(limit-self.recovery_wait_seconds,240.-self.candidate_wait_seconds if self.candidate_key is not None else 240.,self.remaining_seconds()-10,self.candidate_remaining()-10))
+        return max(0.,min(limit-self.recovery_wait_seconds,self.candidate_wait_limit-self.candidate_wait_seconds if self.candidate_key is not None else 240.,self.remaining_seconds()-10,self.candidate_remaining()-10))
 
     def rebalance_completion_reserve(self,queued,attempted,limit):
-        eligible=bool(queued) and len(attempted)<limit
-        reserve=120. if eligible else (0. if attempted or self.recovery_wait_seconds>=359. else self.completion_wait_reserve)
+        # Reserve only for actual not-yet-attempted work with enough runway.
+        eligible=any(k not in attempted for k in queued) and len(attempted)<limit and self.remaining_seconds()>=180
+        reserve=120. if eligible else 0.
         if reserve!=self.completion_wait_reserve:
             self.report.setdefault('recovery_reserve_events',[]).append({'previous_seconds':self.completion_wait_reserve,'new_seconds':reserve,'queued':list(queued),'used_seconds':round(self.recovery_wait_seconds,2)})
             self.completion_wait_reserve=reserve
+            if 'recovery_budget' in self.report: self.report['recovery_budget']['completion_reserve_seconds']=reserve
         return reserve
+
+    def allocate_stage_wait(self,seconds,reason):
+        # Do not spend more than the original run-wide 480s, consume another
+        # candidate's reserved completion capacity, or truncate mandatory wait.
+        # A successful stage/response is real progress, unlike a failed retry.
+        if not (self.resilient_mode() and self.candidate_key and self.candidate_progress and reason in ('provider_recovery','shared_rate_window','local_rate_window')): return
+        if seconds<=self.wait_capacity(): return
+        needed=self.candidate_wait_seconds+seconds
+        available=480.-(0 if self.completion_mode else self.completion_wait_reserve)-self.recovery_wait_seconds
+        if (needed>self.candidate_wait_limit and needed<=360. and seconds<=available and
+                self.remaining_seconds()>seconds+90 and self.candidate_remaining()>seconds+60):
+            old=self.candidate_wait_limit
+            self.candidate_wait_limit=min(360.,max(old,needed+2.))
+            self.report.setdefault('wait_allocation_events',[]).append({'stage':self.stage,'topic_id':self.candidate_key,'reason':reason,'previous_candidate_limit':round(old,2),'new_candidate_limit':round(self.candidate_wait_limit,2),'requested_seconds':round(seconds,2),'completed_stage_calls':self.candidate_progress,'run_wait_seconds':round(self.recovery_wait_seconds,2)})
 
     def work_admission(self,completion=False):
         """Quota/cooldown aware admission; never treats estimated capacity as quota."""
@@ -241,16 +273,22 @@ class Gemini:
         # advisory telemetry: the provider ledger remains authoritative.
         # Separate pacing and transient failure telemetry. A rate window is
         # not an API error; estimates never override quota or mandatory waits.
-        estimated_requests=4 if completion else 12
+        # Scheduling estimate, not a request cap. A full manuscript needs
+        # research, writing, independent QA and export checks. Observe actual
+        # completed candidate costs when available; never use a deferral as a
+        # cheap completed sample.
+        samples=sorted(x['api_requests'] for x in self.report.get('candidate_runtime',[]) if x.get('reached_review') and x.get('api_requests',0)>0 and bool(x.get('current_run_recovery'))==completion)
+        estimated_requests=max(4 if completion else 24,samples[len(samples)//2] if samples else 0)
         fastest_rpm=max((self.limits[m].rpm for m,_ in available),default=0)
         pacing_estimate=max(0,estimated_requests-max(1,fastest_rpm))*60/max(1,fastest_rpm)
-        self.report.setdefault('work_capacity_checks',[]).append({'estimated_minimum_stage_requests':estimated_requests,'rough_pacing_estimate_seconds':round(pacing_estimate,2),'local_rate_window_wait_seconds':self.wait_by_reason.get('local_rate_window',0.),'provider_recovery_wait_seconds':self.wait_by_reason.get('provider_recovery',0.),'completion':completion,'eligible_models':[m for m,_ in available],'local_remaining_responses_upper_bound':headroom,'next_available_delay_seconds':round(delay,2),'wait_capacity_seconds':round(self.wait_capacity(completion),2)})
+        self.report.setdefault('work_capacity_checks',[]).append({'estimated_minimum_stage_requests':estimated_requests,'estimate_basis':'current_run_review_costs' if samples else 'planning_baseline_not_quota', 'headroom_below_estimate':headroom<estimated_requests,'rough_pacing_estimate_seconds':round(pacing_estimate,2),'local_rate_window_wait_seconds':self.wait_by_reason.get('local_rate_window',0.),'provider_recovery_wait_seconds':self.wait_by_reason.get('provider_recovery',0.),'completion':completion,'eligible_models':[m for m,_ in available],'local_remaining_responses_upper_bound':headroom,'next_available_delay_seconds':round(delay,2),'wait_capacity_seconds':round(self.wait_capacity(completion),2)})
         if self.remaining_seconds()< (180 if completion else 300)+delay: return False,'insufficient_runtime_after_cooldown'
-        if delay>self.s.transient_wait_seconds or (delay+1>self.wait_capacity(completion)): return False,'cooldown_exceeds_available_wait_budget'
+        if delay>self.s.transient_wait_seconds or (delay>0 and delay>self.wait_capacity(completion)): return False,'cooldown_exceeds_available_wait_budget'
         return True,'eligible_model_or_bounded_wait'
 
     def _wait(self,seconds,reason='provider_recovery'):
         self.ensure_time(seconds+5)
+        self.allocate_stage_wait(seconds,reason)
         # Only deadline-bound fresh production runs use the cumulative cap.
         # Rate-window waits also count; never skip a required provider wait.
         bounded=fresh_only(self.s) and self.deadline is not None
@@ -262,7 +300,7 @@ class Gemini:
             self.recovery_wait_seconds+=seconds
             self.wait_by_reason[reason]=round(self.wait_by_reason.get(reason,0.)+seconds,2)
             if self.candidate_key is not None: self.candidate_wait_seconds+=seconds
-            self.report['recovery_budget']={'run_limit_seconds':480,'candidate_limit_seconds':240,'run_wait_seconds':round(self.recovery_wait_seconds,2),'candidate_wait_seconds':round(self.candidate_wait_seconds,2),'completion_reserve_seconds':self.completion_wait_reserve,'by_reason':dict(self.wait_by_reason)}
+            self.report['recovery_budget']={'run_limit_seconds':480,'candidate_limit_seconds':self.candidate_wait_limit,'run_wait_seconds':round(self.recovery_wait_seconds,2),'candidate_wait_seconds':round(self.candidate_wait_seconds,2),'completion_reserve_seconds':self.completion_wait_reserve,'by_reason':dict(self.wait_by_reason)}
 
     def mark_contract(self,valid):
         # Only mark the current transport attempt, not an older cache hit.
@@ -285,12 +323,38 @@ class Gemini:
         self.report['api_requests']+=1
         return quota.record_attempt(self.state,model,at,n)
 
-    def _cooldown(self,model,reason,minutes=None):
+    def _cooldown(self,model,reason,minutes=None,*,provider_delay=0.,adaptive_delay=0.):
         minutes=self.s.model_cooldown_minutes if minutes is None else minutes
         if reason in {'HTTP_503','HTTP_504','HTTP_502','HTTP_500','HTTP_408','timeout','truncated_output','invalid_json_or_schema','response_value_error','empty_response'}: minutes=min(minutes,2)
-        if minutes:
-            self.health[model]={'until':(now()+timedelta(minutes=minutes)).isoformat(),'reason':reason,'policy_version':2}
+        seconds=max(minutes*60,provider_delay,adaptive_delay)
+        if seconds:
+            self.health[model]={'until':(now()+timedelta(seconds=seconds)).isoformat(),'reason':reason,'policy_version':3,'provider_retry_after_seconds':provider_delay}
         self.state.save()
+
+    def transient_failure(self,model,reason,provider_delay):
+        # Adaptive backoff only for fresh deadline-bound production. Other
+        # supported execution policies keep their previous retry behavior.
+        count=self.transient_streaks.get(model,0)+1
+        self.transient_streaks[model]=count
+        delay=min(60.,5.*2**min(count-1,4)) if self.resilient_mode() else min(self.s.model_cooldown_minutes,2)*60.
+        delay=max(delay,provider_delay)
+        if self.resilient_mode():
+            self._cooldown(model,reason,0,provider_delay=provider_delay,adaptive_delay=delay)
+            # Consecutive transient failures are scoped to the model/run;
+            # successful transport clears the streak (not quality failures).
+            if count>=5: self.circuit_open.add(model)
+        else: self._cooldown(model,reason,provider_delay=provider_delay)
+        self.report.setdefault('provider_backoff_events',[]).append({'topic_id':self.candidate_key,'stage':self.stage,'model':model,'reason':reason,'consecutive_failures':count,'provider_retry_after_seconds':provider_delay,'cooldown_seconds':delay,'circuit_open':model in self.circuit_open})
+
+    def candidate_switch_decision(self):
+        # Changing subjects cannot repair the same provider failure. Allow a
+        # fresh subject only on an immediately eligible *different* model,
+        # after stage-local recovery has been exhausted. No wait on switch.
+        if self.shared_rate_until and self.shared_rate_until>now(): return False,'shared_rate_window'
+        rows=[x for x in self.report['model_attempts'] if x.get('topic_id')==self.candidate_key]
+        last=rows[-1].get('model') if rows else None
+        if last and any(m!=last and self.availability(m)[:2]==(True,0.) for m in self.models): return True,'different_model_immediately_available'
+        return False,'no_distinct_immediately_available_model'
 
     def _skip(self,model,reason,until=None):
         self.report['model_skips'].append(model)
@@ -307,12 +371,12 @@ class Gemini:
     def availability(self,model,n=0):
         """Return (eligible, delay, reason), keeping permanent and transient separate."""
         at=now(); q=quota.day_row(self.state,at)
-        if self.shared_rate_until and self.shared_rate_until>at: return True,(self.shared_rate_until-at).total_seconds(),'shared_rate_limit'
         if q.get('blocked'): return False,0.,'shared_daily_quota'
         reason=quota.daily_reason(q,model,self.limits[model])
         if reason: return False,0.,reason
         if n>self.limits[model].tpm: return False,0.,'input_exceeds_model_tpm'
         if model in self.unavailable: return False,0.,'unavailable_in_run'
+        if model in self.circuit_open: return False,0.,'transient_circuit_open_in_run'
         health=self.health.get(model,{})
         try: delay=max(0.,(datetime.fromisoformat(health['until'])-at).total_seconds())
         except (KeyError,ValueError,TypeError): delay=0.
@@ -320,7 +384,8 @@ class Gemini:
         if delay and reason in ('HTTP_404','HTTP_403','HTTP_400','schema_rejected'):
             return False,delay,reason
         wait=quota.wait_seconds(quota.windows(self.state,model,at),self.limits[model],n,at)
-        return True,max(delay,wait),reason if delay else 'local_rate_window' if wait else 'available'
+        shared=max(0.,(self.shared_rate_until-at).total_seconds()) if self.shared_rate_until else 0.
+        return True,max(delay,wait,shared),'shared_rate_limit' if shared and shared>=max(delay,wait) else 'local_rate_window' if wait>delay else reason if delay else 'available'
 
     def next_available_delay(self,n=0):
         eligible=[delay for m in self.models for ok,delay,_ in [self.availability(m,n)] if ok]
@@ -334,24 +399,48 @@ class Gemini:
         regular=self.s.transient_recovery_rounds
         extended=bool(fresh_only(self.s) and self.deadline is not None and regular>0)
         extra=3 if extended else 0
+        stage_token=digest([self.run_id,self.candidate_key,self.stage,prompt,data,schema.model_json_schema(),max_output])
+        starting_calls=self.report['api_requests']; interruptions=0
         wait_total=0.; max_wait_total=min(360.,max(0.,self.remaining_seconds()-90)) if extended else float('inf')
         for wave in range(regular+extra+1):
-            self._retryable=False; self._retry_wait=None
+            self._retryable=False; self._retry_wait=None; self._retry_reason='provider_recovery'
             try:
-                return self._ask_once(prompt,data,schema,max_output)
-            except (ProviderUnavailable,RateLimited):
-                if wave>=regular+extra or not self._retryable: raise
+                result=self._ask_once(prompt,data,schema,max_output)
+                if self.candidate_key is not None and stage_token not in self.completed_stage_ids:
+                    self.completed_stage_ids.add(stage_token); self.candidate_progress+=1
+                if interruptions:
+                    self.report.setdefault('stage_continuations',[]).append({'topic_id':self.candidate_key,'stage':self.stage,'request_id':stage_token,'outcome':'resumed_same_stage','interruptions':interruptions,'api_requests':self.report['api_requests']-starting_calls})
+                return result
+            except (ProviderUnavailable,RateLimited) as exc:
+                interruptions+=1
+                event={'topic_id':self.candidate_key,'stage':self.stage,'request_id':stage_token,'wave':wave,'failure_type':type(exc).__name__,'completed_stage_calls':self.candidate_progress,'retryable':self._retryable,'next_delay_seconds':self._retry_wait}
+                self.report.setdefault('stage_interruptions',[]).append(event)
+                if wave>=regular+extra or not self._retryable:
+                    event['decision']='stop_stage_recovery_exhausted'; raise
                 delay=self._retry_wait
-                if delay is None or delay>self.s.transient_wait_seconds: raise
+                if delay is None or delay>self.s.transient_wait_seconds:
+                    event['decision']='stop_mandatory_wait_exceeds_config'; raise
                 if wave>=regular and not (self.shared_rate_until and self.shared_rate_until>now()):
                     proven={x.get('model') for x in self.report['model_attempts'] if x.get('outcome')=='success'}
                     reliable=[d for m in self.models if m in proven for ok,d,_ in [self.availability(m)] if ok]
-                    if reliable and min(reliable)<=self.s.transient_wait_seconds: delay=max(delay,min(reliable))
-                delay=max(1.,delay)+random.random()
+                    if reliable and min(reliable)<=self.s.transient_wait_seconds:
+                        # A previously successful model can be worth waiting for
+                        # during an extended wave, but never bypass wait bounds.
+                        delay=max(delay,min(reliable))
+                # Jitter is optional, not a provider-mandated delay. Never
+                # let jitter alone turn an otherwise admissible wait into a deferral.
+                base=max(1.,delay); jitter=random.random()
+                delay=base+(min(jitter,max(0.,self.wait_capacity()-base),max(0.,self.s.transient_wait_seconds-base)) if self.resilient_mode() else jitter)
                 # An extended epoch waits for a genuine availability window,
                 # with enough time for a call and the final report.
-                if wave>=regular and (not extended or wait_total+delay>max_wait_total or self.remaining_seconds()<=delay+90): raise
-                self.state.save(); self._wait(delay,reason='shared_rate_window' if self.shared_rate_until and self.shared_rate_until>now() else 'provider_recovery')
+                if wave>=regular and (not extended or wait_total+delay>max_wait_total or self.remaining_seconds()<=delay+90):
+                    event['decision']='stop_recovery_epoch_budget'; raise
+                self.state.save()
+                reason='shared_rate_window' if self.shared_rate_until and self.shared_rate_until>now() else getattr(self,'_retry_reason','provider_recovery')
+                event.update(decision='wait_then_retry_same_stage',wait_seconds=round(delay,2),wait_reason=reason)
+                try: self._wait(delay,reason=reason)
+                except (ProviderUnavailable,RequestBudget,CandidateBudget):
+                    event['decision']='stop_wait_budget_or_deadline'; raise
                 wait_total+=delay
                 self.report.setdefault('recovery_retries',[]).append({'stage':self.stage,'wave':wave+1,'wait_seconds':round(delay,2),'kind':'deadline_recovery' if wave>=regular else 'normal_retry','remaining_seconds':round(self.remaining_seconds(),2) if self.deadline is not None else None})
 
@@ -359,6 +448,7 @@ class Gemini:
         self.last_cache_key=None
         self.last_was_live=False
         self.ensure_time(5)
+        if quota.day_row(self.state,now()).get('blocked'): raise QuotaExhausted('Provider reported shared daily quota exhaustion')
         if self.shared_rate_until and self.shared_rate_until>now():
             self._retryable=True; self._retry_wait=(self.shared_rate_until-now()).total_seconds()
             raise RateLimited('Provider reported a shared rate limit; wait before any model call')
@@ -408,8 +498,8 @@ class Gemini:
                 self._skip(model,reason); failures.append('daily_model' if reason!='model_has_zero_free_tier_limit' else 'unavailable'); continue
             if n>self.limits[model].tpm:
                 self._skip(model,'input_exceeds_model_tpm'); failures.append('rate'); continue
-            if model in self.unavailable:
-                self._skip(model,'unavailable_in_run'); failures.append('unavailable'); continue
+            if model in self.unavailable or model in self.circuit_open:
+                self._skip(model,'transient_circuit_open_in_run' if model in self.circuit_open else 'unavailable_in_run'); failures.append('unavailable'); continue
             health=self.health.get(model,{})
             try: until=datetime.fromisoformat(health.get('until',''))
             except (ValueError,TypeError): until=None
@@ -424,9 +514,9 @@ class Gemini:
                 try: q,model_usage,minute_entry=self._charge(model,n)
                 except ModelQuotaExhausted as exc:
                     self._skip(model,str(exc)); failures.append('daily_model'); break
-                except (RequestBudget,QuotaExhausted): done('deferred'); raise
+                except (RequestBudget,QuotaExhausted,ProviderUnavailable,RateLimited,CandidateBudget): done('deferred'); raise
                 started=time.monotonic()
-                self.report['model_attempts'].append({'model':model,'attempt':attempt+1,'stage':self.stage,'input_bytes':n,'max_output_tokens':min(max_output or self.s.max_output_tokens,self.s.max_output_tokens)})
+                self.report['model_attempts'].append({'model':model,'attempt':attempt+1,'stage':self.stage,'topic_id':self.candidate_key,'input_bytes':n,'max_output_tokens':min(max_output or self.s.max_output_tokens,self.s.max_output_tokens)})
                 if model not in self.report['models_used']: self.report['models_used'].append(model)
                 try:
                     config={'response_mime_type':'application/json','response_json_schema':provider_schema,'max_output_tokens':min(max_output or self.s.max_output_tokens,self.s.max_output_tokens)}
@@ -438,6 +528,7 @@ class Gemini:
                         timeout=max(1,min(self.s.gemini_timeout_seconds,stage_cap,int(min(self.remaining_seconds(),self.candidate_remaining())-5)))
                         config['http_options']=types.HttpOptions(timeout=timeout*1000,retry_options=types.HttpRetryOptions(attempts=1))
                     response=self.client.models.generate_content(model=model,contents=prompt_text,config=config)
+                    self.transient_streaks.pop(model,None)
                     usage=getattr(response,'usage_metadata',None)
                     reported=quota.record_response(self.state,q,model_usage,minute_entry,usage)
                     self.report['token_usage']+=reported
@@ -464,13 +555,16 @@ class Gemini:
                         # Rebatch at the caller, not across the full model pool.
                         done('failed',model); raise OutputTruncated('Structured response truncated; split the requested records') from None
                     detail=provider_error_text(exc)
+                    mandatory=retry_after(exc)
+                    if mandatory: self.report['model_attempts'][-1]['provider_retry_after_seconds']=mandatory
                     if code==429 and daily_error(exc):
                         # Only switch on explicitly model-scoped quota, not a shared/ambiguous project limit.
                         if model_quota_error(detail,model):
                             q.setdefault('model_blocks',{})[model]='daily quota'; self.state.save(); failures.append('daily_model'); break
                         q['blocked']=True; self.state.save(); done('deferred',model); raise QuotaExhausted('Provider reported daily quota exhaustion (shared or unclear scope)') from None
-                    if code==429 and shared_quota_error(detail):
-                        self._retryable=True; self._retry_wait=max(60.,retry_after(exc)); self.shared_rate_until=now()+timedelta(seconds=self._retry_wait);
+                    if code==429 and (shared_quota_error(detail) or (self.resilient_mode() and not model_quota_error(detail,model))):
+                        self._retryable=True; self._retry_wait=max(60.,mandatory); self.shared_rate_until=now()+timedelta(seconds=self._retry_wait)
+                        self.state.data['provider_shared_rate_until']=self.shared_rate_until.isoformat(); self.state.save();
                         done('deferred',model); raise RateLimited('Provider reported a shared rate limit; do not rotate models to bypass it') from None
                     if code==401: done('failed',model); raise ConfigError('Gemini API authentication failed (HTTP 401)') from None
                     if code==403 and not (model.lower() in detail and any(x in detail for x in ('model','not available','not supported','access'))): done('failed',model); raise ConfigError('Gemini API authorization or eligibility failed (HTTP 403)') from None
@@ -484,23 +578,25 @@ class Gemini:
                     temporary=code in (429,408,500,502,503,504) or isinstance(exc,(TimeoutError,OSError,ValueError,ValidationError)) or 'timeout' in type(exc).__name__.lower() or 'connect' in type(exc).__name__.lower()
                     if not temporary: done('failed',model); raise AIError(f'Gemini call failed ({type(exc).__name__})') from None
                     # An overloaded or timed-out model should not consume three attempts before rotation.
-                    if code in (503,504) or attempt==self.s.max_retries or retry_after(exc)>90:
+                    if code in (503,504) or (self.resilient_mode() and (code in (408,500,502) or isinstance(exc,(TimeoutError,OSError)) or 'timeout' in type(exc).__name__.lower() or 'connect' in type(exc).__name__.lower())) or attempt==self.s.max_retries or mandatory>90:
                         # Temporary failures are skipped until their cooldown expires,
                         # not permanently for the rest of a long editorial run.
                         failures.append('rate' if code==429 else 'transient')
                         if code==429:
-                            self._cooldown(model,'HTTP_429',max(60.,retry_after(exc))/60.)
-                        elif code in (503,504,502,500,408) or 'timeout' in type(exc).__name__.lower():
-                            self._cooldown(model,f'HTTP_{code}' if code else 'timeout')
+                            self._cooldown(model,'HTTP_429',max(60.,mandatory)/60.,provider_delay=mandatory)
+                        elif code in (503,504,502,500,408) or isinstance(exc,(TimeoutError,OSError)) or 'timeout' in type(exc).__name__.lower() or 'connect' in type(exc).__name__.lower():
+                            self.transient_failure(model,f'HTTP_{code}' if code else 'timeout',mandatory)
                         elif isinstance(exc,(ValueError,ValidationError)):
                             self._cooldown(model,exc.reason if isinstance(exc,ResponseError) else 'invalid_json_or_schema' if isinstance(exc,ValidationError) else 'response_value_error')
                         self.report['warnings'].append(f'{model}: bounded attempts exhausted; trying next configured model'); break
-                    self._wait(max(retry_after(exc),2**(attempt+1)+random.random()))
+                    self._wait(max(mandatory,2**(attempt+1)+random.random()),reason='provider_recovery')
         # Permanent model/schema failures and explicit daily exhaustion are not
         # retryable. A temporary cooldown can be revisited after its expiry.
-        delays=[delay for m in self.models for ok,delay,_ in [self.availability(m,n)] if ok]
+        delays=[(delay,reason) for m in self.models for ok,delay,reason in [self.availability(m,n)] if ok]
         if delays and any(x in ('transient','rate','cooldown') for x in failures):
-            self._retryable=True; self._retry_wait=max(2.,min(delays))
+            delay,reason=min(delays)
+            self._retryable=True; self._retry_wait=max(2.,delay)
+            self._retry_reason='local_rate_window' if reason=='local_rate_window' else 'shared_rate_window' if reason=='shared_rate_limit' else 'provider_recovery'
         done('deferred' if failures and all(x in ('cooldown','rate','daily_model','unavailable') for x in failures) else 'failed')
         if failures and all(x=='daily_model' for x in failures): raise QuotaExhausted('Configured models exhausted their explicit model quotas')
         if failures and all(x in ('rate','daily_model','unavailable','cooldown') for x in failures) and any(x in ('rate','cooldown') for x in failures): raise RateLimited('No available model within configured rate limits')
