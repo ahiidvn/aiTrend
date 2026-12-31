@@ -18,6 +18,11 @@ def reviewed_targets(review,article):
     def add(block):
         if block not in found: found.append(block)
     for x in audit.get('issues',[]): add(x.get('block_id'))
+    for x in review.get('source_substance',{}).get('issues',[]):
+        if not x.get('contract'): add(x.get('block_id'))
+    for note in review.get('gate_errors',[]):
+        if note.startswith('Citation marker'):
+            for match in re.finditer(r'\b(?:section_\d+|intro|conclusion|metadata|limitations|workflow_\d+)\b',note): add(match.group())
     from .strict_release import repairable_content_issues
     for x in repairable_content_issues(review.get('strict_release',{})): add(x.get('block_id'))
     for x in audit.get('fact_checks',[]):
@@ -62,7 +67,7 @@ def targeted_feedback(feedback,targets):
     if not targets: return feedback
     allowed=set(targets)
     out=dict(feedback)
-    for key in ('strict_release_issues','risk_passages','access_conflicts'):
+    for key in ('strict_release_issues','source_substance_issues','risk_passages','access_conflicts'):
         if key in out: out[key]=[x for x in out[key] if x.get('block_id') in allowed]
     if 'risk_checks' in out: out['risk_checks']=[x for x in out['risk_checks'] if x.get('risk_id','').split(':',1)[0] in allowed]
     if 'publication_qa' in out and out['publication_qa']: out['publication_qa']={k:v for k,v in out['publication_qa'].items() if v.get('block_id') in allowed}
@@ -201,6 +206,12 @@ def semantic_patch(root,s,t,a,ev,brief,plan,ai,history,review,feedback,prompt,bo
         old,new=before['depth'],measure(proposed,t,s)
         if new['narrative_words']<min(old['narrative_words'],old['contract']['minimum_narrative_words']) or new['developed_sections']<min(old['developed_sections'],old['required_developed_sections']) or new['deficit']>old['deficit']:
             raise ValueError('Patch loses required editorial depth')
+        if plan and getattr(plan,'knowledge_map',None):
+            from .substance import missing_terms
+            old_missing=missing_terms(a,plan.knowledge_map); new_missing=missing_terms(proposed,plan.knowledge_map)
+            if new_missing-old_missing:raise ValueError('Patch removes previously present core source concepts')
+            targeted={(x.get('requirement_id'),term) for x in review.get('source_substance',{}).get('issues',[]) if x.get('block_id')==block for term in x.get('missing_terms',[])}
+            if targeted & old_missing and not ((targeted & old_missing)-new_missing):raise ValueError('Patch makes no progress on missing named source concepts')
         if proposed==a: raise ValueError('Transaction reverted to original content')
         # The only permitted reader-facing change is the explicitly bound
         # block, including its claim records. Compare all other model fields.

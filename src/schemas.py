@@ -128,6 +128,49 @@ class ScopeRevision(Strict):
     field:Literal['reader_outcome','practical_scenario','verification_plan','workflow_goal']
     text:str
 
+class KnowledgeRequirement(Strict):
+    explanation: str
+    source_id: str
+    excerpt: str
+    # Proper names or technical identifiers only, verbatim in this passage.
+    terms: list[str]
+
+class KnowledgeChunk(Strict):
+    chunk_id: str
+    disposition: Literal['core','context','out_of_scope']
+    rationale: str
+    requirements: list[KnowledgeRequirement]
+
+class KnowledgeMap(Strict):
+    chunks: list[KnowledgeChunk]
+
+class KnowledgeCheck(Strict):
+    requirement_id: str
+    verdict: Literal['covered','partial','missing','incorrect']
+    block_id: str
+    excerpt: str
+    rationale: str
+    correction: str
+
+class SourceScopeCheck(Strict):
+    chunk_id: str
+    verdict: Literal['appropriate','omission']
+    block_id: str
+    rationale: str
+    correction: str
+
+class SectionSubstanceCheck(Strict):
+    block_id: str
+    verdict: Literal['pass','revise']
+    excerpt: str
+    rationale: str
+    correction: str
+
+class SubstanceResponse(Strict):
+    knowledge_checks: list[KnowledgeCheck]
+    scope_checks: list[SourceScopeCheck]
+    section_checks: list[SectionSubstanceCheck]
+
 class EditorialPlan(Strict):
     thesis:str
     reader_decision:str
@@ -138,6 +181,7 @@ class EditorialPlan(Strict):
     finding_assessments:list[FindingAssessment]
     excluded_claims:list[str]
     scope_revisions:list[ScopeRevision]=Field(default_factory=list)
+    knowledge_map: KnowledgeMap | None = None
 
 class FactAssessment(Strict):
     claim_id:str

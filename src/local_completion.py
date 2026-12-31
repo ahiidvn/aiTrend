@@ -203,13 +203,14 @@ def complete_local(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint
         initial=diagnostics(a,t,ev,history,s,brief)['errors']
         targets={int(m.group(1)) for e in initial if (m:=re.match(r'workflow_(\d+): (?:Command step lacks a recognizable executable invocation|Workflow kind mismatch|Remote script execution)',e))}
         targets.update(int(x['block_id'].split('_')[1]) for x in formatting_locations(a,ev,s) if x['block_id'].startswith('workflow_'))
+        targets.update(int(m.group(1)) for e in initial if (m:=re.match(r'Workflow closure missing at workflow_(\d+):',e)))
         for index in sorted(targets):
             if not 1<=index<=len(a.workflow_steps): continue
             for attempt in (1,2,3):
                 if attempt==3:
                     last=next((x for x in reversed(ai.report.get('workflow_completion_attempts',[])) if x['topic_id']==topic_key(t) and x['index']==index),{})
                     if last.get('accepted') or not last.get('introduced_errors') or set(last['introduced_errors'])!={'Invalid prompt formatting or unsafe URL'} or any(e.startswith(f'workflow_{index}:') for e in last.get('remaining_errors',[])): break
-                remaining=[e for e in diagnostics(a,t,ev,history,s,brief)['errors'] if e.startswith(f'workflow_{index}:')]
+                remaining=[e for e in diagnostics(a,t,ev,history,s,brief)['errors'] if e.startswith((f'workflow_{index}:',f'Workflow closure missing at workflow_{index}:'))]
                 fields=[{'field':x.get('field'),'reason':x['reason']} for x in formatting_locations(a,ev,s) if x['block_id']==f'workflow_{index}']
                 if not remaining and not fields: break
                 try:

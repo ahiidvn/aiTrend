@@ -15,3 +15,5 @@ original_contribution phải là phương pháp/so sánh/tình huống/tiêu ch�
 
 **v3.2.3:** Đọc critical_passages và access_conflicts nếu có. Kiểm tra quyền truy cập/đối tượng/plan/khu vực/trạng thái phát hành của TỪNG sản phẩm trước khi đề xuất dùng API, AI Studio hoặc thử nghiệm. Điều kiện nguồn phải xuất hiện trực tiếp trong luận đề, phương pháp hoặc quyết định liên quan; nếu chưa đủ căn cứ, chuyển sang cách đánh giá sản phẩm hiện có hoặc phân tích tài liệu, không hứa thực hành sản phẩm hạn chế. Không suy chi phí/latency từ một metric. Nếu được gửi previous_plan, sửa đúng các conflict, giữ finding_index và đối chứng nguồn.
 Nếu phạm vi thực hành trong brief sai, dùng scope_revisions (mảng field/text; field chỉ thuộc reader_outcome, practical_scenario, verification_plan, workflow_goal) để sửa chính xác phương án thực hành, không thay đổi câu hỏi hoặc finding đã xác minh. Không có sửa đổi thì mảng rỗng.
+
+The optional knowledge_map field must be omitted or null. The application obtains the independent source map separately.

@@ -5,6 +5,7 @@ actual prose. Partial responses can improve individual sections, but no draft
 is declared ready here. All normal local, semantic and export gates still run.
 """
 from collections import Counter
+from pydantic import Field
 from math import ceil
 from .schemas import Strict, Article, Section, Claim, WorkflowStep
 from .depth import paragraphs, section_metrics, profile, measure
@@ -18,6 +19,7 @@ class SectionPlan(Strict):
     heading: str
     reader_question: str
     contribution: str
+    knowledge_ids: list[str] = Field(default_factory=list)
 
 
 class Blueprint(Strict):
@@ -55,7 +57,7 @@ class DraftSingle(Strict):
     claims:list[Claim]
 
 
-def blueprint_errors(blueprint, contract):
+def blueprint_errors(blueprint, contract, knowledge_ids=()):
     plans=blueprint.section_plans
     headings=[' '.join(x.heading.casefold().split()) for x in plans]
     errors=[]
@@ -67,6 +69,8 @@ def blueprint_errors(blueprint, contract):
         errors.append('Section questions and contributions must be distinct')
     if any(not p.reader_question.strip() or not p.contribution.strip() or len(p.heading)>160 or '\n' in p.heading for p in plans):
         errors.append('Every section needs a valid heading and a distinct reader question/contribution')
+    if Counter(x for p in plans for x in p.knowledge_ids)!=Counter(knowledge_ids):
+        errors.append('Assign every source knowledge requirement to exactly one primary explanatory section')
     return errors
 
 
@@ -90,6 +94,9 @@ def draft_article(root,s,t,ev,brief,plan,ai,prompt,bounded_data,checkpoint):
         # A malformed outline should not eliminate an otherwise viable topic.
         p=prompt(root,'article_writer'); ai.stage='draft'
         return ai.ask(p,bounded_data(ev,payload,p,s,Article),Article)
+    from .substance import requirements
+    knowledge=requirements(plan.knowledge_map) if plan and plan.knowledge_map else []
+    if knowledge: payload['knowledge_requirements']=knowledge
     p=prompt(root,'draft_blueprint'); blueprint=None; issues=[]
     for attempt in (1,2):
         ai.stage='draft_blueprint' if attempt==1 else 'draft_blueprint_retry'
@@ -98,7 +105,7 @@ def draft_article(root,s,t,ev,brief,plan,ai,prompt,bounded_data,checkpoint):
         except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,InvalidRequest,CandidateBudget): raise
         except AIError:
             issues=['Blueprint response could not be obtained']; continue
-        issues=blueprint_errors(response,contract)
+        issues=blueprint_errors(response,contract,[x['requirement_id'] for x in knowledge])
         checkpoint(root,ai.run_id,t,ev,ai.stage,response,ai.report,issues)
         if not issues:
             blueprint=response; break
@@ -136,7 +143,7 @@ def draft_article(root,s,t,ev,brief,plan,ai,prompt,bounded_data,checkpoint):
                           'minimum_developed_paragraphs':contract['minimum_developed_paragraphs'],
                           'minimum_paragraph_words':contract['minimum_paragraph_words'],
                           'previous_text':accepted[i].markdown if i in accepted else provisional[i].markdown if i in provisional else '',
-                          'feedback':notes.get(i,[]),'repair_policy':'If a command is not documented, remove it and use a grounded conceptual explanation. Do not regenerate the same unverified invocation.' if attempt>1 else 'Use only documented commands.'} for i in ids],
+                          'feedback':notes.get(i,[]),'knowledge_requirements':[x for x in knowledge if x['requirement_id'] in section_plans[i-1].knowledge_ids],'repair_policy':'If a command is not documented, remove it and use a grounded conceptual explanation. Do not regenerate the same unverified invocation.' if attempt>1 else 'Use only documented commands.'} for i in ids],
               'other_sections':[{'index':i,'heading':x.heading,'contribution':section_plans[i-1].contribution,'markdown':x.markdown[:600]} for i,x in sorted(accepted.items()) if i not in ids],
               'attempt':attempt}
         try:

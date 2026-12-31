@@ -178,6 +178,10 @@ def validate_article(a,t,evidence,history,s=None,*,raw_errors=False):
     from .publication import publication_checks
     from .config import fresh_only
     if s and fresh_only(s) and s.prompt_format_policy=='adaptive':
+        from .citation_rendering import article_marker_errors
+        from .editorial_substance import workflow_closure_errors
+        errors.extend(article_marker_errors(a,evidence))
+        errors.extend(workflow_closure_errors(a))
         from .strict_release import local_issues
         errors.extend(f"Strict local {x['code']} at {x['block_id']}: {x['reason']}" for x in local_issues(a))
     errors.extend(publication_checks(a,evidence,strict_commands=bool(s and s.prompt_format_policy=='adaptive' and fresh_only(s)),product=t.product)['errors'])
@@ -308,10 +312,16 @@ def reference_ids(a,evidence,risk_checks=(),strict_release=None):
 def assemble(a,t,evidence,internal,trial_rows=None,risk_checks=(),strict_release=None):
     index={e.id:e for e in evidence}; ids=reference_ids(a,evidence,risk_checks,strict_release)
     from .technical_qa import shell_language
-    parts=[a.introduction.strip()]
-    for s in a.sections: parts.extend(['## '+markdown_escape(s.heading),s.markdown.strip()])
+    from .citation_rendering import render_markers,block_sources,article_marker_errors
+    defects=article_marker_errors(a,evidence,strict_release,risk_checks,final=True)
+    if defects: raise ValueError('; '.join(defects))
+    numbers={sid:i+1 for i,sid in enumerate(ids)}
+    local=block_sources(a,evidence,strict_release,risk_checks)
+    def cited(block,text):return render_markers(text.strip(),numbers,index,local.get(block,set()))
+    parts=[cited('intro',a.introduction)]
+    for i,s in enumerate(a.sections,1): parts.extend(['## '+markdown_escape(s.heading),cited(f'section_{i}',s.markdown)])
     if a.workflow_steps:
-        heading=('## Prompt thực hành' if len(a.workflow_steps)==1 else '## Bộ prompt thực hành') if all(step.kind=='ai_prompt' for step in a.workflow_steps) else '## Quy trình thực hành từng bước'
+        heading=('## Prompt thực hành' if len(a.workflow_steps)==1 else '## Bộ prompt thực hành') if all(step.kind=='ai_prompt' for step in a.workflow_steps) else ('## Bước thực hành minh họa' if len(a.workflow_steps)==1 else '## Quy trình thực hành từng bước')
         parts.extend([heading, '*Đây là hướng dẫn minh họa, chưa được chạy thử trên công cụ đích.*'])
         for i,step in enumerate(a.workflow_steps,1):
             parts.extend([f'### Bước {i}: '+markdown_escape(step.title),'**Đầu vào:** '+markdown_escape(step.input),('**Prompt AI:**\n\n'+fenced_literal(step.prompt,'text') if step.kind=='ai_prompt' else '**Lệnh thực thi:**\n\n'+fenced_literal(step.prompt,shell_language(step.prompt)) if step.kind=='command' else '**Thao tác:** '+markdown_escape(step.prompt)),'**Đầu ra mong đợi:** '+markdown_escape(step.expected_output),'**Kiểm tra:** '+markdown_escape(step.validation),'**Chuyển tiếp:** '+markdown_escape(step.handoff)])
@@ -319,7 +329,7 @@ def assemble(a,t,evidence,internal,trial_rows=None,risk_checks=(),strict_release
             passed=[str(r['index']) for r in trial_rows if r['status']=='text_trial_passed']
             if passed: parts.append('*Prompt ở bước '+', '.join(passed)+' đã được thử với dữ liệu mẫu bằng Gemini; chưa kiểm chứng trên mọi công cụ.*')
             # The preceding disclosure already covers external-only steps.
-    parts.extend(['## Kết luận',a.conclusion.strip(),'## Giới hạn và lưu ý','\n'.join('- '+markdown_escape(x) for x in a.limitations)])
+    parts.extend(['## Kết luận',cited('conclusion',a.conclusion),'## Giới hạn và lưu ý','\n'.join('- '+markdown_escape(x) for x in a.limitations)])
     links=[x for x in internal if isinstance(x,dict) and x.get('title') and x.get('url')]
     if links:
         parts.extend(['## Bài viết liên quan','\n'.join(f"- [{markdown_escape(x['title'])}](<{x['url']}>)" for x in links)])
@@ -334,7 +344,11 @@ def assemble(a,t,evidence,internal,trial_rows=None,risk_checks=(),strict_release
         path=urlsplit(e.url).path.strip('/')
         if urlsplit(e.url).hostname=='github.com' and re.fullmatch(r'[\w.-]+/[\w.-]+',path):
             title=path+' — Tài liệu dự án'
-        parts.append(f'- [{markdown_escape(title)}](<{e.url}>) — truy cập {markdown_escape(e.accessed[:10])}.')
+        attribution=(' — '+markdown_escape(e.author)) if e.author else ''
+        if e.published and not (urlsplit(e.url).hostname=='github.com' and re.fullmatch(r'[\w.-]+/[\w.-]+',path)):
+            from .collect import date_parse
+            if date_parse(e.published): attribution+=' — '+markdown_escape(e.published[:10])
+        parts.append(f'- {numbers[i]}. [{markdown_escape(title)}](<{e.url}>){attribution} — truy cập {markdown_escape(e.accessed[:10])}.')
     return '\n\n'.join(parts)+'\n'
 
 def render_html(body,allowed_links):
@@ -457,6 +471,12 @@ def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,statu
                 raise ValueError('Final article fails non-compensatory publication QA decisions')
             if (review.get('content_audit',{}).get('current_scan_overlap',{}).get('errors') or validate_article(a,t,evidence,[],s=s)[0] or audit_article(a,t,s,brief)['errors'] or overlap_report(a,evidence)['errors']):
                 raise ValueError('Final article has deterministic content blockers')
+            from .substance import required as substance_required,validate_record as validate_substance
+            if substance_required(s,t,evidence):
+                from .schemas import EditorialPlan
+                plan=EditorialPlan.model_validate(review['editorial_plan']) if review.get('editorial_plan') else None
+                coverage_errors_=validate_substance(review.get('source_substance'),a,t,evidence,plan)
+                if coverage_errors_:raise ValueError('Source substance audit failed: '+ '; '.join(coverage_errors_))
             from .strict_release import validate_record
             blockers=validate_record(review.get('strict_release'),a,t,brief,evidence)
             if blockers:
@@ -515,6 +535,11 @@ def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,statu
     if strict_ok and profile:
         for k in ('semantic_keywords','long_tail_keywords','related_entities','product_name','topic_kind'):
             meta[k]=profile[k]
+    from .editorial_substance import metadata_alignment
+    alignment=metadata_alignment(meta,a,t,brief)
+    from .substance import required as substance_required
+    meta['source_substance_required']=substance_required(s,t,evidence)
+    meta['source_substance_passed']=bool(status=='ready' and review.get('source_substance',{}).get('passed')) if meta['source_substance_required'] else None
     meta['strict_release_policy']=strict.get('policy')
     meta['strict_release_audit_passed']=strict_ok
     meta['article_digest']=digest(a.model_dump())
@@ -523,13 +548,22 @@ def export(root,s,t,a,evidence,score,review,errors,warnings,count,internal,statu
     report={'status':status,'topic_score':score,'quality_score':review.get('quality_score',0),'review':review,'errors':errors,'warnings':warnings,'word_count':count,'human_reviewed':False,'editorial_version':EDITORIAL_VERSION,'reader_brief':{k:getattr(brief,k) for k in ('audience','reader_outcome','must_answer','practical_scenario','verification_plan')} if brief else None}
     if review.get('prompt_trials') is not None:
         meta['prompt_trial_status']=[{'index':x['index'],'status':x['status'],'model':x.get('model')} for x in review['prompt_trials']]
+    report['metadata_alignment']=alignment
     try:
         if status=='ready':
             body=assemble(a,t,evidence,internal,review.get('prompt_trials'),review.get('risk_checks',[]),strict)
             front=yaml.safe_dump(meta,allow_unicode=True,sort_keys=False,width=120)
             # H1 is archive title only; Blogger receives body fragment.
-            atomic_text(temp/'article.md','---\n'+front+'---\n\n# '+markdown_escape(a.title)+'\n\n'+body)
-            atomic_text(temp/'article.html',render_html(body,{e.url for e in evidence}|set(link_urls)))
+            markdown='---\n'+front+'---\n\n# '+markdown_escape(a.title)+'\n\n'+body
+            html_fragment=render_html(body,{e.url for e in evidence}|set(link_urls))
+            from .citation_rendering import visible_marker_errors
+            leak=visible_marker_errors(body,html_fragment,{e.id for e in evidence})
+            if leak:raise ValueError('; '.join(leak))
+            from hashlib import sha256
+            report['publication_validation']={'policy':'reader-artifacts-3.3.3','article_digest':meta['article_digest'],'markdown_sha256':sha256(markdown.encode('utf-8')).hexdigest(),'html_sha256':sha256(html_fragment.encode('utf-8')).hexdigest(),'passed':True,'source_substance_required':meta['source_substance_required']}
+            atomic_text(temp/'article.md',markdown)
+            atomic_text(temp/'article.html',html_fragment)
+            atomic_json(temp/'manuscript.json',a.model_dump())
         else:
             atomic_json(temp/'draft.json',a.model_dump())
         if review.get('prompt_trials') is not None:

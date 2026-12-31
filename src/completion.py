@@ -251,6 +251,10 @@ def _record_progress(root,s,t,a,ev,brief,ai,history,checkpoint):
     # Inspectable Markdown is deliberately outside output/. Never export HTML
     # here or label the candidate ready. Skip previews with unsafe markup/links.
     unsafe=any('Unapproved' in x or 'placeholder' in x.lower() or 'unsafe URL' in x or 'Unknown claim evidence ID' in x or 'Claim excerpt not present' in x for x in errs)
+    # A provisional article can still contain unbound citations. Do not let
+    # preview generation abort the candidate or publish an unverified link.
+    from .citation_rendering import article_marker_errors
+    unsafe=unsafe or bool(article_marker_errors(a,ev,final=True))
     if unsafe:
         preview=directory/'candidate-review.md'
         if preview.exists(): preview.unlink()
@@ -431,7 +435,7 @@ def repair_workflow_step(root,s,t,a,ev,brief,ai,history,label,index,prompt,bound
     else: candidate.workflow_steps[index-1]=step
     candidate,changes=normalize_article(candidate,ev,canonicalize=s.prompt_format_policy!='adaptive')
     after=measure(candidate,t,s); new_errors=local_errors(candidate,t,ev,history,s,brief)
-    local_fixed=bool(local_feedback and old and new_errors<original_errors and after['deficit']<=before['deficit'] and not any(e.startswith(f'workflow_{index}:') for e in new_errors))
+    local_fixed=bool(local_feedback and old and new_errors<original_errors and after['deficit']<=before['deficit'] and not any(e.startswith((f'workflow_{index}:',f'Workflow closure missing at workflow_{index}:')) for e in new_errors))
     accepted=bool(valid and (local_fixed or after['deficit']<before['deficit'] or (old and step.kind==old.kind and ((runtime_failure and step.prompt!=old.prompt) or (integrity_feedback and step!=old)) and after['deficit']<=before['deficit'])) and not ({error_family(v) for v in new_errors}-{error_family(v) for v in original_errors}))
     from .editorial import formatting_locations
     format_fields=[{'field':x.get('field'),'reason':x['reason']} for x in formatting_locations(candidate,ev,s) if x['block_id']==f'workflow_{index}']

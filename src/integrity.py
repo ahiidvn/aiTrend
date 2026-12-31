@@ -134,7 +134,7 @@ def prepare_plan(root,s,t,brief,ev,ai,prompt,bounded_data,checkpoint):
     from .config import fresh_only
     from .published import research_related,related_review_errors
     related=research_related(t,ev,getattr(ai,'published_posts',[])) if fresh_only(s) and s.prompt_format_policy=='adaptive' else []
-    payload={'topic':t.model_dump(),'research_brief':brief.model_dump(), 'published_related':related}
+    payload={'topic':t.model_dump(),'research_brief':brief.model_dump(), 'published_related':related,'preserve_compact_primary':True}
     data=bounded_data(ev,payload,p,s,EditorialPlan)
     plan=ai.ask(p,data,EditorialPlan,max_output=6000)
     approved,errors=verify_plan(plan,brief,t,ev,s)
@@ -154,6 +154,16 @@ def prepare_plan(root,s,t,brief,ev,ai,prompt,bounded_data,checkpoint):
             except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,InvalidRequest,CandidateBudget): raise
             except AIError: pass
             errors.extend('Prewrite access restriction omitted: '+x['block_id'] for x in conflicts)
+    # The primary-source map is generated from the collected source itself,
+    # not from the writer's chosen findings. Never trust a map returned in an
+    # unrelated prewrite response. Short documents use the existing reviews.
+    plan=plan.model_copy(update={'knowledge_map':None})
+    if not errors:
+        from .substance import build_map
+        km,knowledge_errors=build_map(root,s,t,ev,approved,plan,ai,checkpoint)
+        plan=plan.model_copy(update={'knowledge_map':km})
+        errors.extend(knowledge_errors)
+        ai.stage='prewrite_integrity'
     # Related-post novelty is assessed before spending tokens on a full draft.
     # Old posts are comparison material only, never a factual source. This
     # deliberately runs only for detected related posts, not every candidate.
@@ -177,7 +187,7 @@ def final_integrity(root,s,t,a,ev,brief,plan,ai,prompt,bounded_data,checkpoint,s
     from .depth import enabled, measure, review_errors
     manifest=article_manifest(a)
     p=prompt(root,'final_integrity'); ai.stage='integrity_'+stage
-    payload={'topic':t.model_dump(),'research_brief':brief.model_dump(),'editorial_plan':plan.model_dump(),**manifest,**({'depth_measurement':measure(a,t,s)} if enabled(s) else {})}
+    payload={'topic':t.model_dump(),'research_brief':brief.model_dump(),'editorial_plan':plan.model_dump(exclude={'knowledge_map'}),**manifest,**({'depth_measurement':measure(a,t,s)} if enabled(s) else {})}
     adaptive=s.prompt_format_policy=='adaptive'
     if adaptive:
         from .evidence_release import inventory

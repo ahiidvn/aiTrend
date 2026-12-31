@@ -20,7 +20,7 @@ from .depth import enabled as deep_enabled, measure as measure_depth
 from .published import sync as sync_published, check as check_published
 from .release_qa import required as release_qa_required, contract as release_qa_contract, errors as release_qa_errors, risk_diagnostics
 
-APPLICATION_VERSION='3.3.2'
+APPLICATION_VERSION='3.3.3'
 
 STATUSES={'SUCCESS','PARTIAL_SUCCESS','NO_QUALIFIED_TOPICS','RATE_LIMITED','QUOTA_EXHAUSTED','CONFIG_ERROR','FAILED','DRY_RUN','DISCOVERY_ONLY','DEFERRED','QUALITY_REJECTED'}
 def report_base(run,mode):
@@ -65,6 +65,9 @@ def generation_metrics(report,active):
             'recovery_wait_seconds':round(sum(x.get('wait_seconds',0) for x in report.get('recovery_retries',[])),2),
             'wait_seconds_by_reason':dict(report.get('recovery_budget',{}).get('by_reason',{})),
             'stage_costs':stage_costs(attempts),
+            'source_substance_audits':len(report.get('source_substance_audits',[])),
+            'source_substance_passed':sum(x.get('passed') is True for x in report.get('source_substance_audits',[])),
+            'source_substance_content_issues':sum(not z.get('contract') for x in report.get('source_substance_audits',[]) for z in x.get('issues',[])),
             'source_overlap_rejections':sum('Long verbatim source overlap' in x.get('errors',[]) for x in report.get('quality_gate_results',[])),
             'api_requests_per_ready_article':round(calls/ready,2) if ready else None,
             'tokens_per_ready_article':round(report['token_usage']/ready,2) if ready else None}
@@ -142,7 +145,7 @@ def evaluate(root,s,t,a,ev,brief,ai,history,scoring,stage,plan=None):
         # content_audit already contains the complete depth measurement. Do
         # not send the same table twice to the semantic reviewer.
         contract={k:v for k,v in contract.items() if k!='depth_measurement'}
-    payload={'stage':stage,'topic':t.model_dump(),'research_brief':brief.model_dump(),'article':a.model_dump(),'deterministic_errors':errs,'content_audit':audit,'writing_contract':contract,'source_policy':source_policy(t,ev,s),**({'editorial_plan':plan.model_dump()} if plan else {})}
+    payload={'stage':stage,'preserve_compact_primary':True,'topic':t.model_dump(),'research_brief':brief.model_dump(),'article':a.model_dump(),'deterministic_errors':errs,'content_audit':audit,'writing_contract':contract,'source_policy':source_policy(t,ev,s),**({'editorial_plan':plan.model_dump()} if plan else {})}
     use_records=bool(strict_qa and plan is not None and fresh_only(s) and stage.startswith('final_review'))
     core_key=digest([t.model_dump(),a.model_dump(),brief.model_dump(),[(e.public(),digest(e.text)) for e in ev],plan.model_dump() if plan else None,audit.get('related_posts',[]),errs])
     if use_records and not hasattr(ai,'_current_quality_records'): ai._current_quality_records={}
@@ -243,12 +246,24 @@ def evaluate(root,s,t,a,ev,brief,ai,history,scoring,stage,plan=None):
         ai.report.setdefault('latest_quality_reviews',{})[topic_key(t)]={'score':q,'article_digest':result['quality_article_digest'],'stage':stage,'gate_errors':list(errs),'score_floors':floors}
         checkpoint(root,ai.run_id,t,ev,'quality_core_result',result,ai.report,list(errs))
     if plan is not None and stage.startswith('final_review') and not errs:
+        from .substance import required as substance_required,run_review as review_substance
+        if substance_required(s,t,ev):
+            substance,substance_errors=review_substance(root,s,t,a,ev,brief,plan,ai,checkpoint)
+            errs.extend(substance_errors)
+            result.update(source_substance=substance,gate_errors=list(errs),gate_passed=not errs,
+                          audit_incomplete=bool(substance_errors) and all(x.get('contract') for x in substance.get('issues',[])))
+            if errs: return result,errs,warns,count
         if strict_qa:
             from .strict_release import run_audit
             release,release_errors=run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint)
             errs.extend(release_errors)
             result.update(strict_release=release,gate_errors=list(errs),gate_passed=not errs,audit_incomplete=bool(release.get('audit_contract_issue_count')))
             if errs:
+                return result,errs,warns,count
+            from .citation_rendering import article_marker_errors
+            errs.extend(article_marker_errors(a,ev,release,review.model_dump().get('risk_checks',[]),final=True))
+            if errs:
+                result.update(gate_errors=list(errs),gate_passed=False)
                 return result,errs,warns,count
         checkpoint(root,ai.run_id,t,ev,stage,review,ai.report)
         # Stabilize the text-only runtime examples before the expensive final
@@ -284,6 +299,8 @@ def revision_feedback(review):
     if review.get('strict_release'):
         from .strict_release import repairable_content_issues
         out['strict_release_issues']=repairable_content_issues(review['strict_release'])
+    if review.get('source_substance'):
+        out['source_substance_issues']=[x for x in review['source_substance'].get('issues',[]) if not x.get('contract')]
     audit=review.get('integrity_audit')
     if audit:
         out['integrity_audit']={k:audit.get(k,[]) for k in ('errors','issues')}
@@ -792,7 +809,7 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                         from .current_completion import recovery_rank
                         rank=recovery_rank(review,errors,measure_depth(article,t,s)['deficit'],s.min_article_quality_score)
                         from .strict_release import unresolved_content_targets
-                        if rank and (rank[0]==2 or unresolved_content_targets(review.get('strict_release',{}))):
+                        if rank and (rank[0]==2 or unresolved_content_targets(review.get('strict_release',{})) or any(not x.get('contract') for x in review.get('source_substance',{}).get('issues',[]))):
                             article,review,errors,warnings,count=repair_and_review(root,s,t,article,evidence,brief,ai,state.data['history'],scoring,resumed=False,plan=plan,initial_evaluation=(review,errors,warnings,count))
                     review={**review,'source_policy':source_policy(t,evidence,s),'editorial_plan':plan.model_dump(),'research_dossier':dossier_info(evidence),'required_threshold':s.min_article_quality_score}
                 else:
@@ -813,7 +830,7 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                 try: path=export(root,s,t,article,evidence,score,review,errors,warnings,count,internal,status,brief=brief)
                 except (ValueError,FileExistsError) as e:
                     errors.append('Render/validation failed: '+str(e)); review['gate_passed']=False; review['gate_errors']=list(errors); status='rejected'; path=export(root,s,t,article,evidence,score,review,errors,warnings,count,[],status,brief=brief)
-                report['output_paths'].append(path); report['quality_gate_results'].append({'topic_id':topic_key(t),'topic':t.title,'score':review.get('quality_score',0),'status':status,'errors':errors,'reader_value':review.get('reader_value',{}),'publication_qa':review.get('publication_qa'),'strict_release':{k:v for k,v in review.get('strict_release',{}).items() if k!='batches'},'risk_checks':review.get('risk_checks',[]),'related_checks':review.get('related_checks',[]),'quality_article_digest':review.get('quality_article_digest'),'integrity_details':{k:v for k,v in review.get('integrity_audit',{}).items() if k in ('article_digest','passed','errors','fact_checks','block_checks','depth_checks','answer_checks','issues','coverage','thesis','counterargument','conditional_judgment','original_contribution')},'editorial_version':EDITORIAL_VERSION,'word_count':count,'content_audit':review.get('content_audit',{}),'writing_contract':writing_contract(article,t,s),'integrity_passed':review.get('integrity_audit',{}).get('passed',False),'audit_incomplete':review.get('audit_incomplete',False),'integrity_coverage':review.get('integrity_audit',{}).get('coverage',{}),'prompt_trial_status':[{'index':x['index'],'status':x['status']} for x in review.get('prompt_trials',[])]})
+                report['output_paths'].append(path); report['quality_gate_results'].append({'topic_id':topic_key(t),'topic':t.title,'score':review.get('quality_score',0),'status':status,'errors':errors,'reader_value':review.get('reader_value',{}),'publication_qa':review.get('publication_qa'),'strict_release':{k:v for k,v in review.get('strict_release',{}).items() if k!='batches'},'source_substance':{k:v for k,v in review.get('source_substance',{}).items() if k!='responses'},'risk_checks':review.get('risk_checks',[]),'related_checks':review.get('related_checks',[]),'quality_article_digest':review.get('quality_article_digest'),'integrity_details':{k:v for k,v in review.get('integrity_audit',{}).items() if k in ('article_digest','passed','errors','fact_checks','block_checks','depth_checks','answer_checks','issues','coverage','thesis','counterargument','conditional_judgment','original_contribution')},'editorial_version':EDITORIAL_VERSION,'word_count':count,'content_audit':review.get('content_audit',{}),'writing_contract':writing_contract(article,t,s),'integrity_passed':review.get('integrity_audit',{}).get('passed',False),'audit_incomplete':review.get('audit_incomplete',False),'integrity_coverage':review.get('integrity_audit',{}).get('coverage',{}),'prompt_trial_status':[{'index':x['index'],'status':x['status']} for x in review.get('prompt_trials',[])]})
                 report['completion_queue'][-1].update(status=status,ending_deficit=measure_depth(article,t,s)['deficit'] if deep_enabled(s) else 0)
                 from .lifecycle import record_attempt
                 record_attempt(state,t,article,path,status,run)

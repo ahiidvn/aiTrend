@@ -45,7 +45,7 @@ def error_kind(error):
     if 'fabricated experience' in low: return ErrorKind.FABRICATED_EXPERIENCE
     if 'score below' in low: return ErrorKind.SCORE_FLOOR
     if e.startswith(('Risk evidence assessment missing or duplicate:','Risk evidence assessment unknown ID:','Risk evidence quote invalid:','Risk evidence rationale missing:','Risk metric absent from cited context:','Risk metric unit missing from cited context:')): return ErrorKind.RISK_RECORD
-    if e.startswith(('Strict release ','Publication QA record invalid:','Publication QA decisions missing','Integrity audit incomplete')): return ErrorKind.AUDIT_RECORD
+    if e.startswith(('Strict release ','Publication QA record invalid:','Publication QA decisions missing','Integrity audit incomplete','Source substance record ')): return ErrorKind.AUDIT_RECORD
     return ErrorKind.CONTENT
 
 
@@ -63,7 +63,7 @@ def recovery_rank(review,errors,deficit,minimum_score=90):
     if score is not None and score<minimum_score: return None
     if any('score below' in e.lower() or 'score below mandatory floor' in e.lower() for e in errors): return None
     strict=review.get('strict_release',{})
-    substantive=content_issues(strict)
+    substantive=[*content_issues(strict),*[x for x in review.get('source_substance',{}).get('issues',[]) if not x.get('contract')]]
     audit_only=not substantive and all(error_kind(e) in (ErrorKind.AUDIT_RECORD,ErrorKind.RISK_RECORD) for e in errors)
     if audit_only: return (0,0 if all(e.startswith(('Publication QA record invalid:','Publication QA decisions missing')) for e in errors) else 1,len(errors),deficit,-(score or 0))
     if score is None and len(errors)<=3 and deficit<=140: return (1,len(errors),deficit,0)

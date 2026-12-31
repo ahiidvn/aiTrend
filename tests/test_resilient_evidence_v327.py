@@ -217,7 +217,7 @@ def test_acceptance_checker_rejects_incident_and_missing_artifact(root):
     assert not assess(r,root)['machine_output_acceptance']
 
 
-def test_acceptance_checker_consistent_synthetic_output(root):
+def test_acceptance_checker_rejects_flag_only_synthetic_output(root):
     from src.qa_acceptance import assess,FLOORS
     from src.strict_release import POLICY,GATES
     d=root/'output'/'fixture';d.mkdir();key='fixture-digest';cov=dict(expected_units=13,reviewed_units=13,expected_gates=len(GATES),reviewed_gates=len(GATES),seo_profiles=1)
@@ -226,6 +226,7 @@ def test_acceptance_checker_consistent_synthetic_output(root):
     for name,obj in [('metadata.json',meta),('quality-report.json',q)]: (d/name).write_text(json.dumps(obj))
     for name in ('article.md','article.html','evidence-snapshot.json','research.json','sources.json'):(d/name).write_text('synthetic fixture only')
     r=dict(application_version=APPLICATION_VERSION,mode='full',editorial_run_policy='fresh_only',pending_topics=0,status='SUCCESS',generated_articles=1,ready_output_paths=['output/fixture'],quality_gate_results=[dict(status='ready',quality_article_digest=key,strict_release={'passed':True},integrity_passed=True)])
-    assert assess(r,root)['machine_output_acceptance']
+    # v3.3.3 no longer accepts dummy files with passing flags alone.
+    assert not assess(r,root)['machine_output_acceptance']
     cov['reviewed_units']=12;(d/'quality-report.json').write_text(json.dumps(q))
     assert not assess(r,root)['machine_output_acceptance']

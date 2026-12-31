@@ -100,4 +100,7 @@ def build_evidence_context(evidence, limit, other):
                    brief.get('distinct_angle',''), brief.get('seo_primary_keyword',''))))
     quotes = extract_quotes(other)
     technical=topic.get('content_type') in ('How-to Tutorial','Beginner Guide','Advanced Guide','Practical Workflow','Problem & Solution','Best Practices')
-    return [evidence_context(e, limit, query, quotes.get(e.id, set()),technical=(technical or bool(repository_key(e))) and limit>=1000) for e in evidence]
+    # A compact primary is cheap enough to preserve verbatim even in the
+    # compact transport path. Long sources get a separate complete sweep.
+    primary_id=(topic.get('evidence_ids') or [None])[0]
+    return [evidence_context(e, max(limit,len(e.text)) if other.get('preserve_compact_primary') and e.id==primary_id and len(' '.join(e.text.split()))<2200 else limit, query, quotes.get(e.id, set()),technical=(technical or bool(repository_key(e))) and limit>=1000) for e in evidence]
