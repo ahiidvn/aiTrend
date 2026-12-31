@@ -1,0 +1,2799 @@
+{
+  "application_version": "3.3.1",
+  "run_id": "52911191222-1",
+  "mode": "full",
+  "started_at": "2026-12-31T05:49:23.554297+00:00",
+  "status": "DEFERRED",
+  "sources_checked": 40,
+  "sources_successful": 36,
+  "sources_failed": 4,
+  "discovered_topics": 51,
+  "duplicate_topics": 4,
+  "selected_topics": 23,
+  "rejected_topics": 24,
+  "generated_articles": 0,
+  "quality_gate_results": [
+    {
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "topic": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+      "score": null,
+      "status": "deferred_provider",
+      "stage": "draft_sections_1_2_a1",
+      "errors": [
+        "Cumulative recovery wait budget exhausted; rate and quota limits preserved"
+      ],
+      "failure_type": "ProviderUnavailable",
+      "audit_incomplete": true,
+      "quality_article_digest": null,
+      "strict_release": {},
+      "editorial_version": "3.3.1"
+    },
+    {
+      "topic_id": "686316b7e5a12ce6fc0197b2",
+      "topic": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "score": null,
+      "status": "deferred_provider",
+      "stage": "prewrite_integrity",
+      "errors": [
+        "Cumulative recovery wait budget exhausted; rate and quota limits preserved"
+      ],
+      "failure_type": "ProviderUnavailable",
+      "audit_incomplete": true,
+      "quality_article_digest": null,
+      "strict_release": {},
+      "editorial_version": "3.3.1"
+    }
+  ],
+  "research_reports": [
+    {
+      "topic": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+      "status": "verified_structure",
+      "errors": [],
+      "source_count": 3,
+      "independent_publishers": [
+        "github:deepseek-ai"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "88cc18d3d58e4bfd",
+          "type": "github_repository_stars",
+          "count": 303098,
+          "observed_at": "2026-12-31T05:50:46.857306+00:00",
+          "signal_url": "https://github.com/deepseek-ai/deepseek-harness",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T13:05:22+00:00",
+            "comments": 0,
+            "star_change": 27,
+            "observation_hours": 1.19
+          }
+        }
+      ]
+    },
+    {
+      "topic": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "status": "rejected",
+      "errors": [
+        "Research evidence excerpt is not grounded"
+      ],
+      "source_count": 2,
+      "independent_publishers": [
+        "github"
+      ],
+      "official_count": 2,
+      "observed_signals": []
+    },
+    {
+      "topic": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "status": "verified_structure_after_repair",
+      "errors": [],
+      "source_count": 2,
+      "independent_publishers": [
+        "github"
+      ],
+      "official_count": 2,
+      "observed_signals": []
+    }
+  ],
+  "topic_decisions": [
+    {
+      "topic_id": "3d136a9512cf94bfedd0e3f5",
+      "topic": "60 of our biggest announcements in 2026",
+      "anchor_url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+      "category": "platforms",
+      "resumed": false,
+      "status": "duplicate",
+      "reason": "same topic identity"
+    },
+    {
+      "topic_id": "07c682f5b9a28fa76511b22d",
+      "topic": "The latest AI news we announced in December 2026",
+      "anchor_url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+      "category": "platforms",
+      "resumed": false,
+      "source_count": 2,
+      "independent_publishers": [
+        "google"
+      ],
+      "official_count": 2,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 79.0,
+      "status": "selected",
+      "reason": "priority",
+      "editorial_feasibility": {
+        "score": 62,
+        "multi_feature_recap": true,
+        "numeric_cues": 12,
+        "restriction_cues": 3,
+        "related_post_count": 6,
+        "policy": "scheduling_only_not_quality"
+      },
+      "current_signal_band": "recent_activity",
+      "current_signal_reason": "Recent dated source publication or update",
+      "editorial_discovery_class": "new_discovery",
+      "editorial_discovery_reason": "Recently dated project or article; popularity not established",
+      "discovery_origin": "current_scan",
+      "discovery_rank": 7,
+      "execution_rank": 12,
+      "execution_status": "not_started"
+    },
+    {
+      "topic_id": "74b48777f858636f16be0c56",
+      "topic": "6 ways to stick to your 2027 resolutions with Search",
+      "anchor_url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+      "category": "platforms",
+      "resumed": false,
+      "status": "duplicate",
+      "reason": "same topic identity"
+    },
+    {
+      "topic_id": "7fa6b4f6d8ab65ad6d99ef90",
+      "topic": "Dedicated cryptanalysis safeguards for Gemini",
+      "anchor_url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "google"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 77.0,
+      "status": "selected",
+      "reason": "priority",
+      "editorial_feasibility": {
+        "score": 74,
+        "multi_feature_recap": false,
+        "numeric_cues": 0,
+        "restriction_cues": 0,
+        "related_post_count": 0,
+        "policy": "scheduling_only_not_quality"
+      },
+      "current_signal_band": "recent_activity",
+      "current_signal_reason": "Recent dated source publication or update",
+      "editorial_discovery_class": "new_discovery",
+      "editorial_discovery_reason": "Recently dated project or article; popularity not established",
+      "discovery_origin": "current_scan",
+      "discovery_rank": 14,
+      "execution_rank": 14,
+      "execution_status": "not_started"
+    },
+    {
+      "topic_id": "e669c9d5dc8a123d17874058",
+      "topic": "Secret scanning adds Anthropic and Baseten detectors",
+      "anchor_url": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 77.0,
+      "status": "selected",
+      "reason": "priority",
+      "editorial_feasibility": {
+        "score": 70,
+        "multi_feature_recap": false,
+        "numeric_cues": 1,
+        "restriction_cues": 0,
+        "related_post_count": 0,
+        "policy": "scheduling_only_not_quality"
+      },
+      "current_signal_band": "recent_activity",
+      "current_signal_reason": "Recent dated source publication or update",
+      "editorial_discovery_class": "new_discovery",
+      "editorial_discovery_reason": "Recently dated project or article; popularity not established",
+      "discovery_origin": "current_scan",
+      "discovery_rank": 15,
+      "execution_rank": 15,
+      "execution_status": "not_started"
+    },
+    {
+      "topic_id": "84175edb447e850238268bdc",
+      "topic": "Automations cron trigger and more in Copilot for JetBrains",
+      "anchor_url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 79.0,
+      "status": "selected",
+      "reason": "priority",
+      "editorial_feasibility": {
+        "score": 73,
+        "multi_feature_recap": false,
+        "numeric_cues": 1,
+        "restriction_cues": 2,
+        "related_post_count": 0,
+        "policy": "scheduling_only_not_quality"
+      },
+      "current_signal_band": "recent_activity",
+      "current_signal_reason": "Recent dated source publication or update",
+      "editorial_discovery_class": "new_discovery",
+      "editorial_discovery_reason": "Recently dated project or article; popularity not established",
+      "discovery_origin": "current_scan",
+      "discovery_rank": 8,
+      "execution_rank": 10,
+      "execution_status": "not_started"
+    },
+    {
+      "topic_id": "8397c3dd900b833254e1432f",
+      "topic": "Prompt engineering | OpenAI API",
+      "anchor_url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "openai"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 71.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target",
+      "editorial_feasibility": {
+        "score": 90,
+        "multi_feature_recap": false,
+        "numeric_cues": 0,
+        "restriction_cues": 0,
+        "related_post_count": 2,
+        "policy": "scheduling_only_not_quality"
+      },
+      "current_signal_band": "unconfirmed",
+      "current_signal_reason": "Freshly fetched source without a verified recent attention signal",
+      "editorial_discovery_class": "evergreen",
+      "editorial_discovery_reason": "Useful reference without verified current trend evidence",
+      "discovery_origin": "current_scan",
+      "discovery_rank": 18,
+      "execution_rank": 17,
+      "execution_status": "not_started"
+    },
+    {
+      "topic_id": "e768fc11f845f17dde326222",
+      "topic": "Prompting best practices",
+      "anchor_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "anthropic"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 74.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target",
+      "editorial_feasibility": {
+        "score": 98,
+        "multi_feature_recap": false,
+        "numeric_cues": 0,
+        "restriction_cues": 0,
+        "related_post_count": 0,
+        "policy": "scheduling_only_not_quality"
+      },
+      "current_signal_band": "unconfirmed",
+      "current_signal_reason": "Freshly fetched source without a verified recent attention signal",
+      "editorial_discovery_class": "evergreen",
+      "editorial_discovery_reason": "Useful reference without verified current trend evidence",
+      "discovery_origin": "current_scan",
+      "discovery_rank": 16,
+      "execution_rank": 16,
+      "execution_status": "not_started"
+    },
+    {
+      "topic_id": "5a9da68754a2a1eda34a7480",
+      "topic": "Announcements",
+      "anchor_url": "https://www.anthropic.com/news/announcements",
+      "category": "platforms",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "anthropic"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 66.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target",
+      "editorial_feasibility": {
+        "score": 68,
+        "multi_feature_recap": true,
+        "numeric_cues": 6,
+        "restriction_cues": 2,
+        "related_post_count": 0,
+        "policy": "scheduling_only_not_quality"
+      },
+      "current_signal_band": "unconfirmed",
+      "current_signal_reason": "Freshly fetched source without a verified recent attention signal",
+      "editorial_discovery_class": "unconfirmed",
+      "editorial_discovery_reason": "No verified recent attention signal",
+      "discovery_origin": "current_scan",
+      "discovery_rank": 20,
+      "execution_rank": 23,
+      "execution_status": "not_started"
+    },
+    {
+      "topic_id": "f1be099a91469226fa9f7a3f",
+      "topic": "Multiplayer Agents Everywhere you Work · Cursor",
+      "anchor_url": "https://cursor.com/changelog/multiplayer-slack",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 2,
+      "independent_publishers": [
+        "cursor.com"
+      ],
+      "official_count": 2,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 66.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target",
+      "editorial_feasibility": {
+        "score": 80,
+        "multi_feature_recap": false,
+        "numeric_cues": 0,
+        "restriction_cues": 0,
+        "related_post_count": 0,
+        "policy": "scheduling_only_not_quality"
+      },
+      "current_signal_band": "unconfirmed",
+      "current_signal_reason": "Freshly fetched source without a verified recent attention signal",
+      "editorial_discovery_class": "unconfirmed",
+      "editorial_discovery_reason": "No verified recent attention signal",
+      "discovery_origin": "current_scan",
+      "discovery_rank": 21,
+      "execution_rank": 20,
+      "execution_status": "not_started"
+    },
+    {
+      "topic_id": "e53849522d790c870f09fe5d",
+      "topic": "Build Live Apps in Cursor · Cursor",
+      "anchor_url": "https://cursor.com/changelog/build-live-apps",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 2,
+      "independent_publishers": [
+        "cursor.com"
+      ],
+      "official_count": 2,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 66.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target",
+      "editorial_feasibility": {
+        "score": 79,
+        "multi_feature_recap": false,
+        "numeric_cues": 0,
+        "restriction_cues": 0,
+        "related_post_count": 0,
+        "policy": "scheduling_only_not_quality"
+      },
+      "current_signal_band": "unconfirmed",
+      "current_signal_reason": "Freshly fetched source without a verified recent attention signal",
+      "editorial_discovery_class": "unconfirmed",
+      "editorial_discovery_reason": "No verified recent attention signal",
+      "discovery_origin": "current_scan",
+      "discovery_rank": 22,
+      "execution_rank": 21,
+      "execution_status": "not_started"
+    },
+    {
+      "topic_id": "cd1c4d5df14ed88fd19b2f98",
+      "topic": "Voice Chat with Agents · Cursor",
+      "anchor_url": "https://cursor.com/changelog/voice-chat",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 2,
+      "independent_publishers": [
+        "cursor.com"
+      ],
+      "official_count": 2,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 66.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target",
+      "editorial_feasibility": {
+        "score": 75,
+        "multi_feature_recap": false,
+        "numeric_cues": 0,
+        "restriction_cues": 1,
+        "related_post_count": 0,
+        "policy": "scheduling_only_not_quality"
+      },
+      "current_signal_band": "unconfirmed",
+      "current_signal_reason": "Freshly fetched source without a verified recent attention signal",
+      "editorial_discovery_class": "unconfirmed",
+      "editorial_discovery_reason": "No verified recent attention signal",
+      "discovery_origin": "current_scan",
+      "discovery_rank": 23,
+      "execution_rank": 22,
+      "execution_status": "not_started"
+    },
+    {
+      "topic_id": "ceb8548d211beba347597294",
+      "topic": "Prompt engineering overview",
+      "anchor_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "anthropic"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 72.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target",
+      "editorial_feasibility": {
+        "score": 68,
+        "multi_feature_recap": false,
+        "numeric_cues": 0,
+        "restriction_cues": 0,
+        "related_post_count": 0,
+        "policy": "scheduling_only_not_quality"
+      },
+      "current_signal_band": "unconfirmed",
+      "current_signal_reason": "Freshly fetched source without a verified recent attention signal",
+      "editorial_discovery_class": "evergreen",
+      "editorial_discovery_reason": "Useful reference without verified current trend evidence",
+      "discovery_origin": "current_scan",
+      "discovery_rank": 17,
+      "execution_rank": 18,
+      "execution_status": "not_started"
+    },
+    {
+      "topic_id": "ee049688bb09081775f53bc0",
+      "topic": "Release n8n@2.50.22 · n8n-io/n8n",
+      "anchor_url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.22",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:n8n-io"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "1fa96bc16da7b419656ba224",
+      "topic": "Release n8n@2.50.21 · n8n-io/n8n",
+      "anchor_url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.21",
+      "category": "prompts",
+      "resumed": false,
+      "status": "rejected",
+      "reason": "insufficient substantive source text"
+    },
+    {
+      "topic_id": "5858817403b2e421652785ed",
+      "topic": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+      "anchor_url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 79.0,
+      "status": "selected",
+      "reason": "priority",
+      "editorial_feasibility": {
+        "score": 72,
+        "multi_feature_recap": false,
+        "numeric_cues": 0,
+        "restriction_cues": 0,
+        "related_post_count": 1,
+        "policy": "scheduling_only_not_quality"
+      },
+      "current_signal_band": "recent_activity",
+      "current_signal_reason": "Recent dated source publication or update",
+      "editorial_discovery_class": "new_discovery",
+      "editorial_discovery_reason": "Recently dated project or article; popularity not established",
+      "discovery_origin": "current_scan",
+      "discovery_rank": 9,
+      "execution_rank": 11,
+      "execution_status": "not_started"
+    },
+    {
+      "topic_id": "686316b7e5a12ce6fc0197b2",
+      "topic": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "anchor_url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 79.0,
+      "status": "selected",
+      "reason": "priority",
+      "editorial_feasibility": {
+        "score": 96,
+        "multi_feature_recap": false,
+        "numeric_cues": 0,
+        "restriction_cues": 2,
+        "related_post_count": 0,
+        "policy": "scheduling_only_not_quality"
+      },
+      "current_signal_band": "recent_activity",
+      "current_signal_reason": "Recent dated source publication or update",
+      "editorial_discovery_class": "new_discovery",
+      "editorial_discovery_reason": "Recently dated project or article; popularity not established",
+      "discovery_origin": "current_scan",
+      "discovery_rank": 10,
+      "execution_rank": 2,
+      "execution_status": "deferred_provider"
+    },
+    {
+      "topic_id": "c3acacabbe1ae697103bfcfd",
+      "topic": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+      "anchor_url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github"
+      ],
+      "official_count": 1,
+      "observed_signals": [],
+      "source_policy": "official_primary_only",
+      "score": 79.0,
+      "status": "selected",
+      "reason": "priority",
+      "editorial_feasibility": {
+        "score": 92,
+        "multi_feature_recap": false,
+        "numeric_cues": 0,
+        "restriction_cues": 2,
+        "related_post_count": 0,
+        "policy": "scheduling_only_not_quality"
+      },
+      "current_signal_band": "recent_activity",
+      "current_signal_reason": "Recent dated source publication or update",
+      "editorial_discovery_class": "new_discovery",
+      "editorial_discovery_reason": "Recently dated project or article; popularity not established",
+      "discovery_origin": "current_scan",
+      "discovery_rank": 11,
+      "execution_rank": 8,
+      "execution_status": "not_started"
+    },
+    {
+      "topic_id": "820dd16dd2f2ea7597d18328",
+      "topic": "Executable guideline graphs improve large language model decision making in acute myeloid leukaemia",
+      "anchor_url": "https://arxiv.org/abs/2612.47207",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "arxiv.org"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "ecf9e135bab45fc6ca5ea2ea",
+      "topic": "LLM Extractor Errors Are Not Random: Protagonist Bias in Knowledge Graph Extraction",
+      "anchor_url": "https://arxiv.org/abs/2612.47326",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "arxiv.org"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "f9ba33edbec6bbfc96244bf1",
+      "topic": "Contextual Probability from Semantic Minimality: Exact Information Costs in Decision Making",
+      "anchor_url": "https://arxiv.org/abs/2612.47203",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "arxiv.org"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "e7431f9c72b0e5a7000a9f15",
+      "topic": "Dory2.0 4B: A Looped Language Model That Teaches Itself",
+      "anchor_url": "https://arxiv.org/abs/2612.47240",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "arxiv.org"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "e3561ed37a73ec2c4f205da3",
+      "topic": "Updated Facts Answer the Wrong Questions: Knowledge Editing Across Text and Speech",
+      "anchor_url": "https://arxiv.org/abs/2612.47343",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "arxiv.org"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "35c8dc74b60eb1e8949b1e7e",
+      "topic": "Benchmarks, Skills and Workflows: Agentic AI for Materials Simulations",
+      "anchor_url": "https://arxiv.org/abs/2612.47202",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "arxiv.org"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "ddbcd466901f6efabdbb5f7a",
+      "topic": "Prompt Chaining – Nextra",
+      "anchor_url": "https://www.promptingguide.ai/techniques/prompt_chaining",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "dair-ai"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "6d68406be317f97535424c9d",
+      "topic": "Prompting Techniques – Nextra",
+      "anchor_url": "https://www.promptingguide.ai/techniques",
+      "category": "prompts",
+      "resumed": false,
+      "status": "rejected",
+      "reason": "insufficient substantive source text"
+    },
+    {
+      "topic_id": "17ffde6abfda3a9359c34314",
+      "topic": "A quote from Helen Toner",
+      "anchor_url": "https://simonwillison.net/2026/Dec/30/helen-toner/",
+      "category": "productivity",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "simonwillison.net"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "e9948dcd28cd1b872eb4c35f",
+      "topic": "Jarvis",
+      "anchor_url": "https://simonwillison.net/2026/Dec/30/jarvis/",
+      "category": "productivity",
+      "resumed": false,
+      "status": "rejected",
+      "reason": "insufficient substantive source text"
+    },
+    {
+      "topic_id": "922b5627cd6649a4235fb9da",
+      "topic": "Paper page - PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models",
+      "anchor_url": "https://huggingface.co/papers/2612.47191",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "huggingface.co"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "cde95e0519364a70b8b9e7db",
+      "topic": "Paper page - Learning the dynamics of clinical trajectories during hospitalization",
+      "anchor_url": "https://huggingface.co/papers/2612.47620",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "huggingface.co"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "e3dacfca7908118413496a8d",
+      "topic": "Paper page - VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision-Speech Rollout",
+      "anchor_url": "https://huggingface.co/papers/2612.46430",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "huggingface.co"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "topic": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+      "anchor_url": "https://github.com/deepseek-ai/deepseek-harness",
+      "category": "coding",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:deepseek-ai"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "88cc18d3d58e4bfd",
+          "type": "github_repository_stars",
+          "count": 303098,
+          "observed_at": "2026-12-31T05:50:46.857306+00:00",
+          "signal_url": "https://github.com/deepseek-ai/deepseek-harness",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T13:05:22+00:00",
+            "comments": 0,
+            "star_change": 27,
+            "observation_hours": 1.19
+          }
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 86.0,
+      "status": "selected",
+      "reason": "priority",
+      "editorial_feasibility": {
+        "score": 68,
+        "multi_feature_recap": false,
+        "numeric_cues": 0,
+        "restriction_cues": 2,
+        "related_post_count": 0,
+        "policy": "scheduling_only_not_quality"
+      },
+      "current_signal_band": "current_attention",
+      "current_signal_reason": "Observed repository star growth during a recent comparison window",
+      "editorial_discovery_class": "current_interest",
+      "editorial_discovery_reason": "Current attention proxy, below the conservative hot-trend threshold",
+      "discovery_origin": "current_scan",
+      "discovery_rank": 1,
+      "execution_rank": 1,
+      "execution_status": "deferred_provider"
+    },
+    {
+      "topic_id": "62308a6a578d72c251929de9",
+      "topic": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI",
+      "anchor_url": "https://github.com/microsoft/generative-ai-for-beginners",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:microsoft"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "0a41148a11d40ce6",
+          "type": "github_repository_stars",
+          "count": 126300,
+          "observed_at": "2026-12-31T05:50:51.356532+00:00",
+          "signal_url": "https://github.com/microsoft/generative-ai-for-beginners",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-31T03:42:43+00:00",
+            "comments": 0,
+            "star_change": 2,
+            "observation_hours": 1.19
+          }
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 82.0,
+      "status": "selected",
+      "reason": "priority",
+      "editorial_feasibility": {
+        "score": 85,
+        "multi_feature_recap": false,
+        "numeric_cues": 0,
+        "restriction_cues": 0,
+        "related_post_count": 1,
+        "policy": "scheduling_only_not_quality"
+      },
+      "current_signal_band": "recent_activity",
+      "current_signal_reason": "Recently created or pushed repository; not necessarily a release",
+      "editorial_discovery_class": "recent_activity",
+      "editorial_discovery_reason": "Recently created or pushed repository; not necessarily a release",
+      "discovery_origin": "current_scan",
+      "discovery_rank": 3,
+      "execution_rank": 4,
+      "execution_status": "not_started"
+    },
+    {
+      "topic_id": "c67f133533040fc0f8dc7cd2",
+      "topic": "GitHub - affaan-m/ECC: The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+      "anchor_url": "https://github.com/affaan-m/ECC",
+      "category": "coding",
+      "resumed": false,
+      "status": "duplicate",
+      "reason": "same topic identity"
+    },
+    {
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "topic": "GitHub - n8n-io/n8n: Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+      "anchor_url": "https://github.com/n8n-io/n8n",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 2,
+      "independent_publishers": [
+        "github:n8n-io"
+      ],
+      "official_count": 1,
+      "observed_signals": [
+        {
+          "source_id": "3516acb941ae08e8",
+          "type": "github_repository_stars",
+          "count": 216092,
+          "observed_at": "2026-12-31T05:50:15.907322+00:00",
+          "signal_url": "https://github.com/n8n-io/n8n",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-31T03:42:20+00:00",
+            "comments": 0,
+            "star_change": 1,
+            "observation_hours": 1.19
+          }
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 82.0,
+      "status": "selected",
+      "reason": "priority",
+      "editorial_feasibility": {
+        "score": 80,
+        "multi_feature_recap": false,
+        "numeric_cues": 0,
+        "restriction_cues": 1,
+        "related_post_count": 0,
+        "policy": "scheduling_only_not_quality"
+      },
+      "current_signal_band": "recent_activity",
+      "current_signal_reason": "Recently created or pushed repository; not necessarily a release",
+      "editorial_discovery_class": "recent_activity",
+      "editorial_discovery_reason": "Recently created or pushed repository; not necessarily a release",
+      "discovery_origin": "current_scan",
+      "discovery_rank": 4,
+      "execution_rank": 5,
+      "execution_status": "not_started"
+    },
+    {
+      "topic_id": "4aae1b6dfb5be489948e93d1",
+      "topic": "GitHub - f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+      "anchor_url": "https://github.com/f/prompts.chat",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:f"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "710168462d8390c6",
+          "type": "github_repository_stars",
+          "count": 181861,
+          "observed_at": "2026-12-31T05:49:55.568330+00:00",
+          "signal_url": "https://github.com/f/prompts.chat",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-30T08:54:26+00:00",
+            "comments": 0,
+            "star_change": 2,
+            "observation_hours": 1.19
+          }
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 82.0,
+      "status": "selected",
+      "reason": "priority",
+      "editorial_feasibility": {
+        "score": 72,
+        "multi_feature_recap": false,
+        "numeric_cues": 0,
+        "restriction_cues": 0,
+        "related_post_count": 1,
+        "policy": "scheduling_only_not_quality"
+      },
+      "current_signal_band": "recent_activity",
+      "current_signal_reason": "Recently created or pushed repository; not necessarily a release",
+      "editorial_discovery_class": "recent_activity",
+      "editorial_discovery_reason": "Recently created or pushed repository; not necessarily a release",
+      "discovery_origin": "current_scan",
+      "discovery_rank": 5,
+      "execution_rank": 6,
+      "execution_status": "not_started"
+    },
+    {
+      "topic_id": "2d13333eca2dbe93a07c6300",
+      "topic": "GitHub - harry0703/MoneyPrinterTurbo: 利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow.",
+      "anchor_url": "https://github.com/harry0703/MoneyPrinterTurbo",
+      "category": "prompts",
+      "resumed": false,
+      "status": "duplicate",
+      "reason": "same topic identity"
+    },
+    {
+      "topic_id": "4eae987d02c252cc3f742116",
+      "topic": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+      "anchor_url": "https://github.com/JuliusBrussee/caveman",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:juliusbrussee"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "7c54fa4f1ed3ec23",
+          "type": "github_repository_stars",
+          "count": 129655,
+          "observed_at": "2026-12-31T05:50:20.274148+00:00",
+          "signal_url": "https://github.com/JuliusBrussee/caveman",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-29T21:35:16+00:00",
+            "comments": 0,
+            "star_change": 8,
+            "observation_hours": 1.19
+          }
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 83.0,
+      "status": "selected",
+      "reason": "priority",
+      "editorial_feasibility": {
+        "score": 69,
+        "multi_feature_recap": false,
+        "numeric_cues": 59,
+        "restriction_cues": 5,
+        "related_post_count": 3,
+        "policy": "scheduling_only_not_quality"
+      },
+      "current_signal_band": "current_attention",
+      "current_signal_reason": "Observed repository star growth during a recent comparison window",
+      "editorial_discovery_class": "current_interest",
+      "editorial_discovery_reason": "Current attention proxy, below the conservative hot-trend threshold",
+      "discovery_origin": "current_scan",
+      "discovery_rank": 2,
+      "execution_rank": 3,
+      "execution_status": "not_started"
+    },
+    {
+      "topic_id": "2b868e2b0648526b93af5942",
+      "topic": "GitHub - labring/FastGPT: FastGPT is a knowledge-based platform built on the LLMs, offers a comprehensive suite of out-of-the-box capabilities such as data processing, RAG retrieval, and visual AI workflow orchestration,",
+      "anchor_url": "https://github.com/labring/FastGPT",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:labring"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "aacca95d6366ac72",
+          "type": "github_repository_stars",
+          "count": 30258,
+          "observed_at": "2026-12-31T05:50:21.316316+00:00",
+          "signal_url": "https://github.com/labring/FastGPT",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-31T04:45:42+00:00",
+            "comments": 0,
+            "star_change": 1,
+            "observation_hours": 1.19
+          }
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 78.0,
+      "status": "selected",
+      "reason": "priority",
+      "editorial_feasibility": {
+        "score": 68,
+        "multi_feature_recap": false,
+        "numeric_cues": 0,
+        "restriction_cues": 0,
+        "related_post_count": 0,
+        "policy": "scheduling_only_not_quality"
+      },
+      "current_signal_band": "recent_activity",
+      "current_signal_reason": "Recently created or pushed repository; not necessarily a release",
+      "editorial_discovery_class": "recent_activity",
+      "editorial_discovery_reason": "Recently created or pushed repository; not necessarily a release",
+      "discovery_origin": "current_scan",
+      "discovery_rank": 13,
+      "execution_rank": 13,
+      "execution_status": "not_started"
+    },
+    {
+      "topic_id": "2585aaec9d8feccb73e54f29",
+      "topic": "GitHub - Significant-Gravitas/AutoGPT: AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+      "anchor_url": "https://github.com/Significant-Gravitas/AutoGPT",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:significant-gravitas"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "16c9f5497dae09c1",
+          "type": "github_repository_stars",
+          "count": 188835,
+          "observed_at": "2026-12-31T05:50:45.822303+00:00",
+          "signal_url": "https://github.com/Significant-Gravitas/AutoGPT",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-31T05:47:28+00:00",
+            "comments": 0,
+            "star_change": -1,
+            "observation_hours": 1.19
+          }
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 80.0,
+      "status": "selected",
+      "reason": "priority",
+      "editorial_feasibility": {
+        "score": 77,
+        "multi_feature_recap": false,
+        "numeric_cues": 0,
+        "restriction_cues": 2,
+        "related_post_count": 0,
+        "policy": "scheduling_only_not_quality"
+      },
+      "current_signal_band": "recent_activity",
+      "current_signal_reason": "Recently created or pushed repository; not necessarily a release",
+      "editorial_discovery_class": "recent_activity",
+      "editorial_discovery_reason": "Recently created or pushed repository; not necessarily a release",
+      "discovery_origin": "current_scan",
+      "discovery_rank": 6,
+      "execution_rank": 7,
+      "execution_status": "not_started"
+    },
+    {
+      "topic_id": "82e95bd249f27e9b1bed9900",
+      "topic": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+      "anchor_url": "https://github.com/activepieces/activepieces",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:activepieces"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "1b992a1e33483678",
+          "type": "github_repository_stars",
+          "count": 26400,
+          "observed_at": "2026-12-31T05:50:52.323225+00:00",
+          "signal_url": "https://github.com/activepieces/activepieces",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-30T21:52:58+00:00",
+            "comments": 0,
+            "star_change": 0,
+            "observation_hours": 1.19
+          }
+        }
+      ],
+      "source_policy": "project_primary_only",
+      "score": 79.0,
+      "status": "selected",
+      "reason": "priority",
+      "editorial_feasibility": {
+        "score": 84,
+        "multi_feature_recap": false,
+        "numeric_cues": 1,
+        "restriction_cues": 1,
+        "related_post_count": 0,
+        "policy": "scheduling_only_not_quality"
+      },
+      "current_signal_band": "recent_activity",
+      "current_signal_reason": "Recently created or pushed repository; not necessarily a release",
+      "editorial_discovery_class": "recent_activity",
+      "editorial_discovery_reason": "Recently created or pushed repository; not necessarily a release",
+      "discovery_origin": "current_scan",
+      "discovery_rank": 12,
+      "execution_rank": 9,
+      "execution_status": "not_started"
+    },
+    {
+      "topic_id": "9a1c3b7e65d47a7532f120e9",
+      "topic": "Oxford AI tool predicts heart attack risk years ahead",
+      "anchor_url": "https://www.euronews.com/2026/12/30/oxford-researchers-ai-tool-heart-attack-risk",
+      "category": "general",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "euronews.com"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "7a6d2e78ce9b15a3",
+          "type": "hacker_news_points",
+          "count": 4,
+          "observed_at": "2026-12-31T05:50:17.712663+00:00",
+          "signal_url": "https://news.ycombinator.com/item?id=51121742",
+          "signal_details": {
+            "fresh_observation": true,
+            "comments": 0
+          }
+        }
+      ],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "8785580a56797e0b0a4f0605",
+      "topic": "OpenNöe — Shared project memory for your AI apps",
+      "anchor_url": "https://opennoe.com/",
+      "category": "general",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "opennoe.com"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "757d2dc7ac4f64b9",
+          "type": "hacker_news_points",
+          "count": 1,
+          "observed_at": "2026-12-31T05:50:49.276127+00:00",
+          "signal_url": "https://news.ycombinator.com/item?id=51036833",
+          "signal_details": {
+            "fresh_observation": true,
+            "comments": 2
+          }
+        }
+      ],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "192cb8f1c72adcf770cb1329",
+      "topic": "GitHub - promptslab/Awesome-Prompt-Engineering: This repository contains a hand-curated resources for Prompt Engineering with a focus on Generative Pre-trained Transformer (GPT), ChatGPT, PaLM etc",
+      "anchor_url": "https://github.com/promptslab/Awesome-Prompt-Engineering",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:promptslab"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "project_primary_only",
+      "score": 68.0,
+      "status": "selected",
+      "reason": "evidence-qualified, below ranking target",
+      "editorial_feasibility": {
+        "score": 82,
+        "multi_feature_recap": false,
+        "numeric_cues": 10,
+        "restriction_cues": 4,
+        "related_post_count": 0,
+        "policy": "scheduling_only_not_quality"
+      },
+      "current_signal_band": "unconfirmed",
+      "current_signal_reason": "Freshly fetched source without a verified recent attention signal",
+      "editorial_discovery_class": "evergreen",
+      "editorial_discovery_reason": "Useful reference without verified current trend evidence",
+      "discovery_origin": "current_scan",
+      "discovery_rank": 19,
+      "execution_rank": 19,
+      "execution_status": "not_started"
+    },
+    {
+      "topic_id": "34bececfc0313a586ce492e6",
+      "topic": "GitHub - ai-boost/awesome-prompts: Curated prompts, frameworks and papers for LLMs and agents, with an engineering bias. Prompt engineering, context engineering, agent harnesses, red teaming.",
+      "anchor_url": "https://github.com/ai-boost/awesome-prompts",
+      "category": "prompts",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:ai-boost"
+      ],
+      "official_count": 0,
+      "observed_signals": [],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "811add12bcc5fe8b416d613a",
+      "topic": "GitHub - vixhal-baraiya/microgpt-blood: The most atomic way to train and inference a GPT in pure, dependency-free Blood",
+      "anchor_url": "https://github.com/vixhal-baraiya/microgpt-blood",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:vixhal-baraiya"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "feb4a0945b027c90",
+          "type": "github_repository_stars",
+          "count": 145,
+          "observed_at": "2026-12-31T05:50:14.901072+00:00",
+          "signal_url": "https://github.com/vixhal-baraiya/microgpt-blood",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-24T14:46:04+00:00",
+            "comments": 0,
+            "star_change": 0,
+            "observation_hours": 1.19
+          }
+        }
+      ],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "691ec49b3a5c5f27d090f6ff",
+      "topic": "GitHub - moysesinsan23/clickup-full-bajaren: Connect AI assistants to ClickUp and call API operations through a local MCP server.",
+      "anchor_url": "https://github.com/moysesinsan23/clickup-full-bajaren",
+      "category": "emerging",
+      "resumed": false,
+      "source_count": 1,
+      "independent_publishers": [
+        "github:moysesinsan23"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "1c85b8de787ae96c",
+          "type": "github_repository_stars",
+          "count": 133,
+          "observed_at": "2026-12-31T05:50:44.774404+00:00",
+          "signal_url": "https://github.com/moysesinsan23/clickup-full-bajaren",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-31T01:25:11+00:00",
+            "comments": 0,
+            "star_change": 0,
+            "observation_hours": 1.19
+          }
+        }
+      ],
+      "source_policy": "insufficient",
+      "status": "rejected",
+      "reason": "insufficient independent sources and no substantive official primary-source scope"
+    },
+    {
+      "topic_id": "18bf30028e19567deaeee9b3",
+      "topic": "GitHub - Fincept-Corporation/FinceptTerminal: FinceptTerminal is a modern finance application offering advanced market analytics, investment research, and economic data tools, designed for interactive exploration and dat",
+      "anchor_url": "https://github.com/Fincept-Corporation/FinceptTerminal",
+      "category": "prompts",
+      "resumed": false,
+      "status": "rejected",
+      "reason": "insufficient substantive source text"
+    },
+    {
+      "topic_id": "2902f008e152b4c4f5cc4e93",
+      "topic": "Workflows in the AI Era: Custom AI IDE Based on Herdr · S.D",
+      "anchor_url": "https://sidelch.pages.dev/custom-ai-ide-based-on-herdr",
+      "category": "prompts",
+      "resumed": false,
+      "status": "rejected",
+      "reason": "insufficient substantive source text"
+    },
+    {
+      "topic_id": "73cd97beb57814081eada746",
+      "topic": "I Used 21 Billion AI Tokens in 2026. Am I Any More Productive?",
+      "anchor_url": "https://www.metasnake.com/blog/21-billion-ai-tokens.html",
+      "category": "general",
+      "resumed": false,
+      "status": "rejected",
+      "reason": "insufficient substantive source text"
+    },
+    {
+      "topic_id": "380496253a928c88417e2445",
+      "topic": "The Trolley Trap Trilogy",
+      "anchor_url": "https://sekor.eu.org/vibe-ml/",
+      "category": "general",
+      "resumed": false,
+      "status": "rejected",
+      "reason": "insufficient substantive source text"
+    }
+  ],
+  "stage_progress": [
+    {
+      "stage": "research_brief",
+      "status": "failed",
+      "input_bytes": 54378,
+      "attempts_before": 0,
+      "api_requests": 1
+    },
+    {
+      "stage": "research_brief",
+      "status": "completed",
+      "input_bytes": 54378,
+      "attempts_before": 1,
+      "api_requests": 1,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "stage": "prewrite_integrity",
+      "status": "completed",
+      "input_bytes": 43573,
+      "attempts_before": 2,
+      "api_requests": 1,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "stage": "draft_blueprint",
+      "status": "completed",
+      "input_bytes": 41875,
+      "attempts_before": 3,
+      "api_requests": 1,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "stage": "draft_sections_1_2_a1",
+      "status": "failed",
+      "input_bytes": 45122,
+      "attempts_before": 4,
+      "api_requests": 1
+    },
+    {
+      "stage": "research_brief",
+      "status": "completed",
+      "input_bytes": 38235,
+      "attempts_before": 5,
+      "api_requests": 1,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "stage": "research_finding_repair_1",
+      "status": "completed",
+      "input_bytes": 7182,
+      "attempts_before": 6,
+      "api_requests": 1,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "stage": "prewrite_integrity",
+      "status": "failed",
+      "input_bytes": 31433,
+      "attempts_before": 7,
+      "api_requests": 1
+    }
+  ],
+  "models_used": [
+    "gemini-3.5-flash-lite"
+  ],
+  "model_attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "input_bytes": 54378,
+      "max_output_tokens": 8000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 3.06
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "input_bytes": 54378,
+      "max_output_tokens": 8000,
+      "reported_tokens": 14421,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.6
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "input_bytes": 43573,
+      "max_output_tokens": 6000,
+      "reported_tokens": 10557,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 2.49
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "draft_blueprint",
+      "input_bytes": 41875,
+      "max_output_tokens": 6000,
+      "reported_tokens": 10829,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 7.16
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "draft_sections_1_2_a1",
+      "input_bytes": 45122,
+      "max_output_tokens": 4830,
+      "outcome": "HTTP_503",
+      "duration_seconds": 0.84
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "research_brief",
+      "input_bytes": 38235,
+      "max_output_tokens": 8000,
+      "reported_tokens": 9484,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 3.7
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "research_finding_repair_1",
+      "input_bytes": 7182,
+      "max_output_tokens": 2400,
+      "reported_tokens": 2196,
+      "finish_reason": "STOP",
+      "block_reason": "NOT_REPORTED",
+      "response_format": "sdk_parsed",
+      "outcome": "success",
+      "duration_seconds": 0.98
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "attempt": 1,
+      "stage": "prewrite_integrity",
+      "input_bytes": 31433,
+      "max_output_tokens": 6000,
+      "outcome": "HTTP_503",
+      "duration_seconds": 1.47
+    }
+  ],
+  "model_skips": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.6-flash",
+    "gemini-3.8-flash",
+    "gemini-helium",
+    "gemini-4-hydrogen",
+    "gemini-3-flash-preview",
+    "gemini-3.1-flash-lite",
+    "gemini-3.6-flash",
+    "gemini-3.8-flash",
+    "gemini-helium",
+    "gemini-4-hydrogen",
+    "gemini-3-flash-preview",
+    "gemini-3.1-flash-lite",
+    "gemini-3.6-flash",
+    "gemini-3.8-flash",
+    "gemini-helium",
+    "gemini-4-hydrogen",
+    "gemini-3-flash-preview"
+  ],
+  "api_requests": 8,
+  "token_usage": 47487,
+  "cache_hits": 0,
+  "warnings": [
+    "vscode: FetchError: Robots policy unavailable or disallowed: explicit robots exclusion",
+    "ollama: FetchError: Robots policy unavailable or disallowed: explicit robots exclusion",
+    "canva: FetchError: HTTP 403",
+    "microsoft: FetchError: HTTP 404",
+    "gemini-3.5-flash-lite: bounded attempts exhausted; trying next configured model",
+    "gemini-3.5-flash-lite: bounded attempts exhausted; trying next configured model",
+    "gemini-3.5-flash-lite: bounded attempts exhausted; trying next configured model",
+    "Cumulative recovery wait budget exhausted; rate and quota limits preserved"
+  ],
+  "errors": [],
+  "output_paths": [],
+  "ready_output_paths": [],
+  "rejected_output_paths": [],
+  "checkpoint_paths": [
+    "reports/checkpoints/52911191222-1/527ecc8007b0b3c7861fe943/evidence_snapshot.json",
+    "reports/checkpoints/52911191222-1/527ecc8007b0b3c7861fe943/research_brief.json",
+    "reports/checkpoints/52911191222-1/527ecc8007b0b3c7861fe943/prewrite_integrity.json",
+    "reports/checkpoints/52911191222-1/527ecc8007b0b3c7861fe943/verified_brief.json",
+    "reports/checkpoints/52911191222-1/527ecc8007b0b3c7861fe943/draft_blueprint.json",
+    "reports/checkpoints/52911191222-1/686316b7e5a12ce6fc0197b2/evidence_snapshot.json",
+    "reports/checkpoints/52911191222-1/686316b7e5a12ce6fc0197b2/research_brief.json",
+    "reports/checkpoints/52911191222-1/686316b7e5a12ce6fc0197b2/research_finding_repair_1.json",
+    "reports/checkpoints/52911191222-1/686316b7e5a12ce6fc0197b2/research_finding_result.json"
+  ],
+  "citation_normalizations": [],
+  "completion_attempts": [],
+  "depth_completion_attempts": [],
+  "workflow_completion_attempts": [],
+  "editorial_progress": {
+    "527ecc8007b0b3c7861fe943": {
+      "publishable": false,
+      "stage": "draft_sections_1_2_a1",
+      "last_review_stage": "draft_sections_1_2_a1",
+      "last_quality_score": null,
+      "remaining_errors": [
+        "Cumulative recovery wait budget exhausted; rate and quota limits preserved"
+      ],
+      "status": "deferred_provider",
+      "audit_incomplete": true
+    },
+    "686316b7e5a12ce6fc0197b2": {
+      "publishable": false,
+      "stage": "prewrite_integrity",
+      "last_review_stage": "prewrite_integrity",
+      "last_quality_score": null,
+      "remaining_errors": [
+        "Cumulative recovery wait budget exhausted; rate and quota limits preserved"
+      ],
+      "status": "deferred_provider",
+      "audit_incomplete": true
+    }
+  },
+  "resumed_checkpoints": [],
+  "reused_workflow_patches": [],
+  "completion_queue": [],
+  "preflight_deferrals": [],
+  "prewrite_integrity": [
+    {
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "status": "accepted",
+      "errors": [],
+      "input_findings": 4,
+      "retained_findings": 4,
+      "plan": {
+        "thesis": "DeepSeek Harness cung cấp một kiến trúc agent mô đun dựa trên Cordis với mô hình tất cả đều là plugin, nhưng việc triển khai cần lưu ý đến giai đoạn phát triển developer preview và các thay đổi phá vỡ tính tương thích.",
+        "reader_decision": "Lựa chọn khởi chạy nhanh qua npm để tìm hiểu giao diện web cục bộ hoặc từ mã nguồn để nghiên cứu kiến trúc plugin, đồng thời cân nhắc rủi ro thay đổi API trong giai đoạn preview.",
+        "counterargument": "Kiến trúc plugin toàn diện mang lại sự linh hoạt cao nhưng đồng thời làm tăng độ phức tạp khi cần tùy biến sâu hoặc theo dõi cơ chế hoạt động nội bộ của hệ thống.",
+        "tradeoff": "Đổi lấy khả năng mở rộng linh hoạt và thay thế mọi thành phần từ cấu hình, hệ thống đòi hỏi người dùng phải chấp nhận rủi ro thay đổi cấu trúc liên tục và chưa có độ ổn định dài hạn.",
+        "original_contribution": "Đề xuất quy trình thử nghiệm từ việc khởi chạy nhanh bằng npx đến việc kiểm tra cấu trúc profile và cấu hình Cordis trên môi trường cục bộ để nắm bắt cơ chế hoạt động của hệ thống.",
+        "verification_method": "Kiểm tra phản hồi của tiến trình tại http://127.0.0.1:3080 hoặc quan sát thông báo log từ dòng lệnh khi chạy lệnh khởi động.",
+        "finding_assessments": [
+          {
+            "finding_index": 0,
+            "verdict": "supported",
+            "safe_statement": "",
+            "boundary": "",
+            "rationale": "Tài liệu chính thức xác nhận hệ thống được xây dựng trên kiến trúc tất cả đều là plugin và được điều khiển bởi Cordis."
+          },
+          {
+            "finding_index": 1,
+            "verdict": "supported",
+            "safe_statement": "",
+            "boundary": "",
+            "rationale": "Tài liệu nêu rõ dự án đang trong giai đoạn developer preview và sẽ có các thay đổi phá vỡ tính tương thích."
+          },
+          {
+            "finding_index": 2,
+            "verdict": "supported",
+            "safe_statement": "",
+            "boundary": "",
+            "rationale": "Lệnh npx @deepseek-ai/dsh web được tài liệu cung cấp để khởi chạy nhanh Web UI."
+          },
+          {
+            "finding_index": 3,
+            "verdict": "supported",
+            "safe_statement": "",
+            "boundary": "",
+            "rationale": "Các bước clone repository, cài đặt, build và chạy bằng pnpm được ghi nhận chính xác trong tài liệu dự án."
+          }
+        ],
+        "excluded_claims": [
+          "Các đánh giá hiệu năng so sánh với công cụ khác",
+          "Số liệu sử dụng thực tế từ người dùng cuối"
+        ],
+        "scope_revisions": []
+      }
+    }
+  ],
+  "integrity_reviews": [],
+  "editorial_version": "3.3.1",
+  "editorial_run_policy": "fresh_only",
+  "draft_generation_policy": "section_first",
+  "github_event_sha": "d95e2e0743a80c453c14ca0c660e41151959cd78",
+  "git_ref": "refs/heads/main",
+  "git_sha": "d95e2e0743a80c453c14ca0c660e41151959cd78",
+  "previous_work_ignored": {
+    "pending_topics": 0,
+    "persistent_ai_cache_entries": 80,
+    "historical_stall_records": 3
+  },
+  "fresh_discovery_policy": "Current scan only. No previous editorial checkpoints, pending URLs or persistent AI responses. Rank current signals; preserve published/history dedup and quota.",
+  "model_skip_details": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "stage": "research_brief",
+      "reason": "observed_responses_reached_provider_rpd",
+      "until": null
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "stage": "research_brief",
+      "reason": "provider_model_daily_quota",
+      "until": null
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "stage": "research_brief",
+      "reason": "provider_model_daily_quota",
+      "until": null
+    },
+    {
+      "model": "gemini-helium",
+      "stage": "research_brief",
+      "reason": "provider_model_daily_quota",
+      "until": null
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "stage": "research_brief",
+      "reason": "provider_model_daily_quota",
+      "until": null
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "stage": "research_brief",
+      "reason": "HTTP_404",
+      "until": "2026-12-31T08:12:40.472536+00:00"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "stage": "draft_sections_1_2_a1",
+      "reason": "observed_responses_reached_provider_rpd",
+      "until": null
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "stage": "draft_sections_1_2_a1",
+      "reason": "provider_model_daily_quota",
+      "until": null
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "stage": "draft_sections_1_2_a1",
+      "reason": "provider_model_daily_quota",
+      "until": null
+    },
+    {
+      "model": "gemini-helium",
+      "stage": "draft_sections_1_2_a1",
+      "reason": "provider_model_daily_quota",
+      "until": null
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "stage": "draft_sections_1_2_a1",
+      "reason": "provider_model_daily_quota",
+      "until": null
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "stage": "draft_sections_1_2_a1",
+      "reason": "HTTP_404",
+      "until": "2026-12-31T08:12:40.472536+00:00"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "stage": "prewrite_integrity",
+      "reason": "observed_responses_reached_provider_rpd",
+      "until": null
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "stage": "prewrite_integrity",
+      "reason": "provider_model_daily_quota",
+      "until": null
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "stage": "prewrite_integrity",
+      "reason": "provider_model_daily_quota",
+      "until": null
+    },
+    {
+      "model": "gemini-helium",
+      "stage": "prewrite_integrity",
+      "reason": "provider_model_daily_quota",
+      "until": null
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "stage": "prewrite_integrity",
+      "reason": "provider_model_daily_quota",
+      "until": null
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "stage": "prewrite_integrity",
+      "reason": "HTTP_404",
+      "until": "2026-12-31T08:12:40.472536+00:00"
+    }
+  ],
+  "runtime_policy": {
+    "safe_seconds": 2220,
+    "runner_timeout_seconds": 2400,
+    "reserve_seconds": 180
+  },
+  "published_feed": {
+    "enabled": true,
+    "status": "synced",
+    "posts_indexed": 38,
+    "pages": 2,
+    "feed_posts": 38,
+    "full_text_posts": 38,
+    "summary_posts": 0,
+    "sitemap_only_posts": 0,
+    "fallback_posts": 0,
+    "errors": [],
+    "last_complete_sync": "2026-12-31T05:49:30.285966+00:00",
+    "feed_type": "rss",
+    "feed_description_posts": 0,
+    "body_text_posts": 38,
+    "coverage_note": "Index coverage is limited to fetched public feed pages, available post bodies and sitemap URLs; a successful feed sync does not prove every older post or full body was accessible."
+  },
+  "evidence_collected": 51,
+  "evidence_publishers": 29,
+  "search_trends_sources": [
+    {
+      "region": "VN",
+      "status": "fetched",
+      "items": 10,
+      "source_url": "https://trends.google.com/trending/rss?geo=VN"
+    },
+    {
+      "region": "US",
+      "status": "fetched",
+      "items": 10,
+      "source_url": "https://trends.google.com/trending/rss?geo=US"
+    }
+  ],
+  "trend_observations": [
+    {
+      "source_id": "710168462d8390c6",
+      "url": "https://github.com/f/prompts.chat",
+      "signal_type": "github_repository_stars",
+      "count": 181861,
+      "fresh_observation": true,
+      "activity_at": "2026-12-30T08:54:26+00:00",
+      "comments": 0,
+      "star_change": 2,
+      "observation_hours": 1.19
+    },
+    {
+      "source_id": "7e16bffae8ad9bdb",
+      "url": "https://github.com/harry0703/MoneyPrinterTurbo",
+      "signal_type": "github_repository_stars",
+      "count": 151548,
+      "fresh_observation": true,
+      "activity_at": "2026-12-30T03:45:48+00:00",
+      "comments": 0,
+      "star_change": 6,
+      "observation_hours": 1.19
+    },
+    {
+      "source_id": "feb4a0945b027c90",
+      "url": "https://github.com/vixhal-baraiya/microgpt-blood",
+      "signal_type": "github_repository_stars",
+      "count": 145,
+      "fresh_observation": true,
+      "activity_at": "2026-12-24T14:46:04+00:00",
+      "comments": 0,
+      "star_change": 0,
+      "observation_hours": 1.19
+    },
+    {
+      "source_id": "3516acb941ae08e8",
+      "url": "https://github.com/n8n-io/n8n",
+      "signal_type": "github_repository_stars",
+      "count": 216092,
+      "fresh_observation": true,
+      "activity_at": "2026-12-31T03:42:20+00:00",
+      "comments": 0,
+      "star_change": 1,
+      "observation_hours": 1.19
+    },
+    {
+      "source_id": "1b5ec0fc599e11dd",
+      "url": "https://github.com/affaan-m/ECC",
+      "signal_type": "github_repository_stars",
+      "count": 332354,
+      "fresh_observation": true,
+      "activity_at": "2026-12-30T16:17:01+00:00",
+      "comments": 0,
+      "star_change": 25,
+      "observation_hours": 1.19
+    },
+    {
+      "source_id": "7a6d2e78ce9b15a3",
+      "url": "https://www.euronews.com/2026/12/30/oxford-researchers-ai-tool-heart-attack-risk",
+      "signal_type": "hacker_news_points",
+      "count": 4,
+      "fresh_observation": true,
+      "comments": 0
+    },
+    {
+      "source_id": "93f53fc7ae134d67",
+      "url": "https://www.metasnake.com/blog/21-billion-ai-tokens.html",
+      "signal_type": "hacker_news_points",
+      "count": 1,
+      "fresh_observation": true,
+      "comments": 0
+    },
+    {
+      "source_id": "7c54fa4f1ed3ec23",
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "signal_type": "github_repository_stars",
+      "count": 129655,
+      "fresh_observation": true,
+      "activity_at": "2026-12-29T21:35:16+00:00",
+      "comments": 0,
+      "star_change": 8,
+      "observation_hours": 1.19
+    },
+    {
+      "source_id": "aacca95d6366ac72",
+      "url": "https://github.com/labring/FastGPT",
+      "signal_type": "github_repository_stars",
+      "count": 30258,
+      "fresh_observation": true,
+      "activity_at": "2026-12-31T04:45:42+00:00",
+      "comments": 0,
+      "star_change": 1,
+      "observation_hours": 1.19
+    },
+    {
+      "source_id": "2de362b37337e883",
+      "url": "https://github.com/Fincept-Corporation/FinceptTerminal",
+      "signal_type": "hacker_news_points",
+      "count": 3,
+      "fresh_observation": true,
+      "comments": 2
+    },
+    {
+      "source_id": "1c85b8de787ae96c",
+      "url": "https://github.com/moysesinsan23/clickup-full-bajaren",
+      "signal_type": "github_repository_stars",
+      "count": 133,
+      "fresh_observation": true,
+      "activity_at": "2026-12-31T01:25:11+00:00",
+      "comments": 0,
+      "star_change": 0,
+      "observation_hours": 1.19
+    },
+    {
+      "source_id": "16c9f5497dae09c1",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT",
+      "signal_type": "github_repository_stars",
+      "count": 188835,
+      "fresh_observation": true,
+      "activity_at": "2026-12-31T05:47:28+00:00",
+      "comments": 0,
+      "star_change": -1,
+      "observation_hours": 1.19
+    },
+    {
+      "source_id": "88cc18d3d58e4bfd",
+      "url": "https://github.com/deepseek-ai/deepseek-harness",
+      "signal_type": "github_repository_stars",
+      "count": 303098,
+      "fresh_observation": true,
+      "activity_at": "2026-12-29T13:05:22+00:00",
+      "comments": 0,
+      "star_change": 27,
+      "observation_hours": 1.19
+    },
+    {
+      "source_id": "757d2dc7ac4f64b9",
+      "url": "https://opennoe.com/",
+      "signal_type": "hacker_news_points",
+      "count": 1,
+      "fresh_observation": true,
+      "comments": 2
+    },
+    {
+      "source_id": "0449f3ea2bdb35e8",
+      "url": "https://sekor.eu.org/vibe-ml/",
+      "signal_type": "hacker_news_points",
+      "count": 1,
+      "fresh_observation": true,
+      "comments": 1
+    },
+    {
+      "source_id": "0a41148a11d40ce6",
+      "url": "https://github.com/microsoft/generative-ai-for-beginners",
+      "signal_type": "github_repository_stars",
+      "count": 126300,
+      "fresh_observation": true,
+      "activity_at": "2026-12-31T03:42:43+00:00",
+      "comments": 0,
+      "star_change": 2,
+      "observation_hours": 1.19
+    },
+    {
+      "source_id": "1b992a1e33483678",
+      "url": "https://github.com/activepieces/activepieces",
+      "signal_type": "github_repository_stars",
+      "count": 26400,
+      "fresh_observation": true,
+      "activity_at": "2026-12-30T21:52:58+00:00",
+      "comments": 0,
+      "star_change": 0,
+      "observation_hours": 1.19
+    },
+    {
+      "source_id": "c0cee77b871b7013",
+      "url": "https://sidelch.pages.dev/custom-ai-ide-based-on-herdr",
+      "signal_type": "hacker_news_points",
+      "count": 3,
+      "fresh_observation": true,
+      "comments": 0
+    }
+  ],
+  "trend_limitations": "Public cumulative stars, recent discussion and regional search spikes are proxies; no measured global search volume, installed users, or popularity guarantee. Missing feeds are unknown, not zero demand.",
+  "published_candidates_checked": 42,
+  "qualified_topics": 23,
+  "candidate_attempt_policy": "Preserve current signal band and hot-trend priority; within band use bounded evidence feasibility, then early alternative evidence class.",
+  "completion_candidates": [
+    {
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "resumable": false
+    },
+    {
+      "topic_id": "686316b7e5a12ce6fc0197b2",
+      "resumable": false
+    },
+    {
+      "topic_id": "4eae987d02c252cc3f742116",
+      "resumable": false
+    },
+    {
+      "topic_id": "62308a6a578d72c251929de9",
+      "resumable": false
+    },
+    {
+      "topic_id": "b2eef5d44a504034964bf2a9",
+      "resumable": false
+    },
+    {
+      "topic_id": "4aae1b6dfb5be489948e93d1",
+      "resumable": false
+    },
+    {
+      "topic_id": "2585aaec9d8feccb73e54f29",
+      "resumable": false
+    },
+    {
+      "topic_id": "c3acacabbe1ae697103bfcfd",
+      "resumable": false
+    },
+    {
+      "topic_id": "82e95bd249f27e9b1bed9900",
+      "resumable": false
+    },
+    {
+      "topic_id": "84175edb447e850238268bdc",
+      "resumable": false
+    },
+    {
+      "topic_id": "5858817403b2e421652785ed",
+      "resumable": false
+    },
+    {
+      "topic_id": "07c682f5b9a28fa76511b22d",
+      "resumable": false
+    },
+    {
+      "topic_id": "2b868e2b0648526b93af5942",
+      "resumable": false
+    },
+    {
+      "topic_id": "7fa6b4f6d8ab65ad6d99ef90",
+      "resumable": false
+    },
+    {
+      "topic_id": "e669c9d5dc8a123d17874058",
+      "resumable": false
+    },
+    {
+      "topic_id": "e768fc11f845f17dde326222",
+      "resumable": false
+    },
+    {
+      "topic_id": "8397c3dd900b833254e1432f",
+      "resumable": false
+    },
+    {
+      "topic_id": "ceb8548d211beba347597294",
+      "resumable": false
+    },
+    {
+      "topic_id": "192cb8f1c72adcf770cb1329",
+      "resumable": false
+    },
+    {
+      "topic_id": "f1be099a91469226fa9f7a3f",
+      "resumable": false
+    },
+    {
+      "topic_id": "e53849522d790c870f09fe5d",
+      "resumable": false
+    },
+    {
+      "topic_id": "cd1c4d5df14ed88fd19b2f98",
+      "resumable": false
+    },
+    {
+      "topic_id": "5a9da68754a2a1eda34a7480",
+      "resumable": false
+    }
+  ],
+  "candidate_budget": {
+    "primary_manuscripts": 3,
+    "fallback_manuscripts": 3,
+    "manuscripts": 6,
+    "research_candidates": 12,
+    "goal": 1,
+    "manuscripts_attempted": 0,
+    "research_attempted": 2,
+    "same_run_recovery_attempts": 0,
+    "goal_met": false
+  },
+  "completion_dispatch": [],
+  "work_capacity_checks": [
+    {
+      "estimated_minimum_stage_requests": 12,
+      "rough_pacing_estimate_seconds": 0.0,
+      "local_rate_window_wait_seconds": 0.0,
+      "provider_recovery_wait_seconds": 0.0,
+      "completion": false,
+      "eligible_models": [
+        "gemini-3.5-flash-lite"
+      ],
+      "local_remaining_responses_upper_bound": 242,
+      "next_available_delay_seconds": 0.0,
+      "wait_capacity_seconds": 240.0
+    },
+    {
+      "estimated_minimum_stage_requests": 12,
+      "rough_pacing_estimate_seconds": 0.0,
+      "local_rate_window_wait_seconds": 0.0,
+      "provider_recovery_wait_seconds": 120.8,
+      "completion": false,
+      "eligible_models": [
+        "gemini-3.5-flash-lite"
+      ],
+      "local_remaining_responses_upper_bound": 239,
+      "next_available_delay_seconds": 0.0,
+      "wait_capacity_seconds": 118.97
+    }
+  ],
+  "candidate_admission": [
+    {
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "decision": "admitted",
+      "remaining_seconds": 2097.37,
+      "candidate_seconds": 1050.0,
+      "estimated_minimum_seconds": 300.0,
+      "current_run_recovery": false
+    },
+    {
+      "topic_id": "686316b7e5a12ce6fc0197b2",
+      "decision": "admitted",
+      "remaining_seconds": 1835.83,
+      "candidate_seconds": 1050.0,
+      "estimated_minimum_seconds": 300.0,
+      "current_run_recovery": false
+    }
+  ],
+  "project_document_checks": [
+    {
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md",
+      "status": "fetched",
+      "source_id": "0b44a20daa3d1f25"
+    },
+    {
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/README.zh.md",
+      "status": "fetched",
+      "source_id": "12de2677d7f8551e"
+    },
+    {
+      "topic_id": "686316b7e5a12ce6fc0197b2",
+      "url": "https://blog.github.com/security/",
+      "status": "fetched",
+      "source_id": "a9dc05f0a17d340b"
+    }
+  ],
+  "model_routing": [
+    {
+      "stage": "research_brief",
+      "order": [
+        "gemini-3.5-flash-lite"
+      ],
+      "deferred": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "delay_seconds": 0.0,
+          "reason": "observed_responses_reached_provider_rpd"
+        },
+        {
+          "model": "gemini-3.6-flash",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-3.8-flash",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-helium",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-4-hydrogen",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "delay_seconds": 8472.25,
+          "reason": "HTTP_404"
+        }
+      ]
+    },
+    {
+      "stage": "research_brief",
+      "order": [
+        "gemini-3.5-flash-lite"
+      ],
+      "deferred": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "delay_seconds": 0.0,
+          "reason": "observed_responses_reached_provider_rpd"
+        },
+        {
+          "model": "gemini-3.6-flash",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-3.8-flash",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-helium",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-4-hydrogen",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "delay_seconds": 8348.36,
+          "reason": "HTTP_404"
+        }
+      ]
+    },
+    {
+      "stage": "prewrite_integrity",
+      "order": [
+        "gemini-3.5-flash-lite"
+      ],
+      "deferred": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "delay_seconds": 0.0,
+          "reason": "observed_responses_reached_provider_rpd"
+        },
+        {
+          "model": "gemini-3.6-flash",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-3.8-flash",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-helium",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-4-hydrogen",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "delay_seconds": 8344.34,
+          "reason": "HTTP_404"
+        }
+      ]
+    },
+    {
+      "stage": "draft_blueprint",
+      "order": [
+        "gemini-3.5-flash-lite"
+      ],
+      "deferred": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "delay_seconds": 0.0,
+          "reason": "observed_responses_reached_provider_rpd"
+        },
+        {
+          "model": "gemini-3.6-flash",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-3.8-flash",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-helium",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-4-hydrogen",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "delay_seconds": 8341.23,
+          "reason": "HTTP_404"
+        }
+      ]
+    },
+    {
+      "stage": "draft_sections_1_2_a1",
+      "order": [
+        "gemini-3.5-flash-lite"
+      ],
+      "deferred": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "delay_seconds": 0.0,
+          "reason": "observed_responses_reached_provider_rpd"
+        },
+        {
+          "model": "gemini-3.6-flash",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-3.8-flash",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-helium",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-4-hydrogen",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "delay_seconds": 8334.0,
+          "reason": "HTTP_404"
+        }
+      ]
+    },
+    {
+      "stage": "research_brief",
+      "order": [
+        "gemini-3.5-flash-lite"
+      ],
+      "deferred": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "delay_seconds": 0.0,
+          "reason": "observed_responses_reached_provider_rpd"
+        },
+        {
+          "model": "gemini-3.6-flash",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-3.8-flash",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-helium",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-4-hydrogen",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "delay_seconds": 8212.26,
+          "reason": "HTTP_404"
+        }
+      ]
+    },
+    {
+      "stage": "research_finding_repair_1",
+      "order": [
+        "gemini-3.5-flash-lite"
+      ],
+      "deferred": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "delay_seconds": 0.0,
+          "reason": "observed_responses_reached_provider_rpd"
+        },
+        {
+          "model": "gemini-3.6-flash",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-3.8-flash",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-helium",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-4-hydrogen",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "delay_seconds": 8208.46,
+          "reason": "HTTP_404"
+        }
+      ]
+    },
+    {
+      "stage": "prewrite_integrity",
+      "order": [
+        "gemini-3.5-flash-lite"
+      ],
+      "deferred": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "delay_seconds": 0.0,
+          "reason": "observed_responses_reached_provider_rpd"
+        },
+        {
+          "model": "gemini-3.6-flash",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-3.8-flash",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-helium",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-4-hydrogen",
+          "delay_seconds": 0.0,
+          "reason": "provider_model_daily_quota"
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "delay_seconds": 8207.15,
+          "reason": "HTTP_404"
+        }
+      ]
+    }
+  ],
+  "recovery_budget": {
+    "run_limit_seconds": 480,
+    "candidate_limit_seconds": 240,
+    "run_wait_seconds": 241.03,
+    "candidate_wait_seconds": 120.8,
+    "completion_reserve_seconds": 120.0,
+    "by_reason": {
+      "provider_recovery": 120.8,
+      "candidate_switch": 120.23
+    }
+  },
+  "recovery_retries": [
+    {
+      "stage": "research_brief",
+      "wave": 1,
+      "wait_seconds": 120.8,
+      "kind": "normal_retry",
+      "remaining_seconds": 1971.45
+    }
+  ],
+  "recovery_budget_events": [
+    {
+      "stage": "draft_sections_1_2_a1",
+      "candidate": "527ecc8007b0b3c7861fe943",
+      "requested_wait_seconds": 120.22,
+      "run_wait_seconds": 120.8,
+      "candidate_wait_seconds": 120.8,
+      "decision": "defer_without_bypassing_rate_limit",
+      "reason": "provider_recovery",
+      "completion_mode": false,
+      "remaining_wait_capacity": 119.2
+    },
+    {
+      "stage": "prewrite_integrity",
+      "candidate": "686316b7e5a12ce6fc0197b2",
+      "requested_wait_seconds": 120.64,
+      "run_wait_seconds": 241.03,
+      "candidate_wait_seconds": 0.0,
+      "decision": "defer_without_bypassing_rate_limit",
+      "reason": "provider_recovery",
+      "completion_mode": false,
+      "remaining_wait_capacity": 118.97
+    }
+  ],
+  "candidate_deferrals": [
+    {
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "stage": "draft_sections_1_2_a1",
+      "status": "deferred_provider",
+      "failure_type": "ProviderUnavailable",
+      "disposition": "archived_not_queued"
+    },
+    {
+      "topic_id": "686316b7e5a12ce6fc0197b2",
+      "stage": "prewrite_integrity",
+      "status": "deferred_provider",
+      "failure_type": "ProviderUnavailable",
+      "disposition": "archived_not_queued"
+    }
+  ],
+  "provider_candidate_switches": 1,
+  "candidate_recovery": [
+    {
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "action": "switch_current_candidate",
+      "wait_seconds": 119.98
+    }
+  ],
+  "candidate_runtime": [
+    {
+      "topic_id": "527ecc8007b0b3c7861fe943",
+      "elapsed_seconds": 261.38,
+      "api_requests": 5,
+      "reached_review": false,
+      "current_run_recovery": false,
+      "remaining_seconds": 1835.99
+    },
+    {
+      "topic_id": "686316b7e5a12ce6fc0197b2",
+      "elapsed_seconds": 7.16,
+      "api_requests": 3,
+      "reached_review": false,
+      "current_run_recovery": false,
+      "remaining_seconds": 1828.68
+    }
+  ],
+  "research_finding_repairs": [
+    {
+      "topic_id": "686316b7e5a12ce6fc0197b2",
+      "wave": 1,
+      "requested_indices": [
+        2,
+        3
+      ],
+      "accepted_indices": [
+        2
+      ],
+      "rejection_details": [],
+      "remaining_errors": []
+    }
+  ],
+  "generation_metrics": {
+    "attempted_manuscripts": 0,
+    "machine_accepted": 0,
+    "acceptance_rate": 0.0,
+    "quality_bypass_allowed": false,
+    "human_approved": null,
+    "publication_state": "unconfirmed",
+    "strict_audits": 0,
+    "strict_audits_passed": 0,
+    "audit_record_defects": 0,
+    "strict_content_findings": 0,
+    "audit_recovery_responses": 0,
+    "model_transport_successes": 5,
+    "model_contract_failures": 0,
+    "candidate_deferrals": 2,
+    "same_run_completion_attempts": 0,
+    "audit_to_content_escalations": 0,
+    "equivalent_retry_skips": 0,
+    "semantic_transactions_committed": 0,
+    "rate_window_wait_seconds": 0,
+    "reserve_rebalances": 0,
+    "cumulative_wait_seconds": 241.03,
+    "provider_failed_seconds": 5.37,
+    "recovery_wait_seconds": 120.8,
+    "stage_costs": {
+      "research": {
+        "requests": 4,
+        "successes": 3,
+        "contract_failures": 0,
+        "seconds": 11.34,
+        "input_bytes": 154173,
+        "reported_tokens": 26101
+      },
+      "prewrite_integrity": {
+        "requests": 2,
+        "successes": 1,
+        "contract_failures": 0,
+        "seconds": 3.96,
+        "input_bytes": 75006,
+        "reported_tokens": 10557
+      },
+      "draft_blueprint": {
+        "requests": 1,
+        "successes": 1,
+        "contract_failures": 0,
+        "seconds": 7.16,
+        "input_bytes": 41875,
+        "reported_tokens": 10829
+      },
+      "draft_sections": {
+        "requests": 1,
+        "successes": 0,
+        "contract_failures": 0,
+        "seconds": 0.84,
+        "input_bytes": 45122,
+        "reported_tokens": 0
+      }
+    },
+    "source_overlap_rejections": 0,
+    "api_requests_per_ready_article": null,
+    "tokens_per_ready_article": null
+  },
+  "budget": {
+    "policy": "provider_per_model",
+    "pacific_day": "2026-12-30",
+    "aggregate_request_cap": null,
+    "per_run_request_cap": null,
+    "accounted_requests": 954,
+    "provider_daily_blocked": false,
+    "next_reset_local": "2026-12-31T15:00:00+07:00",
+    "next_reset_utc": "2026-12-31T08:00:00+00:00",
+    "usage_note": "Local observations since upgrade, not live AI Studio counters; failed attempts may also count at Google. Legacy aggregate reservations are audit only.",
+    "models": [
+      {
+        "model": "gemini-3.5-flash-lite",
+        "rpm": 15,
+        "tpm": 250000,
+        "rpd": 500,
+        "local_attempts": 328,
+        "local_responses": 263,
+        "remaining_rpd_upper_bound": 237,
+        "input_tokens_reported": 2795681,
+        "total_tokens_reported": 2985289,
+        "provider_daily_blocked": false,
+        "daily_skip_reason": null,
+        "cooldown_until": "2026-12-31T05:57:54.794024+00:00"
+      },
+      {
+        "model": "gemini-3.1-flash-lite",
+        "rpm": 15,
+        "tpm": 250000,
+        "rpd": 500,
+        "local_attempts": 543,
+        "local_responses": 500,
+        "remaining_rpd_upper_bound": 0,
+        "input_tokens_reported": 5642850,
+        "total_tokens_reported": 6083089,
+        "provider_daily_blocked": false,
+        "daily_skip_reason": "observed_responses_reached_provider_rpd",
+        "cooldown_until": null
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "rpm": 5,
+        "tpm": 250000,
+        "rpd": 20,
+        "local_attempts": 22,
+        "local_responses": 12,
+        "remaining_rpd_upper_bound": 0,
+        "input_tokens_reported": 145167,
+        "total_tokens_reported": 184057,
+        "provider_daily_blocked": true,
+        "daily_skip_reason": "provider_model_daily_quota",
+        "cooldown_until": "2026-12-30T16:14:17.039574+00:00"
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "rpm": 5,
+        "tpm": 250000,
+        "rpd": 20,
+        "local_attempts": 23,
+        "local_responses": 0,
+        "remaining_rpd_upper_bound": 0,
+        "input_tokens_reported": 0,
+        "total_tokens_reported": 0,
+        "provider_daily_blocked": true,
+        "daily_skip_reason": "provider_model_daily_quota",
+        "cooldown_until": "2026-12-30T18:38:58.807189+00:00"
+      },
+      {
+        "model": "gemini-helium",
+        "rpm": 5,
+        "tpm": 250000,
+        "rpd": 20,
+        "local_attempts": 18,
+        "local_responses": 12,
+        "remaining_rpd_upper_bound": 0,
+        "input_tokens_reported": 142797,
+        "total_tokens_reported": 195101,
+        "provider_daily_blocked": true,
+        "daily_skip_reason": "provider_model_daily_quota",
+        "cooldown_until": "2026-12-30T16:06:30.423314+00:00"
+      },
+      {
+        "model": "gemini-4-hydrogen",
+        "rpm": 5,
+        "tpm": 250000,
+        "rpd": 20,
+        "local_attempts": 19,
+        "local_responses": 2,
+        "remaining_rpd_upper_bound": 0,
+        "input_tokens_reported": 23979,
+        "total_tokens_reported": 29479,
+        "provider_daily_blocked": true,
+        "daily_skip_reason": "provider_model_daily_quota",
+        "cooldown_until": "2026-12-30T16:28:35.916156+00:00"
+      },
+      {
+        "model": "gemini-3-flash-preview",
+        "rpm": 5,
+        "tpm": 250000,
+        "rpd": 20,
+        "local_attempts": 1,
+        "local_responses": 0,
+        "remaining_rpd_upper_bound": 20,
+        "input_tokens_reported": 0,
+        "total_tokens_reported": 0,
+        "provider_daily_blocked": false,
+        "daily_skip_reason": null,
+        "cooldown_until": "2026-12-31T08:12:40.472536+00:00"
+      }
+    ]
+  },
+  "pending_topics": 0,
+  "finished_at": "2026-12-31T05:55:54.881429+00:00",
+  "duration_seconds": 391.33
+}
