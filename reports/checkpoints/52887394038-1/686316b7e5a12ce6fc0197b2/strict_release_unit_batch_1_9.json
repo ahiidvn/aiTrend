@@ -1,0 +1,228 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_unit_batch_1_9",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.8",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T02:36:27.883046+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T02:40:41.068007+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "requested_ids": [
+      "conclusion:1",
+      "limitations:1"
+    ],
+    "mode": "unit_batch",
+    "raw": {
+      "units": [
+        {
+          "unit_id": "conclusion:1",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "@a:e9cc8ae110173609c0ba",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:1419992269d5b97b2450",
+              "reason": "The claim reflects the expert's view on limiting access to AI agents through deterministic policies.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [
+            {
+              "article_excerpt": "@a:39b2b3aaa53f8e775802",
+              "kind": "editorial_recommendation",
+              "reason": "The statement reflects a strategic suggestion for defensive mindsets."
+            }
+          ],
+          "reason": "The unit accurately attributes the necessity for human-reviewable deterministic policies in AI agents to the subject, while correctly framing the remainder as a normative editorial suggestion regarding defensive security posture.",
+          "correction": ""
+        },
+        {
+          "unit_id": "limitations:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "@a:a3354b39799db288b30e",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:b7803d9b5b2b2945500b",
+              "reason": "The manuscript identifies the text as an interview and discussion of concepts rather than a technical product manual.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            },
+            {
+              "article_excerpt": "@a:aad46ebf09d7f13ef467",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:72f08eb5d8023934b2ed",
+              "reason": "The source material discusses the subject's inquiries and interviews without providing proprietary architectural documentation.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "The claims are supported by the nature of the source material as an interview transcript. The manuscript correctly identifies the scope of the information provided.",
+          "correction": ""
+        }
+      ]
+    },
+    "resolved": {
+      "units": [
+        {
+          "unit_id": "conclusion:1",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "Quyết định của bạn là liệu có sẵn sàng đầu tư thiết kế các 'bẫy' này để tăng khả năng quan sát hay vẫn duy trì mô hình cấp quyền rộng mà thiếu sự kiểm soát.",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "He sees AI agents being handed broad access and wants deterministic policies a human can review.",
+              "reason": "The claim reflects the expert's view on limiting access to AI agents through deterministic policies.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [
+            {
+              "article_excerpt": "Việc bảo vệ AI không nằm ở một công cụ ma thuật, mà nằm ở tư duy phòng thủ chủ động.",
+              "kind": "editorial_recommendation",
+              "reason": "The statement reflects a strategic suggestion for defensive mindsets."
+            }
+          ],
+          "reason": "The unit accurately attributes the necessity for human-reviewable deterministic policies in AI agents to the subject, while correctly framing the remainder as a normative editorial suggestion regarding defensive security posture.",
+          "correction": ""
+        },
+        {
+          "unit_id": "limitations:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "Các hướng dẫn trong bài mang tính tư duy chiến lược, không phải tài liệu kỹ thuật về một sản phẩm honeypot cụ thể.",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:b7803d9b5b2b2945500b",
+              "reason": "The manuscript identifies the text as an interview and discussion of concepts rather than a technical product manual.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            },
+            {
+              "article_excerpt": "Thông tin về kiến trúc hệ thống giả của Niels Provos không được công bố chi tiết.",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "to be thousands of them, each with its own convincing operating system and services. In 2026, he wondered what a modern honeypot for AI agents would look like. Agents can misbehave because of prompt injection or intent drift over multiple turns, and many people run",
+              "reason": "The source material discusses the subject's inquiries and interviews without providing proprietary architectural documentation.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "The claims are supported by the nature of the source material as an interview transcript. The manuscript correctly identifies the scope of the information provided.",
+          "correction": ""
+        }
+      ]
+    }
+  }
+}

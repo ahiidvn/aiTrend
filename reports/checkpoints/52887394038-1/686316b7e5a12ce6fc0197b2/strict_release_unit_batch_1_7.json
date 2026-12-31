@@ -1,0 +1,194 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_unit_batch_1_7",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.8",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T02:36:27.883046+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T02:40:41.068007+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "requested_ids": [
+      "section_3:1",
+      "section_4:2"
+    ],
+    "mode": "unit_batch",
+    "raw": {
+      "units": [
+        {
+          "unit_id": "section_3:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "@a:49e26d83650b1989a235",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:36d019428fe4e1d597bb",
+              "reason": "Nguồn xác nhận khái niệm honeypot là các hệ thống giả nhằm thu hút kẻ tấn công.",
+              "correction": "none",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "Nội dung phản ánh đúng các thông tin về khái niệm honeypot dựa trên bằng chứng cung cấp.",
+          "correction": "none"
+        },
+        {
+          "unit_id": "section_4:2",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "@a:aca00453d8b3f39e3ac8",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:1419992269d5b97b2450",
+              "reason": "Nguồn xác nhận yêu cầu về chính sách xác định cho AI agent thay vì trao quyền hạn quá rộng.",
+              "correction": "none",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "Các khẳng định thực tế trong đoạn văn được hỗ trợ bởi nguồn được trích dẫn.",
+          "correction": "none"
+        }
+      ]
+    },
+    "resolved": {
+      "units": [
+        {
+          "unit_id": "section_3:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "Ý tưởng này xuất phát từ cách Niels Provos thực hiện với các hệ thống bẫy giả: thay vì cố gắng chặn mọi hành vi, bạn tạo ra các trang web hoặc tài nguyên giả với những nội dung hấp dẫn để đánh lạc hướng [fa13e0a87dca4e65].",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "like fake servers, files, or websites, that exist only to attract attackers.",
+              "reason": "Nguồn xác nhận khái niệm honeypot là các hệ thống giả nhằm thu hút kẻ tấn công.",
+              "correction": "none",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "Nội dung phản ánh đúng các thông tin về khái niệm honeypot dựa trên bằng chứng cung cấp.",
+          "correction": "none"
+        },
+        {
+          "unit_id": "section_4:2",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "Quan trọng hơn, honeypot không bao giờ thay thế được các biện pháp kiểm soát quyền truy cập cơ bản.",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "He sees AI agents being handed broad access and wants deterministic policies a human can review.",
+              "reason": "Nguồn xác nhận yêu cầu về chính sách xác định cho AI agent thay vì trao quyền hạn quá rộng.",
+              "correction": "none",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "Các khẳng định thực tế trong đoạn văn được hỗ trợ bởi nguồn được trích dẫn.",
+          "correction": "none"
+        }
+      ]
+    }
+  }
+}

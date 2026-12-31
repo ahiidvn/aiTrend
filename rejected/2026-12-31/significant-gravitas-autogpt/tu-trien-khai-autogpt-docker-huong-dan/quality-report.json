@@ -1,0 +1,509 @@
+{
+  "status": "rejected",
+  "topic_score": 83.0,
+  "quality_score": null,
+  "review": {
+    "stage": "local_preflight",
+    "quality_score": null,
+    "gate_passed": false,
+    "gate_errors": [
+      "Deep editorial prose insufficient",
+      "Insufficient or duplicate headings",
+      "Too few distinct editorial sections",
+      "Too many underdeveloped sections",
+      "workflow_1: Command step lacks a recognizable executable invocation"
+    ],
+    "deterministic_errors": [
+      "Deep editorial prose insufficient",
+      "Insufficient or duplicate headings",
+      "Too few distinct editorial sections",
+      "Too many underdeveloped sections",
+      "workflow_1: Command step lacks a recognizable executable invocation"
+    ],
+    "content_audit": {
+      "depth": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 1366,
+        "introduction_words": 131,
+        "conclusion_words": 124,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Sự đánh đổi: Nền tảng quản lý so với tự triển khai",
+            "words": 323,
+            "paragraph_words": [
+              104,
+              125,
+              94
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Chuẩn bị hạ tầng Docker cho AutoGPT",
+            "words": 478,
+            "paragraph_words": [
+              104,
+              109,
+              145,
+              120
+            ],
+            "developed_paragraphs": 4,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Cấu hình bảo mật và biến môi trường",
+            "words": 310,
+            "paragraph_words": [
+              98,
+              107,
+              105
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 3,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Khởi tạo môi trường",
+            "kind": "command",
+            "context_words": {
+              "input": 7,
+              "expected_output": 15,
+              "validation": 15,
+              "handoff": 14
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Khởi chạy hệ thống",
+            "kind": "command",
+            "context_words": {
+              "input": 4,
+              "expected_output": 13,
+              "validation": 10,
+              "handoff": 10
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 3,
+            "title": "Xác thực quyền quản trị viên",
+            "kind": "command",
+            "context_words": {
+              "input": 9,
+              "expected_output": 6,
+              "validation": 17,
+              "handoff": 10
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 314,
+        "errors": [
+          "Deep editorial prose insufficient",
+          "Too few distinct editorial sections",
+          "Too many underdeveloped sections"
+        ]
+      },
+      "policy_version": "3.2.8",
+      "narrative_words": 1366,
+      "section_narrative_words": [
+        323,
+        478,
+        310
+      ],
+      "prompt_words": 58,
+      "repeated_long_sentence_count": 0,
+      "near_duplicate_paragraphs": 0,
+      "repeated_word_ratio": 0.0,
+      "generic_headings": [],
+      "potential_boilerplate_count": 0,
+      "keyword": "tự triển khai AutoGPT",
+      "exact_keyword_occurrences": 1,
+      "errors": [
+        "Deep editorial prose insufficient",
+        "Too few distinct editorial sections",
+        "Too many underdeveloped sections"
+      ],
+      "warnings": [],
+      "source_overlap": {
+        "method": "12-token contiguous overlap; prose only; collected evidence only",
+        "narrative_tokens": 1366,
+        "matched_tokens": 0,
+        "matched_ratio": 0.0,
+        "sources": [],
+        "errors": [],
+        "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+      },
+      "publication_checks": {
+        "errors": [
+          "workflow_1: Command step lacks a recognizable executable invocation"
+        ],
+        "command_evidence": [
+          {
+            "block_id": "workflow_2",
+            "command": "docker run -d --name autogpt --restart unless-stopped --shm-size 2g --ulimit nofile=65536:65536 --log-driver json-file --log-opt max-size=50m --log-opt max-file=5 -p 127.0.0.1:3000:3000 -e AUTOGPT_PUBLIC_URL=http://localhost:3000 -v autogpt-data:/data significantgravitas/autogpt:latest",
+            "source_ids": [
+              "16c9f5497dae09c1",
+              "4e46fb638ffabee8"
+            ],
+            "scope": "complete_invocation",
+            "status": "documented"
+          }
+        ],
+        "workflow_classification": [
+          {
+            "block_id": "workflow_1",
+            "declared_kind": "command",
+            "detected_kind": "command"
+          },
+          {
+            "block_id": "workflow_2",
+            "declared_kind": "command",
+            "detected_kind": "command"
+          },
+          {
+            "block_id": "workflow_3",
+            "declared_kind": "command",
+            "detected_kind": "command"
+          }
+        ],
+        "syntax_checks": [
+          {
+            "block_id": "workflow_2",
+            "command": "docker run -d --name autogpt --restart unless-stopped --shm-size 2g --ulimit nofile=65536:65536 --log-driver json-file --log-opt max-size=50m --log-opt max-file=5 -p 127.0.0.1:3000:3000 -e AUTOGPT_PUBLIC_URL=http://localhost:3000 -v autogpt-data:/data significantgravitas/autogpt:latest",
+            "status": "parsed",
+            "scope": "bash parse only"
+          },
+          {
+            "block_id": "workflow_3",
+            "command": "docker exec autogpt autogpt-admin promote [email_cua_ban]",
+            "status": "parsed",
+            "scope": "bash parse only"
+          }
+        ],
+        "scope": "Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim."
+      },
+      "format_locations": [],
+      "verbatim_overlap_locations": {
+        "threshold_tokens": 20,
+        "matched_token_count": 0,
+        "locations": [],
+        "blocking_blocks": [],
+        "errors": []
+      }
+    },
+    "writing_contract": {
+      "minimum_total_words": 1500,
+      "target_total_words": 2000,
+      "minimum_narrative_words": 1500,
+      "target_narrative_words": 2000,
+      "minimum_sections": 4,
+      "target_sections": 7,
+      "target_words_per_section": 303,
+      "workflow_required": true,
+      "require_three_ai_prompts": false,
+      "minimum_ai_prompt_words": 0,
+      "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+      "minimum_developed_sections": 4,
+      "minimum_section_words": 140,
+      "minimum_paragraph_words": 35,
+      "minimum_developed_paragraphs": 2,
+      "target_ai_prompt_words": null,
+      "prompt_fields": {},
+      "minimum_ai_steps": 0,
+      "minimum_workflow_steps": 1,
+      "minimum_workflow_context_words": 0,
+      "prompt_format_policy": "adaptive",
+      "preferred_sections": 6,
+      "maximum_sections": 8,
+      "depth_profile": "deep",
+      "depth_measurement": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 1366,
+        "introduction_words": 131,
+        "conclusion_words": 124,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Sự đánh đổi: Nền tảng quản lý so với tự triển khai",
+            "words": 323,
+            "paragraph_words": [
+              104,
+              125,
+              94
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Chuẩn bị hạ tầng Docker cho AutoGPT",
+            "words": 478,
+            "paragraph_words": [
+              104,
+              109,
+              145,
+              120
+            ],
+            "developed_paragraphs": 4,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Cấu hình bảo mật và biến môi trường",
+            "words": 310,
+            "paragraph_words": [
+              98,
+              107,
+              105
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 3,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Khởi tạo môi trường",
+            "kind": "command",
+            "context_words": {
+              "input": 7,
+              "expected_output": 15,
+              "validation": 15,
+              "handoff": 14
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Khởi chạy hệ thống",
+            "kind": "command",
+            "context_words": {
+              "input": 4,
+              "expected_output": 13,
+              "validation": 10,
+              "handoff": 10
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 3,
+            "title": "Xác thực quyền quản trị viên",
+            "kind": "command",
+            "context_words": {
+              "input": 9,
+              "expected_output": 6,
+              "validation": 17,
+              "handoff": 10
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 314,
+        "errors": [
+          "Deep editorial prose insufficient",
+          "Too few distinct editorial sections",
+          "Too many underdeveloped sections"
+        ]
+      },
+      "actual_total_words": 1568,
+      "actual_narrative_words": 1366,
+      "missing_total_words": 0,
+      "missing_narrative_words": 134,
+      "section_words": [
+        323,
+        478,
+        310
+      ],
+      "workflow_steps": [
+        {
+          "index": 1,
+          "kind": "command",
+          "words": 3,
+          "context_words": 51,
+          "validation_words": 15
+        },
+        {
+          "index": 2,
+          "kind": "command",
+          "words": 48,
+          "context_words": 37,
+          "validation_words": 10
+        },
+        {
+          "index": 3,
+          "kind": "command",
+          "words": 7,
+          "context_words": 42,
+          "validation_words": 17
+        }
+      ]
+    },
+    "editorial_version": "3.2.8",
+    "review_skipped": true,
+    "source_policy": "project_primary_only",
+    "review_rounds": [],
+    "score_change": null,
+    "resumed_revision": false,
+    "required_threshold": 90,
+    "research_dossier": {
+      "source_count": 3,
+      "independent_publishers": [
+        "github:significant-gravitas"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "16c9f5497dae09c1",
+          "type": "github_repository_stars",
+          "count": 188836,
+          "observed_at": "2026-12-31T02:36:54.475527+00:00",
+          "signal_url": "https://github.com/Significant-Gravitas/AutoGPT",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2026-12-31T02:32:05+00:00",
+            "comments": 0,
+            "star_change": 5,
+            "observation_hours": 8.08
+          }
+        }
+      ]
+    },
+    "editorial_plan": {
+      "thesis": "Việc tự triển khai (self-host) AutoGPT mang lại quyền kiểm soát hạ tầng và mô hình nhưng đòi hỏi người dùng phải trực tiếp quản lý bảo mật, cấu hình môi trường và các bản cập nhật, khác biệt hoàn toàn với dịch vụ nền tảng trả phí của AutoGPT.",
+      "reader_decision": "Người dùng cần cân nhắc giữa sự tiện lợi của nền tảng được quản lý (AutoGPT Platform) và khả năng tùy biến sâu, quản trị hạ tầng khi tự triển khai trên Docker.",
+      "counterargument": "Tự triển khai giúp giảm phụ thuộc vào hạ tầng dịch vụ bên ngoài và chi phí subscription, nhưng rủi ro nằm ở việc cấu hình sai các biến môi trường nhạy cảm như ENCRYPTION_KEY, dẫn đến hệ thống không thể khởi chạy hoặc bảo mật bị xâm phạm.",
+      "tradeoff": "Dùng nền tảng có sẵn tiết kiệm thời gian vận hành và quản lý API key, trong khi self-host yêu cầu kỹ năng kỹ thuật để duy trì container, lưu trữ dữ liệu và bảo mật thông tin đăng nhập mô hình.",
+      "original_contribution": "Đề xuất quy trình nghiệm thu hệ thống sau khi triển khai bằng Docker: 1. Kiểm tra trạng thái các container bằng 'docker compose ps'. 2. Xác thực quyền quản trị viên bằng lệnh 'promote' email cá nhân. 3. Sao lưu tệp '.env' chứa ENCRYPTION_KEY cùng dữ liệu trong thư mục 'data/db/data' để đảm bảo tính sẵn sàng của dữ liệu.",
+      "verification_method": "Người dùng xác nhận triển khai thành công bằng cách kiểm tra log thông qua 'docker compose ps', truy cập được giao diện tại 'http://localhost:3000' và gán thành công quyền admin cho tài khoản cá nhân thông qua Docker CLI.",
+      "finding_assessments": [
+        {
+          "finding_index": 0,
+          "verdict": "supported",
+          "safe_statement": "AutoGPT cung cấp hai phương thức vận hành: nền tảng trả phí được quản lý hoặc tự triển khai trên cơ sở hạ tầng cá nhân.",
+          "boundary": "Việc lựa chọn phụ thuộc vào nhu cầu quản lý hạ tầng và mô hình.",
+          "rationale": "Dữ liệu từ tài liệu GitHub xác nhận sự tồn tại của hai lựa chọn này."
+        },
+        {
+          "finding_index": 1,
+          "verdict": "supported",
+          "safe_statement": "Khi tự triển khai, người dùng chịu trách nhiệm cung cấp thông tin đăng nhập mô hình, cấu hình triển khai và quản lý vận hành.",
+          "boundary": "Áp dụng cho mọi hình thức tự triển khai AutoGPT.",
+          "rationale": "Tài liệu kỹ thuật khẳng định rõ trách nhiệm của người dùng đối với hạ tầng tự quản lý."
+        },
+        {
+          "finding_index": 2,
+          "verdict": "supported",
+          "safe_statement": "Biến môi trường ENCRYPTION_KEY là bắt buộc; backend của AutoGPT Platform sẽ không khởi chạy nếu thiếu biến này.",
+          "boundary": "Dành riêng cho việc thiết lập AutoGPT Platform.",
+          "rationale": "Tài liệu cấu hình nhấn mạnh sự cần thiết của ENCRYPTION_KEY đối với quá trình khởi tạo."
+        }
+      ],
+      "excluded_claims": [
+        "Không đưa ra cam kết về chi phí vận hành cụ thể cho từng mô hình AI.",
+        "Không khẳng định khả năng tự động hóa 100% công việc mà không cần sự can thiệp từ con người.",
+        "Không đưa ra các benchmark hiệu năng so sánh giữa phiên bản tự triển khai và nền tảng quản lý."
+      ],
+      "scope_revisions": [
+        {
+          "field": "reader_outcome",
+          "text": "Độc giả có khả năng đánh giá sự khác biệt giữa hai mô hình vận hành và thực hiện các bước cấu hình cơ bản để chạy hệ thống trên môi trường Docker."
+        },
+        {
+          "field": "practical_scenario",
+          "text": "Thiết lập môi trường AutoGPT trên Docker, chú trọng cấu hình biến bảo mật và quản lý quyền quản trị viên."
+        }
+      ]
+    }
+  },
+  "errors": [
+    "Deep editorial prose insufficient",
+    "Insufficient or duplicate headings",
+    "Too few distinct editorial sections",
+    "Too many underdeveloped sections",
+    "workflow_1: Command step lacks a recognizable executable invocation"
+  ],
+  "warnings": [
+    "Meta description outside editorial target 140–155 characters",
+    "SEO title outside editorial target 50–65 characters"
+  ],
+  "word_count": 1568,
+  "human_reviewed": false,
+  "editorial_version": "3.2.8",
+  "reader_brief": {
+    "audience": "Lập trình viên và người vận hành hệ thống muốn tự động hóa công việc kinh doanh bằng AI agent.",
+    "reader_outcome": "Độc giả có khả năng đánh giá sự khác biệt giữa hai mô hình vận hành và thực hiện các bước cấu hình cơ bản để chạy hệ thống trên môi trường Docker.",
+    "must_answer": [
+      "Tự triển khai khác gì so với dùng nền tảng trả phí?",
+      "Cần chuẩn bị cấu hình gì trước khi chạy Docker?"
+    ],
+    "practical_scenario": "Thiết lập môi trường AutoGPT trên Docker, chú trọng cấu hình biến bảo mật và quản lý quyền quản trị viên.",
+    "verification_plan": "Kiểm tra trạng thái container bằng 'docker compose ps'. Xác nhận quyền truy cập vào giao diện quản trị sau khi chạy lệnh 'promote' cho email cá nhân."
+  }
+}

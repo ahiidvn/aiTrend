@@ -1,0 +1,276 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_gate_batch_1_11",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.8",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T02:36:27.883046+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T02:40:41.068007+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "requested_ids": [
+      "feature_scope",
+      "privacy",
+      "source_coverage",
+      "reader_intent",
+      "information_gain",
+      "editorial_quality",
+      "practical_validation",
+      "topic_and_seo"
+    ],
+    "mode": "gate_batch",
+    "raw": {
+      "gates": [
+        {
+          "gate_id": "feature_scope",
+          "verdict": "pass",
+          "block_id": "limitations",
+          "article_excerpt": "Các hướng dẫn trong bài mang tính tư duy chiến lược, không phải tài liệu kỹ thuật về một sản phẩm honeypot cụ thể.",
+          "source_id": "a9dc05f0a17d340b",
+          "source_excerpt": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+          "reason": "Bài viết làm rõ đây là tài liệu tư duy chiến lược, không phải hướng dẫn kỹ thuật cho sản phẩm cụ thể, đáp ứng yêu cầu phạm vi tính năng.",
+          "correction": "none"
+        },
+        {
+          "gate_id": "privacy",
+          "verdict": "not_applicable",
+          "block_id": "limitations",
+          "article_excerpt": "Thông tin về kiến trúc hệ thống giả của Niels Provos không được công bố chi tiết.",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "to be thousands of them, each with its own convincing operating system and services.",
+          "reason": "Bài viết không yêu cầu hoặc truy cập dữ liệu cá nhân của người dùng, không có chính sách bảo mật để công bố.",
+          "correction": "none"
+        },
+        {
+          "gate_id": "source_coverage",
+          "verdict": "pass",
+          "block_id": "section_1",
+          "article_excerpt": "Một lỗi được giữ kín trong hai mươi bảy năm vẫn mang lại rủi ro phá hủy hệ thống nếu kẻ tấn công tìm ra cách truyền gói tin kích hoạt [fa13e0a87dca4e65].",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "The bug sat undiscovered for 27 years, but that didn't make it harmless. “If anybody knows about it, they can bring any of these machines down with just a packet,” he told me.",
+          "reason": "Các xác nhận về lỗ hổng 27 năm và rủi ro được dẫn chứng chính xác từ tài liệu nguồn.",
+          "correction": "none"
+        },
+        {
+          "gate_id": "reader_intent",
+          "verdict": "pass",
+          "block_id": "workflow_1",
+          "article_excerpt": "Thiết lập điểm truy cập giả (decoy endpoint) để giám sát và điều chỉnh chính sách truy cập cho AI agent tương ứng.",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "I basically created a website with compelling-looking articles and lots of different prompt injections",
+          "reason": "Bài viết cung cấp quy trình tư duy và ví dụ cụ thể về việc triển khai honeypot cho AI agent, trả lời được ý định của người đọc.",
+          "correction": "none"
+        },
+        {
+          "gate_id": "information_gain",
+          "verdict": "pass",
+          "block_id": "section_2",
+          "article_excerpt": "Việc quan sát tương tác với honeypot cung cấp dữ liệu thực tế để tinh chỉnh chính sách bảo mật cho AI agent.",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "wants deterministic policies a human can review.",
+          "reason": "Mỗi phần đều cung cấp thêm thông tin về cách áp dụng honeypot vào bảo mật AI thay vì chỉ lặp lại nội dung cũ.",
+          "correction": "none"
+        },
+        {
+          "gate_id": "editorial_quality",
+          "verdict": "pass",
+          "block_id": "intro",
+          "article_excerpt": "Tư duy bảo mật AI agents: Áp dụng kỹ thuật honeypot trong phát triển",
+          "source_id": "a9dc05f0a17d340b",
+          "source_excerpt": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+          "reason": "Văn phong chuyên nghiệp, ngôn ngữ rõ ràng, không sử dụng biệt ngữ không cần thiết.",
+          "correction": "none"
+        },
+        {
+          "gate_id": "practical_validation",
+          "verdict": "pass",
+          "block_id": "workflow_1",
+          "article_excerpt": "Kiểm tra log truy cập tại endpoint này; nếu có truy cập từ bên ngoài không thuộc luồng dùng thật, đó là hành vi bất thường",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "A honeypot has no real users, so anyone poking at it is probably up to no good, and defenders can watch what they do.",
+          "reason": "Quy trình thiết lập và kiểm tra log được mô tả thực tế, không dựa trên các hành động giả tạo.",
+          "correction": "none"
+        },
+        {
+          "gate_id": "topic_and_seo",
+          "verdict": "pass",
+          "block_id": "metadata",
+          "article_excerpt": "Phân tích cách áp dụng tư duy honeypot truyền thống để bảo vệ các hệ thống AI agents tự động, dựa trên quan điểm từ Niels Provos về việc lường trước rủi ro.",
+          "source_id": "a9dc05f0a17d340b",
+          "source_excerpt": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+          "reason": "Nội dung khớp với chủ đề và ý định tìm kiếm, thông tin được cung cấp đúng nguồn.",
+          "correction": "none"
+        }
+      ]
+    },
+    "resolved": {
+      "gates": [
+        {
+          "gate_id": "feature_scope",
+          "verdict": "pass",
+          "block_id": "limitations",
+          "article_excerpt": "Các hướng dẫn trong bài mang tính tư duy chiến lược, không phải tài liệu kỹ thuật về một sản phẩm honeypot cụ thể.",
+          "source_id": "a9dc05f0a17d340b",
+          "source_excerpt": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+          "reason": "Bài viết làm rõ đây là tài liệu tư duy chiến lược, không phải hướng dẫn kỹ thuật cho sản phẩm cụ thể, đáp ứng yêu cầu phạm vi tính năng.",
+          "correction": "none"
+        },
+        {
+          "gate_id": "privacy",
+          "verdict": "not_applicable",
+          "block_id": "limitations",
+          "article_excerpt": "Thông tin về kiến trúc hệ thống giả của Niels Provos không được công bố chi tiết.",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "to be thousands of them, each with its own convincing operating system and services.",
+          "reason": "Bài viết không yêu cầu hoặc truy cập dữ liệu cá nhân của người dùng, không có chính sách bảo mật để công bố.",
+          "correction": "none"
+        },
+        {
+          "gate_id": "source_coverage",
+          "verdict": "pass",
+          "block_id": "section_1",
+          "article_excerpt": "Một lỗi được giữ kín trong hai mươi bảy năm vẫn mang lại rủi ro phá hủy hệ thống nếu kẻ tấn công tìm ra cách truyền gói tin kích hoạt [fa13e0a87dca4e65].",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "The bug sat undiscovered for 27 years, but that didn't make it harmless. “If anybody knows about it, they can bring any of these machines down with just a packet,” he told me.",
+          "reason": "Các xác nhận về lỗ hổng 27 năm và rủi ro được dẫn chứng chính xác từ tài liệu nguồn.",
+          "correction": "none"
+        },
+        {
+          "gate_id": "reader_intent",
+          "verdict": "pass",
+          "block_id": "workflow_1",
+          "article_excerpt": "Thiết lập điểm truy cập giả (decoy endpoint) để giám sát và điều chỉnh chính sách truy cập cho AI agent tương ứng.",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "I basically created a website with compelling-looking articles and lots of different prompt injections",
+          "reason": "Bài viết cung cấp quy trình tư duy và ví dụ cụ thể về việc triển khai honeypot cho AI agent, trả lời được ý định của người đọc.",
+          "correction": "none"
+        },
+        {
+          "gate_id": "information_gain",
+          "verdict": "pass",
+          "block_id": "section_2",
+          "article_excerpt": "Việc quan sát tương tác với honeypot cung cấp dữ liệu thực tế để tinh chỉnh chính sách bảo mật cho AI agent.",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "wants deterministic policies a human can review.",
+          "reason": "Mỗi phần đều cung cấp thêm thông tin về cách áp dụng honeypot vào bảo mật AI thay vì chỉ lặp lại nội dung cũ.",
+          "correction": "none"
+        },
+        {
+          "gate_id": "editorial_quality",
+          "verdict": "pass",
+          "block_id": "intro",
+          "article_excerpt": "Tư duy bảo mật AI agents: Áp dụng kỹ thuật honeypot trong phát triển",
+          "source_id": "a9dc05f0a17d340b",
+          "source_excerpt": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+          "reason": "Văn phong chuyên nghiệp, ngôn ngữ rõ ràng, không sử dụng biệt ngữ không cần thiết.",
+          "correction": "none"
+        },
+        {
+          "gate_id": "practical_validation",
+          "verdict": "pass",
+          "block_id": "workflow_1",
+          "article_excerpt": "Kiểm tra log truy cập tại endpoint này; nếu có truy cập từ bên ngoài không thuộc luồng dùng thật, đó là hành vi bất thường",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "A honeypot has no real users, so anyone poking at it is probably up to no good, and defenders can watch what they do.",
+          "reason": "Quy trình thiết lập và kiểm tra log được mô tả thực tế, không dựa trên các hành động giả tạo.",
+          "correction": "none"
+        },
+        {
+          "gate_id": "topic_and_seo",
+          "verdict": "pass",
+          "block_id": "metadata",
+          "article_excerpt": "Phân tích cách áp dụng tư duy honeypot truyền thống để bảo vệ các hệ thống AI agents tự động, dựa trên quan điểm từ Niels Provos về việc lường trước rủi ro.",
+          "source_id": "a9dc05f0a17d340b",
+          "source_excerpt": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+          "reason": "Nội dung khớp với chủ đề và ý định tìm kiếm, thông tin được cung cấp đúng nguồn.",
+          "correction": "none"
+        }
+      ]
+    }
+  }
+}

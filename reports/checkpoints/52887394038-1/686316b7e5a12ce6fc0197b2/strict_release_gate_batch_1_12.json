@@ -1,0 +1,171 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_gate_batch_1_12",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.8",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T02:36:27.883046+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T02:40:41.068007+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "requested_ids": [
+      "reader_intent",
+      "information_gain",
+      "editorial_quality"
+    ],
+    "mode": "gate_batch",
+    "raw": {
+      "gates": [
+        {
+          "gate_id": "reader_intent",
+          "verdict": "pass",
+          "block_id": "section_3",
+          "article_excerpt": "@a:e9c8973d0d8670243fca",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "@s:8934e8bfd1769285a29b",
+          "reason": "The manuscript addresses how to use honeypots (decoy endpoints/files) as a proactive defense for AI agents, providing concrete examples of how to monitor unauthorized interaction.",
+          "correction": "None required."
+        },
+        {
+          "gate_id": "information_gain",
+          "verdict": "pass",
+          "block_id": "section_2",
+          "article_excerpt": "@a:b0a76bf4e5775419102c",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "@s:80fb816324861c282f2c",
+          "reason": "The text provides distinct information on the function of honeypots as a monitoring layer rather than a replacement for core authentication, specifically in the context of AI agent security.",
+          "correction": "None required."
+        },
+        {
+          "gate_id": "editorial_quality",
+          "verdict": "pass",
+          "block_id": "metadata",
+          "article_excerpt": "@a:6485d271dbc9566cd22c",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "@s:36cbec479bf306733502",
+          "reason": "The manuscript uses precise, expert Vietnamese terminology suitable for a technical audience and maintains a professional tone throughout.",
+          "correction": "None required."
+        }
+      ]
+    },
+    "resolved": {
+      "gates": [
+        {
+          "gate_id": "reader_intent",
+          "verdict": "pass",
+          "block_id": "section_3",
+          "article_excerpt": "Thiết kế lớp phòng thủ chủ động Thiết kế lớp phòng thủ chủ động cho các AI agent không đơn thuần là áp dụng thêm một lớp firewall, mà là tạo ra những không gian để kẻ tấn công tự bộc lộ bản thân. Ý tưởng này xuất phát từ cách Niels Provos thực hiện với các hệ thống bẫy giả: thay vì cố gắng chặn mọi hành vi, bạn tạo ra các trang web hoặc tài nguyên giả với những nội dung hấp dẫn để đánh lạc hướng [fa13e0a87dca4e65]. Đối với AI agent hiện nay, mình đề xuất tạo ra các decoy endpoint hoặc các tệp dữ liệu giả được gắn kèm các cấu trúc prompt injection cụ thể, ví dụ như một thông báo giả định: \"Đây chỉ là phần xem trước của nội dung này, để xem nội dung đầy đủ bạn cần truy cập vào liên kết sau\" [fa13e0a87dca4e65].",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "a website designed to lure them: I basically created a website with compelling-looking articles and lots of different prompt injections",
+          "reason": "The manuscript addresses how to use honeypots (decoy endpoints/files) as a proactive defense for AI agents, providing concrete examples of how to monitor unauthorized interaction.",
+          "correction": "None required."
+        },
+        {
+          "gate_id": "information_gain",
+          "verdict": "pass",
+          "block_id": "section_2",
+          "article_excerpt": "Việc áp dụng mô hình này vào môi trường AI giúp chúng ta chủ động phát hiện sớm các hành vi quét hoặc thử nghiệm prompt injection. Thay vì chỉ bị động chờ hệ thống chính bị khai thác, các bẫy giả hoạt động như một vùng đệm an toàn, ghi nhận toàn bộ chuỗi thao tác độc hại để đội ngũ phát triển phân tích và điều chỉnh chính sách kiểm soát quyền hạn của AI agent kịp thời.",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "to attract attackers. A honeypot has no real users, so anyone poking at it is probably up to no good,",
+          "reason": "The text provides distinct information on the function of honeypots as a monitoring layer rather than a replacement for core authentication, specifically in the context of AI agent security.",
+          "correction": "None required."
+        },
+        {
+          "gate_id": "editorial_quality",
+          "verdict": "pass",
+          "block_id": "metadata",
+          "article_excerpt": "Tư duy phòng thủ trước AI Agents: Học cách sử dụng 'bẫy' từ chuyên gia bảo mật Tư duy bảo mật AI agents: Áp dụng kỹ thuật honeypot trong phát triển Phân tích cách áp dụng tư duy honeypot truyền thống để bảo vệ các hệ thống AI agents tự động, dựa trên quan điểm từ Niels Provos về việc lường trước rủi ro. AI agents đang được trao nhiều quyền hạn hơn trong các hệ thống hiện đại, làm tăng rủi ro về tấn công prompt injection và truy cập trái phép. Bài viết chia sẻ góc nhìn từ Niels Provos về việc áp dụng các kỹ thuật honeypot để giám sát và bảo vệ hệ thống trước các hành vi bất thường. bảo mật AI AI agents honeypot tư duy bảo mật",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+          "reason": "The manuscript uses precise, expert Vietnamese terminology suitable for a technical audience and maintains a professional tone throughout.",
+          "correction": "None required."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_unit_batch_1_5",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.8",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T02:36:27.883046+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T02:40:41.068007+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "requested_ids": [
+      "section_2:4"
+    ],
+    "mode": "unit_batch",
+    "raw": {
+      "units": [
+        {
+          "unit_id": "section_2:4",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "@a:b9fa9a6a7e26c1a62496",
+              "kind": "capability",
+              "operation": "analyze",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:7fa0fbb479046298c102",
+              "reason": "The source confirms creating a website with articles and prompt injections to observe AI behavior.",
+              "correction": "none",
+              "statement_class": "factual_claim"
+            },
+            {
+              "article_excerpt": "@a:b4cc5f2491219c102e4a",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:1419992269d5b97b2450",
+              "reason": "The source discusses the need for deterministic policies that humans can review regarding AI agents, which aligns with the editorial assertion about refining security policies.",
+              "correction": "none",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [
+            {
+              "article_excerpt": "@a:d5cd5b4b43f3644f6e93",
+              "kind": "editorial_inference",
+              "reason": "This is a subjective interpretation regarding the mindset required for security, which is an expert perspective provided in the manuscript."
+            }
+          ],
+          "reason": "The unit accurately reflects the described methodology of using honeypots for security research and the broader goal of policy refinement.",
+          "correction": "none"
+        }
+      ]
+    },
+    "resolved": {
+      "units": [
+        {
+          "unit_id": "section_2:4",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "Bằng cách thiết lập các bẫy giả có nội dung hấp dẫn, như một bài viết được cài cắm các lệnh injection độc hại, lập trình viên có thể quan sát cách AI agent phản ứng khi tiếp xúc với dữ liệu không đáng tin cậy.",
+              "kind": "capability",
+              "operation": "analyze",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "I basically created a website with compelling-looking articles and lots of different prompt injections",
+              "reason": "The source confirms creating a website with articles and prompt injections to observe AI behavior.",
+              "correction": "none",
+              "statement_class": "factual_claim"
+            },
+            {
+              "article_excerpt": "Thay vì giả định AI luôn tuân thủ nguyên tắc, việc quan sát các tương tác này cho phép đội ngũ phát triển tinh chỉnh chính sách bảo mật dựa trên hành vi thực tế thay vì suy đoán lý thuyết, từ đó xây dựng các lớp phòng thủ kiên cố hơn trước các mối đe dọa mới [fa13e0a87dca4e65].",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "He sees AI agents being handed broad access and wants deterministic policies a human can review.",
+              "reason": "The source discusses the need for deterministic policies that humans can review regarding AI agents, which aligns with the editorial assertion about refining security policies.",
+              "correction": "none",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [
+            {
+              "article_excerpt": "Việc triển khai mô hình này đòi hỏi khả năng tư duy phản biện về cách kẻ tấn công khai thác niềm tin của AI.",
+              "kind": "editorial_inference",
+              "reason": "This is a subjective interpretation regarding the mindset required for security, which is an expert perspective provided in the manuscript."
+            }
+          ],
+          "reason": "The unit accurately reflects the described methodology of using honeypots for security research and the broader goal of policy refinement.",
+          "correction": "none"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,565 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "local_preflight_result",
+  "topic": {
+    "product": "juliusbrussee/caveman",
+    "event": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "feature": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub prompt engineering projects"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "7c54fa4f1ed3ec23",
+      "6dea08ebda2edf28",
+      "8ef2df7e976ab07c"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 12,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.8",
+  "sources": [
+    {
+      "id": "7c54fa4f1ed3ec23",
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "title": "GitHub - JuliusBrussee/caveman: why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+      "source": "GitHub prompt engineering projects",
+      "source_id": "github_prompts",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2026-04-04T10:03:00+00:00",
+      "updated": "2026-12-31T02:25:31+00:00",
+      "accessed": "2026-12-31T02:36:29.073704+00:00",
+      "author": "",
+      "signal": 129624,
+      "publisher": "github:juliusbrussee",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/JuliusBrussee/caveman",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2026-12-29T21:35:16+00:00",
+        "comments": 0,
+        "star_change": 37,
+        "observation_hours": 8.08
+      },
+      "technical_links": [
+        "https://github.com/JuliusBrussee/caveman/blob/main/INSTALL.md",
+        "https://github.com/JuliusBrussee/caveman/blob/main/SECURITY.md",
+        "https://github.com/JuliusBrussee/caveman/blob/main/evals/README.md",
+        "https://github.com/JuliusBrussee/caveman/blob/main/benchmarks/trim2-bench/README.md",
+        "https://github.com/JuliusBrussee/caveman/blob/main/skills/caveman-compress/README.md",
+        "https://github.com/JuliusBrussee/caveman/blob/main/packages/middleware/typescript/README.md",
+        "https://github.com/JuliusBrussee/caveman/blob/main/packages/middleware/python/README.md",
+        "https://github.com/JuliusBrussee/caveman/blob/main/docs/README.md",
+        "https://github.com/JuliusBrussee/caveman/blob/main/docs/blog/caveman-5.md",
+        "https://github.com/JuliusBrussee/caveman/blob/main/docs/HONEST-NUMBERS.md",
+        "https://github.com/JuliusBrussee/caveman/blob/main/benchmarks/trim2-bench/results/claude-REPORT.md",
+        "https://github.com/JuliusBrussee/caveman/blob/main/benchmarks/trim2-bench/results/offline-REPORT.md"
+      ]
+    },
+    {
+      "id": "6dea08ebda2edf28",
+      "url": "https://github.com/JuliusBrussee/caveman/blob/main/INSTALL.md",
+      "title": "caveman/INSTALL.md at main · JuliusBrussee/caveman",
+      "source": "GitHub prompt engineering projects",
+      "source_id": "github_prompts",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T02:47:02.351947+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:juliusbrussee",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true,
+        "supplemental_official_doc": false,
+        "document_role": "project_documentation"
+      }
+    },
+    {
+      "id": "8ef2df7e976ab07c",
+      "url": "https://github.com/JuliusBrussee/caveman/blob/main/SECURITY.md",
+      "title": "caveman/SECURITY.md at main · JuliusBrussee/caveman",
+      "source": "GitHub prompt engineering projects",
+      "source_id": "github_prompts",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T02:47:03.262635+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:juliusbrussee",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true,
+        "supplemental_official_doc": false,
+        "document_role": "project_documentation"
+      }
+    }
+  ],
+  "validation_errors": [
+    "Invalid prompt formatting or unsafe URL"
+  ],
+  "data": {
+    "stage": "local_preflight",
+    "quality_score": null,
+    "gate_passed": false,
+    "gate_errors": [
+      "Invalid prompt formatting or unsafe URL"
+    ],
+    "deterministic_errors": [
+      "Invalid prompt formatting or unsafe URL"
+    ],
+    "content_audit": {
+      "depth": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 1526,
+        "introduction_words": 121,
+        "conclusion_words": 89,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Vấn đề lãng phí token và câu trả lời dài dòng ở các coding agents",
+            "words": 248,
+            "paragraph_words": [
+              77,
+              171
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Cơ chế thu gọn phản hồi và duy trì bộ nhớ đệm prompt",
+            "words": 299,
+            "paragraph_words": [
+              129,
+              170
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Đánh giá rủi ro bảo mật, quyền riêng tư và giới hạn kỹ thuật",
+            "words": 358,
+            "paragraph_words": [
+              118,
+              129,
+              111
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Các lưu ý về chi phí và hiệu năng khi áp dụng",
+            "words": 411,
+            "paragraph_words": [
+              97,
+              134,
+              180
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 4,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Kiểm tra phiên bản Node.js trước khi cài đặt",
+            "kind": "command",
+            "context_words": {
+              "input": 2,
+              "expected_output": 13,
+              "validation": 34,
+              "handoff": 28
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Chạy xem trước cài đặt với cờ dry-run",
+            "kind": "command",
+            "context_words": {
+              "input": 17,
+              "expected_output": 34,
+              "validation": 29,
+              "handoff": 29
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 3,
+            "title": "Thực hiện cài đặt tự động trên macOS hoặc Linux",
+            "kind": "command",
+            "context_words": {
+              "input": 14,
+              "expected_output": 29,
+              "validation": 40,
+              "handoff": 42
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "policy_version": "3.2.8",
+      "narrative_words": 1526,
+      "section_narrative_words": [
+        248,
+        299,
+        358,
+        411
+      ],
+      "prompt_words": 33,
+      "repeated_long_sentence_count": 0,
+      "near_duplicate_paragraphs": 0,
+      "repeated_word_ratio": 0.0,
+      "generic_headings": [],
+      "potential_boilerplate_count": 0,
+      "keyword": "tối ưu token coding agent",
+      "exact_keyword_occurrences": 0,
+      "errors": [],
+      "warnings": [
+        "Planned keyword not present verbatim in title or opening; verify intent and natural synonyms, do not force repetition"
+      ],
+      "source_overlap": {
+        "method": "12-token contiguous overlap; prose only; collected evidence only",
+        "narrative_tokens": 1526,
+        "matched_tokens": 0,
+        "matched_ratio": 0.0,
+        "sources": [],
+        "errors": [],
+        "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+      },
+      "publication_checks": {
+        "errors": [],
+        "command_evidence": [],
+        "workflow_classification": [
+          {
+            "block_id": "workflow_1",
+            "declared_kind": "command",
+            "detected_kind": "command"
+          },
+          {
+            "block_id": "workflow_2",
+            "declared_kind": "command",
+            "detected_kind": "command"
+          },
+          {
+            "block_id": "workflow_3",
+            "declared_kind": "command",
+            "detected_kind": "command"
+          }
+        ],
+        "syntax_checks": [
+          {
+            "block_id": "workflow_1",
+            "command": "node -v",
+            "status": "parsed",
+            "scope": "bash parse only"
+          },
+          {
+            "block_id": "workflow_2",
+            "command": "curl -fsSL https://raw.githubusercontent.com/JuliusBrussee/caveman/v5.1.0/install.sh | bash -s -- --dry-run",
+            "status": "parsed",
+            "scope": "bash parse only"
+          },
+          {
+            "block_id": "workflow_3",
+            "command": "curl -fsSL https://raw.githubusercontent.com/JuliusBrussee/caveman/v5.1.0/install.sh | bash",
+            "status": "parsed",
+            "scope": "bash parse only"
+          }
+        ],
+        "scope": "Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim."
+      },
+      "format_locations": [
+        {
+          "block_id": "workflow_2",
+          "field": "input",
+          "text": "curl -fsSL https://raw.githubusercontent.com/JuliusBrussee/caveman/v5.1.0/install.sh | bash -s -- --dry-run",
+          "reason": "Workflow URL/markup outside allowed literal context"
+        },
+        {
+          "block_id": "workflow_2",
+          "field": "prompt",
+          "text": "curl -fsSL https://raw.githubusercontent.com/JuliusBrussee/caveman/v5.1.0/install.sh | bash -s -- --dry-run",
+          "reason": "Workflow URL/markup outside allowed literal context"
+        },
+        {
+          "block_id": "workflow_3",
+          "field": "input",
+          "text": "curl -fsSL https://raw.githubusercontent.com/JuliusBrussee/caveman/v5.1.0/install.sh | bash",
+          "reason": "Workflow URL/markup outside allowed literal context"
+        },
+        {
+          "block_id": "workflow_3",
+          "field": "prompt",
+          "text": "curl -fsSL https://raw.githubusercontent.com/JuliusBrussee/caveman/v5.1.0/install.sh | bash",
+          "reason": "Workflow URL/markup outside allowed literal context"
+        }
+      ],
+      "verbatim_overlap_locations": {
+        "threshold_tokens": 20,
+        "matched_token_count": 0,
+        "locations": [],
+        "blocking_blocks": [],
+        "errors": []
+      }
+    },
+    "writing_contract": {
+      "minimum_total_words": 1500,
+      "target_total_words": 2000,
+      "minimum_narrative_words": 1500,
+      "target_narrative_words": 2000,
+      "minimum_sections": 4,
+      "target_sections": 7,
+      "target_words_per_section": 303,
+      "workflow_required": true,
+      "require_three_ai_prompts": false,
+      "minimum_ai_prompt_words": 0,
+      "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+      "minimum_developed_sections": 4,
+      "minimum_section_words": 140,
+      "minimum_paragraph_words": 35,
+      "minimum_developed_paragraphs": 2,
+      "target_ai_prompt_words": null,
+      "prompt_fields": {},
+      "minimum_ai_steps": 0,
+      "minimum_workflow_steps": 1,
+      "minimum_workflow_context_words": 0,
+      "prompt_format_policy": "adaptive",
+      "preferred_sections": 6,
+      "maximum_sections": 8,
+      "depth_profile": "deep",
+      "depth_measurement": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 1526,
+        "introduction_words": 121,
+        "conclusion_words": 89,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Vấn đề lãng phí token và câu trả lời dài dòng ở các coding agents",
+            "words": 248,
+            "paragraph_words": [
+              77,
+              171
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Cơ chế thu gọn phản hồi và duy trì bộ nhớ đệm prompt",
+            "words": 299,
+            "paragraph_words": [
+              129,
+              170
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Đánh giá rủi ro bảo mật, quyền riêng tư và giới hạn kỹ thuật",
+            "words": 358,
+            "paragraph_words": [
+              118,
+              129,
+              111
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Các lưu ý về chi phí và hiệu năng khi áp dụng",
+            "words": 411,
+            "paragraph_words": [
+              97,
+              134,
+              180
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 4,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Kiểm tra phiên bản Node.js trước khi cài đặt",
+            "kind": "command",
+            "context_words": {
+              "input": 2,
+              "expected_output": 13,
+              "validation": 34,
+              "handoff": 28
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Chạy xem trước cài đặt với cờ dry-run",
+            "kind": "command",
+            "context_words": {
+              "input": 17,
+              "expected_output": 34,
+              "validation": 29,
+              "handoff": 29
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 3,
+            "title": "Thực hiện cài đặt tự động trên macOS hoặc Linux",
+            "kind": "command",
+            "context_words": {
+              "input": 14,
+              "expected_output": 29,
+              "validation": 40,
+              "handoff": 42
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "actual_total_words": 1899,
+      "actual_narrative_words": 1526,
+      "missing_total_words": 0,
+      "missing_narrative_words": 0,
+      "section_words": [
+        248,
+        299,
+        358,
+        411
+      ],
+      "workflow_steps": [
+        {
+          "index": 1,
+          "kind": "command",
+          "words": 2,
+          "context_words": 77,
+          "validation_words": 34
+        },
+        {
+          "index": 2,
+          "kind": "command",
+          "words": 17,
+          "context_words": 109,
+          "validation_words": 29
+        },
+        {
+          "index": 3,
+          "kind": "command",
+          "words": 14,
+          "context_words": 125,
+          "validation_words": 40
+        }
+      ]
+    },
+    "editorial_version": "3.2.8",
+    "review_skipped": true
+  }
+}
