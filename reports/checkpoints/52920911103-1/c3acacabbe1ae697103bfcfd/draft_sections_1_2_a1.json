@@ -1,0 +1,107 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_sections_1_2_a1",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "feature": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "dfc5dd78d0a4fb3c"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.2",
+  "sources": [
+    {
+      "id": "dfc5dd78d0a4fb3c",
+      "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+      "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-28T16:00:00+00:00",
+      "updated": "2026-12-28T16:00:00+00:00",
+      "accessed": "2026-12-31T07:09:11.769042+00:00",
+      "author": "Fabian Aguilar Gomez",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "sections": [
+      {
+        "index": 1,
+        "markdown": "Khi một truy vấn tên miền nội bộ gặp sự cố tại GitHub, việc xác định nguyên nhân gốc rễ không phải lúc nào cũng đơn giản vì hệ thống cũ phụ thuộc vào nhiều thành phần độc lập [dfc5dd78d0a4fb3c]. Điều mình quan tâm là cách hạ tầng mạng phát triển từ một số ít trung tâm dữ liệu bare-metal sang môi trường Azure đã làm gia tăng đáng kể độ phức tạp vận hành [dfc5dd78d0a4fb3c]. Khi quy mô mở rộng, việc duy trì một hệ thống phân giải tên miền ổn định trở thành bài toán cốt lõi, trong đó mỗi thành phần lại nắm giữ một nhiệm vụ riêng biệt nhưng có sự liên kết chặt chẽ với nhau [dfc5dd78d0a4fb3c].\n\nCụ thể hơn, trong mô hình phân tán trước đây, Unbound đóng vai trò là tầng phân giải đệ quy và bộ nhớ đệm, chịu trách nhiệm tiếp nhận các truy vấn, tái sử dụng các câu trả lời đã lưu và chuyển tiếp các yêu cầu cần phân giải thẩm quyền [dfc5dd78d0a4fb3c]. Đứng ở lớp trung gian là NSD, đóng vai trò máy chủ danh quyền trung gian để trả lời cho các vùng đã cấu hình và tạo ra một lớp đệm giữa các bộ resolver với máy chủ chính ẩn giấu [dfc5dd78d0a4fb3c]. Trong khi đó, PowerDNS lại được sử dụng làm máy chủ chính ẩn giấu và nguồn dữ liệu danh quyền, lưu trữ thông tin vùng chuẩn mà lớp phục vụ lấy bản cập nhật [dfc5dd78d0a4fb3c]. Sự phức tạp này càng gia tăng khi kết hợp với hệ thống DNS công cộng sử dụng các nhà cung cấp bên ngoài như Amazon Route 53 và NS1 cho các vùng hướng ra internet, khiến mỗi nhà cung cấp đều có mô hình cấu hình và bề mặt giám sát riêng [dfc5dd78d0a4fb3c].\n\nThách thức lớn nhất không nằm ở bất kỳ hệ thống đơn lẻ nào mà xuất phát từ các điểm chuyển giao giữa chúng [dfc5dd78d0a4fb3c]. Một lỗi phân giải có thể bắt nguồn từ bộ nhớ đệm, lớp phục vụ trung gian, nguồn danh quyền hoặc đường dẫn đồng bộ kết nối chúng, khiến việc chẩn đoán sự cố trở nên khó khăn và phụ thuộc vào việc thấu hiểu cấu hình của cả ba hệ thống [dfc5dd78d0a4fb3c].",
+        "claims": [
+          {
+            "claim": "Hệ thống DNS cũ của GitHub phụ thuộc vào nhiều thành phần độc lập gồm Unbound, NSD và PowerDNS, gây khó khăn khi chẩn đoán lỗi.",
+            "source_id": "dfc5dd78d0a4fb3c",
+            "excerpt": "Unbound acted as the recursive resolver and caching layer."
+          },
+          {
+            "claim": "Unbound đóng vai trò phân giải đệ quy và caching, NSD làm máy chủ danh quyền trung gian, còn PowerDNS giữ nguồn dữ liệu chuẩn.",
+            "source_id": "dfc5dd78d0a4fb3c",
+            "excerpt": "It answered for configured zones and provided a layer between the resolvers and the hidden primary."
+          },
+          {
+            "claim": "Các điểm chuyển giao giữa các hệ thống độc lập là nguyên nhân khiến việc chẩn đoán sự cố và khôi phục trở nên phức tạp.",
+            "source_id": "dfc5dd78d0a4fb3c",
+            "excerpt": "A failed resolution could originate in the cache, the intermediary serving layer, the authoritative source, or the synchronization path connecting them."
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "markdown": "Để giải quyết những điểm yếu cố hữu của mô hình phân tán, đội ngũ kỹ thuật tại GitHub đã thiết kế lại hệ thống nội bộ mang mã nguồn Excelsior nhằm chuẩn hóa toàn bộ hạ tầng trên một nền tảng duy nhất [dfc5dd78d0a4fb3c]. Thay vì duy trì nhiều phần mềm độc lập với các cơ chế giao tiếp phức tạp, PowerDNS được lựa chọn vì cung cấp đầy đủ mọi vai trò DNS cần thiết trong cùng một hệ sinh thái sản phẩm [dfc5dd78d0a4fb3c].\n\nTrong kiến trúc mới này, PowerDNS Recursor chính thức thay thế Unbound để đảm nhận nhiệm vụ phân giải đệ quy và quản lý bộ nhớ đệm [dfc5dd78d0a4fb3c]. Song song đó, PowerDNS Authoritative Server được đưa vào để thay thế hoàn toàn NSD và lớp PowerDNS Authoritative cũ trước đây [dfc5dd78d0a4fb3c]. Sự hợp nhất này giúp loại bỏ các ranh giới rườm rà giữa các tầng phần mềm khác nhau, cho phép mỗi host trong hệ thống có thể trực tiếp xử lý các truy vấn từ các bản ghi có sẵn tại chỗ một cách đồng bộ và nhất quán hơn [dfc5dd78d0a4fb3c].\n\nViệc gom cụm các vai trò cốt lõi vào một hệ sinh thái duy nhất không chỉ đơn giản hóa sơ đồ mạng mà còn làm giảm đáng kể các điểm chuyển giao trung gian từng gây ra sự cố khó dò trong quá trình vận hành trước đây [dfc5dd78d0a4fb3c]. Qua đó, đội ngũ vận hành có thể tập trung theo dõi các chỉ số quan sát từ một nền tảng thống nhất thay vì phải phân tích đồng thời nhiều hệ thống độc lập [dfc5dd78d0a4fb3c].",
+        "claims": [
+          {
+            "claim": "Hệ thống Excelsior chuẩn hóa toàn bộ hạ tầng trên PowerDNS để thu gọn các thành phần độc lập.",
+            "source_id": "dfc5dd78d0a4fb3c",
+            "excerpt": "PowerDNS provided every DNS role we needed within one product family; the PowerDNS Recursor replaced Unbound for recursive resolution and caching, while the PowerDNS Authoritative Server replaced"
+          },
+          {
+            "claim": "PowerDNS Recursor thay thế Unbound và PowerDNS Authoritative Server thay thế NSD cùng lớp PowerDNS cũ.",
+            "source_id": "dfc5dd78d0a4fb3c",
+            "excerpt": "PowerDNS provided every DNS role we needed within one product family; the PowerDNS Recursor replaced Unbound for recursive resolution and caching, while the PowerDNS Authoritative Server replaced NSD and the previous authoritative PowerDNS layer."
+          }
+        ]
+      }
+    ]
+  }
+}

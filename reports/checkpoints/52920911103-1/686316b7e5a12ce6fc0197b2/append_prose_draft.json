@@ -1,0 +1,128 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "append_prose_draft",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.2",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T07:08:38.679677+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T07:10:16.209160+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [
+    "Disclose lack of independent verification in limitations"
+  ],
+  "data": {
+    "additions": [
+      {
+        "section_index": 2,
+        "markdown": "\n\nViệc điều chỉnh độ phức tạp thông qua tham số chi phí trong thuật toán cho thấy một bài học quan trọng về cách lập kế hoạch dung lượng và chi phí tính toán cho các hệ thống mã hóa hiện đại. Khi triển khai các tiêu chuẩn băm mật khẩu trong môi trường sản xuất, đội ngũ kỹ thuật cần thiết lập các bài kiểm tra định kỳ để đánh giá thời gian phản hồi thực tế của máy chủ. Nếu cấu hình vòng lặp quá thấp, hệ thống sẽ đối mặt với rủi ro bị tấn công vét cạn bằng phần cứng chuyên dụng. Ngược lại, nếu đẩy mức độ phức tạp lên quá cao mà không tính toán kỹ lưỡng về tài nguyên CPU, độ trễ phản hồi sẽ tăng đột biến, gây ảnh hưởng trực tiếp đến trải nghiệm của người dùng hợp pháp trong các phiên đăng nhập cao điểm. Do đó, phương pháp xác minh tốt nhất là tiến hành đo đạc độ trễ trên môi trường thử nghiệm mô phỏng chính xác cấu hình phần cứng thực tế, từ đó điều chỉnh thông số vòng lặp băm sao cho cân bằng hoàn hảo giữa hiệu năng xử lý và mức độ an toàn.",
+        "claims": [
+          {
+            "claim": "Bcrypt được thiết kế để làm cho việc băm mật khẩu chậm lại khi máy tính ngày càng trở nên nhanh hơn.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "is built around a simple idea: as computers get faster, you should be able to make hashing slower. Every year"
+          }
+        ]
+      },
+      {
+        "section_index": 1,
+        "markdown": "\n\nViệc phát hiện ra lỗ hổng tồn kho mã nguồn từ những năm 1990 đặt ra yêu cầu phải thiết lập các quy trình kiểm định nghiêm ngặt đối với lịch sử commit của các dự án phần mềm lâu năm. Trong môi trường phát triển ứng dụng thương mại, các đội ngũ bảo mật không thể mặc nhiên xem các đoạn mã đã vận hành ổn định qua nhiều năm là hoàn toàn miễn nhiễm trước các phương pháp khai thác mới. Khi các mô hình phân tích mã tự động ngày càng trở nên thông minh và có khả năng đọc hiểu kho lưu trữ Git quy mô lớn, các điểm mù kỹ thuật từng bị bỏ quên sẽ dễ dàng bị lộ diện. Để chủ động phòng ngừa rủi ro này, phương pháp kiểm tra thực tế là sử dụng các công cụ rà soát tĩnh kết hợp với việc kiểm toán thủ công các lịch sử thay đổi mã nguồn cốt lõi, đặc biệt chú ý đến các phần xử lý giao thức mạng hoặc phân tích gói tin cũ, nhằm vá kịp thời các điểm yếu trước khi chúng bị lợi dụng để làm sập hệ thống.",
+        "claims": [
+          {
+            "claim": "Mô hình Mythos của Anthropic tìm thấy lỗ hổng trong OpenBSD từ commit năm 1998 của Niels Provos.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "had found a serious vulnerability in OpenBSD, the security-focused open source operating system. When Niels Provos heard about it, he"
+          },
+          {
+            "claim": "Lỗ hổng tồn tại 27 năm không bị phát hiện và có thể khiến máy chủ sập bằng một gói tin.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "undiscovered for 27 years, but that didn't make it harmless. “If anybody knows about it, they can bring any of"
+          }
+        ]
+      }
+    ]
+  }
+}

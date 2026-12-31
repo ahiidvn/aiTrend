@@ -1,0 +1,146 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "final_review_after_semantic_patch_1",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "feature": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "dfc5dd78d0a4fb3c"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.2",
+  "sources": [
+    {
+      "id": "dfc5dd78d0a4fb3c",
+      "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+      "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-28T16:00:00+00:00",
+      "updated": "2026-12-28T16:00:00+00:00",
+      "accessed": "2026-12-31T07:09:11.769042+00:00",
+      "author": "Fabian Aguilar Gomez",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "scores": {
+      "accuracy": 18,
+      "sources": 14,
+      "depth": 14,
+      "utility": 13,
+      "originality": 8,
+      "seo": 9,
+      "vietnamese": 9,
+      "formatting": 5
+    },
+    "supported": true,
+    "original": true,
+    "fake_experience": false,
+    "factual_issues": [],
+    "issues": [],
+    "improvements": [],
+    "criterion_notes": {
+      "accuracy": "Tất cả các nhận định về kiến trúc DNS cũ và mới đều bám sát nguồn chính thức từ GitHub Blog mà không có lỗi thực tế.",
+      "sources": "Sử dụng nguồn chính thức duy nhất đúng phạm vi, trích dẫn đúng các thành phần Unbound, NSD, PowerDNS và Excelsior.",
+      "depth": "Phân tích rõ cơ chế hoạt động cũ, nguyên nhân phát sinh sự cố tại các điểm chuyển giao và lý do lựa chọn PowerDNS.",
+      "utility": "Cung cấp cái nhìn chiến lược về cách đơn giản hóa hạ tầng mạng quy mô lớn và phương pháp kiểm thử lưu lượng.",
+      "originality": "Bài viết tự tổng hợp và cấu trúc lại thông tin kỹ thuật theo góc nhìn phân tích kiến trúc thay vì dịch thô.",
+      "seo": "Tiêu đề, mô tả và các từ khóa bám sát chủ đề kỹ thuật cốt lõi, phù hợp với nhu cầu tìm hiểu kiến trúc hệ thống.",
+      "vietnamese": "Ngôn ngữ tiếng Việt tự nhiên, mạch lạc, thuật ngữ kỹ thuật được giữ chuẩn xác và diễn đạt trôi chảy.",
+      "formatting": "Cấu trúc Markdown rõ ràng với các mục được phân chia hợp lý, sẵn sàng cho việc xuất bản trên blog."
+    },
+    "reader_value": {
+      "answer_complete": true,
+      "specific_analysis": true,
+      "actionable": true,
+      "coherent": true,
+      "natural_language": true,
+      "metadata_faithful": true
+    },
+    "blocking_issues": [],
+    "publication_qa": {
+      "technical_accuracy": {
+        "verdict": "pass",
+        "block_id": "section_2",
+        "reason": "Các thành phần kỹ thuật của PowerDNS Recursor và Authoritative Server được mô tả chính xác theo tài liệu gốc."
+      },
+      "reader_journey": {
+        "verdict": "pass",
+        "block_id": "section_1",
+        "reason": "Mạch văn dẫn dắt từ bài toán hạ tầng phân tán đến giải pháp hợp nhất rất logic và dễ theo dõi."
+      },
+      "data_and_cost": {
+        "verdict": "pass",
+        "block_id": "section_3",
+        "reason": "Không có tuyên bố về chi phí hay dữ liệu nhạy cảm; tập trung hoàn toàn vào cấu trúc đồng bộ zone."
+      },
+      "scope_and_title": {
+        "verdict": "pass",
+        "block_id": "metadata",
+        "reason": "Tiêu đề và mô tả phản ánh đúng phạm vi phân tích dự án Excelsior của GitHub."
+      },
+      "editorial_contribution": {
+        "verdict": "pass",
+        "block_id": "section_4",
+        "reason": "Góc nhìn phân tích trade-off và bài học thiết kế hệ thống lớn mang lại giá trị thực tế cho kỹ sư."
+      },
+      "voice_and_density": {
+        "verdict": "pass",
+        "block_id": "intro",
+        "reason": "Giọng văn trao đổi chuyên nghiệp, tự nhiên, không dùng văn mẫu hay sáo ngữ hành chính."
+      }
+    },
+    "risk_checks": [
+      {
+        "risk_id": "section_3:7da5beb3e976",
+        "verdict": "supported",
+        "source_id": "dfc5dd78d0a4fb3c",
+        "excerpt": "It held the canonical zone information from which the serving layer obtained updates.",
+        "rationale": "Nguồn xác nhận việc tách biệt truyền tải trạng thái và quản lý truy vấn trên từng host trong hệ thống mới.",
+        "correction": ""
+      }
+    ],
+    "related_checks": []
+  }
+}

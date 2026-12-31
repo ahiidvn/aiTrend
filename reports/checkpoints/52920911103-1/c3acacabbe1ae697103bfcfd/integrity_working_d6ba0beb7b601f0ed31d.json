@@ -1,0 +1,282 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "integrity_working_d6ba0beb7b601f0ed31d",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "feature": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "dfc5dd78d0a4fb3c"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.2",
+  "sources": [
+    {
+      "id": "dfc5dd78d0a4fb3c",
+      "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+      "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-28T16:00:00+00:00",
+      "updated": "2026-12-28T16:00:00+00:00",
+      "accessed": "2026-12-31T07:09:11.769042+00:00",
+      "author": "Fabian Aguilar Gomez",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "context_digest": "d6ba0beb7b601f0ed31df09ca749166501e6e0dda919bd130f8c3b31bd13d67a",
+    "audit": {
+      "fact_checks": [
+        {
+          "claim_id": "intro:1",
+          "verdict": "supported",
+          "rationale": "Nguồn chính thức xác nhận hạ tầng DNS cũ phụ thuộc vào nhiều thành phần độc lập gồm Unbound, NSD và PowerDNS."
+        },
+        {
+          "claim_id": "section_1:1",
+          "verdict": "supported",
+          "rationale": "Nguồn xác nhận hạ tầng cũ sử dụng các hệ thống độc lập gây phức tạp trong chẩn đoán lỗi."
+        },
+        {
+          "claim_id": "section_1:2",
+          "verdict": "supported",
+          "rationale": "Đoạn trích nguồn xác nhận vai trò của Unbound, NSD và PowerDNS đúng như tuyên bố."
+        },
+        {
+          "claim_id": "section_1:3",
+          "verdict": "supported",
+          "rationale": "Nguồn chỉ rõ thách thức lớn nhất nằm ở các điểm chuyển giao giữa các hệ thống."
+        },
+        {
+          "claim_id": "section_2:1",
+          "verdict": "supported",
+          "rationale": "Nguồn xác nhận dự án Excelsior chuẩn hóa hạ tầng trên hệ sinh thái PowerDNS."
+        },
+        {
+          "claim_id": "section_2:2",
+          "verdict": "supported",
+          "rationale": "Nguồn nêu rõ PowerDNS Recursor thay thế Unbound và PowerDNS Authoritative Server thay thế NSD cùng lớp cũ."
+        },
+        {
+          "claim_id": "section_3:1",
+          "verdict": "supported",
+          "rationale": "Nguồn xác nhận DNS replication truyền thống dựa trên AXFR và IXFR."
+        },
+        {
+          "claim_id": "section_3:2",
+          "verdict": "supported",
+          "rationale": "Nguồn mô tả Zone Updater viết lại cấu hình forward-zones của recursor."
+        },
+        {
+          "claim_id": "section_3:3",
+          "verdict": "supported",
+          "rationale": "Nguồn xác nhận recursor có thể tải lại cấu hình mà không phụ thuộc vào AXFR/IXFR."
+        },
+        {
+          "claim_id": "section_4:1",
+          "verdict": "supported",
+          "rationale": "Nguồn xác nhận việc kiểm tra hành vi hệ thống với real production queries và so sánh phản hồi."
+        },
+        {
+          "claim_id": "section_4:2",
+          "verdict": "supported",
+          "rationale": "Nguồn xác nhận shadowing cung cấp bằng chứng hệ thống hoạt động chính xác trước khi live."
+        },
+        {
+          "claim_id": "section_4:3",
+          "verdict": "supported",
+          "rationale": "Nguồn xác nhận kết quả là kiến trúc đơn giản hơn với ít điểm chuyển giao hơn."
+        },
+        {
+          "claim_id": "conclusion:1",
+          "verdict": "supported",
+          "rationale": "Kết luận phản ánh chính xác kết quả được nêu trong nguồn chính thức."
+        }
+      ],
+      "block_checks": [
+        {
+          "block_id": "metadata",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Metadata mô tả đúng chủ đề tái cấu trúc DNS của GitHub."
+        },
+        {
+          "block_id": "intro",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Dẫn nhập rõ ràng, đặt vấn đề đúng trọng tâm bài toán hạ tầng."
+        },
+        {
+          "block_id": "section_1",
+          "verdict": "pass",
+          "source_use": "technical_reference",
+          "rationale": "Phân tích chính xác các điểm yếu của hạ tầng DNS cũ dựa trên nguồn."
+        },
+        {
+          "block_id": "section_2",
+          "verdict": "pass",
+          "source_use": "technical_reference",
+          "rationale": "Mô tả kiến trúc Excelsior và hệ sinh thái PowerDNS trung thành với nguồn."
+        },
+        {
+          "block_id": "section_3",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Làm rõ phương án đồng bộ zone và cơ chế của Zone Updater có căn cứ."
+        },
+        {
+          "block_id": "section_4",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Trình bày chiến lược kiểm thử shadowing và bài học thiết kế mạch lạc."
+        },
+        {
+          "block_id": "workflow_1",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Bước workflow phù hợp để phân tích cấu trúc hiện tại."
+        },
+        {
+          "block_id": "conclusion",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Kết luận tóm lược giá trị cốt lõi và mở ra góc nhìn thực tế."
+        },
+        {
+          "block_id": "limitations",
+          "verdict": "pass",
+          "source_use": "original_synthesis",
+          "rationale": "Nêu đúng các giới hạn và thiếu vắng benchmark chi tiết trong nguồn."
+        }
+      ],
+      "thesis": {
+        "block_id": "section_2",
+        "excerpt": "bộ mang mã nguồn Excelsior nhằm chuẩn hóa toàn bộ hạ tầng trên một nền tảng duy nhất [dfc5dd78d0a4fb3c]. Thay vì duy trì nhiều phần mềm",
+        "rationale": "Doan van nay neu ro luan de chuan hoa ha tang tren PowerDNS."
+      },
+      "counterargument": {
+        "block_id": "conclusion",
+        "excerpt": "Dù việc phụ thuộc vào một hệ sinh thái duy nhất đi kèm những cân nhắc riêng, đây là hướng đi thực tế",
+        "rationale": "Đưa ra phản đề công bằng về rủi ro phụ thuộc vào một hệ sinh thái phần mềm duy nhất."
+      },
+      "conditional_judgment": {
+        "block_id": "section_4",
+        "excerpt": "Khi thiết kế lại các hệ thống hạ tầng mạng quy mô lớn, bài học cốt lõi không nằm ở việc tìm kiếm một công cụ vạn năng mà ở việc giảm thiểu các điểm phụ thuộc",
+        "rationale": "Đưa ra nhận định có điều kiện về cách tiếp cận thiết kế hạ tầng quy mô lớn."
+      },
+      "original_contribution": {
+        "block_id": "section_3",
+        "excerpt": "Sự tách bạch giữa việc truyền tải trạng thái và điều phối máy chủ mang lại một mô hình đồng bộ dễ quan sát và kiểm soát hơn rất nhiều so với cách làm cũ",
+        "rationale": "Phân tích giá trị riêng của mô hình tách bạch trạng thái và điều phối thay vì chỉ dịch lại nguồn."
+      },
+      "issues": [],
+      "depth_checks": [
+        {
+          "block_id": "intro",
+          "verdict": "pass",
+          "excerpt": "@block:intro:2a5c000bfa1b9464ce4e3e2c8b34923913995900eb2b1bc325cbc0802c4540c6",
+          "rationale": "Dẫn dắt trực diện vào bài toán mở rộng hạ tầng và sự phức tạp của DNS cũ.",
+          "missing": []
+        },
+        {
+          "block_id": "section_1",
+          "verdict": "pass",
+          "excerpt": "@block:section_1:a11a4222e57a1f515e371853758a41cd4880bd3e180439e284fcf814e71057c9",
+          "rationale": "Phân tích chi tiết các thành phần cũ và điểm nghẽn tại các điểm chuyển giao.",
+          "missing": []
+        },
+        {
+          "block_id": "section_2",
+          "verdict": "pass",
+          "excerpt": "@block:section_2:61f7c1dd219429503d035d4dae9ba9fc96d9403c25b44d471feff841e13748ba",
+          "rationale": "Làm rõ cách PowerDNS thay thế các thành phần cũ để hợp nhất hệ thống.",
+          "missing": []
+        },
+        {
+          "block_id": "section_3",
+          "verdict": "pass",
+          "excerpt": "@block:section_3:fbcc102251c7079178bce14214cf028c96b1acb2d0570b15822363ea61266410",
+          "rationale": "Giải thích cơ chế hoạt động của Zone Updater và việc vượt qua giới hạn zone transfer truyền thống.",
+          "missing": []
+        },
+        {
+          "block_id": "section_4",
+          "verdict": "pass",
+          "excerpt": "@block:section_4:4683026e4aa876bb99afebe6404439126c2d4a6355869bcd71f3c6f4a12c7635",
+          "rationale": "Trình bày rõ phương pháp kiểm thử shadowing và bài học kiến trúc hạ tầng.",
+          "missing": []
+        },
+        {
+          "block_id": "workflow_1",
+          "verdict": "pass",
+          "excerpt": "@block:workflow_1:8e65ef655071d358da89a3e5d523ee2fe5fca7835776891c380dbf4edabae655",
+          "rationale": "Xác định rõ ràng các bước phân tích cấu trúc phân giải hiện tại.",
+          "missing": []
+        },
+        {
+          "block_id": "conclusion",
+          "verdict": "pass",
+          "excerpt": "@block:conclusion:1a9ff5f1601e1d3d8c58ffa43eb8c84d65c2f5c6bb4d46394457aed36750616e",
+          "rationale": "Tổng kết ý nghĩa của việc tái cấu trúc và đưa ra cân nhắc thực tế.",
+          "missing": []
+        }
+      ],
+      "answer_checks": [
+        {
+          "question_index": 0,
+          "block_id": "section_1",
+          "verdict": "answered",
+          "excerpt": "@block:section_1:a11a4222e57a1f515e371853758a41cd4880bd3e180439e284fcf814e71057c9",
+          "rationale": "Trả lời đầy đủ lý do hệ thống cũ dễ gặp sự cố do phụ thuộc nhiều thành phần độc lập."
+        },
+        {
+          "question_index": 1,
+          "block_id": "section_2",
+          "verdict": "answered",
+          "excerpt": "@block:section_2:61f7c1dd219429503d035d4dae9ba9fc96d9403c25b44d471feff841e13748ba",
+          "rationale": "Làm rõ cách hệ thống Excelsior hợp nhất các vai trò DNS bằng hệ sinh thái PowerDNS."
+        }
+      ]
+    }
+  }
+}

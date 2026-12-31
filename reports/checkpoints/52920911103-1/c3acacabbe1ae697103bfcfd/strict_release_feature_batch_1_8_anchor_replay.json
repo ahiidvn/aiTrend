@@ -1,0 +1,456 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_feature_batch_1_8_anchor_replay",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "feature": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "dfc5dd78d0a4fb3c"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.2",
+  "sources": [
+    {
+      "id": "dfc5dd78d0a4fb3c",
+      "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+      "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-28T16:00:00+00:00",
+      "updated": "2026-12-28T16:00:00+00:00",
+      "accessed": "2026-12-31T07:09:11.769042+00:00",
+      "author": "Fabian Aguilar Gomez",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "identity": {
+      "policy": "strict-release-3.3.2",
+      "article_digest": "7b6584fb41bd56d0ed43eb6da687c643c5cba062a4fcec4c235ecbf4b44f1bcd",
+      "topic_digest": "7979b6e357798da7e36cf1724a28094ca22a6092f0808845bb5fd41a74b98dde",
+      "brief_digest": "408a5af3d02a72bf0d0c82c8a701666c676d3fcadeaf21bae55b0c9680984b1e",
+      "evidence_digest": "e8e4cccde509ffc16f0e6bdb1afe5e33de15114566be34bb9cf6fb54486a855e"
+    },
+    "requested_ids": [],
+    "article_registry": {
+      "@a:f9a38470a40ec23ea90b": [
+        "metadata:1",
+        "metadata",
+        "Tái cấu trúc hệ thống DNS của GitHub với Excelsior và PowerDNS Tái cấu trúc hệ thống DNS GitHub: Xây dựng hạ tầng Excelsior Phân tích cách GitHub thiết kế lại hệ thống DNS nội bộ thông qua dự án Excelsior, loại bỏ điểm nghẽn từ kiến trúc cũ bằng hệ sinh thái PowerDNS. Bài viết phân tích cách GitHub giải quyết bài toán phức tạp trong hạ tầng DNS nội bộ quy mô lớn bằng việc chuyển đổi sang kiến trúc Excelsior dựa trên PowerDNS. GitHub DNS PowerDNS Architecture Excelsior"
+      ],
+      "@a:4eee490088f11f2c237f": [
+        "metadata:1",
+        "metadata",
+        "GitHub DNS PowerDNS Architecture Excelsior"
+      ],
+      "@a:f330a86ec82989dba113": [
+        "intro:1",
+        "intro",
+        "Khi quy mô hạ tầng mở rộng từ các trung tâm dữ liệu bare-metal sang môi trường đám mây Azure, việc duy trì một hệ thống phân giải tên miền ổn định trở thành bài toán cốt lõi. Trong hạ tầng cũ của GitHub, một sự cố tra cứu tên miền nội bộ thường khó chẩn đoán do sự phụ thuộc lẫn nhau giữa nhiều hệ thống độc lập. Điều mình quan tâm ở đây là cách GitHub định hình lại bài toán kiến trúc này bằng cách thu gọn các lớp trung gian thay vì tiếp tục vá víu hệ thống cũ."
+      ],
+      "@a:caa0f05a75f05890cc93": [
+        "section_1:1",
+        "section_1",
+        "Thách thức và điểm yếu của hạ tầng DNS phân tán Khi một truy vấn tên miền nội bộ gặp sự cố tại GitHub, việc xác định nguyên nhân gốc rễ không phải lúc nào cũng đơn giản vì hệ thống cũ phụ thuộc vào nhiều thành phần độc lập [dfc5dd78d0a4fb3c]. Điều mình quan tâm là cách hạ tầng mạng phát triển từ một số ít trung tâm dữ liệu bare-metal sang môi trường Azure đã làm gia tăng đáng kể độ phức tạp vận hành [dfc5dd78d0a4fb3c]. Khi quy mô mở rộng, việc duy trì một hệ thống phân giải tên miền ổn định trở thành bài toán cốt lõi, trong đó mỗi thành phần lại nắm giữ một nhiệm vụ riêng biệt nhưng có sự liên kết chặt chẽ với nhau [dfc5dd78d0a4fb3c]."
+      ],
+      "@a:61d79b3c741be9f8259f": [
+        "section_1:2",
+        "section_1",
+        "Cụ thể hơn, trong mô hình phân tán trước đây, Unbound đóng vai trò là tầng phân giải đệ quy và bộ nhớ đệm, chịu trách nhiệm tiếp nhận các truy vấn, tái sử dụng các câu trả lời đã lưu và chuyển tiếp các yêu cầu cần phân giải thẩm quyền [dfc5dd78d0a4fb3c]. Đứng ở lớp trung gian là NSD, đóng vai trò máy chủ danh quyền trung gian để trả lời cho các vùng đã cấu hình và tạo ra một lớp đệm giữa các bộ resolver với máy chủ chính ẩn giấu [dfc5dd78d0a4fb3c]. Trong khi đó, PowerDNS lại được sử dụng làm máy chủ chính ẩn giấu và nguồn dữ liệu danh quyền, lưu trữ thông tin vùng chuẩn mà lớp phục vụ lấy bản cập nhật [dfc5dd78d0a4fb3c]. Sự phức tạp này càng gia tăng khi kết hợp với hệ thống DNS công cộng sử dụng các nhà cung cấp bên ngoài như Amazon Route 53 và NS1 cho các vùng hướng ra internet, khiến mỗi nhà cung cấp đều có mô hình cấu hình và bề mặt giám sát riêng [dfc5dd78d0a4fb3c]."
+      ],
+      "@a:d6630fbd196cd816fe25": [
+        "section_1:3",
+        "section_1",
+        "Thách thức lớn nhất không nằm ở bất kỳ hệ thống đơn lẻ nào mà xuất phát từ các điểm chuyển giao giữa chúng [dfc5dd78d0a4fb3c]. Một lỗi phân giải có thể bắt nguồn từ bộ nhớ đệm, lớp phục vụ trung gian, nguồn danh quyền hoặc đường dẫn đồng bộ kết nối chúng, khiến việc chẩn đoán sự cố trở nên khó khăn và phụ thuộc vào việc thấu hiểu cấu hình của cả ba hệ thống [dfc5dd78d0a4fb3c]."
+      ],
+      "@a:e9540a67a10a32f61e9f": [
+        "section_2:1",
+        "section_2",
+        "Kiến trúc Excelsior: Hợp nhất bằng hệ sinh thái PowerDNS Để giải quyết những điểm yếu cố hữu của mô hình phân tán, đội ngũ kỹ thuật tại GitHub đã thiết kế lại hệ thống nội bộ mang mã nguồn Excelsior nhằm chuẩn hóa toàn bộ hạ tầng trên một nền tảng duy nhất [dfc5dd78d0a4fb3c]. Thay vì duy trì nhiều phần mềm độc lập với các cơ chế giao tiếp phức tạp, PowerDNS được lựa chọn vì cung cấp đầy đủ mọi vai trò DNS cần thiết trong cùng một hệ sinh thái sản phẩm [dfc5dd78d0a4fb3c]."
+      ],
+      "@a:40bb53b98c5d8022ace2": [
+        "section_2:2",
+        "section_2",
+        "Trong kiến trúc mới này, PowerDNS Recursor chính thức thay thế Unbound để đảm nhận nhiệm vụ phân giải đệ quy và quản lý bộ nhớ đệm [dfc5dd78d0a4fb3c]. Song song đó, PowerDNS Authoritative Server được đưa vào để thay thế hoàn toàn NSD và lớp PowerDNS Authoritative cũ trước đây [dfc5dd78d0a4fb3c]. Sự hợp nhất này giúp loại bỏ các ranh giới rườm rà giữa các tầng phần mềm khác nhau, cho phép mỗi host trong hệ thống có thể trực tiếp xử lý các truy vấn từ các bản ghi có sẵn tại chỗ một cách đồng bộ và nhất quán hơn [dfc5dd78d0a4fb3c]."
+      ],
+      "@a:ecba715295896874972f": [
+        "section_2:3",
+        "section_2",
+        "Việc gom cụm các vai trò cốt lõi vào một hệ sinh thái duy nhất không chỉ đơn giản hóa sơ đồ mạng mà còn làm giảm đáng kể các điểm chuyển giao trung gian từng gây ra sự cố khó dò trong quá trình vận hành trước đây [dfc5dd78d0a4fb3c]. Qua đó, đội ngũ vận hành có thể tập trung theo dõi các chỉ số quan sát từ một nền tảng thống nhất thay vì phải phân tích đồng thời nhiều hệ thống độc lập [dfc5dd78d0a4fb3c]."
+      ],
+      "@a:67b939dfa8b4355f3e73": [
+        "section_3:1",
+        "section_3",
+        "Vượt qua giới hạn đồng bộ zone truyền thống Điều mình quan tâm là phương án đồng bộ dữ liệu giữa các máy chủ trong hạ tầng mới xử lý các điểm nghẽn của cơ chế cũ như thế nào. Mô hình nhân bản DNS truyền thống thường phụ thuộc vào việc chuyển vùng đầy đủ hoặc gia tăng thông qua các giao thức AXFR và IXFR để sao chép dữ liệu từ máy chủ danh quyền chính sang các máy chủ phụ. Tuy nhiên, nếu áp dụng cách làm này, hệ thống sẽ tiếp tục duy trì cấu trúc phân cấp chủ-tớ mà đội ngũ kỹ thuật đang muốn loại bỏ [dfc5dd78d0a4fb3c]. Cơ chế đó đòi hỏi sự phối hợp phức tạp về quyền chuyển vùng, thông báo cập nhật, đồng bộ số thứ tự phiên bản và việc nắm rõ máy chủ nào chịu trách nhiệm sở hữu hoặc tiêu thụ dữ liệu."
+      ],
+      "@a:8804e805551fa3156414": [
+        "conclusion:1",
+        "conclusion",
+        "Việc tái cấu trúc hạ tầng DNS quy mô lớn qua dự án Excelsior cho thấy việc giảm bớt các lớp trung gian và hợp nhất công nghệ mang lại khả năng quan sát tốt hơn. Dù việc phụ thuộc vào một hệ sinh thái duy nhất đi kèm những cân nhắc riêng, đây là hướng đi thực tế để xử lý các điểm nghẽn hạ tầng lâu năm."
+      ]
+    },
+    "source_registry": {
+      "@s:6c95fcfa0829bfde62c1": [
+        "dfc5dd78d0a4fb3c",
+        "Unbound acted as the recursive resolver and caching layer."
+      ],
+      "@s:4a4f863be3a58da0dba0": [
+        "dfc5dd78d0a4fb3c",
+        "It answered for configured zones and provided a layer between the resolvers and the hidden primary."
+      ],
+      "@s:427fa80c2c2c93a5242f": [
+        "dfc5dd78d0a4fb3c",
+        "any one system in isolation, but the handoffs between them. A failed resolution could originate in the cache, the intermediary"
+      ],
+      "@s:7002e604c0f5e8f450d9": [
+        "dfc5dd78d0a4fb3c",
+        "any one system in isolation, but the handoffs between them."
+      ],
+      "@s:ea3b8f188269ca02ff0e": [
+        "dfc5dd78d0a4fb3c",
+        "A failed resolution could originate in the cache, the intermediary"
+      ],
+      "@s:68b1311d2d04014d5665": [
+        "dfc5dd78d0a4fb3c",
+        "internal DNS architecture standardizes the entire stack on PowerDNS . PowerDNS provided every DNS role we needed within one product"
+      ],
+      "@s:39ef5674f8f0020379b1": [
+        "dfc5dd78d0a4fb3c",
+        "internal DNS architecture standardizes the entire stack on PowerDNS ."
+      ],
+      "@s:c12d7cc0001f7d2c000f": [
+        "dfc5dd78d0a4fb3c",
+        "PowerDNS provided every DNS role we needed within one product"
+      ],
+      "@s:14e8a750db5a42f23fb4": [
+        "dfc5dd78d0a4fb3c",
+        "family; the PowerDNS Recursor replaced Unbound for recursive resolution and caching, while the PowerDNS Authoritative Server replaced NSD and the"
+      ],
+      "@s:3b4093db060df1ae65b2": [
+        "dfc5dd78d0a4fb3c",
+        "DNS replication relies on full or incremental zone transfers—AXFR and IXFR—to copy zone data from a primary authoritative server to"
+      ],
+      "@s:4ebd532b866647d03754": [
+        "dfc5dd78d0a4fb3c",
+        "zone set changes, the Zone Updater rewrites the recursor’s forward-zones configuration so queries for those zones are directed to the"
+      ],
+      "@s:060b66b9b1abd86d403c": [
+        "dfc5dd78d0a4fb3c",
+        "The recursor can then reload the targeted configuration without relying on AXFR or IXFR to discover and copy the zone."
+      ],
+      "@s:a7648c0ce34c3edea5a2": [
+        "dfc5dd78d0a4fb3c",
+        "validated its behavior against real production queries, comparing responses and observing performance under realistic workloads."
+      ],
+      "@s:4fbd9d9b52b687486d87": [
+        "dfc5dd78d0a4fb3c",
+        "stack behaved correctly and could handle production demand before we made it authoritative for live queries. The result was a"
+      ],
+      "@s:a7dcc14bcad48ca63905": [
+        "dfc5dd78d0a4fb3c",
+        "stack behaved correctly and could handle production demand before we made it authoritative for live queries."
+      ],
+      "@s:d9db6edc59b9a22e87df": [
+        "dfc5dd78d0a4fb3c",
+        "The result was a"
+      ],
+      "@s:0ad3d854c25390625739": [
+        "dfc5dd78d0a4fb3c",
+        "The result was a simpler architecture with fewer handoffs, more consistent observability, and a safer, data-driven path to cutover."
+      ],
+      "@s:1e8ab9016da78fe96603": [
+        "dfc5dd78d0a4fb3c",
+        "real production queries, comparing responses and observing performance under realistic workloads. In this post, we'll explore the challenges"
+      ],
+      "@s:74e035bd5c0c6dbfda84": [
+        "dfc5dd78d0a4fb3c",
+        "real production queries, comparing responses and observing performance under realistic workloads."
+      ],
+      "@s:2575725019a9bcac4d0d": [
+        "dfc5dd78d0a4fb3c",
+        "In this post, we'll explore the challenges"
+      ],
+      "@s:43bf0487e285af66c97c": [
+        "dfc5dd78d0a4fb3c",
+        "authoritative source, or the synchronization path connecting them."
+      ],
+      "@s:06b199caf7778c3ea08c": [
+        "dfc5dd78d0a4fb3c",
+        "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack"
+      ],
+      "@s:64b37febc279f54b2210": [
+        "dfc5dd78d0a4fb3c",
+        "When an internal DNS lookup failed at GitHub, identifying the root cause wasn't always straightforward."
+      ],
+      "@s:176c376c0a37ab807086": [
+        "dfc5dd78d0a4fb3c",
+        "A problem in the resolver, authoritative DNS server, or record synchronization system could produce similar symptoms, making troubleshooting difficult and recovery more complicated than it needed to be."
+      ],
+      "@s:fc7ea64e8c64a3d30edb": [
+        "dfc5dd78d0a4fb3c",
+        "GitHub's infrastructure has evolved significantly over the years."
+      ],
+      "@s:d8f85ec0b5d3ce2d8c56": [
+        "dfc5dd78d0a4fb3c",
+        "What began in a small number of bare-metal data centers has expanded into Azure as the platform has grown and its infrastructure needs have become more complex."
+      ],
+      "@s:20f94657e0271b7f9b92": [
+        "dfc5dd78d0a4fb3c",
+        "As our footprint expanded, maintaining a reliable and scalable DNS infrastructure became increasingly important."
+      ],
+      "@s:1fd417eafe70ca93bfb0": [
+        "dfc5dd78d0a4fb3c",
+        "Our existing DNS architecture, built around multiple independently operated components, introduced operational complexity and dependencies that made failures harder to diagnose and changes more difficult to manage."
+      ],
+      "@s:ed0e61e3872beafafe80": [
+        "dfc5dd78d0a4fb3c",
+        "To address these challenges, the Edge Foundation team set out to simplify GitHub's internal DNS architecture."
+      ],
+      "@s:b88053653b12f0cc6eda": [
+        "dfc5dd78d0a4fb3c",
+        "We rebuilt the stack using PowerDNS, consolidating multiple DNS components into a more cohesive platform where each host can serve queries from locally available records."
+      ],
+      "@s:7a98c2864caf0cf635ec": [
+        "dfc5dd78d0a4fb3c",
+        "Before routing production traffic to the new stack, we validated its behavior against real production queries, comparing responses and observing performance under realistic workloads."
+      ],
+      "@s:3ad137d923529a77ecf8": [
+        "dfc5dd78d0a4fb3c",
+        "In this post, we'll explore the challenges with our legacy DNS architecture, the design decisions and trade-offs behind our new system, Excelsior, and the techniques we used to validate and deploy it safely."
+      ],
+      "@s:2160822dd95fce114c68": [
+        "dfc5dd78d0a4fb3c",
+        "Initial problem"
+      ],
+      "@s:81907deb89c0e997cdb9": [
+        "dfc5dd78d0a4fb3c",
+        "The Edge Foundation team operates several critical parts of GitHub’s front door, including DNS, CDN, edge networking, and GitHub Pages."
+      ],
+      "@s:8dbbae8e44bf75e67f81": [
+        "dfc5dd78d0a4fb3c",
+        "The DNS architecture was fragile because a single lookup could depend on three different DNS systems, each with a distinct responsibility."
+      ],
+      "@s:0c71f511d4fe57277d77": [
+        "dfc5dd78d0a4fb3c",
+        "It received DNS queries, reused cached answers when possible, and forwarded requests that required authoritative resolution."
+      ],
+      "@s:dc9a43d2aa876b9c7cd5": [
+        "dfc5dd78d0a4fb3c",
+        "NSD served as the intermediary authoritative nameserver."
+      ],
+      "@s:f1b72a626c6e717dea63": [
+        "dfc5dd78d0a4fb3c",
+        "PowerDNS was the hidden primary and source of authoritative DNS data."
+      ],
+      "@s:19334c8c7d569060d1d0": [
+        "dfc5dd78d0a4fb3c",
+        "It held the canonical zone information from which the serving layer obtained updates."
+      ],
+      "@s:1d1acb5cb6420bac415b": [
+        "dfc5dd78d0a4fb3c",
+        "Public DNS added another layer."
+      ],
+      "@s:c9472c7aeaa8cba8c45c": [
+        "dfc5dd78d0a4fb3c",
+        "We use Amazon Route 53 and NS1 as external authoritative providers for internet-facing zones, giving us redundancy outside our own infrastructure."
+      ],
+      "@s:f62902479f7bc17a423f": [
+        "dfc5dd78d0a4fb3c",
+        "However, each provider had its own API, configuration model, propagation behavior, and monitoring surface."
+      ],
+      "@s:2fdac20f70e64e07add3": [
+        "dfc5dd78d0a4fb3c",
+        "Keeping records synchronized between the two made public DNS changes harder to validate and troubleshoot."
+      ],
+      "@s:6fcacf1ea1a15a9edeb4": [
+        "dfc5dd78d0a4fb3c",
+        "The challenge was not any one system in isolation, but the handoffs between them."
+      ],
+      "@s:0db7171d1c15930304c4": [
+        "dfc5dd78d0a4fb3c",
+        "A failed resolution could originate in the cache, the intermediary serving layer, the authoritative source, or the synchronization path connecting them."
+      ],
+      "@s:b50f6ed6f720c4c59e92": [
+        "dfc5dd78d0a4fb3c",
+        "That made incidents harder to diagnose and recovery more dependent on understanding the behavior and configuration of all three systems."
+      ],
+      "@s:51850c5d418b0b5d571a": [
+        "dfc5dd78d0a4fb3c",
+        "Code-named after the Excelsior class starship, our new internal DNS architecture standardizes the entire stack on PowerDNS ."
+      ],
+      "@s:405e8ef48d907ad992a4": [
+        "dfc5dd78d0a4fb3c",
+        "PowerDNS provided every DNS role we needed within one product family; the PowerDNS Recursor replaced Unbound for recursive resolution and caching, while the PowerDNS Authoritative Server replace"
+      ],
+      "@s:e66f84e877fcef7ed02d": [
+        "dfc5dd78d0a4fb3c",
+        "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack When an internal DNS lookup failed at GitHub, identifying the root cause wasn't always straightforward. A problem in the resolver, authoritative DNS server, or record synchronization system could produce similar symptoms, making troubleshooting difficult and recovery"
+      ],
+      "@s:a9768363c434cc43a810": [
+        "dfc5dd78d0a4fb3c",
+        "system could produce similar symptoms, making troubleshooting difficult and recovery more complicated than it needed to be. GitHub's infrastructure has evolved significantly over the years. What began in a small number of bare-metal data centers has expanded into Azure as the platform has grown and"
+      ],
+      "@s:b639a91e9dddd14cba79": [
+        "dfc5dd78d0a4fb3c",
+        "has expanded into Azure as the platform has grown and its infrastructure needs have become more complex. As our footprint expanded, maintaining a reliable and scalable DNS infrastructure became increasingly important. Our existing DNS architecture, built around multiple independently operated components, introduced operational complexity and"
+      ],
+      "@s:0775253f0d551097fb29": [
+        "dfc5dd78d0a4fb3c",
+        "built around multiple independently operated components, introduced operational complexity and dependencies that made failures harder to diagnose and changes more difficult to manage. To address these challenges, the Edge Foundation team set out to simplify GitHub's internal DNS architecture. We rebuilt the stack using PowerDNS,"
+      ],
+      "@s:20a215052ab09cb638e7": [
+        "dfc5dd78d0a4fb3c",
+        "GitHub's internal DNS architecture. We rebuilt the stack using PowerDNS, consolidating multiple DNS components into a more cohesive platform where each host can serve queries from locally available records. Before routing production traffic to the new stack, we validated its behavior against real production queries,"
+      ],
+      "@s:090f7a1b126d2ada8722": [
+        "dfc5dd78d0a4fb3c",
+        "new stack, we validated its behavior against real production queries, comparing responses and observing performance under realistic workloads. In this post, we'll explore the challenges with our legacy DNS architecture, the design decisions and trade-offs behind our new system, Excelsior, and the techniques we used"
+      ],
+      "@s:ef2d043ea6750efb29c5": [
+        "dfc5dd78d0a4fb3c",
+        "caching, while the PowerDNS Authoritative Server replace"
+      ],
+      "@s:06a1f94a61a19990372e": [
+        "dfc5dd78d0a4fb3c",
+        "consume each zone."
+      ]
+    },
+    "raw_response": {
+      "features": [
+        {
+          "name": "Excelsior DNS Architecture",
+          "block_id": "section_2",
+          "article_excerpt": "@a:e9540a67a10a32f61e9f",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "source_excerpt": "@s:b88053653b12f0cc6eda",
+          "vietnam": "unknown",
+          "geography": "Global internal GitHub infrastructure deployed on Azure",
+          "language": "English (source documentation)",
+          "account": "Enterprise / internal GitHub infrastructure team",
+          "rollout": "Production deployment following shadow testing",
+          "prerequisites": "Migration from legacy components (Unbound, NSD) to the PowerDNS ecosystem",
+          "data_access": "Consolidated platform where each host serves queries from locally available records",
+          "alternative": "Legacy multi-component DNS architecture utilizing Unbound, NSD, and secondary zone transfers",
+          "verdict": "pass",
+          "reason": "The feature is explicitly documented in the official source, detailing the consolidation of internal DNS roles onto PowerDNS."
+        },
+        {
+          "name": "PowerDNS Recursor",
+          "block_id": "section_2",
+          "article_excerpt": "@a:40bb53b98c5d8022ace2",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "source_excerpt": "@s:14e8a750db5a42f23fb4",
+          "vietnam": "unknown",
+          "geography": "Global internal GitHub infrastructure",
+          "language": "English (source documentation)",
+          "account": "Internal infrastructure",
+          "rollout": "Production rollout replacing Unbound",
+          "prerequisites": "PowerDNS ecosystem deployment",
+          "data_access": "Recursive resolution and caching layer",
+          "alternative": "Unbound",
+          "verdict": "pass",
+          "reason": "Explicitly documented as replacing Unbound for recursive resolution and caching."
+        },
+        {
+          "name": "PowerDNS Authoritative Server",
+          "block_id": "section_2",
+          "article_excerpt": "@a:40bb53b98c5d8022ace2",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "source_excerpt": "@s:14e8a750db5a42f23fb4",
+          "vietnam": "unknown",
+          "geography": "Global internal GitHub infrastructure",
+          "language": "English (source documentation)",
+          "account": "Internal infrastructure",
+          "rollout": "Production rollout replacing NSD and legacy Authoritative PowerDNS layer",
+          "prerequisites": "PowerDNS ecosystem deployment",
+          "data_access": "Authoritative zone serving",
+          "alternative": "NSD and previous authoritative PowerDNS layer",
+          "verdict": "pass",
+          "reason": "Explicitly documented as replacing NSD and the previous authoritative layer."
+        },
+        {
+          "name": "Lightning Stream",
+          "block_id": "section_3",
+          "article_excerpt": "@a:67b939dfa8b4355f3e73",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "source_excerpt": "@s:b34093db060df1ae65b2",
+          "vietnam": "unknown",
+          "geography": "Global internal GitHub infrastructure / Azure",
+          "language": "English (source documentation)",
+          "account": "Internal infrastructure",
+          "rollout": "Production usage for state synchronization",
+          "prerequisites": "PowerDNS Authoritative LMDB databases and shared object storage (Azure Blob Storage)",
+          "data_access": "Synchronizes PowerDNS Authoritative LMDB databases across hosts via shared object storage",
+          "alternative": "Traditional AXFR and IXFR full or incremental zone transfers",
+          "verdict": "pass",
+          "reason": "Explicitly documented as an open source PowerDNS tool that synchronizes state via shared object storage."
+        },
+        {
+          "name": "Zone Updater",
+          "block_id": "section_3",
+          "article_excerpt": "@a:67b939dfa8b4355f3e73",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "source_excerpt": "@s:4ebd532b866647d03754",
+          "vietnam": "unknown",
+          "geography": "Global internal GitHub infrastructure",
+          "language": "English (source documentation)",
+          "account": "Internal infrastructure",
+          "rollout": "Production integration with PowerDNS Recursor",
+          "prerequisites": "PowerDNS Authoritative REST API and PowerDNS Recursor",
+          "data_access": "Rewrites recursor forward-zones configuration based on available authoritative zones",
+          "alternative": "Manual zone configuration and transfer tracking",
+          "verdict": "pass",
+          "reason": "Explicitly documented as querying the Authoritative REST API and updating recursor configuration."
+        }
+      ]
+    },
+    "diagnostics": [
+      {
+        "field": "source_excerpt",
+        "anchor_id": "@s:b34093db060df1ae65b2",
+        "reason": "not_in_request_registry",
+        "locator": "section_3"
+      }
+    ]
+  }
+}

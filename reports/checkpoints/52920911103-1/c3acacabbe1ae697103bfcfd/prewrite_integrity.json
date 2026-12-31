@@ -1,0 +1,102 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "prewrite_integrity",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "feature": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "dfc5dd78d0a4fb3c"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.2",
+  "sources": [
+    {
+      "id": "dfc5dd78d0a4fb3c",
+      "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+      "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-28T16:00:00+00:00",
+      "updated": "2026-12-28T16:00:00+00:00",
+      "accessed": "2026-12-31T07:09:11.769042+00:00",
+      "author": "Fabian Aguilar Gomez",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "thesis": "Hệ thống DNS nội bộ quy mô lớn có thể được đơn giản hóa bằng cách hợp nhất các thành phần phân tán vào một hệ sinh thái duy nhất để giảm điểm nghẽn và tối ưu khả năng quan sát.",
+    "reader_decision": "Lựa chọn phương án tái cấu trúc hạ tầng mạng nội bộ dựa trên việc giảm số lượng lớp trung gian và thay thế cơ chế đồng bộ truyền thống.",
+    "counterargument": "Việc gộp chung nhiều vai trò DNS vào một hệ sinh thái phần mềm duy nhất có thể làm tăng rủi ro hệ thống nếu xảy ra lỗi ở tầng phần mềm cốt lõi.",
+    "tradeoff": "Đổi lấy sự đơn giản trong việc chẩn đoán lỗi và vận hành bằng việc phụ thuộc sâu hơn vào một nhà cung cấp giải pháp phần mềm duy nhất.",
+    "original_contribution": "Xây dựng quy trình phân tích và đánh giá lại các điểm chuyển giao giữa các thành phần DNS cũ trước khi tiến hành chuyển đổi sang kiến trúc hợp nhất.",
+    "verification_method": "Đối chiếu mô hình kiến trúc mới với các tiêu chuẩn phân giải DNS và theo dõi hành vi phản hồi qua các bài kiểm tra tải thực tế.",
+    "finding_assessments": [
+      {
+        "finding_index": 0,
+        "verdict": "supported",
+        "safe_statement": "",
+        "boundary": "",
+        "rationale": "Nguồn chính thức xác nhận hệ thống DNS cũ phụ thuộc vào nhiều thành phần độc lập như Unbound, NSD và PowerDNS, gây khó khăn khi chẩn đoán lỗi."
+      },
+      {
+        "finding_index": 1,
+        "verdict": "supported",
+        "safe_statement": "",
+        "boundary": "",
+        "rationale": "Tài liệu mô tả việc thiết kế lại hệ thống Excelsior sử dụng hệ sinh thái PowerDNS để xử lý các truy vấn từ bản ghi cục bộ."
+      },
+      {
+        "finding_index": 2,
+        "verdict": "supported",
+        "safe_statement": "",
+        "boundary": "",
+        "rationale": "Nguồn nêu rõ PowerDNS Recursor thay thế Unbound và PowerDNS Authoritative Server thay thế NSD cùng lớp PowerDNS cũ."
+      }
+    ],
+    "excluded_claims": [
+      "Các benchmark hiệu năng bằng số liệu cụ thể không xuất hiện trong tài liệu gốc.",
+      "Hướng dẫn cài đặt từng bước mã nguồn cấu hình PowerDNS."
+    ],
+    "scope_revisions": []
+  }
+}

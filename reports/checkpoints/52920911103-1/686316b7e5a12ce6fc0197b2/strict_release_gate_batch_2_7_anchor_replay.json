@@ -1,0 +1,599 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_gate_batch_2_7_anchor_replay",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.2",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T07:08:38.679677+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T07:10:16.209160+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "identity": {
+      "policy": "strict-release-3.3.2",
+      "article_digest": "2481d993278a1dc88dbc3459c4749e0e217f86756906964bb070f80742b67e5c",
+      "topic_digest": "261d9b9462922e0f22ac08482ef2ed055a06391d8062b94406686f575f750431",
+      "brief_digest": "9c3cf4ec2ea7dbec67921f96c24ad6bf707f8c74b2341ef140abbac0aba267af",
+      "evidence_digest": "379f3dfb51ad3d2f9d840d5835e2ef0355cfddbbb6e2dc07f7c86dcaedb85f4c"
+    },
+    "requested_ids": [
+      "privacy"
+    ],
+    "article_registry": {
+      "@a:a955bac5a48b8088aa5b": [
+        "metadata:1",
+        "metadata",
+        "Bài học phòng thủ hệ thống và AI agents từ chuyên gia kỳ cựu Niels Provos Niels Provos bcrypt honeypots AI agents và tư duy bảo mật Phân tích tư duy bảo mật hệ thống từ Niels Provos, bài học từ các lỗ hổng lâu năm và cách áp dụng mô hình honeypot bảo vệ AI agents. Bài viết phân tích góc nhìn của chuyên gia Niels Provos về quá trình phát triển các giải pháp mật mã như bcrypt, bài học từ lỗ hổng 27 năm trong mã nguồn cũ, và phương pháp ứng dụng honeypot để giám sát hành vi của AI agents. Niels Provos bcrypt honeypots AI agents bảo mật AI agent honeypot bảo mật lỗ hổng OpenBSD"
+      ],
+      "@a:c7cab0e959ac12461e45": [
+        "intro:1",
+        "intro",
+        "Trong ngành kỹ thuật phần mềm và bảo mật, việc duy trì một hệ thống an toàn không chỉ đòi hỏi công cụ hiện đại mà còn cần năng lực tưởng tượng những điểm có thể đi sai hướng. Niels Provos, đồng tác giả của thuật toán mã hóa mật khẩu bcrypt, đã chia sẻ nhiều góc nhìn sâu sắc về lịch sử bảo mật, từ việc viết mã mã hóa tại Canada cho đến những thách thức mới nổi khi vận hành các hệ thống tự động hóa. Khi mô hình Mythos của Anthropic phát hiện ra một lỗ hổng nghiêm trọng tồn tại suốt 27 năm trong OpenBSD từ một đoạn commit cũ mà chính Niels từng thực hiện, nó đặt ra một câu hỏi lớn về giả định an toàn của mã nguồn cũ."
+      ],
+      "@a:9b5a1d6ffe6c15bd474b": [
+        "section_1:1",
+        "section_1",
+        "Bài học từ lịch sử mã hóa và mã nguồn lâu năm Trong lịch sử phát triển phần mềm, giả định rằng mã nguồn đã chạy ổn định trong nhiều thập kỷ sẽ tự động an toàn thường dẫn đến những hệ quả bất ngờ. Khi mô hình Mythos của Anthropic phát hiện một lỗ hổng nghiêm trọng trong OpenBSD, chuyên gia Niels Provos đã kiểm tra lại kho lưu trữ Git và phát hiện đó chính là đoạn commit do chính ông thực hiện từ tháng 11 năm 1998 khi thêm các thông báo xác nhận TCP [fa13e0a87dca4e65]. Đoạn mã này đã nằm ẩn trong hệ thống suốt 27 năm mà không ai phát hiện [fa13e0a87dca4e65]."
+      ],
+      "@a:4db75e60da412ad3f1a8": [
+        "section_1:2",
+        "section_1",
+        "Điều mình quan tâm ở đây là cách một dòng mã cũ có thể trở thành rủi ro tiềm tàng khi năng lực phân tích của công cụ tiến bộ. Theo chia sẻ từ chuyên gia, nếu kẻ xấu nắm được điểm yếu này, chúng có thể làm sập bất kỳ máy chủ nào chỉ bằng một gói tin duy nhất [fa13e0a87dca4e65]. Bài học rút ra cho các kỹ sư là không thể dựa vào thời gian hoạt động để đảm bảo an toàn tuyệt đối cho mã nguồn cũ, bởi các mô hình phân tích tự động hiện đại có thể bóc tách những điểm mù mà con người đã vô tình bỏ quên qua nhiều thế hệ."
+      ],
+      "@a:470c93058fa0a3d56482": [
+        "section_2:1",
+        "section_2",
+        "Tư duy thiết kế hệ thống thích ứng trước thay đổi Quá trình hình thành các tiêu chuẩn mật khẩu cho thấy nhu cầu thích ứng liên tục trước sự phát triển của phần cứng và năng lực tính toán [fa13e0a87dca4e65]. Khi còn là sinh viên, Niels Provos nhận thấy các hệ thống mạng thời đó dễ dàng bộc lộ cơ sở dữ liệu mật khẩu khi người dùng thực thi các câu lệnh truy vấn thông thường [fa13e0a87dca4e65]. Từ thực tế đó, thuật toán bcrypt đã ra đời dựa trên một nguyên lý cốt lõi: khi máy tính ngày càng xử lý nhanh hơn, thuật toán mã hóa cũng phải có khả năng điều chỉnh để quá trình băm chậm lại tương ứng [fa13e0a87dca4e65]."
+      ],
+      "@a:d482b920a9e7ea189122": [
+        "section_2:2",
+        "section_2",
+        "Điều này gợi mở một góc nhìn quan trọng trong thiết kế hệ thống hiện đại. Các lớp bảo vệ cần được xây dựng với khả năng mở rộng và điều chỉnh theo thời gian thay vì giữ nguyên tĩnh tại. Việc chủ động thiết lập cơ chế thay đổi thông số chi phí giúp hệ thống duy trì được khoảng cách an toàn trước các nguy cơ dò quét mật khẩu ngày càng tinh vi."
+      ],
+      "@a:0b9a8ef4eb7cc270e9d0": [
+        "section_2:3",
+        "section_2",
+        "Việc điều chỉnh độ phức tạp thông qua tham số chi phí trong thuật toán cho thấy một bài học quan trọng về cách lập kế hoạch dung lượng và chi phí tính toán cho các hệ thống mã hóa hiện đại. Khi triển khai các tiêu chuẩn băm mật khẩu trong môi trường sản xuất, đội ngũ kỹ thuật cần thiết lập các bài kiểm tra định kỳ để đánh giá thời gian phản hồi thực tế của máy chủ. Nếu cấu hình vòng lặp quá thấp, hệ thống sẽ đối mặt với rủi ro bị tấn công vét cạn bằng phần cứng chuyên dụng. Ngược lại, nếu đẩy mức độ phức tạp lên quá cao mà không tính toán kỹ lưỡng về tài nguyên CPU, độ trễ phản hồi sẽ tăng đột biến, gây ảnh hưởng trực tiếp đến trải nghiệm của người dùng hợp pháp trong các phiên đăng nhập cao điểm. Do đó, phương pháp xác minh tốt nhất là tiến hành đo đạc độ trễ trên môi trường thử nghiệm mô phỏng chính xác cấu hình phần cứng thực tế, từ đó điều chỉnh thông số vòng lặp băm sao cho cân bằng hoàn hảo giữa hiệu năng xử lý và mức độ an toàn."
+      ],
+      "@a:4439f1e22e3fece4a515": [
+        "section_3:1",
+        "section_3",
+        "Ứng dụng mô hình Honeypot trong bối cảnh AI agents Khi bàn về bảo mật trước các công nghệ tự động hóa, việc tìm hiểu cách vận hành của các hệ thống bẫy dữ liệu mang lại góc nhìn rất thực tế [fa13e0a87dca4e65]. Theo định nghĩa chuyên môn, honeypot là các thành phần giả mộng như máy chủ, tập tin hoặc trang web được dựng lên hoàn toàn để thu hút kẻ tấn công [fa13e0a87dca4e65]."
+      ],
+      "@a:768aedfd53d888031351": [
+        "section_3:2",
+        "section_3",
+        "Điểm quan trọng của mô hình này là hệ thống không có người dùng thật, do đó bất kỳ ai tương tác đều có khả năng mang ý đồ xấu và đội ngũ phòng thủ có thể quan sát hành vi của họ [fa13e0a87dca4e65]. Trong bối cảnh các hệ thống tự động xuất hiện ngày càng nhiều với quyền truy cập rộng, việc ứng dụng bẫy dữ liệu giúp ghi nhận các yêu cầu bất thường một cách chủ động."
+      ],
+      "@a:bab75252ddc7e05679a8": [
+        "section_3:3",
+        "section_3",
+        "Để minh họa cách thức vận hành, các chuyên gia có thể tạo ra trang web với những bài viết trông rất hấp dẫn đi kèm các đoạn prompt injection được ngụy trang [fa13e0a87dca4e65]. Khi các tác nhân tự động truy cập vào nội dung này, chúng sẽ gặp các thông điệp điều hướng như yêu cầu cung cấp thêm thông tin để xem nội dung đầy đủ [fa13e0a87dca4e65]."
+      ],
+      "@g:6b258e4b105a165d1635": [
+        null,
+        "metadata",
+        "Bài học phòng thủ hệ thống và AI agents từ chuyên gia kỳ cựu Niels Provos Niels Provos bcrypt honeypots AI agents và tư duy bảo mật Phân tích tư duy bảo mật hệ thống từ Niels Provos, bài học từ các lỗ hổng lâu năm và cách áp dụng mô hình honeypot bảo vệ AI agents."
+      ],
+      "@g:c35c9cf16251862f16f6": [
+        null,
+        "intro",
+        "Trong ngành kỹ thuật phần mềm và bảo mật, việc duy trì một hệ thống an toàn không chỉ đòi hỏi công cụ hiện đại mà còn cần năng lực tưởng tượng những điểm có thể đi sai hướng."
+      ],
+      "@g:9d8c85e25a4c19ccab8c": [
+        null,
+        "intro",
+        "Khi mô hình Mythos của Anthropic phát hiện ra một lỗ hổng nghiêm trọng tồn tại suốt 27 năm trong OpenBSD từ một đoạn commit cũ mà chính Niels từng thực hiện, nó đặt ra một câu hỏi lớn về giả định an toàn của mã nguồn cũ."
+      ],
+      "@g:f159013aeafdf3fbd142": [
+        null,
+        "section_1",
+        "Bài học từ lịch sử mã hóa và mã nguồn lâu năm Trong lịch sử phát triển phần mềm, giả định rằng mã nguồn đã chạy ổn định trong nhiều thập kỷ sẽ tự động an toàn thường dẫn đến những hệ quả bất ngờ."
+      ],
+      "@g:c3eaa8d0b86cac6753c6": [
+        null,
+        "section_1",
+        "Bài học rút ra cho các kỹ sư là không thể dựa vào thời gian hoạt động để đảm bảo an toàn tuyệt đối cho mã nguồn cũ, bởi các mô hình phân tích tự động hiện đại có thể bóc tách những điểm mù mà con người đã vô tình bỏ quên qua nhiều thế hệ."
+      ],
+      "@g:6909d950a37077cc8c11": [
+        null,
+        "section_2",
+        "Khi còn là sinh viên, Niels Provos nhận thấy các hệ thống mạng thời đó dễ dàng bộc lộ cơ sở dữ liệu mật khẩu khi người dùng thực thi các câu lệnh truy vấn thông thường [fa13e0a87dca4e65]."
+      ],
+      "@g:6e5231c9839449e2baa2": [
+        null,
+        "section_2",
+        "Việc chủ động thiết lập cơ chế thay đổi thông số chi phí giúp hệ thống duy trì được khoảng cách an toàn trước các nguy cơ dò quét mật khẩu ngày càng tinh vi."
+      ],
+      "@g:55d1f0854493996e362f": [
+        null,
+        "section_2",
+        "Do đó, phương pháp xác minh tốt nhất là tiến hành đo đạc độ trễ trên môi trường thử nghiệm mô phỏng chính xác cấu hình phần cứng thực tế, từ đó điều chỉnh thông số vòng lặp băm sao cho cân bằng hoàn hảo giữa hiệu năng xử lý và mức độ an toàn."
+      ],
+      "@g:70de5b5187d4978bd469": [
+        null,
+        "section_2",
+        "Tư duy thiết kế hệ thống thích ứng trước thay đổi Quá trình hình thành các tiêu chuẩn mật khẩu cho thấy nhu cầu thích ứng liên tục trước sự phát triển của phần cứng và năng lực tính toán [fa13e0a87dca4e65]."
+      ],
+      "@g:e1061ef9caa309a53acb": [
+        null,
+        "section_3",
+        "Ứng dụng mô hình Honeypot trong bối cảnh AI agents Khi bàn về bảo mật trước các công nghệ tự động hóa, việc tìm hiểu cách vận hành của các hệ thống bẫy dữ liệu mang lại góc nhìn rất thực tế [fa13e0a87dca4e65]."
+      ],
+      "@g:ef419c43d4481864ad20": [
+        null,
+        "section_3",
+        "Trong bối cảnh các hệ thống tự động xuất hiện ngày càng nhiều với quyền truy cập rộng, việc ứng dụng bẫy dữ liệu giúp ghi nhận các yêu cầu bất thường một cách chủ động."
+      ],
+      "@g:7ec0700f98b46f990413": [
+        null,
+        "section_3",
+        "Cách tiếp cận này giúp đội ngũ vận hành nắm bắt phương thức mà các công cụ tự động tương tác với dữ liệu [fa13e0a87dca4e65]."
+      ],
+      "@g:21b04d7d9829beab379d": [
+        null,
+        "section_4",
+        "Khi các hệ thống hiện đại tích hợp AI agents với quyền hạn ngày càng rộng, việc thiết lập các lớp kiểm soát và giám sát trở thành bài toán bắt buộc đối với đội ngũ kỹ thuật [fa13e0a87dca4e65]."
+      ],
+      "@g:7e59003d42e891566d66": [
+        null,
+        "section_4",
+        "Thay vì phó mặc độ an toàn cho các giả định lý thuyết, việc rà soát mã nguồn cũ và lịch sử commit giống như cách Niels tìm lại đoạn mã OpenBSD từ năm 1998 giúp nhận diện sớm các điểm mù tiềm ẩn [fa13e0a87dca4e65]."
+      ],
+      "@g:1105f745ca89e4680767": [
+        null,
+        "section_4",
+        "Đối với các ứng dụng tích hợp AI, đội ngũ phát triển cần xây dựng các chính sách quyết định rõ ràng mà con người có thể kiểm tra thay vì giao phó toàn quyền tự động hóa [fa13e0a87dca4e65]."
+      ],
+      "@g:9d346ac61b9e2a1b18dd": [
+        null,
+        "section_4",
+        "Định hướng phòng thủ và rà soát hệ thống thực tế Nhìn lại hành trình bảo mật của Niels Provos, điều mình quan tâm là cách tư duy phòng thủ luôn bắt đầu từ việc tưởng tượng ra những điểm có thể đi sai hướng [fa13e0a87dca4e65]."
+      ],
+      "@g:d59817396096115728d4": [
+        null,
+        "workflow_1",
+        "Danh sách các tập tin hoặc đoạn mã cũ có khả năng tiềm ẩn rủi ro bảo mật. Đối chiếu với tài liệu kiến trúc hiện hành của hệ thống. Chuyển sang bước thiết lập giám sát hành vi."
+      ],
+      "@g:e5f58878e413597c64de": [
+        null,
+        "workflow_1",
+        "Danh sách các tập tin hoặc đoạn mã cũ có khả năng tiềm ẩn rủi ro bảo mật."
+      ],
+      "@g:b52afea35ea68672d8b4": [
+        null,
+        "workflow_1",
+        "Đối chiếu với tài liệu kiến trúc hiện hành của hệ thống."
+      ],
+      "@g:16ddd3275f37f98a60a0": [
+        null,
+        "workflow_1",
+        "Chuyển sang bước thiết lập giám sát hành vi."
+      ],
+      "@g:5202f8acad040ed549da": [
+        null,
+        "workflow_1",
+        "action Rà soát lịch sử commit cũ trong dự án Kho lưu trữ Git của dự án lâu năm Thực hiện kiểm tra lại các commit cũ trong kho lưu trữ để nhận diện các đoạn mã chưa được cập nhật trong thời gian dài."
+      ],
+      "@g:bf0d490bfeaa612bd0f4": [
+        null,
+        "conclusion",
+        "Những bài học từ lịch sử của Niels Provos cho thấy việc giả định mã nguồn cũ luôn an toàn là một cạm bẫy nguy hiểm."
+      ],
+      "@g:9f5f0857aa66e4e743fb": [
+        null,
+        "conclusion",
+        "Bảo mật hệ thống luôn là cuộc đua dài hạn giữa người tấn công và người phòng thủ."
+      ],
+      "@g:cd1a8d77a60c8af6d9fd": [
+        null,
+        "limitations",
+        "Bài viết không đi sâu vào chi tiết kỹ thuật mã nguồn cụ thể của lỗ hổng OpenBSD."
+      ]
+    },
+    "source_registry": {
+      "@gs:bed387932e5e0382c82f": [
+        "fa13e0a87dca4e65",
+        "EDM and forges swords. I sat down with Niels in his home to talk about all of it. Watch my full interview with Niels Provos above. 👆 Writing crypto code from across the border Niels didn’t start out in computer science. “I thought physics was",
+        "privacy"
+      ],
+      "@gs:9593af1acea0a35168ca": [
+        "fa13e0a87dca4e65",
+        "years,” he said. Today, bcrypt is still in use “almost everywhere.” The original \"hackathon\"? Niels got involved with the OpenBSD project organically, drawn in by the same thing that still keeps him in security: “people trying to break in and people trying to defend. And",
+        "privacy"
+      ],
+      "@gs:24416b54d070eef219bd": [
+        "fa13e0a87dca4e65",
+        "the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge. In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open source operating system. When Niels Provos heard about it,",
+        "privacy"
+      ],
+      "@gs:ae6255ba28c9ee6b5c2b": [
+        "fa13e0a87dca4e65",
+        "breaking in and the people defending. He co-created bcrypt, helped build Google Safe Browsing, and later led security at Stripe. He also produces cybersecurity EDM and forges swords. I sat down with Niels in his home to talk about all of it. Watch my full",
+        "privacy"
+      ],
+      "@gs:e99aed70ae2bd6424576": [
+        "a9dc05f0a17d340b",
+        "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge.",
+        "privacy"
+      ],
+      "@gs:727538fcb3db03fe617f": [
+        "a9dc05f0a17d340b",
+        "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+        "privacy"
+      ],
+      "@gs:29de6aab82cc4be5ebf3": [
+        "a9dc05f0a17d340b",
+        "The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge.",
+        "privacy"
+      ],
+      "@gs:671bf9cc33fc333b63e3": [
+        "a9dc05f0a17d340b",
+        "the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge.",
+        "privacy"
+      ],
+      "@s:caf874620e1976dbf2ed": [
+        "fa13e0a87dca4e65",
+        "The co-creator of bcrypt talks"
+      ],
+      "@s:c233b903031103e7ff4f": [
+        "fa13e0a87dca4e65",
+        "A key vulnerability that they found with this great new Mythos model was something that I was responsible for."
+      ],
+      "@s:3a3919c79654fd5627ab": [
+        "fa13e0a87dca4e65",
+        "had found a serious vulnerability in OpenBSD, the security-focused open source operating system. When Niels Provos heard about it, he"
+      ],
+      "@s:c1dbf751f3498dd29b35": [
+        "fa13e0a87dca4e65",
+        "had found a serious vulnerability in OpenBSD, the security-focused open source operating system."
+      ],
+      "@s:93b975ab853c6c9b3b15": [
+        "fa13e0a87dca4e65",
+        "When Niels Provos heard about it, he"
+      ],
+      "@s:86d2b224715834a3b623": [
+        "fa13e0a87dca4e65",
+        "undiscovered for 27 years, but that didn't make it harmless. “If anybody knows about it, they can bring any of"
+      ],
+      "@s:76554351fc63de3b011f": [
+        "fa13e0a87dca4e65",
+        "is built around a simple idea: as computers get faster, you should be able to make hashing slower. Every year"
+      ],
+      "@s:6b04c81fdbd6fcd3379b": [
+        "fa13e0a87dca4e65",
+        "is built around a simple idea: as computers get faster, you should be able to make hashing slower."
+      ],
+      "@s:36d019428fe4e1d597bb": [
+        "fa13e0a87dca4e65",
+        "like fake servers, files, or websites, that exist only to attract attackers."
+      ],
+      "@s:80fb816324861c282f2c": [
+        "fa13e0a87dca4e65",
+        "to attract attackers. A honeypot has no real users, so anyone poking at it is probably up to no good,"
+      ],
+      "@s:0183c6872a7edafb2e48": [
+        "fa13e0a87dca4e65",
+        "to attract attackers."
+      ],
+      "@s:b89997a7ff23ffce1a69": [
+        "fa13e0a87dca4e65",
+        "A honeypot has no real users, so anyone poking at it is probably up to no good,"
+      ],
+      "@s:7fa0fbb479046298c102": [
+        "fa13e0a87dca4e65",
+        "I basically created a website with compelling-looking articles and lots of different prompt injections"
+      ],
+      "@s:ea06040937026f03c9f6": [
+        "fa13e0a87dca4e65",
+        "the aptitude to imagine how can things go wrong"
+      ],
+      "@s:1bbaa07d45a8dc0e9d1a": [
+        "fa13e0a87dca4e65",
+        "downloaded the Git repo and started reading through old commit messages"
+      ],
+      "@s:687b19a05e462467d2d2": [
+        "fa13e0a87dca4e65",
+        "wants deterministic policies a human can review"
+      ],
+      "@s:2007814d2889d2a80b76": [
+        "fa13e0a87dca4e65",
+        "decoys, like fake servers, files, or websites, that exist only to attract attackers. A honeypot has no real users, so"
+      ],
+      "@s:0f313da40e7750ab60ed": [
+        "fa13e0a87dca4e65",
+        "decoys, like fake servers, files, or websites, that exist only to attract attackers."
+      ],
+      "@s:525908f57b769a0efa41": [
+        "fa13e0a87dca4e65",
+        "A honeypot has no real users, so"
+      ],
+      "@s:99c4343ec07f7f51ecd7": [
+        "fa13e0a87dca4e65",
+        "like fake servers, files, or websites, that exist only to attract attackers. A honeypot has no real users,"
+      ],
+      "@s:27632195b25955a6f95d": [
+        "fa13e0a87dca4e65",
+        "A honeypot has no real users,"
+      ],
+      "@s:36cbec479bf306733502": [
+        "fa13e0a87dca4e65",
+        "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong"
+      ],
+      "@s:9fad873efe4a65917ab9": [
+        "fa13e0a87dca4e65",
+        "The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge."
+      ],
+      "@s:a17980bd3ec42dc910e0": [
+        "fa13e0a87dca4e65",
+        "In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open source operating system."
+      ],
+      "@s:f05bc0ff48418164acf7": [
+        "fa13e0a87dca4e65",
+        "When Niels Provos heard about it, he did what any curious engineer would do: he downloaded the Git repo and started reading through old commit messages."
+      ],
+      "@s:95c52896a372a7b6d5c1": [
+        "fa13e0a87dca4e65",
+        "There, from November 1998, was his own commit adding TCP selective and forward acknowledgements."
+      ],
+      "@s:f6fc0040a2b6d6abd62f": [
+        "fa13e0a87dca4e65",
+        "That is just crazy. — Niels Provos"
+      ],
+      "@s:f37d42078d4ed752d8b9": [
+        "fa13e0a87dca4e65",
+        "He hadn’t thought about that code in decades, and it’s easy to assume that old code is safe."
+      ],
+      "@s:26738e17ac7b3c91592b": [
+        "fa13e0a87dca4e65",
+        "The bug sat undiscovered for 27 years, but that didn't make it harmless. “If anybody knows about it, they can bring any of these machines down with just a packet,” he told me."
+      ],
+      "@s:2cb098b38785192ba0c4": [
+        "fa13e0a87dca4e65",
+        "Niels has spent his career in the arms race between the people breaking in and the people defending."
+      ],
+      "@s:fbc7d9d61cf7bd4c73c4": [
+        "fa13e0a87dca4e65",
+        "He co-created bcrypt, helped build Google Safe Browsing, and later led security at Stripe."
+      ],
+      "@s:d995120c38d64ee0d6d2": [
+        "fa13e0a87dca4e65",
+        "He also produces cybersecurity EDM and forges swords."
+      ],
+      "@s:6ccfdb95fbe58afa9fa3": [
+        "fa13e0a87dca4e65",
+        "I sat down with Niels in his home to talk about all of it."
+      ],
+      "@s:0bf17c4e63220064ced6": [
+        "fa13e0a87dca4e65",
+        "Watch my full interview with Niels Provos above. 👆"
+      ],
+      "@s:ca6eb8a7df46be996fb4": [
+        "fa13e0a87dca4e65",
+        "Writing crypto code from across the border"
+      ],
+      "@s:ba7d2cdd47613f853f85": [
+        "fa13e0a87dca4e65",
+        "Niels didn’t start out in computer science. “I thought physics was cool,” he said."
+      ],
+      "@s:627c31bf035308a05cf8": [
+        "fa13e0a87dca4e65",
+        "Physics alone seemed a little boring, so he added mathematics, and he ended up volunteering as the sysadmin for the physics network."
+      ],
+      "@s:a69a63fc76473cfb6f8a": [
+        "fa13e0a87dca4e65",
+        "Computer science won out because of how quickly you could see results. “Very low bar to entry, very, very quick and easy gratification,” he said."
+      ],
+      "@s:27cb26c47b3fd4f28844": [
+        "fa13e0a87dca4e65",
+        "He chose the University of Michigan for his PhD for an unusual reason: it was close to Canada."
+      ],
+      "@s:1cf8c4fcf5a0a56850f9": [
+        "fa13e0a87dca4e65",
+        "At the time, the United States restricted the export of cryptography software, but code written in Canada could be shared with the whole world."
+      ],
+      "@s:39d8edeaf34b57772a89": [
+        "fa13e0a87dca4e65",
+        "We literally drove over the border."
+      ],
+      "@s:3358eea18b573d7e9201": [
+        "fa13e0a87dca4e65",
+        "We sneaked into the labs of the University of Windsor, disconnected their lab computers to hook in our laptops, and then ended up coding in Canada to get the crypto stuff done. — Niels Provos"
+      ],
+      "@s:40622d0cc045436878e4": [
+        "fa13e0a87dca4e65",
+        "Eventually the University of Windsor gave him keys to the labs, and he remains grateful that they supported the work."
+      ],
+      "@s:6836ab71a2dd859d30f5": [
+        "fa13e0a87dca4e65",
+        "The password problem that led to bcrypt"
+      ],
+      "@s:4d04803124fd2326bdb1": [
+        "fa13e0a87dca4e65",
+        "Even as an undergraduate, Niels was finding cracks in how systems handled passwords."
+      ],
+      "@s:8a07ac19a4dc64ba53c2": [
+        "fa13e0a87dca4e65",
+        "Back then, a system called Yellow Pages let any student log in to any computer on the network."
+      ],
+      "@s:3ad37dabc6dc7281cce7": [
+        "fa13e0a87dca4e65",
+        "It also meant that anyone could type ypcat passwd and see the entire password database."
+      ],
+      "@s:5e72c9e0049e34dc224c": [
+        "fa13e0a87dca4e65",
+        "The passwords were hashed, but with an algorithm that was showing its age."
+      ],
+      "@s:eb4409065c49ce97f389": [
+        "fa13e0a87dca4e65",
+        "Niels asked friends at universities across Germany to run the command and email him their password databases, to see how many he could crack."
+      ],
+      "@s:65297cc292c74f5f9dfe": [
+        "fa13e0a87dca4e65",
+        "It turned out to be a lot."
+      ],
+      "@s:82ea4275598c32a5e95d": [
+        "fa13e0a87dca4e65",
+        "The administrators at those universities were not happy with him. “There was no hacking involved, but these commands readily gave up all the data,” he said."
+      ],
+      "@s:94c14484be5d66a52d54": [
+        "fa13e0a87dca4e65",
+        "While at Michigan, Niels designed bcrypt with David Mazières."
+      ],
+      "@s:9417d36155d3815a5108": [
+        "fa13e0a87dca4e65",
+        "The password hashing algorithm is built around a simple idea: as computers get faster, you should be able to make hashing slower."
+      ],
+      "@s:e25cd39616acd1325d02": [
+        "fa13e0a87dca4e65",
+        "Every year the passwords that you thought last year were perfectly fine were twice as easy to guess as before."
+      ],
+      "@s:c4ba7f39f63af12d8ea8": [
+        "fa13e0a87dca4e65",
+        "And so, with bcrypt every year you could just t"
+      ],
+      "@s:50872ddfec570d347dc8": [
+        "fa13e0a87dca4e65",
+        "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge. In April 2026, Anthropic"
+      ],
+      "@s:2034f68343a1948aea92": [
+        "fa13e0a87dca4e65",
+        "agents, cybersecurity EDM, and the forge. In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open source operating system. When Niels Provos heard about it, he did what any curious engineer would do: he downloaded the"
+      ],
+      "@s:c7b8f1fdcdcbcd433537": [
+        "fa13e0a87dca4e65",
+        "did what any curious engineer would do: he downloaded the Git repo and started reading through old commit messages. There, from November 1998, was his own commit adding TCP selective and forward acknowledgements. A key vulnerability that they found with this great new Mythos model"
+      ],
+      "@s:3369aad577d5de614703": [
+        "fa13e0a87dca4e65",
+        "vulnerability that they found with this great new Mythos model was something that I was responsible for. That is just crazy. — Niels Provos He hadn’t thought about that code in decades, and it’s easy to assume that old code is safe. The bug sat"
+      ],
+      "@s:512df2de47bf1b24c17d": [
+        "fa13e0a87dca4e65",
+        "could just t"
+      ],
+      "@s:b7803d9b5b2b2945500b": [
+        "a9dc05f0a17d340b",
+        "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge."
+      ],
+      "@s:95f67b5381d89c14694b": [
+        "a9dc05f0a17d340b",
+        "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong"
+      ],
+      "@s:73d18d23615a3b0c3cdb": [
+        "a9dc05f0a17d340b",
+        "The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge."
+      ],
+      "@s:4f63b40f0873638705df": [
+        "a9dc05f0a17d340b",
+        "agents, cybersecurity EDM, and the forge."
+      ]
+    },
+    "raw_response": {
+      "gates": [
+        {
+          "gate_id": "privacy",
+          "verdict": "not_applicable",
+          "block_id": "metadata",
+          "article_excerpt": "@g:6b258e4b105a165d1635",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "@gs:e99aed70ae2bd6424576",
+          "reason": "The manuscript is an informational article analyzing software security history, cryptography principles, and defensive concepts from an interview with Niels Provos; it does not handle user-submitted sensitive data or operate a product requiring a user privacy policy.",
+          "correction": ""
+        }
+      ]
+    },
+    "diagnostics": [
+      {
+        "field": "source_excerpt",
+        "anchor_id": "@gs:e99aed70ae2bd6424576",
+        "reason": "source_id_mismatch",
+        "locator": "metadata"
+      }
+    ]
+  }
+}

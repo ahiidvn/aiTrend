@@ -1,0 +1,446 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_unit_batch_1_5",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "feature": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "dfc5dd78d0a4fb3c"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.2",
+  "sources": [
+    {
+      "id": "dfc5dd78d0a4fb3c",
+      "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+      "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-28T16:00:00+00:00",
+      "updated": "2026-12-28T16:00:00+00:00",
+      "accessed": "2026-12-31T07:09:11.769042+00:00",
+      "author": "Fabian Aguilar Gomez",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "requested_ids": [
+      "section_3:1",
+      "section_3:2",
+      "section_4:1",
+      "section_4:2"
+    ],
+    "mode": "unit_batch",
+    "raw": {
+      "units": [
+        {
+          "unit_id": "section_3:1",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "@a:67b939dfa8b4355f3e73",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "dfc5dd78d0a4fb3c",
+              "source_excerpt": "@s:3b4093db060df1ae65b2",
+              "reason": "The source confirms that traditional DNS replication relies on full or incremental zone transfers (AXFR and IXFR) to copy zone data.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [
+            {
+              "article_excerpt": "@a:e13199aa9fc4e6cda455",
+              "kind": "editorial_inference",
+              "reason": "Expresses the author's personal interest and framing regarding the synchronization approach."
+            }
+          ],
+          "reason": "All factual claims in the unit are supported by the provided source text.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_3:2",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "@a:d6128b327f4828c3c833",
+              "kind": "capability",
+              "operation": "write",
+              "verdict": "supported",
+              "source_id": "dfc5dd78d0a4fb3c",
+              "source_excerpt": "@s:4ebd532b866647d03754",
+              "reason": "Source confirms Zone Updater rewrites recursor configuration and the recursor can reload without relying on AXFR/IXFR.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "The unit accurately reflects the documentation about Zone Updater capabilities.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_4:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "@a:c1a93788a6ce6fa567d1",
+              "kind": "other",
+              "operation": "analyze",
+              "verdict": "supported",
+              "source_id": "dfc5dd78d0a4fb3c",
+              "source_excerpt": "@s:a7648c0ce34c3edea5a2",
+              "reason": "Source verifies testing behavior against real production queries, comparing responses and observing performance under realistic workloads.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "The testing and validation claims match the source documentation precisely.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_4:2",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "Kết quả của quá trình này là một kiến trúc đơn giản hơn với ít điểm chuyển giao hơn, khả năng quan sát nhất quán hơn và một lộ trình chuyển đổi an toàn dựa trên dữ liệu thực tế",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "dfc5dd78d0a4fb3c",
+              "source_excerpt": "@s:0ad3d854c25390625739",
+              "reason": "Source states the result was a simpler architecture with fewer handoffs, more consistent observability, and a safer, data-driven path to cutover.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [
+            {
+              "article_excerpt": "Khi thiết kế lại các hệ thống hạ tầng mạng quy mô lớn, bài học cốt lõi không nằm ở việc tìm kiếm một công cụ vạn năng mà ở việc giảm thiểu các điểm phụ thuộc không cần thiết giữa các lớp phần mềm độc lập.",
+              "kind": "editorial_recommendation",
+              "reason": "Offers an editorial takeaway lesson based on the architectural restructuring."
+            }
+          ],
+          "reason": "Factual outcomes are fully supported by sources, accompanied by valid architectural commentary.",
+          "correction": ""
+        }
+      ]
+    },
+    "resolved": {
+      "units": [
+        {
+          "unit_id": "section_3:1",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "Vượt qua giới hạn đồng bộ zone truyền thống Điều mình quan tâm là phương án đồng bộ dữ liệu giữa các máy chủ trong hạ tầng mới xử lý các điểm nghẽn của cơ chế cũ như thế nào. Mô hình nhân bản DNS truyền thống thường phụ thuộc vào việc chuyển vùng đầy đủ hoặc gia tăng thông qua các giao thức AXFR và IXFR để sao chép dữ liệu từ máy chủ danh quyền chính sang các máy chủ phụ. Tuy nhiên, nếu áp dụng cách làm này, hệ thống sẽ tiếp tục duy trì cấu trúc phân cấp chủ-tớ mà đội ngũ kỹ thuật đang muốn loại bỏ [dfc5dd78d0a4fb3c]. Cơ chế đó đòi hỏi sự phối hợp phức tạp về quyền chuyển vùng, thông báo cập nhật, đồng bộ số thứ tự phiên bản và việc nắm rõ máy chủ nào chịu trách nhiệm sở hữu hoặc tiêu thụ dữ liệu.",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "dfc5dd78d0a4fb3c",
+              "source_excerpt": "DNS replication relies on full or incremental zone transfers—AXFR and IXFR—to copy zone data from a primary authoritative server to",
+              "reason": "The source confirms that traditional DNS replication relies on full or incremental zone transfers (AXFR and IXFR) to copy zone data.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [
+            {
+              "article_excerpt": "Vượt qua giới hạn đồng bộ zone truyền thống Điều mình quan tâm là phương án đồng bộ dữ liệu giữa các máy chủ trong hạ tầng mới xử lý các điểm nghẽn của cơ chế cũ như thế nào.",
+              "kind": "editorial_inference",
+              "reason": "Expresses the author's personal interest and framing regarding the synchronization approach."
+            }
+          ],
+          "reason": "All factual claims in the unit are supported by the provided source text.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_3:2",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "Thay vào đó, hệ thống Excelsior chọn cách tách biệt rõ ràng giữa việc phân phối dữ liệu vùng và việc làm cho dữ liệu đó có thể truy vấn được trên từng host thông qua các thành phần chuyên biệt. Khi tập hợp các bản ghi thay đổi, một công cụ cập nhật vùng có tên là Zone Updater sẽ tự động viết lại cấu hình phân vùng chuyển tiếp của bộ phân giải đệ quy để các truy vấn hướng thẳng đến máy chủ danh quyền cục bộ [dfc5dd78d0a4fb3c]. Bộ phân giải sau đó có thể tải lại cấu hình mục tiêu mà không cần dựa vào các lệnh chuyển vùng truyền thống để phát hiện và sao chép thủ công [dfc5dd78d0a4fb3c]. Sự tách bạch giữa việc truyền tải trạng thái và điều phối máy chủ mang lại một mô hình đồng bộ dễ quan sát và kiểm soát hơn rất nhiều so với cách làm cũ.",
+              "kind": "capability",
+              "operation": "write",
+              "verdict": "supported",
+              "source_id": "dfc5dd78d0a4fb3c",
+              "source_excerpt": "zone set changes, the Zone Updater rewrites the recursor’s forward-zones configuration so queries for those zones are directed to the",
+              "reason": "Source confirms Zone Updater rewrites recursor configuration and the recursor can reload without relying on AXFR/IXFR.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "The unit accurately reflects the documentation about Zone Updater capabilities.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_4:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "Chiến lược kiểm thử và bài học cho hạ tầng lớn Việc thay thế toàn bộ kiến trúc DNS cốt lõi trong một hệ thống lớn đòi hỏi một chiến lược kiểm thử thực tế trước khi chuyển đổi lưu lượng chính thức. Trước khi định tuyến các truy vấn sản xuất sang ngăn xếp mới, đội ngũ GitHub đã tiến hành kiểm tra hành vi của hệ thống dựa trên các luồng truy vấn thực tế, so sánh phản hồi và quan sát hiệu năng dưới tải trọng tương đương môi trường thật [dfc5dd78d0a4fb3c]. Phương pháp chạy song song này cung cấp những bằng chứng thực tế rằng hệ thống đã hợp nhất có thể hoạt động chính xác và đáp ứng nhu cầu tải thực tế trước khi chính thức đóng vai trò phân giải chính [dfc5dd78d0a4fb3c].",
+              "kind": "other",
+              "operation": "analyze",
+              "verdict": "supported",
+              "source_id": "dfc5dd78d0a4fb3c",
+              "source_excerpt": "validated its behavior against real production queries, comparing responses and observing performance under realistic workloads.",
+              "reason": "Source verifies testing behavior against real production queries, comparing responses and observing performance under realistic workloads.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "The testing and validation claims match the source documentation precisely.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_4:2",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "Kết quả của quá trình này là một kiến trúc đơn giản hơn với ít điểm chuyển giao hơn, khả năng quan sát nhất quán hơn và một lộ trình chuyển đổi an toàn dựa trên dữ liệu thực tế",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "dfc5dd78d0a4fb3c",
+              "source_excerpt": "The result was a simpler architecture with fewer handoffs, more consistent observability, and a safer, data-driven path to cutover.",
+              "reason": "Source states the result was a simpler architecture with fewer handoffs, more consistent observability, and a safer, data-driven path to cutover.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [
+            {
+              "article_excerpt": "Khi thiết kế lại các hệ thống hạ tầng mạng quy mô lớn, bài học cốt lõi không nằm ở việc tìm kiếm một công cụ vạn năng mà ở việc giảm thiểu các điểm phụ thuộc không cần thiết giữa các lớp phần mềm độc lập.",
+              "kind": "editorial_recommendation",
+              "reason": "Offers an editorial takeaway lesson based on the architectural restructuring."
+            }
+          ],
+          "reason": "Factual outcomes are fully supported by sources, accompanied by valid architectural commentary.",
+          "correction": ""
+        }
+      ]
+    },
+    "anchor_resolution_failures": [],
+    "request_anchor_registries": {
+      "article_anchor_registry": [
+        {
+          "anchor_id": "@a:67b939dfa8b4355f3e73",
+          "unit_id": "section_3:1",
+          "block_id": "section_3",
+          "text": "Vượt qua giới hạn đồng bộ zone truyền thống Điều mình quan tâm là phương án đồng bộ dữ liệu giữa các máy chủ trong hạ tầng mới xử lý các điểm nghẽn của cơ chế cũ như thế nào. Mô hình nhân bản DNS truyền thống thường phụ thuộc vào việc chuyển vùng đầy đủ hoặc gia tăng thông qua các giao thức AXFR và IXFR để sao chép dữ liệu từ máy chủ danh quyền chính sang các máy chủ phụ. Tuy nhiên, nếu áp dụng cách làm này, hệ thống sẽ tiếp tục duy trì cấu trúc phân cấp chủ-tớ mà đội ngũ kỹ thuật đang muốn loại bỏ [dfc5dd78d0a4fb3c]. Cơ chế đó đòi hỏi sự phối hợp phức tạp về quyền chuyển vùng, thông báo cập nhật, đồng bộ số thứ tự phiên bản và việc nắm rõ máy chủ nào chịu trách nhiệm sở hữu hoặc tiêu thụ dữ liệu."
+        },
+        {
+          "anchor_id": "@a:d6128b327f4828c3c833",
+          "unit_id": "section_3:2",
+          "block_id": "section_3",
+          "text": "Thay vào đó, hệ thống Excelsior chọn cách tách biệt rõ ràng giữa việc phân phối dữ liệu vùng và việc làm cho dữ liệu đó có thể truy vấn được trên từng host thông qua các thành phần chuyên biệt. Khi tập hợp các bản ghi thay đổi, một công cụ cập nhật vùng có tên là Zone Updater sẽ tự động viết lại cấu hình phân vùng chuyển tiếp của bộ phân giải đệ quy để các truy vấn hướng thẳng đến máy chủ danh quyền cục bộ [dfc5dd78d0a4fb3c]. Bộ phân giải sau đó có thể tải lại cấu hình mục tiêu mà không cần dựa vào các lệnh chuyển vùng truyền thống để phát hiện và sao chép thủ công [dfc5dd78d0a4fb3c]. Sự tách bạch giữa việc truyền tải trạng thái và điều phối máy chủ mang lại một mô hình đồng bộ dễ quan sát và kiểm soát hơn rất nhiều so với cách làm cũ."
+        },
+        {
+          "anchor_id": "@a:c1a93788a6ce6fa567d1",
+          "unit_id": "section_4:1",
+          "block_id": "section_4",
+          "text": "Chiến lược kiểm thử và bài học cho hạ tầng lớn Việc thay thế toàn bộ kiến trúc DNS cốt lõi trong một hệ thống lớn đòi hỏi một chiến lược kiểm thử thực tế trước khi chuyển đổi lưu lượng chính thức. Trước khi định tuyến các truy vấn sản xuất sang ngăn xếp mới, đội ngũ GitHub đã tiến hành kiểm tra hành vi của hệ thống dựa trên các luồng truy vấn thực tế, so sánh phản hồi và quan sát hiệu năng dưới tải trọng tương đương môi trường thật [dfc5dd78d0a4fb3c]. Phương pháp chạy song song này cung cấp những bằng chứng thực tế rằng hệ thống đã hợp nhất có thể hoạt động chính xác và đáp ứng nhu cầu tải thực tế trước khi chính thức đóng vai trò phân giải chính [dfc5dd78d0a4fb3c]."
+        },
+        {
+          "anchor_id": "@a:e13199aa9fc4e6cda455",
+          "unit_id": "section_3:1",
+          "block_id": "section_3",
+          "text": "Vượt qua giới hạn đồng bộ zone truyền thống Điều mình quan tâm là phương án đồng bộ dữ liệu giữa các máy chủ trong hạ tầng mới xử lý các điểm nghẽn của cơ chế cũ như thế nào."
+        }
+      ],
+      "source_anchor_registry": [
+        {
+          "anchor_id": "@s:3b4093db060df1ae65b2",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "DNS replication relies on full or incremental zone transfers—AXFR and IXFR—to copy zone data from a primary authoritative server to"
+        },
+        {
+          "anchor_id": "@s:4ebd532b866647d03754",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "zone set changes, the Zone Updater rewrites the recursor’s forward-zones configuration so queries for those zones are directed to the"
+        },
+        {
+          "anchor_id": "@s:060b66b9b1abd86d403c",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "The recursor can then reload the targeted configuration without relying on AXFR or IXFR to discover and copy the zone."
+        },
+        {
+          "anchor_id": "@s:a7648c0ce34c3edea5a2",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "validated its behavior against real production queries, comparing responses and observing performance under realistic workloads."
+        },
+        {
+          "anchor_id": "@s:4fbd9d9b52b687486d87",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "stack behaved correctly and could handle production demand before we made it authoritative for live queries. The result was a"
+        },
+        {
+          "anchor_id": "@s:a7dcc14bcad48ca63905",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "stack behaved correctly and could handle production demand before we made it authoritative for live queries."
+        },
+        {
+          "anchor_id": "@s:d9db6edc59b9a22e87df",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "The result was a"
+        },
+        {
+          "anchor_id": "@s:0ad3d854c25390625739",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "The result was a simpler architecture with fewer handoffs, more consistent observability, and a safer, data-driven path to cutover."
+        },
+        {
+          "anchor_id": "@s:6c95fcfa0829bfde62c1",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "Unbound acted as the recursive resolver and caching layer."
+        },
+        {
+          "anchor_id": "@s:1e8ab9016da78fe96603",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "real production queries, comparing responses and observing performance under realistic workloads. In this post, we'll explore the challenges"
+        },
+        {
+          "anchor_id": "@s:74e035bd5c0c6dbfda84",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "real production queries, comparing responses and observing performance under realistic workloads."
+        },
+        {
+          "anchor_id": "@s:2575725019a9bcac4d0d",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "In this post, we'll explore the challenges"
+        },
+        {
+          "anchor_id": "@s:43bf0487e285af66c97c",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "authoritative source, or the synchronization path connecting them."
+        },
+        {
+          "anchor_id": "@s:546f253211cd1b99788e",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack When an internal DNS lookup failed at GitHub, identifying the root cause wasn't always straightforward."
+        },
+        {
+          "anchor_id": "@s:176c376c0a37ab807086",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "A problem in the resolver, authoritative DNS server, or record synchronization system could produce similar symptoms, making troubleshooting difficult and recovery more complicated than it needed to be."
+        },
+        {
+          "anchor_id": "@s:fc7ea64e8c64a3d30edb",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "GitHub's infrastructure has evolved significantly over the years."
+        },
+        {
+          "anchor_id": "@s:d8f85ec0b5d3ce2d8c56",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "What began in a small number of bare-metal data centers has expanded into Azure as the platform has grown and its infrastructure needs have become more complex."
+        },
+        {
+          "anchor_id": "@s:b1565b0453db33668d65",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "As our footprint expanded, maintaining a reliable and scalable DNS infrastructure became incr"
+        },
+        {
+          "anchor_id": "@s:e66f84e877fcef7ed02d",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack When an internal DNS lookup failed at GitHub, identifying the root cause wasn't always straightforward. A problem in the resolver, authoritative DNS server, or record synchronization system could produce similar symptoms, making troubleshooting difficult and recovery"
+        },
+        {
+          "anchor_id": "@s:a9768363c434cc43a810",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "system could produce similar symptoms, making troubleshooting difficult and recovery more complicated than it needed to be. GitHub's infrastructure has evolved significantly over the years. What began in a small number of bare-metal data centers has expanded into Azure as the platform has grown and"
+        },
+        {
+          "anchor_id": "@s:ebb8ce627c7d5617751e",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "has expanded into Azure as the platform has grown and its infrastructure needs have become more complex. As our footprint expanded, maintaining a reliable and scalable DNS infrastructure became incr"
+        },
+        {
+          "anchor_id": "@s:42576275d6dd91c7cfab",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "path to cutover. Moving beyond zone transfers Traditional DNS replication relies on full or incremental zone transfers—AXFR and IXFR—to copy zone data from a primary authoritative server to its secondaries. We chose not to make zone transfers the foundation of Excelsior because they would preserve"
+        },
+        {
+          "anchor_id": "@s:88b9df784a8020437d7b",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "path to cutover."
+        },
+        {
+          "anchor_id": "@s:3479930ceaec604c8ddc",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "Moving beyond zone transfers Traditional DNS replication relies on full or incremental zone transfers—AXFR and IXFR—to copy zone data from a primary authoritative server to its secondaries."
+        },
+        {
+          "anchor_id": "@s:99fd2319177b3bd6a695",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "We chose not to make zone transfers the foundation of Excelsior because they would preserve"
+        },
+        {
+          "anchor_id": "@s:48931ee56f513f4b229d",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "zone transfers the foundation of Excelsior because they would preserve"
+        },
+        {
+          "anchor_id": "@s:6e11311a9edd8029c3e8",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "to diagnose and changes more difficult to manage."
+        },
+        {
+          "anchor_id": "@s:ed0e61e3872beafafe80",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "To address these challenges, the Edge Foundation team set out to simplify GitHub's internal DNS architecture."
+        }
+      ]
+    }
+  }
+}

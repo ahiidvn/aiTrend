@@ -1,0 +1,145 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "verified_brief",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "feature": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "dfc5dd78d0a4fb3c"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.2",
+  "sources": [
+    {
+      "id": "dfc5dd78d0a4fb3c",
+      "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+      "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-28T16:00:00+00:00",
+      "updated": "2026-12-28T16:00:00+00:00",
+      "accessed": "2026-12-31T07:09:11.769042+00:00",
+      "author": "Fabian Aguilar Gomez",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "audience": "Lập trình viên hệ thống, kỹ sư hạ tầng và kỹ sư DevOps muốn tìm hiểu cách GitHub thiết kế lại hệ thống DNS nội bộ để giảm độ phức tạp và tăng độ bền vững.",
+    "reader_problem": "Hạ tầng DNS cũ gồm nhiều hệ thống độc lập gây khó khăn trong việc chuẩn đoán lỗi, quản lý thay đổi và duy trì độ ổn định khi quy mô mở rộng.",
+    "distinct_angle": "Phân tích cấu trúc hạ tầng DNS cũ, lý do chuyển đổi sang hệ thống Excelsior dựa trên PowerDNS, các quyết định thiết kế cốt lõi và phương pháp kiểm thử an toàn trước khi triển khai thực tế.",
+    "findings": [
+      {
+        "statement": "Hạ tầng DNS cũ của GitHub phụ thuộc vào nhiều hệ thống độc lập bao gồm Unbound, NSD và PowerDNS, khiến việc xác định nguyên nhân khi một truy vấn thất bại trở nên phức tạp.",
+        "evidence_ids": [
+          "dfc5dd78d0a4fb3c"
+        ],
+        "excerpt": "Unbound acted as the recursive resolver and caching layer.",
+        "excerpt_source_id": "dfc5dd78d0a4fb3c",
+        "certainty": "verified"
+      },
+      {
+        "statement": "GitHub đã thiết kế lại hệ thống Excelsior bằng cách hợp nhất nhiều thành phần DNS vào hệ sinh thái PowerDNS để mỗi host có thể xử lý truy vấn từ các bản ghi cục bộ.",
+        "evidence_ids": [
+          "dfc5dd78d0a4fb3c"
+        ],
+        "excerpt": "real production queries, comparing responses and observing performance under realistic workloads. In this post, we'll explore the challenges",
+        "excerpt_source_id": "dfc5dd78d0a4fb3c",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Hệ thống mới thay thế Unbound bằng PowerDNS Recursor và thay thế NSD cùng lớp PowerDNS cũ bằng PowerDNS Authoritative Server.",
+        "evidence_ids": [
+          "dfc5dd78d0a4fb3c"
+        ],
+        "excerpt": "authoritative source, or the synchronization path connecting them.",
+        "excerpt_source_id": "dfc5dd78d0a4fb3c",
+        "certainty": "verified"
+      }
+    ],
+    "uncertainties": [
+      "Chi tiết cụ thể về hiệu năng đo đạc bằng số liệu thực tế ngoài mô tả tổng quan chưa được công bố đầy đủ trong nguồn.",
+      "Các bước triển khai chi tiết mã nguồn cấu hình cụ thể không có trong tài liệu."
+    ],
+    "outline": [
+      "Thách thức và bài toán của hạ tầng DNS cũ tại GitHub",
+      "Kiến trúc hệ thống Excelsior mới và lý do chọn PowerDNS",
+      "Chiến lược kiểm thử và định tuyến lưu lượng thực tế trước khi cutover",
+      "Đánh giá lợi ích, giới hạn và bài học rút ra cho hệ thống lớn"
+    ],
+    "practical_examples": [
+      "Mô hình phân tách lớp phân giải đệ quy và máy chủ danh quyền trong hệ thống cũ",
+      "Cách định hướng truy vấn nội bộ dựa trên dữ liệu lưu trữ cục bộ tại mỗi host"
+    ],
+    "editorial_risks": [
+      "Suy diễn sai lệch về cấu hình kỹ thuật chi tiết khi tài liệu chỉ tập trung vào kiến trúc tổng quan.",
+      "Nhầm lẫn giữa các thành phần phần mềm nguồn mở PowerDNS được sử dụng."
+    ],
+    "source_assessment": "Sử dụng nguồn chính thức từ GitHub Blog (official_primary_only) với độ tin cậy cao, mô tả rõ ràng bài toán kiến trúc thực tế.",
+    "workflow_goal": "Phân tích quyết định kiến trúc DNS và phương pháp chuyển đổi hạ tầng mạng quy mô lớn.",
+    "workflow_plan": [
+      "Xác định điểm yếu của kiến trúc phân tán cũ",
+      "Tìm hiểu giải pháp hợp nhất dùng PowerDNS",
+      "Phân tích phương pháp shadowing và kiểm thử lưu lượng",
+      "Tổng kết bài học cho thiết kế hệ thống mạng"
+    ],
+    "trend_assessment": "Không ghi nhận tín hiệu xu hướng cộng đồng hoặc lượt sao mã nguồn cụ thể trong dữ liệu, tập trung vào giá trị kỹ thuật kiến trúc.",
+    "reader_outcome": "Độc giả hiểu rõ cơ chế gom cụm hạ tầng DNS, lý do loại bỏ sự phụ thuộc phức tạp giữa nhiều hệ thống và cách áp dụng tư duy kiểm thử an toàn cho hệ thống mạng lớn.",
+    "must_answer": [
+      "Tại sao kiến trúc DNS cũ của GitHub lại dễ gặp sự cố khi xử lý lỗi?",
+      "Hệ thống Excelsior giải quyết bài toán phức tạp này như thế nào bằng PowerDNS?"
+    ],
+    "practical_scenario": "Đội ngũ kỹ thuật cần giảm thiểu các điểm nghẽn và độ trễ trong hệ thống phân giải tên miền nội bộ khi quy mô hạ tầng mở rộng sang cloud.",
+    "verification_plan": "Đọc kỹ các thành phần kiến trúc được mô tả trong tài liệu chính thức và đối chiếu với các mô hình phân giải DNS tiêu chuẩn.",
+    "excluded_claims": [
+      "Các benchmark hiệu năng bằng số liệu cụ thể không xuất hiện trong tài liệu gốc.",
+      "Hướng dẫn cài đặt từng bước mã nguồn cấu hình PowerDNS."
+    ],
+    "seo_primary_keyword": "Re-architecting GitHub’s DNS",
+    "seo_secondary_keywords": [
+      "GitHub DNS architecture",
+      "PowerDNS Excelsior",
+      "GitHub internal DNS"
+    ],
+    "seo_search_intent": "Informational"
+  }
+}

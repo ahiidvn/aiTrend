@@ -1,0 +1,329 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_unit_batch_1_1_anchor_replay",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "feature": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "dfc5dd78d0a4fb3c"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.2",
+  "sources": [
+    {
+      "id": "dfc5dd78d0a4fb3c",
+      "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+      "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-28T16:00:00+00:00",
+      "updated": "2026-12-28T16:00:00+00:00",
+      "accessed": "2026-12-31T07:09:11.769042+00:00",
+      "author": "Fabian Aguilar Gomez",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "identity": {
+      "policy": "strict-release-3.3.2",
+      "article_digest": "7b6584fb41bd56d0ed43eb6da687c643c5cba062a4fcec4c235ecbf4b44f1bcd",
+      "topic_digest": "7979b6e357798da7e36cf1724a28094ca22a6092f0808845bb5fd41a74b98dde",
+      "brief_digest": "408a5af3d02a72bf0d0c82c8a701666c676d3fcadeaf21bae55b0c9680984b1e",
+      "evidence_digest": "e8e4cccde509ffc16f0e6bdb1afe5e33de15114566be34bb9cf6fb54486a855e"
+    },
+    "requested_ids": [
+      "metadata:1",
+      "intro:1",
+      "section_1:1",
+      "section_1:2"
+    ],
+    "article_registry": {
+      "@a:f9a38470a40ec23ea90b": [
+        "metadata:1",
+        "metadata",
+        "Tái cấu trúc hệ thống DNS của GitHub với Excelsior và PowerDNS Tái cấu trúc hệ thống DNS GitHub: Xây dựng hạ tầng Excelsior Phân tích cách GitHub thiết kế lại hệ thống DNS nội bộ thông qua dự án Excelsior, loại bỏ điểm nghẽn từ kiến trúc cũ bằng hệ sinh thái PowerDNS. Bài viết phân tích cách GitHub giải quyết bài toán phức tạp trong hạ tầng DNS nội bộ quy mô lớn bằng việc chuyển đổi sang kiến trúc Excelsior dựa trên PowerDNS. GitHub DNS PowerDNS Architecture Excelsior"
+      ],
+      "@a:e2f2df93ce9d7f626ead": [
+        "metadata:1",
+        "metadata",
+        "Tái cấu trúc hệ thống DNS của GitHub với Excelsior và PowerDNS Tái cấu trúc hệ thống DNS GitHub: Xây dựng hạ tầng Excelsior Phân tích cách GitHub thiết kế lại hệ thống DNS nội bộ thông qua dự án Excelsior, loại bỏ điểm nghẽn từ kiến trúc cũ bằng hệ sinh thái PowerDNS."
+      ],
+      "@a:62b29e1afccc52fc9f00": [
+        "metadata:1",
+        "metadata",
+        "Bài viết phân tích cách GitHub giải quyết bài toán phức tạp trong hạ tầng DNS nội bộ quy mô lớn bằng việc chuyển đổi sang kiến trúc Excelsior dựa trên PowerDNS."
+      ],
+      "@a:f330a86ec82989dba113": [
+        "intro:1",
+        "intro",
+        "Khi quy mô hạ tầng mở rộng từ các trung tâm dữ liệu bare-metal sang môi trường đám mây Azure, việc duy trì một hệ thống phân giải tên miền ổn định trở thành bài toán cốt lõi. Trong hạ tầng cũ của GitHub, một sự cố tra cứu tên miền nội bộ thường khó chẩn đoán do sự phụ thuộc lẫn nhau giữa nhiều hệ thống độc lập. Điều mình quan tâm ở đây là cách GitHub định hình lại bài toán kiến trúc này bằng cách thu gọn các lớp trung gian thay vì tiếp tục vá víu hệ thống cũ."
+      ],
+      "@a:1c439b906044f3987127": [
+        "intro:1",
+        "intro",
+        "Khi quy mô hạ tầng mở rộng từ các trung tâm dữ liệu bare-metal sang môi trường đám mây Azure, việc duy trì một hệ thống phân giải tên miền ổn định trở thành bài toán cốt lõi."
+      ],
+      "@a:caa0f05a75f05890cc93": [
+        "section_1:1",
+        "section_1",
+        "Thách thức và điểm yếu của hạ tầng DNS phân tán Khi một truy vấn tên miền nội bộ gặp sự cố tại GitHub, việc xác định nguyên nhân gốc rễ không phải lúc nào cũng đơn giản vì hệ thống cũ phụ thuộc vào nhiều thành phần độc lập [dfc5dd78d0a4fb3c]. Điều mình quan tâm là cách hạ tầng mạng phát triển từ một số ít trung tâm dữ liệu bare-metal sang môi trường Azure đã làm gia tăng đáng kể độ phức tạp vận hành [dfc5dd78d0a4fb3c]. Khi quy mô mở rộng, việc duy trì một hệ thống phân giải tên miền ổn định trở thành bài toán cốt lõi, trong đó mỗi thành phần lại nắm giữ một nhiệm vụ riêng biệt nhưng có sự liên kết chặt chẽ với nhau [dfc5dd78d0a4fb3c]."
+      ]
+    },
+    "source_registry": {
+      "@s:6c95fcfa0829bfde62c1": [
+        "dfc5dd78d0a4fb3c",
+        "Unbound acted as the recursive resolver and caching layer."
+      ],
+      "@s:4a4f863be3a58da0dba0": [
+        "dfc5dd78d0a4fb3c",
+        "It answered for configured zones and provided a layer between the resolvers and the hidden primary."
+      ],
+      "@s:427fa80c2c2c93a5242f": [
+        "dfc5dd78d0a4fb3c",
+        "any one system in isolation, but the handoffs between them. A failed resolution could originate in the cache, the intermediary"
+      ],
+      "@s:7002e604c0f5e8f450d9": [
+        "dfc5dd78d0a4fb3c",
+        "any one system in isolation, but the handoffs between them."
+      ],
+      "@s:ea3b8f188269ca02ff0e": [
+        "dfc5dd78d0a4fb3c",
+        "A failed resolution could originate in the cache, the intermediary"
+      ],
+      "@s:1e8ab9016da78fe96603": [
+        "dfc5dd78d0a4fb3c",
+        "real production queries, comparing responses and observing performance under realistic workloads. In this post, we'll explore the challenges"
+      ],
+      "@s:74e035bd5c0c6dbfda84": [
+        "dfc5dd78d0a4fb3c",
+        "real production queries, comparing responses and observing performance under realistic workloads."
+      ],
+      "@s:2575725019a9bcac4d0d": [
+        "dfc5dd78d0a4fb3c",
+        "In this post, we'll explore the challenges"
+      ],
+      "@s:43bf0487e285af66c97c": [
+        "dfc5dd78d0a4fb3c",
+        "authoritative source, or the synchronization path connecting them."
+      ],
+      "@s:546f253211cd1b99788e": [
+        "dfc5dd78d0a4fb3c",
+        "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack When an internal DNS lookup failed at GitHub, identifying the root cause wasn't always straightforward."
+      ],
+      "@s:176c376c0a37ab807086": [
+        "dfc5dd78d0a4fb3c",
+        "A problem in the resolver, authoritative DNS server, or record synchronization system could produce similar symptoms, making troubleshooting difficult and recovery more complicated than it needed to be."
+      ],
+      "@s:fc7ea64e8c64a3d30edb": [
+        "dfc5dd78d0a4fb3c",
+        "GitHub's infrastructure has evolved significantly over the years."
+      ],
+      "@s:d8f85ec0b5d3ce2d8c56": [
+        "dfc5dd78d0a4fb3c",
+        "What began in a small number of bare-metal data centers has expanded into Azure as the platform has grown and its infrastructure needs have become more complex."
+      ],
+      "@s:b1565b0453db33668d65": [
+        "dfc5dd78d0a4fb3c",
+        "As our footprint expanded, maintaining a reliable and scalable DNS infrastructure became incr"
+      ],
+      "@s:e66f84e877fcef7ed02d": [
+        "dfc5dd78d0a4fb3c",
+        "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack When an internal DNS lookup failed at GitHub, identifying the root cause wasn't always straightforward. A problem in the resolver, authoritative DNS server, or record synchronization system could produce similar symptoms, making troubleshooting difficult and recovery"
+      ],
+      "@s:a9768363c434cc43a810": [
+        "dfc5dd78d0a4fb3c",
+        "system could produce similar symptoms, making troubleshooting difficult and recovery more complicated than it needed to be. GitHub's infrastructure has evolved significantly over the years. What began in a small number of bare-metal data centers has expanded into Azure as the platform has grown and"
+      ],
+      "@s:ebb8ce627c7d5617751e": [
+        "dfc5dd78d0a4fb3c",
+        "has expanded into Azure as the platform has grown and its infrastructure needs have become more complex. As our footprint expanded, maintaining a reliable and scalable DNS infrastructure became incr"
+      ],
+      "@s:a4ffc102f11cbf95ab5a": [
+        "dfc5dd78d0a4fb3c",
+        "the serving layer obtained updates. Public DNS added another layer. We use Amazon Route 53 and NS1 as external authoritative providers for internet-facing zones, giving us redundancy outside our own infrastructure. However, each provider had its own API, configuration model, propagation behavior, and monitoring surface."
+      ],
+      "@s:a2f225608e4c79743738": [
+        "dfc5dd78d0a4fb3c",
+        "the serving layer obtained updates."
+      ],
+      "@s:1d1acb5cb6420bac415b": [
+        "dfc5dd78d0a4fb3c",
+        "Public DNS added another layer."
+      ],
+      "@s:c9472c7aeaa8cba8c45c": [
+        "dfc5dd78d0a4fb3c",
+        "We use Amazon Route 53 and NS1 as external authoritative providers for internet-facing zones, giving us redundancy outside our own infrastructure."
+      ],
+      "@s:f62902479f7bc17a423f": [
+        "dfc5dd78d0a4fb3c",
+        "However, each provider had its own API, configuration model, propagation behavior, and monitoring surface."
+      ],
+      "@s:b7d2678757d9ce30f7a7": [
+        "dfc5dd78d0a4fb3c",
+        "its own API, configuration model, propagation behavior, and monitoring surface."
+      ],
+      "@s:2e0faca0c42a8fbc1d3d": [
+        "dfc5dd78d0a4fb3c",
+        "including DNS, CDN, edge networking, and GitHub Pages. The DNS architecture was fragile because a single lookup could depend on three different DNS systems, each with a distinct responsibility. Unbound acted as the recursive resolver and caching layer. It received DNS queries, reused cached answers"
+      ],
+      "@s:417519029512fcc7d7aa": [
+        "dfc5dd78d0a4fb3c",
+        "including DNS, CDN, edge networking, and GitHub Pages."
+      ],
+      "@s:8dbbae8e44bf75e67f81": [
+        "dfc5dd78d0a4fb3c",
+        "The DNS architecture was fragile because a single lookup could depend on three different DNS systems, each with a distinct responsibility."
+      ],
+      "@s:53e1f5b9b4a7e78f337d": [
+        "dfc5dd78d0a4fb3c",
+        "It received DNS queries, reused cached answers"
+      ],
+      "@s:ab650ab0e1cda4fb13f4": [
+        "dfc5dd78d0a4fb3c",
+        "and caching layer. It received DNS queries, reused cached answers"
+      ]
+    },
+    "raw_response": {
+      "units": [
+        {
+          "unit_id": "metadata:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "@a:f9a38470a40ec23ea90b",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "dfc5dd78d0a4fb3c",
+              "source_excerpt": "@s:546f253211cd1b99788e",
+              "reason": "The title and metadata accurately reflect the subject of re-architecting GitHub's DNS using PowerDNS and Excelsior as documented in the source.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "Metadata correctly summarizes the documented re-architecture topic.",
+          "correction": ""
+        },
+        {
+          "unit_id": "intro:1",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "@a:1c439b906044f3987127",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "dfc5dd78d0a4fb3c",
+              "source_excerpt": "@s:d8f85ec0b5d3ce2d8c56",
+              "reason": "The source confirms that infrastructure expanded from bare-metal data centers into Azure.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [
+            {
+              "article_excerpt": "@a:f330a86ec82989dba113",
+              "kind": "editorial_inference",
+              "reason": "The author expresses a personal editorial focus on how GitHub redesigned the architecture rather than patching the old system."
+            }
+          ],
+          "reason": "Factual claims about cloud expansion are supported, and editorial framing is clearly distinguished.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_1:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "@a:caa0f05a75f05890cc93",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "dfc5dd78d0a4fb3c",
+              "source_excerpt": "@s:176c376c0a37ab807086",
+              "reason": "The source confirms that identifying root causes for failed DNS lookups was difficult due to system interdependencies and scale.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "All factual assertions regarding DNS infrastructure challenges are fully backed by the source text.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_1:2",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "@a:caa0f05a75f05890cc93",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "dfc5dd78d0a4fb3c",
+              "source_excerpt": "@s:6c95fcfa0829bfde62c1",
+              "reason": "The source documents the specific roles of Unbound, NSD, and PowerDNS in the legacy architecture.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "Descriptions of Unbound, NSD, and PowerDNS roles match the official engineering blog details.",
+          "correction": ""
+        }
+      ]
+    },
+    "diagnostics": [
+      {
+        "field": "article_excerpt",
+        "anchor_id": "@a:caa0f05a75f05890cc93",
+        "reason": "wrong_unit_or_block",
+        "locator": "section_1:2"
+      }
+    ]
+  }
+}

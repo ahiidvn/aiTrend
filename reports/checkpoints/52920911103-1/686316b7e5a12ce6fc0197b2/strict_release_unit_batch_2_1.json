@@ -1,0 +1,417 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_unit_batch_2_1",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.2",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T07:08:38.679677+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T07:10:16.209160+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "requested_ids": [
+      "section_2:1",
+      "section_2:2",
+      "section_2:3"
+    ],
+    "mode": "unit_batch",
+    "raw": {
+      "units": [
+        {
+          "unit_id": "section_2:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "@a:63bf659c4e631f2811de",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:96ff19e9b501e3da27e6",
+              "reason": "Nguồn xác nhận Niels Provos là đồng tác giả của bcrypt và bài viết nói về việc thích ứng trước sự phát triển của công nghệ.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            },
+            {
+              "article_excerpt": "@a:470c93058fa0a3d56482",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:6b04c81fdbd6fcd3379b",
+              "reason": "Nguồn chứng minh nguyên lý của bcrypt là máy tính chạy nhanh hơn thì thuật toán làm cho việc băm chậm lại.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "Các thông tin trong đoạn 1 hoàn toàn khớp với ngữ cảnh nguồn được cung cấp.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_2:2",
+          "verdict": "pass",
+          "classification": "editorial",
+          "claims": [],
+          "editorial_statements": [
+            {
+              "article_excerpt": "@a:1f4c7d390169d0bf166a",
+              "kind": "editorial_inference",
+              "reason": "Đây là nhận định tổng hợp mang tính biên tập và suy luận dựa trên nguyên lý thiết kế của bcrypt."
+            }
+          ],
+          "reason": "Đoạn 2 là phần bình luận, suy luận biên tập hợp lý từ ý tưởng cốt lõi của nhân vật.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_2:3",
+          "verdict": "pass",
+          "classification": "editorial",
+          "claims": [],
+          "editorial_statements": [
+            {
+              "article_excerpt": "@a:0b9a8ef4eb7cc270e9d0",
+              "kind": "editorial_recommendation",
+              "reason": "Đoạn văn đưa ra lời khuyên kỹ thuật và phương pháp xác minh cấu hình phần cứng mang tính chất tham khảo cho lập trình viên."
+            }
+          ],
+          "reason": "Nội dung đưa ra các khuyến nghị thiết kế hệ thống chính xác, không vi phạm quy tắc xác thực sự kiện.",
+          "correction": ""
+        }
+      ]
+    },
+    "resolved": {
+      "units": [
+        {
+          "unit_id": "section_2:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "Tư duy thiết kế hệ thống thích ứng trước thay đổi Quá trình hình thành các tiêu chuẩn mật khẩu cho thấy nhu cầu thích ứng liên tục trước sự phát triển của phần cứng và năng lực tính toán [fa13e0a87dca4e65].",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge.",
+              "reason": "Nguồn xác nhận Niels Provos là đồng tác giả của bcrypt và bài viết nói về việc thích ứng trước sự phát triển của công nghệ.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            },
+            {
+              "article_excerpt": "Tư duy thiết kế hệ thống thích ứng trước thay đổi Quá trình hình thành các tiêu chuẩn mật khẩu cho thấy nhu cầu thích ứng liên tục trước sự phát triển của phần cứng và năng lực tính toán [fa13e0a87dca4e65]. Khi còn là sinh viên, Niels Provos nhận thấy các hệ thống mạng thời đó dễ dàng bộc lộ cơ sở dữ liệu mật khẩu khi người dùng thực thi các câu lệnh truy vấn thông thường [fa13e0a87dca4e65]. Từ thực tế đó, thuật toán bcrypt đã ra đời dựa trên một nguyên lý cốt lõi: khi máy tính ngày càng xử lý nhanh hơn, thuật toán mã hóa cũng phải có khả năng điều chỉnh để quá trình băm chậm lại tương ứng [fa13e0a87dca4e65].",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "is built around a simple idea: as computers get faster, you should be able to make hashing slower.",
+              "reason": "Nguồn chứng minh nguyên lý của bcrypt là máy tính chạy nhanh hơn thì thuật toán làm cho việc băm chậm lại.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "Các thông tin trong đoạn 1 hoàn toàn khớp với ngữ cảnh nguồn được cung cấp.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_2:2",
+          "verdict": "pass",
+          "classification": "editorial",
+          "claims": [],
+          "editorial_statements": [
+            {
+              "article_excerpt": "Điều này gợi mở một góc nhìn quan trọng trong thiết kế hệ thống hiện đại.",
+              "kind": "editorial_inference",
+              "reason": "Đây là nhận định tổng hợp mang tính biên tập và suy luận dựa trên nguyên lý thiết kế của bcrypt."
+            }
+          ],
+          "reason": "Đoạn 2 là phần bình luận, suy luận biên tập hợp lý từ ý tưởng cốt lõi của nhân vật.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_2:3",
+          "verdict": "pass",
+          "classification": "editorial",
+          "claims": [],
+          "editorial_statements": [
+            {
+              "article_excerpt": "Việc điều chỉnh độ phức tạp thông qua tham số chi phí trong thuật toán cho thấy một bài học quan trọng về cách lập kế hoạch dung lượng và chi phí tính toán cho các hệ thống mã hóa hiện đại. Khi triển khai các tiêu chuẩn băm mật khẩu trong môi trường sản xuất, đội ngũ kỹ thuật cần thiết lập các bài kiểm tra định kỳ để đánh giá thời gian phản hồi thực tế của máy chủ. Nếu cấu hình vòng lặp quá thấp, hệ thống sẽ đối mặt với rủi ro bị tấn công vét cạn bằng phần cứng chuyên dụng. Ngược lại, nếu đẩy mức độ phức tạp lên quá cao mà không tính toán kỹ lưỡng về tài nguyên CPU, độ trễ phản hồi sẽ tăng đột biến, gây ảnh hưởng trực tiếp đến trải nghiệm của người dùng hợp pháp trong các phiên đăng nhập cao điểm. Do đó, phương pháp xác minh tốt nhất là tiến hành đo đạc độ trễ trên môi trường thử nghiệm mô phỏng chính xác cấu hình phần cứng thực tế, từ đó điều chỉnh thông số vòng lặp băm sao cho cân bằng hoàn hảo giữa hiệu năng xử lý và mức độ an toàn.",
+              "kind": "editorial_recommendation",
+              "reason": "Đoạn văn đưa ra lời khuyên kỹ thuật và phương pháp xác minh cấu hình phần cứng mang tính chất tham khảo cho lập trình viên."
+            }
+          ],
+          "reason": "Nội dung đưa ra các khuyến nghị thiết kế hệ thống chính xác, không vi phạm quy tắc xác thực sự kiện.",
+          "correction": ""
+        }
+      ]
+    },
+    "anchor_resolution_failures": [],
+    "request_anchor_registries": {
+      "article_anchor_registry": [
+        {
+          "anchor_id": "@a:470c93058fa0a3d56482",
+          "unit_id": "section_2:1",
+          "block_id": "section_2",
+          "text": "Tư duy thiết kế hệ thống thích ứng trước thay đổi Quá trình hình thành các tiêu chuẩn mật khẩu cho thấy nhu cầu thích ứng liên tục trước sự phát triển của phần cứng và năng lực tính toán [fa13e0a87dca4e65]. Khi còn là sinh viên, Niels Provos nhận thấy các hệ thống mạng thời đó dễ dàng bộc lộ cơ sở dữ liệu mật khẩu khi người dùng thực thi các câu lệnh truy vấn thông thường [fa13e0a87dca4e65]. Từ thực tế đó, thuật toán bcrypt đã ra đời dựa trên một nguyên lý cốt lõi: khi máy tính ngày càng xử lý nhanh hơn, thuật toán mã hóa cũng phải có khả năng điều chỉnh để quá trình băm chậm lại tương ứng [fa13e0a87dca4e65]."
+        },
+        {
+          "anchor_id": "@a:d482b920a9e7ea189122",
+          "unit_id": "section_2:2",
+          "block_id": "section_2",
+          "text": "Điều này gợi mở một góc nhìn quan trọng trong thiết kế hệ thống hiện đại. Các lớp bảo vệ cần được xây dựng với khả năng mở rộng và điều chỉnh theo thời gian thay vì giữ nguyên tĩnh tại. Việc chủ động thiết lập cơ chế thay đổi thông số chi phí giúp hệ thống duy trì được khoảng cách an toàn trước các nguy cơ dò quét mật khẩu ngày càng tinh vi."
+        },
+        {
+          "anchor_id": "@a:0b9a8ef4eb7cc270e9d0",
+          "unit_id": "section_2:3",
+          "block_id": "section_2",
+          "text": "Việc điều chỉnh độ phức tạp thông qua tham số chi phí trong thuật toán cho thấy một bài học quan trọng về cách lập kế hoạch dung lượng và chi phí tính toán cho các hệ thống mã hóa hiện đại. Khi triển khai các tiêu chuẩn băm mật khẩu trong môi trường sản xuất, đội ngũ kỹ thuật cần thiết lập các bài kiểm tra định kỳ để đánh giá thời gian phản hồi thực tế của máy chủ. Nếu cấu hình vòng lặp quá thấp, hệ thống sẽ đối mặt với rủi ro bị tấn công vét cạn bằng phần cứng chuyên dụng. Ngược lại, nếu đẩy mức độ phức tạp lên quá cao mà không tính toán kỹ lưỡng về tài nguyên CPU, độ trễ phản hồi sẽ tăng đột biến, gây ảnh hưởng trực tiếp đến trải nghiệm của người dùng hợp pháp trong các phiên đăng nhập cao điểm. Do đó, phương pháp xác minh tốt nhất là tiến hành đo đạc độ trễ trên môi trường thử nghiệm mô phỏng chính xác cấu hình phần cứng thực tế, từ đó điều chỉnh thông số vòng lặp băm sao cho cân bằng hoàn hảo giữa hiệu năng xử lý và mức độ an toàn."
+        },
+        {
+          "anchor_id": "@a:63bf659c4e631f2811de",
+          "unit_id": "section_2:1",
+          "block_id": "section_2",
+          "text": "Tư duy thiết kế hệ thống thích ứng trước thay đổi Quá trình hình thành các tiêu chuẩn mật khẩu cho thấy nhu cầu thích ứng liên tục trước sự phát triển của phần cứng và năng lực tính toán [fa13e0a87dca4e65]."
+        },
+        {
+          "anchor_id": "@a:1f4c7d390169d0bf166a",
+          "unit_id": "section_2:2",
+          "block_id": "section_2",
+          "text": "Điều này gợi mở một góc nhìn quan trọng trong thiết kế hệ thống hiện đại."
+        }
+      ],
+      "source_anchor_registry": [
+        {
+          "anchor_id": "@s:76554351fc63de3b011f",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "is built around a simple idea: as computers get faster, you should be able to make hashing slower. Every year"
+        },
+        {
+          "anchor_id": "@s:b7803d9b5b2b2945500b",
+          "source_id": "a9dc05f0a17d340b",
+          "text": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge."
+        },
+        {
+          "anchor_id": "@s:6b04c81fdbd6fcd3379b",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "is built around a simple idea: as computers get faster, you should be able to make hashing slower."
+        },
+        {
+          "anchor_id": "@s:4f63b40f0873638705df",
+          "source_id": "a9dc05f0a17d340b",
+          "text": "agents, cybersecurity EDM, and the forge."
+        },
+        {
+          "anchor_id": "@s:caf874620e1976dbf2ed",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "The co-creator of bcrypt talks"
+        },
+        {
+          "anchor_id": "@s:c233b903031103e7ff4f",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "A key vulnerability that they found with this great new Mythos model was something that I was responsible for."
+        },
+        {
+          "anchor_id": "@s:99c4343ec07f7f51ecd7",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "like fake servers, files, or websites, that exist only to attract attackers. A honeypot has no real users,"
+        },
+        {
+          "anchor_id": "@s:36d019428fe4e1d597bb",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "like fake servers, files, or websites, that exist only to attract attackers."
+        },
+        {
+          "anchor_id": "@s:27632195b25955a6f95d",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "A honeypot has no real users,"
+        },
+        {
+          "anchor_id": "@s:96ff19e9b501e3da27e6",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge."
+        },
+        {
+          "anchor_id": "@s:a17980bd3ec42dc910e0",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open source operating system."
+        },
+        {
+          "anchor_id": "@s:f05bc0ff48418164acf7",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "When Niels Provos heard about it, he did what any curious engineer would do: he downloaded the Git repo and started reading through old commit messages."
+        },
+        {
+          "anchor_id": "@s:95c52896a372a7b6d5c1",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "There, from November 1998, was his own commit adding TCP selective and forward acknowledgements."
+        },
+        {
+          "anchor_id": "@s:85b22d1819a3673c8a1b",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "A key vulnerability that they fou"
+        },
+        {
+          "anchor_id": "@s:50872ddfec570d347dc8",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge. In April 2026, Anthropic"
+        },
+        {
+          "anchor_id": "@s:2034f68343a1948aea92",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "agents, cybersecurity EDM, and the forge. In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open source operating system. When Niels Provos heard about it, he did what any curious engineer would do: he downloaded the"
+        },
+        {
+          "anchor_id": "@s:d46f85496d4cacd09bd6",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "did what any curious engineer would do: he downloaded the Git repo and started reading through old commit messages. There, from November 1998, was his own commit adding TCP selective and forward acknowledgements. A key vulnerability that they fou"
+        },
+        {
+          "anchor_id": "@s:6832bd3799db1bea1025",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "vulnerability that they fou"
+        },
+        {
+          "anchor_id": "@s:baf6eeb181e0d4726783",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "think that is what we should be focusing on even in the corporate workplace. — Niels Provos Imagining what could go wrong Across all of these stories, the same instinct keeps showing up. Niels saw that faster computers would erode password hashing and built bcrypt"
+        },
+        {
+          "anchor_id": "@s:a68432914af35809a01e",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "think that is what we should be focusing on even in the corporate workplace. — Niels Provos Imagining what could go wrong Across all of these stories, the same instinct keeps showing up."
+        },
+        {
+          "anchor_id": "@s:bdf6993bed4f6b7fc5e8",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels saw that faster computers would erode password hashing and built bcrypt"
+        },
+        {
+          "anchor_id": "@s:02b40ed33a51c715c934",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "that faster computers would erode password hashing and built bcrypt"
+        },
+        {
+          "anchor_id": "@s:0b16d871e6c96e5bfc08",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "the term hackathon was coined. The original hackathon was not exactly a corporate event: We were in Theo’s house. Everybody put a laptop where there was space for a laptop. It was distributed across multiple rooms. There was loud music. — Niels Provos It was"
+        },
+        {
+          "anchor_id": "@s:124d6fd72bdc5bdd22ce",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "the term hackathon was coined."
+        },
+        {
+          "anchor_id": "@s:2c3f05df475e1b0ed3fa",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "The original hackathon was not exactly a corporate event: We were in Theo’s house."
+        },
+        {
+          "anchor_id": "@s:7f5cc3353fde253b4d9a",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Everybody put a laptop where there was space for a laptop."
+        },
+        {
+          "anchor_id": "@s:6f48c46aa28a586233ca",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "It was distributed across multiple rooms."
+        },
+        {
+          "anchor_id": "@s:0b696560bdd58b265af5",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "There was loud music. — Niels Provos It was"
+        },
+        {
+          "anchor_id": "@s:c1f4bdb2dd45c62c362f",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "rooms. There was loud music. — Niels Provos It was"
+        }
+      ]
+    }
+  }
+}

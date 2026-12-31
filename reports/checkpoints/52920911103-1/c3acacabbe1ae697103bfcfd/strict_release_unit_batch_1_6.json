@@ -1,0 +1,421 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_unit_batch_1_6",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "feature": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "dfc5dd78d0a4fb3c"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.2",
+  "sources": [
+    {
+      "id": "dfc5dd78d0a4fb3c",
+      "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+      "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-28T16:00:00+00:00",
+      "updated": "2026-12-28T16:00:00+00:00",
+      "accessed": "2026-12-31T07:09:11.769042+00:00",
+      "author": "Fabian Aguilar Gomez",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "requested_ids": [
+      "workflow_1:1",
+      "conclusion:1",
+      "limitations:1"
+    ],
+    "mode": "unit_batch",
+    "raw": {
+      "units": [
+        {
+          "unit_id": "workflow_1:1",
+          "verdict": "pass",
+          "classification": "editorial",
+          "claims": [],
+          "editorial_statements": [
+            {
+              "article_excerpt": "@a:5ecd08925c692592e527",
+              "kind": "editorial_recommendation",
+              "reason": "Phần này đưa ra các bước phân tích, kiểm tra sơ đồ luồng dữ liệu và hướng dẫn mang tính phương pháp luận mà không đưa ra tuyên bố thực tế độc lập cần kiểm chứng."
+            }
+          ],
+          "reason": "Đơn vị chứa các chỉ dẫn biên tập và định hướng phân tích cấu trúc dựa trên tài liệu chính thức.",
+          "correction": ""
+        },
+        {
+          "unit_id": "conclusion:1",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "@a:b4e6a8c60866143908fa",
+              "kind": "capability",
+              "operation": "analyze",
+              "verdict": "supported",
+              "source_id": "dfc5dd78d0a4fb3c",
+              "source_excerpt": "@s:0ad3d854c25390625739",
+              "reason": "Tài liệu chính thức xác nhận hệ thống Excelsior mang lại kiến trúc đơn giản hơn với ít điểm chuyển giao hơn và khả năng quan sát nhất quán hơn.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [
+            {
+              "article_excerpt": "@a:271ebc42b0414bc7b81a",
+              "kind": "editorial_inference",
+              "reason": "Nhận định mang tính tổng kết và suy luận chuyên môn về việc phụ thuộc vào một hệ sinh thái duy nhất."
+            }
+          ],
+          "reason": "Tuyên bố thực tế về kết quả kiến trúc được hỗ trợ trực tiếp từ tài liệu gốc.",
+          "correction": ""
+        },
+        {
+          "unit_id": "limitations:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "@a:db1c26623a70913ef456",
+              "kind": "availability",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "dfc5dd78d0a4fb3c",
+              "source_excerpt": "@s:3ad137d923529a77ecf8",
+              "reason": "Tài liệu gốc tập trung vào mô tả tổng quan thiết kế, quyết định thiết kế và đánh giá mà không cung cấp benchmark chi tiết hay mã nguồn từng bước.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            },
+            {
+              "article_excerpt": "@a:d5f2b59bcca91b73400f",
+              "kind": "availability",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "dfc5dd78d0a4fb3c",
+              "source_excerpt": "@s:acaaa45b0d5624fd551f",
+              "reason": "Bài viết đề cập đến Azure Blob Storage nhưng không công bố toàn bộ tham số dòng lệnh triển khai chi tiết.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "Các giới hạn và phạm vi công bố được phản ánh chính xác từ nguồn.",
+          "correction": ""
+        }
+      ]
+    },
+    "resolved": {
+      "units": [
+        {
+          "unit_id": "workflow_1:1",
+          "verdict": "pass",
+          "classification": "editorial",
+          "claims": [],
+          "editorial_statements": [
+            {
+              "article_excerpt": "action Phân tích cấu trúc phân giải hiện tại Sơ đồ các thành phần phân giải tên miền nội bộ và các điểm chuyển giao Xác định rõ các lớp đệ quy, máy chủ danh quyền và cơ chế đồng bộ đang vận hành. Danh sách các điểm phụ thuộc và rủi ro tiềm ẩn khi xảy ra sự cố tra cứu. Kiểm tra sự phù hợp của sơ đồ luồng dữ liệu dựa trên tài liệu chính thức từ GitHub Blog về kiến trúc DNS cũ và mới. Chuyển sang bước đánh giá phương án hợp nhất các lớp phần mềm.",
+              "kind": "editorial_recommendation",
+              "reason": "Phần này đưa ra các bước phân tích, kiểm tra sơ đồ luồng dữ liệu và hướng dẫn mang tính phương pháp luận mà không đưa ra tuyên bố thực tế độc lập cần kiểm chứng."
+            }
+          ],
+          "reason": "Đơn vị chứa các chỉ dẫn biên tập và định hướng phân tích cấu trúc dựa trên tài liệu chính thức.",
+          "correction": ""
+        },
+        {
+          "unit_id": "conclusion:1",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "Việc tái cấu trúc hạ tầng DNS quy mô lớn qua dự án Excelsior cho thấy việc giảm bớt các lớp trung gian và hợp nhất công nghệ mang lại khả năng quan sát tốt hơn.",
+              "kind": "capability",
+              "operation": "analyze",
+              "verdict": "supported",
+              "source_id": "dfc5dd78d0a4fb3c",
+              "source_excerpt": "The result was a simpler architecture with fewer handoffs, more consistent observability, and a safer, data-driven path to cutover.",
+              "reason": "Tài liệu chính thức xác nhận hệ thống Excelsior mang lại kiến trúc đơn giản hơn với ít điểm chuyển giao hơn và khả năng quan sát nhất quán hơn.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [
+            {
+              "article_excerpt": "Dù việc phụ thuộc vào một hệ sinh thái duy nhất đi kèm những cân nhắc riêng, đây là hướng đi thực tế để xử lý các điểm nghẽn hạ tầng lâu năm.",
+              "kind": "editorial_inference",
+              "reason": "Nhận định mang tính tổng kết và suy luận chuyên môn về việc phụ thuộc vào một hệ sinh thái duy nhất."
+            }
+          ],
+          "reason": "Tuyên bố thực tế về kết quả kiến trúc được hỗ trợ trực tiếp từ tài liệu gốc.",
+          "correction": ""
+        },
+        {
+          "unit_id": "limitations:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "Tài liệu gốc tập trung vào mô tả kiến trúc tổng quan mà không cung cấp số liệu benchmark chi tiết hoặc mã nguồn cấu hình từng bước.",
+              "kind": "availability",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "dfc5dd78d0a4fb3c",
+              "source_excerpt": "In this post, we'll explore the challenges with our legacy DNS architecture, the design decisions and trade-offs behind our new system, Excelsior, and the techniques we used to validate and deploy it safely.",
+              "reason": "Tài liệu gốc tập trung vào mô tả tổng quan thiết kế, quyết định thiết kế và đánh giá mà không cung cấp benchmark chi tiết hay mã nguồn từng bước.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            },
+            {
+              "article_excerpt": "Các chi tiết về môi trường Azure cụ thể hoặc tham số dòng lệnh triển khai không nằm trong phạm vi công bố.",
+              "kind": "availability",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "dfc5dd78d0a4fb3c",
+              "source_excerpt": "model allows any instance to publish changes while all instances converge on an eventually consistent global view of DNS data. The original implementation was built around S3-compatible storage, but Excelsior needed to use Azure Blob Storage. To close that gap, we contributed an Azure backend",
+              "reason": "Bài viết đề cập đến Azure Blob Storage nhưng không công bố toàn bộ tham số dòng lệnh triển khai chi tiết.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "Các giới hạn và phạm vi công bố được phản ánh chính xác từ nguồn.",
+          "correction": ""
+        }
+      ]
+    },
+    "anchor_resolution_failures": [],
+    "request_anchor_registries": {
+      "article_anchor_registry": [
+        {
+          "anchor_id": "@a:5ecd08925c692592e527",
+          "unit_id": "workflow_1:1",
+          "block_id": "workflow_1",
+          "text": "action Phân tích cấu trúc phân giải hiện tại Sơ đồ các thành phần phân giải tên miền nội bộ và các điểm chuyển giao Xác định rõ các lớp đệ quy, máy chủ danh quyền và cơ chế đồng bộ đang vận hành. Danh sách các điểm phụ thuộc và rủi ro tiềm ẩn khi xảy ra sự cố tra cứu. Kiểm tra sự phù hợp của sơ đồ luồng dữ liệu dựa trên tài liệu chính thức từ GitHub Blog về kiến trúc DNS cũ và mới. Chuyển sang bước đánh giá phương án hợp nhất các lớp phần mềm."
+        },
+        {
+          "anchor_id": "@a:8804e805551fa3156414",
+          "unit_id": "conclusion:1",
+          "block_id": "conclusion",
+          "text": "Việc tái cấu trúc hạ tầng DNS quy mô lớn qua dự án Excelsior cho thấy việc giảm bớt các lớp trung gian và hợp nhất công nghệ mang lại khả năng quan sát tốt hơn. Dù việc phụ thuộc vào một hệ sinh thái duy nhất đi kèm những cân nhắc riêng, đây là hướng đi thực tế để xử lý các điểm nghẽn hạ tầng lâu năm."
+        },
+        {
+          "anchor_id": "@a:483eb9cfba56d6208bb6",
+          "unit_id": "limitations:1",
+          "block_id": "limitations",
+          "text": "Tài liệu gốc tập trung vào mô tả kiến trúc tổng quan mà không cung cấp số liệu benchmark chi tiết hoặc mã nguồn cấu hình từng bước. Các chi tiết về môi trường Azure cụ thể hoặc tham số dòng lệnh triển khai không nằm trong phạm vi công bố. Bài viết dựa trên tài liệu của dự án hoặc nhà phát triển; chưa có kiểm chứng độc lập cho các nhận định về sản phẩm."
+        },
+        {
+          "anchor_id": "@a:b55acde8e215f515afe7",
+          "unit_id": "workflow_1:1",
+          "block_id": "workflow_1",
+          "text": "action Phân tích cấu trúc phân giải hiện tại Sơ đồ các thành phần phân giải tên miền nội bộ và các điểm chuyển giao Xác định rõ các lớp đệ quy, máy chủ danh quyền và cơ chế đồng bộ đang vận hành."
+        },
+        {
+          "anchor_id": "@a:b4e6a8c60866143908fa",
+          "unit_id": "conclusion:1",
+          "block_id": "conclusion",
+          "text": "Việc tái cấu trúc hạ tầng DNS quy mô lớn qua dự án Excelsior cho thấy việc giảm bớt các lớp trung gian và hợp nhất công nghệ mang lại khả năng quan sát tốt hơn."
+        },
+        {
+          "anchor_id": "@a:db1c26623a70913ef456",
+          "unit_id": "limitations:1",
+          "block_id": "limitations",
+          "text": "Tài liệu gốc tập trung vào mô tả kiến trúc tổng quan mà không cung cấp số liệu benchmark chi tiết hoặc mã nguồn cấu hình từng bước."
+        },
+        {
+          "anchor_id": "@a:6fa85410d57297053172",
+          "unit_id": "workflow_1:1",
+          "block_id": "workflow_1",
+          "text": "Danh sách các điểm phụ thuộc và rủi ro tiềm ẩn khi xảy ra sự cố tra cứu."
+        },
+        {
+          "anchor_id": "@a:271ebc42b0414bc7b81a",
+          "unit_id": "conclusion:1",
+          "block_id": "conclusion",
+          "text": "Dù việc phụ thuộc vào một hệ sinh thái duy nhất đi kèm những cân nhắc riêng, đây là hướng đi thực tế để xử lý các điểm nghẽn hạ tầng lâu năm."
+        },
+        {
+          "anchor_id": "@a:d5f2b59bcca91b73400f",
+          "unit_id": "limitations:1",
+          "block_id": "limitations",
+          "text": "Các chi tiết về môi trường Azure cụ thể hoặc tham số dòng lệnh triển khai không nằm trong phạm vi công bố."
+        }
+      ],
+      "source_anchor_registry": [
+        {
+          "anchor_id": "@s:0ad3d854c25390625739",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "The result was a simpler architecture with fewer handoffs, more consistent observability, and a safer, data-driven path to cutover."
+        },
+        {
+          "anchor_id": "@s:6c95fcfa0829bfde62c1",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "Unbound acted as the recursive resolver and caching layer."
+        },
+        {
+          "anchor_id": "@s:1e8ab9016da78fe96603",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "real production queries, comparing responses and observing performance under realistic workloads. In this post, we'll explore the challenges"
+        },
+        {
+          "anchor_id": "@s:74e035bd5c0c6dbfda84",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "real production queries, comparing responses and observing performance under realistic workloads."
+        },
+        {
+          "anchor_id": "@s:2575725019a9bcac4d0d",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "In this post, we'll explore the challenges"
+        },
+        {
+          "anchor_id": "@s:43bf0487e285af66c97c",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "authoritative source, or the synchronization path connecting them."
+        },
+        {
+          "anchor_id": "@s:546f253211cd1b99788e",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack When an internal DNS lookup failed at GitHub, identifying the root cause wasn't always straightforward."
+        },
+        {
+          "anchor_id": "@s:176c376c0a37ab807086",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "A problem in the resolver, authoritative DNS server, or record synchronization system could produce similar symptoms, making troubleshooting difficult and recovery more complicated than it needed to be."
+        },
+        {
+          "anchor_id": "@s:fc7ea64e8c64a3d30edb",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "GitHub's infrastructure has evolved significantly over the years."
+        },
+        {
+          "anchor_id": "@s:d8f85ec0b5d3ce2d8c56",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "What began in a small number of bare-metal data centers has expanded into Azure as the platform has grown and its infrastructure needs have become more complex."
+        },
+        {
+          "anchor_id": "@s:b1565b0453db33668d65",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "As our footprint expanded, maintaining a reliable and scalable DNS infrastructure became incr"
+        },
+        {
+          "anchor_id": "@s:e66f84e877fcef7ed02d",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack When an internal DNS lookup failed at GitHub, identifying the root cause wasn't always straightforward. A problem in the resolver, authoritative DNS server, or record synchronization system could produce similar symptoms, making troubleshooting difficult and recovery"
+        },
+        {
+          "anchor_id": "@s:a9768363c434cc43a810",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "system could produce similar symptoms, making troubleshooting difficult and recovery more complicated than it needed to be. GitHub's infrastructure has evolved significantly over the years. What began in a small number of bare-metal data centers has expanded into Azure as the platform has grown and"
+        },
+        {
+          "anchor_id": "@s:ebb8ce627c7d5617751e",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "has expanded into Azure as the platform has grown and its infrastructure needs have become more complex. As our footprint expanded, maintaining a reliable and scalable DNS infrastructure became incr"
+        },
+        {
+          "anchor_id": "@s:bac7fe071be15b111375",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "to diagnose and changes more difficult to manage. To address these challenges, the Edge Foundation team set out to simplify GitHub's internal DNS architecture. We rebuilt the stack using PowerDNS, consolidating multiple DNS components into a more cohesive platform where each host can serve queries"
+        },
+        {
+          "anchor_id": "@s:6e11311a9edd8029c3e8",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "to diagnose and changes more difficult to manage."
+        },
+        {
+          "anchor_id": "@s:ed0e61e3872beafafe80",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "To address these challenges, the Edge Foundation team set out to simplify GitHub's internal DNS architecture."
+        },
+        {
+          "anchor_id": "@s:8314a8f0a9db08b15724",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "We rebuilt the stack using PowerDNS, consolidating multiple DNS components into a more cohesive platform where each host can serve queries"
+        },
+        {
+          "anchor_id": "@s:e5f9d1cd3f851df4a50f",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "a more cohesive platform where each host can serve queries"
+        },
+        {
+          "anchor_id": "@s:a64a2080dc4e6ab74b7a",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "workloads. In this post, we'll explore the challenges with our legacy DNS architecture, the design decisions and trade-offs behind our new system, Excelsior, and the techniques we used to validate and deploy it safely. Initial problem The Edge Foundation team operates several critical parts of"
+        },
+        {
+          "anchor_id": "@s:3ad137d923529a77ecf8",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "In this post, we'll explore the challenges with our legacy DNS architecture, the design decisions and trade-offs behind our new system, Excelsior, and the techniques we used to validate and deploy it safely."
+        },
+        {
+          "anchor_id": "@s:4d73c9d1f66305d9a0f8",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "Initial problem The Edge Foundation team operates several critical parts of"
+        },
+        {
+          "anchor_id": "@s:e8b82d18cba3d628c9a5",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "problem The Edge Foundation team operates several critical parts of"
+        },
+        {
+          "anchor_id": "@s:acaaa45b0d5624fd551f",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "model allows any instance to publish changes while all instances converge on an eventually consistent global view of DNS data. The original implementation was built around S3-compatible storage, but Excelsior needed to use Azure Blob Storage. To close that gap, we contributed an Azure backend"
+        },
+        {
+          "anchor_id": "@s:82edbf5e901ca3634e2d",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "model allows any instance to publish changes while all instances converge on an eventually consistent global view of DNS data."
+        },
+        {
+          "anchor_id": "@s:acfffd5b45c421cf28fd",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "To close that gap, we contributed an Azure backend"
+        }
+      ]
+    }
+  }
+}

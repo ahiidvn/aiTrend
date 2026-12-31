@@ -1,0 +1,377 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_unit_batch_1_2",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "feature": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "dfc5dd78d0a4fb3c"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.2",
+  "sources": [
+    {
+      "id": "dfc5dd78d0a4fb3c",
+      "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+      "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-28T16:00:00+00:00",
+      "updated": "2026-12-28T16:00:00+00:00",
+      "accessed": "2026-12-31T07:09:11.769042+00:00",
+      "author": "Fabian Aguilar Gomez",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "requested_ids": [
+      "section_1:2"
+    ],
+    "mode": "unit_batch",
+    "raw": {
+      "units": [
+        {
+          "unit_id": "section_1:2",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "@a:7de2844999f6712c6a0a",
+              "kind": "capability",
+              "operation": "read",
+              "verdict": "supported",
+              "source_id": "dfc5dd78d0a4fb3c",
+              "source_excerpt": "@s:6c95fcfa0829bfde62c1",
+              "reason": "The source explicitly states that Unbound acted as the recursive resolver and caching layer.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            },
+            {
+              "article_excerpt": "@a:9cf654f49a50b727d51a",
+              "kind": "capability",
+              "operation": "read",
+              "verdict": "supported",
+              "source_id": "dfc5dd78d0a4fb3c",
+              "source_excerpt": "@s:4a4f863be3a58da0dba0",
+              "reason": "The source documents NSD serving as the intermediary authoritative nameserver and answering for configured zones.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            },
+            {
+              "article_excerpt": "@a:7afbb09dcb858cb5e131",
+              "kind": "capability",
+              "operation": "read",
+              "verdict": "supported",
+              "source_id": "dfc5dd78d0a4fb3c",
+              "source_excerpt": "@s:43bf0487e285af66c97c",
+              "reason": "The source documents PowerDNS acting as the hidden primary and authoritative data source.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            },
+            {
+              "article_excerpt": "@a:67d048681f66fc00501d",
+              "kind": "capability",
+              "operation": "read",
+              "verdict": "supported",
+              "source_id": "dfc5dd78d0a4fb3c",
+              "source_excerpt": "@s:a4ffc102f11cbf95ab5a",
+              "reason": "The source mentions using Amazon Route 53 and NS1 as external providers with their own APIs and configuration models.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "All claims in this unit are factual statements directly supported by the source document.",
+          "correction": ""
+        }
+      ]
+    },
+    "resolved": {
+      "units": [
+        {
+          "unit_id": "section_1:2",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "Cụ thể hơn, trong mô hình phân tán trước đây, Unbound đóng vai trò là tầng phân giải đệ quy và bộ nhớ đệm, chịu trách nhiệm tiếp nhận các truy vấn, tái sử dụng các câu trả lời đã lưu và chuyển tiếp các yêu cầu cần phân giải thẩm quyền [dfc5dd78d0a4fb3c].",
+              "kind": "capability",
+              "operation": "read",
+              "verdict": "supported",
+              "source_id": "dfc5dd78d0a4fb3c",
+              "source_excerpt": "Unbound acted as the recursive resolver and caching layer.",
+              "reason": "The source explicitly states that Unbound acted as the recursive resolver and caching layer.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            },
+            {
+              "article_excerpt": "Đứng ở lớp trung gian là NSD, đóng vai trò máy chủ danh quyền trung gian để trả lời cho các vùng đã cấu hình và tạo ra một lớp đệm giữa các bộ resolver với máy chủ chính ẩn giấu [dfc5dd78d0a4fb3c].",
+              "kind": "capability",
+              "operation": "read",
+              "verdict": "supported",
+              "source_id": "dfc5dd78d0a4fb3c",
+              "source_excerpt": "It answered for configured zones and provided a layer between the resolvers and the hidden primary.",
+              "reason": "The source documents NSD serving as the intermediary authoritative nameserver and answering for configured zones.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            },
+            {
+              "article_excerpt": "Trong khi đó, PowerDNS lại được sử dụng làm máy chủ chính ẩn giấu và nguồn dữ liệu danh quyền, lưu trữ thông tin vùng chuẩn mà lớp phục vụ lấy bản cập nhật [dfc5dd78d0a4fb3c].",
+              "kind": "capability",
+              "operation": "read",
+              "verdict": "supported",
+              "source_id": "dfc5dd78d0a4fb3c",
+              "source_excerpt": "authoritative source, or the synchronization path connecting them.",
+              "reason": "The source documents PowerDNS acting as the hidden primary and authoritative data source.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            },
+            {
+              "article_excerpt": "Sự phức tạp này càng gia tăng khi kết hợp với hệ thống DNS công cộng sử dụng các nhà cung cấp bên ngoài như Amazon Route 53 và NS1 cho các vùng hướng ra internet, khiến mỗi nhà cung cấp đều có mô hình cấu hình và bề mặt giám sát riêng [dfc5dd78d0a4fb3c].",
+              "kind": "capability",
+              "operation": "read",
+              "verdict": "supported",
+              "source_id": "dfc5dd78d0a4fb3c",
+              "source_excerpt": "the serving layer obtained updates. Public DNS added another layer. We use Amazon Route 53 and NS1 as external authoritative providers for internet-facing zones, giving us redundancy outside our own infrastructure. However, each provider had its own API, configuration model, propagation behavior, and monitoring surface.",
+              "reason": "The source mentions using Amazon Route 53 and NS1 as external providers with their own APIs and configuration models.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "All claims in this unit are factual statements directly supported by the source document.",
+          "correction": ""
+        }
+      ]
+    },
+    "anchor_resolution_failures": [],
+    "request_anchor_registries": {
+      "article_anchor_registry": [
+        {
+          "anchor_id": "@a:61d79b3c741be9f8259f",
+          "unit_id": "section_1:2",
+          "block_id": "section_1",
+          "text": "Cụ thể hơn, trong mô hình phân tán trước đây, Unbound đóng vai trò là tầng phân giải đệ quy và bộ nhớ đệm, chịu trách nhiệm tiếp nhận các truy vấn, tái sử dụng các câu trả lời đã lưu và chuyển tiếp các yêu cầu cần phân giải thẩm quyền [dfc5dd78d0a4fb3c]. Đứng ở lớp trung gian là NSD, đóng vai trò máy chủ danh quyền trung gian để trả lời cho các vùng đã cấu hình và tạo ra một lớp đệm giữa các bộ resolver với máy chủ chính ẩn giấu [dfc5dd78d0a4fb3c]. Trong khi đó, PowerDNS lại được sử dụng làm máy chủ chính ẩn giấu và nguồn dữ liệu danh quyền, lưu trữ thông tin vùng chuẩn mà lớp phục vụ lấy bản cập nhật [dfc5dd78d0a4fb3c]. Sự phức tạp này càng gia tăng khi kết hợp với hệ thống DNS công cộng sử dụng các nhà cung cấp bên ngoài như Amazon Route 53 và NS1 cho các vùng hướng ra internet, khiến mỗi nhà cung cấp đều có mô hình cấu hình và bề mặt giám sát riêng [dfc5dd78d0a4fb3c]."
+        },
+        {
+          "anchor_id": "@a:7de2844999f6712c6a0a",
+          "unit_id": "section_1:2",
+          "block_id": "section_1",
+          "text": "Cụ thể hơn, trong mô hình phân tán trước đây, Unbound đóng vai trò là tầng phân giải đệ quy và bộ nhớ đệm, chịu trách nhiệm tiếp nhận các truy vấn, tái sử dụng các câu trả lời đã lưu và chuyển tiếp các yêu cầu cần phân giải thẩm quyền [dfc5dd78d0a4fb3c]."
+        },
+        {
+          "anchor_id": "@a:9cf654f49a50b727d51a",
+          "unit_id": "section_1:2",
+          "block_id": "section_1",
+          "text": "Đứng ở lớp trung gian là NSD, đóng vai trò máy chủ danh quyền trung gian để trả lời cho các vùng đã cấu hình và tạo ra một lớp đệm giữa các bộ resolver với máy chủ chính ẩn giấu [dfc5dd78d0a4fb3c]."
+        },
+        {
+          "anchor_id": "@a:7afbb09dcb858cb5e131",
+          "unit_id": "section_1:2",
+          "block_id": "section_1",
+          "text": "Trong khi đó, PowerDNS lại được sử dụng làm máy chủ chính ẩn giấu và nguồn dữ liệu danh quyền, lưu trữ thông tin vùng chuẩn mà lớp phục vụ lấy bản cập nhật [dfc5dd78d0a4fb3c]."
+        },
+        {
+          "anchor_id": "@a:67d048681f66fc00501d",
+          "unit_id": "section_1:2",
+          "block_id": "section_1",
+          "text": "Sự phức tạp này càng gia tăng khi kết hợp với hệ thống DNS công cộng sử dụng các nhà cung cấp bên ngoài như Amazon Route 53 và NS1 cho các vùng hướng ra internet, khiến mỗi nhà cung cấp đều có mô hình cấu hình và bề mặt giám sát riêng [dfc5dd78d0a4fb3c]."
+        },
+        {
+          "anchor_id": "@a:576e8e3b1a5082ec75e7",
+          "unit_id": "section_1:2",
+          "block_id": "section_1",
+          "text": "Cụ thể hơn, trong mô hình phân tán trước đây, Unbound đóng vai trò là tầng phân giải đệ quy và bộ nhớ đệm, chịu trách nhiệm tiếp nhận các truy vấn, tái sử"
+        },
+        {
+          "anchor_id": "@a:7fa6b41ce2dd02cdf76c",
+          "unit_id": "section_1:2",
+          "block_id": "section_1",
+          "text": "chịu trách nhiệm tiếp nhận các truy vấn, tái sử dụng các câu trả lời đã lưu và chuyển tiếp các yêu cầu cần phân giải thẩm quyền [dfc5dd78d0a4fb3c]. Đứng ở lớp trung gian"
+        }
+      ],
+      "source_anchor_registry": [
+        {
+          "anchor_id": "@s:6c95fcfa0829bfde62c1",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "Unbound acted as the recursive resolver and caching layer."
+        },
+        {
+          "anchor_id": "@s:4a4f863be3a58da0dba0",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "It answered for configured zones and provided a layer between the resolvers and the hidden primary."
+        },
+        {
+          "anchor_id": "@s:427fa80c2c2c93a5242f",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "any one system in isolation, but the handoffs between them. A failed resolution could originate in the cache, the intermediary"
+        },
+        {
+          "anchor_id": "@s:7002e604c0f5e8f450d9",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "any one system in isolation, but the handoffs between them."
+        },
+        {
+          "anchor_id": "@s:ea3b8f188269ca02ff0e",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "A failed resolution could originate in the cache, the intermediary"
+        },
+        {
+          "anchor_id": "@s:1e8ab9016da78fe96603",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "real production queries, comparing responses and observing performance under realistic workloads. In this post, we'll explore the challenges"
+        },
+        {
+          "anchor_id": "@s:74e035bd5c0c6dbfda84",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "real production queries, comparing responses and observing performance under realistic workloads."
+        },
+        {
+          "anchor_id": "@s:2575725019a9bcac4d0d",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "In this post, we'll explore the challenges"
+        },
+        {
+          "anchor_id": "@s:43bf0487e285af66c97c",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "authoritative source, or the synchronization path connecting them."
+        },
+        {
+          "anchor_id": "@s:546f253211cd1b99788e",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack When an internal DNS lookup failed at GitHub, identifying the root cause wasn't always straightforward."
+        },
+        {
+          "anchor_id": "@s:176c376c0a37ab807086",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "A problem in the resolver, authoritative DNS server, or record synchronization system could produce similar symptoms, making troubleshooting difficult and recovery more complicated than it needed to be."
+        },
+        {
+          "anchor_id": "@s:fc7ea64e8c64a3d30edb",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "GitHub's infrastructure has evolved significantly over the years."
+        },
+        {
+          "anchor_id": "@s:d8f85ec0b5d3ce2d8c56",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "What began in a small number of bare-metal data centers has expanded into Azure as the platform has grown and its infrastructure needs have become more complex."
+        },
+        {
+          "anchor_id": "@s:b1565b0453db33668d65",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "As our footprint expanded, maintaining a reliable and scalable DNS infrastructure became incr"
+        },
+        {
+          "anchor_id": "@s:e66f84e877fcef7ed02d",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack When an internal DNS lookup failed at GitHub, identifying the root cause wasn't always straightforward. A problem in the resolver, authoritative DNS server, or record synchronization system could produce similar symptoms, making troubleshooting difficult and recovery"
+        },
+        {
+          "anchor_id": "@s:a9768363c434cc43a810",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "system could produce similar symptoms, making troubleshooting difficult and recovery more complicated than it needed to be. GitHub's infrastructure has evolved significantly over the years. What began in a small number of bare-metal data centers has expanded into Azure as the platform has grown and"
+        },
+        {
+          "anchor_id": "@s:ebb8ce627c7d5617751e",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "has expanded into Azure as the platform has grown and its infrastructure needs have become more complex. As our footprint expanded, maintaining a reliable and scalable DNS infrastructure became incr"
+        },
+        {
+          "anchor_id": "@s:a8549fca31708c0f5493",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "each with a distinct responsibility. Unbound acted as the recursive resolver and caching layer. It received DNS queries, reused cached answers when possible, and forwarded requests that required authoritative resolution. NSD served as the intermediary authoritative nameserver. It answered for configured zones and provided a"
+        },
+        {
+          "anchor_id": "@s:280af8441e1145f5d646",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "each with a distinct responsibility."
+        },
+        {
+          "anchor_id": "@s:0c71f511d4fe57277d77",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "It received DNS queries, reused cached answers when possible, and forwarded requests that required authoritative resolution."
+        },
+        {
+          "anchor_id": "@s:dc9a43d2aa876b9c7cd5",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "NSD served as the intermediary authoritative nameserver."
+        },
+        {
+          "anchor_id": "@s:eaee3b1614ac3b329910",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "It answered for configured zones and provided a"
+        },
+        {
+          "anchor_id": "@s:33c5ac2792c63498e1c7",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "authoritative nameserver. It answered for configured zones and provided a"
+        },
+        {
+          "anchor_id": "@s:a4ffc102f11cbf95ab5a",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "the serving layer obtained updates. Public DNS added another layer. We use Amazon Route 53 and NS1 as external authoritative providers for internet-facing zones, giving us redundancy outside our own infrastructure. However, each provider had its own API, configuration model, propagation behavior, and monitoring surface."
+        },
+        {
+          "anchor_id": "@s:a2f225608e4c79743738",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "the serving layer obtained updates."
+        },
+        {
+          "anchor_id": "@s:1d1acb5cb6420bac415b",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "Public DNS added another layer."
+        },
+        {
+          "anchor_id": "@s:c9472c7aeaa8cba8c45c",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "We use Amazon Route 53 and NS1 as external authoritative providers for internet-facing zones, giving us redundancy outside our own infrastructure."
+        },
+        {
+          "anchor_id": "@s:f62902479f7bc17a423f",
+          "source_id": "dfc5dd78d0a4fb3c",
+          "text": "However, each provider had its own API, configuration model, propagation behavior, and monitoring surface."
+        }
+      ]
+    }
+  }
+}
