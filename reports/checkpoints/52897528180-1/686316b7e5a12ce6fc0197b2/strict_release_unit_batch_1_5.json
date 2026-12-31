@@ -1,0 +1,316 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_unit_batch_1_5",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.9",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T03:58:10.684861+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T04:00:59.990576+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "requested_ids": [
+      "section_4:1",
+      "section_4:2",
+      "section_5:1",
+      "section_5:2"
+    ],
+    "mode": "unit_batch",
+    "raw": {
+      "units": [
+        {
+          "unit_id": "section_4:1",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "@a:190bd5a38889f4df3a15",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:e765aec410577a2eeca3",
+              "reason": "Văn bản xác nhận AI agents có rủi ro bị thao túng qua prompt injection hoặc trôi dạt ý định.",
+              "correction": "None",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [
+            {
+              "article_excerpt": "@a:d6d6008e784979994a47",
+              "kind": "editorial_recommendation",
+              "reason": "Đề xuất xây dựng khung tiêu chí nghiệm thu nhật ký truy cập dựa trên hành vi lạ là một quan điểm cá nhân, không phải tính năng có sẵn của hệ thống."
+            }
+          ],
+          "reason": "Đoạn văn kết hợp giữa nhận định thực tế về rủi ro của AI agent và đề xuất cá nhân về quy trình kiểm soát.",
+          "correction": "None"
+        },
+        {
+          "unit_id": "section_4:2",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "@a:8805625b91d49b3c3fdf",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:3153df48fbd3d8b16318",
+              "reason": "Việc sử dụng honeypot để quan sát các hành vi bất thường của người tương tác được nguồn xác nhận là cơ chế giám sát hợp lệ.",
+              "correction": "None",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [
+            {
+              "article_excerpt": "@a:c8555d83629f6f964551",
+              "kind": "editorial_recommendation",
+              "reason": "Lời khuyên về việc thiết lập cảnh báo dựa trên mẫu prompt injection trong trang mồi là một hướng dẫn mang tính quy trình, không phải thông số kỹ thuật của sản phẩm."
+            }
+          ],
+          "reason": "Đoạn văn phối hợp giữa cơ chế honeypot thực tế và lời khuyên mang tính vận hành.",
+          "correction": "None"
+        },
+        {
+          "unit_id": "section_5:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "@a:ce9dc778d6e9cfe8d4b7",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:e896520f423898317399",
+              "reason": "Nguồn xác nhận lỗi đã tồn tại trong 27 năm.",
+              "correction": "None",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "Các thông tin về lịch sử lỗi được đối chiếu khớp với nguồn.",
+          "correction": "None"
+        },
+        {
+          "unit_id": "section_5:2",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "@a:ce9dc778d6e9cfe8d4b7",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:95c52896a372a7b6d5c1",
+              "reason": "Nguồn xác nhận commit của Niels Provos vào tháng 11 năm 1998.",
+              "correction": "None",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [
+            {
+              "article_excerpt": "@a:d2a92f393c11777f0540",
+              "kind": "editorial_inference",
+              "reason": "Đưa ra đánh giá về tính bền bỉ của mã nguồn và quy trình kiểm soát là quan điểm phân tích của tác giả dựa trên dữ kiện đã biết."
+            }
+          ],
+          "reason": "Thông tin về commit được xác nhận, kết hợp với suy luận phân tích về quy trình phát triển phần mềm.",
+          "correction": "None"
+        }
+      ]
+    },
+    "resolved": {
+      "units": [
+        {
+          "unit_id": "section_4:1",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "Thiết lập tiêu chí nghiệm thu nhật ký tương tác Việc thiết lập các trang decoy chỉ là bước đầu; giá trị thực sự nằm ở cách chúng ta phân tích các nhật ký tương tác thu thập được. Để phân biệt giữa truy vấn hợp lệ và hành vi tấn công, mình đề xuất xây dựng khung tiêu chí nghiệm thu nhật ký truy cập dựa trên hành vi lạ. Một truy vấn bình thường thường có cấu trúc hội thoại logic và tập trung vào nội dung được trình bày trên trang web. Ngược lại, khi agent có dấu hiệu prompt injection hoặc trôi dạt ý định, bạn sẽ thấy các yêu cầu lặp đi lặp lại hoặc cố gắng điều hướng nội dung ngoài phạm vi nội dung của trang mồi.",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "Agents can misbehave because of prompt injection or intent drift over multiple turns",
+              "reason": "Văn bản xác nhận AI agents có rủi ro bị thao túng qua prompt injection hoặc trôi dạt ý định.",
+              "correction": "None",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [
+            {
+              "article_excerpt": "Thiết lập tiêu chí nghiệm thu nhật ký tương tác Việc thiết lập các trang decoy chỉ là bước đầu; giá trị thực sự nằm ở cách chúng ta phân tích các nhật ký tương tác thu thập được.",
+              "kind": "editorial_recommendation",
+              "reason": "Đề xuất xây dựng khung tiêu chí nghiệm thu nhật ký truy cập dựa trên hành vi lạ là một quan điểm cá nhân, không phải tính năng có sẵn của hệ thống."
+            }
+          ],
+          "reason": "Đoạn văn kết hợp giữa nhận định thực tế về rủi ro của AI agent và đề xuất cá nhân về quy trình kiểm soát.",
+          "correction": "None"
+        },
+        {
+          "unit_id": "section_4:2",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "Khi xem xét log, điều mình quan tâm là những điểm dữ liệu cho thấy sự khác biệt giữa \"đọc nội dung\" và \"thao tác khai thác\".",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "A honeypot has no real users, so anyone poking at it is probably up to no good, and",
+              "reason": "Việc sử dụng honeypot để quan sát các hành vi bất thường của người tương tác được nguồn xác nhận là cơ chế giám sát hợp lệ.",
+              "correction": "None",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [
+            {
+              "article_excerpt": "Khi xem xét log, điều mình quan tâm là những điểm dữ liệu cho thấy sự khác biệt giữa \"đọc nội dung\" và \"thao tác khai thác\". Bạn có thể thiết lập các cảnh báo dựa trên các mẫu prompt injection đã cài đặt trong trang mồi để đối chiếu xem liệu agent có thực hiện đúng các lệnh giả lập hay không. Đây không phải là giải pháp ngăn chặn tuyệt đối, nhưng là cách để bạn xác định ngưỡng an toàn của hệ thống mà bạn đang vận hành, đồng thời hiểu rõ hơn về cách các agent tương tác với dữ liệu mà không cần phải đặt hệ thống sản xuất của mình vào thế rủi ro.",
+              "kind": "editorial_recommendation",
+              "reason": "Lời khuyên về việc thiết lập cảnh báo dựa trên mẫu prompt injection trong trang mồi là một hướng dẫn mang tính quy trình, không phải thông số kỹ thuật của sản phẩm."
+            }
+          ],
+          "reason": "Đoạn văn phối hợp giữa cơ chế honeypot thực tế và lời khuyên mang tính vận hành.",
+          "correction": "None"
+        },
+        {
+          "unit_id": "section_5:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "Bài học về kiểm tra code bền bỉ Điều mình quan tâm khi nhìn vào các lỗ hổng bảo mật là tính bền bỉ của chúng. Câu chuyện về lỗ hổng 27 năm trong OpenBSD, được phát hiện bởi mô hình Mythos, là một bài học đắt giá cho bất kỳ ai đang quản lý các dự án phần mềm lâu đời. Lỗ hổng này xuất phát từ một commit của chính Niels Provos vào năm 1998, thời điểm mà tư duy bảo mật chưa đặt nặng các kịch bản tấn công qua gói tin như hiện nay. Việc một đoạn mã tồn tại hơn hai thập kỷ mà không bị phát hiện không chỉ là sự may mắn, mà là minh chứng rằng các lỗ hổng phần mềm cũ có thể ẩn mình rất sâu trong hệ thống.",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "The bug sat undiscovered for 27 years",
+              "reason": "Nguồn xác nhận lỗi đã tồn tại trong 27 năm.",
+              "correction": "None",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "Các thông tin về lịch sử lỗi được đối chiếu khớp với nguồn.",
+          "correction": "None"
+        },
+        {
+          "unit_id": "section_5:2",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "@a:ce9dc778d6e9cfe8d4b7",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "There, from November 1998, was his own commit adding TCP selective and forward acknowledgements.",
+              "reason": "Nguồn xác nhận commit của Niels Provos vào tháng 11 năm 1998.",
+              "correction": "None",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [
+            {
+              "article_excerpt": "@a:d2a92f393c11777f0540",
+              "kind": "editorial_inference",
+              "reason": "Đưa ra đánh giá về tính bền bỉ của mã nguồn và quy trình kiểm soát là quan điểm phân tích của tác giả dựa trên dữ kiện đã biết."
+            }
+          ],
+          "reason": "Thông tin về commit được xác nhận, kết hợp với suy luận phân tích về quy trình phát triển phần mềm.",
+          "correction": "None"
+        }
+      ]
+    }
+  }
+}

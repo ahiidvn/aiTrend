@@ -1,0 +1,279 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_unit_batch_1_8",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.9",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T03:58:10.684861+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T04:00:59.990576+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "requested_ids": [
+      "workflow_1:1",
+      "conclusion:1",
+      "limitations:1"
+    ],
+    "mode": "unit_batch",
+    "raw": {
+      "units": [
+        {
+          "unit_id": "workflow_1:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "@a:462071d94a16c4ea2477",
+              "kind": "capability",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:bb40c6f26fd18ecd4f6a",
+              "reason": "Source confirms creating websites with compelling content and prompt injections as a lure for agents.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            },
+            {
+              "article_excerpt": "@a:6e0c409b91bc493a3822",
+              "kind": "capability",
+              "operation": "read",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:3153df48fbd3d8b16318",
+              "reason": "The source explicitly states that defenders can watch what users/agents do on a honeypot.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "The workflow steps described align with the author's reported methodology of using luring websites to observe agent behavior.",
+          "correction": ""
+        },
+        {
+          "unit_id": "conclusion:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [],
+          "editorial_statements": [
+            {
+              "article_excerpt": "@a:498f85503fe4c7b6a277",
+              "kind": "editorial_inference",
+              "reason": "This is a balanced assessment of the honeypot technique's limitations rather than a claim of guaranteed security."
+            },
+            {
+              "article_excerpt": "@a:bb33de6ee6421ac08b8b",
+              "kind": "editorial_recommendation",
+              "reason": "This represents a normative engineering recommendation derived from the article's context on AI security."
+            }
+          ],
+          "reason": "The section provides editorial analysis and recommendations based on the author's professional view.",
+          "correction": ""
+        },
+        {
+          "unit_id": "limitations:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "@a:0f2226e32d12e90318db",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:bb40c6f26fd18ecd4f6a",
+              "reason": "The effort required to make websites convincing is a logical inference supported by the author's description of creating 'compelling-looking' sites.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            },
+            {
+              "article_excerpt": "@a:e0a1347e2ecd03b395be",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:3a54ec0b4ed3e854eceb",
+              "reason": "The source discusses the burden on maintainers handling unverified reports, implying the need for efficient analysis.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "Limitations identified are grounded in the author's stated experience and the challenges of managing agent interaction logs.",
+          "correction": ""
+        }
+      ]
+    },
+    "resolved": {
+      "units": [
+        {
+          "unit_id": "workflow_1:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "action Thiết kế tài nguyên mồi nhử Nội dung trang web giả lập (decoy) Tạo các trang nội dung có vẻ ngoài hấp dẫn nhưng chứa prompt injection giả lập để dẫn dụ tác nhân AI thực hiện hành vi trích xuất dữ liệu trái phép.",
+              "kind": "capability",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "So he built a website designed to lure them: I basically created a website with compelling-looking",
+              "reason": "Source confirms creating websites with compelling content and prompt injections as a lure for agents.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            },
+            {
+              "article_excerpt": "Log truy cập chi tiết từ các tác nhân lạ vào trang mồi.",
+              "kind": "capability",
+              "operation": "read",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "A honeypot has no real users, so anyone poking at it is probably up to no good, and",
+              "reason": "The source explicitly states that defenders can watch what users/agents do on a honeypot.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "The workflow steps described align with the author's reported methodology of using luring websites to observe agent behavior.",
+          "correction": ""
+        },
+        {
+          "unit_id": "conclusion:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [],
+          "editorial_statements": [
+            {
+              "article_excerpt": "Việc áp dụng honeypot cho AI không phải là giải pháp bạc ngăn chặn toàn diện, nhưng là một phương thức giám sát có căn cứ giúp kỹ sư hiểu rõ hơn về hành vi thực tế của hệ thống.",
+              "kind": "editorial_inference",
+              "reason": "This is a balanced assessment of the honeypot technique's limitations rather than a claim of guaranteed security."
+            },
+            {
+              "article_excerpt": "Thay vì chạy theo FOMO công nghệ, hãy đầu tư vào việc xây dựng các cơ chế mà con người có thể review và định nghĩa được giới hạn.",
+              "kind": "editorial_recommendation",
+              "reason": "This represents a normative engineering recommendation derived from the article's context on AI security."
+            }
+          ],
+          "reason": "The section provides editorial analysis and recommendations based on the author's professional view.",
+          "correction": ""
+        },
+        {
+          "unit_id": "limitations:1",
+          "verdict": "pass",
+          "classification": "factual",
+          "claims": [
+            {
+              "article_excerpt": "Honeypot yêu cầu nguồn lực thiết kế để trông đủ thuyết phục nhằm thu hút tác nhân AI.",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "So he built a website designed to lure them: I basically created a website with compelling-looking",
+              "reason": "The effort required to make websites convincing is a logical inference supported by the author's description of creating 'compelling-looking' sites.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            },
+            {
+              "article_excerpt": "Khả năng tạo ra nhiễu dữ liệu cao nếu không có quy trình phân tích log tự động.",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "saw attackers using search to spread and raised the bar until they left. He sees AI agents being handed broad access and wants deterministic policies a human can review. And he sees maintainers buried in unverified reports and wants AI to bring proof instead. His",
+              "reason": "The source discusses the burden on maintainers handling unverified reports, implying the need for efficient analysis.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [],
+          "reason": "Limitations identified are grounded in the author's stated experience and the challenges of managing agent interaction logs.",
+          "correction": ""
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_unit_batch_1_10",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.9",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T03:58:10.684861+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T04:00:59.990576+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "requested_ids": [
+      "conclusion:1"
+    ],
+    "mode": "unit_batch",
+    "raw": {
+      "units": [
+        {
+          "unit_id": "conclusion:1",
+          "verdict": "pass",
+          "classification": "editorial",
+          "claims": [],
+          "editorial_statements": [
+            {
+              "article_excerpt": "@a:498f85503fe4c7b6a277",
+              "kind": "editorial_inference",
+              "reason": "Đây là nhận định tổng hợp mang tính biên tập về giới hạn của honeypot trong bối cảnh giám sát hệ thống AI, dựa trên quan điểm chung được thảo luận trong nguồn."
+            },
+            {
+              "article_excerpt": "@a:bb33de6ee6421ac08b8b",
+              "kind": "editorial_recommendation",
+              "reason": "Đây là một lời khuyên quy phạm mang tính chiến lược kỹ thuật nhằm định hướng tư duy thiết kế hệ thống an toàn hơn."
+            },
+            {
+              "article_excerpt": "@a:6fd1917665e0fa198ad9",
+              "kind": "editorial_inference",
+              "reason": "Đây là kết luận suy luận mang tính triết lý kỹ thuật về việc giảm thiểu lỗi trong thiết kế hệ thống tương lai."
+            }
+          ],
+          "reason": "Đơn vị kết luận mang tính chất biên tập, tổng hợp quan điểm và đưa ra khuyến nghị kỹ thuật, không chứa tuyên bố thực tế sai lệch so với nguồn hoặc tuyên bố tính năng sản phẩm.",
+          "correction": ""
+        }
+      ]
+    },
+    "resolved": {
+      "units": [
+        {
+          "unit_id": "conclusion:1",
+          "verdict": "pass",
+          "classification": "editorial",
+          "claims": [],
+          "editorial_statements": [
+            {
+              "article_excerpt": "Việc áp dụng honeypot cho AI không phải là giải pháp bạc ngăn chặn toàn diện, nhưng là một phương thức giám sát có căn cứ giúp kỹ sư hiểu rõ hơn về hành vi thực tế của hệ thống.",
+              "kind": "editorial_inference",
+              "reason": "Đây là nhận định tổng hợp mang tính biên tập về giới hạn của honeypot trong bối cảnh giám sát hệ thống AI, dựa trên quan điểm chung được thảo luận trong nguồn."
+            },
+            {
+              "article_excerpt": "Thay vì chạy theo FOMO công nghệ, hãy đầu tư vào việc xây dựng các cơ chế mà con người có thể review và định nghĩa được giới hạn.",
+              "kind": "editorial_recommendation",
+              "reason": "Đây là một lời khuyên quy phạm mang tính chiến lược kỹ thuật nhằm định hướng tư duy thiết kế hệ thống an toàn hơn."
+            },
+            {
+              "article_excerpt": "Đó mới là cách chúng ta thiết kế hệ thống ít lỗi hơn trong tương lai.",
+              "kind": "editorial_inference",
+              "reason": "Đây là kết luận suy luận mang tính triết lý kỹ thuật về việc giảm thiểu lỗi trong thiết kế hệ thống tương lai."
+            }
+          ],
+          "reason": "Đơn vị kết luận mang tính chất biên tập, tổng hợp quan điểm và đưa ra khuyến nghị kỹ thuật, không chứa tuyên bố thực tế sai lệch so với nguồn hoặc tuyên bố tính năng sản phẩm.",
+          "correction": ""
+        }
+      ]
+    }
+  }
+}

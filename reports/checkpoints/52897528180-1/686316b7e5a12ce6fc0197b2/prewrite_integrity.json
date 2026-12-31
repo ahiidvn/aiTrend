@@ -1,0 +1,141 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "prewrite_integrity",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.9",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T03:58:10.684861+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T04:00:59.990576+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "thesis": "Áp dụng tư duy phòng thủ truyền thống thông qua kỹ thuật honeypot là một cách tiếp cận khả thi để giám sát hành vi của AI agents, giúp nhận diện sớm các rủi ro như prompt injection và sự trôi dạt ý định.",
+    "reader_decision": "Độc giả cần quyết định xem việc thiết lập hệ thống giám sát bằng mồi nhử (decoy) có mang lại giá trị thực tế cho quy trình vận hành AI của họ hay không, dựa trên khả năng phân tích log tương tác từ các tác nhân không xác định.",
+    "counterargument": "Việc sử dụng honeypot có thể tạo ra gánh nặng bảo trì và dữ liệu nhiễu lớn nếu không có quy trình phân tích hành vi tự động đủ tinh vi để phân biệt giữa tương tác thực tế và hành vi tấn công.",
+    "tradeoff": "Xây dựng honeypot cho AI giúp tăng khả năng phát hiện sớm các hành vi thao túng nhưng đòi hỏi chi phí thiết kế tài nguyên mồi nhử đủ thuyết phục để thu hút và dẫn dụ các tác nhân AI thực hiện hành vi xấu.",
+    "original_contribution": "Đề xuất quy trình thiết kế trang web 'mồi' (decoy) chứa prompt injection giả lập để kiểm tra phản ứng của AI agent, đồng thời thiết lập danh mục tiêu chí nghiệm thu nhật ký truy cập (interaction logs) để phân biệt các truy vấn bất thường.",
+    "verification_method": "Kiểm tra sự hiệu quả của hệ thống bằng cách theo dõi các nhật ký truy cập vào tài nguyên decoy; thành công được ghi nhận khi phát hiện các truy vấn chứa mã độc hoặc cố gắng truy cập dữ liệu không mong muốn từ AI agent.",
+    "finding_assessments": [
+      {
+        "finding_index": 0,
+        "verdict": "supported",
+        "safe_statement": "Tư duy phòng thủ chủ động bằng honeypot có thể chuyển đổi sang môi trường AI để giám sát các hành vi bất thường của tác nhân AI.",
+        "boundary": "Dựa trên tư duy thiết kế hệ thống mồi nhử để quan sát tương tác của bên thứ ba.",
+        "rationale": "Tài liệu xác nhận honeypot truyền thống (như HoneyD) là nền tảng để quan sát hành vi người tấn công, và nay được áp dụng để quan sát AI agents."
+      },
+      {
+        "finding_index": 1,
+        "verdict": "supported",
+        "safe_statement": "AI agents có thể hoạt động sai lệch do prompt injection hoặc sự trôi dạt ý định sau nhiều lượt hội thoại.",
+        "boundary": "Đặc biệt là khi các tác nhân này được vận hành mà không có cơ chế bảo mật phù hợp.",
+        "rationale": "Nguồn tin từ Niels Provos trực tiếp cảnh báo về các rủi ro này khi AI agents được cấp quyền truy cập rộng rãi."
+      },
+      {
+        "finding_index": 2,
+        "verdict": "supported",
+        "safe_statement": "Lỗ hổng phần mềm cũ trong OpenBSD đã tồn tại trong 27 năm trước khi được phát hiện bằng mô hình AI Mythos.",
+        "boundary": "Lỗ hổng được xác định là một commit từ năm 1998.",
+        "rationale": "Trích đoạn ghi rõ lỗ hổng tồn tại 27 năm và được phát hiện bởi mô hình AI Mythos."
+      }
+    ],
+    "excluded_claims": [
+      "Khẳng định về hiệu quả bảo mật tuyệt đối của honeypot đối với AI thương mại.",
+      "Giả định rằng kỹ thuật honeypot sẽ tự động ngăn chặn hoàn toàn prompt injection mà không cần can thiệp con người.",
+      "Thông tin về giá thành hay chi phí triển khai hệ thống bảo mật AI."
+    ],
+    "scope_revisions": [
+      {
+        "field": "reader_outcome",
+        "text": "Độc giả nắm bắt được cách tư duy về rủi ro của AI agents và phương pháp giám sát hành vi bằng kỹ thuật mồi nhử, thay vì chỉ là cách sử dụng công cụ cụ thể."
+      },
+      {
+        "field": "verification_plan",
+        "text": "Tập trung vào phân tích nhật ký (log) truy cập tại môi trường decoy để xác định các dấu hiệu hành vi bất thường, thay vì thử nghiệm trực tiếp trên AI sản phẩm thực tế."
+      }
+    ]
+  }
+}

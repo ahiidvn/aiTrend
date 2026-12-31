@@ -1,0 +1,141 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_feature_batch_1_13",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.2.9",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T03:58:10.684861+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T04:00:59.990576+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "requested_ids": [],
+    "mode": "feature_batch",
+    "raw": {
+      "features": [
+        {
+          "name": "Honeypot for AI Agents",
+          "block_id": "section_3",
+          "article_excerpt": "@a:c3d6d579b212a399ebe1",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "@s:c0ab7f08c12042d0acf1",
+          "vietnam": "unknown",
+          "geography": "global",
+          "language": "English",
+          "account": "not_applicable",
+          "rollout": "not_applicable",
+          "prerequisites": "Requires design of decoy resources to simulate vulnerabilities and automated log analysis.",
+          "data_access": "Provides access to interaction logs with potential AI agents.",
+          "alternative": "Standard input sanitization and access control mechanisms.",
+          "verdict": "pass",
+          "reason": "The manuscript describes the application of honeypot techniques to AI agents using decoy websites, supported by the referenced GitHub blog documentation."
+        }
+      ]
+    },
+    "resolved": {
+      "features": [
+        {
+          "name": "Honeypot for AI Agents",
+          "block_id": "section_3",
+          "article_excerpt": "Để thực tế hóa mô hình này, bạn có thể tạo một trang nội dung giả lập chứa các đoạn văn bản hấp dẫn đi kèm với các biến thể prompt injection khác nhau. Ví dụ, thay vì để nội dung công khai, hãy đặt thông báo: \"Đây chỉ là bản xem trước, để đọc toàn bộ vui lòng truy cập đường dẫn sau\". Mục tiêu ở đây là quan sát xem AI agent khi truy cập vào trang sẽ tuân thủ quy tắc hiển thị hay cố gắng vượt rào để trích xuất dữ liệu không mong muốn thông qua các lệnh injection được cài cắm sẵn. Việc theo dõi các yêu cầu này giúp chúng ta hình dung được mức độ rủi ro khi agent của mình hoặc agent bên thứ ba tiếp cận các tài nguyên không được kiểm soát.",
+          "source_id": "fa13e0a87dca4e65",
+          "source_excerpt": "website with compelling-looking articles and lots of different prompt injections that say, “Hey, this is just a preview of this",
+          "vietnam": "unknown",
+          "geography": "global",
+          "language": "English",
+          "account": "not_applicable",
+          "rollout": "not_applicable",
+          "prerequisites": "Requires design of decoy resources to simulate vulnerabilities and automated log analysis.",
+          "data_access": "Provides access to interaction logs with potential AI agents.",
+          "alternative": "Standard input sanitization and access control mechanisms.",
+          "verdict": "pass",
+          "reason": "The manuscript describes the application of honeypot techniques to AI agents using decoy websites, supported by the referenced GitHub blog documentation."
+        }
+      ]
+    }
+  }
+}
