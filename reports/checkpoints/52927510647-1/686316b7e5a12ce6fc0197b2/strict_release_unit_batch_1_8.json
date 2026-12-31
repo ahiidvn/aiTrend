@@ -1,0 +1,406 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "strict_release_unit_batch_1_8",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.2",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T08:00:11.136087+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T08:02:05.872810+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "requested_ids": [
+      "section_4:3",
+      "section_4:4"
+    ],
+    "mode": "unit_batch",
+    "raw": {
+      "units": [
+        {
+          "unit_id": "section_4:3",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "@a:931f1e1957d620f7159d",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "@s:1419992269d5b97b2450",
+              "reason": "The source identifies that Niels Provos advises using deterministic policies for AI agents that have broad access.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [
+            {
+              "article_excerpt": "@a:80d4a2c43ff5c1b98dfe",
+              "kind": "editorial_recommendation",
+              "reason": "The passage provides an editorial-level recommendation for shifting from reactive to proactive security testing."
+            }
+          ],
+          "reason": "The factual claim regarding the need for deterministic policies for AI agents is supported by the source, and the rest of the unit constitutes an editorial recommendation.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_4:4",
+          "verdict": "pass",
+          "classification": "editorial",
+          "claims": [],
+          "editorial_statements": [
+            {
+              "article_excerpt": "@a:be5eea3ffa16a30f8bb2",
+              "kind": "editorial_inference",
+              "reason": "This is a subjective editorial recommendation on adopting a skeptical mindset toward code and automation."
+            },
+            {
+              "article_excerpt": "@a:58b7de311edd6e6210f6",
+              "kind": "editorial_recommendation",
+              "reason": "This is a normative suggestion to imagine failure scenarios proactively as a system reinforcement strategy."
+            }
+          ],
+          "reason": "The unit contains solely editorial content and expert recommendations on security strategy, which do not constitute factual claims requiring source mapping.",
+          "correction": ""
+        }
+      ]
+    },
+    "resolved": {
+      "units": [
+        {
+          "unit_id": "section_4:3",
+          "verdict": "pass",
+          "classification": "mixed",
+          "claims": [
+            {
+              "article_excerpt": "Độc giả có thể cân nhắc áp dụng các bài kiểm tra kịch bản giả định này vào quy trình nghiệm thu nội bộ trước khi cấp quyền rộng rãi cho bất kỳ agent tự động nào.",
+              "kind": "other",
+              "operation": "none",
+              "verdict": "supported",
+              "source_id": "fa13e0a87dca4e65",
+              "source_excerpt": "He sees AI agents being handed broad access and wants deterministic policies a human can review.",
+              "reason": "The source identifies that Niels Provos advises using deterministic policies for AI agents that have broad access.",
+              "correction": "",
+              "statement_class": "factual_claim"
+            }
+          ],
+          "editorial_statements": [
+            {
+              "article_excerpt": "Phương pháp này giúp chuyển đổi từ việc bị động vá lỗi sang chủ động tìm kiếm điểm yếu từ sớm.",
+              "kind": "editorial_recommendation",
+              "reason": "The passage provides an editorial-level recommendation for shifting from reactive to proactive security testing."
+            }
+          ],
+          "reason": "The factual claim regarding the need for deterministic policies for AI agents is supported by the source, and the rest of the unit constitutes an editorial recommendation.",
+          "correction": ""
+        },
+        {
+          "unit_id": "section_4:4",
+          "verdict": "pass",
+          "classification": "editorial",
+          "claims": [],
+          "editorial_statements": [
+            {
+              "article_excerpt": "Việc duy trì một góc nhìn hoài nghi lành mạnh đối với các đoạn mã cũ lẫn các tính năng tự động mới sẽ giúp định hình chiến lược bảo vệ vững chắc hơn.",
+              "kind": "editorial_inference",
+              "reason": "This is a subjective editorial recommendation on adopting a skeptical mindset toward code and automation."
+            },
+            {
+              "article_excerpt": "Thay vì chờ đợi sự cố xảy ra trong môi trường thực tế, việc chủ động tưởng tượng các kịch bản thất bại từ góc độ của kẻ tấn công là phương pháp thực tế nhất để củng cố hệ thống.",
+              "kind": "editorial_recommendation",
+              "reason": "This is a normative suggestion to imagine failure scenarios proactively as a system reinforcement strategy."
+            }
+          ],
+          "reason": "The unit contains solely editorial content and expert recommendations on security strategy, which do not constitute factual claims requiring source mapping.",
+          "correction": ""
+        }
+      ]
+    },
+    "anchor_resolution_failures": [],
+    "request_anchor_registries": {
+      "article_anchor_registry": [
+        {
+          "anchor_id": "@a:eb4e26118db00c65b3c0",
+          "unit_id": "section_4:3",
+          "block_id": "section_4",
+          "text": "Phương pháp này giúp chuyển đổi từ việc bị động vá lỗi sang chủ động tìm kiếm điểm yếu từ sớm. Độc giả có thể cân nhắc áp dụng các bài kiểm tra kịch bản giả định này vào quy trình nghiệm thu nội bộ trước khi cấp quyền rộng rãi cho bất kỳ agent tự động nào."
+        },
+        {
+          "anchor_id": "@a:41f23f399a6c109373ff",
+          "unit_id": "section_4:4",
+          "block_id": "section_4",
+          "text": "Việc duy trì một góc nhìn hoài nghi lành mạnh đối với các đoạn mã cũ lẫn các tính năng tự động mới sẽ giúp định hình chiến lược bảo vệ vững chắc hơn. Thay vì chờ đợi sự cố xảy ra trong môi trường thực tế, việc chủ động tưởng tượng các kịch bản thất bại từ góc độ của kẻ tấn công là phương pháp thực tế nhất để củng cố hệ thống."
+        },
+        {
+          "anchor_id": "@a:80d4a2c43ff5c1b98dfe",
+          "unit_id": "section_4:3",
+          "block_id": "section_4",
+          "text": "Phương pháp này giúp chuyển đổi từ việc bị động vá lỗi sang chủ động tìm kiếm điểm yếu từ sớm."
+        },
+        {
+          "anchor_id": "@a:be5eea3ffa16a30f8bb2",
+          "unit_id": "section_4:4",
+          "block_id": "section_4",
+          "text": "Việc duy trì một góc nhìn hoài nghi lành mạnh đối với các đoạn mã cũ lẫn các tính năng tự động mới sẽ giúp định hình chiến lược bảo vệ vững chắc hơn."
+        },
+        {
+          "anchor_id": "@a:931f1e1957d620f7159d",
+          "unit_id": "section_4:3",
+          "block_id": "section_4",
+          "text": "Độc giả có thể cân nhắc áp dụng các bài kiểm tra kịch bản giả định này vào quy trình nghiệm thu nội bộ trước khi cấp quyền rộng rãi cho bất kỳ agent tự động nào."
+        },
+        {
+          "anchor_id": "@a:58b7de311edd6e6210f6",
+          "unit_id": "section_4:4",
+          "block_id": "section_4",
+          "text": "Thay vì chờ đợi sự cố xảy ra trong môi trường thực tế, việc chủ động tưởng tượng các kịch bản thất bại từ góc độ của kẻ tấn công là phương pháp thực tế nhất để củng cố hệ thống."
+        },
+        {
+          "anchor_id": "@a:ecc203080091f591b465",
+          "unit_id": "section_4:3",
+          "block_id": "section_4",
+          "text": "Phương pháp này giúp chuyển đổi từ việc bị động vá lỗi sang chủ động tìm kiếm điểm yếu từ sớm. Độc giả có thể cân nhắc áp dụng các bài kiểm tra kịch"
+        },
+        {
+          "anchor_id": "@a:24541f70d50373331c34",
+          "unit_id": "section_4:4",
+          "block_id": "section_4",
+          "text": "giúp định hình chiến lược bảo vệ vững chắc hơn. Thay vì chờ đợi sự cố xảy ra trong môi trường thực tế, việc chủ động tưởng tượng các kịch bản thất bại từ"
+        },
+        {
+          "anchor_id": "@a:a620990ac7eb993e2b3c",
+          "unit_id": "section_4:3",
+          "block_id": "section_4",
+          "text": "thể cân nhắc áp dụng các bài kiểm tra kịch bản giả định này vào quy trình nghiệm thu nội bộ trước khi cấp quyền rộng rãi cho bất kỳ agent tự động nào."
+        },
+        {
+          "anchor_id": "@a:fc9ab81993873549a93d",
+          "unit_id": "section_4:4",
+          "block_id": "section_4",
+          "text": "chủ động tưởng tượng các kịch bản thất bại từ góc độ của kẻ tấn công là phương pháp thực tế nhất để củng cố hệ thống."
+        }
+      ],
+      "source_anchor_registry": [
+        {
+          "anchor_id": "@s:252c78f8ab94f2214b33",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "The bug sat undiscovered for 27 years, but that didn't make it harmless."
+        },
+        {
+          "anchor_id": "@s:b7803d9b5b2b2945500b",
+          "source_id": "a9dc05f0a17d340b",
+          "text": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge."
+        },
+        {
+          "anchor_id": "@s:6544a85045947ed31988",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "A honeypot has no real users, so anyone poking at it is probably up to no good"
+        },
+        {
+          "anchor_id": "@s:4f63b40f0873638705df",
+          "source_id": "a9dc05f0a17d340b",
+          "text": "agents, cybersecurity EDM, and the forge."
+        },
+        {
+          "anchor_id": "@s:1419992269d5b97b2450",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "He sees AI agents being handed broad access and wants deterministic policies a human can review."
+        },
+        {
+          "anchor_id": "@s:96ff19e9b501e3da27e6",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge."
+        },
+        {
+          "anchor_id": "@s:a17980bd3ec42dc910e0",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open source operating system."
+        },
+        {
+          "anchor_id": "@s:f05bc0ff48418164acf7",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "When Niels Provos heard about it, he did what any curious engineer would do: he downloaded the Git repo and started reading through old commit messages."
+        },
+        {
+          "anchor_id": "@s:95c52896a372a7b6d5c1",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "There, from November 1998, was his own commit adding TCP selective and forward acknowledgements."
+        },
+        {
+          "anchor_id": "@s:85b22d1819a3673c8a1b",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "A key vulnerability that they fou"
+        },
+        {
+          "anchor_id": "@s:50872ddfec570d347dc8",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge. In April 2026, Anthropic"
+        },
+        {
+          "anchor_id": "@s:2034f68343a1948aea92",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "agents, cybersecurity EDM, and the forge. In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open source operating system. When Niels Provos heard about it, he did what any curious engineer would do: he downloaded the"
+        },
+        {
+          "anchor_id": "@s:d46f85496d4cacd09bd6",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "did what any curious engineer would do: he downloaded the Git repo and started reading through old commit messages. There, from November 1998, was his own commit adding TCP selective and forward acknowledgements. A key vulnerability that they fou"
+        },
+        {
+          "anchor_id": "@s:6832bd3799db1bea1025",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "vulnerability that they fou"
+        },
+        {
+          "anchor_id": "@s:c9519772d8a95c319633",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "that much of what makes Mythos effective at finding bugs can be reproduced with the right harness and today’s commercially available models. To test that idea, he built a vulnerability discovery workflow into Iron Curtain . It rediscovered the 16-year-old FFmpeg vulnerability that Mythos had"
+        },
+        {
+          "anchor_id": "@s:9798a45d29e4f37eb2a3",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "that much of what makes Mythos effective at finding bugs can be reproduced with the right harness and today’s commercially available models."
+        },
+        {
+          "anchor_id": "@s:18754857392eac87cec5",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "To test that idea, he built a vulnerability discovery workflow into Iron Curtain ."
+        },
+        {
+          "anchor_id": "@s:84f04701a2b22e70ce83",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "It rediscovered the 16-year-old FFmpeg vulnerability that Mythos had"
+        },
+        {
+          "anchor_id": "@s:e797ec08a0599165d70b",
+          "source_id": "fa13e0a87dca4e65",
+          "text": ". It rediscovered the 16-year-old FFmpeg vulnerability that Mythos had"
+        },
+        {
+          "anchor_id": "@s:e5bbfc3ae21ffd68a924",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "won’t help. They need a way to tell real vulnerabilities from false alarms. The point is not, can you find potential vulnerabilities? Can you prove that these are really real vulnerabilities? And that requires actually the models to write a proof of concept exploit so"
+        },
+        {
+          "anchor_id": "@s:7ed268997d21fc447eb1",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "They need a way to tell real vulnerabilities from false alarms."
+        },
+        {
+          "anchor_id": "@s:916fbe2e3cfbeaab18aa",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "The point is not, can you find potential vulnerabilities?"
+        },
+        {
+          "anchor_id": "@s:b08fc916426679539a22",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "Can you prove that these are really real vulnerabilities?"
+        },
+        {
+          "anchor_id": "@s:1138f19ebc7476643a00",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "And that requires actually the models to write a proof of concept exploit so"
+        },
+        {
+          "anchor_id": "@s:961326a993fad633d1d7",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "the models to write a proof of concept exploit so"
+        },
+        {
+          "anchor_id": "@s:6d28fceede49fedb2f7b",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "that idea, he built a vulnerability discovery workflow into Iron Curtain . It rediscovered the 16-year-old FFmpeg vulnerability that Mythos had found, then a new FFmpeg zero-day. He made it open source so that maintainers can use these tools too. “If you set up these"
+        },
+        {
+          "anchor_id": "@s:7fa5ba1dc7bf18350b9b",
+          "source_id": "fa13e0a87dca4e65",
+          "text": "that idea, he built a vulnerability discovery workflow into Iron Curtain ."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_sections_1_a2",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.2",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2026-12-31T08:00:11.136087+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2026-12-31T08:02:05.872810+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "sections": [
+      {
+        "index": 1,
+        "markdown": "Khi các công nghệ tự động hóa và các mô hình ngôn ngữ lớn phát triển, việc trao quyền truy cập rộng rãi cho các AI agent đang trở thành một xu hướng phổ biến trong nhiều đội ngũ phát triển. Tuy nhiên, điều mình quan tâm là sự tiện lợi này thường đi kèm với những rủi ro bảo mật tiềm ẩn khi chúng ta đặt trọn niềm tin vào khả năng tự phán đoán của các hệ thống tự động. Theo Niels Provos, việc để các AI agent nắm giữ quá nhiều quyền hạn mà không có sự giám sát chặt chẽ là một viễn cảnh không an toàn, bởi bản thân các mô hình ngôn ngữ có thể đưa ra những quyết định khó dự đoán trong các tình huống phát sinh [fa13e0a87dca4e65].\n\nThực tế này cho thấy việc phụ thuộc hoàn toàn vào LLM như một lớp bảo vệ duy nhất là một canh bạc lớn đối với an toàn hệ thống. Khi một agent được cấp quyền thực thi các tác vụ quan trọng trên hạ tầng, bất kỳ sự lệch lạc nào trong quá trình xử lý câu lệnh cũng có thể dẫn đến hậu quả nghiêm trọng. Thay vì phó thác hoàn toàn cho khả năng tự đánh giá của AI, các kỹ sư cần xem xét lại mức độ tiếp cận của chúng và thiết lập các lớp kiểm soát độc lập để bảo vệ hệ thống trước những hành vi bất ngờ. Niels Provos nhấn mạnh rằng người dùng cần tránh các tình huống như việc tùy tiện cài đặt các agent có toàn quyền truy cập vào hệ thống như OpenClaw, vì điều này có thể dẫn đến những kết quả khó lường [fa13e0a87dca4e65].\n\nĐể đảm bảo an toàn, thay vì dựa vào các quyết định không thể dự đoán từ mô hình, nhà phát triển nên ưu tiên các chính sách xác định mà con người có thể trực tiếp kiểm duyệt. Việc chuyển dịch từ tư duy tin tưởng hoàn toàn sang tư duy giám sát có hệ thống là bước đi cần thiết để kiểm soát các tác nhân này. Khi agent được đặt trong những khuôn khổ cụ thể, rủi ro bị khai thác hoặc thực hiện các thao tác vượt thẩm quyền sẽ được hạn chế đáng kể, thay vì để mặc cho trí tuệ nhân tạo tự quyết định ranh giới cho phép của chính mình.",
+        "claims": [
+          {
+            "claim": "Việc để AI agent nắm giữ quá nhiều quyền hạn mà không có sự giám sát chặt chẽ là nguy hiểm vì các mô hình này có quyết định khó dự đoán.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "He sees AI agents being handed broad access and wants deterministic policies a human can review."
+          },
+          {
+            "claim": "Việc tùy tiện cài đặt các AI agent có toàn quyền truy cập vào hệ thống có thể gây ra hậu quả xấu.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "He worries about people casually installing agents like OpenClaw. “You probably don’t want to run an AI agent that has all your privilege and can do whatever it wants. Doesn’t end well,” he said."
+          }
+        ]
+      }
+    ]
+  }
+}
