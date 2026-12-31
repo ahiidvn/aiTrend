@@ -87,12 +87,13 @@ def claim_options(claim,ev):
     return [{'anchor_id':f'c{i+1}','source_id':eid,'excerpt':span} for i,(_,eid,_,span) in enumerate(scored[:8])]
 
 
-def repair_claims(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint,*,record_progress=True,stage="claim_anchor_repair"):
+def repair_claims(root,s,t,a,ev,brief,ai,history,prompt,bounded_data,checkpoint,*,record_progress=True,stage="claim_anchor_repair",allowed_blocks=None):
     from .completion import local_errors, _record_progress
     from .editorial import validate_claims
     if not validate_claims(a,ev): return a
     locs=_claim_locations(a); index={e.id:e for e in ev}; targets=[]
     for i,(block,text,c) in enumerate(locs):
+        if allowed_blocks is not None and block not in allowed_blocks: continue
         if c.source_id in index and grounded(c.excerpt,index[c.source_id]): continue
         options=claim_options(c,ev)
         if options:

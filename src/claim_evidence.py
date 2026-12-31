@@ -104,12 +104,27 @@ def action_defects(claim,quote):
     return out
 
 
+# Command effects are about human-invoked setup, not arbitrary product actions.
+# A family match is only a necessary check; exact source anchoring and the
+# independent semantic judges still verify the object, flags and conditions.
+SETUP_ACTIONS={
+    'clone': (r'\bgit\s+clone\s+\S+',r'\b(?:clone|clon|sao chep kho)\b'),
+    'install': (r'\b(?:(?:pnpm|npm|yarn|bun)\s+(?:install|add\s+\S+)|pip3?\s+install\s+\S+)',r'\b(?:cai dat|tai (?:cac )?phu thuoc|install|dependencies)\b'),
+    'build': (r'\b(?:pnpm|npm|yarn|bun)\s+(?:run\s+build|build)\b',r'\b(?:build|bien dich|compil\w*)\b'),
+    'volume': (r'\bdocker\s+volume\s+create\s+\S+',r'\b(?:tao|khoi tao|create)\s+(?:mot\s+)?(?:volume|khong gian luu tru)\b'),
+    'network': (r'\bdocker\s+network\s+create\s+\S+',r'\b(?:tao|khoi tao|create)\s+(?:mot\s+)?(?:network|mang)\b'),
+    'directory': (r'\bmkdir\s+\S+',r'\b(?:tao|create)\s+(?:mot\s+)?(?:thu muc|directory)\b'),
+    'launch': (r'\b(?:docker\s+(?:run|compose\s+up)|(?:pnpm|npm)\s+(?:(?:run\s+)?(?:start|dev)|dsh\s+web))\b',r'\b(?:khoi chay|khoi dong|chay (?:truc tiep )?(?:dich vu|ung dung|container)|launch|start|run)\b'),
+}
+
+
+def setup_families(text, *, source=False):
+    v=fold(text)
+    return {name for name,(command,description) in SETUP_ACTIONS.items() if re.search(command,v) or (not source and re.search(description,v))}
+
+
 def documented_setup_action(quote):
-    # Explicit user-invoked commands, including flattened README passages.
-    # Read-only flags override a generic executable name. Never infer that an
-    # application can edit user data simply because it can be installed/run.
-    v=fold(quote)
-    return bool(re.search(r'(?<![\w-])(?:git\s+clone\s+\S+|(?:pnpm|npm|yarn|bun)\s+(?:install|run\s+build|build|add\s+\S+)|docker\s+(?:volume\s+create|network\s+create|run|compose\s+up)\b|mkdir\s+\S+|pip3?\s+install\s+\S+|(?:pnpm|npm)\s+(?:run\s+)?(?:start|dev)\b)',v))
+    return bool(setup_families(quote,source=True))
 
 
 def write_action_present(quote):
@@ -119,16 +134,74 @@ def write_action_present(quote):
 
 
 def write_supports_claim(claim,quote,statement_class='factual_claim'):
-    """Reject an installation-only source for an unrelated product write claim."""
-    if documented_setup_action(quote):
-        if statement_class=='documented_instruction' and re.search(r'\b(?:clone|clon|sao chep kho|cai dat|tai (?:cac )?phu thuoc|build|bien dich|khoi chay|tao volume|tao thu muc|pnpm|npm|git|docker)\b',fold(claim)) and not re.search(r'\btu dong\b',fold(claim)):
+    """Reject installation-only evidence for unrelated product write claims.
+
+    Explicit explanations of a named command remain eligible even when the
+    reviewer calls them factual rather than instructions. Never auto-approve
+    arbitrary product writes from a command, an editorial label or a keyword.
+    """
+    cv,sv=fold(claim),fold(quote)
+    source=setup_families(quote,source=True)
+    if source:
+        requested=setup_families(claim)
+        literal=any(re.search(pattern,cv) for pattern,_ in SETUP_ACTIONS.values())
+        human=bool(re.search(r'\b(?:lenh|command|quy trinh|buoc|ban can|ban co the|thuc hien|sau do|tai lieu|checkout)\b',cv))
+        auto=bool(re.search(r'\b(?:tu dong|automatic\w*|autonom\w*|without user|khong can nguoi dung)\b',cv))
+        unrelated=bool(re.search(r'\b(?:gui (?:email|thu|tin nhan)|send\s+(?:email|messages?)|(?:edit|modify|update|delete)\s+(?:user|customer|arbitrary|calendar)|(?:cap nhat|xoa|chinh sua|sua|ghi de|thay doi)\s+(?:du lieu|lich|ho so|tep bat ky)|export|xuat (?:tep|svg|pdf|png|json|csv))\b',cv))
+        # Match documented command effects, not a generic label. Generic
+        # launch verb can be present inside `pnpm run build`; its literal
+        # 'run' is not a separate launch effect.
+        if 'launch' in requested and 'launch' not in source and not re.search(r'\b(?:khoi chay|khoi dong|chay (?:truc tiep )?(?:dich vu|ung dung|container)|launch|start)\b',cv):
+            requested.discard('launch')
+        if requested and requested<=source and not auto and not unrelated and (literal or (human and statement_class=='documented_instruction')):
             return True
-        # A setup command alone is not an action performed by the product.
-        # Remove the narrow literal setup cue before testing other source verbs.
-        # Positive lexical evidence for the actual requested action is still
-        # only a necessary condition; independent entailment is mandatory.
-        return not action_defects(claim,quote) and any(re.search(article,fold(claim)) and re.search(source,fold(quote)) for article,source in ACTION_PAIRS.values())
+        # Strip the actual command spans before checking any unrelated product
+        # actions. A source must establish that action outside setup syntax.
+        remainder=sv
+        for pattern,_ in SETUP_ACTIONS.values(): remainder=re.sub(pattern,' ',remainder)
+        return not action_defects(claim,remainder) and any(re.search(article,cv) and re.search(src,remainder) for article,src in ACTION_PAIRS.values())
     return write_action_present(quote)
+
+
+# Conservative necessary checks for strong guarantees, not a privacy policy
+# inference engine. An unrelated safety notice is never evidence of no collection.
+PRIVACY_GUARANTEES={
+    'no_collection': (r'\b(?:khong (?:he |bao gio )?(?:thu thap|luu tru|gui|chia se|truyen) (?:bat ky |cac )?(?:du lieu|thong tin)|(?:does not|never|no) (?:collect\w*|store\w*|share\w*|transmit\w*) (?:any )?(?:data|personal|sensitive|user)|no data collection)\b',),
+    'local_only': (r'\b(?:hoan toan cuc bo|chi (?:chay|xu ly|van hanh) (?:o |tren )?(?:may cuc bo|may nguoi dung|thiet bi)|(?:entirely|exclusively|only) local(?:ly)?|local[- ]only|all (?:processing|data) (?:stays|remains) (?:on[- ]device|local))\b',),
+    'privacy_guarantee': (r'\b(?:khong (?:vi pham|xam pham) quyen rieng tu|bao mat tuyet doi|dam bao (?:tuyet doi )?quyen rieng tu|guarantee\w* privacy|(?:complete|absolute|total) privacy)\b',),
+}
+
+
+def strong_privacy_guarantees(text):
+    v=fold(text); out=set()
+    # An explicit uncertainty statement is not a guarantee, and cannot serve
+    # as evidence of one. Narrow preceding-clause checks; full semantic review
+    # still handles conditional or cross-document contradictions.
+    uncertainty=r'\b(?:cannot (?:confirm|guarantee|promise|verify|establish)|not (?:confirmed|guaranteed|established|clear)|no (?:proof|evidence)|chua (?:xac nhan|kiem chung|ro)|khong (?:the |du can cu )?(?:khang dinh|xac nhan|dam bao|chung minh))\b'
+    for name,patterns in PRIVACY_GUARANTEES.items():
+        for pattern in patterns:
+            for m in re.finditer(pattern,v):
+                preceding=re.split(r'[.;!?\n]',v[max(0,m.start()-110):m.start()])[-1]
+                if not re.search(uncertainty,preceding): out.add(name)
+    return out
+
+
+def privacy_guarantee_defects(assertion,quote):
+    return sorted(strong_privacy_guarantees(assertion)-strong_privacy_guarantees(quote))
+
+
+def command_effect_defects(claim,quote):
+    """Detect explicit effect guarantees absent from a command's source.
+
+    Setup command recognition is not evidence of persistence, artifact type,
+    performance or full product behaviour. These are narrow necessary checks.
+    """
+    cv,sv=fold(claim),fold(quote); defects=[]
+    if re.search(r'\b(?:khong bi mat (?:di )?khi (?:container|ung dung|dich vu) (?:khoi dong|khoi chay) lai|(?:no data loss|data (?:is |will be )?preserved|data persists) (?:across|on|after) (?:container )?restart)\b',cv):
+        if not re.search(r'\b(?:persist\w*|preserv\w*|retain\w*|survive\w*|luu tru ben vung|khong bi mat)\b',sv): defects.append('persistence_across_restart')
+    if re.search(r'\b(?:kho luu tru ma nguon tinh|static source (?:archive|repository))\b',cv) and not re.search(r'\b(?:static source (?:archive|repository)|kho luu tru ma nguon tinh)\b',sv):
+        defects.append('static_source_artifact')
+    return defects
 
 
 def evidence_options(text,evidence,preferred=(),limit=12):

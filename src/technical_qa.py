@@ -236,11 +236,51 @@ def article_invocations(article,evidence,product=''):
                             a=argv(child.content); yield f'workflow_{i}',child.content,shell_language(child.content),len(a)==2 and a[1].lower() in SUBCOMMANDS
 
 
+def downloaded_script_execution(text):
+    """Conservative static tracking of common curl/wget-to-file execution.
+
+    Not a shell sandbox. Never run the command. A same-block download/run
+    sequence is rejected even with cosmetic `cat`/`ls` in between: inspection
+    and verification must be separate explicit actions, not automatic chaining.
+    """
+    from pathlib import PurePosixPath
+    downloaded=set()
+    segments=[segment for line in logical_lines(text) for segment in shell_segments(line)]
+    for segment in segments:
+        args=argv(segment.strip())
+        if not args: continue
+        if args[0]=='sudo': args=args[1:]
+        if not args: continue
+        exe=PurePosixPath(args[0]).name
+        if exe in ('curl','wget') and any(re.match(r'https?://',x,re.I) for x in args):
+            for i,token in enumerate(args[1:],1):
+                if token in ('-o','-O','--output','--output-document') and i+1<len(args):
+                    # curl -O means use remote filename, not next token.
+                    if exe=='curl' and token=='-O': continue
+                    downloaded.add(args[i+1].removeprefix('./'))
+                elif token.startswith(('--output=','--output-document=')):
+                    downloaded.add(token.split('=',1)[1].removeprefix('./'))
+                elif (exe=='curl' and token.startswith('-o') or exe=='wget' and token.startswith('-O')) and len(token)>2:
+                    downloaded.add(token[2:].removeprefix('./'))
+            for i,token in enumerate(args):
+                if token in ('>','1>') and i+1<len(args): downloaded.add(args[i+1].removeprefix('./'))
+                elif token.startswith(('>','1>')) and len(token.lstrip('1>')): downloaded.add(token.lstrip('1>').removeprefix('./'))
+            if (exe=='curl' and '-O' in args) or (exe=='wget' and not any(x in args for x in ('-O','--output-document'))):
+                from urllib.parse import urlsplit
+                for u in args:
+                    if re.match(r'https?://',u,re.I): downloaded.add(PurePosixPath(urlsplit(u).path).name)
+        elif exe in ('bash','sh','zsh','dash','ksh','source','.'):
+            if any(x.removeprefix('./') in downloaded for x in args[1:]): return True
+        elif args[0].removeprefix('./') in downloaded: return True
+    return False
+
+
 def remote_shell_download(text):
     # Only an observable hazardous pattern, not a full shell security parser.
     # The app never downloads or runs a generated command. Even an official
     # example must be converted to a download/review/verify workflow.
     text=re.sub(r'\\[ \t]*\r?\n[ \t]*',' ',text)
+    if downloaded_script_execution(text): return True
     return bool(re.search(r'\b(?:curl|wget)\b[^\n;]*https?://[^\n;]*\|\s*(?:sudo\s+)?(?:/bin/)?(?:bash|sh|zsh|dash|ksh)\b',text,re.I) or re.search(r'\b(?:bash|sh|zsh|source|eval)\b[^\n]*(?:<\(|\$\()\s*(?:curl|wget)\b',text,re.I))
 
 

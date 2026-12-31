@@ -222,6 +222,14 @@ class Gemini:
         limit=480. if completion else 480.-self.completion_wait_reserve
         return max(0.,min(limit-self.recovery_wait_seconds,240.-self.candidate_wait_seconds if self.candidate_key is not None else 240.,self.remaining_seconds()-10,self.candidate_remaining()-10))
 
+    def rebalance_completion_reserve(self,queued,attempted,limit):
+        eligible=bool(queued) and len(attempted)<limit
+        reserve=120. if eligible else (0. if attempted or self.recovery_wait_seconds>=359. else self.completion_wait_reserve)
+        if reserve!=self.completion_wait_reserve:
+            self.report.setdefault('recovery_reserve_events',[]).append({'previous_seconds':self.completion_wait_reserve,'new_seconds':reserve,'queued':list(queued),'used_seconds':round(self.recovery_wait_seconds,2)})
+            self.completion_wait_reserve=reserve
+        return reserve
+
     def work_admission(self,completion=False):
         """Quota/cooldown aware admission; never treats estimated capacity as quota."""
         at=now(); q=quota.day_row(self.state,at)
@@ -231,9 +239,14 @@ class Gemini:
         headroom=sum(max(0,self.limits[m].rpd-q.get('model_usage',{}).get(m,{}).get('responses',0)) for m,_ in available)
         # This is a local upper bound, not live remaining quota. Use only as
         # advisory telemetry: the provider ledger remains authoritative.
-        self.report.setdefault('work_capacity_checks',[]).append({'completion':completion,'eligible_models':[m for m,_ in available],'local_remaining_responses_upper_bound':headroom,'next_available_delay_seconds':round(delay,2),'wait_capacity_seconds':round(self.wait_capacity(completion),2)})
+        # Separate pacing and transient failure telemetry. A rate window is
+        # not an API error; estimates never override quota or mandatory waits.
+        estimated_requests=4 if completion else 12
+        fastest_rpm=max((self.limits[m].rpm for m,_ in available),default=0)
+        pacing_estimate=max(0,estimated_requests-max(1,fastest_rpm))*60/max(1,fastest_rpm)
+        self.report.setdefault('work_capacity_checks',[]).append({'estimated_minimum_stage_requests':estimated_requests,'rough_pacing_estimate_seconds':round(pacing_estimate,2),'local_rate_window_wait_seconds':self.wait_by_reason.get('local_rate_window',0.),'provider_recovery_wait_seconds':self.wait_by_reason.get('provider_recovery',0.),'completion':completion,'eligible_models':[m for m,_ in available],'local_remaining_responses_upper_bound':headroom,'next_available_delay_seconds':round(delay,2),'wait_capacity_seconds':round(self.wait_capacity(completion),2)})
         if self.remaining_seconds()< (180 if completion else 300)+delay: return False,'insufficient_runtime_after_cooldown'
-        if delay>self.s.transient_wait_seconds or (delay>0 and delay+1>self.wait_capacity(completion)): return False,'cooldown_exceeds_available_wait_budget'
+        if delay>self.s.transient_wait_seconds or (delay+1>self.wait_capacity(completion)): return False,'cooldown_exceeds_available_wait_budget'
         return True,'eligible_model_or_bounded_wait'
 
     def _wait(self,seconds,reason='provider_recovery'):

@@ -9,6 +9,7 @@ from .completion import _compact_context, _record_progress, local_errors
 from .ai import AIError, QuotaExhausted, RateLimited, RequestBudget, ProviderUnavailable,InvalidRequest,CandidateBudget
 from .intelligence import topic_key
 from .depth import measure
+from .storage import digest
 import re
 
 
@@ -17,8 +18,8 @@ def reviewed_targets(review,article):
     def add(block):
         if block not in found: found.append(block)
     for x in audit.get('issues',[]): add(x.get('block_id'))
-    from .strict_release import content_issues
-    for x in content_issues(review.get('strict_release',{})): add(x.get('block_id'))
+    from .strict_release import repairable_content_issues
+    for x in repairable_content_issues(review.get('strict_release',{})): add(x.get('block_id'))
     for x in audit.get('fact_checks',[]):
         if x.get('verdict')!='supported': add(str(x.get('claim_id','')).split(':',1)[0])
     for group in ('block_checks','depth_checks','answer_checks'):
@@ -137,7 +138,7 @@ def semantic_patch(root,s,t,a,ev,brief,plan,ai,history,review,feedback,prompt,bo
     except (AIError,ValueError):
         ai.report.setdefault('semantic_patch_attempts',[]).append({'topic_id':topic_key(t),'stage':ai.stage,'accepted':False,'reason':'AI patch request failed'})
         return a
-    reason=''; candidate=a; keys=[]; introduced=[]; introduced_locations=[]; remaining_negative=[]
+    reason=''; candidate=a; keys=[]; introduced=[]; introduced_locations=[]; remaining_negative=[]; transaction=[]; patch_stage=ai.stage
     try:
         before=diagnostics(a,t,ev,history,s,brief)
         ops=[op for op in _edits(a,patch,before,ev,t.product) if op[0]!='editorial_notes']
@@ -151,6 +152,39 @@ def semantic_patch(root,s,t,a,ev,brief,plan,ai,history,review,feedback,prompt,bo
         proposed=_apply(a,ops,ev)
         if proposed==a: raise ValueError('No content change')
         introduced=sorted(local_errors(proposed,t,ev,history,s,brief))
+        # Repair new citation defects on a provisional copy, never publish or
+        # checkpoint as best revision until the entire transaction validates.
+        from .editorial import validate_claims
+        from .precision_repair import repair_claims
+        citation_errors=validate_claims(proposed,ev)
+        if citation_errors:
+            try:
+                repaired=repair_claims(root,s,t,proposed,ev,brief,ai,history,prompt,bounded_data,checkpoint,record_progress=False,stage=patch_stage+'_citation',allowed_blocks={block})
+                transaction.append({'step':'citation','changed':repaired!=proposed,'remaining':validate_claims(repaired,ev)})
+                proposed=repaired
+            except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,InvalidRequest,CandidateBudget): raise
+            except AIError:
+                transaction.append({'step':'citation','changed':False,'remaining':citation_errors})
+            ai.stage=patch_stage
+            introduced=sorted(local_errors(proposed,t,ev,history,s,brief))
+        depth_now=measure(proposed,t,s)
+        depth_errors=set(depth_now['errors'])
+        if block.startswith('section_') and depth_errors and set(introduced)<=depth_errors and not validate_claims(proposed,ev):
+            ai.stage=patch_stage+'_depth'
+            _,temporary=block_contract(proposed,block)
+            followup={**payload,'target_block':temporary,'transaction_repair':{'errors':sorted(depth_errors),'narrative_words':depth_now['narrative_words'],'remaining_deficit':depth_now['deficit'],'minimum_narrative_words':depth_now['contract']['minimum_narrative_words'],'rule':'Keep the substantive correction, add distinct supported reasoning in this same block only. No invented facts or repetition.'}}
+            try:
+                revised=schema.model_validate(ai.ask(p,bounded_data(ev,followup,p,s,schema),schema,max_output=4500).model_dump())
+                patch2=bind_block(block,revised)
+                proposal2=_apply(a,_edits(a,patch2,before,ev,t.product),ev)
+                if validate_claims(proposal2,ev):
+                    proposal2=repair_claims(root,s,t,proposal2,ev,brief,ai,history,prompt,bounded_data,checkpoint,record_progress=False,stage=patch_stage+'_depth_citation',allowed_blocks={block})
+                errors2=sorted(local_errors(proposal2,t,ev,history,s,brief))
+                transaction.append({'step':'depth','remaining':errors2,'accepted_provisional':not errors2,'patch':patch2.model_dump()})
+                if not errors2 and proposal2!=a: proposed=proposal2; introduced=errors2
+            except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,InvalidRequest,CandidateBudget): raise
+            except (AIError,ValueError): transaction.append({'step':'depth','accepted_provisional':False})
+            ai.stage=patch_stage
         if introduced:
             from .editorial import formatting_locations
             introduced_locations=formatting_locations(proposed,ev,s)
@@ -167,11 +201,27 @@ def semantic_patch(root,s,t,a,ev,brief,plan,ai,history,review,feedback,prompt,bo
         old,new=before['depth'],measure(proposed,t,s)
         if new['narrative_words']<min(old['narrative_words'],old['contract']['minimum_narrative_words']) or new['developed_sections']<min(old['developed_sections'],old['required_developed_sections']) or new['deficit']>old['deficit']:
             raise ValueError('Patch loses required editorial depth')
+        if proposed==a: raise ValueError('Transaction reverted to original content')
+        # The only permitted reader-facing change is the explicitly bound
+        # block, including its claim records. Compare all other model fields.
+        other_before=a.model_dump(); other_after=proposed.model_dump()
+        if block.startswith('section_') or block.startswith('workflow_'):
+            field='sections' if block.startswith('section_') else 'workflow_steps'
+            index=int(block.split('_')[1])-1
+            other_before[field][index]=other_after[field][index]=None
+        elif block in ('intro','conclusion'):
+            field='introduction' if block=='intro' else 'conclusion'
+            for k in (field,field+'_claims'): other_before.pop(k,None);other_after.pop(k,None)
+        elif block=='metadata':
+            for k in MetadataContent.model_fields: other_before.pop(k,None);other_after.pop(k,None)
+        elif block=='limitations': other_before.pop('limitations',None);other_after.pop('limitations',None)
+        if other_before!=other_after: raise ValueError('Transaction changed another block')
         candidate=proposed; keys=list(dict.fromkeys(groups))
     except ValueError as exc:
         reason=str(exc)
-    checkpoint(root,ai.run_id,t,ev,ai.stage,patch,ai.report,[reason] if reason else [])
-    ai.report.setdefault('semantic_patch_attempts',[]).append({'topic_id':topic_key(t),'stage':ai.stage,'accepted':candidate!=a,'changed_blocks':keys,'returned_blocks':list(dict.fromkeys(groups)) if 'groups' in locals() else [],'requested_blocks':allowed,'reason':reason,'introduced_errors':introduced,'introduced_locations':introduced_locations,'remaining_negative_risk_ids':remaining_negative})
+    ai.stage=patch_stage
+    checkpoint(root,ai.run_id,t,ev,ai.stage,{'patch':patch.model_dump(),'transaction':transaction,'candidate_digest':digest(candidate.model_dump())},ai.report,[reason] if reason else [])
+    ai.report.setdefault('semantic_patch_attempts',[]).append({'topic_id':topic_key(t),'stage':ai.stage,'accepted':candidate!=a,'changed_blocks':keys,'returned_blocks':list(dict.fromkeys(groups)) if 'groups' in locals() else [],'requested_blocks':allowed,'reason':reason,'introduced_errors':introduced,'introduced_locations':introduced_locations,'remaining_negative_risk_ids':remaining_negative,'transaction':transaction})
     if candidate!=a:
         _record_progress(root,s,t,candidate,ev,brief,ai,history,checkpoint)
     else:

@@ -80,19 +80,33 @@ def resolve(response,anchors,*,diagnostics=False):
     def fail(field,token,reason,locator):
         failures.append({'field':field,'anchor_id':token[:80],'reason':reason,'locator':locator})
     def bind(x,unit=None,block=None):
+        x.article_excerpt=x.article_excerpt.strip(); x.source_excerpt=x.source_excerpt.strip(); x.source_id=x.source_id.strip()
         entry=a.get(x.article_excerpt)
         if entry and (unit is None or entry[0]==unit) and (block is None or entry[1]==block): x.article_excerpt=entry[2]
         elif x.article_excerpt.startswith(('@a:','@g:')): fail('article_excerpt',x.article_excerpt,'wrong_unit_or_block' if entry else 'not_in_request_registry',unit or block)
         entry=src.get(x.source_excerpt)
+        if entry and not x.source_id and x.source_excerpt.startswith('@gs:') and len(entry)>2 and entry[2]==getattr(x,'gate_id',None):
+            x.source_id=entry[0]
         if entry and entry[0]==x.source_id and (len(entry)==2 or entry[2]==getattr(x,'gate_id',None)): x.source_excerpt=entry[1]
         elif x.source_excerpt.startswith(('@s:','@gs:')): fail('source_excerpt',x.source_excerpt,('wrong_gate' if len(entry)>2 and entry[2]!=getattr(x,'gate_id',None) else 'source_id_mismatch') if entry else 'not_in_request_registry',unit or block)
     for u in getattr(result,'units',[]):
+        u.unit_id=u.unit_id.strip()
         for c in u.claims: bind(c,unit=u.unit_id)
         for statement in getattr(u,'editorial_statements',[]):
+            statement.article_excerpt=statement.article_excerpt.strip()
             entry=a.get(statement.article_excerpt)
             if entry and entry[0]==u.unit_id: statement.article_excerpt=entry[2]
             elif statement.article_excerpt.startswith('@a:'): fail('editorial_statement',statement.article_excerpt,'wrong_unit_or_block' if entry else 'not_in_request_registry',u.unit_id)
-    for x in [*getattr(result,'gates',[]),*getattr(result,'features',[])]: bind(x,block=x.block_id)
+    for x in [*getattr(result,'gates',[]),*getattr(result,'features',[])]:
+        x.block_id=x.block_id.strip()
+        if hasattr(x,'gate_id'): x.gate_id=x.gate_id.strip()
+        # A gate-specific anchor supplies the block when the redundant field
+        # is omitted. A contradictory nonempty locator remains an error.
+        entry=a.get(x.article_excerpt.strip())
+        if hasattr(x,'gate_id') and not x.block_id and x.article_excerpt.strip().startswith('@g:') and entry:
+            x.block_id=entry[1]
+        bind(x,block=x.block_id)
+
     return (result,failures) if diagnostics else result
 
 
@@ -110,7 +124,12 @@ def prepare_gate_choices(data,anchors,blocks,ids,prompt,s,schema,size):
     for b in blocks:
         full=normalized(b['text'])
         parts=b['text'].splitlines()
-        candidates=[next((normalized(q) for q in passages(b['text']) if 12<=len(normalized(q))<=500 and normalized(q) in full),' '.join(full.split()[:35]))]
+        parts_exact=[normalized(q) for q in passages(b['text']) if 12<=len(normalized(q))<=500 and normalized(q) in full]
+        candidates=[next(iter(parts_exact),' '.join(full.split()[:35]))]
+        if 'privacy' in ids:
+            import re
+            from .publication import fold
+            candidates=[*([q for q in parts_exact if re.search(r'\b(?:privacy|data|safety|permission|local|du lieu|rieng tu|an toan|quyen|cuc bo)\b',fold(q))][:3]),*candidates]
         if b['block_id'].startswith('workflow_'):
             # Last fields include expected result, verification and handoff;
             # include actual observable criteria, not just the first title.
@@ -135,7 +154,7 @@ def prepare_gate_source_choices(data,anchors,feedback,evidence,prompt,s,schema,s
     from .claim_evidence import evidence_options
     a,src=anchors; src=dict(src); selected=[]
     for row in feedback:
-        if not any(x.startswith('GATE_SOURCE_ANCHOR:') for x in row.get('issues',[])): continue
+        if not any(x.startswith(('GATE_SOURCE_ANCHOR:','GATE_PRIVACY_ENTAILMENT:')) for x in row.get('issues',[])): continue
         old=row.get('previous_invalid_record') or {}
         query=' '.join([old.get('article_excerpt',''),old.get('reason',''),row['id'].replace('_',' ')])
         opts=evidence_options(query,evidence,[old.get('source_id','')],limit=8)

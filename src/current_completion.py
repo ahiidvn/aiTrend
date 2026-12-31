@@ -67,7 +67,9 @@ def recovery_rank(review,errors,deficit,minimum_score=90):
     audit_only=not substantive and all(error_kind(e) in (ErrorKind.AUDIT_RECORD,ErrorKind.RISK_RECORD) for e in errors)
     if audit_only: return (0,0 if all(e.startswith(('Publication QA record invalid:','Publication QA decisions missing')) for e in errors) else 1,len(errors),deficit,-(score or 0))
     if score is None and len(errors)<=3 and deficit<=140: return (1,len(errors),deficit,0)
-    if score is not None and len(substantive)<=2 and len(errors)<=6: return (2,len(substantive),len(errors),-(score or 0))
+    blocks={x.get('block_id') for x in substantive if x.get('block_id')}
+    if score is not None and ((substantive and len(blocks)<=2 and len(substantive)<=12 and len(errors)<=16) or (not substantive and len(errors)<=6)):
+        return (2,len(blocks) if substantive else 1,len(errors),-(score or 0))
     return None
 
 

@@ -374,7 +374,7 @@ def quality_markdown(report):
         for k,x in r['publication_qa'].items(): lines.append('- '+markdown_escape(k+': '+x['verdict']+' — '+x['block_id']+' — '+x['reason']))
     strict=r.get('strict_release') or {}
     if strict:
-        lines.extend(['','## Kiểm tra phát hành độc lập v3.3.0', '- Kết quả: '+('Đạt' if strict.get('passed') else 'Không đạt'), '- Đơn vị văn bản: '+str(strict.get('unit_count',0)), '- Bản kiểm tra gắn với digest bài và nguồn; không thay thế kiểm duyệt con người.'])
+        lines.extend(['','## Kiểm tra phát hành độc lập v3.3.1', '- Kết quả: '+('Đạt' if strict.get('passed') else 'Không đạt'), '- Đơn vị văn bản: '+str(strict.get('unit_count',0)), '- Bản kiểm tra gắn với digest bài và nguồn; không thay thế kiểm duyệt con người.'])
         for batch in strict.get('batches',[]):
             for g in batch.get('gates',[]): lines.append('- '+markdown_escape(g['gate_id']+': '+g['verdict']+' — '+g['reason']))
             for f in batch.get('features',[]): lines.append('- '+markdown_escape(f['name']+' — Việt Nam: '+f['vietnam']+' — '+f['verdict']))

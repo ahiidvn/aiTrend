@@ -20,7 +20,7 @@ from .depth import enabled as deep_enabled, measure as measure_depth
 from .published import sync as sync_published, check as check_published
 from .release_qa import required as release_qa_required, contract as release_qa_contract, errors as release_qa_errors, risk_diagnostics
 
-APPLICATION_VERSION='3.3.0'
+APPLICATION_VERSION='3.3.1'
 
 STATUSES={'SUCCESS','PARTIAL_SUCCESS','NO_QUALIFIED_TOPICS','RATE_LIMITED','QUOTA_EXHAUSTED','CONFIG_ERROR','FAILED','DRY_RUN','DISCOVERY_ONLY','DEFERRED','QUALITY_REJECTED'}
 def report_base(run,mode):
@@ -50,6 +50,11 @@ def generation_metrics(report,active):
             'model_contract_failures':sum(x.get('contract_valid') is False for x in attempts),
             'candidate_deferrals':len(report.get('candidate_deferrals',[])),
             'same_run_completion_attempts':sum(x.get('action')=='admitted' for x in report.get('current_run_recovery',[])),
+            'audit_to_content_escalations':len(report.get('audit_to_content_escalations',[])),
+            'equivalent_retry_skips':sum(r.get('outcome') in ('same_claim_evidence_repair_already_attempted','stable_material_defect_escalate_without_equivalent_retry') for x in audits for r in x.get('recovery',[])),
+            'semantic_transactions_committed':sum(x.get('accepted') is True for x in report.get('semantic_patch_attempts',[])),
+            'rate_window_wait_seconds':report.get('recovery_budget',{}).get('by_reason',{}).get('local_rate_window',0),
+            'reserve_rebalances':len(report.get('recovery_reserve_events',[])),
             'cumulative_wait_seconds':report.get('recovery_budget',{}).get('run_wait_seconds',0),
             'provider_failed_seconds':round(sum(x.get('duration_seconds',0) for x in attempts if x.get('outcome')!='success'),2),
             'recovery_wait_seconds':round(sum(x.get('wait_seconds',0) for x in report.get('recovery_retries',[])),2),
@@ -271,8 +276,8 @@ def revision_feedback(review):
     if review.get('prompt_trials'):
         out['prompt_trials']=[{k:x[k] for k in ('index','status','failures','criteria') if k in x} for x in review['prompt_trials'] if x['status']=='failed']
     if review.get('strict_release'):
-        from .strict_release import content_issues
-        out['strict_release_issues']=content_issues(review['strict_release'])
+        from .strict_release import repairable_content_issues
+        out['strict_release_issues']=repairable_content_issues(review['strict_release'])
     audit=review.get('integrity_audit')
     if audit:
         out['integrity_audit']={k:audit.get(k,[]) for k in ('errors','issues')}
@@ -301,7 +306,7 @@ def workflow_integrity_targets(result,errors):
             for i in sorted(indices) if i>0}
 
 
-def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring,resumed=False,plan=None):
+def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring,resumed=False,plan=None,initial_evaluation=None):
     # Spend completion calls on missing prose/steps before asking the reviewer.
     # A restored revision has already passed the draft/revision stages in its
     # earlier run, but must pass a fresh final review against freshly fetched sources.
@@ -408,15 +413,19 @@ def repair_and_review(root,s,t,a,ev,brief,ai,history,scoring,resumed=False,plan=
             return a,decorate(final),errs,warns,count
         # Already complete drafts need only one full quality review followed by
         # integrity. Do not force a rewrite of a passing draft.
-        final,errs,warns,count=evaluate(root,s,t,a,ev,brief,ai,history,scoring,'final_review',plan=plan)
+        final,errs,warns,count=initial_evaluation if initial_evaluation is not None and initial_evaluation[0].get('quality_article_digest')==digest(a.model_dump()) else evaluate(root,s,t,a,ev,brief,ai,history,scoring,'final_review',plan=plan)
         rounds.append(final)
         for attempt in range(s.max_repairs):
             if not errs: break
             # Incomplete reviewer records are not defects in the manuscript.
             # Retain the article and resume its audit rather than rewriting it.
             if final.get('audit_incomplete'):
-                from .strict_release import content_issues
-                if not content_issues(final.get('strict_release',{})) and not any(e.startswith('Publication QA requires revision:') for e in errs): break
+                from .strict_release import repairable_content_issues,unresolved_content_targets
+                strict=final.get('strict_release',{})
+                if not repairable_content_issues(strict) and not any(e.startswith('Publication QA requires revision:') for e in errs): break
+                if unresolved_content_targets(strict):
+                    ai.report.setdefault('audit_to_content_escalations',[]).append({'topic_id':topic_key(t),'article_digest':digest(a.model_dump()),'targets':unresolved_content_targets(strict),'stage':final.get('stage')})
+
             from .risk_completion import REPAIRABLE
             if errs and all(e.startswith((*tuple(x for x in REPAIRABLE if not x.startswith('Risk evidence misclassified')),'Risk evidence assessment unknown ID: ')) for e in errs):
                 # No content defect was established; a failed evidence record
@@ -644,6 +653,9 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
             if not recovery_enabled: return True,'legacy_or_unbounded'
             ai.end_candidate()
             ai.completion_mode=completion
+            # Reserve is only held for actual admissible queued work. With no
+            # queued candidate, unused wait capacity belongs to fresh work.
+            ai.rebalance_completion_reserve(current_queue.items,current_queue.attempted,current_queue.limit)
             return ai.work_admission(completion)
         def work_items():
             yield from priority_work_items(scored,current_queue,recovery_enabled=recovery_enabled,
@@ -773,8 +785,9 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                     if errors:
                         from .current_completion import recovery_rank
                         rank=recovery_rank(review,errors,measure_depth(article,t,s)['deficit'],s.min_article_quality_score)
-                        if rank and rank[0]==2:
-                            article,review,errors,warnings,count=repair_and_review(root,s,t,article,evidence,brief,ai,state.data['history'],scoring,resumed=False,plan=plan)
+                        from .strict_release import unresolved_content_targets
+                        if rank and (rank[0]==2 or unresolved_content_targets(review.get('strict_release',{}))):
+                            article,review,errors,warnings,count=repair_and_review(root,s,t,article,evidence,brief,ai,state.data['history'],scoring,resumed=False,plan=plan,initial_evaluation=(review,errors,warnings,count))
                     review={**review,'source_policy':source_policy(t,evidence,s),'editorial_plan':plan.model_dump(),'research_dossier':dossier_info(evidence),'required_threshold':s.min_article_quality_score}
                 else:
                     article,review,errors,warnings,count=repair_and_review(root,s,t,article,evidence,brief,ai,state.data['history'],scoring,resumed=bool(restored),plan=plan)

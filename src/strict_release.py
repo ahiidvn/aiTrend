@@ -15,10 +15,10 @@ from .integrity import article_manifest
 from .evidence_ids import normalized
 from .publication import fold
 from .intelligence import words
-from .claim_evidence import missing_quantities, material_quantity_spans, quantity_signatures, action_defects, write_action_present, write_supports_claim, evidence_options, targeted_context
+from .claim_evidence import missing_quantities, material_quantity_spans, quantity_signatures, action_defects, write_action_present, write_supports_claim, evidence_options, targeted_context, privacy_guarantee_defects, command_effect_defects
 from .ai import PayloadTooLarge, AIError, QuotaExhausted, RateLimited, RequestBudget, ProviderUnavailable,InvalidRequest,CandidateBudget
 
-POLICY='strict-release-3.3.0'
+POLICY='strict-release-3.3.1'
 GATES={
  'feature_scope':'Every material feature has precise capability, geography, language, account, release and prerequisite boundaries; if unknown, narrow the claim and give a usable manual alternative when relevant. Base product availability is not feature availability.',
  'privacy':'For sensitive or connected data, explain what is accessed, who may access it, permission/consent, how to disconnect or manage access, minimization and meaningful limitations. Do not invent policy; cite specific documentation.',
@@ -151,6 +151,33 @@ def material_spans(text):
     return out
 
 
+def atomic_material_spans(text):
+    """Exact clause anchors for explicit factual premises in mixed sentences.
+
+    Keep the whole original sentence for all other assertions. Do not remove
+    conditions, negatives or numerical modifiers. The independent reviewer
+    still reads the complete unit and detects other unmapped propositions.
+    """
+    for span in material_spans(text):
+        # Vietnamese first-person framing without an independent proposition.
+        m=re.match(r'(?i)^\s*(?:điều (?:mình|tôi) quan tâm (?:là|chính là) (?:cách )?|(?:mình|tôi) (?:nhận thấy|cho rằng|nghĩ rằng)\s+)',span)
+        tail=span[m.end():] if m else span
+        core=tail if m and STRONG.search(fold(tail)) and len(normalized(tail))>=12 else span
+        # Split independently asserted coordinated capabilities. Keep original
+        # characters and avoid splitting on a conjunction with no new cue.
+        parts=re.split(r'(?i)(?:;\s*|,?\s+và\s+)(?=(?:có khả năng|cho phép|tự động|hỗ trợ qua|kết nối trực tiếp|truy cập dữ liệu)\b)',core)
+        if len(parts)>1 and all(STRONG.search(fold(part)) and len(normalized(part))>=12 for part in parts):
+            yield from parts
+        else: yield core
+
+
+def material_mapped(span,claims):
+    # A substring containing only an opinion prefix or entity name cannot
+    # cover a material action. Full sentence or exact material clause accepted.
+    v=normalized(span)
+    return any((v in normalized(c.article_excerpt)) or (normalized(c.article_excerpt) in v and STRONG.search(fold(c.article_excerpt)) and len(normalized(c.article_excerpt).split())>=max(4,len(v.split())//2)) for c in claims if c.article_excerpt)
+
+
 def units(article):
     """Enumerate every reader-facing block; retain all text, including prompts/code."""
     out=[]
@@ -268,8 +295,8 @@ def _issues(article,evidence,rows,batches,expected_gates):
         if (x.classification!='editorial' or row['material_cue']) and not x.claims:
             err('UNMAPPED_MATERIAL_CLAIM',block,'Material factual content lacks a source-mapped assertion.', 'Map all factual assertions or revise the prose to a clearly qualified recommendation.')
         if row['material_cue']:
-            for span in material_spans(row['text']):
-                if not any(normalized(c.article_excerpt) in normalized(span) or normalized(span) in normalized(c.article_excerpt) for c in x.claims if c.article_excerpt):
+            for span in atomic_material_spans(row['text']):
+                if not material_mapped(span,x.claims):
                     err('UNMAPPED_CAPABILITY_SENTENCE',block,'Explicit material assertion has no matching claim excerpt.',span[:400],unit_id=x.unit_id,missing_span=span,span_start=row['text'].find(span),span_end=row['text'].find(span)+len(span))
         if not block.startswith('workflow_'):
             for span in material_quantity_spans(row['text']):
@@ -280,7 +307,8 @@ def _issues(article,evidence,rows,batches,expected_gates):
             if not _quote(e.article_excerpt,row['text']) or len(words(e.reason))<5:
                 err('EDITORIAL_STATEMENT_ANCHOR',block,'Editorial statement lacks a precise manuscript anchor or specific explanation.')
             if any(normalized(e.article_excerpt)==normalized(c.article_excerpt) for c in x.claims):
-                err('INCONSISTENT_CLASSIFICATION',block,'Same exact assertion labelled both factual and editorial.')
+                err('INCONSISTENT_CLASSIFICATION',block,'Same exact assertion labelled both factual and editorial.',e.article_excerpt,unit_id=x.unit_id,missing_span=e.article_excerpt)
+
         if len({normalized(c.article_excerpt) for c in x.claims})!=len(x.claims): err('DUPLICATE_CLAIM',block,'Duplicate claim anchors do not establish coverage.')
         for c in x.claims:
             if c.verdict!='supported': err('UNSUPPORTED_CLAIM',block,c.reason,c.correction)
@@ -293,10 +321,14 @@ def _issues(article,evidence,rows,batches,expected_gates):
             # claim. The semantic reviewer must check the object and mechanism.
             cv=fold(c.article_excerpt); sv=fold(c.source_excerpt)
             missing=missing_quantities(c.article_excerpt,c.source_excerpt)
-            if missing: err('CLAIM_QUANTITY_ANCHOR',block,'Cited passage does not contain matching typed quantities: '+', '.join(missing),c.article_excerpt)
+            if missing: err('CLAIM_QUANTITY_ANCHOR',block,'Cited passage does not contain matching typed quantities: '+', '.join(missing),c.article_excerpt,unit_id=x.unit_id,missing_span=c.article_excerpt,source_id=c.source_id)
             actions=action_defects(c.article_excerpt,c.source_excerpt) if c.operation=='write' or c.kind=='capability' else []
-            if actions: err('CLAIM_ACTION_ANCHOR',block,'Cited passage does not establish requested action/output: '+', '.join(actions),c.article_excerpt)
-            if (c.operation=='write' or WRITE_ART.search(cv)) and not write_supports_claim(c.article_excerpt,c.source_excerpt,c.statement_class): err('READ_TO_WRITE',block,'Source quote does not describe a write/execute action.', 'Narrow to the documented action or add appropriate evidence.')
+            if actions: err('CLAIM_ACTION_ANCHOR',block,'Cited passage does not establish requested action/output: '+', '.join(actions),c.article_excerpt,unit_id=x.unit_id,missing_span=c.article_excerpt,source_id=c.source_id)
+            if (c.operation=='write' or WRITE_ART.search(cv)) and not write_supports_claim(c.article_excerpt,c.source_excerpt,c.statement_class): err('READ_TO_WRITE',block,'Source quote does not describe a write/execute action.', 'Narrow to the documented action or add appropriate evidence.',unit_id=x.unit_id,missing_span=c.article_excerpt,source_id=c.source_id)
+            effect_defects=command_effect_defects(c.article_excerpt,c.source_excerpt)
+            if effect_defects: err('CLAIM_EFFECT_ENTAILMENT',block,'Documented action does not establish the claimed result: '+', '.join(effect_defects),c.article_excerpt,unit_id=x.unit_id,missing_span=c.article_excerpt)
+            privacy_defects=privacy_guarantee_defects(c.article_excerpt,c.source_excerpt)
+            if privacy_defects: err('CLAIM_PRIVACY_ENTAILMENT',block,'Strong privacy assertion lacks specific supporting language: '+', '.join(privacy_defects),c.article_excerpt,unit_id=x.unit_id,missing_span=c.article_excerpt)
             if WRITE_ART.search(cv) and re.search(r'\btu dong\b',cv) and not AUTO_SOURCE.search(sv): err('AUTOMATION_EXTRAPOLATION',block,'Automatic execution is not established by the cited passage.', 'Remove automatic execution or cite explicit documentation.')
     required_features=named_features(article,evidence)
     feature=bool(required_features) or any(x['feature_cue'] for x in rows) or any(c.kind in ('capability','availability') for x in uc for c in x.claims)
@@ -311,6 +343,10 @@ def _issues(article,evidence,rows,batches,expected_gates):
         if x.source_id or x.source_excerpt or (x.verdict=='pass' and ((x.gate_id=='privacy' and sensitive) or (x.gate_id=='feature_scope' and feature))):
             source=index.get(x.source_id)
             if not source or not _quote(x.source_excerpt,source.text): err('GATE_SOURCE_ANCHOR',block,'Gate '+x.gate_id+' lacks grounded documentation.')
+        if x.gate_id=='privacy' and x.verdict=='pass':
+            missing=privacy_guarantee_defects(x.reason+' '+x.article_excerpt,x.source_excerpt)
+            if missing: err('GATE_PRIVACY_ENTAILMENT',block,'Privacy rationale or manuscript asserts a guarantee absent from the selected source: '+', '.join(missing),'Reassess actual data handling; cite specific documentation or acknowledge uncertainty. Do not invent a policy.')
+
     scopes=[f for b in batches for f in b.features]
     scope_names=[fold(f.name) for f in scopes]
     if len(scope_names)!=len(set(scope_names)):
@@ -386,7 +422,7 @@ def topic_issues(topic,batches):
 # negative semantic judgment is never silently removed by a positive retry.
 AUDIT_CODES=frozenset({'UNIT_COVERAGE','GATE_COVERAGE','UNIT_RATIONALE','CLAIM_RATIONALE',
  'CLAIM_ARTICLE_ANCHOR','CLAIM_SOURCE_ANCHOR','CLAIM_QUANTITY_ANCHOR','CLAIM_ACTION_ANCHOR','READ_TO_WRITE','GATE_ARTICLE_ANCHOR','GATE_SOURCE_ANCHOR',
- 'UNMAPPED_MATERIAL_CLAIM','UNMAPPED_CAPABILITY_SENTENCE','UNMAPPED_QUANTITY_SENTENCE','INCONSISTENT_CLASSIFICATION',
+ 'GATE_PRIVACY_ENTAILMENT','UNMAPPED_MATERIAL_CLAIM','UNMAPPED_CAPABILITY_SENTENCE','UNMAPPED_QUANTITY_SENTENCE','INCONSISTENT_CLASSIFICATION',
  'DUPLICATE_CLAIM','EDITORIAL_STATEMENT_ANCHOR','FEATURE_INVENTORY_IDENTITY','SEO_SUBJECT_SCOPE','FEATURE_SCOPE_MISSING','FEATURE_SCOPE_DUPLICATE','FEATURE_SCOPE_ANCHOR',
  'FEATURE_SCOPE_SOURCE','FEATURE_SCOPE_INCOMPLETE','SEO_PROFILE_COVERAGE','SEO_PRODUCT_IDENTITY',
  'SEO_PROFILE_INCOMPLETE','SEO_ENTITY_UNGROUNDED','RELEASE_AUDIT_INCOMPLETE','INVALID_NOT_APPLICABLE',
@@ -399,6 +435,31 @@ def audit_contract_issue(issue):
 
 def content_issues(record):
     return [x for x in record.get('issues',[]) if not audit_contract_issue(x)]
+
+
+# Only reader-facing, evidence-sensitive unit defects are eligible for a bounded
+# semantic alternative. Missing coverage/IDs/gate-only rationale are not reasons
+# to rewrite an otherwise good article.
+ESCALATABLE=frozenset({'READ_TO_WRITE','CLAIM_ACTION_ANCHOR','CLAIM_QUANTITY_ANCHOR',
+    'UNMAPPED_MATERIAL_CLAIM','UNMAPPED_CAPABILITY_SENTENCE','UNMAPPED_QUANTITY_SENTENCE','INCONSISTENT_CLASSIFICATION'})
+
+def unresolved_content_targets(record):
+    out=[]
+    for unit_id,entry in record.get('unresolved_records',{}).get('unit_batch',{}).items():
+        for detail in entry.get('details',[]):
+            if detail.get('code') not in ESCALATABLE: continue
+            block=unit_id.split(':',1)[0]
+            if detail.get('block_id')!=block: continue
+            row={**detail,'unit_id':unit_id,'repair_type':'unresolved_evidence_or_classification',
+                 'reason':'Audit recovery exhausted: independently inspect this exact assertion; repair unsupported scope or clarify the factual/editorial boundary, not the reviewer label. '+detail.get('reason','')}
+            if not row.get('missing_span'):
+                row['candidate_claims']=[c.get('article_excerpt','') for c in (entry.get('record') or {}).get('claims',[])]
+            out.append(row)
+    return out
+
+
+def repairable_content_issues(record):
+    return [*content_issues(record),*unresolved_content_targets(record)]
 
 
 def _negative(record):
@@ -416,6 +477,12 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
             ai.report.setdefault('audit_reuses',[]).append({'topic_id':topic_key(t),'article_digest':exact['article_digest'],'policy':'same_run_exact_validated_digest'})
             return prior,[]
     manuscript=article_manifest(a)
+    # Replay artifact: exact current-run source snapshot/manuscript, keyed by
+    # identity. No request headers, API credentials, or past drafts are read.
+    replay_key=digest(exact)[:20]
+    if replay_key not in ai.report.setdefault('release_replay_keys',[]):
+        checkpoint(root,ai.run_id,t,ev,'release_replay_'+replay_key,{'identity':exact,'manuscript':a.model_dump(),'brief':brief.model_dump(),'evidence':[{'metadata':e.public(),'text':e.text} for e in ev]},ai.report)
+        ai.report['release_replay_keys'].append(replay_key)
     rows=units(a); required=named_features(a,ev)
     p=(root/'prompts'/'strict_release.md').read_text(encoding='utf-8')
     failures=local_issues(a); batches=[]; telemetry=[]; serial=0; interrupted_stage=None; unresolved_records={}
@@ -474,7 +541,9 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
                 payload['seo_subject_contract']['preference']='actual_manuscript_subject_not_source_title'
 
         if mode=='unit_batch' and (wave>0 or feedback):
-            payload['claim_mapping_rule']='For each material clause select a distinct precise article substring; separate human commands and setup from product capabilities. Never duplicate an entire paragraph for unrelated claims.'
+            payload['atomic_material_spans']={r['unit_id']:list(atomic_material_spans(r['text'])) for r in group}
+            payload['claim_mapping_rule']='For each material clause select a distinct precise article substring; separate human commands and setup from product capabilities. For READ_TO_WRITE inspect both action type and statement_class; if a claim still overstates the source, return revise. For inconsistent classification use one factual claim for the technical proposition, not the same proposition as editorial. Never duplicate an entire paragraph for unrelated claims.'
+        if mode=='gate_batch' and feedback: payload['gate_recovery_rule']='Use a current gate_anchor_registry entry for the actual criterion; copy its ID and block or leave block_id empty when using @g:. Do not repeat a stale or contradictory locator. For privacy, a safety notice/local launch does not establish no data collection. If unknown, assess actual manuscript limitations or revise.'
         if mode=='feature_batch': payload['feature_inventory_contract']='Only actual specific product capabilities with manuscript anchors; a source/article headline, a person, method or generic discussion is not itself a feature. Empty list is correct when no material named feature exists.'
         # The registry is scoped to what this request can actually see. It
         # never guesses a source or rewrites a provider-selected quote.
@@ -503,6 +572,9 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
              'feature_batch':9000,'seo_only':1800}[mode]
         response=ai.ask(p,data,schema,max_output=min(s.max_output_tokens,cap))
         resolved,anchor_diagnostics=resolve(response,anchors,diagnostics=True)
+        if anchor_diagnostics:
+            checkpoint(root,ai.run_id,t,ev,ai.stage+'_anchor_replay',{'identity':exact,'requested_ids':list(ids),'article_registry':anchors[0],'source_registry':anchors[1],'raw_response':response.model_dump(),'diagnostics':anchor_diagnostics},ai.report)
+
         if anchor_diagnostics:
             telemetry.append({'mode':mode,'stage':ai.stage,'anchor_resolution_failures':anchor_diagnostics})
         if mode=='seo_only':
@@ -544,7 +616,13 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
             cid=digest([unit.unit_id,i,c.article_excerpt])[:20]
             opts=evidence_options(c.article_excerpt,ev,[c.source_id])
             if not opts: continue
-            targets.append({'claim_id':cid,'claim':c.model_dump(),'options':opts});options[cid]=(i,opts)
+            signature=digest([exact,unit.unit_id,c.article_excerpt,c.operation,c.kind,c.statement_class,c.source_id,c.source_excerpt,[o['anchor_id'] for o in opts]])
+            attempted=ai.report.setdefault('claim_repair_signatures',[])
+            if signature in attempted:
+                telemetry.append({'mode':'claim_anchor','requested':[cid],'outcome':'same_claim_evidence_repair_already_attempted'})
+                continue
+            targets.append({'claim_id':cid,'claim':c.model_dump(),'options':opts,'repair_signature':signature});options[cid]=(i,opts)
+
         if not targets: return unit
         candidate=unit.model_copy(deep=True)
         # One narrow request per at most two claims; use the same immutable
@@ -557,6 +635,7 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
                      'source_constraints':targeted_context({},ev,[row])}
             if request_size(repair_prompt,payload,ClaimAnchorResponse)+128>s.max_input_tokens:
                 telemetry.append({'mode':'claim_anchor','requested':sorted(ids),'outcome':'PayloadTooLarge'});continue
+            ai.report.setdefault('claim_repair_signatures',[]).extend(x['repair_signature'] for x in group)
             try: patch=ai.ask(repair_prompt,payload,ClaimAnchorResponse,max_output=2400)
             except (QuotaExhausted,RateLimited,RequestBudget,ProviderUnavailable,InvalidRequest,CandidateBudget): raise
             except AIError: continue
@@ -608,6 +687,22 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
         telemetry.append({'mode':'seo_entities','stage':ai.stage,'requested':sorted(ids),'retained':retained})
         return updated
 
+    def material_stall_key(mode,k):
+        return digest([exact,mode,k])
+
+    def track_stall(mode,k,v,defects):
+        if mode!='unit_batch' or not defects or not all(d['code'] in ESCALATABLE for d in defects): return
+        # Count stable material failures, excluding model wording variation.
+        # ID/quote-only/transport issues retain their independent retry path.
+        signature=digest([v.classification,[(c.article_excerpt,c.kind,c.operation,c.verdict,c.source_id,c.source_excerpt,c.statement_class) for c in v.claims],[(e.article_excerpt,e.kind) for e in v.editorial_statements],sorted({d['code'] for d in defects})])
+        key=material_stall_key(mode,k); state=ai.report.setdefault('material_recovery_progress',{})
+        old=state.get(key,{})
+        count=old.get('consecutive',0)+1 if old.get('signature')==signature else 1
+        state[key]={'signature':signature,'consecutive':count,'unit_id':k,'article_digest':exact['article_digest']}
+
+    def stalled(mode,k):
+        return mode=='unit_batch' and ai.report.get('material_recovery_progress',{}).get(material_stall_key(mode,k),{}).get('consecutive',0)>=2
+
     def collect(mode,ids,group,schema,field,dest,key,*,extras=False):
         """Recover only missing/invalid positive records, retaining all negatives.
 
@@ -643,6 +738,10 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
 
         def request(part,wave):
             nonlocal completed_inventory
+            skipped=[k for k in part if k in invalid_records and stalled(mode,k)]
+            if skipped:
+                telemetry.append({'mode':mode,'requested':skipped,'wave':wave,'outcome':'stable_material_defect_escalate_without_equivalent_retry'})
+                part=[k for k in part if k not in skipped]
             if not part and (not extras or completed_inventory): return
             scope=[r for r in group if r['unit_id'] in part] if mode=='unit_batch' else group
             try:
@@ -712,6 +811,7 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
                     accepted[k]=v; good.append(k) # retain negative, including malformed anchors
                 elif defects:
                     problems[k]=[i['code']+': '+i['reason'] for i in defects]; defect_details[k]=defects; invalid_records[k]=v.model_dump(); bad.append(k)
+                    track_stall(mode,k,v,defects)
                 else:
                     accepted[k]=v; good.append(k)
             for k in part:
@@ -741,7 +841,7 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
                 if not pending: break
                 size=3 if wave==1 else 1
                 if mode=='gate_batch':
-                    targeted=[k for k in pending if any(x.startswith('GATE_SOURCE_ANCHOR:') for x in problems.get(k,[]))]
+                    targeted=[k for k in pending if any(x.startswith(('GATE_SOURCE_ANCHOR:','GATE_ARTICLE_ANCHOR:','GATE_PRIVACY_ENTAILMENT:')) for x in problems.get(k,[]))]
                     for k in targeted: request([k],wave)
                     pending=[k for k in pending if k not in targeted]
                 for start in range(0,len(pending),size): request(pending[start:start+size],wave)
