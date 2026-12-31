@@ -218,12 +218,13 @@ def test_current_run_pipeline_repairs_publication_contract_and_exports(root,prod
             self.calls.append(kw);return SimpleNamespace(text=item,usage_metadata=SimpleNamespace(total_token_count=10,prompt_token_count=5))
     f=Provider();pipeline(root,ARGS,'v329-integration',r,ai_client=f,fetcher=object())
     assert r['generated_articles']==1,(r.get('current_run_recovery'),[(x.get('score'),x.get('errors')) for x in r['quality_gate_results']],r.get('errors'),r.get('warnings'),r.get('research_reports'),r.get('candidate_deferrals'))
-    assert f.core==f.drafts==r['candidate_budget']['manuscripts_attempted']==2 and not r['resumed_checkpoints']
+    # v3.3.0 must recover the first near-complete manuscript before drafting a second.
+    assert f.core==f.drafts==r['candidate_budget']['manuscripts_attempted']==1 and not r['resumed_checkpoints']
     assert len(r['quality_record_reuses'])==1
-    assert [x['action'] for x in r['current_run_recovery']]==['offered','offered','admitted','finished','closed']
+    assert [x['action'] for x in r['current_run_recovery']]==['offered','admitted','finished']
     finished=next(x for x in r['current_run_recovery'] if x['action']=='finished')
     assert finished['outcome']=='ready' and finished['article_digest']==finished['new_digest']
-    assert len(r['rejected_output_paths'])==2 and len(r['ready_output_paths'])==1
+    assert len(r['rejected_output_paths'])==1 and len(r['ready_output_paths'])==1
     assert not State(root).data['pending'] and len(State(root).data['history'])==1
     out=root/r['ready_output_paths'][0];assert (out/'article.md').is_file() and (out/'article.html').is_file()
     assert r['quality_gate_results'][-1]['integrity_passed']

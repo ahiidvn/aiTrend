@@ -27,6 +27,14 @@ def compact_projection(other):
         # Full measurements and warnings remain in the report. These are
         # duplicate aggregates of the depth table or exact original blocks.
         data['content_audit']={k:v for k,v in audit.items() if k not in ('section_narrative_words','narrative_words','policy_version','prompt_words')}
+        # Full manuscript is already present. Replace only repeated advisory
+        # prose copies with precise block references and short search locators.
+        # Preserve every diagnostic, negative, metric, risk and claim record.
+        if isinstance(data.get('article'),dict):
+            style=audit.get('style_diagnostics',{})
+            if style:
+                data['content_audit']['style_diagnostics']={**style,'possible_repeated_ideas':[{**r,'passages':[q if len(q)<=180 else q[:180] for q in r.get('passages',[])],'passage_locator_policy':'Locate prefixes in full article blocks; assess complete passages.'} for r in style.get('possible_repeated_ideas',[])]}
+
     if 'other_sections' in data:
         # Slot drafting needs continuity, not another full copy of the draft.
         # All actual accepted sections remain local, with similarity checks.

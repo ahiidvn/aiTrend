@@ -58,6 +58,11 @@ def normalize_article(article, evidence, canonicalize=True):
     # Formatting only: preserve words, variables and factual meaning. The final
     # reviewer sees the exact canonical article that will be rendered.
     from .workflow_format import canonical_prompt
-    for step in result.workflow_steps:
+    for i,step in enumerate(result.workflow_steps,1):
+        if not canonicalize:
+            from .workflow_format import normalize_literal_urls
+            step,fields=normalize_literal_urls(step,evidence)
+            result.workflow_steps[i-1]=step
+            changes.extend({"block_id":f"workflow_{i}","field":field,"normalization":"approved_literal_url_delimiters"} for field in fields)
         if canonicalize and step.kind=='ai_prompt': step.prompt=canonical_prompt(step.prompt)
     return result, changes

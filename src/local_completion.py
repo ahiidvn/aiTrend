@@ -96,7 +96,8 @@ def format_only(a,t,ev=()):
         for k in ('input','prompt','expected_output','validation','handoff'):
             setattr(x,k,getattr(x,k).replace('\r\n','\n').replace('\r','\n'))
     from .technical_qa import normalize_kind
-    return normalize_kind(b,ev,t.product)
+    b=normalize_kind(b,ev,t.product)
+    return normalize_article(b,ev,canonicalize=False)[0]
 
 
 def _edits(a,patch,before,ev=(),product=''):

@@ -65,20 +65,35 @@ def prepare(data,evidence,rows,prompt,s,schema,size):
     return data,({k:v for k,v in a.items() if k in sent_a},{k:v for k,v in src.items() if k in sent_s})
 
 
-def resolve(response,anchors):
-    a,src=anchors; result=response.model_copy(deep=True)
+def sanitize_retry_record(record):
+    # All resolved records contain literal excerpts. A remaining reference is
+    # invalid/stale; do not teach the next response to echo it. Retain locator,
+    # reason, verdict and correction for independent reassessment.
+    if isinstance(record,dict): return {k:sanitize_retry_record(v) for k,v in record.items()}
+    if isinstance(record,list): return [sanitize_retry_record(v) for v in record]
+    if isinstance(record,str) and record.startswith(('@a:','@s:','@g:','@gs:','@e:','@subject:')): return ''
+    return record
+
+
+def resolve(response,anchors,*,diagnostics=False):
+    a,src=anchors; result=response.model_copy(deep=True); failures=[]
+    def fail(field,token,reason,locator):
+        failures.append({'field':field,'anchor_id':token[:80],'reason':reason,'locator':locator})
     def bind(x,unit=None,block=None):
         entry=a.get(x.article_excerpt)
         if entry and (unit is None or entry[0]==unit) and (block is None or entry[1]==block): x.article_excerpt=entry[2]
+        elif x.article_excerpt.startswith(('@a:','@g:')): fail('article_excerpt',x.article_excerpt,'wrong_unit_or_block' if entry else 'not_in_request_registry',unit or block)
         entry=src.get(x.source_excerpt)
-        if entry and entry[0]==x.source_id: x.source_excerpt=entry[1]
+        if entry and entry[0]==x.source_id and (len(entry)==2 or entry[2]==getattr(x,'gate_id',None)): x.source_excerpt=entry[1]
+        elif x.source_excerpt.startswith(('@s:','@gs:')): fail('source_excerpt',x.source_excerpt,('wrong_gate' if len(entry)>2 and entry[2]!=getattr(x,'gate_id',None) else 'source_id_mismatch') if entry else 'not_in_request_registry',unit or block)
     for u in getattr(result,'units',[]):
         for c in u.claims: bind(c,unit=u.unit_id)
         for statement in getattr(u,'editorial_statements',[]):
             entry=a.get(statement.article_excerpt)
             if entry and entry[0]==u.unit_id: statement.article_excerpt=entry[2]
+            elif statement.article_excerpt.startswith('@a:'): fail('editorial_statement',statement.article_excerpt,'wrong_unit_or_block' if entry else 'not_in_request_registry',u.unit_id)
     for x in [*getattr(result,'gates',[]),*getattr(result,'features',[])]: bind(x,block=x.block_id)
-    return result
+    return (result,failures) if diagnostics else result
 
 
 def prepare_gate_choices(data,anchors,blocks,ids,prompt,s,schema,size):
@@ -112,4 +127,23 @@ def prepare_gate_choices(data,anchors,blocks,ids,prompt,s,schema,size):
         if size(prompt,proposed,schema)+128<=s.max_input_tokens:
             result.append(x);a[x['anchor_id']]=(None,x['block_id'],x['text'])
     if result: data={**data,'gate_anchor_registry':result}
+    return data,(a,src)
+
+
+def prepare_gate_source_choices(data,anchors,feedback,evidence,prompt,s,schema,size):
+    """Only exact current-dossier pairs, with fresh request-specific choices."""
+    from .claim_evidence import evidence_options
+    a,src=anchors; src=dict(src); selected=[]
+    for row in feedback:
+        if not any(x.startswith('GATE_SOURCE_ANCHOR:') for x in row.get('issues',[])): continue
+        old=row.get('previous_invalid_record') or {}
+        query=' '.join([old.get('article_excerpt',''),old.get('reason',''),row['id'].replace('_',' ')])
+        opts=evidence_options(query,evidence,[old.get('source_id','')],limit=8)
+        for x in opts:
+            aid='@gs:'+digest([row['id'],x['source_id'],x['excerpt']])[:20]
+            item={'gate_id':row['id'],'anchor_id':aid,'source_id':x['source_id'],'text':x['excerpt']}
+            proposed={**data,'gate_source_choices':[*selected,item]}
+            if size(prompt,proposed,schema)+128>s.max_input_tokens: continue
+            selected.append(item);src[aid]=(x['source_id'],x['excerpt'],row['id'])
+    if selected: data={**data,'gate_source_choices':selected}
     return data,(a,src)

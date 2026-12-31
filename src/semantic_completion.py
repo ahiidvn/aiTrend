@@ -137,7 +137,7 @@ def semantic_patch(root,s,t,a,ev,brief,plan,ai,history,review,feedback,prompt,bo
     except (AIError,ValueError):
         ai.report.setdefault('semantic_patch_attempts',[]).append({'topic_id':topic_key(t),'stage':ai.stage,'accepted':False,'reason':'AI patch request failed'})
         return a
-    reason=''; candidate=a; keys=[]; introduced=[]; introduced_locations=[]
+    reason=''; candidate=a; keys=[]; introduced=[]; introduced_locations=[]; remaining_negative=[]
     try:
         before=diagnostics(a,t,ev,history,s,brief)
         ops=[op for op in _edits(a,patch,before,ev,t.product) if op[0]!='editorial_notes']
@@ -155,6 +155,15 @@ def semantic_patch(root,s,t,a,ev,brief,plan,ai,history,review,feedback,prompt,bo
             from .editorial import formatting_locations
             introduced_locations=formatting_locations(proposed,ev,s)
             raise ValueError('Patch introduces deterministic content blockers: '+ '; '.join(introduced[:5]))
+        from .evidence_release import inventory,risk_context
+        current_risks={r['risk_id']:r for r in inventory(proposed,ev)}
+        negative_ids={r['risk_id'] for r in review.get('risk_checks',[]) if r.get('verdict') in ('contradicted','insufficient') and r.get('risk_id','').split(':',1)[0]==block}
+        remaining_negative=sorted(negative_ids & set(current_risks))
+        # A contradicted explicit guarantee must be corrected in the actual
+        # sentence, not merely surrounded with more text or approved again.
+        contradicted={r['risk_id'] for r in review.get('risk_checks',[]) if r.get('verdict')=='contradicted'}
+        if any(rid in contradicted and risk_context(current_risks[rid]['passage'])=='ambiguous_guarantee' for rid in remaining_negative):
+            raise ValueError('Contradicted guarantee remains unchanged in target block: '+', '.join(remaining_negative))
         old,new=before['depth'],measure(proposed,t,s)
         if new['narrative_words']<min(old['narrative_words'],old['contract']['minimum_narrative_words']) or new['developed_sections']<min(old['developed_sections'],old['required_developed_sections']) or new['deficit']>old['deficit']:
             raise ValueError('Patch loses required editorial depth')
@@ -162,7 +171,7 @@ def semantic_patch(root,s,t,a,ev,brief,plan,ai,history,review,feedback,prompt,bo
     except ValueError as exc:
         reason=str(exc)
     checkpoint(root,ai.run_id,t,ev,ai.stage,patch,ai.report,[reason] if reason else [])
-    ai.report.setdefault('semantic_patch_attempts',[]).append({'topic_id':topic_key(t),'stage':ai.stage,'accepted':candidate!=a,'changed_blocks':keys,'returned_blocks':list(dict.fromkeys(groups)) if 'groups' in locals() else [],'requested_blocks':allowed,'reason':reason,'introduced_errors':introduced,'introduced_locations':introduced_locations})
+    ai.report.setdefault('semantic_patch_attempts',[]).append({'topic_id':topic_key(t),'stage':ai.stage,'accepted':candidate!=a,'changed_blocks':keys,'returned_blocks':list(dict.fromkeys(groups)) if 'groups' in locals() else [],'requested_blocks':allowed,'reason':reason,'introduced_errors':introduced,'introduced_locations':introduced_locations,'remaining_negative_risk_ids':remaining_negative})
     if candidate!=a:
         _record_progress(root,s,t,candidate,ev,brief,ai,history,checkpoint)
     else:

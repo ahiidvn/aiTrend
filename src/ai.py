@@ -158,6 +158,9 @@ class Gemini:
         self.candidate_deadline=None
         self.candidate_wait_seconds=0.
         self.recovery_wait_seconds=0.
+        self.completion_wait_reserve=0.
+        self.completion_mode=False
+        self.wait_by_reason={}
         self.invalid_requests=set()
         self.candidate_key=None
         self.shared_rate_until=None
@@ -214,19 +217,39 @@ class Gemini:
         if self.candidate_remaining()<=seconds:
             raise CandidateBudget('Current candidate runtime budget reached; no approval')
 
-    def _wait(self,seconds):
+    def wait_capacity(self,completion=None):
+        completion=self.completion_mode if completion is None else completion
+        limit=480. if completion else 480.-self.completion_wait_reserve
+        return max(0.,min(limit-self.recovery_wait_seconds,240.-self.candidate_wait_seconds if self.candidate_key is not None else 240.,self.remaining_seconds()-10,self.candidate_remaining()-10))
+
+    def work_admission(self,completion=False):
+        """Quota/cooldown aware admission; never treats estimated capacity as quota."""
+        at=now(); q=quota.day_row(self.state,at)
+        available=[(m,delay) for m in self.models for ok,delay,_ in [self.availability(m)] if ok and not quota.daily_reason(q,m,self.limits[m])]
+        if q.get('blocked') or not available: return False,'no_eligible_model'
+        delay=min(d for _,d in available)
+        headroom=sum(max(0,self.limits[m].rpd-q.get('model_usage',{}).get(m,{}).get('responses',0)) for m,_ in available)
+        # This is a local upper bound, not live remaining quota. Use only as
+        # advisory telemetry: the provider ledger remains authoritative.
+        self.report.setdefault('work_capacity_checks',[]).append({'completion':completion,'eligible_models':[m for m,_ in available],'local_remaining_responses_upper_bound':headroom,'next_available_delay_seconds':round(delay,2),'wait_capacity_seconds':round(self.wait_capacity(completion),2)})
+        if self.remaining_seconds()< (180 if completion else 300)+delay: return False,'insufficient_runtime_after_cooldown'
+        if delay>self.s.transient_wait_seconds or (delay>0 and delay+1>self.wait_capacity(completion)): return False,'cooldown_exceeds_available_wait_budget'
+        return True,'eligible_model_or_bounded_wait'
+
+    def _wait(self,seconds,reason='provider_recovery'):
         self.ensure_time(seconds+5)
         # Only deadline-bound fresh production runs use the cumulative cap.
         # Rate-window waits also count; never skip a required provider wait.
         bounded=fresh_only(self.s) and self.deadline is not None
-        if bounded and (self.recovery_wait_seconds+seconds>480 or (self.candidate_key is not None and self.candidate_wait_seconds+seconds>240)):
-            self.report.setdefault('recovery_budget_events',[]).append({'stage':self.stage,'candidate':self.candidate_key,'requested_wait_seconds':round(seconds,2),'run_wait_seconds':round(self.recovery_wait_seconds,2),'candidate_wait_seconds':round(self.candidate_wait_seconds,2),'decision':'defer_without_bypassing_rate_limit'})
+        if bounded and seconds>self.wait_capacity():
+            self.report.setdefault('recovery_budget_events',[]).append({'stage':self.stage,'candidate':self.candidate_key,'requested_wait_seconds':round(seconds,2),'run_wait_seconds':round(self.recovery_wait_seconds,2),'candidate_wait_seconds':round(self.candidate_wait_seconds,2),'decision':'defer_without_bypassing_rate_limit','reason':reason,'completion_mode':self.completion_mode,'remaining_wait_capacity':round(self.wait_capacity(),2)})
             raise ProviderUnavailable('Cumulative recovery wait budget exhausted; rate and quota limits preserved')
         time.sleep(seconds)
         if bounded:
             self.recovery_wait_seconds+=seconds
+            self.wait_by_reason[reason]=round(self.wait_by_reason.get(reason,0.)+seconds,2)
             if self.candidate_key is not None: self.candidate_wait_seconds+=seconds
-            self.report['recovery_budget']={'run_limit_seconds':480,'candidate_limit_seconds':240,'run_wait_seconds':round(self.recovery_wait_seconds,2),'candidate_wait_seconds':round(self.candidate_wait_seconds,2)}
+            self.report['recovery_budget']={'run_limit_seconds':480,'candidate_limit_seconds':240,'run_wait_seconds':round(self.recovery_wait_seconds,2),'candidate_wait_seconds':round(self.candidate_wait_seconds,2),'completion_reserve_seconds':self.completion_wait_reserve,'by_reason':dict(self.wait_by_reason)}
 
     def mark_contract(self,valid):
         # Only mark the current transport attempt, not an older cache hit.
@@ -244,7 +267,7 @@ class Gemini:
             if quota.daily_reason(q,model,limit): raise ModelQuotaExhausted(quota.daily_reason(q,model,limit))
             delay=quota.wait_seconds(quota.windows(self.state,model,at),limit,n,at)
             if delay<=0: break
-            self._wait(delay)
+            self._wait(delay,reason='local_rate_window')
         self.ensure_time(5+(self.s.gemini_timeout_seconds if self.live_client and not self.request_http_options else 0))
         self.report['api_requests']+=1
         return quota.record_attempt(self.state,model,at,n)
@@ -315,7 +338,7 @@ class Gemini:
                 # An extended epoch waits for a genuine availability window,
                 # with enough time for a call and the final report.
                 if wave>=regular and (not extended or wait_total+delay>max_wait_total or self.remaining_seconds()<=delay+90): raise
-                self.state.save(); self._wait(delay)
+                self.state.save(); self._wait(delay,reason='shared_rate_window' if self.shared_rate_until and self.shared_rate_until>now() else 'provider_recovery')
                 wait_total+=delay
                 self.report.setdefault('recovery_retries',[]).append({'stage':self.stage,'wave':wave+1,'wait_seconds':round(delay,2),'kind':'deadline_recovery' if wave>=regular else 'normal_retry','remaining_seconds':round(self.remaining_seconds(),2) if self.deadline is not None else None})
 

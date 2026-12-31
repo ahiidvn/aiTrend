@@ -20,7 +20,7 @@ from .depth import enabled as deep_enabled, measure as measure_depth
 from .published import sync as sync_published, check as check_published
 from .release_qa import required as release_qa_required, contract as release_qa_contract, errors as release_qa_errors, risk_diagnostics
 
-APPLICATION_VERSION='3.2.9'
+APPLICATION_VERSION='3.3.0'
 
 STATUSES={'SUCCESS','PARTIAL_SUCCESS','NO_QUALIFIED_TOPICS','RATE_LIMITED','QUOTA_EXHAUSTED','CONFIG_ERROR','FAILED','DRY_RUN','DISCOVERY_ONLY','DEFERRED','QUALITY_REJECTED'}
 def report_base(run,mode):
@@ -137,6 +137,17 @@ def evaluate(root,s,t,a,ev,brief,ai,history,scoring,stage,plan=None):
     if use_records and not hasattr(ai,'_current_quality_records'): ai._current_quality_records={}
     saved=getattr(ai,'_current_quality_records',{}).get(core_key) if use_records else None
     conflicts=[]
+    reusable={};risk_contexts={}
+    if use_records:
+        from .risk_completion import record_contexts,reusable_records
+        from .payload import compact_projection
+        risk_contexts=record_contexts(t,a,ev,brief,plan)
+        reusable=reusable_records(ai,risk_contexts)
+        payload=compact_projection(payload)
+        if reusable and not saved:
+            payload['content_audit']={**payload['content_audit'],'risk_passages':[r for r in audit['risk_passages'] if r['risk_id'] not in reusable],
+                'previously_reviewed_risk_records':[x.model_dump() for x in reusable.values()]}
+            p+='\nRisk coverage is split by exact current-run context. Return risk_checks for every remaining risk_passages ID. Previously reviewed records are supplied for context, not approval. Independently assess the whole manuscript and report any newly found contradiction, including a negative for a previously reviewed ID. Never ignore negative findings.'
     if saved:
         review=response_schema.model_validate(saved['review']); split=False; conflicts=list(saved['conflicts'])
         ai.report.setdefault('quality_record_reuses',[]).append({'topic_id':topic_key(t),'article_digest':digest(a.model_dump()),'policy':'same_run_exact_dossier_and_article'})
@@ -181,12 +192,18 @@ def evaluate(root,s,t,a,ev,brief,ai,history,scoring,stage,plan=None):
         if split:
             # No unrequested positive record is accepted as batch coverage.
             review.risk_checks=[x for x in review.risk_checks if x.verdict in ('contradicted','insufficient')]
+        if use_records and reusable:
+            from .risk_completion import merge_reusable
+            review,kept=merge_reusable(review,reusable)
+            if kept: ai.report.setdefault('risk_record_reuses',[]).append({'topic_id':topic_key(t),'article_digest':digest(a.model_dump()),'retained_ids':kept,'context_digests':{rid:risk_contexts[rid] for rid in kept},'policy':'same_run_exact_risk_block_neighbors_metadata_limitations_topic_brief_plan_evidence'})
         if split or (plan is not None and s.max_repairs and repairable_ids(risk_errors(review,a,ev),review)):
             # The full original inventory remains authoritative in the report
             # and final export validator, even when transport was split.
             review=repair_risks(root,s,t,a,ev,review,ai,prompt,bounded_data,checkpoint)
 
         if use_records:
+            from .risk_completion import remember_records
+            remember_records(ai,review,a,ev,risk_contexts)
             from .release_qa import invalid_decisions
             if invalid_decisions(review,a):
                 if not saved:
@@ -621,17 +638,21 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
         recovery_enabled=bool(clean_run and deep_enabled(s) and s.prompt_format_policy=='adaptive' and s.draft_generation_policy=='section_first' and s.max_repairs and getattr(ai,'deadline',None) is not None)
         current_queue=CurrentCompletionQueue(run,limit=3)
         fresh_admission_closed=False
+        from .current_completion import priority_work_items
+        if recovery_enabled: ai.completion_wait_reserve=120.
+        def provider_admission(completion):
+            if not recovery_enabled: return True,'legacy_or_unbounded'
+            ai.end_candidate()
+            ai.completion_mode=completion
+            return ai.work_admission(completion)
         def work_items():
-            for score,t,evidence in scored:
-                if fresh_admission_closed or report['generated_articles']>=limit: break
-                if deep_enabled(s) and (active>=candidate_limit or research_trials>=research_limit): break
-                yield score,t,evidence,None
-            while recovery_enabled and report['generated_articles']<limit:
-                item=current_queue.take(ai.remaining_seconds())
-                if item is None: break
-                yield item.score,item.topic,list(item.evidence),item
+            yield from priority_work_items(scored,current_queue,recovery_enabled=recovery_enabled,
+                remaining_seconds=ai.remaining_seconds,goal_met=lambda: report['generated_articles']>=limit,
+                fresh_allowed=lambda: not fresh_admission_closed and (not deep_enabled(s) or (active<candidate_limit and research_trials<research_limit)),
+                provider_admission=provider_admission,events=report.setdefault('completion_dispatch',[]))
         for score,t,evidence,recovery_item in work_items():
             if ai is not None: ai.end_candidate(); ai.ensure_time(30)
+            ai.completion_mode=recovery_item is not None
             if report['generated_articles']>=limit: break
             if recovery_item is None and active>=primary_limit and not fallback_announced:
                 report['candidate_budget']['fallback_started']=True; fallback_announced=True
@@ -743,7 +764,20 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                 if skip_published(t,evidence,'before_review',article): continue
                 starting_deficit=measure_depth(article,t,s)['deficit'] if deep_enabled(s) else 0
                 report['completion_queue'].append({'topic_id':topic_key(t),'title':t.title,'resumed':bool(restored),'current_run_recovery':recovery_item is not None,'starting_deficit':starting_deficit})
-                article,review,errors,warnings,count=repair_and_review(root,s,t,article,evidence,brief,ai,state.data['history'],scoring,resumed=bool(restored),plan=plan)
+                if recovery_item is not None and recovery_item.rank[0]==0:
+                    # Exact-digest audit recovery must not re-enter the writer.
+                    # Recheck all deterministic and quality/export gates, retaining
+                    # validated same-run records only. Newly discovered content
+                    # defects are handled by the bounded semantic repair path.
+                    review,errors,warnings,count=evaluate(root,s,t,article,evidence,brief,ai,state.data['history'],scoring,'final_review_completion_queue',plan=plan)
+                    if errors:
+                        from .current_completion import recovery_rank
+                        rank=recovery_rank(review,errors,measure_depth(article,t,s)['deficit'],s.min_article_quality_score)
+                        if rank and rank[0]==2:
+                            article,review,errors,warnings,count=repair_and_review(root,s,t,article,evidence,brief,ai,state.data['history'],scoring,resumed=False,plan=plan)
+                    review={**review,'source_policy':source_policy(t,evidence,s),'editorial_plan':plan.model_dump(),'research_dossier':dossier_info(evidence),'required_threshold':s.min_article_quality_score}
+                else:
+                    article,review,errors,warnings,count=repair_and_review(root,s,t,article,evidence,brief,ai,state.data['history'],scoring,resumed=bool(restored),plan=plan)
                 if skip_published(t,evidence,'before_export',article):
                     report['completion_queue'][-1].update(status='duplicate',disposition='published_skip')
                     continue
@@ -818,6 +852,12 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                 if clean_run:
                     record_deferral(report,t,exc,ai)
                     state.save()
+                    # Completion queue is dispatched before fresh work, even
+                    # when a fresh candidate exhausts its provider wait budget.
+                    if recovery_enabled and isinstance(exc,(ProviderUnavailable,RateLimited,CandidateBudget)) and current_queue.items:
+                        fresh_admission_closed=True
+                        report.setdefault('candidate_recovery',[]).append({'topic_id':topic_key(t),'action':'dispatch_remaining_completion_queue','reason':type(exc).__name__})
+                        continue
                     # No rotation across shared limits. One bounded switch to
                     # a different current candidate after stage recovery.
                     if isinstance(exc,(ProviderUnavailable,RateLimited)) and getattr(ai,'deadline',None) is not None and not (getattr(ai,'shared_rate_until',None) and ai.shared_rate_until>now()) and report.get('provider_candidate_switches',0)<1:
@@ -827,8 +867,11 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
                             report.setdefault('candidate_recovery',[]).append({'topic_id':topic_key(t),'action':'switch_current_candidate','wait_seconds':round(delay,2)})
                             ai.end_candidate()
                             if delay:
-                                try: ai._wait(delay+.25)
-                                except ProviderUnavailable: raise exc
+                                try: ai._wait(delay+.25,reason='candidate_switch')
+                                except ProviderUnavailable:
+                                    fresh_admission_closed=True
+                                    if current_queue.items: continue
+                                    raise exc
                             continue
                 pending_add(state,t,evidence,'resume interrupted editorial stages',s); state.save(); raise
             except AIError as exc:
@@ -854,16 +897,16 @@ def pipeline(root,args,run,report,ai_client=None,fetcher=None):
         report['generation_metrics']=generation_metrics(report,active)
         if not report['generated_articles'] and not report['quality_gate_results'] and report.get('published_duplicates_skipped',0) and not any(x.get('status') in ('processing_failed','prewrite_rejected','rejected') for x in report['research_reports']):
             report['status']='NO_QUALIFIED_TOPICS'; return
-        report['status']='SUCCESS' if report['generated_articles'] and not report['sources_failed'] and not any(x['status']!='ready' for x in report['quality_gate_results']) and not any(x['status']=='processing_failed' for x in report['research_reports']) else 'PARTIAL_SUCCESS' if report['generated_articles'] else 'FAILED' if any(x['status']=='processing_failed' for x in report['research_reports']) else 'DEFERRED' if report.get('candidate_deferrals') or (deep_enabled(s) and any(x.get('disposition')=='resume' for x in report['completion_queue'])) else 'QUALITY_REJECTED' if report['quality_gate_results'] or report['research_reports'] else 'FAILED'
+        report['status']='SUCCESS' if report['generated_articles'] and not report['sources_failed'] and not any(x['status']!='ready' for x in report['quality_gate_results']) and not any(x['status']=='processing_failed' for x in report['research_reports']) else 'PARTIAL_SUCCESS' if report['generated_articles'] else 'FAILED' if any(x['status']=='processing_failed' for x in report['research_reports']) else 'DEFERRED' if report.get('candidate_deferrals') or any(x.get('action')=='fresh_not_admitted' for x in report.get('completion_dispatch',[])) or (deep_enabled(s) and any(x.get('disposition')=='resume' for x in report['completion_queue'])) else 'QUALITY_REJECTED' if report['quality_gate_results'] or report['research_reports'] else 'FAILED'
     finally:
         if 'current_queue' in locals():
             for row in report.get('completion_queue',[]):
                 if row.get('disposition')=='current_run_recovery_candidate':
                     row['disposition']='archived_not_queued'
-                    report.setdefault('current_run_recovery',[]).append({'topic_id':row['topic_id'],'action':'closed','reason':'goal_met' if report['generated_articles']>=limit else 'runtime_or_recovery_bound_or_interruption'})
+                    report.setdefault('current_run_recovery',[]).append({'topic_id':row['topic_id'],'action':'closed','reason':'goal_met' if report['generated_articles']>=limit else next((x.get('reason') for x in reversed(report.get('completion_dispatch',[])) if x.get('action')=='completion_not_admitted'),'runtime_or_recovery_bound_or_interruption')})
         if 'active' in locals():
             report['generation_metrics']=generation_metrics(report,active)
-            if 'candidate_budget' in report: report['candidate_budget'].update(manuscripts_attempted=active,research_attempted=research_trials,goal_met=report['generated_articles']>=limit)
+            if 'candidate_budget' in report: report['candidate_budget'].update(manuscripts_attempted=active,research_attempted=research_trials,same_run_recovery_attempts=len(current_queue.attempted),goal_met=report['generated_articles']>=limit)
             if clean_run:
                 q={x['topic_id']:x['status'] for x in report.get('quality_gate_results',[]) if 'topic_id' in x}
                 r={x.get('topic'):x['status'] for x in report.get('research_reports',[])}

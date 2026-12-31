@@ -18,7 +18,7 @@ from .intelligence import words
 from .claim_evidence import missing_quantities, material_quantity_spans, quantity_signatures, action_defects, write_action_present, write_supports_claim, evidence_options, targeted_context
 from .ai import PayloadTooLarge, AIError, QuotaExhausted, RateLimited, RequestBudget, ProviderUnavailable,InvalidRequest,CandidateBudget
 
-POLICY='strict-release-3.2.9'
+POLICY='strict-release-3.3.0'
 GATES={
  'feature_scope':'Every material feature has precise capability, geography, language, account, release and prerequisite boundaries; if unknown, narrow the claim and give a usable manual alternative when relevant. Base product availability is not feature availability.',
  'privacy':'For sensitive or connected data, explain what is accessed, who may access it, permission/consent, how to disconnect or manage access, minimization and meaningful limitations. Do not invent policy; cite specific documentation.',
@@ -216,7 +216,11 @@ def seo_subject_context(article,topic,evidence):
         f=fold(n).strip()
         if len(f)>=3 and f not in seen and f in corpus: out.append(n);seen.add(f)
     registry=[{'anchor_id':'@e:'+digest(fold(n))[:20],'text':n} for n in out]
-    return {'subject_types':['product','technology','method','concept','person','event','topic'],'preference':preference,'literal_subject_and_entity_candidates':out,'entity_registry':registry,'policy':'exact_subject_and_entities_no_invented_product_or_search_volume'}
+    # Central subject candidates must occur in the manuscript; source-only
+    # titles are eligible only as related entities, never as subject options.
+    subjects=[n for n in out if fold(n).strip() in fold(manuscript)]
+    subject_registry=[{'anchor_id':'@subject:'+digest(fold(n))[:20],'text':n} for n in subjects]
+    return {'subject_registry':subject_registry,'subject_candidates':subjects,'subject_types':['product','technology','method','concept','person','event','topic'],'preference':preference,'literal_subject_and_entity_candidates':subjects,'entity_registry':registry,'policy':'exact_subject_and_entities_no_invented_product_or_search_volume'}
 
 
 def identity(article,topic,brief,evidence):
@@ -248,8 +252,8 @@ def _quote(value,text):
 def _issues(article,evidence,rows,batches,expected_gates):
     index={e.id:e for e in evidence}; byunit={r['unit_id']:r for r in rows}; blocks={x['block_id']:x['text'] for x in article_manifest(article)['blocks']}
     out=[]
-    def err(code,block,reason,correction=''):
-        out.append({'code':code,'block_id':block,'reason':reason,'correction':correction})
+    def err(code,block,reason,correction='',**details):
+        out.append({'code':code,'block_id':block,'reason':reason,'correction':correction,**details})
     uc=[x for b in batches for x in b.units]; gc=[x for b in batches for x in b.gates]
     if Counter(x.unit_id for x in uc)!=Counter(byunit.keys()):
         counts=Counter(x.unit_id for x in uc); missing=sorted(set(byunit)-set(counts)); unexpected=sorted(set(counts)-set(byunit)); duplicates=sorted(k for k,v in counts.items() if v>1)
@@ -266,11 +270,11 @@ def _issues(article,evidence,rows,batches,expected_gates):
         if row['material_cue']:
             for span in material_spans(row['text']):
                 if not any(normalized(c.article_excerpt) in normalized(span) or normalized(span) in normalized(c.article_excerpt) for c in x.claims if c.article_excerpt):
-                    err('UNMAPPED_CAPABILITY_SENTENCE',block,'Explicit material assertion has no matching claim excerpt.',span[:400])
+                    err('UNMAPPED_CAPABILITY_SENTENCE',block,'Explicit material assertion has no matching claim excerpt.',span[:400],unit_id=x.unit_id,missing_span=span,span_start=row['text'].find(span),span_end=row['text'].find(span)+len(span))
         if not block.startswith('workflow_'):
             for span in material_quantity_spans(row['text']):
                 covered=set().union(*(quantity_signatures(c.article_excerpt) for c in x.claims if _quote(c.article_excerpt,span)))
-                if quantity_signatures(span)-covered: err('UNMAPPED_QUANTITY_SENTENCE',block,'Material quantity has no matching claim excerpt.',span[:400])
+                if quantity_signatures(span)-covered: err('UNMAPPED_QUANTITY_SENTENCE',block,'Material quantity has no matching claim excerpt.',span[:400],unit_id=x.unit_id,missing_span=span,span_start=row['text'].find(span),span_end=row['text'].find(span)+len(span))
         if x.classification=='editorial' and x.claims: err('INCONSISTENT_CLASSIFICATION',block,'Editorial-only unit contains declared factual claims.')
         for e in x.editorial_statements:
             if not _quote(e.article_excerpt,row['text']) or len(words(e.reason))<5:
@@ -463,8 +467,13 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
                  'requested_ids':list(ids),'repair_wave':wave,'record_errors':list(feedback),
                  'mapped_claim_candidates':[c for c in manuscript['claims'] if c['block_id'] in {r['block_id'] for r in group}],
                  'verified_research_findings':[f.model_dump() for f in brief.findings]}
-        if mode=='seo_only': payload['seo_subject_contract']=seo_subject_context(a,t,ev)
-        if mode=='unit_batch' and wave>0:
+        if mode=='seo_only':
+            payload['seo_subject_contract']=seo_subject_context(a,t,ev)
+            if any(any(e.startswith(('SEO_SUBJECT_SCOPE:','SEO_PRODUCT_IDENTITY:')) for e in f.get('issues',[])) for f in feedback):
+                payload['seo_repair_target']='central_subject_only_if_other_fields_valid'
+                payload['seo_subject_contract']['preference']='actual_manuscript_subject_not_source_title'
+
+        if mode=='unit_batch' and (wave>0 or feedback):
             payload['claim_mapping_rule']='For each material clause select a distinct precise article substring; separate human commands and setup from product capabilities. Never duplicate an entire paragraph for unrelated claims.'
         if mode=='feature_batch': payload['feature_inventory_contract']='Only actual specific product capabilities with manuscript anchors; a source/article headline, a person, method or generic discussion is not itself a feature. Empty list is correct when no material named feature exists.'
         # The registry is scoped to what this request can actually see. It
@@ -478,22 +487,31 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
             if mode=='gate_batch' and 'source_coverage' in ids:
                 payload['resolved_claim_pairs']=[{'unit_id':u.unit_id,**c.model_dump()} for u in unit_records for c in u.claims]
             data=bounded_data(ev,payload,p,s,schema)
+        # Prioritize targeted source pairs before spending optional registry
+        # space on broad anchors. Keep exact full manuscript and required data.
+        narrow_anchors=({}, {})
+        if mode=='gate_batch' and feedback:
+            from .audit_anchors import prepare_gate_source_choices
+            data,narrow_anchors=prepare_gate_source_choices(data,narrow_anchors,feedback,ev,p,s,schema,request_size)
         data,anchors=prepare(data,ev,group,p,s,schema,request_size) if mode!='seo_only' else (data,({},{}))
+        anchors=({**narrow_anchors[0],**anchors[0]},{**narrow_anchors[1],**anchors[1]})
         if mode=='gate_batch':
             from .audit_anchors import prepare_gate_choices
             data,anchors=prepare_gate_choices(data,anchors,manuscript['blocks'],ids,p,s,schema,request_size)
-
         cap={'unit_batch':min(12000, max(3800,1800*len(ids)+1200)),
              'gate_batch':min(10000,1100*len(ids)+1000),
              'feature_batch':9000,'seo_only':1800}[mode]
         response=ai.ask(p,data,schema,max_output=min(s.max_output_tokens,cap))
-        resolved=resolve(response,anchors)
+        resolved,anchor_diagnostics=resolve(response,anchors,diagnostics=True)
+        if anchor_diagnostics:
+            telemetry.append({'mode':mode,'stage':ai.stage,'anchor_resolution_failures':anchor_diagnostics})
         if mode=='seo_only':
             registry={x['anchor_id']:x['text'] for x in data.get('seo_subject_contract',{}).get('entity_registry',[])}
             resolved.seo.related_entities=[registry.get(x,x) for x in resolved.seo.related_entities]
-            resolved.seo.subject_name=registry.get(resolved.seo.subject_name,resolved.seo.subject_name)
-            resolved.seo.product_name=registry.get(resolved.seo.product_name,resolved.seo.product_name)
-        checkpoint(root,ai.run_id,t,ev,ai.stage,{'requested_ids':list(ids),'mode':mode,'raw':response.model_dump(),'resolved':resolved.model_dump()},ai.report)
+            subjects={x['anchor_id']:x['text'] for x in data.get('seo_subject_contract',{}).get('subject_registry',[])}
+            resolved.seo.subject_name=subjects.get(resolved.seo.subject_name,resolved.seo.subject_name)
+            resolved.seo.product_name=subjects.get(resolved.seo.product_name,resolved.seo.product_name)
+        checkpoint(root,ai.run_id,t,ev,ai.stage,{'requested_ids':list(ids),'mode':mode,'raw':response.model_dump(),'resolved':resolved.model_dump(),'anchor_resolution_failures':anchor_diagnostics,'request_anchor_registries':{k:v for k,v in data.items() if k in ('article_anchor_registry','source_anchor_registry','gate_anchor_registry','gate_source_choices','seo_subject_contract')}},ai.report)
         return resolved,ai.stage
     def view():
         return ReleaseBatch(units=unit_records,gates=gate_records,features=feature_records,seo=seo_records[0] if len(seo_records)==1 else None)
@@ -597,7 +615,7 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
         remains a blocking finding. No best-of-many approval selection.
         """
         nonlocal inventory_complete
-        expected=list(ids); accepted={}; problems={}; invalid_records={}; conflicts=[]; unexpected=set(); completed_inventory=bool(extras and inventory_complete)
+        expected=list(ids); accepted={}; problems={}; defect_details={}; invalid_records={}; conflicts=[]; unexpected=set(); completed_inventory=bool(extras and inventory_complete)
         if seed or (mode=='unit_batch' and unit_seed):
             vals=list(unit_seed.values()) if mode=='unit_batch' else getattr(seed,field)
             vals=vals if isinstance(vals,list) else [vals] if vals is not None else []
@@ -609,6 +627,7 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
                 if _negative(v) or not defects or any(not audit_contract_issue(i) for i in defects): accepted[k]=v
                 else:
                     problems[k]=[i['code']+': '+i['reason'] for i in defects]
+                    defect_details[k]=defects
                     invalid_records[k]=v.model_dump()
             if accepted: telemetry.append({'mode':mode,'reused_exact_digest':list(accepted),'scope':'unit_text_claims_topic_brief_evidence' if mode=='unit_batch' else 'full_article_topic_brief_evidence'})
         # Keep unresolved discovered feature IDs and malformed records from
@@ -618,6 +637,7 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
                 if extras and k not in expected: expected.append(k)
                 if k not in expected or k in accepted: continue
                 problems[k]=detail.get('issues',[])
+                defect_details[k]=detail.get('details',[])
                 if detail.get('record') is not None: invalid_records[k]=detail['record']
         pending=[k for k in expected if k not in accepted]
 
@@ -633,7 +653,8 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
                     result=SEOAuditResponse(seo=repair_seo_entities(SEOProfile.model_validate(invalid_records['seo'])))
                     stage=ai.stage
                 else:
-                    result,stage=ask(mode,scope,part,schema,wave,[{'id':k,'issues':problems.get(k,[]),**({'previous_invalid_record':invalid_records[k]} if k in invalid_records else {})} for k in part if k in problems])
+                    from .audit_anchors import sanitize_retry_record
+                    result,stage=ask(mode,scope,part,schema,wave,[{'id':k,'issues':problems.get(k,[]),'defects':defect_details.get(k,[]),**({'previous_invalid_record':sanitize_retry_record(invalid_records[k])} if k in invalid_records else {})} for k in part if k in problems])
             except (PayloadTooLarge,OutputTruncated) as exc:
                 if len(part)>1 and mode in ('unit_batch','gate_batch','feature_batch'):
                     mid=len(part)//2; request(part[:mid],wave); request(part[mid:],wave); return
@@ -690,7 +711,7 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
                 if _negative(v) or any(not audit_contract_issue(i) for i in defects):
                     accepted[k]=v; good.append(k) # retain negative, including malformed anchors
                 elif defects:
-                    problems[k]=[i['code']+': '+i['reason'] for i in defects]; invalid_records[k]=v.model_dump(); bad.append(k)
+                    problems[k]=[i['code']+': '+i['reason'] for i in defects]; defect_details[k]=defects; invalid_records[k]=v.model_dump(); bad.append(k)
                 else:
                     accepted[k]=v; good.append(k)
             for k in part:
@@ -719,13 +740,17 @@ def run_audit(root,s,t,a,ev,brief,ai,bounded_data,checkpoint):
                 pending=[k for k in expected if k not in accepted]
                 if not pending: break
                 size=3 if wave==1 else 1
+                if mode=='gate_batch':
+                    targeted=[k for k in pending if any(x.startswith('GATE_SOURCE_ANCHOR:') for x in problems.get(k,[]))]
+                    for k in targeted: request([k],wave)
+                    pending=[k for k in pending if k not in targeted]
                 for start in range(0,len(pending),size): request(pending[start:start+size],wave)
         finally:
             dest.extend(accepted[k] for k in expected if k in accepted)
             remaining=[k for k in expected if k not in accepted]
             if remaining:
-                error('RELEASE_AUDIT_INCOMPLETE',f'{mode}: unresolved record IDs {remaining}; {problems}')
-                unresolved_records.setdefault(mode,{}).update({k:{'issues':problems.get(k,[]),'record':invalid_records.get(k)} for k in remaining})
+                error('RELEASE_AUDIT_INCOMPLETE',f'{mode}: unresolved record IDs {remaining}; '+str({k:problems.get(k,[]) for k in remaining}))
+                unresolved_records.setdefault(mode,{}).update({k:{'issues':problems.get(k,[]),'details':defect_details.get(k,[]),'record':invalid_records.get(k)} for k in remaining})
             if extras:
                 inventory_complete=completed_inventory
                 if not completed_inventory: error('RELEASE_AUDIT_INCOMPLETE','Feature inventory was not completed.')

@@ -73,3 +73,32 @@ class StructuredStep(Strict):
             text=self.instruction.strip()
         return WorkflowStep(kind=self.kind,title=self.title,input=self.input,prompt=text,
                             expected_output=self.expected_output,validation=self.validation,handoff=self.handoff)
+
+
+def normalize_literal_urls(step,evidence):
+    """Only delimit previously approved, inert literal URLs in prose fields.
+
+    Never change URL bytes, command/prompt text, links, markup or unsafe hosts.
+    The existing format and technical validators still decide whether it passes.
+    """
+    from .editorial import workflow_format_reason, _code_urls_allowed
+    fixed=step.model_copy(deep=True); changes=[]
+    for field in ('input','expected_output','validation','handoff'):
+        original=getattr(fixed,field)
+        if workflow_format_reason(fixed,field,evidence)!='Workflow URL outside approved literal context': continue
+        if re.search(r'\[[^\]]*\]\s*\(|<[^>]+>|```',original): continue
+        def quote(part):
+            def wrap(m):
+                raw=m.group(0); url=raw.rstrip('.,;!?)')
+                if not url or not _code_urls_allowed(url,evidence,allow_loopback=True): return raw
+                # Avoid swallowing punctuation, parameters or escape sequences.
+                if any(c in url for c in ('[',']','{','}','\\')) and '://[::1]' not in url: return raw
+                return '`'+url+'`'+raw[len(url):]
+            return re.sub(r'https?://[^\s\"\'<>`]+',wrap,part,flags=re.I)
+        parts=re.split(r'(`[^`\n]+`)',original)
+        value=''.join(part if i%2 else quote(part) for i,part in enumerate(parts))
+        if value==original: continue
+        trial=fixed.model_copy(update={field:value})
+        if not workflow_format_reason(trial,field,evidence):
+            fixed=trial; changes.append(field)
+    return fixed,changes

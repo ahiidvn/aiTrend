@@ -156,3 +156,57 @@ def repair_risks(root,s,t,a,ev,review,ai,prompt,bounded_data,checkpoint):
     finally:
         ai.stage=original_stage
     return result
+
+
+def record_contexts(t,a,ev,brief,plan):
+    """Exact dependencies of a scoped risk decision; no cross-run persistence.
+
+    Include the complete block/claims, neighboring blocks, metadata, limitations,
+    topic, brief, plan and current source snapshots. Holistic quality and every
+    holistic strict gate still run again after any text edit.
+    """
+    from .integrity import article_manifest
+    from .content_audit import EDITORIAL_VERSION
+    manifest=article_manifest(a); blocks=manifest['blocks']
+    byid={b['block_id']:i for i,b in enumerate(blocks)}
+    base=digest([EDITORIAL_VERSION,t.model_dump(),brief.model_dump() if brief else None,
+                 plan.model_dump() if plan else None,[(e.public(),digest(e.text)) for e in ev],
+                 blocks[0],a.limitations])
+    return {r['risk_id']:digest([base,r,blocks[max(0,byid[r['block_id']]-1):byid[r['block_id']]+2],
+             [c for c in manifest['claims'] if c['block_id']==r['block_id']]]) for r in inventory(a,ev)}
+
+
+def reusable_records(ai,contexts):
+    memory=getattr(ai,'_current_risk_records',{})
+    return {rid:RiskDecision.model_validate(memory[(ai.run_id,ctx)]) for rid,ctx in contexts.items() if (ai.run_id,ctx) in memory}
+
+
+def remember_records(ai,review,a,ev,contexts):
+    if not hasattr(ai,'_current_risk_records'): ai._current_risk_records={}
+    memory=ai._current_risk_records; counts=Counter(x.risk_id for x in review.risk_checks)
+    blockers=errors(review,a,ev)
+    for row in review.risk_checks:
+        ctx=contexts.get(row.risk_id)
+        if ctx is None: continue
+        key=(ai.run_id,ctx); old=memory.get(key)
+        if row.verdict in ('contradicted','insufficient'):
+            memory[key]=row.model_dump(); continue
+        if old and old.get('verdict') in ('contradicted','insufficient'): continue
+        if counts[row.risk_id]==1 and not any(e.endswith(': '+row.risk_id) for e in blockers):
+            memory[key]=row.model_dump()
+
+
+def merge_reusable(review,reusable):
+    """Fill only missing exact-context records; never suppress a fresh negative.
+
+    Old negatives remain binding for identical context. A changed context must
+    receive a new independent review, not inherited approval.
+    """
+    result=review.model_copy(deep=True); kept=[]
+    for rid,old in reusable.items():
+        current=[x for x in result.risk_checks if x.risk_id==rid]
+        if not current:
+            result.risk_checks.append(old);kept.append(rid)
+        elif old.verdict in ('contradicted','insufficient') and not any(x.verdict in ('contradicted','insufficient') for x in current):
+            result.risk_checks=[x for x in result.risk_checks if x.risk_id!=rid]+[old];kept.append(rid)
+    return result,kept
