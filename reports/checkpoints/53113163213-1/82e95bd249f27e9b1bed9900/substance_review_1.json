@@ -1,0 +1,203 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "substance_review_1",
+  "topic": {
+    "product": "activepieces/activepieces",
+    "event": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+    "feature": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub AI workflow projects"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "1b992a1e33483678"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 9,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "1b992a1e33483678",
+      "url": "https://github.com/activepieces/activepieces",
+      "title": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+      "source": "GitHub AI workflow projects",
+      "source_id": "github_workflows",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2022-12-03T02:52:46+00:00",
+      "updated": "2027-01-01T07:24:31+00:00",
+      "accessed": "2027-01-01T08:30:09.604968+00:00",
+      "author": "",
+      "signal": 26418,
+      "publisher": "github:activepieces",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/activepieces/activepieces",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2027-01-01T06:26:57+00:00",
+        "comments": 0,
+        "star_change": 5,
+        "observation_hours": 13.63
+      }
+    }
+  ],
+  "validation_errors": [
+    "Source substance content CORE_KNOWLEDGE_MISSING at section_2: K001:2: Contributed pieces automatically become available as MCP servers usable with LLMs through platforms like Claude Desktop, Cursor, or Windsurf. — absent named concepts: LLMs",
+    "Source substance content CORE_KNOWLEDGE_MISSING at section_4: K002:2: Human-in-the-loop functionality allows execution delays or required approvals by utilizing pieces built on top of the framework. — absent named concepts: Human in the Loop",
+    "Source substance record SUBSTANCE_ARTICLE_ANCHOR at section_4: Covered requirement lacks a traceable explanatory passage: K002:2",
+    "Source substance record SUBSTANCE_ARTICLE_ANCHOR at section_5: Covered requirement lacks a traceable explanatory passage: K003:1",
+    "Source substance content SOURCE_SCOPE_OMISSION at section_1: K004: This chunk lists names of contributors, which provides no technical value and is correctly omitted from the editorial content.",
+    "Source substance content SOURCE_SCOPE_OMISSION at section_1: K005: Contains contributor fragments with no technical information, appropriately omitted.",
+    "Source substance content SOURCE_SCOPE_OMISSION at section_1: K006: Contains contributor usernames and icons, no technical value, appropriately omitted.",
+    "Source substance record SUBSTANCE_ARTICLE_ANCHOR at section_1: Section contribution lacks traceable prose"
+  ],
+  "data": {
+    "knowledge_checks": [
+      {
+        "requirement_id": "K001:1",
+        "verdict": "covered",
+        "block_id": "section_1",
+        "excerpt": "được xây dựng như một nền tảng tự động hóa toàn diện với trọng tâm là tính mở và khả năng tùy biến thông qua khung framework TypeScript an toàn về kiểu dữ liệu",
+        "rationale": "Section 1 explains the platform's architecture and the use of a type-safe TypeScript framework for pieces.",
+        "correction": "N/A"
+      },
+      {
+        "requirement_id": "K001:2",
+        "verdict": "covered",
+        "block_id": "section_2",
+        "excerpt": "chuyển hóa các gói tích hợp thành các server MCP (Model Context Protocol). Khi bạn đóng góp hoặc tùy chỉnh các 'pieces' này, chúng không chỉ hoạt động trong khuôn khổ các luồng tự động hóa mà còn tự động trở thành các server MCP",
+        "rationale": "Section 2 explicitly describes the MCP conversion and integration with LLMs like Claude and Cursor.",
+        "correction": "N/A"
+      },
+      {
+        "requirement_id": "K002:1",
+        "verdict": "covered",
+        "block_id": "section_3",
+        "excerpt": "cung cấp khả năng tự triển khai hệ thống trong hạ tầng nội bộ hoặc các môi trường cách ly mạng hoàn toàn. Điều này cho phép tổ chức chủ động toàn bộ vòng đời dữ liệu",
+        "rationale": "Section 3 covers self-hosting and network-gapped capabilities for security.",
+        "correction": "N/A"
+      },
+      {
+        "requirement_id": "K002:2",
+        "verdict": "covered",
+        "block_id": "section_4",
+        "excerpt": "cơ chế kiểm soát thủ tục (Human-in-the-loop), cho phép người vận hành thiết lập khoảng thời gian hoãn thực thi hoặc yêu cầu phê duyệt trước khi chuyển sang bước tiếp theo",
+        "rationale": "Section 4 describes the Human-in-the-loop feature and its implementation using the piece framework.",
+        "correction": "N/A"
+      },
+      {
+        "requirement_id": "K003:1",
+        "verdict": "covered",
+        "block_id": "section_5",
+        "excerpt": "Activepieces' Community Edition được phát hành theo giấy phép MIT, cho phép người dùng tự do sử dụng, sửa đổi và triển khai dưới dạng mã nguồn mở. Các tính năng dành riêng cho doanh nghiệp yêu cầu một Commercial License riêng biệt",
+        "rationale": "Section 5 clarifies the licensing distinction between Community MIT and Commercial editions.",
+        "correction": "N/A"
+      }
+    ],
+    "scope_checks": [
+      {
+        "chunk_id": "K001",
+        "verdict": "appropriate",
+        "block_id": "section_1",
+        "rationale": "The content covers the architecture and MCP integration mentioned in the chunk.",
+        "correction": "N/A"
+      },
+      {
+        "chunk_id": "K002",
+        "verdict": "appropriate",
+        "block_id": "section_4",
+        "rationale": "The chunk discusses human-in-the-loop and security, which is addressed in the corresponding sections.",
+        "correction": "N/A"
+      },
+      {
+        "chunk_id": "K003",
+        "verdict": "appropriate",
+        "block_id": "section_5",
+        "rationale": "The chunk discusses the licensing model, which is addressed in section 5.",
+        "correction": "N/A"
+      },
+      {
+        "chunk_id": "K004",
+        "verdict": "omission",
+        "block_id": "section_1",
+        "rationale": "This chunk lists names of contributors, which provides no technical value and is correctly omitted from the editorial content.",
+        "correction": "N/A"
+      },
+      {
+        "chunk_id": "K005",
+        "verdict": "omission",
+        "block_id": "section_1",
+        "rationale": "Contains contributor fragments with no technical information, appropriately omitted.",
+        "correction": "N/A"
+      },
+      {
+        "chunk_id": "K006",
+        "verdict": "omission",
+        "block_id": "section_1",
+        "rationale": "Contains contributor usernames and icons, no technical value, appropriately omitted.",
+        "correction": "N/A"
+      }
+    ],
+    "section_checks": [
+      {
+        "block_id": "section_1",
+        "verdict": "pass",
+        "excerpt": "Các \"pieces\" của Activepieces được phát triển dưới dạng các gói npm độc lập, cho phép lập trình viên tận dụng sức mạnh của TypeScript để tùy biến toàn bộ logic xử lý nghiệp vụ.",
+        "rationale": "Provides a distinct technical rationale for using TypeScript for modular integration development.",
+        "correction": "N/A"
+      },
+      {
+        "block_id": "section_2",
+        "verdict": "pass",
+        "excerpt": "Thay vì viết lại logic tích hợp cho từng mô hình AI riêng biệt, bạn chỉ cần phát triển một lần dưới dạng 'piece', sau đó hệ thống sẽ tự động hóa việc biến nó thành một interface",
+        "rationale": "Explains the specific benefit of MCP integration regarding code reuse for AI models.",
+        "correction": "N/A"
+      },
+      {
+        "block_id": "section_3",
+        "verdict": "pass",
+        "excerpt": "hệ thống vận hành bên trong các mạng bị cô lập (network-gapped) mà vẫn duy trì đầy đủ các tính năng tự động hóa cốt lõi.",
+        "rationale": "Provides specific implementation context for secure deployment environments.",
+        "correction": "N/A"
+      },
+      {
+        "block_id": "section_4",
+        "verdict": "pass",
+        "excerpt": "các tính năng hoãn hoặc chờ duyệt không phải là các mô-đun cứng nhắc gắn sâu trong mã nguồn lõi, mà được phát triển trực tiếp trên cùng một khung framework mở",
+        "rationale": "Clarifies the architectural decision to implement HITL via the piece framework rather than core code modifications.",
+        "correction": "N/A"
+      },
+      {
+        "block_id": "section_5",
+        "verdict": "pass",
+        "excerpt": "Việc quyết định lựa chọn giữa bản Community hay bản doanh nghiệp phụ thuộc vào nhu cầu về các tính năng quản trị chuyên sâu hoặc yêu cầu hỗ trợ kỹ thuật",
+        "rationale": "Provides a clear decision rule for users navigating the licensing model.",
+        "correction": "N/A"
+      }
+    ]
+  }
+}

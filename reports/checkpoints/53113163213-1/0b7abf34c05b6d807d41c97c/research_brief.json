@@ -1,0 +1,155 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "research_brief",
+  "topic": {
+    "product": "Hugging Face Blog",
+    "event": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+    "feature": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+    "category": "emerging",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Hugging Face Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "15b1406b6fd8c56b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "15b1406b6fd8c56b",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "source": "Hugging Face Blog",
+      "source_id": "huggingface",
+      "category": "emerging",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-30T00:00:00.797000+00:00",
+      "updated": null,
+      "accessed": "2027-01-01T08:29:11.517317+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "huggingface.co",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [
+    "Research evidence excerpt is not grounded"
+  ],
+  "data": {
+    "audience": "Lập trình viên và kỹ sư AI đang tìm kiếm phương pháp kết nối LLM với dữ liệu mở quy mô lớn mà không làm quá tải ngữ cảnh.",
+    "reader_problem": "Làm thế nào để agent AI tìm kiếm và trích xuất dữ liệu từ các nguồn mở phức tạp mà không cần mã hóa cứng từng API hoặc nhét hàng nghìn mô tả công cụ vào cửa sổ ngữ cảnh?",
+    "distinct_angle": "Phân tích cơ chế kỹ thuật của Agentic Resource Discovery 1.0, Open Knowledge Format (OKF) và dịch vụ Banyan trong việc tối ưu hóa hiệu suất truy vấn dữ liệu cho AI agent.",
+    "findings": [
+      {
+        "statement": "Agentic Resource Discovery (ARD) 1.0 chuẩn hóa cách agent tìm kiếm dữ liệu, MCP server và skill thông qua AI Catalog.",
+        "evidence_ids": [
+          "15b1406b6fd8c56b"
+        ],
+        "excerpt": "ARD reaches 1.0 , stabilizing the protocol around three core pieces:",
+        "excerpt_source_id": "15b1406b6fd8c56b",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Open Knowledge Format (OKF) mô tả dữ liệu bằng Markdown và frontmatter giúp mô hình ngôn ngữ đọc trực tiếp thông tin biến, đơn vị và cách truy vấn.",
+        "evidence_ids": [
+          "15b1406b6fd8c56b"
+        ],
+        "excerpt": "that language models read naturally. To put ARD 1.0 and OKF to work together, we're",
+        "excerpt_source_id": "15b1406b6fd8c56b",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Dịch vụ Banyan cung cấp quyền truy cập hơn 125.000 biến công khai từ nhiều tổ chức như SEC, World Bank và Eurostat thông qua giao thức ARD.",
+        "evidence_ids": [
+          "15b1406b6fd8c56b"
+        ],
+        "excerpt": "We're starting with over 125,000 variables spanning companies, countries, states, counties, industries, and ocean regions, described at the level of individual variables so an agent lands on the exact measure it needs rather than a top-level portal:",
+        "excerpt_source_id": "15b1406b6fd8c56b",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Việc tích hợp live discovery giúp giảm đáng kể thời gian, số lượng token ngữ cảnh và chi phí suy luận của AI agent trong các thử nghiệm.",
+        "evidence_ids": [
+          "15b1406b6fd8c56b"
+        ],
+        "excerpt": "Across 18 multi-step public-data questions (five runs per model, 720 attempts per setup), giving agents live discovery cut",
+        "excerpt_source_id": "15b1406b6fd8c56b",
+        "certainty": "verified"
+      }
+    ],
+    "uncertainties": [
+      "Hiệu năng thực tế khi mở rộng quy mô danh mục dữ liệu riêng tư lớn chưa được đo lường ngoài các thử nghiệm công bố.",
+      "Khả năng tương thích dài hạn với các tiêu chuẩn danh mục dữ liệu khác ngoài AI Catalog và OKF."
+    ],
+    "outline": [
+      "Bài toán quá tải ngữ cảnh và hạn chế của việc mã hóa cứng API cho AI agent",
+      "Giao thức Agentic Resource Discovery 1.0 và mô hình Open Knowledge Format (OKF)",
+      "Khám phá dịch vụ Banyan và kho dữ liệu hơn 125.000 biến công khai",
+      "Đánh giá hiệu quả chi phí, thời gian và độ chính xác qua các số liệu thử nghiệm",
+      "Cách cấu hình client MCP để kết nối với không gian tìm kiếm dữ liệu"
+    ],
+    "practical_examples": [
+      "Truy vấn dữ liệu chi tiêu R&D của doanh nghiệp so với tổng sản phẩm quốc nội của một quốc gia thông qua công cụ search_datasets.",
+      "Tạo mô tả OKF từ danh mục siêu dữ liệu kho dữ liệu nội bộ."
+    ],
+    "editorial_risks": [
+      "Hiểu nhầm ARF 1.0 là một kho lưu trữ dữ liệu thay vì một giao thức chuẩn hóa tìm kiếm.",
+      "Nhầm lẫn giữa việc sao chép bảng dữ liệu thực tế và việc mô tả nguồn dữ liệu bằng OKF."
+    ],
+    "source_assessment": "Nguồn chính thức từ Hugging Face Blog cung cấp thông tin chi tiết, kỹ thuật và có các số liệu thử nghiệm cụ thể về ARD 1.0 và Banyan.",
+    "workflow_goal": "Kết nối client MCP với danh mục tìm kiếm dữ liệu công khai để agent truy xuất biến chính xác.",
+    "workflow_plan": [
+      "Xác định client MCP hỗ trợ cấu hình điểm cuối.",
+      "Trỏ client MCP đến URL không gian Hugging Face được cung cấp.",
+      "Kiểm tra khả năng tìm kiếm biến dữ liệu mà không cần khóa API riêng."
+    ],
+    "trend_assessment": "Công nghệ chuẩn hóa tìm kiếm tài nguyên cho AI agent đang nhận được sự quan tâm lớn khi các mô hình cần tiếp cận dữ liệu cấu trúc trực tiếp.",
+    "reader_outcome": "Độc giả nắm được cách thức hoạt động của ARD 1.0 và OKF, đồng thời biết cách tích hợp Banyan vào agent của mình để tối ưu hóa truy vấn dữ liệu.",
+    "must_answer": [
+      "ARD 1.0 giải quyết vấn đề gì cho AI agent?",
+      "Open Knowledge Format (OKF) khác biệt thế nào so với việc cào trang web hoặc truyền tài liệu thủ công?"
+    ],
+    "practical_scenario": "Một lập trình viên muốn agent tự động tra cứu chỉ số kinh tế vĩ mô mà không cần nạp sẵn tài liệu API phức tạp vào ngữ cảnh.",
+    "verification_plan": "Kiểm tra kết quả trả về từ công cụ search_datasets của Banyan xem có khớp với các mẫu bản ghi dữ liệu OKF và thuộc tính nguồn hay không.",
+    "excluded_claims": [
+      "Các tuyên bố về hiệu năng tuyệt đối trên mọi mô hình chưa được kiểm chứng độc lập ngoài phạm vi bài viết."
+    ],
+    "seo_primary_keyword": "Agentic Resource Discovery 1.0",
+    "seo_secondary_keywords": [
+      "Banyan Hugging Face",
+      "Open Knowledge Format",
+      "MCP client search datasets"
+    ],
+    "seo_search_intent": "Informational"
+  }
+}

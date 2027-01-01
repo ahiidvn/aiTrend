@@ -1,0 +1,295 @@
+{
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "feature": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "37abc29db99404e1",
+      "b03f81d279930ba0"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "claims": [
+    {
+      "claim": "GitHub Agentic Workflows cho phép chạy agent trong GitHub Actions để xử lý các công việc lặp lại như quản lý issue.",
+      "source_id": "37abc29db99404e1",
+      "excerpt": "approach: run a coding agent in GitHub Actions to help with recurring jobs like sorting incoming issues or keeping documentation"
+    },
+    {
+      "claim": "GitHub Agentic Workflows cho phép chạy tác nhân AI trong GitHub Actions để xử lý các công việc lặp lại như quản lý issue hoặc cập nhật tài liệu.",
+      "source_id": "37abc29db99404e1",
+      "excerpt": "approach: run a coding agent in GitHub Actions to help with recurring jobs like sorting incoming issues or keeping documentation"
+    },
+    {
+      "claim": "GitHub Copilot SDK cho phép lập trình viên tạo ra tác nhân có khả năng lập kế hoạch, gọi công cụ và chỉnh sửa tệp.",
+      "source_id": "37abc29db99404e1",
+      "excerpt": "the GitHub Copilot SDK lets you give it an agent that can plan a task, call tools, and edit files."
+    },
+    {
+      "claim": "Fuzzing Taskflow tự động xác định điểm vào, phân tích build, tạo harness, chạy AFL++ và viết báo cáo lỗi mà không cần con người theo dõi.",
+      "source_id": "b03f81d279930ba0",
+      "excerpt": "it does the rest: it identifies the suitable entrypoints, analyzes the build system, writes the harnesses, runs AFL++, reads the"
+    },
+    {
+      "claim": "Fuzzing Taskflow chạy các lệnh build tùy ý trên host, nên cần chạy trong môi trường disposable để tránh rủi ro bảo mật.",
+      "source_id": "b03f81d279930ba0",
+      "excerpt": "between. A prompt-injected agent could, in principle, do anything your user can. So please run it only inside a disposable"
+    },
+    {
+      "claim": "Vòng lặp sử dụng cơ chế phát hiện cao nguyên để dừng lại khi hai vòng lặp liên tiếp có mức tăng dưới ngưỡng cấu hình một phần trăm độ bao phủ dòng mã.",
+      "source_id": "b03f81d279930ba0",
+      "excerpt": "Here, the loop uses plateau detection : once two consecutive iterations each gain less than a configurable threshold (1% absolute"
+    },
+    {
+      "claim": "Việc lưu trữ các đối tượng Git bất biến không đòi hỏi các bên ghi phải phối hợp với nhau, nhưng việc cập nhật một nhánh hoặc thẻ thì có.",
+      "source_id": "37abc29db99404e1",
+      "excerpt": "Storing immutable Git objects doesn't require writers to coordinate, but updating a branch or tag does. For the bigger picture"
+    },
+    {
+      "claim": "Tác nhiệm chạy trực tiếp trên host không có container nên cần môi trường disposable như Codespace hoặc máy ảo.",
+      "source_id": "b03f81d279930ba0",
+      "excerpt": "between. A prompt-injected agent could, in principle, do anything your user can. So please run it only inside a disposable"
+    },
+    {
+      "claim": "Cơ chế plateau detection dừng vòng lặp fuzzing khi độ bao phủ đạt ngưỡng tăng dưới 1% để tránh lãng phí tài nguyên.",
+      "source_id": "b03f81d279930ba0",
+      "excerpt": "once two consecutive iterations each gain less than a configurable threshold (1% absolute line coverage by default), the loop"
+    }
+  ],
+  "limitations": [
+    "Khả năng thích ứng của các agents với các hệ thống build tùy chỉnh phức tạp chưa được xác minh ngoài các ví dụ tiêu chuẩn.",
+    "Rủi ro bảo mật từ các lệnh build được agent chọn chạy trực tiếp trên host vẫn tồn tại nếu không sử dụng môi trường cô lập.",
+    "Hiệu suất thực tế khi chạy ở quy mô hàng ngàn tác nhân đồng thời vẫn là một thử thách về kiến trúc.",
+    "Bài viết dựa trên tài liệu của dự án hoặc nhà phát triển; chưa có kiểm chứng độc lập cho các nhận định về sản phẩm."
+  ],
+  "editorial_notes": [
+    "Bài viết tập trung vào các tính năng chính thức từ GitHub Blog năm 2026, tránh các suy đoán về dự án thử nghiệm chưa GA.",
+    "Giọng văn nhấn mạnh vào trách nhiệm của lập trình viên trong việc quản lý và nghiệm thu kết quả từ AI."
+  ],
+  "research_brief": {
+    "audience": "Lập trình viên và kỹ sư DevOps muốn hiểu cách ứng dụng tác nhân AI (AI agents) vào tự động hóa quy trình phần mềm.",
+    "reader_problem": "Độc giả bối rối trước các thông tin rời rạc về AI agents và Git, không biết làm sao để áp dụng chúng một cách thực tế vào quy trình công việc hiện tại mà không gây gián đoạn.",
+    "distinct_angle": "Phân tích tư duy thiết kế hệ thống từ các trường hợp thực tế của GitHub trong năm 2026, nhấn mạnh vào việc kết hợp giữa AI và cấu trúc Git thay vì chỉ sử dụng công cụ một cách cô lập.",
+    "findings": [
+      {
+        "statement": "GitHub Agentic Workflows cho phép triển khai tác nhân AI trực tiếp trong GitHub Actions để xử lý các công việc lặp lại như quản lý issue hoặc cập nhật tài liệu.",
+        "evidence_ids": [
+          "37abc29db99404e1"
+        ],
+        "excerpt": "GitHub Agentic Workflows takes a different approach: run a coding agent in GitHub Actions to help with recurring jobs",
+        "excerpt_source_id": "37abc29db99404e1",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Fuzzing Taskflow tự động hóa quy trình tìm kiếm lỗi bằng cách xác định điểm vào, tạo harness, chạy AFL++ và thực hiện phân tích lỗ hổng mà không cần sự can thiệp của con người.",
+        "evidence_ids": [
+          "b03f81d279930ba0"
+        ],
+        "excerpt": "writes a vulnerability report for each unique bug, all without a human babysitting it. The Fuzzing Taskflow",
+        "excerpt_source_id": "b03f81d279930ba0",
+        "certainty": "verified"
+      },
+      {
+        "statement": "Cơ chế fuzzing sử dụng 'phát hiện cao nguyên' (plateau detection) để tự dừng khi hiệu suất đạt tới ngưỡng giảm dần, cụ thể là dưới 1% độ bao phủ dòng mã.",
+        "evidence_ids": [
+          "b03f81d279930ba0"
+        ],
+        "excerpt": "once two consecutive iterations each gain less than a configurable threshold (1% absolute line coverage by default), the loop",
+        "excerpt_source_id": "b03f81d279930ba0",
+        "certainty": "verified"
+      }
+    ],
+    "uncertainties": [
+      "Hiệu năng thực tế của các tác nhân AI khi chạy trên các dự án mã nguồn đóng có kích thước cực lớn chưa được xác định rõ.",
+      "Khả năng tương thích của các mô hình LLM bên ngoài với framework GitHub Security Lab Taskflow Agent ngoài các ví dụ đã nêu."
+    ],
+    "outline": [
+      "Nhìn lại xu hướng tự động hóa bằng AI trong năm 2026",
+      "Phân loại tác nhân: Khi nào dùng GitHub Actions Agent và khi nào dùng Copilot SDK",
+      "Cơ chế tự động hóa quy trình: Bài học từ Fuzzing Taskflow",
+      "Kiến trúc Git và bài toán phối hợp hàng ngàn tác nhân",
+      "Quy trình nghiệm thu và kiểm soát chất lượng do AI thực hiện"
+    ],
+    "practical_examples": [
+      "Sử dụng Fuzzing Taskflow để tự động tìm lỗi trong dự án mã nguồn mở nhỏ (ví dụ: cJSON).",
+      "Cấu hình GitHub Actions để tự động phân loại issue dựa trên nhãn và nội dung."
+    ],
+    "editorial_risks": [
+      "Người đọc có thể nhầm lẫn giữa các dự án thử nghiệm (như HydraFusion) và các tính năng đã ổn định.",
+      "Việc hiểu sai về sự an toàn khi để AI thực thi các lệnh build tùy ý trên môi trường host."
+    ],
+    "source_assessment": "Các nguồn đều từ GitHub Blog, cung cấp thông tin chính thức về các công cụ và triết lý kỹ thuật. Đây là nguồn chính thống, không cần đối chiếu độc lập cho các mô tả tính năng.",
+    "workflow_goal": "Giúp người đọc tự động hóa quy trình kiểm thử hoặc quản lý công việc lặp lại bằng các công cụ tác nhân AI của GitHub.",
+    "workflow_plan": [
+      "Xác định loại công việc lặp lại hoặc điểm cần kiểm thử trong repo.",
+      "Lựa chọn giữa GitHub Agentic Workflows (dành cho quản lý repo) hoặc Fuzzing Taskflow (dành cho bảo mật code).",
+      "Chạy smoke test với các dự án nhỏ trước khi triển khai rộng.",
+      "Cấu hình các ngưỡng (threshold) để kiểm soát tài nguyên và thời gian chạy của AI."
+    ],
+    "trend_assessment": "Xu hướng sử dụng tác nhân AI trong coding đang chuyển dịch từ hỗ trợ viết code sang tự động hóa quy trình vận hành và bảo mật sâu, như được phản ánh qua các blog post phổ biến nhất năm 2026.",
+    "reader_outcome": "Độc giả hiểu rõ kiến trúc vận hành của AI agents và có thể tự tin áp dụng chúng để tối ưu hóa công việc thay vì chỉ sử dụng như một trợ lý viết code.",
+    "must_answer": [
+      "Làm sao để đảm bảo các thay đổi từ nhiều tác nhân AI không xung đột trong Git?",
+      "Các ngưỡng cấu hình nào cần thiết để tránh việc AI tiêu tốn quá mức tài nguyên khi tự động hóa?"
+    ],
+    "practical_scenario": "Độc giả muốn tự động quét lỗ hổng trong repo dự án C/C++ cá nhân. Input: slug repo (tukaani-project/xz). Output: báo cáo lỗi sau khi AI tự chạy build và fuzzing. Xác minh: kiểm tra các tệp báo cáo lỗ hổng được tạo ra bởi Taskflow.",
+    "verification_plan": "Xác nhận bằng cách quan sát đầu ra của quy trình tự động, so sánh với báo cáo bao phủ (coverage report) và kiểm tra lại các commit/issue được tạo ra bởi tác nhân AI trong repo thử nghiệm.",
+    "excluded_claims": [
+      "Không khẳng định AI có thể thay thế hoàn toàn con người trong việc triaging lỗi.",
+      "Không cam kết tính ổn định tuyệt đối của các dự án đang trong giai đoạn thử nghiệm hoặc nghiên cứu."
+    ],
+    "seo_primary_keyword": "tự động hóa với coding agents",
+    "seo_secondary_keywords": [
+      "github agentic workflows",
+      "fuzzing taskflow",
+      "git architecture"
+    ],
+    "seo_search_intent": "Informational"
+  },
+  "editorial_plan": {
+    "thesis": "Việc ứng dụng coding agents và các luồng tự động hóa như Fuzzing Taskflow giúp giảm bớt các công việc lặp lại trong quy trình phát triển phần mềm, nhưng đòi hỏi lập trình viên phải thiết lập môi trường cách ly chặt chẽ và cấu hình ngưỡng dừng phù hợp để tránh rủi ro bảo mật và lãng phí tài nguyên.",
+    "reader_decision": "Lựa chọn công cụ tự động hóa phù hợp cho quy trình (GitHub Agentic Workflows cho quản lý repository hoặc Fuzzing Taskflow cho bảo mật) và quyết định cấu hình môi trường chạy an toàn.",
+    "counterargument": "Nhiều kỹ sư cho rằng việc để AI tự động thực thi các lệnh build và fuzzing trực tiếp trên host mà không có container ngăn cách sẽ tiềm ẩn rủi ro bảo mật lớn nếu agent bị prompt injection.",
+    "tradeoff": "Đánh đổi giữa sự tiện lợi, tự động hóa toàn diện của tác nhân AI trong việc viết harness và phân tích lỗi với rủi ro bảo mật khi chạy lệnh tùy ý trên host và nguy cơ tiêu tốn tài nguyên tính toán nếu không đặt ngưỡng dừng.",
+    "original_contribution": "Đề xuất quy trình nghiệm thu và kiểm soát khi chạy tác nhân AI: từ việc chạy smoke test trên dự án nhỏ (như cJSON), thiết lập môi trường dùng một lần (Disposable Codespace/VM không có quyền nâng cao), cho đến cấu hình ngưỡng dừng plateau detection để kiểm soát chi phí.",
+    "verification_method": "Xác nhận kết quả quy trình tự động thông qua việc kiểm tra các tệp báo cáo lỗ hổng do tác nhân AI tạo ra, đối chiếu báo cáo độ bao phủ dòng mã và quan sát trạng thái commit hoặc issue trong môi trường thử nghiệm.",
+    "finding_assessments": [
+      {
+        "finding_index": 0,
+        "verdict": "supported",
+        "safe_statement": "",
+        "boundary": "",
+        "rationale": "Nguồn chính thức GitHub Blog (37abc29db99404e1) xác nhận GitHub Agentic Workflows chạy trong GitHub Actions để hỗ trợ các công việc lặp lại như quản lý issue hoặc cập nhật tài liệu."
+      },
+      {
+        "finding_index": 1,
+        "verdict": "supported",
+        "safe_statement": "",
+        "boundary": "",
+        "rationale": "Nguồn GitHub Blog (b03f81d279930ba0) mô tả rõ Fuzzing Taskflow tự động hóa quy trình tìm kiếm lỗi cho C/C++ projects, từ việc xác định điểm vào, tạo harness, chạy AFL++ đến viết báo cáo lỗ hổng."
+      },
+      {
+        "finding_index": 2,
+        "verdict": "supported",
+        "safe_statement": "",
+        "boundary": "",
+        "rationale": "Nguồn (b03f81d279930ba0) nêu rõ cơ chế plateau detection dừng vòng lặp khi hai iteration liên tiếp đạt mức tăng dưới ngưỡng cấu hình (mặc định 1% độ bao phủ dòng mã)."
+      }
+    ],
+    "excluded_claims": [
+      "Không khẳng định AI có thể thay thế hoàn toàn con người trong việc triaging lỗi.",
+      "Không cam kết tính ổn định tuyệt đối của các dự án đang trong giai đoạn thử nghiệm hoặc nghiên cứu."
+    ],
+    "scope_revisions": [],
+    "knowledge_map": {
+      "chunks": [
+        {
+          "chunk_id": "K001",
+          "disposition": "core",
+          "rationale": "Explains how the GitHub Copilot SDK allows integrating agents into repositories and apps to perform planning, tool calling, and file editing.",
+          "requirements": [
+            {
+              "explanation": "Integrating an agent using the SDK to enable planning, tool calls, and file editing.",
+              "source_id": "37abc29db99404e1",
+              "excerpt": "a tool of your own, the GitHub Copilot SDK lets you give it an agent that can plan a task,",
+              "terms": [
+                "GitHub Copilot SDK"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K002",
+          "disposition": "core",
+          "rationale": "Describes GitHub Agentic Workflows running within GitHub Actions for recurring maintenance jobs like sorting issues and documentation updates.",
+          "requirements": [
+            {
+              "explanation": "Running coding agents via GitHub Actions for automated recurring tasks.",
+              "source_id": "37abc29db99404e1",
+              "excerpt": "Agentic Workflows takes a different approach: run a coding agent in GitHub Actions to help with recurring jobs like sorting",
+              "terms": [
+                "GitHub Agentic Workflows",
+                "GitHub Actions"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K003",
+          "disposition": "context",
+          "rationale": "Provides complementary lists of practical reads, migration stories, and Git updates for context without central architecture mechanics.",
+          "requirements": []
+        },
+        {
+          "chunk_id": "K004",
+          "disposition": "core",
+          "rationale": "Details the fundamental difference between storing immutable objects versus updating branches or tags in Git storage architecture.",
+          "requirements": [
+            {
+              "explanation": "Distinguishing coordination requirements between storing immutable objects and updating branches or tags.",
+              "source_id": "37abc29db99404e1",
+              "excerpt": "Storing immutable Git objects doesn't require writers to coordinate, but updating a branch or tag does. For the bigger picture",
+              "terms": [
+                "Git"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dossier": {
+    "source_count": 2,
+    "independent_publishers": [
+      "github"
+    ],
+    "official_count": 2,
+    "observed_signals": []
+  },
+  "workflow_steps": [
+    {
+      "kind": "action",
+      "title": "Thiết lập môi trường an toàn",
+      "input": "Disposable Codespace hoặc máy ảo (VM) không có quyền root",
+      "prompt": "Không áp dụng",
+      "expected_output": "Môi trường sạch, cách ly hoàn toàn với máy host chính",
+      "validation": "Kiểm tra quyền truy cập của người dùng hiện tại",
+      "handoff": "Chuyển sang bước chạy fuzzing"
+    },
+    {
+      "kind": "command",
+      "title": "Chạy smoke test fuzzing",
+      "input": "Repo đích: DaveGamble/cJSON",
+      "prompt": "./scripts/fuzzing/run_fuzzing.sh DaveGamble/cJSON",
+      "expected_output": "Quy trình fuzzing tự động hoàn tất và tạo báo cáo lỗ hổng (vulnerability reports) ở định dạng markdown trong thư mục đầu ra",
+      "validation": "Kiểm tra sự hiện diện của các tệp báo cáo markdown (.md) trong thư mục kết quả sau khi script dừng hoạt động",
+      "handoff": "Sử dụng các báo cáo đã tạo để xem xét verdict cho từng lỗi và đối chiếu với độ bao phủ dòng mã của dự án"
+    }
+  ]
+}

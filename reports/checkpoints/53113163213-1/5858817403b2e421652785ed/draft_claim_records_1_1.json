@@ -1,0 +1,129 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_claim_records_1_1",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "feature": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "37abc29db99404e1",
+      "b03f81d279930ba0"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "37abc29db99404e1",
+      "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+      "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-30T16:00:00+00:00",
+      "updated": "2026-12-30T16:00:00+00:00",
+      "accessed": "2027-01-01T08:29:11.870169+00:00",
+      "author": "Natalie Guevara",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/application-security/ai-powered-fuzzing-with-the-github-security-lab-taskflow-agent/"
+      ]
+    },
+    {
+      "id": "b03f81d279930ba0",
+      "url": "https://blog.github.com/security/application-security/ai-powered-fuzzing-with-the-github-security-lab-taskflow-agent/",
+      "title": "AI-powered fuzzing with the GitHub Security Lab Taskflow Agent",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-09-24T18:26:12+00:00",
+      "updated": "2026-09-24T18:26:15+00:00",
+      "accessed": "2027-01-01T08:44:47.986553+00:00",
+      "author": "Natalie Guevara",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "selections": [
+      {
+        "claim_index": 0,
+        "anchor_id": "c1",
+        "verdict": "supported",
+        "rationale": "Source confirms GitHub Agentic Workflows run coding agents in Actions to automate recurring repository tasks."
+      },
+      {
+        "claim_index": 2,
+        "anchor_id": "c3",
+        "verdict": "supported",
+        "rationale": "Source explicitly lists identifying entrypoints, analyzing build, writing harnesses, running AFL++, and reporting bugs as automated steps."
+      },
+      {
+        "claim_index": 3,
+        "anchor_id": "c1",
+        "verdict": "supported",
+        "rationale": "Source warns that arbitrary commands run on the host and advises using a disposable environment for security."
+      },
+      {
+        "claim_index": 4,
+        "anchor_id": "c1",
+        "verdict": "supported",
+        "rationale": "Source defines plateau detection stopping the loop when two iterations gain less than a one percent threshold."
+      },
+      {
+        "claim_index": 5,
+        "anchor_id": "c1",
+        "verdict": "supported",
+        "rationale": "Source advises using disposable environments because tasks run directly on the host without container isolation."
+      }
+    ]
+  }
+}

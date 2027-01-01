@@ -1,0 +1,329 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "prewrite_integrity",
+  "topic": {
+    "product": "Hugging Face Blog",
+    "event": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+    "feature": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+    "category": "emerging",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Hugging Face Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "15b1406b6fd8c56b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "15b1406b6fd8c56b",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "source": "Hugging Face Blog",
+      "source_id": "huggingface",
+      "category": "emerging",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-30T00:00:00.797000+00:00",
+      "updated": null,
+      "accessed": "2027-01-01T08:29:11.517317+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "huggingface.co",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "thesis": "Agentic Resource Discovery 1.0 và định dạng OKF giúp AI agent tìm kiếm dữ liệu mở linh hoạt qua danh mục chuẩn hóa thay vì phải mã hóa cứng API hay nhồi nhét tài liệu cồng kềnh vào ngữ cảnh.",
+    "reader_decision": "Lựa chọn tích hợp điểm cuối Banyan MCP vào môi trường agent để tối ưu hóa truy xuất dữ liệu mở mà không cần nạp sẵn tài liệu API thủ công.",
+    "counterargument": "Việc phụ thuộc vào một giao thức danh mục bên ngoài có thể tạo thêm điểm nghẽn mạng và độ trễ nếu dịch vụ lưu trữ gặp sự cố hoặc thay đổi cấu trúc.",
+    "tradeoff": "Đánh đổi việc phải cấu hình kết nối MCP client mới để đổi lại việc tiết kiệm đáng kể token ngữ cảnh và thời gian suy luận cho agent.",
+    "original_contribution": "Đề xuất quy trình kết nối MCP client trực tiếp tới không gian tìm kiếm Banyan trên Hugging Face để agent tự động tra cứu biến dữ liệu mà không cần khóa API.",
+    "verification_method": "Kiểm tra kết quả trả về từ công cụ search_datasets của Banyan xem có khớp với các mẫu bản ghi dữ liệu OKF và thuộc tính nguồn hay không trong môi trường thử nghiệm giả định.",
+    "finding_assessments": [
+      {
+        "finding_index": 0,
+        "verdict": "supported",
+        "safe_statement": "Agentic Resource Discovery (ARD) 1.0 chuẩn hóa cách agent tìm kiếm dữ liệu, MCP server và skill thông qua AI Catalog.",
+        "boundary": "",
+        "rationale": "Nguồn chính thức xác nhận ARD 1.0 ổn định xung quanh các thành phần chuẩn hóa AI Catalog, JSON-LD và liên kết bằng chứng."
+      },
+      {
+        "finding_index": 1,
+        "verdict": "supported",
+        "safe_statement": "Open Knowledge Format (OKF) mô tả dữ liệu bằng Markdown và frontmatter giúp mô hình ngôn ngữ đọc trực tiếp thông tin biến và cách truy vấn.",
+        "boundary": "",
+        "rationale": "Nguồn chính thức nêu rõ OKF mô tả dữ liệu bằng Markdown và frontmatter mà ngôn ngữ lớn đọc tự nhiên."
+      },
+      {
+        "finding_index": 2,
+        "verdict": "supported",
+        "safe_statement": "Banyan bắt đầu với hơn 125.000 biến trải rộng trên các công ty, quốc gia, tiểu bang, quận, ngành và khu vực đại dương.",
+        "boundary": "",
+        "rationale": "Được xác nhận trực tiếp từ đoạn trích nguồn chính thức về số lượng biến ban đầu của Banyan."
+      },
+      {
+        "finding_index": 3,
+        "verdict": "supported",
+        "safe_statement": "Việc tích hợp live discovery giúp giảm thời gian, số lượng token ngữ cảnh và chi phí suy luận trong các thử nghiệm công bố.",
+        "boundary": "Dựa trên các bài kiểm thử đa bước cụ thể được trích dẫn trong tài liệu nguồn.",
+        "rationale": "Nguồn cung cấp số liệu chi tiết từ các thử nghiệm công bố về thời gian, token và chi phí."
+      }
+    ],
+    "excluded_claims": [
+      "Hiệu năng tuyệt đối trên mọi mô hình chưa được kiểm chứng độc lập ngoài phạm vi bài viết.",
+      "Các tuyên bố về chi phí và độ ổn định áp dụng cho mọi môi trường triển khai thực tế."
+    ],
+    "scope_revisions": [],
+    "knowledge_map": {
+      "chunks": [
+        {
+          "chunk_id": "K001",
+          "disposition": "core",
+          "rationale": "Phân tích chi tiết về cơ chế hoạt động của ARD 1.0, định dạng OKF và dịch vụ Banyan giúp AI agent truy vấn dữ liệu mở hiệu quả.",
+          "requirements": [
+            {
+              "explanation": "Agentic Resource Discovery (ARD) 1.0 và Open Knowledge Format (OKF) cung cấp phương chuẩn hóa cho agent tìm kiếm và sử dụng dữ liệu.",
+              "source_id": "15b1406b6fd8c56b",
+              "excerpt": "World's Open Data TL;DR: Agentic Resource Discovery (ARD) 1.0 and the Open Knowledge Format (OKF) give agents a standard way",
+              "terms": [
+                "Agentic Resource Discovery",
+                "ARD",
+                "Open Knowledge Format",
+                "OKF"
+              ]
+            },
+            {
+              "explanation": "Banyan là dịch vụ khám phá xây dựng trên ARD và OKF, bao phủ hơn 125.000 biến công khai từ các nhà phát hành lớn.",
+              "source_id": "15b1406b6fd8c56b",
+              "excerpt": "to find and use data. Banyan , a discovery service built on both, covers over 125,000 public variables from publishers",
+              "terms": [
+                "Banyan",
+                "SEC",
+                "World Bank",
+                "Eurostat",
+                "US Census"
+              ]
+            },
+            {
+              "explanation": "Mô tả nguồn dữ liệu bằng OKF thay vì sao chép bảng gốc giúp agent tìm đúng biến và lấy số liệu trực tiếp từ nhà phát hành.",
+              "source_id": "15b1406b6fd8c56b",
+              "excerpt": "Census. It describes data sources in OKF rather than copying the underlying tables, so agents can find the exact variable",
+              "terms": [
+                "OKF"
+              ]
+            },
+            {
+              "explanation": "ARD 1.0 cho phép tìm kiếm máy chủ MCP, kỹ năng agent và Spaces lúc runtime thay vì mã hóa cứng hoặc nhồi nhét cấu hình.",
+              "source_id": "15b1406b6fd8c56b",
+              "excerpt": "agents a standard way to search for MCP servers, Agent Skills, and Spaces at runtime rather than hardcoding every capability",
+              "terms": [
+                "MCP",
+                "Agent Skills",
+                "Spaces"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K002",
+          "disposition": "core",
+          "rationale": "The Open Knowledge Format (OKF) provides a machine-readable data structure for agents to understand and interact with statistical data sources.",
+          "requirements": [
+            {
+              "explanation": "OKF allows for the attachment of metadata fields like okf:* for statistical and financial concepts within the AI Catalog structure.",
+              "source_id": "15b1406b6fd8c56b",
+              "excerpt": "typed metadata—such as okf:* fields for statistical tables and financial concepts—that registries",
+              "terms": [
+                "OKF",
+                "AI Catalog",
+                "JSON-LD"
+              ]
+            },
+            {
+              "explanation": "OKF acts as a discovery layer describing how to query data, its units, and provenance without embedding the raw data.",
+              "source_id": "15b1406b6fd8c56b",
+              "excerpt": "describes tools and Skills describe instructions, OKF describes data —what a variable measures, its units and caveats, where it comes",
+              "terms": [
+                "OKF"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K003",
+          "disposition": "core",
+          "rationale": "Banyan acts as a discovery service that leverages ARD 1.0 to surface relevant OKF records for agents.",
+          "requirements": [
+            {
+              "explanation": "Banyan enables agents to discover public data variables by returning OKF records rather than scraped documents.",
+              "source_id": "15b1406b6fd8c56b",
+              "excerpt": "web page or a pre-chunked passage, Banyan returns the matching OKF data records —concise variable cards paired with source-level access",
+              "terms": [
+                "Banyan",
+                "OKF",
+                "ARD 1.0"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K004",
+          "disposition": "core",
+          "rationale": "OKF cards include essential implementation details, such as URL templates and parsing caveats, enabling agents to call publishers directly.",
+          "requirements": [
+            {
+              "explanation": "OKF records include source-level access templates and specific filing caveats required for correct API querying.",
+              "source_id": "15b1406b6fd8c56b",
+              "excerpt": "URL template, and filing caveats in hand—plus the corresponding OKF cards for",
+              "terms": [
+                "OKF",
+                "SEC",
+                "World Bank"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K005",
+          "disposition": "context",
+          "rationale": "This chunk provides anecdotal evidence and performance result examples that confirm the efficacy of the ARD/Banyan approach explained in other chunks.",
+          "requirements": []
+        },
+        {
+          "chunk_id": "K006",
+          "disposition": "core",
+          "rationale": "The use of live discovery via ARD 1.0 significantly improves agent efficiency and reduces operational costs compared to internalizing schemas.",
+          "requirements": [
+            {
+              "explanation": "Implementing live discovery eliminates the need for retraining or hardcoding schema knowledge within model weights.",
+              "source_id": "15b1406b6fd8c56b",
+              "excerpt": "needs to sit inside model weights—and adding new data sources requires zero",
+              "terms": [
+                "ARD 1.0"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K007",
+          "disposition": "core",
+          "rationale": "ARD 1.0 architecture allows AI agents to interact with distributed data registries using standardized protocols rather than direct disk access or hardcoded APIs.",
+          "requirements": [
+            {
+              "explanation": "ARD 1.0 standardizes how AI agents discover and interact with registry-managed entries, decoupling the client from the underlying ranking logic.",
+              "source_id": "15b1406b6fd8c56b",
+              "excerpt": "Search can improve under the hood without touching the agent. ARD decouples clients from how a registry ranks entries. As",
+              "terms": [
+                "ARD 1.0"
+              ]
+            },
+            {
+              "explanation": "Deploying ARD 1.0 endpoints allows organizations to expose metadata catalogs while enforcing granular access controls per caller.",
+              "source_id": "15b1406b6fd8c56b",
+              "excerpt": "from your existing warehouse metadata catalog, host an internal ARD 1.0 endpoint behind your firewall that enforces per-caller permissions, and",
+              "terms": [
+                "ARD 1.0",
+                "OKF"
+              ]
+            },
+            {
+              "explanation": "Banyan search uses vector recall combined with decision-model rerankers to improve retrieval precision within the ARD 1.0 protocol.",
+              "source_id": "15b1406b6fd8c56b",
+              "excerpt": "the Space. Pairing vector recall with a small decision-model reranker, as banyan.neuralweb.dev does, pushes retrieval precision higher still while speaking",
+              "terms": [
+                "Banyan",
+                "ARD 1.0"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K008",
+          "disposition": "core",
+          "rationale": "Banyan provides a structured interface for agents to navigate heterogeneous open datasets at the individual variable level.",
+          "requirements": [
+            {
+              "explanation": "Agents use a unified interface to access data that remains distributed across private warehouses and third-party publishers.",
+              "source_id": "15b1406b6fd8c56b",
+              "excerpt": "Your private data stays in your warehouse, open data stays with its publishers, and agents navigate both through one interface.",
+              "terms": [
+                "Banyan"
+              ]
+            },
+            {
+              "explanation": "Data within the system is indexed at the individual variable level to enable precision targeting of specific metrics by agents.",
+              "source_id": "15b1406b6fd8c56b",
+              "excerpt": "spanning companies, countries, states, counties, industries, and ocean regions, described at the level of individual variables so an agent lands",
+              "terms": [
+                "Banyan"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K009",
+          "disposition": "context",
+          "rationale": "Provides a descriptive list of data sources available within the Banyan ecosystem, serving as a non-technical supplement to the mechanism explanation.",
+          "requirements": []
+        },
+        {
+          "chunk_id": "K010",
+          "disposition": "core",
+          "rationale": "Practical integration methods for Banyan and ARD 1.0, including MCP connectivity and local catalog generation.",
+          "requirements": [
+            {
+              "explanation": "Agents can connect to Banyan by configuring an MCP client to use the designated remote Streamable HTTP server.",
+              "source_id": "15b1406b6fd8c56b",
+              "excerpt": "Add https://huggingface-banyan-search.hf.space/mcp as a remote Streamable HTTP server in your MCP client (no API key needed; connection guide ). For",
+              "terms": [
+                "MCP",
+                "Banyan"
+              ]
+            },
+            {
+              "explanation": "Users can generate custom OKF descriptions from internal datasets to federate their own catalogs with Banyan and Hugging Face Discover.",
+              "source_id": "15b1406b6fd8c56b",
+              "excerpt": "Stand up or federate your own catalog. Grab the Space implementation , generate OKF for your internal or domain-specific datasets,",
+              "terms": [
+                "OKF",
+                "Banyan",
+                "Hugging Face Discover"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

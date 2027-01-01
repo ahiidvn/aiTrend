@@ -1,0 +1,89 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_sections_2_a2",
+  "topic": {
+    "product": "activepieces/activepieces",
+    "event": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+    "feature": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+    "category": "prompts",
+    "content_type": "Practical Workflow",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub AI workflow projects"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "1b992a1e33483678"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 9,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "1b992a1e33483678",
+      "url": "https://github.com/activepieces/activepieces",
+      "title": "GitHub - activepieces/activepieces: AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+      "source": "GitHub AI workflow projects",
+      "source_id": "github_workflows",
+      "category": "prompts",
+      "official": false,
+      "reliability": 75,
+      "published": "2022-12-03T02:52:46+00:00",
+      "updated": "2027-01-01T07:24:31+00:00",
+      "accessed": "2027-01-01T08:30:09.604968+00:00",
+      "author": "",
+      "signal": 26418,
+      "publisher": "github:activepieces",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/activepieces/activepieces",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2027-01-01T06:26:57+00:00",
+        "comments": 0,
+        "star_change": 5,
+        "observation_hours": 13.63
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "sections": [
+      {
+        "index": 2,
+        "markdown": "Một trong những điểm thú vị nhất khi làm việc với Activepieces là khả năng chuyển hóa các gói tích hợp thành các server MCP (Model Context Protocol). Khi bạn đóng góp hoặc tùy chỉnh các 'pieces' này, chúng không chỉ hoạt động trong khuôn khổ các luồng tự động hóa mà còn tự động trở thành các server MCP sẵn sàng để kết nối với các mô hình ngôn ngữ lớn (LLM). Điều này mở ra khả năng phối hợp chặt chẽ giữa các tác vụ tự động hóa và năng lực suy luận của AI trong môi trường làm việc thực tế, giúp AI không chỉ là một công cụ tạo văn bản mà còn có thể thực thi các hành động cụ thể thông qua các gói đã được định nghĩa.\n\nThông qua việc tích hợp này, các nền tảng như Claude Desktop, Cursor hay Windsurf có thể trực tiếp tương tác với các công cụ mà bạn đã xây dựng trong Activepieces. Cơ chế này giúp thu hẹp khoảng cách giữa việc cấu hình một luồng công việc tự động và việc thực thi nó thông qua giao diện hội thoại của AI. Thay vì phải chuyển đổi giữa nhiều cửa sổ hay công cụ quản trị khác nhau, bạn có thể tận dụng chính những gói TypeScript đã được xác thực để cung cấp ngữ cảnh hành động cho AI, tạo ra một quy trình vận hành thống nhất và có khả năng kiểm soát cao. Với hơn 280 gói tích hợp hiện có, người dùng có một bộ công cụ phong phú để đưa vào các LLM nhằm hiện thực hóa các tác vụ phức tạp mà không cần rời khỏi môi trường phát triển quen thuộc.\n\nĐiều mình quan tâm ở đây là cách hệ thống tự động hóa này biến đổi từ một nền tảng thực thi tác vụ đơn thuần thành một hệ sinh thái cung cấp ngữ cảnh thực thi cho AI. Việc các gói tích hợp này trở thành server MCP mang lại lợi ích lớn trong việc tái sử dụng code TypeScript. Thay vì viết lại logic tích hợp cho từng mô hình AI riêng biệt, bạn chỉ cần phát triển một lần dưới dạng 'piece', sau đó hệ thống sẽ tự động hóa việc biến nó thành một interface mà các mô hình như Claude Desktop có thể gọi trực tiếp. Đây là một hướng đi thực dụng cho bất kỳ ai đang muốn xây dựng các AI Agent có khả năng can thiệp sâu vào các hệ thống phần mềm mà mình đang vận hành.",
+        "claims": [
+          {
+            "claim": "Các gói tích hợp (pieces) của Activepieces tự động chuyển hóa thành các server MCP để sử dụng với LLM.",
+            "source_id": "1b992a1e33483678",
+            "excerpt": "When you contribute pieces to Activepieces they become automatically available as MCP servers that you can use with LLMs through Claude Desktop, Cursor or Windsurf!"
+          },
+          {
+            "claim": "Hệ thống cung cấp hơn 280 gói tích hợp sẵn sàng làm MCP server.",
+            "source_id": "1b992a1e33483678",
+            "excerpt": "All our pieces (280+) are available as MCP that you can use with LLMs on Claude Desktop, Cursor or Windsurf."
+          }
+        ]
+      }
+    ]
+  }
+}

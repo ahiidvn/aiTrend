@@ -1,0 +1,121 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_sections_3_4_a1",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "feature": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "37abc29db99404e1",
+      "b03f81d279930ba0"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "37abc29db99404e1",
+      "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+      "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-30T16:00:00+00:00",
+      "updated": "2026-12-30T16:00:00+00:00",
+      "accessed": "2027-01-01T08:29:11.870169+00:00",
+      "author": "Natalie Guevara",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/application-security/ai-powered-fuzzing-with-the-github-security-lab-taskflow-agent/"
+      ]
+    },
+    {
+      "id": "b03f81d279930ba0",
+      "url": "https://blog.github.com/security/application-security/ai-powered-fuzzing-with-the-github-security-lab-taskflow-agent/",
+      "title": "AI-powered fuzzing with the GitHub Security Lab Taskflow Agent",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-09-24T18:26:12+00:00",
+      "updated": "2026-09-24T18:26:15+00:00",
+      "accessed": "2027-01-01T08:44:47.986553+00:00",
+      "author": "Natalie Guevara",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "sections": [
+      {
+        "index": 3,
+        "markdown": "Khi tự động hóa các tác nhân AI chạy liên tục, một trong những rủi ro lớn nhất là việc tiêu tốn vô thời hạn tài nguyên tính toán để đổi lấy những cải thiện nhỏ không đáng kể về độ bao phủ mã nguồn. Để giải quyết bài toán này, kiến trúc của các hệ thống tự động cần một điểm dừng rõ ràng dựa trên dữ liệu thực tế thay vì phó mặc vào thời gian chạy thủ công.\n\nTrong các luồng xử lý bảo mật tự động, vòng lặp tối ưu hóa áp dụng cơ chế phát hiện cao nguyên để tự động ngắt quãng khi hiệu suất chạm ngưỡng giảm dần. Cụ thể, hệ thống sẽ theo dõi tiến độ qua từng vòng lặp và đưa ra quyết định dừng lại ngay lập tức khi đạt đến điều kiện cấu hình cho trước.\n\nCơ chế này hoạt động dựa trên nguyên tắc: sau hai vòng lặp liên tiếp mà mức độ tăng trưởng đạt được thấp hơn ngưỡng cấu hình mặc định là một phần trăm độ bao phủ dòng mã tuyệt đối, vòng lặp sẽ tự động kết thúc vì xem như đã chạm điểm bão hòa. Phương pháp này giúp ngăn chặn tình trạng tác nhân tiêu tốn hàng giờ tính toán chỉ để ép ra một tỷ lệ phần trăm nhỏ nhoi cuối cùng, đồng thời tối ưu hóa chi phí vận hành cho hạ tầng thực thi.",
+        "claims": [
+          {
+            "claim": "Vòng lặp sử dụng cơ chế phát hiện cao nguyên để dừng lại khi hai vòng lặp liên tiếp có mức tăng dưới ngưỡng cấu hình một phần trăm độ bao phủ dòng mã.",
+            "source_id": "b03f81d279930ba0",
+            "excerpt": "Here, the loop uses plateau detection : once two consecutive iterations each gain less than a configurable threshold (1% absolute line coverage by default), the loop decides it has hit diminishing returns and moves on."
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "markdown": "Khi hàng nghìn tác nhân cùng thực hiện các thao tác ghi và đẩy dữ liệu lên cùng một kho chứa, cấu trúc hạ tầng lưu trữ bên dưới đóng vai trò quyết định trong việc giải quyết xung đột đồng thời. Không phải mọi thao tác trên hệ thống quản lý phiên bản đều đòi hỏi cơ chế đồng bộ phức tạp giữa các bên tham gia.\n\nViệc lưu trữ các đối tượng bất biến trong cấu trúc Git cho phép nhiều tiến trình ghi dữ liệu độc lập mà không cần phải thực hiện bất kỳ hình thức phối hợp nào giữa các tác nhân. Do các đối tượng này mang tính chất tĩnh và không bị thay đổi sau khi được tạo ra, hệ thống có thể tiếp nhận đồng thời mà không lo ngại về vấn đề ghi đè dữ liệu lẫn nhau.\n\nNgược lại, bài toán sẽ hoàn toàn khác biệt khi các tác nhân cố gắng cập nhật trực tiếp một nhánh hoặc một thẻ tham chiếu. Vì các tham chiếu này đại diện cho một con trỏ có thể thay đổi và di chuyển liên tục, việc ghi nhận trạng thái mới đòi hỏi các cơ chế phối hợp chặt chẽ để đảm bảo tính toàn vẹn của lịch sử phát triển.",
+        "claims": [
+          {
+            "claim": "Việc lưu trữ các đối tượng Git bất biến không đòi hỏi các bên ghi phải phối hợp với nhau, nhưng việc cập nhật một nhánh hoặc thẻ thì có.",
+            "source_id": "37abc29db99404e1",
+            "excerpt": "Storing immutable Git objects doesn't require writers to coordinate, but updating a branch or tag does. For the bigger picture"
+          }
+        ]
+      }
+    ]
+  }
+}

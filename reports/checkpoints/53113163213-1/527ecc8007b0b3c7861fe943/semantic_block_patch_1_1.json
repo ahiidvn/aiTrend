@@ -1,0 +1,213 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "semantic_block_patch_1_1",
+  "topic": {
+    "product": "deepseek-ai/deepseek-harness",
+    "event": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "feature": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "category": "coding",
+    "content_type": "How-to Tutorial",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Agent applications recently pushed"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "88cc18d3d58e4bfd",
+      "0b44a20daa3d1f25",
+      "12de2677d7f8551e"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 13,
+      "utility": 19,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 3
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "88cc18d3d58e4bfd",
+      "url": "https://github.com/deepseek-ai/deepseek-harness",
+      "title": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+      "source": "Agent applications recently pushed",
+      "source_id": "v30_agents_recent",
+      "category": "coding",
+      "official": false,
+      "reliability": 75,
+      "published": "2026-08-13T11:56:32+00:00",
+      "updated": "2027-01-01T08:28:28+00:00",
+      "accessed": "2027-01-01T08:30:05.165492+00:00",
+      "author": "",
+      "signal": 303513,
+      "publisher": "github:deepseek-ai",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/deepseek-ai/deepseek-harness",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2026-12-29T13:05:22+00:00",
+        "comments": 0,
+        "star_change": 174,
+        "observation_hours": 13.63
+      },
+      "technical_links": [
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/README.zh.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/index.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/CONTRIBUTING.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/development.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/AGENTS.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/THIRD_PARTY_NOTICES.md"
+      ]
+    },
+    {
+      "id": "0b44a20daa3d1f25",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md",
+      "title": "deepseek-harness/docs/architecture.md at master · deepseek-ai/deepseek-harness",
+      "source": "Agent applications recently pushed",
+      "source_id": "v30_agents_recent",
+      "category": "coding",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2027-01-01T08:30:21.842856+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:deepseek-ai",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true,
+        "supplemental_official_doc": false,
+        "document_role": "project_documentation"
+      }
+    },
+    {
+      "id": "12de2677d7f8551e",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/README.zh.md",
+      "title": "deepseek-harness/README.zh.md at master · deepseek-ai/deepseek-harness",
+      "source": "Agent applications recently pushed",
+      "source_id": "v30_agents_recent",
+      "category": "coding",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2027-01-01T08:30:22.781580+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:deepseek-ai",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true,
+        "supplemental_official_doc": false,
+        "document_role": "project_documentation"
+      }
+    }
+  ],
+  "validation_errors": [
+    "Patch introduces deterministic content blockers: Deep editorial prose insufficient"
+  ],
+  "data": {
+    "patch": {
+      "metadata": [],
+      "lists": [],
+      "prose": [],
+      "sections": [
+        {
+          "index": 3,
+          "section": {
+            "heading": "Build và chạy từ mã nguồn gốc trên máy cục bộ",
+            "markdown": "Đối với các nhà phát triển muốn can thiệp sâu hơn vào mã nguồn hoặc thiết lập môi trường phát triển đầy đủ, việc clone kho lưu trữ từ GitHub và sử dụng pnpm là phương án chủ động. Quá trình này bắt đầu bằng việc tải toàn bộ mã nguồn về máy, sau đó trình quản lý gói pnpm sẽ thiết lập các thư viện phụ thuộc dựa trên cấu hình dự án.\n\nBạn cần thực hiện các lệnh theo thứ tự để chuẩn bị môi trường và vận hành:\n\n```bash\ngit clone https://github.com/deepseek-ai/deepseek-harness.git\ncd deepseek-harness\npnpm install\npnpm run build\npnpm dsh web\n```\n\nTrong chuỗi thao tác này, lệnh `pnpm install` đóng vai trò thiết lập các thư viện cần thiết vào thư mục cục bộ theo cấu hình của dự án. Tiếp theo, lệnh `pnpm run build` chuẩn bị các sản phẩm biên dịch cho kho lưu trữ, giúp lệnh `pnpm dsh web` vận hành trực tiếp trên các sản phẩm đã build sẵn mà không cần thực hiện lại quá trình biên dịch toàn bộ. Quy trình này giúp tiết kiệm thời gian đáng kể trong các chu kỳ thử nghiệm lặp đi lặp lại.\n\nĐể bắt đầu, bạn cần bảo đảm máy đã cài sẵn Node.js và công cụ quản lý gói pnpm tương thích. Lưu ý rằng dự án đang trong giai đoạn developer preview và lặp rất nhanh, do đó các thay đổi cục bộ chưa được kiểm chứng kỹ lưỡng có thể dẫn đến lỗi tương thích khi framework cập nhật các phiên bản bundle mới từ kho lưu trữ chính thức.",
+            "claims": [
+              {
+                "claim": "Có thể clone mã nguồn DeepSeek Harness từ GitHub để build và chạy trên máy cục bộ.",
+                "source_id": "88cc18d3d58e4bfd",
+                "excerpt": "git clone https://github.com/deepseek-ai/deepseek-harness.git"
+              },
+              {
+                "claim": "Lệnh pnpm run build chuẩn bị các sản phẩm kho lưu trữ và pnpm dsh web sử dụng các sản phẩm đã build mà không cần biên dịch lại.",
+                "source_id": "88cc18d3d58e4bfd",
+                "excerpt": "pnpm run build prepares the repository artifacts. pnpm dsh web uses those built artifacts without rebuilding."
+              },
+              {
+                "claim": "Trình quản lý gói pnpm thiết lập các thư viện phụ thuộc dựa trên cấu hình dự án.",
+                "source_id": "88cc18d3d58e4bfd",
+                "excerpt": "pnpm install"
+              }
+            ]
+          }
+        }
+      ],
+      "steps": [],
+      "additional_sections": [],
+      "additional_steps": []
+    },
+    "transaction": [
+      {
+        "step": "depth",
+        "remaining": [
+          "Deep editorial prose insufficient"
+        ],
+        "accepted_provisional": false,
+        "patch": {
+          "metadata": [],
+          "lists": [],
+          "prose": [],
+          "sections": [
+            {
+              "index": 3,
+              "section": {
+                "heading": "Build và chạy từ mã nguồn gốc trên máy cục bộ",
+                "markdown": "Đối với các nhà phát triển muốn can thiệp sâu hơn vào mã nguồn hoặc thiết lập môi trường phát triển đầy đủ, việc clone kho lưu trữ từ GitHub và sử dụng pnpm là phương án chủ động. Quá trình này bắt đầu bằng việc tải mã nguồn về máy, sau đó trình quản lý gói pnpm sẽ thiết lập các thư viện phụ thuộc dựa trên cấu hình dự án.\n\nĐể thực hiện, bạn cần đảm bảo máy đã cài sẵn Node.js và công cụ quản lý gói pnpm, sau đó chạy các lệnh sau theo thứ tự:\n\n```bash\ngit clone https://github.com/deepseek-ai/deepseek-harness.git\ncd deepseek-harness\npnpm install\npnpm run build\npnpm dsh web\n```\n\nTrong quy trình này, lệnh `pnpm install` thiết lập các thư viện phụ thuộc dựa trên cấu hình dự án để đảm bảo môi trường sẵn sàng. Tiếp theo, lệnh `pnpm run build` chuẩn bị các sản phẩm biên dịch cho kho lưu trữ. Khi hoàn tất, lệnh `pnpm dsh web` sẽ sử dụng trực tiếp các sản phẩm đã được build sẵn này mà không cần thực hiện lại quá trình biên dịch toàn bộ mỗi lần khởi chạy. Cách làm này giúp tiết kiệm thời gian đáng kể trong các chu kỳ thử nghiệm lặp đi lặp lại.\n\nLưu ý rằng vì dự án hiện đang trong giai đoạn developer preview và lặp rất nhanh, các thay đổi cục bộ chưa được kiểm chứng kỹ lưỡng có thể dẫn đến lỗi tương thích khi framework cập nhật các phiên bản bundle mới từ kho lưu trữ chính thức.",
+                "claims": [
+                  {
+                    "claim": "Có thể clone mã nguồn DeepSeek Harness từ GitHub để build và chạy trên máy cục bộ.",
+                    "source_id": "88cc18d3d58e4bfd",
+                    "excerpt": "git clone https://github.com/deepseek-ai/deepseek-harness.git"
+                  },
+                  {
+                    "claim": "Trình quản lý gói pnpm thiết lập các thư viện phụ thuộc dựa trên cấu hình dự án.",
+                    "source_id": "88cc18d3d58e4bfd",
+                    "excerpt": "pnpm install"
+                  },
+                  {
+                    "claim": "Lệnh pnpm run build chuẩn bị các sản phẩm kho lưu trữ và pnpm dsh web sử dụng các sản phẩm đã build mà không cần biên dịch lại.",
+                    "source_id": "88cc18d3d58e4bfd",
+                    "excerpt": "pnpm run build prepares the repository artifacts. pnpm dsh web uses those built artifacts without rebuilding."
+                  }
+                ]
+              }
+            }
+          ],
+          "steps": [],
+          "additional_sections": [],
+          "additional_steps": []
+        }
+      }
+    ],
+    "candidate_digest": "92e6131d7e7acf33e20920a90705a4f7f00e19ab99c9aa45ec93558f7f1840e6"
+  }
+}

@@ -1,0 +1,433 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "knowledge_map_1_repair_1",
+  "topic": {
+    "product": "Hugging Face Blog",
+    "event": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+    "feature": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+    "category": "emerging",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Hugging Face Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "15b1406b6fd8c56b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "15b1406b6fd8c56b",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "source": "Hugging Face Blog",
+      "source_id": "huggingface",
+      "category": "emerging",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-30T00:00:00.797000+00:00",
+      "updated": null,
+      "accessed": "2027-01-01T08:29:11.517317+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "huggingface.co",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "selection": {
+      "core_chunks": [
+        {
+          "chunk_id": "K001",
+          "rationale": "Phân tích chi tiết về cơ chế hoạt động của ARD 1.0, định dạng OKF và dịch vụ Banyan giúp AI agent truy vấn dữ liệu mở hiệu quả.",
+          "requirements": [
+            {
+              "explanation": "Agentic Resource Discovery (ARD) 1.0 và Open Knowledge Format (OKF) cung cấp phương chuẩn hóa cho agent tìm kiếm và sử dụng dữ liệu.",
+              "evidence_id": "KE2dc3a27d54b4b395b179",
+              "terms": [
+                "Agentic Resource Discovery",
+                "ARD",
+                "Open Knowledge Format",
+                "OKF"
+              ]
+            },
+            {
+              "explanation": "Banyan là dịch vụ khám phá xây dựng trên ARD và OKF, bao phủ hơn 125.000 biến công khai từ các nhà phát hành lớn.",
+              "evidence_id": "KEeb42750fc7e79dd4caa1",
+              "terms": [
+                "Banyan",
+                "SEC",
+                "World Bank",
+                "Eurostat",
+                "US Census"
+              ]
+            },
+            {
+              "explanation": "Mô tả nguồn dữ liệu bằng OKF thay vì sao chép bảng gốc giúp agent tìm đúng biến và lấy số liệu trực tiếp từ nhà phát hành.",
+              "evidence_id": "KE56bc91b672d0611f0eae",
+              "terms": [
+                "OKF"
+              ]
+            },
+            {
+              "explanation": "ARD 1.0 cho phép tìm kiếm máy chủ MCP, kỹ năng agent và Spaces lúc runtime thay vì mã hóa cứng hoặc nhồi nhét cấu hình.",
+              "evidence_id": "KE167eb8ec7e245b378b15",
+              "terms": [
+                "MCP",
+                "Agent Skills",
+                "Spaces"
+              ]
+            }
+          ]
+        }
+      ],
+      "context_chunks": []
+    },
+    "registry": [
+      {
+        "evidence_id": "KEb9d00bc8ffc637533621",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 0,
+        "excerpt": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data TL;DR: Agentic Resource Discovery (ARD) 1.0 and"
+      },
+      {
+        "evidence_id": "KE2dc3a27d54b4b395b179",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 10,
+        "excerpt": "World's Open Data TL;DR: Agentic Resource Discovery (ARD) 1.0 and the Open Knowledge Format (OKF) give agents a standard way"
+      },
+      {
+        "evidence_id": "KE441241244589c386e1a3",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 20,
+        "excerpt": "the Open Knowledge Format (OKF) give agents a standard way to find and use data. Banyan , a discovery service"
+      },
+      {
+        "evidence_id": "KEeb42750fc7e79dd4caa1",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 30,
+        "excerpt": "to find and use data. Banyan , a discovery service built on both, covers over 125,000 public variables from publishers"
+      },
+      {
+        "evidence_id": "KE46656e76bc9dbc995e53",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 40,
+        "excerpt": "built on both, covers over 125,000 public variables from publishers like the SEC, the World Bank, Eurostat, and the US"
+      },
+      {
+        "evidence_id": "KE2209d23ad0c99672dde7",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 50,
+        "excerpt": "like the SEC, the World Bank, Eurostat, and the US Census. It describes data sources in OKF rather than copying"
+      },
+      {
+        "evidence_id": "KE56bc91b672d0611f0eae",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 60,
+        "excerpt": "Census. It describes data sources in OKF rather than copying the underlying tables, so agents can find the exact variable"
+      },
+      {
+        "evidence_id": "KEf02a814ce8bb964939a5",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 70,
+        "excerpt": "the underlying tables, so agents can find the exact variable they need and fetch live numbers straight from the publisher."
+      },
+      {
+        "evidence_id": "KE59e823d268aa9b19d49c",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 80,
+        "excerpt": "they need and fetch live numbers straight from the publisher. The same protocol works across public and private catalogs. Try"
+      },
+      {
+        "evidence_id": "KE0883042d659f0a6bbdae",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 90,
+        "excerpt": "The same protocol works across public and private catalogs. Try it now: Point your MCP client at https://huggingface-banyan-search.hf.space/mcp to search"
+      },
+      {
+        "evidence_id": "KE77a61f729a33403d99ad",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 100,
+        "excerpt": "it now: Point your MCP client at https://huggingface-banyan-search.hf.space/mcp to search the Hugging Face-hosted catalog. No API key required. ARD reaches"
+      },
+      {
+        "evidence_id": "KE405aec3c674b332c98e0",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 110,
+        "excerpt": "the Hugging Face-hosted catalog. No API key required. ARD reaches 1.0: From tools and skills to data Back in June,"
+      },
+      {
+        "evidence_id": "KE013143e226da292b7871",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 120,
+        "excerpt": "1.0: From tools and skills to data Back in June, we introduced Agentic Resource Discovery alongside hf discover , giving"
+      },
+      {
+        "evidence_id": "KE21b5a480c0cc68d56e86",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 130,
+        "excerpt": "we introduced Agentic Resource Discovery alongside hf discover , giving agents a standard way to search for MCP servers, Agent"
+      },
+      {
+        "evidence_id": "KE167eb8ec7e245b378b15",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 140,
+        "excerpt": "agents a standard way to search for MCP servers, Agent Skills, and Spaces at runtime rather than hardcoding every capability"
+      },
+      {
+        "evidence_id": "KE61736fa5881de8c6170d",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 150,
+        "excerpt": "Skills, and Spaces at runtime rather than hardcoding every capability in a config file or crowding thousands of tool descriptions"
+      },
+      {
+        "evidence_id": "KE04cef54cfcb603381949",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 160,
+        "excerpt": "in a config file or crowding thousands of tool descriptions into the context window. ARD reaches 1.0 , stabilizing the"
+      },
+      {
+        "evidence_id": "KEccb7635ccf69199171c1",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 170,
+        "excerpt": "into the context window. ARD reaches 1.0 , stabilizing the protocol around three core pieces: One entry model with AI"
+      },
+      {
+        "evidence_id": "KE1b12078d14c964f75d76",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 180,
+        "excerpt": "protocol around three core pieces: One entry model with AI Catalog ( ai-catalog.json )."
+      },
+      {
+        "evidence_id": "KEce838d17badc0cb0acb9",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 190,
+        "excerpt": "Catalog ( ai-catalog.json )."
+      },
+      {
+        "evidence_id": "KEa15acaf5266052007c6e",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 0,
+        "excerpt": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open"
+      },
+      {
+        "evidence_id": "KEf69d6b33369fe4f51701",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 8,
+        "excerpt": "to the World's Open Data TL;DR: Agentic Resource Discovery (ARD) 1.0 and"
+      },
+      {
+        "evidence_id": "KE7dd28d500231b06bd6ee",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 16,
+        "excerpt": "Discovery (ARD) 1.0 and the Open Knowledge Format (OKF) give agents a"
+      },
+      {
+        "evidence_id": "KEb8501e0154b5dd9d96ec",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 24,
+        "excerpt": "(OKF) give agents a standard way to find and use data. Banyan"
+      },
+      {
+        "evidence_id": "KE1bed67920b9ed37d3162",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 32,
+        "excerpt": "and use data. Banyan , a discovery service built on both, covers"
+      },
+      {
+        "evidence_id": "KE25a4e4ad45049ae4d791",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 40,
+        "excerpt": "built on both, covers over 125,000 public variables from publishers like the"
+      },
+      {
+        "evidence_id": "KE5b15230372e47e3e76b3",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 48,
+        "excerpt": "from publishers like the SEC, the World Bank, Eurostat, and the US"
+      },
+      {
+        "evidence_id": "KEd1abb1d48edafe9d85a3",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 56,
+        "excerpt": "Eurostat, and the US Census. It describes data sources in OKF rather"
+      },
+      {
+        "evidence_id": "KEc47800399b9f520d2675",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 64,
+        "excerpt": "sources in OKF rather than copying the underlying tables, so agents can"
+      },
+      {
+        "evidence_id": "KEb774fd72de49f0510bdc",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 72,
+        "excerpt": "tables, so agents can find the exact variable they need and fetch"
+      },
+      {
+        "evidence_id": "KE72a467792145f3bb3889",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 80,
+        "excerpt": "they need and fetch live numbers straight from the publisher. The same"
+      },
+      {
+        "evidence_id": "KEf2440179c63b15cb9f28",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 88,
+        "excerpt": "the publisher. The same protocol works across public and private catalogs. Try"
+      },
+      {
+        "evidence_id": "KE901d4c526b5d4bcdcc00",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 96,
+        "excerpt": "and private catalogs. Try it now: Point your MCP client at https://huggingface-banyan-search.hf.space/mcp"
+      },
+      {
+        "evidence_id": "KEadc8a07297b81cf2a066",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 104,
+        "excerpt": "MCP client at https://huggingface-banyan-search.hf.space/mcp to search the Hugging Face-hosted catalog. No API"
+      },
+      {
+        "evidence_id": "KE08652ef20161f28c3555",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 112,
+        "excerpt": "Face-hosted catalog. No API key required. ARD reaches 1.0: From tools and"
+      },
+      {
+        "evidence_id": "KE6434bcad741b58064385",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 120,
+        "excerpt": "1.0: From tools and skills to data Back in June, we introduced"
+      },
+      {
+        "evidence_id": "KE6adbaddf94ae4e187d35",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 128,
+        "excerpt": "in June, we introduced Agentic Resource Discovery alongside hf discover , giving"
+      },
+      {
+        "evidence_id": "KE1c49110f95325dd21d39",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 136,
+        "excerpt": "hf discover , giving agents a standard way to search for MCP"
+      },
+      {
+        "evidence_id": "KE42bcae47a4433a81f192",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 144,
+        "excerpt": "to search for MCP servers, Agent Skills, and Spaces at runtime rather"
+      },
+      {
+        "evidence_id": "KE8d792e028174c8bf093c",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 152,
+        "excerpt": "Spaces at runtime rather than hardcoding every capability in a config file"
+      },
+      {
+        "evidence_id": "KEe32ed9d204484c6a1797",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 160,
+        "excerpt": "in a config file or crowding thousands of tool descriptions into the"
+      },
+      {
+        "evidence_id": "KE328f4232b7ca93e1f141",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 168,
+        "excerpt": "tool descriptions into the context window. ARD reaches 1.0 , stabilizing the"
+      },
+      {
+        "evidence_id": "KE02cb8eb00dd19ca262e1",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 176,
+        "excerpt": "1.0 , stabilizing the protocol around three core pieces: One entry model"
+      },
+      {
+        "evidence_id": "KE0f5259a9fca3326c5679",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 184,
+        "excerpt": "pieces: One entry model with AI Catalog ( ai-catalog.json )."
+      },
+      {
+        "evidence_id": "KEe9d5922b593560074487",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 192,
+        "excerpt": "ai-catalog.json )."
+      }
+    ]
+  }
+}

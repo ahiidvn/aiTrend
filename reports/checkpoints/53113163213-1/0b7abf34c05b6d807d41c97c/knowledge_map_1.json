@@ -1,0 +1,1822 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "knowledge_map_1",
+  "topic": {
+    "product": "Hugging Face Blog",
+    "event": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+    "feature": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+    "category": "emerging",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Hugging Face Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "15b1406b6fd8c56b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "15b1406b6fd8c56b",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "source": "Hugging Face Blog",
+      "source_id": "huggingface",
+      "category": "emerging",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-30T00:00:00.797000+00:00",
+      "updated": null,
+      "accessed": "2027-01-01T08:29:11.517317+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "huggingface.co",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [
+    "Knowledge requirement terms are not traceable to source chunk: K001"
+  ],
+  "data": {
+    "selection": {
+      "core_chunks": [
+        {
+          "chunk_id": "K001",
+          "rationale": "ARD 1.0 establishes a standardized discovery protocol for agents, replacing the need for hardcoded configurations.",
+          "requirements": [
+            {
+              "explanation": "ARD 1.0 provides a consistent entry model using AI Catalog (ai-catalog.json) for agents to discover resources.",
+              "evidence_id": "KE1b12078d14c964f75d76",
+              "terms": [
+                "ARD 1.0",
+                "AI Catalog",
+                "ai-catalog.json"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K002",
+          "rationale": "The Open Knowledge Format (OKF) provides a machine-readable data structure for agents to understand and interact with statistical data sources.",
+          "requirements": [
+            {
+              "explanation": "OKF allows for the attachment of metadata fields like okf:* for statistical and financial concepts within the AI Catalog structure.",
+              "evidence_id": "KEd09b227d0a8d2fb8af15",
+              "terms": [
+                "OKF",
+                "AI Catalog",
+                "JSON-LD"
+              ]
+            },
+            {
+              "explanation": "OKF acts as a discovery layer describing how to query data, its units, and provenance without embedding the raw data.",
+              "evidence_id": "KE163b15ce31a45fc541fa",
+              "terms": [
+                "OKF"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K003",
+          "rationale": "Banyan acts as a discovery service that leverages ARD 1.0 to surface relevant OKF records for agents.",
+          "requirements": [
+            {
+              "explanation": "Banyan enables agents to discover public data variables by returning OKF records rather than scraped documents.",
+              "evidence_id": "KE378d78eaf47366843a0f",
+              "terms": [
+                "Banyan",
+                "OKF",
+                "ARD 1.0"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K004",
+          "rationale": "OKF cards include essential implementation details, such as URL templates and parsing caveats, enabling agents to call publishers directly.",
+          "requirements": [
+            {
+              "explanation": "OKF records include source-level access templates and specific filing caveats required for correct API querying.",
+              "evidence_id": "KEbbfaab258edab6dd2b0c",
+              "terms": [
+                "OKF",
+                "SEC",
+                "World Bank"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K006",
+          "rationale": "The use of live discovery via ARD 1.0 significantly improves agent efficiency and reduces operational costs compared to internalizing schemas.",
+          "requirements": [
+            {
+              "explanation": "Implementing live discovery eliminates the need for retraining or hardcoding schema knowledge within model weights.",
+              "evidence_id": "KE8b858e17f82981c3c074",
+              "terms": [
+                "ARD 1.0"
+              ]
+            }
+          ]
+        }
+      ],
+      "context_chunks": [
+        {
+          "chunk_id": "K005",
+          "disposition": "context",
+          "rationale": "This chunk provides anecdotal evidence and performance result examples that confirm the efficacy of the ARD/Banyan approach explained in other chunks."
+        }
+      ]
+    },
+    "registry": [
+      {
+        "evidence_id": "KEb9d00bc8ffc637533621",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 0,
+        "excerpt": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data TL;DR: Agentic Resource Discovery (ARD) 1.0 and"
+      },
+      {
+        "evidence_id": "KE2dc3a27d54b4b395b179",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 10,
+        "excerpt": "World's Open Data TL;DR: Agentic Resource Discovery (ARD) 1.0 and the Open Knowledge Format (OKF) give agents a standard way"
+      },
+      {
+        "evidence_id": "KE441241244589c386e1a3",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 20,
+        "excerpt": "the Open Knowledge Format (OKF) give agents a standard way to find and use data. Banyan , a discovery service"
+      },
+      {
+        "evidence_id": "KEeb42750fc7e79dd4caa1",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 30,
+        "excerpt": "to find and use data. Banyan , a discovery service built on both, covers over 125,000 public variables from publishers"
+      },
+      {
+        "evidence_id": "KE46656e76bc9dbc995e53",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 40,
+        "excerpt": "built on both, covers over 125,000 public variables from publishers like the SEC, the World Bank, Eurostat, and the US"
+      },
+      {
+        "evidence_id": "KE2209d23ad0c99672dde7",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 50,
+        "excerpt": "like the SEC, the World Bank, Eurostat, and the US Census. It describes data sources in OKF rather than copying"
+      },
+      {
+        "evidence_id": "KE56bc91b672d0611f0eae",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 60,
+        "excerpt": "Census. It describes data sources in OKF rather than copying the underlying tables, so agents can find the exact variable"
+      },
+      {
+        "evidence_id": "KEf02a814ce8bb964939a5",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 70,
+        "excerpt": "the underlying tables, so agents can find the exact variable they need and fetch live numbers straight from the publisher."
+      },
+      {
+        "evidence_id": "KE59e823d268aa9b19d49c",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 80,
+        "excerpt": "they need and fetch live numbers straight from the publisher. The same protocol works across public and private catalogs. Try"
+      },
+      {
+        "evidence_id": "KE0883042d659f0a6bbdae",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 90,
+        "excerpt": "The same protocol works across public and private catalogs. Try it now: Point your MCP client at https://huggingface-banyan-search.hf.space/mcp to search"
+      },
+      {
+        "evidence_id": "KE77a61f729a33403d99ad",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 100,
+        "excerpt": "it now: Point your MCP client at https://huggingface-banyan-search.hf.space/mcp to search the Hugging Face-hosted catalog. No API key required. ARD reaches"
+      },
+      {
+        "evidence_id": "KE405aec3c674b332c98e0",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 110,
+        "excerpt": "the Hugging Face-hosted catalog. No API key required. ARD reaches 1.0: From tools and skills to data Back in June,"
+      },
+      {
+        "evidence_id": "KE013143e226da292b7871",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 120,
+        "excerpt": "1.0: From tools and skills to data Back in June, we introduced Agentic Resource Discovery alongside hf discover , giving"
+      },
+      {
+        "evidence_id": "KE21b5a480c0cc68d56e86",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 130,
+        "excerpt": "we introduced Agentic Resource Discovery alongside hf discover , giving agents a standard way to search for MCP servers, Agent"
+      },
+      {
+        "evidence_id": "KE167eb8ec7e245b378b15",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 140,
+        "excerpt": "agents a standard way to search for MCP servers, Agent Skills, and Spaces at runtime rather than hardcoding every capability"
+      },
+      {
+        "evidence_id": "KE61736fa5881de8c6170d",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 150,
+        "excerpt": "Skills, and Spaces at runtime rather than hardcoding every capability in a config file or crowding thousands of tool descriptions"
+      },
+      {
+        "evidence_id": "KE04cef54cfcb603381949",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 160,
+        "excerpt": "in a config file or crowding thousands of tool descriptions into the context window. ARD reaches 1.0 , stabilizing the"
+      },
+      {
+        "evidence_id": "KEccb7635ccf69199171c1",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 170,
+        "excerpt": "into the context window. ARD reaches 1.0 , stabilizing the protocol around three core pieces: One entry model with AI"
+      },
+      {
+        "evidence_id": "KE1b12078d14c964f75d76",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 180,
+        "excerpt": "protocol around three core pieces: One entry model with AI Catalog ( ai-catalog.json )."
+      },
+      {
+        "evidence_id": "KEce838d17badc0cb0acb9",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 190,
+        "excerpt": "Catalog ( ai-catalog.json )."
+      },
+      {
+        "evidence_id": "KEa15acaf5266052007c6e",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 0,
+        "excerpt": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open"
+      },
+      {
+        "evidence_id": "KEf69d6b33369fe4f51701",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 8,
+        "excerpt": "to the World's Open Data TL;DR: Agentic Resource Discovery (ARD) 1.0 and"
+      },
+      {
+        "evidence_id": "KE7dd28d500231b06bd6ee",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 16,
+        "excerpt": "Discovery (ARD) 1.0 and the Open Knowledge Format (OKF) give agents a"
+      },
+      {
+        "evidence_id": "KEb8501e0154b5dd9d96ec",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 24,
+        "excerpt": "(OKF) give agents a standard way to find and use data. Banyan"
+      },
+      {
+        "evidence_id": "KE1bed67920b9ed37d3162",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 32,
+        "excerpt": "and use data. Banyan , a discovery service built on both, covers"
+      },
+      {
+        "evidence_id": "KE25a4e4ad45049ae4d791",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 40,
+        "excerpt": "built on both, covers over 125,000 public variables from publishers like the"
+      },
+      {
+        "evidence_id": "KE5b15230372e47e3e76b3",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 48,
+        "excerpt": "from publishers like the SEC, the World Bank, Eurostat, and the US"
+      },
+      {
+        "evidence_id": "KEd1abb1d48edafe9d85a3",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 56,
+        "excerpt": "Eurostat, and the US Census. It describes data sources in OKF rather"
+      },
+      {
+        "evidence_id": "KEc47800399b9f520d2675",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 64,
+        "excerpt": "sources in OKF rather than copying the underlying tables, so agents can"
+      },
+      {
+        "evidence_id": "KEb774fd72de49f0510bdc",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 72,
+        "excerpt": "tables, so agents can find the exact variable they need and fetch"
+      },
+      {
+        "evidence_id": "KE72a467792145f3bb3889",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 80,
+        "excerpt": "they need and fetch live numbers straight from the publisher. The same"
+      },
+      {
+        "evidence_id": "KEf2440179c63b15cb9f28",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 88,
+        "excerpt": "the publisher. The same protocol works across public and private catalogs. Try"
+      },
+      {
+        "evidence_id": "KE901d4c526b5d4bcdcc00",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 96,
+        "excerpt": "and private catalogs. Try it now: Point your MCP client at https://huggingface-banyan-search.hf.space/mcp"
+      },
+      {
+        "evidence_id": "KEadc8a07297b81cf2a066",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 104,
+        "excerpt": "MCP client at https://huggingface-banyan-search.hf.space/mcp to search the Hugging Face-hosted catalog. No API"
+      },
+      {
+        "evidence_id": "KE08652ef20161f28c3555",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 112,
+        "excerpt": "Face-hosted catalog. No API key required. ARD reaches 1.0: From tools and"
+      },
+      {
+        "evidence_id": "KE6434bcad741b58064385",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 120,
+        "excerpt": "1.0: From tools and skills to data Back in June, we introduced"
+      },
+      {
+        "evidence_id": "KE6adbaddf94ae4e187d35",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 128,
+        "excerpt": "in June, we introduced Agentic Resource Discovery alongside hf discover , giving"
+      },
+      {
+        "evidence_id": "KE1c49110f95325dd21d39",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 136,
+        "excerpt": "hf discover , giving agents a standard way to search for MCP"
+      },
+      {
+        "evidence_id": "KE42bcae47a4433a81f192",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 144,
+        "excerpt": "to search for MCP servers, Agent Skills, and Spaces at runtime rather"
+      },
+      {
+        "evidence_id": "KE8d792e028174c8bf093c",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 152,
+        "excerpt": "Spaces at runtime rather than hardcoding every capability in a config file"
+      },
+      {
+        "evidence_id": "KEe32ed9d204484c6a1797",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 160,
+        "excerpt": "in a config file or crowding thousands of tool descriptions into the"
+      },
+      {
+        "evidence_id": "KE328f4232b7ca93e1f141",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 168,
+        "excerpt": "tool descriptions into the context window. ARD reaches 1.0 , stabilizing the"
+      },
+      {
+        "evidence_id": "KE02cb8eb00dd19ca262e1",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 176,
+        "excerpt": "1.0 , stabilizing the protocol around three core pieces: One entry model"
+      },
+      {
+        "evidence_id": "KE0f5259a9fca3326c5679",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 184,
+        "excerpt": "pieces: One entry model with AI Catalog ( ai-catalog.json )."
+      },
+      {
+        "evidence_id": "KEe9d5922b593560074487",
+        "chunk_id": "K001",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 192,
+        "excerpt": "ai-catalog.json )."
+      },
+      {
+        "evidence_id": "KEcae7d93bdec04cda5ec6",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 0,
+        "excerpt": "Every ARD entry—and every search result—is now a standard AI Catalog entry ( /.well-known/ai-catalog.json ), sharing publisher-bound urn:air identifiers, semantic"
+      },
+      {
+        "evidence_id": "KE0c5bd375a07eee1b3f2d",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 10,
+        "excerpt": "Catalog entry ( /.well-known/ai-catalog.json ), sharing publisher-bound urn:air identifiers, semantic multi-version resolution, and trustManifests for contributor identity, provenance, and compliance"
+      },
+      {
+        "evidence_id": "KE840066513c3afc8c30c9",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 20,
+        "excerpt": "multi-version resolution, and trustManifests for contributor identity, provenance, and compliance attestations. Open vocabularies via JSON-LD ( @context ). Entries keep"
+      },
+      {
+        "evidence_id": "KE1bf9c8b976488c2d1256",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 30,
+        "excerpt": "attestations. Open vocabularies via JSON-LD ( @context ). Entries keep a compact default envelope while letting domains attach typed metadata—such"
+      },
+      {
+        "evidence_id": "KEc6d10970e498c0975568",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 40,
+        "excerpt": "a compact default envelope while letting domains attach typed metadata—such as okf:* fields for statistical tables and financial concepts—that registries"
+      },
+      {
+        "evidence_id": "KE91925958be97c4002f8a",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 50,
+        "excerpt": "as okf:* fields for statistical tables and financial concepts—that registries can index and filter on without changing the core specification."
+      },
+      {
+        "evidence_id": "KEa77be6ac3a9d38a96d13",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 60,
+        "excerpt": "can index and filter on without changing the core specification. Built-in federation with provenance. Registries expose a simple HTTP POST"
+      },
+      {
+        "evidence_id": "KE2e7833fdcc1c97b57609",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 70,
+        "excerpt": "Built-in federation with provenance. Registries expose a simple HTTP POST /search baseline and can federate queries across upstream services while"
+      },
+      {
+        "evidence_id": "KEccb4cdfa82f537ae0463",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 80,
+        "excerpt": "/search baseline and can federate queries across upstream services while preserving source attribution and keeping credentials scoped to each boundary."
+      },
+      {
+        "evidence_id": "KEe19a0f253423446fec4e",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 90,
+        "excerpt": "preserving source attribution and keeping credentials scoped to each boundary. Because ARD envelopes are keyed by media type, the exact"
+      },
+      {
+        "evidence_id": "KEe69d5366f447367821e7",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 100,
+        "excerpt": "Because ARD envelopes are keyed by media type, the exact same discovery layer that surfaces an MCP server or an"
+      },
+      {
+        "evidence_id": "KE393c647b1e3ebef5204b",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 110,
+        "excerpt": "same discovery layer that surfaces an MCP server or an Agent Skill can also surface a dataset . That's where"
+      },
+      {
+        "evidence_id": "KE606bed2afd6c57a2557d",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 120,
+        "excerpt": "Agent Skill can also surface a dataset . That's where OKF (the Open Knowledge Format ) comes in: if MCP"
+      },
+      {
+        "evidence_id": "KE182976455f06da1399c6",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 130,
+        "excerpt": "OKF (the Open Knowledge Format ) comes in: if MCP describes tools and Skills describe instructions, OKF describes data —what"
+      },
+      {
+        "evidence_id": "KE163b15ce31a45fc541fa",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 140,
+        "excerpt": "describes tools and Skills describe instructions, OKF describes data —what a variable measures, its units and caveats, where it comes"
+      },
+      {
+        "evidence_id": "KE27dc957ed7f2d55c955e",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 150,
+        "excerpt": "a variable measures, its units and caveats, where it comes from, and how to query it—in plain Markdown and frontmatter"
+      },
+      {
+        "evidence_id": "KEc189c1ec56e6ea57f4e3",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 160,
+        "excerpt": "from, and how to query it—in plain Markdown and frontmatter that language models read naturally."
+      },
+      {
+        "evidence_id": "KEb36d41c8fe30cd2ed1d4",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 170,
+        "excerpt": "that language models read naturally."
+      },
+      {
+        "evidence_id": "KE57dc6bc9da1ff5bfc9b7",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 0,
+        "excerpt": "Every ARD entry—and every search result—is now a standard AI Catalog entry"
+      },
+      {
+        "evidence_id": "KEf43880896435fab05141",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 8,
+        "excerpt": "standard AI Catalog entry ( /.well-known/ai-catalog.json ), sharing publisher-bound urn:air identifiers, semantic"
+      },
+      {
+        "evidence_id": "KEb5c2954c395f4afde15a",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 16,
+        "excerpt": "publisher-bound urn:air identifiers, semantic multi-version resolution, and trustManifests for contributor identity, provenance,"
+      },
+      {
+        "evidence_id": "KE12462dc2c06656f919fc",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 24,
+        "excerpt": "for contributor identity, provenance, and compliance attestations. Open vocabularies via JSON-LD ("
+      },
+      {
+        "evidence_id": "KEa621674c2cf68878f00b",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 32,
+        "excerpt": "vocabularies via JSON-LD ( @context ). Entries keep a compact default envelope"
+      },
+      {
+        "evidence_id": "KE2e4943cca4ba117508a2",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 40,
+        "excerpt": "a compact default envelope while letting domains attach typed metadata—such as okf:*"
+      },
+      {
+        "evidence_id": "KEd09b227d0a8d2fb8af15",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 48,
+        "excerpt": "typed metadata—such as okf:* fields for statistical tables and financial concepts—that registries"
+      },
+      {
+        "evidence_id": "KE1572efe4d77981ee3749",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 56,
+        "excerpt": "and financial concepts—that registries can index and filter on without changing the"
+      },
+      {
+        "evidence_id": "KE8c827bf27abbc2ff9f38",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 64,
+        "excerpt": "on without changing the core specification. Built-in federation with provenance. Registries expose"
+      },
+      {
+        "evidence_id": "KEe29e4870f6b813d7813e",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 72,
+        "excerpt": "with provenance. Registries expose a simple HTTP POST /search baseline and can"
+      },
+      {
+        "evidence_id": "KEe052627ea6d016b953b2",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 80,
+        "excerpt": "/search baseline and can federate queries across upstream services while preserving source"
+      },
+      {
+        "evidence_id": "KE555d09b859cbb7a9fea7",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 88,
+        "excerpt": "services while preserving source attribution and keeping credentials scoped to each boundary."
+      },
+      {
+        "evidence_id": "KE77d132a4513be654deb1",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 96,
+        "excerpt": "scoped to each boundary. Because ARD envelopes are keyed by media type,"
+      },
+      {
+        "evidence_id": "KE40bb6ec7bbabfc21c35d",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 104,
+        "excerpt": "keyed by media type, the exact same discovery layer that surfaces an"
+      },
+      {
+        "evidence_id": "KE5e626b7f523f87d203fa",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 112,
+        "excerpt": "layer that surfaces an MCP server or an Agent Skill can also"
+      },
+      {
+        "evidence_id": "KE45db150110b937c8fdd3",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 120,
+        "excerpt": "Agent Skill can also surface a dataset . That's where OKF (the"
+      },
+      {
+        "evidence_id": "KE649259081cb7f5b37b88",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 128,
+        "excerpt": "That's where OKF (the Open Knowledge Format ) comes in: if MCP"
+      },
+      {
+        "evidence_id": "KE960232da0d36584e122f",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 136,
+        "excerpt": "comes in: if MCP describes tools and Skills describe instructions, OKF describes"
+      },
+      {
+        "evidence_id": "KE3b1981ffa2b15036bc9e",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 144,
+        "excerpt": "describe instructions, OKF describes data —what a variable measures, its units and"
+      },
+      {
+        "evidence_id": "KEf5b6087e7033de832dce",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 152,
+        "excerpt": "measures, its units and caveats, where it comes from, and how to"
+      },
+      {
+        "evidence_id": "KEb297161b67ba8ff1fa46",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 160,
+        "excerpt": "from, and how to query it—in plain Markdown and frontmatter that language"
+      },
+      {
+        "evidence_id": "KEb727f3ac10015c78f7f1",
+        "chunk_id": "K002",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 168,
+        "excerpt": "and frontmatter that language models read naturally."
+      },
+      {
+        "evidence_id": "KE586bfdf8b10d7581ec87",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 0,
+        "excerpt": "To put ARD 1.0 and OKF to work together, we're making Banyan , which was first published at banyan.neuralweb.dev available"
+      },
+      {
+        "evidence_id": "KE805c2a52137aa042efd8",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 10,
+        "excerpt": "making Banyan , which was first published at banyan.neuralweb.dev available on Hugging Face, and federating Hugging Face's existing Discover endpoint"
+      },
+      {
+        "evidence_id": "KEc0ea5b64dcde9063fa47",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 20,
+        "excerpt": "on Hugging Face, and federating Hugging Face's existing Discover endpoint with it so agents can search across tools, skills, and"
+      },
+      {
+        "evidence_id": "KE466338687a36f844ca10",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 30,
+        "excerpt": "with it so agents can search across tools, skills, and open data in one place. See Banyan in action With"
+      },
+      {
+        "evidence_id": "KE25406e60ce6cdf1f2e80",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 40,
+        "excerpt": "open data in one place. See Banyan in action With Banyan connected, ask your agent a question—without giving it any"
+      },
+      {
+        "evidence_id": "KE1c459f279a4510085213",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 50,
+        "excerpt": "Banyan connected, ask your agent a question—without giving it any SEC or World Bank connectors, custom prompts, or pre-configured API"
+      },
+      {
+        "evidence_id": "KE4b72e2d18fa41bc2fc0f",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 60,
+        "excerpt": "SEC or World Bank connectors, custom prompts, or pre-configured API docs: Did Apple spend more on R&D in 2023 than"
+      },
+      {
+        "evidence_id": "KE8cf086c5be73327303e1",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 70,
+        "excerpt": "docs: Did Apple spend more on R&D in 2023 than the whole of Spain? Using Banyan's search_datasets tool (backed by"
+      },
+      {
+        "evidence_id": "KE95b1e6b3a72761574f44",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 80,
+        "excerpt": "the whole of Spain? Using Banyan's search_datasets tool (backed by ARD 1.0 search), the agent looks up Apple's research and"
+      },
+      {
+        "evidence_id": "KE8b62b69a73fe1b53e69e",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 90,
+        "excerpt": "ARD 1.0 search), the agent looks up Apple's research and development expense, R&D expenditure as a share of GDP, and"
+      },
+      {
+        "evidence_id": "KEd24e21d1aa5800942f52",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 100,
+        "excerpt": "development expense, R&D expenditure as a share of GDP, and GDP in current US dollars. Instead of returning a scraped"
+      },
+      {
+        "evidence_id": "KE093910ac5156ee76d42c",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 110,
+        "excerpt": "GDP in current US dollars. Instead of returning a scraped web page or a pre-chunked passage, Banyan returns the matching"
+      },
+      {
+        "evidence_id": "KE378d78eaf47366843a0f",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 120,
+        "excerpt": "web page or a pre-chunked passage, Banyan returns the matching OKF data records —concise variable cards paired with source-level access"
+      },
+      {
+        "evidence_id": "KE9c4fee2f505587a859cc",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 130,
+        "excerpt": "OKF data records —concise variable cards paired with source-level access templates and caveats: --- type: Financial Statement Concept title: Research"
+      },
+      {
+        "evidence_id": "KEb38d593adfe530292d61",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 140,
+        "excerpt": "templates and caveats: --- type: Financial Statement Concept title: Research and Development Expense — SEC EDGAR description: Amount of expense"
+      },
+      {
+        "evidence_id": "KE90ec83f90d58e71ecfa2",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 150,
+        "excerpt": "and Development Expense — SEC EDGAR description: Amount of expense for research and development. Includes cost for computer software product"
+      },
+      {
+        "evidence_id": "KE09a486ece4f45f92dea3",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 160,
+        "excerpt": "for research and development. Includes cost for computer software product to be sold, leased, or otherwise marketed..."
+      },
+      {
+        "evidence_id": "KEfeb493615a627cf9aca5",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 170,
+        "excerpt": "to be sold, leased, or otherwise marketed..."
+      },
+      {
+        "evidence_id": "KEc86ab76a0056e2f9cfa1",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 0,
+        "excerpt": "To put ARD 1.0 and OKF to work together, we're making Banyan"
+      },
+      {
+        "evidence_id": "KEec5440be464916c221d8",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 8,
+        "excerpt": "together, we're making Banyan , which was first published at banyan.neuralweb.dev available"
+      },
+      {
+        "evidence_id": "KEa5c4b64bf80e662b1862",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 16,
+        "excerpt": "published at banyan.neuralweb.dev available on Hugging Face, and federating Hugging Face's existing"
+      },
+      {
+        "evidence_id": "KE293219068d5eb8c820ec",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 24,
+        "excerpt": "federating Hugging Face's existing Discover endpoint with it so agents can search"
+      },
+      {
+        "evidence_id": "KEd2a34198ad6982cf7fd3",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 32,
+        "excerpt": "so agents can search across tools, skills, and open data in one"
+      },
+      {
+        "evidence_id": "KEa2a0a88506a08b50e377",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 40,
+        "excerpt": "open data in one place. See Banyan in action With Banyan connected,"
+      },
+      {
+        "evidence_id": "KE285b2bb519fe80620f9e",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 48,
+        "excerpt": "action With Banyan connected, ask your agent a question—without giving it any"
+      },
+      {
+        "evidence_id": "KEe9319d16a00d7fadfedb",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 56,
+        "excerpt": "question—without giving it any SEC or World Bank connectors, custom prompts, or"
+      },
+      {
+        "evidence_id": "KE145c546a3028846d3044",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 64,
+        "excerpt": "connectors, custom prompts, or pre-configured API docs: Did Apple spend more on"
+      },
+      {
+        "evidence_id": "KE1c4126fffcc7f15e59e8",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 72,
+        "excerpt": "Apple spend more on R&D in 2023 than the whole of Spain?"
+      },
+      {
+        "evidence_id": "KE1bd35da0f7f2d2ecc3be",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 80,
+        "excerpt": "the whole of Spain? Using Banyan's search_datasets tool (backed by ARD 1.0"
+      },
+      {
+        "evidence_id": "KE990d14e8ab01fbf6f5be",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 88,
+        "excerpt": "(backed by ARD 1.0 search), the agent looks up Apple's research and"
+      },
+      {
+        "evidence_id": "KEb2b4097d4a31d75751d8",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 96,
+        "excerpt": "up Apple's research and development expense, R&D expenditure as a share of"
+      },
+      {
+        "evidence_id": "KEd5efed2bd28714c3ce63",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 104,
+        "excerpt": "as a share of GDP, and GDP in current US dollars. Instead"
+      },
+      {
+        "evidence_id": "KE4a097583d852b9972aea",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 112,
+        "excerpt": "current US dollars. Instead of returning a scraped web page or a"
+      },
+      {
+        "evidence_id": "KE643c7f8fb045bb8d0aef",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 120,
+        "excerpt": "web page or a pre-chunked passage, Banyan returns the matching OKF data"
+      },
+      {
+        "evidence_id": "KEe2bb191c6a4dda983a31",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 128,
+        "excerpt": "the matching OKF data records —concise variable cards paired with source-level access"
+      },
+      {
+        "evidence_id": "KEd6bbca84496d5570f158",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 136,
+        "excerpt": "paired with source-level access templates and caveats: --- type: Financial Statement Concept"
+      },
+      {
+        "evidence_id": "KE4e94bdeaea19d0a762af",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 144,
+        "excerpt": "type: Financial Statement Concept title: Research and Development Expense — SEC EDGAR"
+      },
+      {
+        "evidence_id": "KE3fc6b0e0e0f1a1d0a4bf",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 152,
+        "excerpt": "Expense — SEC EDGAR description: Amount of expense for research and development."
+      },
+      {
+        "evidence_id": "KEabeb9eacd756a92cbfa8",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 160,
+        "excerpt": "for research and development. Includes cost for computer software product to be"
+      },
+      {
+        "evidence_id": "KEcb7423586d659635ff57",
+        "chunk_id": "K003",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 168,
+        "excerpt": "software product to be sold, leased, or otherwise marketed..."
+      },
+      {
+        "evidence_id": "KEcb4e80a29d3585c7ce50",
+        "chunk_id": "K004",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 0,
+        "excerpt": "source: ./_access.md taxonomy: us-gaap concept: ResearchAndDevelopmentExpense periodType: duration unit: currency representativeQueries: - What is the total expense for research and"
+      },
+      {
+        "evidence_id": "KE30d2b1e331e025f19d08",
+        "chunk_id": "K004",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 10,
+        "excerpt": "representativeQueries: - What is the total expense for research and development? - Can you tell me the amount spent on"
+      },
+      {
+        "evidence_id": "KE819084677e20abe4a343",
+        "chunk_id": "K004",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 20,
+        "excerpt": "development? - Can you tell me the amount spent on research and development this period? --- Reports `us-gaap:ResearchAndDevelopmentExpense` (duration) per"
+      },
+      {
+        "evidence_id": "KEab2408a8fcc0bda82bff",
+        "chunk_id": "K004",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 30,
+        "excerpt": "research and development this period? --- Reports `us-gaap:ResearchAndDevelopmentExpense` (duration) per company, by fiscal period, from SEC XBRL filings: GET https://data.sec.gov/api/xbrl/companyconcept/CIK{cik:0>10}/us-gaap/{concept}.json"
+      },
+      {
+        "evidence_id": "KE05b6cfe9d8cf6f0cffd5",
+        "chunk_id": "K004",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 40,
+        "excerpt": "company, by fiscal period, from SEC XBRL filings: GET https://data.sec.gov/api/xbrl/companyconcept/CIK{cik:0>10}/us-gaap/{concept}.json Caveats (from sec-edgar/_access.md): - Zero-pad `cik` to 10 digits (`{cik:0>10}`)"
+      },
+      {
+        "evidence_id": "KE0f9f34383935efc59652",
+        "chunk_id": "K004",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 50,
+        "excerpt": "Caveats (from sec-edgar/_access.md): - Zero-pad `cik` to 10 digits (`{cik:0>10}`) after resolving ticker via company_tickers.json. - Do not rely on"
+      },
+      {
+        "evidence_id": "KE04abffd2c1917d30408e",
+        "chunk_id": "K004",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 60,
+        "excerpt": "after resolving ticker via company_tickers.json. - Do not rely on `frame` (`CY<year>`) for non-calendar fiscal years; select `10-K` / `20-F`"
+      },
+      {
+        "evidence_id": "KE12eecb69bfabd4a97698",
+        "chunk_id": "K004",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 70,
+        "excerpt": "`frame` (`CY<year>`) for non-calendar fiscal years; select `10-K` / `20-F` filings (~350–380 day duration) and read the fiscal year from"
+      },
+      {
+        "evidence_id": "KE3d71029a2149f746fe25",
+        "chunk_id": "K004",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 80,
+        "excerpt": "filings (~350–380 day duration) and read the fiscal year from `end[:4]`. With the exact concept name, URL template, and filing"
+      },
+      {
+        "evidence_id": "KEbadfa28f06dcf25a9700",
+        "chunk_id": "K004",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 90,
+        "excerpt": "`end[:4]`. With the exact concept name, URL template, and filing caveats in hand—plus the corresponding OKF cards for the World"
+      },
+      {
+        "evidence_id": "KEcac36e7952013cbba6ee",
+        "chunk_id": "K004",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 100,
+        "excerpt": "caveats in hand—plus the corresponding OKF cards for the World Bank's GB.XPD.RSDV.GD.ZS and NY.GDP.MKTP.CD indicators—the agent calls the original publishers"
+      },
+      {
+        "evidence_id": "KE408418cf863218f2087b",
+        "chunk_id": "K004",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 110,
+        "excerpt": "Bank's GB.XPD.RSDV.GD.ZS and NY.GDP.MKTP.CD indicators—the agent calls the original publishers directly: GET https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/ResearchAndDevelopmentExpense.json GET https://api.worldbank.org/v2/country/ESP/indicator/GB.XPD.RSDV.GD.ZS;NY.GDP.MKTP.CD?format=json&source=2&date=2020:2023&per_page=1000"
+      },
+      {
+        "evidence_id": "KE249252b4b5cd90557c7a",
+        "chunk_id": "K004",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 120,
+        "excerpt": "directly: GET https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/ResearchAndDevelopmentExpense.json GET https://api.worldbank.org/v2/country/ESP/indicator/GB.XPD.RSDV.GD.ZS;NY.GDP.MKTP.CD?format=json&source=2&date=2020:2023&per_page=1000"
+      },
+      {
+        "evidence_id": "KE2cfc9389f2dfa64ecd04",
+        "chunk_id": "K004",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 0,
+        "excerpt": "source: ./_access.md taxonomy: us-gaap concept: ResearchAndDevelopmentExpense periodType: duration unit: currency representativeQueries: -"
+      },
+      {
+        "evidence_id": "KEe6c16fa40eb52d3e4a9f",
+        "chunk_id": "K004",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 8,
+        "excerpt": "unit: currency representativeQueries: - What is the total expense for research and"
+      },
+      {
+        "evidence_id": "KEf4b04f790c429ac44db6",
+        "chunk_id": "K004",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 16,
+        "excerpt": "expense for research and development? - Can you tell me the amount"
+      },
+      {
+        "evidence_id": "KE4578f8c9d2bfa5c3dfe2",
+        "chunk_id": "K004",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 24,
+        "excerpt": "tell me the amount spent on research and development this period? ---"
+      },
+      {
+        "evidence_id": "KEa2aa466772174bc3b28d",
+        "chunk_id": "K004",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 32,
+        "excerpt": "development this period? --- Reports `us-gaap:ResearchAndDevelopmentExpense` (duration) per company, by fiscal period,"
+      },
+      {
+        "evidence_id": "KE66c9056afb425c067e60",
+        "chunk_id": "K004",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 40,
+        "excerpt": "company, by fiscal period, from SEC XBRL filings: GET https://data.sec.gov/api/xbrl/companyconcept/CIK{cik:0>10}/us-gaap/{concept}.json Caveats (from"
+      },
+      {
+        "evidence_id": "KE79b6dded89a2a0e0fa1a",
+        "chunk_id": "K004",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 48,
+        "excerpt": "GET https://data.sec.gov/api/xbrl/companyconcept/CIK{cik:0>10}/us-gaap/{concept}.json Caveats (from sec-edgar/_access.md): - Zero-pad `cik` to 10 digits (`{cik:0>10}`)"
+      },
+      {
+        "evidence_id": "KE03c9d096e236968f2a49",
+        "chunk_id": "K004",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 56,
+        "excerpt": "to 10 digits (`{cik:0>10}`) after resolving ticker via company_tickers.json. - Do not"
+      },
+      {
+        "evidence_id": "KE213d4a794f87c2c03b47",
+        "chunk_id": "K004",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 64,
+        "excerpt": "company_tickers.json. - Do not rely on `frame` (`CY<year>`) for non-calendar fiscal years;"
+      },
+      {
+        "evidence_id": "KEcd43719251fd8cfc565c",
+        "chunk_id": "K004",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 72,
+        "excerpt": "for non-calendar fiscal years; select `10-K` / `20-F` filings (~350–380 day duration)"
+      },
+      {
+        "evidence_id": "KE7e0605774adeb47f36f6",
+        "chunk_id": "K004",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 80,
+        "excerpt": "filings (~350–380 day duration) and read the fiscal year from `end[:4]`. With"
+      },
+      {
+        "evidence_id": "KE3c36982bdd912eb84cdd",
+        "chunk_id": "K004",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 88,
+        "excerpt": "year from `end[:4]`. With the exact concept name, URL template, and filing"
+      },
+      {
+        "evidence_id": "KEbbfaab258edab6dd2b0c",
+        "chunk_id": "K004",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 96,
+        "excerpt": "URL template, and filing caveats in hand—plus the corresponding OKF cards for"
+      },
+      {
+        "evidence_id": "KE5f588af52522733fcc70",
+        "chunk_id": "K004",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 104,
+        "excerpt": "corresponding OKF cards for the World Bank's GB.XPD.RSDV.GD.ZS and NY.GDP.MKTP.CD indicators—the agent"
+      },
+      {
+        "evidence_id": "KE34a40e16f3485cc39ed7",
+        "chunk_id": "K004",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 112,
+        "excerpt": "and NY.GDP.MKTP.CD indicators—the agent calls the original publishers directly: GET https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/ResearchAndDevelopmentExpense.json GET"
+      },
+      {
+        "evidence_id": "KE27a2638776550328bb0e",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 0,
+        "excerpt": "And synthesizes the answer: Apple's R&D expense for fiscal 2023 (year ended 2023-09-30) was $29.915B from its 10-K at the"
+      },
+      {
+        "evidence_id": "KE0931c2bec07b44c972f2",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 10,
+        "excerpt": "(year ended 2023-09-30) was $29.915B from its 10-K at the SEC. Spain's 2023 R&D expenditure was 1.49% of a $1,619B"
+      },
+      {
+        "evidence_id": "KE7b960546f4019caca382",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 20,
+        "excerpt": "SEC. Spain's 2023 R&D expenditure was 1.49% of a $1,619B GDP—about $24.2B —from the World Bank WDI. So yes, by"
+      },
+      {
+        "evidence_id": "KE588b4270bae8d9241f12",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 30,
+        "excerpt": "GDP—about $24.2B —from the World Bank WDI. So yes, by roughly $5.7B . Nothing about the SEC or the World"
+      },
+      {
+        "evidence_id": "KEa90f16cee8f81d4ddd50",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 40,
+        "excerpt": "roughly $5.7B . Nothing about the SEC or the World Bank had to be hardcoded into the agent. Faster, leaner,"
+      },
+      {
+        "evidence_id": "KEf7ff0a4955669ecfca25",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 50,
+        "excerpt": "Bank had to be hardcoded into the agent. Faster, leaner, and a big win for smaller models Banyan is retrieval-augmented"
+      },
+      {
+        "evidence_id": "KE1f0c3061f49523b6c7cc",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 60,
+        "excerpt": "and a big win for smaller models Banyan is retrieval-augmented generation, except what gets retrieved is a description of a"
+      },
+      {
+        "evidence_id": "KE922ecc374875f4f05512",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 70,
+        "excerpt": "generation, except what gets retrieved is a description of a data source rather than a passage of text—the agent still"
+      },
+      {
+        "evidence_id": "KEa93eb302cbb1cb82af50",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 80,
+        "excerpt": "data source rather than a passage of text—the agent still goes straight to the publisher for live numbers. Even frontier"
+      },
+      {
+        "evidence_id": "KEf1631c62eb58d71be4a9",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 90,
+        "excerpt": "goes straight to the publisher for live numbers. Even frontier models that can hunt down public data with a shell"
+      },
+      {
+        "evidence_id": "KEdf823ecaed196ee3c475",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 100,
+        "excerpt": "models that can hunt down public data with a shell and an internet connection routinely burn turns rediscovering unfamiliar schemas"
+      },
+      {
+        "evidence_id": "KEa378651e65753791f7fa",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 110,
+        "excerpt": "and an internet connection routinely burn turns rediscovering unfamiliar schemas from scratch. On one of our test questions about sled-dog"
+      },
+      {
+        "evidence_id": "KEd22dda228729455ebcac",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 120,
+        "excerpt": "from scratch. On one of our test questions about sled-dog populations in Greenland, a frontier model went straight to Statistics"
+      },
+      {
+        "evidence_id": "KEd3c239d6467148c9ec7b",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 130,
+        "excerpt": "populations in Greenland, a frontier model went straight to Statistics Greenland, checked \"farm animals\" , came up empty, and spent"
+      },
+      {
+        "evidence_id": "KE9a5362fa9e9090caa033",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 140,
+        "excerpt": "Greenland, checked \"farm animals\" , came up empty, and spent extra turns exploring before finding the table filed under \"tourism\""
+      },
+      {
+        "evidence_id": "KEe86ca26d079f576ceb80",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 150,
+        "excerpt": "extra turns exploring before finding the table filed under \"tourism\" . Handing the model the right OKF record skips that"
+      },
+      {
+        "evidence_id": "KE78e29fae31a26e720b8a",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 160,
+        "excerpt": ". Handing the model the right OKF record skips that guesswork. For smaller open-weight models, the effect is even more"
+      },
+      {
+        "evidence_id": "KEbd91a7800473acaf3530",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 170,
+        "excerpt": "guesswork. For smaller open-weight models, the effect is even more pronounced."
+      },
+      {
+        "evidence_id": "KEa71d079f833073f66317",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 0,
+        "excerpt": "And synthesizes the answer: Apple's R&D expense for fiscal 2023 (year ended"
+      },
+      {
+        "evidence_id": "KE5e932f8035d7c1bafe21",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 8,
+        "excerpt": "fiscal 2023 (year ended 2023-09-30) was $29.915B from its 10-K at the"
+      },
+      {
+        "evidence_id": "KE05cf9b155e5cef39239c",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 16,
+        "excerpt": "its 10-K at the SEC. Spain's 2023 R&D expenditure was 1.49% of"
+      },
+      {
+        "evidence_id": "KE68a34ac7f48caf8ecf22",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 24,
+        "excerpt": "expenditure was 1.49% of a $1,619B GDP—about $24.2B —from the World Bank"
+      },
+      {
+        "evidence_id": "KE105543641221dcc0f0d8",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 32,
+        "excerpt": "—from the World Bank WDI. So yes, by roughly $5.7B . Nothing"
+      },
+      {
+        "evidence_id": "KEd1d7b0357783aa32665d",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 40,
+        "excerpt": "roughly $5.7B . Nothing about the SEC or the World Bank had"
+      },
+      {
+        "evidence_id": "KEfc613f033d3ebb1d9739",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 48,
+        "excerpt": "the World Bank had to be hardcoded into the agent. Faster, leaner,"
+      },
+      {
+        "evidence_id": "KEf40e13afc7188c7eaacf",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 56,
+        "excerpt": "the agent. Faster, leaner, and a big win for smaller models Banyan"
+      },
+      {
+        "evidence_id": "KE2f9f5706c10deff974bf",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 64,
+        "excerpt": "for smaller models Banyan is retrieval-augmented generation, except what gets retrieved is"
+      },
+      {
+        "evidence_id": "KE8d9540f50bc19c72b13f",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 72,
+        "excerpt": "what gets retrieved is a description of a data source rather than"
+      },
+      {
+        "evidence_id": "KE99a2cfe22533fe74ff5a",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 80,
+        "excerpt": "data source rather than a passage of text—the agent still goes straight"
+      },
+      {
+        "evidence_id": "KE0f8a25495a0b7bb3b87d",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 88,
+        "excerpt": "agent still goes straight to the publisher for live numbers. Even frontier"
+      },
+      {
+        "evidence_id": "KE6bac90b4cce00925004d",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 96,
+        "excerpt": "live numbers. Even frontier models that can hunt down public data with"
+      },
+      {
+        "evidence_id": "KEbc718aed87769a61d3e7",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 104,
+        "excerpt": "down public data with a shell and an internet connection routinely burn"
+      },
+      {
+        "evidence_id": "KE8cd783c6b405b57fcf04",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 112,
+        "excerpt": "internet connection routinely burn turns rediscovering unfamiliar schemas from scratch. On one"
+      },
+      {
+        "evidence_id": "KE3db2de653dd402b3ec5b",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 120,
+        "excerpt": "from scratch. On one of our test questions about sled-dog populations in"
+      },
+      {
+        "evidence_id": "KEe498a504b4dd4546022a",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 128,
+        "excerpt": "about sled-dog populations in Greenland, a frontier model went straight to Statistics"
+      },
+      {
+        "evidence_id": "KEb0d8b74bbb236ed61ecf",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 136,
+        "excerpt": "went straight to Statistics Greenland, checked \"farm animals\" , came up empty,"
+      },
+      {
+        "evidence_id": "KE013822676c8b23b35ce2",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 144,
+        "excerpt": ", came up empty, and spent extra turns exploring before finding the"
+      },
+      {
+        "evidence_id": "KEdbacadfe184bf20bbc9e",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 152,
+        "excerpt": "exploring before finding the table filed under \"tourism\" . Handing the model"
+      },
+      {
+        "evidence_id": "KE6e6fe3cee46b456e59dc",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 160,
+        "excerpt": ". Handing the model the right OKF record skips that guesswork. For"
+      },
+      {
+        "evidence_id": "KEbe95a8d5e14a4fb4f160",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 168,
+        "excerpt": "skips that guesswork. For smaller open-weight models, the effect is even more"
+      },
+      {
+        "evidence_id": "KE184f80256d1dc85b3451",
+        "chunk_id": "K005",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 176,
+        "excerpt": "effect is even more pronounced."
+      },
+      {
+        "evidence_id": "KEec259ec4f5a98f785d7d",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 0,
+        "excerpt": "Knowledge of which publisher holds which indicator, under what table code and API convention, no longer needs to sit inside"
+      },
+      {
+        "evidence_id": "KE247713773241ee895a09",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 10,
+        "excerpt": "code and API convention, no longer needs to sit inside model weights—and adding new data sources requires zero retraining. Across"
+      },
+      {
+        "evidence_id": "KEc8dfd9ceaa93971142b3",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 20,
+        "excerpt": "model weights—and adding new data sources requires zero retraining. Across 18 multi-step public-data questions (five runs per model, 720 attempts"
+      },
+      {
+        "evidence_id": "KEa9f104658d63e333a3bf",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 30,
+        "excerpt": "18 multi-step public-data questions (five runs per model, 720 attempts per setup), giving agents live discovery cut average wall time"
+      },
+      {
+        "evidence_id": "KEa8df0548cd751c6e979d",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 40,
+        "excerpt": "per setup), giving agents live discovery cut average wall time by 65% (130.8s to 45.9s), agent context and output tokens"
+      },
+      {
+        "evidence_id": "KEd0a3b3e4744079167dae",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 50,
+        "excerpt": "by 65% (130.8s to 45.9s), agent context and output tokens by 56% (41.2k to 18.3k uncached + output tokens, and"
+      },
+      {
+        "evidence_id": "KE2b7289be46be78d595d9",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 60,
+        "excerpt": "by 56% (41.2k to 18.3k uncached + output tokens, and 83% fewer cumulative input tokens across turns), and average inference"
+      },
+      {
+        "evidence_id": "KE27b26e47dea2cc4654b7",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 70,
+        "excerpt": "83% fewer cumulative input tokens across turns), and average inference cost by 50% (4.30¢ to 2.15¢, including discovery inference)—while matching"
+      },
+      {
+        "evidence_id": "KE0f83e154d9fd9494b435",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 80,
+        "excerpt": "cost by 50% (4.30¢ to 2.15¢, including discovery inference)—while matching or improving accuracy on every model tested. Files on disk,"
+      },
+      {
+        "evidence_id": "KE9cf3dd296a3ec5cdcdcd",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 90,
+        "excerpt": "or improving accuracy on every model tested. Files on disk, CPU Spaces, and federated private data Looking at the OKF"
+      },
+      {
+        "evidence_id": "KE6815183354387c005f2a",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 100,
+        "excerpt": "CPU Spaces, and federated private data Looking at the OKF snippet above makes another finding easy to understand: at Banyan's"
+      },
+      {
+        "evidence_id": "KE8577611ee4d8f6568bdb",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 110,
+        "excerpt": "snippet above makes another finding easy to understand: at Banyan's current size, if you sync the huggingface/banyan-okf bucket straight to"
+      },
+      {
+        "evidence_id": "KE7921c738d53267756d0f",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 120,
+        "excerpt": "current size, if you sync the huggingface/banyan-okf bucket straight to disk and let a coding agent access the directory, it"
+      },
+      {
+        "evidence_id": "KE4ef00b998dcab6007c6f",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 130,
+        "excerpt": "disk and let a coding agent access the directory, it already works remarkably well. Because OKF records are plain, self-contained"
+      },
+      {
+        "evidence_id": "KE083e22bd8bd3d1743350",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 140,
+        "excerpt": "already works remarkably well. Because OKF records are plain, self-contained Markdown files, even simple file search gets agents to the"
+      },
+      {
+        "evidence_id": "KE1e6183bc0bf9831f725f",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 150,
+        "excerpt": "Markdown files, even simple file search gets agents to the right API fast. Wrapping OKF in an ARD 1.0 service"
+      },
+      {
+        "evidence_id": "KE04d6f29519ccea3385ab",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 160,
+        "excerpt": "right API fast. Wrapping OKF in an ARD 1.0 service solves everything that breaks once you move past a single"
+      },
+      {
+        "evidence_id": "KEf5cec7a9553614e124ad",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 170,
+        "excerpt": "solves everything that breaks once you move past a single local directory: Catalogs grow, and not every agent has a"
+      },
+      {
+        "evidence_id": "KEef7c43a07d48b6892a91",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 180,
+        "excerpt": "local directory: Catalogs grow, and not every agent has a filesystem."
+      },
+      {
+        "evidence_id": "KE4781daf2313c3c0de1b0",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 0,
+        "excerpt": "Knowledge of which publisher holds which indicator, under what table code and"
+      },
+      {
+        "evidence_id": "KE29097bd709bfcb3b8897",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 8,
+        "excerpt": "what table code and API convention, no longer needs to sit inside"
+      },
+      {
+        "evidence_id": "KE8b858e17f82981c3c074",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 16,
+        "excerpt": "needs to sit inside model weights—and adding new data sources requires zero"
+      },
+      {
+        "evidence_id": "KE28043615ae6a8b529826",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 24,
+        "excerpt": "data sources requires zero retraining. Across 18 multi-step public-data questions (five runs"
+      },
+      {
+        "evidence_id": "KE71badd3469d6c056531b",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 32,
+        "excerpt": "public-data questions (five runs per model, 720 attempts per setup), giving agents"
+      },
+      {
+        "evidence_id": "KE287b242fc333ff86f9e5",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 40,
+        "excerpt": "per setup), giving agents live discovery cut average wall time by 65%"
+      },
+      {
+        "evidence_id": "KEce041f2bbfba89928cd3",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 48,
+        "excerpt": "wall time by 65% (130.8s to 45.9s), agent context and output tokens"
+      },
+      {
+        "evidence_id": "KE4bc1259e9c6bd828b788",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 56,
+        "excerpt": "context and output tokens by 56% (41.2k to 18.3k uncached + output"
+      },
+      {
+        "evidence_id": "KE3cf6312f9a663ab80303",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 64,
+        "excerpt": "18.3k uncached + output tokens, and 83% fewer cumulative input tokens across"
+      },
+      {
+        "evidence_id": "KE68faec8848680d1e86a2",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 72,
+        "excerpt": "cumulative input tokens across turns), and average inference cost by 50% (4.30¢"
+      },
+      {
+        "evidence_id": "KEa326a302a0f467febc54",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 80,
+        "excerpt": "cost by 50% (4.30¢ to 2.15¢, including discovery inference)—while matching or improving"
+      },
+      {
+        "evidence_id": "KEc623f909eca7416688dc",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 88,
+        "excerpt": "inference)—while matching or improving accuracy on every model tested. Files on disk,"
+      },
+      {
+        "evidence_id": "KE77b6d71de48d9de10502",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 96,
+        "excerpt": "tested. Files on disk, CPU Spaces, and federated private data Looking at"
+      },
+      {
+        "evidence_id": "KEe0ffc02281246753961e",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 104,
+        "excerpt": "private data Looking at the OKF snippet above makes another finding easy"
+      },
+      {
+        "evidence_id": "KEf38814ae690929f09bed",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 112,
+        "excerpt": "makes another finding easy to understand: at Banyan's current size, if you"
+      },
+      {
+        "evidence_id": "KE664d34107ad73b5a21ff",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 120,
+        "excerpt": "current size, if you sync the huggingface/banyan-okf bucket straight to disk and"
+      },
+      {
+        "evidence_id": "KE365c82e837ee7045d9e3",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 128,
+        "excerpt": "straight to disk and let a coding agent access the directory, it"
+      },
+      {
+        "evidence_id": "KE6c068c106c0f57359fc6",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 136,
+        "excerpt": "access the directory, it already works remarkably well. Because OKF records are"
+      },
+      {
+        "evidence_id": "KEa4d1dc1b313b6175fc6b",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 144,
+        "excerpt": "Because OKF records are plain, self-contained Markdown files, even simple file search"
+      },
+      {
+        "evidence_id": "KE7f9a1ee59dc482552380",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 152,
+        "excerpt": "even simple file search gets agents to the right API fast. Wrapping"
+      },
+      {
+        "evidence_id": "KE54d77e7f0832c7e538e2",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 160,
+        "excerpt": "right API fast. Wrapping OKF in an ARD 1.0 service solves everything"
+      },
+      {
+        "evidence_id": "KE05633d8ce785d10ea8dc",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 168,
+        "excerpt": "1.0 service solves everything that breaks once you move past a single"
+      },
+      {
+        "evidence_id": "KEbb82b6f9444e98fe499b",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 176,
+        "excerpt": "move past a single local directory: Catalogs grow, and not every agent"
+      },
+      {
+        "evidence_id": "KE82c1658354f22eba26dd",
+        "chunk_id": "K006",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 184,
+        "excerpt": "and not every agent has a filesystem."
+      }
+    ]
+  }
+}

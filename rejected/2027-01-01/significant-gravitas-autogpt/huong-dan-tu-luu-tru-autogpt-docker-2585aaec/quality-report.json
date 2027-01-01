@@ -1,0 +1,693 @@
+{
+  "status": "rejected",
+  "topic_score": 83.0,
+  "quality_score": null,
+  "review": {
+    "stage": "local_preflight",
+    "quality_score": null,
+    "gate_passed": false,
+    "gate_errors": [
+      "workflow_1: Command step lacks a recognizable executable invocation",
+      "workflow_2: Product CLI command not found in collected documentation: docker compose up -d"
+    ],
+    "deterministic_errors": [
+      "workflow_1: Command step lacks a recognizable executable invocation",
+      "workflow_2: Product CLI command not found in collected documentation: docker compose up -d"
+    ],
+    "content_audit": {
+      "depth": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 1726,
+        "introduction_words": 140,
+        "conclusion_words": 82,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Managed Platform hay Self-host: Đánh đổi thực sự nằm ở đâu?",
+            "words": 281,
+            "paragraph_words": [
+              149,
+              132
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Cơ chế điều phối của Otto và các AI chuyên gia",
+            "words": 300,
+            "paragraph_words": [
+              146,
+              154
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Triển khai nhanh bằng hình ảnh Single-Container trên Docker",
+            "words": 280,
+            "paragraph_words": [
+              79,
+              94,
+              107
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Khởi tạo bí mật và triển khai đa dịch vụ với Docker Compose",
+            "words": 290,
+            "paragraph_words": [
+              125,
+              165
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 5,
+            "heading": "Tùy biến quy trình làm việc với Visual Builder",
+            "words": 353,
+            "paragraph_words": [
+              113,
+              129,
+              111
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 5,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Khởi tạo tệp môi trường và sinh bí mật hệ thống",
+            "kind": "command",
+            "context_words": {
+              "input": 7,
+              "expected_output": 27,
+              "validation": 18,
+              "handoff": 12
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Khởi chạy cụm dịch vụ AutoGPT Platform ở chế độ ngầm",
+            "kind": "command",
+            "context_words": {
+              "input": 11,
+              "expected_output": 14,
+              "validation": 15,
+              "handoff": 10
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 3,
+            "title": "Phân quyền quản trị viên cho tài khoản người dùng",
+            "kind": "command",
+            "context_words": {
+              "input": 12,
+              "expected_output": 15,
+              "validation": 17,
+              "handoff": 10
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 4,
+            "title": "Kiểm tra log vận hành và xác nhận trạng thái backend",
+            "kind": "action",
+            "context_words": {
+              "input": 9,
+              "expected_output": 20,
+              "validation": 17,
+              "handoff": 16
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "policy_version": "3.3.4",
+      "narrative_words": 1726,
+      "section_narrative_words": [
+        281,
+        300,
+        280,
+        290,
+        353
+      ],
+      "prompt_words": 35,
+      "repeated_long_sentence_count": 0,
+      "near_duplicate_paragraphs": 0,
+      "repeated_word_ratio": 0.0,
+      "generic_headings": [],
+      "potential_boilerplate_count": 0,
+      "keyword": "hướng dẫn tự lưu trữ AutoGPT",
+      "exact_keyword_occurrences": 0,
+      "errors": [],
+      "warnings": [],
+      "source_overlap": {
+        "method": "12-token contiguous overlap; prose only; collected evidence only",
+        "narrative_tokens": 1726,
+        "matched_tokens": 0,
+        "matched_ratio": 0.0,
+        "sources": [],
+        "errors": [],
+        "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+      },
+      "publication_checks": {
+        "errors": [
+          "workflow_1: Command step lacks a recognizable executable invocation",
+          "workflow_2: Product CLI command not found in collected documentation: docker compose up -d"
+        ],
+        "command_evidence": [
+          {
+            "block_id": "workflow_2",
+            "command": "docker compose up -d",
+            "source_ids": [],
+            "scope": "complete_invocation",
+            "status": "unconfirmed"
+          }
+        ],
+        "workflow_classification": [
+          {
+            "block_id": "workflow_1",
+            "declared_kind": "command",
+            "detected_kind": "command"
+          },
+          {
+            "block_id": "workflow_2",
+            "declared_kind": "command",
+            "detected_kind": "command"
+          },
+          {
+            "block_id": "workflow_3",
+            "declared_kind": "command",
+            "detected_kind": "command"
+          },
+          {
+            "block_id": "workflow_4",
+            "declared_kind": "action",
+            "detected_kind": "action"
+          }
+        ],
+        "syntax_checks": [
+          {
+            "block_id": "workflow_2",
+            "command": "docker compose up -d",
+            "status": "parsed",
+            "scope": "bash parse only"
+          },
+          {
+            "block_id": "workflow_3",
+            "command": "docker exec autogpt autogpt-admin promote admin@example.com",
+            "status": "parsed",
+            "scope": "bash parse only"
+          }
+        ],
+        "locations": [
+          {
+            "block_id": "workflow_1",
+            "field": "prompt",
+            "reason": "Command step lacks a recognizable executable invocation",
+            "text": "make init-env"
+          },
+          {
+            "block_id": "workflow_2",
+            "field": "command",
+            "reason": "Product CLI command not found in collected documentation: docker compose up -d",
+            "text": "docker compose up -d"
+          }
+        ],
+        "scope": "Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim."
+      },
+      "format_locations": [],
+      "verbatim_overlap_locations": {
+        "threshold_tokens": 20,
+        "matched_token_count": 0,
+        "locations": [],
+        "blocking_blocks": [],
+        "errors": []
+      }
+    },
+    "writing_contract": {
+      "minimum_total_words": 1500,
+      "target_total_words": 2000,
+      "minimum_narrative_words": 1500,
+      "target_narrative_words": 2000,
+      "minimum_sections": 4,
+      "target_sections": 7,
+      "target_words_per_section": 303,
+      "workflow_required": true,
+      "require_three_ai_prompts": false,
+      "minimum_ai_prompt_words": 0,
+      "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+      "minimum_developed_sections": 4,
+      "minimum_section_words": 140,
+      "minimum_paragraph_words": 35,
+      "minimum_developed_paragraphs": 2,
+      "target_ai_prompt_words": null,
+      "prompt_fields": {},
+      "minimum_ai_steps": 0,
+      "minimum_workflow_steps": 1,
+      "minimum_workflow_context_words": 0,
+      "prompt_format_policy": "adaptive",
+      "preferred_sections": 6,
+      "maximum_sections": 8,
+      "depth_profile": "deep",
+      "depth_measurement": {
+        "contract": {
+          "minimum_narrative_words": 1500,
+          "target_narrative_words": 2000,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 140,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 303,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": true,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 6,
+          "maximum_sections": 8
+        },
+        "narrative_words": 1726,
+        "introduction_words": 140,
+        "conclusion_words": 82,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Managed Platform hay Self-host: Đánh đổi thực sự nằm ở đâu?",
+            "words": 281,
+            "paragraph_words": [
+              149,
+              132
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Cơ chế điều phối của Otto và các AI chuyên gia",
+            "words": 300,
+            "paragraph_words": [
+              146,
+              154
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Triển khai nhanh bằng hình ảnh Single-Container trên Docker",
+            "words": 280,
+            "paragraph_words": [
+              79,
+              94,
+              107
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Khởi tạo bí mật và triển khai đa dịch vụ với Docker Compose",
+            "words": 290,
+            "paragraph_words": [
+              125,
+              165
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 5,
+            "heading": "Tùy biến quy trình làm việc với Visual Builder",
+            "words": 353,
+            "paragraph_words": [
+              113,
+              129,
+              111
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 5,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Khởi tạo tệp môi trường và sinh bí mật hệ thống",
+            "kind": "command",
+            "context_words": {
+              "input": 7,
+              "expected_output": 27,
+              "validation": 18,
+              "handoff": 12
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Khởi chạy cụm dịch vụ AutoGPT Platform ở chế độ ngầm",
+            "kind": "command",
+            "context_words": {
+              "input": 11,
+              "expected_output": 14,
+              "validation": 15,
+              "handoff": 10
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 3,
+            "title": "Phân quyền quản trị viên cho tài khoản người dùng",
+            "kind": "command",
+            "context_words": {
+              "input": 12,
+              "expected_output": 15,
+              "validation": 17,
+              "handoff": 10
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 4,
+            "title": "Kiểm tra log vận hành và xác nhận trạng thái backend",
+            "kind": "action",
+            "context_words": {
+              "input": 9,
+              "expected_output": 20,
+              "validation": 17,
+              "handoff": 16
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "actual_total_words": 2034,
+      "actual_narrative_words": 1726,
+      "missing_total_words": 0,
+      "missing_narrative_words": 0,
+      "section_words": [
+        281,
+        300,
+        280,
+        290,
+        353
+      ],
+      "workflow_steps": [
+        {
+          "index": 1,
+          "kind": "command",
+          "words": 3,
+          "context_words": 64,
+          "validation_words": 18
+        },
+        {
+          "index": 2,
+          "kind": "command",
+          "words": 4,
+          "context_words": 50,
+          "validation_words": 15
+        },
+        {
+          "index": 3,
+          "kind": "command",
+          "words": 9,
+          "context_words": 54,
+          "validation_words": 17
+        },
+        {
+          "index": 4,
+          "kind": "action",
+          "words": 19,
+          "context_words": 62,
+          "validation_words": 17
+        }
+      ]
+    },
+    "editorial_version": "3.3.4",
+    "review_skipped": true,
+    "source_policy": "project_primary_only",
+    "review_rounds": [],
+    "score_change": null,
+    "resumed_revision": false,
+    "required_threshold": 90,
+    "research_dossier": {
+      "source_count": 3,
+      "independent_publishers": [
+        "github:significant-gravitas"
+      ],
+      "official_count": 0,
+      "observed_signals": [
+        {
+          "source_id": "16c9f5497dae09c1",
+          "type": "github_repository_stars",
+          "count": 188860,
+          "observed_at": "2027-01-01T08:30:04.231863+00:00",
+          "signal_url": "https://github.com/Significant-Gravitas/AutoGPT",
+          "signal_details": {
+            "fresh_observation": true,
+            "activity_at": "2027-01-01T08:28:53+00:00",
+            "comments": 0,
+            "star_change": 9,
+            "observation_hours": 13.63
+          }
+        }
+      ]
+    },
+    "editorial_plan": {
+      "thesis": "Việc tự lưu trữ AutoGPT yêu cầu người dùng phải chịu trách nhiệm hoàn toàn về quản trị hạ tầng, cấu hình biến môi trường bảo mật và quản lý tài nguyên thay vì dựa vào nền tảng đám mây trả phí.",
+      "reader_decision": "Độc giả cần xác định liệu họ có đủ năng lực kỹ thuật (Docker, quản lý credential) và tài nguyên phần cứng để duy trì hệ thống thay vì sử dụng dịch vụ đám mây managed của AutoGPT hay không.",
+      "counterargument": "Người dùng có thể lập luận rằng việc tự lưu trữ giúp kiểm soát dữ liệu tốt hơn, nhưng điều này đồng nghĩa với rủi ro bảo mật nếu không quản lý cẩn thận các khóa mã hóa (ENCRYPTION_KEY) và credential mô hình.",
+      "tradeoff": "Sử dụng nền tảng đám mây (Managed Platform) giảm bớt gánh nặng vận hành và quản lý API key, trong khi tự lưu trữ (Self-host) cho phép tùy biến linh hoạt nhưng yêu cầu người dùng tự quản lý mọi cập nhật và bảo mật.",
+      "original_contribution": "Đề xuất quy trình nghiệm thu hệ thống sau triển khai: 1. Kiểm tra trạng thái container bằng lệnh docker ps; 2. Xác thực việc khởi tạo Expert qua WebUI; 3. Kiểm tra log hệ thống qua 'docker compose logs' để đảm bảo không có lỗi cấu hình; 4. Thiết lập lịch sao lưu cho thư mục dữ liệu và tệp .env chứa khóa mã hóa.",
+      "verification_method": "Độc giả kiểm tra bằng cách truy cập giao diện WebUI tại cổng 3000 sau khi chạy container, sau đó quan sát log của dịch vụ qua Docker để xác nhận hệ thống vận hành đúng trạng thái mà không có thông báo lỗi từ phía backend.",
+      "finding_assessments": [
+        {
+          "finding_index": 0,
+          "verdict": "supported",
+          "safe_statement": "AutoGPT cho phép tạo nhóm chuyên gia AI chuyên trách (như SEO, điều hành, hỗ trợ) được điều phối bởi tác nhân Otto.",
+          "boundary": "Sự phối hợp giữa các chuyên gia dựa trên các hướng dẫn và vai trò do người dùng định nghĩa.",
+          "rationale": "Nguồn mô tả Otto là đầu mối điều phối công việc giữa các chuyên gia, mỗi chuyên gia có vai trò riêng."
+        },
+        {
+          "finding_index": 1,
+          "verdict": "supported",
+          "safe_statement": "Người dùng có thể tự lưu trữ AutoGPT qua Docker, trong đó người dùng chịu trách nhiệm cung cấp credential mô hình và quản lý vận hành.",
+          "boundary": "Yêu cầu người dùng tự cung cấp credential mô hình và quản lý cập nhật hệ thống.",
+          "rationale": "Tài liệu kỹ thuật nêu rõ mô hình tự lưu trữ yêu cầu người dùng tự cấu hình deployment và quản lý vận hành."
+        },
+        {
+          "finding_index": 2,
+          "verdict": "supported",
+          "safe_statement": "Khi triển khai qua Docker Compose, việc thiết lập các biến môi trường bắt buộc như ENCRYPTION_KEY là cần thiết để backend khởi động.",
+          "boundary": "Việc thiếu các khóa bảo mật sẽ khiến hệ thống backend không thể khởi chạy.",
+          "rationale": "Tài liệu từ dự án khẳng định backend sẽ từ chối khởi động nếu thiếu ENCRYPTION_KEY."
+        },
+        {
+          "finding_index": 3,
+          "verdict": "supported",
+          "safe_statement": "Mỗi chuyên gia trong AutoGPT có thể được tùy chỉnh thông qua hướng dẫn, ngữ cảnh, kỹ năng và tích hợp ứng dụng bên thứ ba.",
+          "boundary": "Người dùng có thể bắt đầu với chuyên gia có sẵn hoặc tự tạo chuyên gia mới.",
+          "rationale": "Tài liệu xác nhận mỗi chuyên gia có thể được hình thành từ các hướng dẫn, ngữ cảnh và kết nối ứng dụng."
+        }
+      ],
+      "excluded_claims": [
+        "Không khẳng định AutoGPT là công cụ tối ưu cho mọi loại công việc hoặc môi trường kinh doanh.",
+        "Không dự đoán hiệu quả thực tế của các mô hình AI cụ thể khi áp dụng vào quy trình của người dùng.",
+        "Không khẳng định người dùng có kỹ năng Docker chuyên sâu hay cam kết hiệu suất phần cứng cụ thể."
+      ],
+      "scope_revisions": [
+        {
+          "field": "practical_scenario",
+          "text": "Người dùng muốn tự động hóa việc tóm tắt thông tin từ các nguồn dữ liệu, yêu cầu cấu hình hạ tầng Docker và quản lý credential AI tại chỗ."
+        }
+      ],
+      "knowledge_map": {
+        "chunks": [
+          {
+            "chunk_id": "K001",
+            "disposition": "core",
+            "rationale": "Miêu tả cách thức hoạt động của hệ thống các AI chuyên gia và vai trò điều phối của Otto.",
+            "requirements": [
+              {
+                "explanation": "Otto đóng vai trò điều phối công việc giữa các chuyên gia AI.",
+                "source_id": "16c9f5497dae09c1",
+                "excerpt": "recurring work. Brief them in plain English. Let Otto coordinate. Sign up",
+                "terms": [
+                  "Otto"
+                ]
+              },
+              {
+                "explanation": "Mỗi chuyên gia có vai trò cụ thể hỗ trợ nội dung, bán hàng và nghiên cứu.",
+                "source_id": "16c9f5497dae09c1",
+                "excerpt": "Bring in specialists for content, sales, research, and recurring work. Brief them",
+                "terms": [
+                  "Experts"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K002",
+            "disposition": "core",
+            "rationale": "Phân biệt rõ ràng giữa hình thức dùng nền tảng托管 (managed) và tự lưu trữ (self-host).",
+            "requirements": [
+              {
+                "explanation": "Nền tảng托管 giúp chạy hệ thống mà không cần quản lý hạ tầng hay cung cấp API key.",
+                "source_id": "16c9f5497dae09c1",
+                "excerpt": "without managing the infrastructure or supplying model API keys. Sign up for a trial → The hosted Platform is a",
+                "terms": [
+                  "Platform"
+                ]
+              },
+              {
+                "explanation": "Hình thức tự lưu trữ yêu cầu người dùng tự cung cấp thông tin xác thực mô hình và quản lý vận hành.",
+                "source_id": "16c9f5497dae09c1",
+                "excerpt": "provide model credentials, configure the deployment, and manage its updates and operation.",
+                "terms": [
+                  "Self-host"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K003",
+            "disposition": "core",
+            "rationale": "Cung cấp câu lệnh và hướng dẫn kỹ thuật cụ thể để triển khai container Docker khi tự lưu trữ.",
+            "requirements": [
+              {
+                "explanation": "Cách nhanh nhất để tự lưu trữ là sử dụng hình ảnh single-container trên Docker Hub.",
+                "source_id": "16c9f5497dae09c1",
+                "excerpt": "The quickest way to self-host is the single-container image on Docker Hub,",
+                "terms": [
+                  "Docker Hub",
+                  "Docker"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K004",
+            "disposition": "core",
+            "rationale": "Trình bày các công cụ bổ sung như visual builder, marketplace và các điều khoản cấp phép sử dụng mã nguồn.",
+            "requirements": [
+              {
+                "explanation": "Trình xây dựng trực quan (visual builder) cho phép định nghĩa các bước lặp lại và kết nối công cụ.",
+                "source_id": "16c9f5497dae09c1",
+                "excerpt": "to do their jobs. The visual builder lets you define repeatable steps, connect tools, and inspect how work runs. Start",
+                "terms": [
+                  "visual builder"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K005",
+            "disposition": "context",
+            "rationale": "Lời cảm ơn đóng vai trò bổ sung thông tin ngoài lề không ảnh hưởng trực tiếp đến kỹ thuật cốt lõi.",
+            "requirements": []
+          }
+        ]
+      }
+    }
+  },
+  "errors": [
+    "workflow_1: Command step lacks a recognizable executable invocation",
+    "workflow_2: Product CLI command not found in collected documentation: docker compose up -d"
+  ],
+  "warnings": [],
+  "word_count": 2034,
+  "human_reviewed": false,
+  "editorial_version": "3.3.4",
+  "reader_brief": {
+    "audience": "Lập trình viên và người vận hành hệ thống muốn tự động hóa các tác vụ lặp lại bằng hệ thống AI agent tự lưu trữ (self-hosted).",
+    "reader_outcome": "Độc giả hiểu cách tự vận hành AutoGPT và có khả năng bắt đầu xây dựng các tác vụ tự động hóa AI theo nhu cầu riêng.",
+    "must_answer": [
+      "Sự khác biệt giữa việc dùng nền tảng托管 (managed) và tự lưu trữ (self-host) là gì?",
+      "Làm thế nào để đảm bảo hệ thống tự lưu trữ hoạt động ổn định và bảo mật?",
+      "Các bước cụ thể để thiết lập một expert AI để thực hiện một công việc cụ thể?"
+    ],
+    "practical_scenario": "Người dùng muốn tự động hóa việc tóm tắt thông tin từ các nguồn dữ liệu, yêu cầu cấu hình hạ tầng Docker và quản lý credential AI tại chỗ.",
+    "verification_plan": "Kiểm tra sự thành công bằng cách truy cập giao diện localhost, xác nhận expert đã được khởi tạo, thực hiện một lệnh thử nghiệm và kiểm tra log bằng 'docker compose logs' để đảm bảo không có lỗi hệ thống."
+  },
+  "metadata_alignment": {
+    "policy": "visible_metadata_alignment",
+    "primary_keyword_before": "hướng dẫn tự lưu trữ AutoGPT",
+    "primary_keyword_after": "hướng dẫn tự lưu trữ AutoGPT",
+    "removed": {
+      "semantic_keywords": [],
+      "secondary_keywords": [
+        "triển khai AutoGPT Docker",
+        "tự động hóa AI agent",
+        "tự host AI chuyên gia"
+      ],
+      "related_entities": [
+        "AI automation projects recently pushed"
+      ],
+      "long_tail_keywords": []
+    },
+    "editorial_lane": "ai_and_prompt",
+    "search_volume_verified": false
+  }
+}

@@ -1,0 +1,562 @@
+{
+  "status": "rejected",
+  "topic_score": 79.0,
+  "quality_score": null,
+  "review": {
+    "stage": "local_preflight",
+    "quality_score": null,
+    "gate_passed": false,
+    "gate_errors": [
+      "Long verbatim source overlap"
+    ],
+    "deterministic_errors": [
+      "Long verbatim source overlap"
+    ],
+    "content_audit": {
+      "depth": {
+        "contract": {
+          "minimum_narrative_words": 1350,
+          "target_narrative_words": 1800,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 135,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 324,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": false,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 5,
+          "maximum_sections": 7
+        },
+        "narrative_words": 1364,
+        "introduction_words": 155,
+        "conclusion_words": 94,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Phân loại tác nhân: Khi nào dùng GitHub Actions hay Copilot SDK?",
+            "words": 222,
+            "paragraph_words": [
+              107,
+              115
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Cơ chế fuzzing tự động: Từ việc tạo harness đến báo cáo lỗ hổng",
+            "words": 220,
+            "paragraph_words": [
+              109,
+              111
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Kiểm soát chi phí và tài nguyên với plateau detection",
+            "words": 245,
+            "paragraph_words": [
+              81,
+              66,
+              98
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Kiến trúc Git và bài toán phối hợp hàng ngàn tác nhân",
+            "words": 219,
+            "paragraph_words": [
+              68,
+              79,
+              72
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 5,
+            "heading": "Quy trình nghiệm thu: Cách chạy thử an toàn",
+            "words": 209,
+            "paragraph_words": [
+              47,
+              45,
+              46,
+              36,
+              35
+            ],
+            "developed_paragraphs": 5,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 5,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Thiết lập môi trường an toàn",
+            "kind": "action",
+            "context_words": {
+              "input": 10,
+              "expected_output": 11,
+              "validation": 10,
+              "handoff": 5
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Chạy smoke test fuzzing",
+            "kind": "command",
+            "context_words": {
+              "input": 4,
+              "expected_output": 24,
+              "validation": 23,
+              "handoff": 26
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "policy_version": "3.3.4",
+      "narrative_words": 1364,
+      "section_narrative_words": [
+        222,
+        220,
+        245,
+        219,
+        209
+      ],
+      "prompt_words": 9,
+      "repeated_long_sentence_count": 0,
+      "near_duplicate_paragraphs": 0,
+      "repeated_word_ratio": 0.0,
+      "generic_headings": [],
+      "potential_boilerplate_count": 0,
+      "keyword": "tự động hóa với coding agents",
+      "exact_keyword_occurrences": 0,
+      "errors": [],
+      "warnings": [],
+      "source_overlap": {
+        "method": "12-token contiguous overlap; prose only; collected evidence only",
+        "narrative_tokens": 1364,
+        "matched_tokens": 29,
+        "matched_ratio": 0.0213,
+        "sources": [
+          {
+            "source_id": "37abc29db99404e1",
+            "matched_words": 29
+          }
+        ],
+        "errors": [],
+        "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+      },
+      "publication_checks": {
+        "errors": [],
+        "command_evidence": [
+          {
+            "block_id": "workflow_2",
+            "command": "./scripts/fuzzing/run_fuzzing.sh DaveGamble/cJSON",
+            "source_ids": [
+              "b03f81d279930ba0"
+            ],
+            "scope": "complete_invocation",
+            "status": "documented"
+          }
+        ],
+        "workflow_classification": [
+          {
+            "block_id": "workflow_1",
+            "declared_kind": "action",
+            "detected_kind": "action"
+          },
+          {
+            "block_id": "workflow_2",
+            "declared_kind": "command",
+            "detected_kind": "command"
+          }
+        ],
+        "syntax_checks": [
+          {
+            "block_id": "workflow_2",
+            "command": "./scripts/fuzzing/run_fuzzing.sh DaveGamble/cJSON",
+            "status": "parsed",
+            "scope": "bash parse only"
+          }
+        ],
+        "locations": [],
+        "scope": "Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim."
+      },
+      "format_locations": [],
+      "verbatim_overlap_locations": {
+        "threshold_tokens": 20,
+        "matched_token_count": 29,
+        "locations": [
+          {
+            "block_id": "intro",
+            "block_ids": [
+              "intro"
+            ],
+            "paragraph_ids": [
+              "intro:p1"
+            ],
+            "source_id": "37abc29db99404e1",
+            "matched_passage": "github agentic workflows takes a different approach run a coding agent in github actions to help with recurring jobs like sorting incoming issues or keeping documentation up to date",
+            "start_token": 68,
+            "end_token": 97,
+            "matched_token_count": 29
+          }
+        ],
+        "blocking_blocks": [
+          "intro"
+        ],
+        "errors": [
+          "Long verbatim source overlap"
+        ]
+      }
+    },
+    "writing_contract": {
+      "minimum_total_words": 1350,
+      "target_total_words": 1800,
+      "minimum_narrative_words": 1350,
+      "target_narrative_words": 1800,
+      "minimum_sections": 4,
+      "target_sections": 6,
+      "target_words_per_section": 324,
+      "workflow_required": false,
+      "require_three_ai_prompts": false,
+      "minimum_ai_prompt_words": 0,
+      "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+      "minimum_developed_sections": 4,
+      "minimum_section_words": 135,
+      "minimum_paragraph_words": 35,
+      "minimum_developed_paragraphs": 2,
+      "target_ai_prompt_words": null,
+      "prompt_fields": {},
+      "minimum_ai_steps": 0,
+      "minimum_workflow_steps": 1,
+      "minimum_workflow_context_words": 0,
+      "prompt_format_policy": "adaptive",
+      "preferred_sections": 5,
+      "maximum_sections": 7,
+      "depth_profile": "deep",
+      "depth_measurement": {
+        "contract": {
+          "minimum_narrative_words": 1350,
+          "target_narrative_words": 1800,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 135,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 324,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": false,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 5,
+          "maximum_sections": 7
+        },
+        "narrative_words": 1364,
+        "introduction_words": 155,
+        "conclusion_words": 94,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Phân loại tác nhân: Khi nào dùng GitHub Actions hay Copilot SDK?",
+            "words": 222,
+            "paragraph_words": [
+              107,
+              115
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Cơ chế fuzzing tự động: Từ việc tạo harness đến báo cáo lỗ hổng",
+            "words": 220,
+            "paragraph_words": [
+              109,
+              111
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Kiểm soát chi phí và tài nguyên với plateau detection",
+            "words": 245,
+            "paragraph_words": [
+              81,
+              66,
+              98
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Kiến trúc Git và bài toán phối hợp hàng ngàn tác nhân",
+            "words": 219,
+            "paragraph_words": [
+              68,
+              79,
+              72
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 5,
+            "heading": "Quy trình nghiệm thu: Cách chạy thử an toàn",
+            "words": 209,
+            "paragraph_words": [
+              47,
+              45,
+              46,
+              36,
+              35
+            ],
+            "developed_paragraphs": 5,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 5,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Thiết lập môi trường an toàn",
+            "kind": "action",
+            "context_words": {
+              "input": 10,
+              "expected_output": 11,
+              "validation": 10,
+              "handoff": 5
+            },
+            "context_deficit": 0,
+            "prompt": null
+          },
+          {
+            "index": 2,
+            "title": "Chạy smoke test fuzzing",
+            "kind": "command",
+            "context_words": {
+              "input": 4,
+              "expected_output": 24,
+              "validation": 23,
+              "handoff": 26
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "actual_total_words": 1496,
+      "actual_narrative_words": 1364,
+      "missing_total_words": 0,
+      "missing_narrative_words": 0,
+      "section_words": [
+        222,
+        220,
+        245,
+        219,
+        209
+      ],
+      "workflow_steps": [
+        {
+          "index": 1,
+          "kind": "action",
+          "words": 3,
+          "context_words": 36,
+          "validation_words": 10
+        },
+        {
+          "index": 2,
+          "kind": "command",
+          "words": 6,
+          "context_words": 77,
+          "validation_words": 23
+        }
+      ]
+    },
+    "editorial_version": "3.3.4",
+    "review_skipped": true,
+    "source_policy": "official_primary_only",
+    "review_rounds": [],
+    "score_change": null,
+    "resumed_revision": false,
+    "required_threshold": 90,
+    "research_dossier": {
+      "source_count": 2,
+      "independent_publishers": [
+        "github"
+      ],
+      "official_count": 2,
+      "observed_signals": []
+    },
+    "editorial_plan": {
+      "thesis": "Việc ứng dụng coding agents và các luồng tự động hóa như Fuzzing Taskflow giúp giảm bớt các công việc lặp lại trong quy trình phát triển phần mềm, nhưng đòi hỏi lập trình viên phải thiết lập môi trường cách ly chặt chẽ và cấu hình ngưỡng dừng phù hợp để tránh rủi ro bảo mật và lãng phí tài nguyên.",
+      "reader_decision": "Lựa chọn công cụ tự động hóa phù hợp cho quy trình (GitHub Agentic Workflows cho quản lý repository hoặc Fuzzing Taskflow cho bảo mật) và quyết định cấu hình môi trường chạy an toàn.",
+      "counterargument": "Nhiều kỹ sư cho rằng việc để AI tự động thực thi các lệnh build và fuzzing trực tiếp trên host mà không có container ngăn cách sẽ tiềm ẩn rủi ro bảo mật lớn nếu agent bị prompt injection.",
+      "tradeoff": "Đánh đổi giữa sự tiện lợi, tự động hóa toàn diện của tác nhân AI trong việc viết harness và phân tích lỗi với rủi ro bảo mật khi chạy lệnh tùy ý trên host và nguy cơ tiêu tốn tài nguyên tính toán nếu không đặt ngưỡng dừng.",
+      "original_contribution": "Đề xuất quy trình nghiệm thu và kiểm soát khi chạy tác nhân AI: từ việc chạy smoke test trên dự án nhỏ (như cJSON), thiết lập môi trường dùng một lần (Disposable Codespace/VM không có quyền nâng cao), cho đến cấu hình ngưỡng dừng plateau detection để kiểm soát chi phí.",
+      "verification_method": "Xác nhận kết quả quy trình tự động thông qua việc kiểm tra các tệp báo cáo lỗ hổng do tác nhân AI tạo ra, đối chiếu báo cáo độ bao phủ dòng mã và quan sát trạng thái commit hoặc issue trong môi trường thử nghiệm.",
+      "finding_assessments": [
+        {
+          "finding_index": 0,
+          "verdict": "supported",
+          "safe_statement": "",
+          "boundary": "",
+          "rationale": "Nguồn chính thức GitHub Blog (37abc29db99404e1) xác nhận GitHub Agentic Workflows chạy trong GitHub Actions để hỗ trợ các công việc lặp lại như quản lý issue hoặc cập nhật tài liệu."
+        },
+        {
+          "finding_index": 1,
+          "verdict": "supported",
+          "safe_statement": "",
+          "boundary": "",
+          "rationale": "Nguồn GitHub Blog (b03f81d279930ba0) mô tả rõ Fuzzing Taskflow tự động hóa quy trình tìm kiếm lỗi cho C/C++ projects, từ việc xác định điểm vào, tạo harness, chạy AFL++ đến viết báo cáo lỗ hổng."
+        },
+        {
+          "finding_index": 2,
+          "verdict": "supported",
+          "safe_statement": "",
+          "boundary": "",
+          "rationale": "Nguồn (b03f81d279930ba0) nêu rõ cơ chế plateau detection dừng vòng lặp khi hai iteration liên tiếp đạt mức tăng dưới ngưỡng cấu hình (mặc định 1% độ bao phủ dòng mã)."
+        }
+      ],
+      "excluded_claims": [
+        "Không khẳng định AI có thể thay thế hoàn toàn con người trong việc triaging lỗi.",
+        "Không cam kết tính ổn định tuyệt đối của các dự án đang trong giai đoạn thử nghiệm hoặc nghiên cứu."
+      ],
+      "scope_revisions": [],
+      "knowledge_map": {
+        "chunks": [
+          {
+            "chunk_id": "K001",
+            "disposition": "core",
+            "rationale": "Explains how the GitHub Copilot SDK allows integrating agents into repositories and apps to perform planning, tool calling, and file editing.",
+            "requirements": [
+              {
+                "explanation": "Integrating an agent using the SDK to enable planning, tool calls, and file editing.",
+                "source_id": "37abc29db99404e1",
+                "excerpt": "a tool of your own, the GitHub Copilot SDK lets you give it an agent that can plan a task,",
+                "terms": [
+                  "GitHub Copilot SDK"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K002",
+            "disposition": "core",
+            "rationale": "Describes GitHub Agentic Workflows running within GitHub Actions for recurring maintenance jobs like sorting issues and documentation updates.",
+            "requirements": [
+              {
+                "explanation": "Running coding agents via GitHub Actions for automated recurring tasks.",
+                "source_id": "37abc29db99404e1",
+                "excerpt": "Agentic Workflows takes a different approach: run a coding agent in GitHub Actions to help with recurring jobs like sorting",
+                "terms": [
+                  "GitHub Agentic Workflows",
+                  "GitHub Actions"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K003",
+            "disposition": "context",
+            "rationale": "Provides complementary lists of practical reads, migration stories, and Git updates for context without central architecture mechanics.",
+            "requirements": []
+          },
+          {
+            "chunk_id": "K004",
+            "disposition": "core",
+            "rationale": "Details the fundamental difference between storing immutable objects versus updating branches or tags in Git storage architecture.",
+            "requirements": [
+              {
+                "explanation": "Distinguishing coordination requirements between storing immutable objects and updating branches or tags.",
+                "source_id": "37abc29db99404e1",
+                "excerpt": "Storing immutable Git objects doesn't require writers to coordinate, but updating a branch or tag does. For the bigger picture",
+                "terms": [
+                  "Git"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "errors": [
+    "Long verbatim source overlap"
+  ],
+  "warnings": [],
+  "word_count": 1496,
+  "human_reviewed": false,
+  "editorial_version": "3.3.4",
+  "reader_brief": {
+    "audience": "Lập trình viên và kỹ sư DevOps muốn hiểu cách ứng dụng tác nhân AI (AI agents) vào tự động hóa quy trình phần mềm.",
+    "reader_outcome": "Độc giả hiểu rõ kiến trúc vận hành của AI agents và có thể tự tin áp dụng chúng để tối ưu hóa công việc thay vì chỉ sử dụng như một trợ lý viết code.",
+    "must_answer": [
+      "Làm sao để đảm bảo các thay đổi từ nhiều tác nhân AI không xung đột trong Git?",
+      "Các ngưỡng cấu hình nào cần thiết để tránh việc AI tiêu tốn quá mức tài nguyên khi tự động hóa?"
+    ],
+    "practical_scenario": "Độc giả muốn tự động quét lỗ hổng trong repo dự án C/C++ cá nhân. Input: slug repo (tukaani-project/xz). Output: báo cáo lỗi sau khi AI tự chạy build và fuzzing. Xác minh: kiểm tra các tệp báo cáo lỗ hổng được tạo ra bởi Taskflow.",
+    "verification_plan": "Xác nhận bằng cách quan sát đầu ra của quy trình tự động, so sánh với báo cáo bao phủ (coverage report) và kiểm tra lại các commit/issue được tạo ra bởi tác nhân AI trong repo thử nghiệm."
+  },
+  "metadata_alignment": {
+    "policy": "visible_metadata_alignment",
+    "primary_keyword_before": "tự động hóa với coding agents",
+    "primary_keyword_after": "tự động hóa với coding agents",
+    "removed": {
+      "semantic_keywords": [],
+      "secondary_keywords": [
+        "git architecture"
+      ],
+      "related_entities": [
+        "GitHub Blog"
+      ],
+      "long_tail_keywords": []
+    },
+    "editorial_lane": "engineering_and_programming",
+    "search_volume_verified": false
+  }
+}

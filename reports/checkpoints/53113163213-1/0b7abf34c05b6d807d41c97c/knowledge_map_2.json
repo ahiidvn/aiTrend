@@ -1,0 +1,1105 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "knowledge_map_2",
+  "topic": {
+    "product": "Hugging Face Blog",
+    "event": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+    "feature": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+    "category": "emerging",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Hugging Face Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "15b1406b6fd8c56b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "15b1406b6fd8c56b",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "source": "Hugging Face Blog",
+      "source_id": "huggingface",
+      "category": "emerging",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-30T00:00:00.797000+00:00",
+      "updated": null,
+      "accessed": "2027-01-01T08:29:11.517317+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "huggingface.co",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "selection": {
+      "core_chunks": [
+        {
+          "chunk_id": "K007",
+          "rationale": "ARD 1.0 architecture allows AI agents to interact with distributed data registries using standardized protocols rather than direct disk access or hardcoded APIs.",
+          "requirements": [
+            {
+              "explanation": "ARD 1.0 standardizes how AI agents discover and interact with registry-managed entries, decoupling the client from the underlying ranking logic.",
+              "evidence_id": "KE5081793384acb8c86d21",
+              "terms": [
+                "ARD 1.0"
+              ]
+            },
+            {
+              "explanation": "Deploying ARD 1.0 endpoints allows organizations to expose metadata catalogs while enforcing granular access controls per caller.",
+              "evidence_id": "KEf16527b885314ce1329f",
+              "terms": [
+                "ARD 1.0",
+                "OKF"
+              ]
+            },
+            {
+              "explanation": "Banyan search uses vector recall combined with decision-model rerankers to improve retrieval precision within the ARD 1.0 protocol.",
+              "evidence_id": "KEb3f23dc2b346b9b6425a",
+              "terms": [
+                "Banyan",
+                "ARD 1.0"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K008",
+          "rationale": "Banyan provides a structured interface for agents to navigate heterogeneous open datasets at the individual variable level.",
+          "requirements": [
+            {
+              "explanation": "Agents use a unified interface to access data that remains distributed across private warehouses and third-party publishers.",
+              "evidence_id": "KEdd3131bb5e598b279424",
+              "terms": [
+                "Banyan"
+              ]
+            },
+            {
+              "explanation": "Data within the system is indexed at the individual variable level to enable precision targeting of specific metrics by agents.",
+              "evidence_id": "KEd95f0a84ffe0a34e9baf",
+              "terms": [
+                "Banyan"
+              ]
+            }
+          ]
+        },
+        {
+          "chunk_id": "K010",
+          "rationale": "Practical integration methods for Banyan and ARD 1.0, including MCP connectivity and local catalog generation.",
+          "requirements": [
+            {
+              "explanation": "Agents can connect to Banyan by configuring an MCP client to use the designated remote Streamable HTTP server.",
+              "evidence_id": "KEa19afc127159ce95db49",
+              "terms": [
+                "MCP",
+                "Banyan"
+              ]
+            },
+            {
+              "explanation": "Users can generate custom OKF descriptions from internal datasets to federate their own catalogs with Banyan and Hugging Face Discover.",
+              "evidence_id": "KE698059689dcca7c87aea",
+              "terms": [
+                "OKF",
+                "Banyan",
+                "Hugging Face Discover"
+              ]
+            }
+          ]
+        }
+      ],
+      "context_chunks": [
+        {
+          "chunk_id": "K009",
+          "disposition": "context",
+          "rationale": "Provides a descriptive list of data sources available within the Banyan ecosystem, serving as a non-technical supplement to the mechanism explanation."
+        }
+      ]
+    },
+    "registry": [
+      {
+        "evidence_id": "KEb80791398a569a9298ea",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 0,
+        "excerpt": "Syncing hundreds of thousands of files to every machine turns into hosts.txt before DNS—and assistants in browsers, mobile apps, or"
+      },
+      {
+        "evidence_id": "KE1a2f440c41c83d150708",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 10,
+        "excerpt": "into hosts.txt before DNS—and assistants in browsers, mobile apps, or remote MCP clients can't grep a local disk at all."
+      },
+      {
+        "evidence_id": "KE3f5e816db41f8c3eb786",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 20,
+        "excerpt": "remote MCP clients can't grep a local disk at all. Search can improve under the hood without touching the agent."
+      },
+      {
+        "evidence_id": "KE5081793384acb8c86d21",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 30,
+        "excerpt": "Search can improve under the hood without touching the agent. ARD decouples clients from how a registry ranks entries. As"
+      },
+      {
+        "evidence_id": "KE869b5640761ceb947251",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 40,
+        "excerpt": "ARD decouples clients from how a registry ranks entries. As a practical note on how huggingface/banyan-search is set up: the"
+      },
+      {
+        "evidence_id": "KEe7894bbd6f68c9e4eae0",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 50,
+        "excerpt": "a practical note on how huggingface/banyan-search is set up: the entire 125,000+ document index runs self-contained on a standard Hugging"
+      },
+      {
+        "evidence_id": "KE4ce67dffa3acbab97a5d",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 60,
+        "excerpt": "entire 125,000+ document index runs self-contained on a standard Hugging Face CPU Space, using BAAI/bge-small-en-v1.5 over precomputed float16 vectors in"
+      },
+      {
+        "evidence_id": "KE7cd3e827301df93abb14",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 70,
+        "excerpt": "Face CPU Space, using BAAI/bge-small-en-v1.5 over precomputed float16 vectors in memory to serve both the typed MCP tool and ARD"
+      },
+      {
+        "evidence_id": "KEc4b9403d9251cb2f093a",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 80,
+        "excerpt": "memory to serve both the typed MCP tool and ARD POST /search —no external API keys, and queries never leave"
+      },
+      {
+        "evidence_id": "KEeb79c9f7f645e6410045",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 90,
+        "excerpt": "POST /search —no external API keys, and queries never leave the Space. Pairing vector recall with a small decision-model reranker,"
+      },
+      {
+        "evidence_id": "KEb3f23dc2b346b9b6425a",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 100,
+        "excerpt": "the Space. Pairing vector recall with a small decision-model reranker, as banyan.neuralweb.dev does, pushes retrieval precision higher still while speaking"
+      },
+      {
+        "evidence_id": "KEb8e041075e3b835c3ccc",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 110,
+        "excerpt": "as banyan.neuralweb.dev does, pushes retrieval precision higher still while speaking the exact same ARD 1.0 protocol. Your private data +"
+      },
+      {
+        "evidence_id": "KE294e73e68aeafdd4041f",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 120,
+        "excerpt": "the exact same ARD 1.0 protocol. Your private data + the world's open data. Inside an organization, even knowing a"
+      },
+      {
+        "evidence_id": "KE468cec6601312805d2a5",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 130,
+        "excerpt": "the world's open data. Inside an organization, even knowing a table exists can be access-controlled. You can generate OKF descriptions"
+      },
+      {
+        "evidence_id": "KE5396dd353d10696e02f1",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 140,
+        "excerpt": "table exists can be access-controlled. You can generate OKF descriptions from your existing warehouse metadata catalog, host an internal ARD"
+      },
+      {
+        "evidence_id": "KEf16527b885314ce1329f",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 150,
+        "excerpt": "from your existing warehouse metadata catalog, host an internal ARD 1.0 endpoint behind your firewall that enforces per-caller permissions, and"
+      },
+      {
+        "evidence_id": "KE8ede7ba1fd914496ab95",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 160,
+        "excerpt": "1.0 endpoint behind your firewall that enforces per-caller permissions, and federate outbound queries to public registries like Banyan and Hugging"
+      },
+      {
+        "evidence_id": "KE27963e8b532d01302f55",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 170,
+        "excerpt": "federate outbound queries to public registries like Banyan and Hugging Face Discover."
+      },
+      {
+        "evidence_id": "KE7ced515e5b94f20b1d3a",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 180,
+        "excerpt": "Face Discover."
+      },
+      {
+        "evidence_id": "KEf01e1b80bb63361ee6cd",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 0,
+        "excerpt": "Syncing hundreds of thousands of files to every machine turns into hosts.txt"
+      },
+      {
+        "evidence_id": "KEe78f59cc2afc13601ada",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 8,
+        "excerpt": "machine turns into hosts.txt before DNS—and assistants in browsers, mobile apps, or"
+      },
+      {
+        "evidence_id": "KE1bc132bf7097bbda03d7",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 16,
+        "excerpt": "browsers, mobile apps, or remote MCP clients can't grep a local disk"
+      },
+      {
+        "evidence_id": "KEae3e157f41f94e844907",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 24,
+        "excerpt": "grep a local disk at all. Search can improve under the hood"
+      },
+      {
+        "evidence_id": "KEeead25465e1ebc64c741",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 32,
+        "excerpt": "improve under the hood without touching the agent. ARD decouples clients from"
+      },
+      {
+        "evidence_id": "KEb1a7cc8b151a9d5ad1d2",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 40,
+        "excerpt": "ARD decouples clients from how a registry ranks entries. As a practical"
+      },
+      {
+        "evidence_id": "KE4ca1ef5d1ca981e753a1",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 48,
+        "excerpt": "entries. As a practical note on how huggingface/banyan-search is set up: the"
+      },
+      {
+        "evidence_id": "KE58bce9a055ac8df823e7",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 56,
+        "excerpt": "is set up: the entire 125,000+ document index runs self-contained on a"
+      },
+      {
+        "evidence_id": "KE43adf1068d2409d7d862",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 64,
+        "excerpt": "runs self-contained on a standard Hugging Face CPU Space, using BAAI/bge-small-en-v1.5 over"
+      },
+      {
+        "evidence_id": "KE6128114e4e51b02c9226",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 72,
+        "excerpt": "Space, using BAAI/bge-small-en-v1.5 over precomputed float16 vectors in memory to serve both"
+      },
+      {
+        "evidence_id": "KE4284a24aa1c2ec324577",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 80,
+        "excerpt": "memory to serve both the typed MCP tool and ARD POST /search"
+      },
+      {
+        "evidence_id": "KE89e8d54550fc563c188f",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 88,
+        "excerpt": "and ARD POST /search —no external API keys, and queries never leave"
+      },
+      {
+        "evidence_id": "KE79ab1ee6c863cdab3f7c",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 96,
+        "excerpt": "and queries never leave the Space. Pairing vector recall with a small"
+      },
+      {
+        "evidence_id": "KEd9ffc4d40bed210d1a75",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 104,
+        "excerpt": "recall with a small decision-model reranker, as banyan.neuralweb.dev does, pushes retrieval precision"
+      },
+      {
+        "evidence_id": "KEc1ba76e24b705a397256",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 112,
+        "excerpt": "does, pushes retrieval precision higher still while speaking the exact same ARD"
+      },
+      {
+        "evidence_id": "KE652eba2da364ec0442c3",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 120,
+        "excerpt": "the exact same ARD 1.0 protocol. Your private data + the world's"
+      },
+      {
+        "evidence_id": "KE1ff8ecbe43e1a5ffa31c",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 128,
+        "excerpt": "data + the world's open data. Inside an organization, even knowing a"
+      },
+      {
+        "evidence_id": "KEc1b5001189a127e074da",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 136,
+        "excerpt": "organization, even knowing a table exists can be access-controlled. You can generate"
+      },
+      {
+        "evidence_id": "KEc85ffa23a58300b4115f",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 144,
+        "excerpt": "access-controlled. You can generate OKF descriptions from your existing warehouse metadata catalog,"
+      },
+      {
+        "evidence_id": "KE0d4c08ee2856c3baf205",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 152,
+        "excerpt": "existing warehouse metadata catalog, host an internal ARD 1.0 endpoint behind your"
+      },
+      {
+        "evidence_id": "KE73417d889a454bb73ee7",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 160,
+        "excerpt": "1.0 endpoint behind your firewall that enforces per-caller permissions, and federate outbound"
+      },
+      {
+        "evidence_id": "KE37081e67f89aaf8096d0",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 168,
+        "excerpt": "permissions, and federate outbound queries to public registries like Banyan and Hugging"
+      },
+      {
+        "evidence_id": "KE846b95447b1cae073042",
+        "chunk_id": "K007",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 176,
+        "excerpt": "like Banyan and Hugging Face Discover."
+      },
+      {
+        "evidence_id": "KEdd3131bb5e598b279424",
+        "chunk_id": "K008",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 0,
+        "excerpt": "Your private data stays in your warehouse, open data stays with its publishers, and agents navigate both through one interface."
+      },
+      {
+        "evidence_id": "KEdcffdbced7474177077e",
+        "chunk_id": "K008",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 10,
+        "excerpt": "with its publishers, and agents navigate both through one interface. What's in Banyan today? We're starting with over 125,000 variables"
+      },
+      {
+        "evidence_id": "KE5181ce2fcdd0577bac28",
+        "chunk_id": "K008",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 20,
+        "excerpt": "What's in Banyan today? We're starting with over 125,000 variables spanning companies, countries, states, counties, industries, and ocean regions, described"
+      },
+      {
+        "evidence_id": "KEd95f0a84ffe0a34e9baf",
+        "chunk_id": "K008",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 30,
+        "excerpt": "spanning companies, countries, states, counties, industries, and ocean regions, described at the level of individual variables so an agent lands"
+      },
+      {
+        "evidence_id": "KE17aa7af64bd56433eaa9",
+        "chunk_id": "K008",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 40,
+        "excerpt": "at the level of individual variables so an agent lands on the exact measure it needs rather than a top-level"
+      },
+      {
+        "evidence_id": "KEf398d0dbdd9633f7ebfc",
+        "chunk_id": "K008",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 50,
+        "excerpt": "on the exact measure it needs rather than a top-level portal:"
+      },
+      {
+        "evidence_id": "KE73cd37dae11a3bb4de90",
+        "chunk_id": "K008",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 0,
+        "excerpt": "Your private data stays in your warehouse, open data stays with its"
+      },
+      {
+        "evidence_id": "KE29e0104d335eba8904b1",
+        "chunk_id": "K008",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 8,
+        "excerpt": "data stays with its publishers, and agents navigate both through one interface."
+      },
+      {
+        "evidence_id": "KE3f242be1714880197ecb",
+        "chunk_id": "K008",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 16,
+        "excerpt": "both through one interface. What's in Banyan today? We're starting with over"
+      },
+      {
+        "evidence_id": "KE929453d0fe3ba90c78e2",
+        "chunk_id": "K008",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 24,
+        "excerpt": "We're starting with over 125,000 variables spanning companies, countries, states, counties, industries,"
+      },
+      {
+        "evidence_id": "KE6a2e2f8caaeaf3fa8398",
+        "chunk_id": "K008",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 32,
+        "excerpt": "countries, states, counties, industries, and ocean regions, described at the level of"
+      },
+      {
+        "evidence_id": "KEc500df84a77d0e7f0d4b",
+        "chunk_id": "K008",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 40,
+        "excerpt": "at the level of individual variables so an agent lands on the"
+      },
+      {
+        "evidence_id": "KE6602c9363b9ef838197c",
+        "chunk_id": "K008",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 48,
+        "excerpt": "agent lands on the exact measure it needs rather than a top-level"
+      },
+      {
+        "evidence_id": "KE476c83071715930eaf0a",
+        "chunk_id": "K008",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 56,
+        "excerpt": "rather than a top-level portal:"
+      },
+      {
+        "evidence_id": "KEbf9f0a30512bb4092c07",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 0,
+        "excerpt": "Source Variables Entities Example variables US Census 48,299 US states and counties Educational attainment, health insurance coverage, disability type National"
+      },
+      {
+        "evidence_id": "KEef0fa19c6b31273c36c8",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 10,
+        "excerpt": "and counties Educational attainment, health insurance coverage, disability type National statistics offices (Estonia, Slovenia, Philippines, Sweden, Singapore, …) 20,623 Those"
+      },
+      {
+        "evidence_id": "KE58b1fff09c6278b5c57b",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 20,
+        "excerpt": "statistics offices (Estonia, Slovenia, Philippines, Sweden, Singapore, …) 20,623 Those countries Gender pay gap by economic activity, resident marriages by"
+      },
+      {
+        "evidence_id": "KEafe9a5c1e526f757aa6a",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 30,
+        "excerpt": "countries Gender pay gap by economic activity, resident marriages by cohort Census business statistics 15,668 US industries Employees by industry,"
+      },
+      {
+        "evidence_id": "KE5651c90d11b9a59d2574",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 40,
+        "excerpt": "cohort Census business statistics 15,668 US industries Employees by industry, nonemployer establishments, firm closures Data Commons 15,097 Countries, US states"
+      },
+      {
+        "evidence_id": "KE38df0725ebed0d40900d",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 50,
+        "excerpt": "nonemployer establishments, firm closures Data Commons 15,097 Countries, US states and counties Total population, median income, unemployment rate SEC EDGAR"
+      },
+      {
+        "evidence_id": "KE445b086b684fb8482502",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 60,
+        "excerpt": "and counties Total population, median income, unemployment rate SEC EDGAR 8,000+ Public companies Research and development expense, payments to acquire"
+      },
+      {
+        "evidence_id": "KEdad3fb2485592b5403c4",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 70,
+        "excerpt": "8,000+ Public companies Research and development expense, payments to acquire businesses Eurostat 7,559 European countries Final energy consumption by sector,"
+      },
+      {
+        "evidence_id": "KE4eacd041bc1c883b5168",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 80,
+        "excerpt": "businesses Eurostat 7,559 European countries Final energy consumption by sector, first residence permits, air freight NOAA ERDDAP (ocean) 3,438 Ocean"
+      },
+      {
+        "evidence_id": "KEf16d30a071e65b3b7dc6",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 90,
+        "excerpt": "first residence permits, air freight NOAA ERDDAP (ocean) 3,438 Ocean regions Chlorophyll concentration, fluorescence line height World Bank 1,498 Countries"
+      },
+      {
+        "evidence_id": "KE08b5f8e27bb2e9ab05fc",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 100,
+        "excerpt": "regions Chlorophyll concentration, fluorescence line height World Bank 1,498 Countries GDP (current US$), R&D expenditure (% of GDP) UN SDG"
+      },
+      {
+        "evidence_id": "KEc1d9fe20af02592a9dac",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 110,
+        "excerpt": "GDP (current US$), R&D expenditure (% of GDP) UN SDG 713 Countries Hazardous waste treated, HPV vaccination coverage Federal Reserve"
+      },
+      {
+        "evidence_id": "KE749200b04383f51ef058",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 120,
+        "excerpt": "713 Countries Hazardous waste treated, HPV vaccination coverage Federal Reserve G.17 400 US industries Industrial production, capacity utilization US Treasury"
+      },
+      {
+        "evidence_id": "KE0e996bc63964af6abb28",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 130,
+        "excerpt": "G.17 400 US industries Industrial production, capacity utilization US Treasury 186 United States Average interest rates on Treasury securities, exchange"
+      },
+      {
+        "evidence_id": "KE3906080cedfcce0283bc",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 140,
+        "excerpt": "186 United States Average interest rates on Treasury securities, exchange rates Other sources 4,218 Various Mineral commodity statistics (USGS), cognitive"
+      },
+      {
+        "evidence_id": "KE5cff4ee2c2ca36d65881",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 150,
+        "excerpt": "rates Other sources 4,218 Various Mineral commodity statistics (USGS), cognitive disability (CDC"
+      },
+      {
+        "evidence_id": "KE896654179f27d095db85",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 160,
+        "excerpt": "disability (CDC"
+      },
+      {
+        "evidence_id": "KEe0a21c3e940f15707b44",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 0,
+        "excerpt": "Source Variables Entities Example variables US Census 48,299 US states and counties"
+      },
+      {
+        "evidence_id": "KE1644ac8f147b16637b7d",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 8,
+        "excerpt": "US states and counties Educational attainment, health insurance coverage, disability type National"
+      },
+      {
+        "evidence_id": "KEfd4e6cc86d5eae5dce1a",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 16,
+        "excerpt": "coverage, disability type National statistics offices (Estonia, Slovenia, Philippines, Sweden, Singapore, …)"
+      },
+      {
+        "evidence_id": "KE1e2766ec5d2be9a624b7",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 24,
+        "excerpt": "Philippines, Sweden, Singapore, …) 20,623 Those countries Gender pay gap by economic"
+      },
+      {
+        "evidence_id": "KE98a878f603a718c541e9",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 32,
+        "excerpt": "pay gap by economic activity, resident marriages by cohort Census business statistics"
+      },
+      {
+        "evidence_id": "KEe6714dfcb37b29ef7fea",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 40,
+        "excerpt": "cohort Census business statistics 15,668 US industries Employees by industry, nonemployer establishments,"
+      },
+      {
+        "evidence_id": "KE47aba7662e980b13282f",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 48,
+        "excerpt": "by industry, nonemployer establishments, firm closures Data Commons 15,097 Countries, US states"
+      },
+      {
+        "evidence_id": "KEc9d943a7760f61ec2268",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 56,
+        "excerpt": "15,097 Countries, US states and counties Total population, median income, unemployment rate"
+      },
+      {
+        "evidence_id": "KE75745633a2598400e01f",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 64,
+        "excerpt": "median income, unemployment rate SEC EDGAR 8,000+ Public companies Research and development"
+      },
+      {
+        "evidence_id": "KE773bfbf0532eda8eeb03",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 72,
+        "excerpt": "companies Research and development expense, payments to acquire businesses Eurostat 7,559 European"
+      },
+      {
+        "evidence_id": "KE66cfa203b60d23944e0d",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 80,
+        "excerpt": "businesses Eurostat 7,559 European countries Final energy consumption by sector, first residence"
+      },
+      {
+        "evidence_id": "KE329356fe60fac5e4a0dc",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 88,
+        "excerpt": "by sector, first residence permits, air freight NOAA ERDDAP (ocean) 3,438 Ocean"
+      },
+      {
+        "evidence_id": "KE0a6b6e61d4d18e58da52",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 96,
+        "excerpt": "ERDDAP (ocean) 3,438 Ocean regions Chlorophyll concentration, fluorescence line height World Bank"
+      },
+      {
+        "evidence_id": "KEd851a444a61f67b7a16e",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 104,
+        "excerpt": "line height World Bank 1,498 Countries GDP (current US$), R&D expenditure (%"
+      },
+      {
+        "evidence_id": "KEc252b659bd16dc754ef5",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 112,
+        "excerpt": "US$), R&D expenditure (% of GDP) UN SDG 713 Countries Hazardous waste"
+      },
+      {
+        "evidence_id": "KE81d05a3ff5e5f55d4cca",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 120,
+        "excerpt": "713 Countries Hazardous waste treated, HPV vaccination coverage Federal Reserve G.17 400"
+      },
+      {
+        "evidence_id": "KE960f53fbed54bd46054c",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 128,
+        "excerpt": "Federal Reserve G.17 400 US industries Industrial production, capacity utilization US Treasury"
+      },
+      {
+        "evidence_id": "KE6f2d6fb0f1f1f97b3b93",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 136,
+        "excerpt": "capacity utilization US Treasury 186 United States Average interest rates on Treasury"
+      },
+      {
+        "evidence_id": "KE4108764160378eb43534",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 144,
+        "excerpt": "interest rates on Treasury securities, exchange rates Other sources 4,218 Various Mineral"
+      },
+      {
+        "evidence_id": "KE3416ab29b23acb2c71c9",
+        "chunk_id": "K009",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 152,
+        "excerpt": "sources 4,218 Various Mineral commodity statistics (USGS), cognitive disability (CDC"
+      },
+      {
+        "evidence_id": "KE0c813d48c2e0434fa801",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 0,
+        "excerpt": "PLACES) Total 125,000+ Get started Connect your agent over MCP. Add https://huggingface-banyan-search.hf.space/mcp as a remote Streamable HTTP server in your"
+      },
+      {
+        "evidence_id": "KEa19afc127159ce95db49",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 10,
+        "excerpt": "Add https://huggingface-banyan-search.hf.space/mcp as a remote Streamable HTTP server in your MCP client (no API key needed; connection guide ). For"
+      },
+      {
+        "evidence_id": "KEae86a46a5ec98e0422ae",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 20,
+        "excerpt": "MCP client (no API key needed; connection guide ). For federation and CLI workflows, query ARD 1.0 directly via hf"
+      },
+      {
+        "evidence_id": "KE59b853fd4104ac6ab3a0",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 30,
+        "excerpt": "federation and CLI workflows, query ARD 1.0 directly via hf discover or POST /search on huggingface-banyan-search.hf.space and banyan.neuralweb.dev . Use"
+      },
+      {
+        "evidence_id": "KE1cf3ce2f6004af14c71a",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 40,
+        "excerpt": "discover or POST /search on huggingface-banyan-search.hf.space and banyan.neuralweb.dev . Use the OKF corpus on disk. Browse or sync the raw"
+      },
+      {
+        "evidence_id": "KEf5cb7da7fdecf28385c6",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 50,
+        "excerpt": "the OKF corpus on disk. Browse or sync the raw OKF Markdown files from the huggingface/banyan-okf bucket to hand straight"
+      },
+      {
+        "evidence_id": "KE88783273fcf6f45c0218",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 60,
+        "excerpt": "OKF Markdown files from the huggingface/banyan-okf bucket to hand straight to a local coding agent or build your own index."
+      },
+      {
+        "evidence_id": "KE6e4bdd9ae7bebc4e1eda",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 70,
+        "excerpt": "to a local coding agent or build your own index. Stand up or federate your own catalog. Grab the Space"
+      },
+      {
+        "evidence_id": "KE698059689dcca7c87aea",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 80,
+        "excerpt": "Stand up or federate your own catalog. Grab the Space implementation , generate OKF for your internal or domain-specific datasets,"
+      },
+      {
+        "evidence_id": "KE39a702411098d0e9e783",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 90,
+        "excerpt": "implementation , generate OKF for your internal or domain-specific datasets, and federate with Banyan and Hugging Face Discover . 125,000"
+      },
+      {
+        "evidence_id": "KE4984bde67d7a1dc21271",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 100,
+        "excerpt": "and federate with Banyan and Hugging Face Discover . 125,000 variables barely scratches the surface of the world's open data—we'd"
+      },
+      {
+        "evidence_id": "KE60ac6e4a668a5ad0606d",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 110,
+        "excerpt": "variables barely scratches the surface of the world's open data—we'd love your help growing the collection and building new registries."
+      },
+      {
+        "evidence_id": "KEba627791ea3255511e5f",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 120,
+        "excerpt": "love your help growing the collection and building new registries. Learn more: ARD 1.0 Specification · AI Catalog Specification ·"
+      },
+      {
+        "evidence_id": "KEf0721d52cedaf0714dbb",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 130,
+        "excerpt": "Learn more: ARD 1.0 Specification · AI Catalog Specification · Open Knowledge Format (OKF) · ARD 0.5 Launch Post Models"
+      },
+      {
+        "evidence_id": "KE92fc02007ea4125d6548",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 140,
+        "excerpt": "Open Knowledge Format (OKF) · ARD 0.5 Launch Post Models mentioned in this article 1 Spaces mentioned in this article"
+      },
+      {
+        "evidence_id": "KEbd94598749c978dfd92f",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 150,
+        "excerpt": "mentioned in this article 1 Spaces mentioned in this article 1 More Articles from our Blog Give Your Coding Agents"
+      },
+      {
+        "evidence_id": "KEb9b23887be22b58299b8",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 160,
+        "excerpt": "1 More Articles from our Blog Give Your Coding Agents a Memory You Own SmolSwarm: learning to collaborate through self-distillation"
+      },
+      {
+        "evidence_id": "KEd1c873d8dc09eaed98e3",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 170,
+        "excerpt": "a Memory You Own SmolSwarm: learning to collaborate through self-distillation +2 Community · Sign up or log in to comment"
+      },
+      {
+        "evidence_id": "KE463922e095dd70e0f4d2",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 180,
+        "excerpt": "+2 Community · Sign up or log in to comment"
+      },
+      {
+        "evidence_id": "KEbfba22dfb8b6a7b674c5",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 0,
+        "excerpt": "PLACES) Total 125,000+ Get started Connect your agent over MCP. Add https://huggingface-banyan-search.hf.space/mcp"
+      },
+      {
+        "evidence_id": "KE949b928b58b72c82e6a0",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 8,
+        "excerpt": "over MCP. Add https://huggingface-banyan-search.hf.space/mcp as a remote Streamable HTTP server in your"
+      },
+      {
+        "evidence_id": "KE3abec2cede37d1892f83",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 16,
+        "excerpt": "HTTP server in your MCP client (no API key needed; connection guide"
+      },
+      {
+        "evidence_id": "KEcfe3d38c1d87d7ad3990",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 24,
+        "excerpt": "key needed; connection guide ). For federation and CLI workflows, query ARD"
+      },
+      {
+        "evidence_id": "KE2c90810ae2ef0a373b59",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 32,
+        "excerpt": "CLI workflows, query ARD 1.0 directly via hf discover or POST /search"
+      },
+      {
+        "evidence_id": "KE22f4e09cf16e67d3ec16",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 40,
+        "excerpt": "discover or POST /search on huggingface-banyan-search.hf.space and banyan.neuralweb.dev . Use the OKF"
+      },
+      {
+        "evidence_id": "KE269e471872520c6ab053",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 48,
+        "excerpt": ". Use the OKF corpus on disk. Browse or sync the raw"
+      },
+      {
+        "evidence_id": "KE5b869a960d85f1b8706d",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 56,
+        "excerpt": "or sync the raw OKF Markdown files from the huggingface/banyan-okf bucket to"
+      },
+      {
+        "evidence_id": "KE63450b00757ee21a6e5f",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 64,
+        "excerpt": "the huggingface/banyan-okf bucket to hand straight to a local coding agent or"
+      },
+      {
+        "evidence_id": "KEfcbfd311d400af9664e0",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 72,
+        "excerpt": "local coding agent or build your own index. Stand up or federate"
+      },
+      {
+        "evidence_id": "KEa80eb6dc6edc28daf61d",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 80,
+        "excerpt": "Stand up or federate your own catalog. Grab the Space implementation ,"
+      },
+      {
+        "evidence_id": "KEc95d6d0ca9fa17708611",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 88,
+        "excerpt": "the Space implementation , generate OKF for your internal or domain-specific datasets,"
+      },
+      {
+        "evidence_id": "KE363607d4a22cddbce78a",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 96,
+        "excerpt": "internal or domain-specific datasets, and federate with Banyan and Hugging Face Discover"
+      },
+      {
+        "evidence_id": "KE463bc18268d39b6bf3c7",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 104,
+        "excerpt": "and Hugging Face Discover . 125,000 variables barely scratches the surface of"
+      },
+      {
+        "evidence_id": "KE7e4dec694964ef5fd66b",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 112,
+        "excerpt": "scratches the surface of the world's open data—we'd love your help growing"
+      },
+      {
+        "evidence_id": "KE8520cfbd814c44d8989c",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 120,
+        "excerpt": "love your help growing the collection and building new registries. Learn more:"
+      },
+      {
+        "evidence_id": "KEc19858a9ff333672741f",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 128,
+        "excerpt": "new registries. Learn more: ARD 1.0 Specification · AI Catalog Specification ·"
+      },
+      {
+        "evidence_id": "KE582a669e6c10dfa328d3",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 136,
+        "excerpt": "AI Catalog Specification · Open Knowledge Format (OKF) · ARD 0.5 Launch"
+      },
+      {
+        "evidence_id": "KE7aece1d4034e5a2a542d",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 144,
+        "excerpt": "· ARD 0.5 Launch Post Models mentioned in this article 1 Spaces"
+      },
+      {
+        "evidence_id": "KEb11a6c2874dd00c77942",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 152,
+        "excerpt": "this article 1 Spaces mentioned in this article 1 More Articles from"
+      },
+      {
+        "evidence_id": "KE469a18be819a1f797e1a",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 160,
+        "excerpt": "1 More Articles from our Blog Give Your Coding Agents a Memory"
+      },
+      {
+        "evidence_id": "KE42e3c7de1d68c9b8ae24",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 168,
+        "excerpt": "Coding Agents a Memory You Own SmolSwarm: learning to collaborate through self-distillation"
+      },
+      {
+        "evidence_id": "KEe09836e3524b34bd83cb",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 176,
+        "excerpt": "to collaborate through self-distillation +2 Community · Sign up or log in"
+      },
+      {
+        "evidence_id": "KE43c986d8c8940661cb6f",
+        "chunk_id": "K010",
+        "source_id": "15b1406b6fd8c56b",
+        "word_offset": 184,
+        "excerpt": "up or log in to comment"
+      }
+    ]
+  }
+}
