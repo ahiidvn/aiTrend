@@ -1,0 +1,871 @@
+{
+  "status": "rejected",
+  "topic_score": 79.0,
+  "quality_score": 93.0,
+  "review": {
+    "scores": {
+      "accuracy": 19,
+      "sources": 14,
+      "depth": 14,
+      "utility": 14,
+      "originality": 9,
+      "seo": 9,
+      "vietnamese": 9,
+      "formatting": 5
+    },
+    "supported": true,
+    "original": true,
+    "fake_experience": false,
+    "factual_issues": [],
+    "issues": [],
+    "improvements": [],
+    "criterion_notes": {
+      "accuracy": "Tất cả các thông tin về Niels Provos, thuật toán bcrypt, honeypot và mô hình Mythos đều được kiểm chứng chính xác từ nguồn GitHub Blog.",
+      "sources": "Sử dụng nguồn chính thức từ GitHub Blog với trích dẫn rõ ràng, đúng phạm vi và bối cảnh kỹ thuật.",
+      "depth": "Phân tích sâu sắc tư duy phòng thủ, cơ chế honeypot cho AI agent và hạn chế của việc phụ thuộc vào LLM.",
+      "utility": "Cung cấp khung đánh giá và phương pháp rà soát thực tế giúp kỹ sư nhận diện rủi ro bảo mật hệ thống.",
+      "originality": "Góc nhìn tổng hợp sắc sảo, không lặp lại nguyên văn mà xây dựng lập luận logic dựa trên câu hỏi thực tế.",
+      "seo": "Tiêu đề, mô tả và từ khóa bám sát nội dung chính, giải đáp đúng ý định tìm hiểu thông tin công nghệ.",
+      "vietnamese": "Văn phong tiếng Việt mạch lạc, thuật ngữ chuyên ngành chính xác, giọng điệu tự nhiên và chuẩn mực.",
+      "formatting": "Cấu trúc Markdown rõ ràng, phân chia tiêu đề và các mục hợp lý, sẵn sàng cho việc xuất bản trên blog."
+    },
+    "reader_value": {
+      "answer_complete": true,
+      "specific_analysis": true,
+      "actionable": true,
+      "coherent": true,
+      "natural_language": true,
+      "metadata_faithful": true
+    },
+    "blocking_issues": [],
+    "publication_qa": {
+      "technical_accuracy": {
+        "verdict": "pass",
+        "block_id": "section_1",
+        "reason": "Các thông tin kỹ thuật về mã nguồn, bcrypt và lỗ hổng OpenBSD hoàn toàn khớp với tài liệu nguồn."
+      },
+      "reader_journey": {
+        "verdict": "pass",
+        "block_id": "section_2",
+        "reason": "Mạch lập luận dẫn dắt người đọc từ tư duy phòng thủ đến cơ chế honeypot và giải pháp kiểm soát một cách tự nhiên."
+      },
+      "data_and_cost": {
+        "verdict": "pass",
+        "block_id": "section_4",
+        "reason": "Không có tuyên bố sai lệch về chi phí hay các cam kết bảo mật tuyệt đối, tuân thủ đúng giới hạn phân tích."
+      },
+      "scope_and_title": {
+        "verdict": "pass",
+        "block_id": "metadata",
+        "reason": "Tiêu đề, mô tả và nội dung bài viết phản ánh chính xác phạm vi thảo luận từ bài phỏng vấn gốc."
+      },
+      "editorial_contribution": {
+        "verdict": "pass",
+        "block_id": "section_5",
+        "reason": "Đóng góp góc nhìn phân tích riêng về quy trình kiểm soát điểm mù và thiết lập chính sách xác định cho AI agent."
+      },
+      "voice_and_density": {
+        "verdict": "pass",
+        "block_id": "conclusion",
+        "reason": "Giọng văn blog tự nhiên, mạch lạc, không sử dụng văn mẫu hành chính hay lặp ý."
+      }
+    },
+    "risk_checks": [
+      {
+        "risk_id": "section_2:b72ec362d8f5",
+        "verdict": "supported",
+        "source_id": "fa13e0a87dca4e65",
+        "excerpt": "A honeypot has no real users, so anyone poking at it is probably up to no good, and defenders can watch what they do.",
+        "rationale": "Luận điểm về việc sử dụng honeypot để giám sát hành vi thăm dò được hỗ trợ trực tiếp từ nguồn.",
+        "correction": ""
+      },
+      {
+        "risk_id": "section_4:1ba292d89d25",
+        "verdict": "supported",
+        "source_id": "fa13e0a87dca4e65",
+        "excerpt": "a constitution in plain English, and an LLM turns it into a deterministic policy for a human to review.",
+        "rationale": "Khả năng chuyển đổi hiến pháp tiếng Anh thành chính sách xác định để con người rà soát được nguồn xác nhận.",
+        "correction": ""
+      },
+      {
+        "risk_id": "section_5:97e747f6c284",
+        "verdict": "supported",
+        "source_id": "fa13e0a87dca4e65",
+        "excerpt": "The most durable approach is to put invariants in place: build systems so that whole categories of attack aren’t possible in the first place.",
+        "rationale": "Việc thiết lập các bất biến để ngăn chặn nhóm tấn công là giải pháp bền vững được đề cập trong nguồn.",
+        "correction": ""
+      },
+      {
+        "risk_id": "limitations:cf56d9e99a2b",
+        "verdict": "supported",
+        "source_id": "fa13e0a87dca4e65",
+        "excerpt": "you can’t detect perfectly.",
+        "rationale": "Nguồn khẳng định việc phát hiện không thể đạt độ hoàn hảo tuyệt đối, phù hợp với tuyên bố hạn chế trong bài.",
+        "correction": ""
+      }
+    ],
+    "related_checks": [],
+    "quality_article_digest": "e3cd6583ab26e9b70f4fc5bacf86017de155c84a4a1ea28b10cc7b1805399e62",
+    "quality_score": 93.0,
+    "stage": "final_review_completion_queue",
+    "deterministic_errors": [],
+    "gate_errors": [
+      "Risk metric absent from cited context: limitations:cf56d9e99a2b"
+    ],
+    "word_count": 1573,
+    "content_audit": {
+      "depth": {
+        "contract": {
+          "minimum_narrative_words": 1350,
+          "target_narrative_words": 1800,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 135,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 324,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": false,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 5,
+          "maximum_sections": 7
+        },
+        "narrative_words": 1476,
+        "introduction_words": 97,
+        "conclusion_words": 79,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Tư duy phòng thủ và bài học từ mã nguồn lâu năm",
+            "words": 301,
+            "paragraph_words": [
+              120,
+              126,
+              55
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Cơ chế Honeypot: Từ hệ thống truyền thống đến giám sát tác nhân AI",
+            "words": 289,
+            "paragraph_words": [
+              125,
+              164
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Nhận diện rủi ro từ tác nhân AI và sự lệch lạc mục đích",
+            "words": 192,
+            "paragraph_words": [
+              93,
+              99
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Chính sách xác định thay vì phụ thuộc hoàn toàn vào LLM",
+            "words": 259,
+            "paragraph_words": [
+              85,
+              91,
+              83
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 5,
+            "heading": "Quy trình kiểm soát điểm mù và nghiệm thu bảo mật",
+            "words": 259,
+            "paragraph_words": [
+              97,
+              79,
+              83
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 5,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Rà soát thành phần honeypot nội bộ",
+            "kind": "action",
+            "context_words": {
+              "input": 11,
+              "expected_output": 12,
+              "validation": 22,
+              "handoff": 14
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "policy_version": "3.3.4",
+      "narrative_words": 1476,
+      "section_narrative_words": [
+        301,
+        289,
+        192,
+        259,
+        259
+      ],
+      "prompt_words": 31,
+      "repeated_long_sentence_count": 0,
+      "near_duplicate_paragraphs": 0,
+      "repeated_word_ratio": 0.0,
+      "generic_headings": [],
+      "potential_boilerplate_count": 0,
+      "keyword": "bảo mật tác nhân AI",
+      "exact_keyword_occurrences": 0,
+      "errors": [],
+      "warnings": [],
+      "source_overlap": {
+        "method": "12-token contiguous overlap; prose only; collected evidence only",
+        "narrative_tokens": 1476,
+        "matched_tokens": 12,
+        "matched_ratio": 0.0081,
+        "sources": [
+          {
+            "source_id": "fa13e0a87dca4e65",
+            "matched_words": 12
+          }
+        ],
+        "errors": [],
+        "limitations": "Cannot detect all translations, paraphrases or overlap with unseen Internet pages."
+      },
+      "verbatim_overlap_locations": {
+        "threshold_tokens": 20,
+        "matched_token_count": 0,
+        "locations": [],
+        "blocking_blocks": [],
+        "errors": []
+      },
+      "publication_checks": {
+        "errors": [],
+        "command_evidence": [],
+        "workflow_classification": [
+          {
+            "block_id": "workflow_1",
+            "declared_kind": "action",
+            "detected_kind": "action"
+          }
+        ],
+        "syntax_checks": [],
+        "locations": [],
+        "scope": "Static technical QA and observable workflow defects; no product execution or Internet-wide originality claim."
+      },
+      "style_diagnostics": {
+        "possible_repeated_ideas": [],
+        "absolute_language_blocks": [
+          "section_2",
+          "section_4"
+        ],
+        "scope": "Advisory lexical cues only; reviewer must assess context, not penalize terms or impose a formula."
+      },
+      "planned_section_contributions": [
+        {
+          "index": 1,
+          "heading": "Tư duy phòng thủ và bài học từ mã nguồn lâu năm",
+          "reader_question": "Tại sao mã nguồn cũ, ít thay đổi vẫn tiềm ẩn rủi ro lớn trong hệ thống hiện đại?",
+          "contribution": "Làm rõ góc nhìn về việc mã nguồn cũ không tự động an toàn theo thời gian và nhu cầu rà soát liên tục.",
+          "knowledge_ids": [
+            "K001:1",
+            "K011:1",
+            "K003:1",
+            "K005:1"
+          ]
+        },
+        {
+          "index": 2,
+          "heading": "Cơ chế Honeypot: Từ hệ thống truyền thống đến giám sát tác nhân AI",
+          "reader_question": "Honeypot hoạt động ra sao khi được áp dụng để bảo vệ hệ thống trước các tác nhân AI?",
+          "contribution": "Phân tích cơ chế của honeypot trong việc tạo ra các thành phần bẫy để giám sát hành vi bất thường.",
+          "knowledge_ids": [
+            "K006:1"
+          ]
+        },
+        {
+          "index": 3,
+          "heading": "Nhận diện rủi ro từ tác nhân AI và sự lệch lạc mục đích",
+          "reader_question": "Các tác nhân AI đối mặt với những nguy cơ bảo mật nào trong quá trình vận hành nhiều lượt?",
+          "contribution": "Chỉ rõ rủi ro prompt injection và intent drift khi trao quyền tự động hóa rộng rãi cho AI.",
+          "knowledge_ids": [
+            "K007:1"
+          ]
+        },
+        {
+          "index": 4,
+          "heading": "Chính sách xác định thay vì phụ thuộc hoàn toàn vào LLM",
+          "reader_question": "Làm thế nào để kiểm soát hành vi của AI agent mà không gặp phải tính khó đoán của mô hình?",
+          "contribution": "Đề xuất chuyển đổi hiến pháp bảo mật thành chính sách xác định để con người xem xét.",
+          "knowledge_ids": [
+            "K007:2",
+            "K008:1",
+            "K008:2"
+          ]
+        },
+        {
+          "index": 5,
+          "heading": "Quy trình kiểm soát điểm mù và nghiệm thu bảo mật",
+          "reader_question": "Kỹ sư cần thực hiện các bước thực tế nào để phát hiện và ngăn ngừa điểm mù?",
+          "contribution": "Đưa ra khung đánh giá thực tế bao gồm thiết lập thành phần bẫy và kiểm tra log truy cập.",
+          "knowledge_ids": [
+            "K008:3",
+            "K009:1"
+          ]
+        }
+      ],
+      "current_scan_overlap": {
+        "documents_compared": 51,
+        "narrative_tokens": 1476,
+        "matched_words": 12,
+        "matched_ratio": 0.0081,
+        "matches": [
+          {
+            "source_id": "fa13e0a87dca4e65",
+            "matched_words": 12,
+            "block_ids": [
+              "section_2"
+            ]
+          }
+        ],
+        "blocking_blocks": [],
+        "errors": [],
+        "limitations": "Only documents collected this run; exact same-language overlap, not all paraphrases/translations or unseen websites."
+      },
+      "release_qa_contract": {
+        "criteria": {
+          "technical_accuracy": "Correct capabilities, complete command/flag combinations, supported versions and inputs, prerequisites and negative constraints.",
+          "reader_journey": "A reader can follow the promised scope from preparation to an observable result, with failure handling; distinguish documented examples from actual execution.",
+          "data_and_cost": "Scope claims about keys, privacy, retention, security, networking and costs to the correct mode and provider; no unsupported guarantees.",
+          "scope_and_title": "Title, SEO, user questions and trend claims match evidenced scope; no implied full PCB checks from netlist-only analysis or popularity from novelty.",
+          "editorial_contribution": "Concrete original reasoning, fair alternatives/tradeoffs, useful scenario or decision method, not a translation, rewritten README or stitched sources.",
+          "voice_and_density": "Natural Vietnamese blogger voice, distinct purpose per section; no invented experience, bureaucratic filler, generic praise or repeated ideas."
+        },
+        "block_ids": [
+          "metadata",
+          "intro",
+          "section_1",
+          "section_2",
+          "section_3",
+          "section_4",
+          "section_5",
+          "workflow_1",
+          "conclusion",
+          "limitations"
+        ],
+        "rule": "Every decision must be pass or revise, identify a real block and a specific reason. No quotation copying, no additional word threshold, no score compensation."
+      },
+      "risk_passages": [
+        {
+          "risk_id": "section_2:b72ec362d8f5",
+          "block_id": "section_2",
+          "passage": "Điều mình quan tâm ở đây không phải là chặn tuyệt đối, mà là khả năng nhận diện ý đồ của agent thông qua các hành động thăm dò vào các thành phần giả lập thay vì nội dung thực tế.",
+          "kinds": [
+            "capability_or_cost"
+          ],
+          "context_hint": "ambiguous_guarantee"
+        },
+        {
+          "risk_id": "section_4:1ba292d89d25",
+          "block_id": "section_4",
+          "passage": "Phương pháp này giúp loại bỏ sự mơ hồ và hạn chế rủi ro khi trao quyền hạn tự động hóa quá mức cho các hệ thống thông minh, đảm bảo rằng mọi hành vi đều tuân thủ khuôn khổ đã được kiểm định.",
+          "kinds": [
+            "capability_or_cost"
+          ],
+          "context_hint": "ambiguous_guarantee"
+        },
+        {
+          "risk_id": "section_5:97e747f6c284",
+          "block_id": "section_5",
+          "passage": "Khi xem xét các thành phần trong hệ thống, kỹ sư có thể đánh giá mức độ chịu tải của các bất biến bằng cách kiểm tra xem cấu trúc hiện tại có cho phép các tác nhân tự động vượt qua ranh giới dữ liệu hay không.",
+          "kinds": [
+            "capability_or_cost"
+          ],
+          "context_hint": "fact_or_mixed"
+        },
+        {
+          "risk_id": "limitations:cf56d9e99a2b",
+          "block_id": "limitations",
+          "passage": "Các phương pháp kiểm tra bảo mật chỉ giúp giảm thiểu rủi ro, không thể đảm bảo ngăn chặn 100% mọi cuộc tấn công phức tạp.",
+          "kinds": [
+            "metric",
+            "capability_or_cost"
+          ],
+          "context_hint": "metric"
+        }
+      ],
+      "access_conflicts": [],
+      "related_posts": []
+    },
+    "writing_contract": {
+      "minimum_total_words": 1350,
+      "target_total_words": 1800,
+      "minimum_narrative_words": 1350,
+      "target_narrative_words": 1800,
+      "minimum_sections": 4,
+      "target_sections": 6,
+      "target_words_per_section": 324,
+      "workflow_required": false,
+      "require_three_ai_prompts": false,
+      "minimum_ai_prompt_words": 0,
+      "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+      "minimum_developed_sections": 4,
+      "minimum_section_words": 135,
+      "minimum_paragraph_words": 35,
+      "minimum_developed_paragraphs": 2,
+      "target_ai_prompt_words": null,
+      "prompt_fields": {},
+      "minimum_ai_steps": 0,
+      "minimum_workflow_steps": 1,
+      "minimum_workflow_context_words": 0,
+      "prompt_format_policy": "adaptive",
+      "preferred_sections": 5,
+      "maximum_sections": 7,
+      "depth_profile": "deep",
+      "depth_measurement": {
+        "contract": {
+          "minimum_narrative_words": 1350,
+          "target_narrative_words": 1800,
+          "minimum_sections": 4,
+          "minimum_developed_sections": 4,
+          "minimum_section_words": 135,
+          "minimum_paragraph_words": 35,
+          "minimum_developed_paragraphs": 2,
+          "target_words_per_section": 324,
+          "minimum_ai_prompt_words": 0,
+          "target_ai_prompt_words": null,
+          "prompt_fields": {},
+          "minimum_ai_steps": 0,
+          "workflow_required": false,
+          "minimum_workflow_steps": 1,
+          "minimum_workflow_context_words": 0,
+          "word_count_method": "Unicode word tokens; Vietnamese syllables, not linguistic word segmentation; paragraphs exclude headings, code, tables and lists",
+          "prompt_format_policy": "adaptive",
+          "preferred_sections": 5,
+          "maximum_sections": 7
+        },
+        "narrative_words": 1476,
+        "introduction_words": 97,
+        "conclusion_words": 79,
+        "sections": [
+          {
+            "index": 1,
+            "heading": "Tư duy phòng thủ và bài học từ mã nguồn lâu năm",
+            "words": 301,
+            "paragraph_words": [
+              120,
+              126,
+              55
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 2,
+            "heading": "Cơ chế Honeypot: Từ hệ thống truyền thống đến giám sát tác nhân AI",
+            "words": 289,
+            "paragraph_words": [
+              125,
+              164
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 3,
+            "heading": "Nhận diện rủi ro từ tác nhân AI và sự lệch lạc mục đích",
+            "words": 192,
+            "paragraph_words": [
+              93,
+              99
+            ],
+            "developed_paragraphs": 2,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 4,
+            "heading": "Chính sách xác định thay vì phụ thuộc hoàn toàn vào LLM",
+            "words": 259,
+            "paragraph_words": [
+              85,
+              91,
+              83
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          },
+          {
+            "index": 5,
+            "heading": "Quy trình kiểm soát điểm mù và nghiệm thu bảo mật",
+            "words": 259,
+            "paragraph_words": [
+              97,
+              79,
+              83
+            ],
+            "developed_paragraphs": 3,
+            "deficit": 0,
+            "developed": true
+          }
+        ],
+        "developed_sections": 5,
+        "required_developed_sections": 4,
+        "thin_section_indices": [],
+        "very_thin_section_indices": [],
+        "workflow_steps": [
+          {
+            "index": 1,
+            "title": "Rà soát thành phần honeypot nội bộ",
+            "kind": "action",
+            "context_words": {
+              "input": 11,
+              "expected_output": 12,
+              "validation": 22,
+              "handoff": 14
+            },
+            "context_deficit": 0,
+            "prompt": null
+          }
+        ],
+        "deficit": 0,
+        "errors": []
+      },
+      "actual_total_words": 1573,
+      "actual_narrative_words": 1476,
+      "missing_total_words": 0,
+      "missing_narrative_words": 0,
+      "section_words": [
+        301,
+        289,
+        192,
+        259,
+        259
+      ],
+      "workflow_steps": [
+        {
+          "index": 1,
+          "kind": "action",
+          "words": 31,
+          "context_words": 59,
+          "validation_words": 22
+        }
+      ]
+    },
+    "editorial_version": "3.3.4",
+    "score_floors": {
+      "accuracy": 18,
+      "sources": 12,
+      "depth": 12,
+      "utility": 12,
+      "originality": 8,
+      "seo": 8,
+      "vietnamese": 8,
+      "formatting": 4
+    },
+    "gate_passed": false,
+    "audit_incomplete": false,
+    "source_policy": "official_primary_only",
+    "editorial_plan": {
+      "thesis": "Tư duy 'dự đoán sai sót' (imagining how things could go wrong) là khung tham chiếu thiết yếu giúp kỹ sư bảo mật chủ động đối phó với rủi ro từ mã nguồn cũ và các tác nhân AI (AI agents) trong môi trường hệ thống hiện đại.",
+      "reader_decision": "Độc giả cần quyết định xem liệu hệ thống của mình có đủ các 'thành phần giả lập' (honeypot) để phát hiện hành vi bất thường và các chính sách xác định (deterministic policies) để kiểm soát quyền hạn của AI agent hay không.",
+      "counterargument": "Mặc dù tư duy dự đoán sai sót rất quan trọng, việc áp dụng quá mức vào các tác nhân AI có thể gây cản trở tốc độ phát triển và tính linh hoạt mà AI hướng tới, đặc biệt khi các công cụ phòng thủ chưa hoàn thiện.",
+      "tradeoff": "Việc thiết lập các chính sách xác định (deterministic policies) cho AI agent giúp tăng tính kiểm soát và bảo mật nhưng làm giảm khả năng tự chủ và phản ứng linh hoạt của các hệ thống tự động phức tạp.",
+      "original_contribution": "Đề xuất quy trình 'Kiểm soát điểm mù AI': 1. Thiết lập các trang web/tài liệu giả (honeypot) với nội dung hấp dẫn chứa các prompt injection bẫy để ghi log hành vi của AI crawler; 2. Triển khai danh mục các chính sách xác định (deterministic policies) mà con người có thể duyệt trước khi cho phép AI thực hiện tác vụ có đặc quyền; 3. Checklist nghiệm thu: AI có truy cập vượt quá phạm vi dữ liệu thử nghiệm không?",
+      "verification_method": "Kiểm tra bằng cách triển khai các thành phần honeypot nội bộ (giả định) và theo dõi log truy cập của các bot/tác nhân AI để xem chúng có tương tác với các nội dung 'bẫy' (như liên kết yêu cầu email) hay không. Lưu ý: Đây là phương pháp phân tích, không phải kỹ thuật chặn hoàn toàn.",
+      "finding_assessments": [
+        {
+          "finding_index": 0,
+          "verdict": "supported",
+          "safe_statement": "Các lỗ hổng bảo mật có thể tồn tại trong mã nguồn nhiều thập kỷ và được phát hiện nhờ các công cụ phân tích mới.",
+          "boundary": "Dựa trên quan sát từ việc model Mythos phát hiện lỗi trong mã nguồn OpenBSD cũ.",
+          "rationale": "Trích dẫn xác nhận lỗi tồn tại 27 năm trong mã nguồn của Niels Provos."
+        },
+        {
+          "finding_index": 1,
+          "verdict": "supported",
+          "safe_statement": "Honeypot hoạt động bằng cách tạo ra các thành phần không có người dùng thật để giám sát hành vi của kẻ tấn công.",
+          "boundary": "Phù hợp với cơ chế HoneyD và các hệ thống giả lập website.",
+          "rationale": "Trích dẫn khẳng định honeypot không có người dùng thật, giúp đội ngũ phòng thủ giám sát hành vi."
+        },
+        {
+          "finding_index": 2,
+          "verdict": "supported",
+          "safe_statement": "Các tác nhân AI đối mặt với rủi ro từ prompt injection và sự lệch lạc mục đích (intent drift) trong quá trình hoạt động.",
+          "boundary": "Cần lưu ý đây là rủi ro tiềm ẩn đối với AI agents khi vận hành với quyền truy cập rộng.",
+          "rationale": "Trích dẫn xác nhận tác nhân AI có thể hành xử sai lệch do các yếu tố này."
+        }
+      ],
+      "excluded_claims": [
+        "Khẳng định model Mythos là công cụ bảo mật toàn diện cho mọi hệ thống.",
+        "Khẳng định hệ thống honeypot có thể chặn hoàn toàn mọi cuộc tấn công vào AI.",
+        "Suy diễn về hiệu năng hoặc khả năng mở rộng của bất kỳ giải pháp bảo mật cụ thể nào ngoài các ví dụ đã nêu."
+      ],
+      "scope_revisions": [
+        {
+          "field": "practical_scenario",
+          "text": "Thiết lập một tài liệu hoặc giao diện giả trong hệ thống AI để phát hiện các tác nhân AI truy vấn vào các thành phần nội dung không dành cho nó, thay vì giả định chặn mọi prompt injection."
+        },
+        {
+          "field": "verification_plan",
+          "text": "Đánh giá các chính sách của AI agent hiện tại để so sánh với yêu cầu bảo mật, và kiểm tra log hệ thống xem có ghi nhận được các tương tác bất thường từ AI agent đối với các thành phần honeypot hay không."
+        }
+      ],
+      "knowledge_map": {
+        "chunks": [
+          {
+            "chunk_id": "K001",
+            "disposition": "core",
+            "rationale": "Details the discovery of a long-standing vulnerability in OpenBSD by an AI model and the realization that old code is often assumed safe.",
+            "requirements": [
+              {
+                "explanation": "Anthropic's Mythos model discovered a serious vulnerability in OpenBSD that had remained undiscovered for 27 years.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "forge. In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open",
+                "terms": [
+                  "Anthropic",
+                  "Mythos",
+                  "OpenBSD",
+                  "Git"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K002",
+            "disposition": "context",
+            "rationale": "Provides background biographical information about Niels Provos and his early work in Canada regarding cryptography software export restrictions.",
+            "requirements": []
+          },
+          {
+            "chunk_id": "K003",
+            "disposition": "core",
+            "rationale": "Explains the design principles of the bcrypt password hashing algorithm and how it accommodates increasing computer speeds.",
+            "requirements": [
+              {
+                "explanation": "Bcrypt was designed by Niels Provos and David Mazières with tunable hashing speeds to counteract faster computers.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "data,” he said. While at Michigan, Niels designed bcrypt with David Mazières. The password hashing algorithm is built around a",
+                "terms": [
+                  "bcrypt",
+                  "David Mazières",
+                  "Yellow Pages"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K004",
+            "disposition": "context",
+            "rationale": "Provides historical background on the OpenBSD project and the informal gatherings rumored to be the origin of the term hackathon.",
+            "requirements": []
+          },
+          {
+            "chunk_id": "K005",
+            "disposition": "core",
+            "rationale": "Describes search worms, the challenges of distributed denial-of-service, and the strategy of raising the bar against attackers.",
+            "requirements": [
+              {
+                "explanation": "Attackers used compromised web servers to search for more vulnerable servers, causing exponential growth in search traffic known as search worms.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "strange, a pattern he called search worms . Attackers would compromise a web server, and the payload would use Google",
+                "terms": [
+                  "Google",
+                  "Bing",
+                  "IRC"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K006",
+            "disposition": "core",
+            "rationale": "Discusses the creation of Google Safe Browsing and the use of honeypots as decoys to study attackers.",
+            "requirements": [
+              {
+                "explanation": "Google Safe Browsing is a machine learning system that identifies malicious websites and protects billions of devices.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "were infecting every visitor whose browser was vulnerable. That realization turned into the Google Safe Browsing project: a machine learning",
+                "terms": [
+                  "Google Safe Browsing",
+                  "HoneyD"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K007",
+            "disposition": "core",
+            "rationale": "Describes the evolution of honeypot technology from network-level decoys to security-first frameworks for AI agents.",
+            "requirements": [
+              {
+                "explanation": "Modern honeypots for AI agents must account for specific failure modes such as prompt injection and intent drift.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "In 2026, he wondered what a modern honeypot for AI agents would look like. Agents can misbehave because of prompt",
+                "terms": [
+                  "AI agents",
+                  "prompt injection"
+                ]
+              },
+              {
+                "explanation": "Security-first agent design can be implemented by converting plain English constitutions into deterministic policies via LLMs for human oversight.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "a constitution in plain English, and an LLM turns it into a deterministic policy for a human to review.",
+                "terms": [
+                  "Iron Curtain",
+                  "deterministic policy"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K008",
+            "disposition": "core",
+            "rationale": "Phân tích phương pháp tiếp cận của Niels Provos trong việc sử dụng các công cụ tự động để phát hiện lỗ hổng phần mềm thay vì phụ thuộc vào đánh giá không ổn định của mô hình ngôn ngữ lớn (LLM).",
+            "requirements": [
+              {
+                "explanation": "Tránh phụ thuộc vào LLM làm cơ chế bảo vệ (guardrail) do tính chất dự đoán không chính xác của chúng.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "The goal is to avoid relying on an LLM as the guardrail,",
+                "terms": [
+                  "LLM"
+                ]
+              },
+              {
+                "explanation": "Việc phát hiện lỗ hổng hiệu quả dựa vào việc xây dựng môi trường thử nghiệm (harness) chuyên dụng kết hợp với các mô hình thương mại sẵn có.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "what makes Mythos effective at finding bugs can be reproduced with the right harness and today’s commercially available models. To",
+                "terms": [
+                  "Iron Curtain"
+                ]
+              },
+              {
+                "explanation": "Khả năng phân biệt lỗ hổng thực tế với các báo cáo sai lệch là thách thức chính đối với những người bảo trì dự án nguồn mở.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "projects on the side, so money alone won’t help. They need a way to tell real vulnerabilities from false alarms.",
+                "terms": [
+                  "curl",
+                  "FFmpeg"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K009",
+            "disposition": "core",
+            "rationale": "Establishes the fundamental security philosophy of moving beyond detection toward the implementation of immutable system invariants.",
+            "requirements": [
+              {
+                "explanation": "Instead of relying solely on imperfect detection mechanisms, systems should be architected with invariants to preclude entire classes of attacks.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "perfectly.” The most durable approach is to put invariants in place: build systems so that whole categories of attack aren’t",
+                "terms": [
+                  "invariants"
+                ]
+              }
+            ]
+          },
+          {
+            "chunk_id": "K010",
+            "disposition": "context",
+            "rationale": "Provides personal biographical background and mindfulness practices rather than technical specifications for AI or security infrastructure.",
+            "requirements": []
+          },
+          {
+            "chunk_id": "K011",
+            "disposition": "core",
+            "rationale": "Summarizes the long-term professional strategy of preemptively designing systems to minimize exploitable failures.",
+            "requirements": [
+              {
+                "explanation": "A proactive security practice involves continuously imagining potential system failures to design environments where those vulnerabilities cannot occur.",
+                "source_id": "fa13e0a87dca4e65",
+                "excerpt": "His career is a long practice of imagining how things could go wrong, then designing systems where fewer things can.",
+                "terms": [
+                  "bcrypt"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "research_dossier": {
+      "source_count": 2,
+      "independent_publishers": [
+        "github"
+      ],
+      "official_count": 2,
+      "observed_signals": []
+    },
+    "required_threshold": 90
+  },
+  "errors": [
+    "Risk metric absent from cited context: limitations:cf56d9e99a2b"
+  ],
+  "warnings": [
+    "Meta description outside editorial target 140–155 characters",
+    "SEO title outside editorial target 50–65 characters"
+  ],
+  "word_count": 1573,
+  "human_reviewed": false,
+  "editorial_version": "3.3.4",
+  "reader_brief": {
+    "audience": "Các nhà phát triển phần mềm và kỹ sư bảo mật quan tâm đến tư duy phòng thủ hệ thống trong kỷ nguyên AI.",
+    "reader_outcome": "Độc giả hiểu được tầm quan trọng của việc dự đoán sai sót và có cách tiếp cận chủ động để bảo mật hệ thống AI hiện đại.",
+    "must_answer": [
+      "Làm sao để áp dụng tư duy honeypot cho các hệ thống AI?",
+      "Tại sao các chính sách xác định (deterministic policies) lại quan trọng đối với các tác nhân AI?"
+    ],
+    "practical_scenario": "Thiết lập một tài liệu hoặc giao diện giả trong hệ thống AI để phát hiện các tác nhân AI truy vấn vào các thành phần nội dung không dành cho nó, thay vì giả định chặn mọi prompt injection.",
+    "verification_plan": "Đánh giá các chính sách của AI agent hiện tại để so sánh với yêu cầu bảo mật, và kiểm tra log hệ thống xem có ghi nhận được các tương tác bất thường từ AI agent đối với các thành phần honeypot hay không."
+  },
+  "metadata_alignment": {
+    "policy": "visible_metadata_alignment",
+    "primary_keyword_before": "bảo mật tác nhân AI",
+    "primary_keyword_after": "bảo mật tác nhân AI",
+    "removed": {
+      "semantic_keywords": [],
+      "secondary_keywords": [
+        "honeypot cho AI",
+        "bảo mật phần mềm",
+        "tấn công prompt injection"
+      ],
+      "related_entities": [
+        "GitHub Blog"
+      ],
+      "long_tail_keywords": []
+    },
+    "editorial_lane": "ai_and_prompt",
+    "search_volume_verified": false
+  }
+}

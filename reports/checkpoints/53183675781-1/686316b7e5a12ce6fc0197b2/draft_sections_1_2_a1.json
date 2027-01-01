@@ -1,0 +1,136 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_sections_1_2_a1",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2027-01-01T18:54:32.235371+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2027-01-01T18:59:45.127320+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "sections": [
+      {
+        "index": 1,
+        "markdown": "Khi nhìn lại các hệ thống phần mềm đã vận hành qua nhiều năm, suy nghĩ thông thường dễ dẫn đến kết luận rằng mã nguồn ít thay đổi hoặc đã chạy ổn định trong thời gian dài sẽ an toàn trước các mối đe dọa mới. Thực tế kỹ thuật lại cho thấy điều ngược lại khi các công cụ phân tích hiện đại bắt đầu rà soát lại những dòng lệnh cũ kỹ. Một minh chứng rõ nét là việc mô hình Mythos do Anthropic công bố đã phát hiện ra một lỗ hổng nghiêm trọng tồn tại suốt 27 năm trong OpenBSD, hệ điều hành mã nguồn mở vốn đặt tiêu chuẩn bảo mật lên hàng đầu.\n\nKhi Niels Provos kiểm tra lại các kho lưu trữ mã nguồn từ lịch sử cam kết thay đổi từ tháng 11 năm 1998, ông nhận ra chính mình là người chịu trách nhiệm cho đoạn mã TCP chứa điểm mù đó. Đoạn mã này không hề gây chú ý suốt hơn hai thập kỷ, nhưng điều đó không đồng nghĩa với việc nó vô hại đối với cơ sở hạ tầng hiện đại. Bài học rút ra từ chặng đường dài trong ngành bảo mật là các kỹ sư cần duy trì thói quen chủ động tưởng tượng ra những kịch bản sai sót có thể xảy ra để thiết kế lại hệ thống, thay vì chờ đợi sự cố xuất hiện rồi mới tìm cách vá lỗi.",
+        "claims": [
+          {
+            "claim": "Model Mythos của Anthropic phát hiện lỗ hổng nghiêm trọng trong OpenBSD tồn tại suốt 27 năm.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open"
+          },
+          {
+            "claim": "Niels Provos nhận ra đoạn mã TCP chứa lỗ hổng do chính ông đóng góp từ tháng 11 năm 1998.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "There, from November 1998, was his own commit adding TCP selective and forward acknowledgements."
+          },
+          {
+            "claim": "Lỗ hổng tồn tại 27 năm không bị phát hiện nhưng vẫn tiềm ẩn nguy cơ phá hoại hệ thống.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "The bug sat undiscovered for 27 years, but that didn't make it harmless."
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "markdown": "Sự phát triển của công nghệ giám sát an ninh mạng từ lâu đã dựa trên các lớp phòng thủ giả lập nhằm nghiên cứu hành vi của kẻ tấn công mà không làm ảnh hưởng đến người dùng thực tế. Khái niệm honeypot ra đời từ thực tế đó, đóng vai trò là các trạm bẫy như máy chủ giả, tệp tin hoặc trang web không có người dùng thật tương tác. Bất kỳ thực thể nào cố gắng thăm dò các thành phần này đều nằm trong diện nghi vấn, giúp đội ngũ kỹ thuật quan sát trực tiếp thao tác của chúng.\n\nTrong bối cảnh các hệ thống tự động và các tác nhân AI xuất hiện ngày càng phổ biến, việc ứng dụng mô hình honeypot hiện đại trở thành một hướng tiếp cận cần thiết để theo dõi hành vi crawler hoặc agent lệch chuẩn. Khi các tác nhân tự động quét qua các tài nguyên không dành cho chúng, việc đặt ra các bẫy thông tin giúp hệ thống ghi nhận dấu vết và nhận diện sớm ý đồ bất thường trước khi các tệp dữ liệu cốt lõi bị xâm phạm.",
+        "claims": [
+          {
+            "claim": "Honeypot hoạt động như các thành phần giả mạo không có người dùng thực để giám sát hành vi thăm dò.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "A honeypot has no real users, so anyone poking at it is probably up to no good, and defenders can watch what they do."
+          },
+          {
+            "claim": "Honeypot hiện đại được ứng dụng để quan sát các tác nhân AI hoạt động ngoài tầm kiểm soát.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "In 2026, he wondered what a modern honeypot for AI agents would look like."
+          }
+        ]
+      }
+    ]
+  }
+}

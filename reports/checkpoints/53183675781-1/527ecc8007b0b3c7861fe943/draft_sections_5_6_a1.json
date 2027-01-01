@@ -1,0 +1,157 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_sections_5_6_a1",
+  "topic": {
+    "product": "deepseek-ai/deepseek-harness",
+    "event": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "feature": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "category": "coding",
+    "content_type": "How-to Tutorial",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Agent applications recently pushed"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "88cc18d3d58e4bfd",
+      "0b44a20daa3d1f25",
+      "12de2677d7f8551e"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 13,
+      "utility": 19,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 3
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "88cc18d3d58e4bfd",
+      "url": "https://github.com/deepseek-ai/deepseek-harness",
+      "title": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+      "source": "Agent applications recently pushed",
+      "source_id": "v30_agents_recent",
+      "category": "coding",
+      "official": false,
+      "reliability": 75,
+      "published": "2026-08-13T11:56:32+00:00",
+      "updated": "2027-01-01T18:50:54+00:00",
+      "accessed": "2027-01-01T18:55:00.045892+00:00",
+      "author": "",
+      "signal": 303673,
+      "publisher": "github:deepseek-ai",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/deepseek-ai/deepseek-harness",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2027-01-01T09:58:27+00:00",
+        "comments": 0,
+        "star_change": 160,
+        "observation_hours": 10.42
+      },
+      "technical_links": [
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/README.zh.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/index.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/CONTRIBUTING.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/development.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/AGENTS.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/THIRD_PARTY_NOTICES.md"
+      ]
+    },
+    {
+      "id": "0b44a20daa3d1f25",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md",
+      "title": "deepseek-harness/docs/architecture.md at master · deepseek-ai/deepseek-harness",
+      "source": "Agent applications recently pushed",
+      "source_id": "v30_agents_recent",
+      "category": "coding",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2027-01-01T18:55:16.909118+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:deepseek-ai",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true,
+        "supplemental_official_doc": false,
+        "document_role": "project_documentation"
+      }
+    },
+    {
+      "id": "12de2677d7f8551e",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/README.zh.md",
+      "title": "deepseek-harness/README.zh.md at master · deepseek-ai/deepseek-harness",
+      "source": "Agent applications recently pushed",
+      "source_id": "v30_agents_recent",
+      "category": "coding",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2027-01-01T18:55:17.811875+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:deepseek-ai",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true,
+        "supplemental_official_doc": false,
+        "document_role": "project_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "sections": [
+      {
+        "index": 5,
+        "markdown": "Sau khi thiết lập và khởi chạy môi trường, một trong những nhu cầu kỹ thuật quan trọng là xác thực cấu trúc cấu trúc thực tế mà ứng dụng đang tải lên tại thời điểm khởi động. Điều này giúp kỹ sư kiểm tra xem các profile, bundle và các patch tùy chỉnh đã được xếp chồng chính xác hay chưa trước khi tiến hành các bước kiểm thử sâu hơn trên giao diện.\n\nTheo tài liệu kiến trúc của dự án, để quan sát cây cấu hình mà máy tính đang thực thi ở chế độ web, hệ thống cung cấp một câu lệnh kết xuất chuyên dụng. Lệnh này cho phép trích xuất toàn bộ các hàng cấu hình đang hoạt động mà không cần khởi động toàn bộ vòng lặp giao diện tương tác.\n\n```bash\ndsh --profile web --dump-config\n```\n\nThông qua việc kiểm tra kết quả kết xuất từ lệnh trên, người phát triển có thể rà soát các thành phần plugin được nạp, từ đó phát hiện sớm các cấu hình chưa khớp hoặc các lớp bundle bị chồng chéo trước khi chuyển sang giai đoạn vận hành thực tế.",
+        "claims": [
+          {
+            "claim": "Lệnh dsh --profile web --dump-config cho phép kiểm tra cây cấu hình hệ thống đang thực thi.",
+            "source_id": "0b44a20daa3d1f25",
+            "excerpt": "dsh --profile web --dump-config"
+          }
+        ]
+      },
+      {
+        "index": 6,
+        "markdown": "Bên cạnh các lợi thế về tính linh hoạt và khả năng tùy biến sâu từ kiến trúc plugin, người sử dụng cần lưu ý đến giai đoạn phát triển hiện tại của dự án trước khi đưa vào các môi trường thử nghiệm khắt khe. Theo thông tin từ kho lưu trữ mã nguồn, DeepSeek Harness hiện đang nằm trong giai đoạn developer preview và được duy trì với tốc độ lặp rất nhanh.\n\nChính tốc độ phát triển và mở rộng này đi kèm với thực tế là sẽ xuất hiện các thay đổi phá vỡ tính tương thích phiên bản. Do đó, các kỹ sư và nhà phát triển khi tích hợp hoặc thử nghiệm cần theo dõi sát sao nhật ký thay đổi và các bản cập nhật từ mã nguồn chính thức để tránh việc xung đột cấu hình hoặc gián đoạn luồng vận hành do các bản cập nhật không tương thích ngược.",
+        "claims": [
+          {
+            "claim": "DeepSeek Harness đang ở giai đoạn developer preview, lặp nhanh và sẽ có các thay đổi phá vỡ tính tương thích.",
+            "source_id": "88cc18d3d58e4bfd",
+            "excerpt": "DeepSeek Harness is in developer preview and iterating rapidly. THERE WILL BE COMPATIBILITY-BREAKING CHANGES."
+          }
+        ]
+      }
+    ]
+  }
+}

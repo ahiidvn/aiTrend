@@ -1,0 +1,120 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_sections_4_a2",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2027-01-01T18:54:32.235371+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2027-01-01T18:59:45.127320+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "sections": [
+      {
+        "index": 4,
+        "markdown": "Việc phụ thuộc hoàn toàn vào các mô hình ngôn ngữ lớn làm cơ chế bảo vệ trực tiếp thường mang lại kết quả không ổn định do tính chất dự đoán khó lường của các mô hình này. Thay vì để AI tự quyết định điều gì được phép thực hiện, một hướng tiếp cận an toàn hơn là chuyển đổi các quy tắc bảo mật từ ngôn ngữ tự nhiên thành các chính sách xác định để con người trực tiếp rà soát.\n\nThông qua công cụ như Iron Curtain, người vận hành có thể định nghĩa một hiến pháp bằng tiếng Anh thông thường, sau đó hệ thống sẽ dịch nghĩa đó thành bộ quy tắc xác định rõ ràng để con người kiểm duyệt trước khi cấp quyền. Phương pháp này giúp loại bỏ sự mơ hồ và hạn chế rủi ro khi trao quyền hạn tự động hóa quá mức cho các hệ thống thông minh, đảm bảo rằng mọi hành vi đều tuân thủ khuôn khổ đã được kiểm định.\n\nMặt khác, việc phát hiện lỗ hổng hiệu quả không chỉ dựa vào khả năng của một mô hình đơn lẻ mà đòi hỏi xây dựng môi trường thử nghiệm chuyên dụng kết hợp với các mô hình thương mại sẵn có. Điều này giúp tối ưu hóa quá trình kiểm tra mã nguồn mà vẫn duy trì được sự kiểm soát chặt chẽ từ phía đội ngũ kỹ thuật trước khi đưa ra bất kỳ quyết định thay đổi hệ thống nào.",
+        "claims": [
+          {
+            "claim": "Security-first agent design can be implemented by converting plain English constitutions into deterministic policies via LLMs for human oversight.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "a constitution in plain English, and an LLM turns it into a deterministic policy for a human to review."
+          },
+          {
+            "claim": "The goal is to avoid relying on an LLM as the guardrail, since its judgments about what's allowed can be unpredictable.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "The goal is to avoid relying on an LLM as the guardrail,"
+          },
+          {
+            "claim": "What makes Mythos effective at finding bugs can be reproduced with the right harness and today's commercially available models.",
+            "source_id": "fa13e0a87dca4e65",
+            "excerpt": "what makes Mythos effective at finding bugs can be reproduced with the right harness and today’s commercially available models. To"
+          }
+        ]
+      }
+    ]
+  }
+}

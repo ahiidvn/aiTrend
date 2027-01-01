@@ -1,0 +1,167 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_sections_1_2_a1",
+  "topic": {
+    "product": "deepseek-ai/deepseek-harness",
+    "event": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "feature": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "category": "coding",
+    "content_type": "How-to Tutorial",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Agent applications recently pushed"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "88cc18d3d58e4bfd",
+      "0b44a20daa3d1f25",
+      "12de2677d7f8551e"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 13,
+      "utility": 19,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 3
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "88cc18d3d58e4bfd",
+      "url": "https://github.com/deepseek-ai/deepseek-harness",
+      "title": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+      "source": "Agent applications recently pushed",
+      "source_id": "v30_agents_recent",
+      "category": "coding",
+      "official": false,
+      "reliability": 75,
+      "published": "2026-08-13T11:56:32+00:00",
+      "updated": "2027-01-01T18:50:54+00:00",
+      "accessed": "2027-01-01T18:55:00.045892+00:00",
+      "author": "",
+      "signal": 303673,
+      "publisher": "github:deepseek-ai",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/deepseek-ai/deepseek-harness",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2027-01-01T09:58:27+00:00",
+        "comments": 0,
+        "star_change": 160,
+        "observation_hours": 10.42
+      },
+      "technical_links": [
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/README.zh.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/index.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/CONTRIBUTING.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/development.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/AGENTS.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/THIRD_PARTY_NOTICES.md"
+      ]
+    },
+    {
+      "id": "0b44a20daa3d1f25",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md",
+      "title": "deepseek-harness/docs/architecture.md at master · deepseek-ai/deepseek-harness",
+      "source": "Agent applications recently pushed",
+      "source_id": "v30_agents_recent",
+      "category": "coding",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2027-01-01T18:55:16.909118+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:deepseek-ai",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true,
+        "supplemental_official_doc": false,
+        "document_role": "project_documentation"
+      }
+    },
+    {
+      "id": "12de2677d7f8551e",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/README.zh.md",
+      "title": "deepseek-harness/README.zh.md at master · deepseek-ai/deepseek-harness",
+      "source": "Agent applications recently pushed",
+      "source_id": "v30_agents_recent",
+      "category": "coding",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2027-01-01T18:55:17.811875+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:deepseek-ai",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true,
+        "supplemental_official_doc": false,
+        "document_role": "project_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "sections": [
+      {
+        "index": 1,
+        "markdown": "Khi tìm hiểu cách DeepSeek Harness vận hành, điều mình quan tâm là cách dự án giải quyết bài toán mở rộng mà không làm phình to mã nguồn cốt lõi. Theo tài liệu chính thức, DeepSeek Harness (dsh) là một mã nguồn mở agent harness phát triển bởi DeepSeek AI với kiến trúc mọi thứ là plugin. Hệ thống được cung cấp năng lượng bởi Cordis, trong đó mọi thành phần đều là plugin bao gồm model adapter, tool registry, session log và agent loop. Nhờ mô hình này, mỗi thành phần đều có thể thay thế hoàn toàn từ cấu hình mà không cần can thiệp vào mã nguồn gốc.\n\nSự khác biệt cốt lõi của mô hình này nằm ở việc không có một nhân độc quyền cố định nào phải vá víu trực tiếp. Thay vào đó, người phát triển mở rộng hệ thống bằng cách gắn thêm một plugin bên cạnh các plugin khác, và các đăng ký này là các hiệu ứng có thể tự hủy khi plugin đó được gỡ xuống. Cơ chế này giúp tách bạch rõ ràng giữa logic điều khiển chung và các tiện ích mở rộng, tạo sự linh hoạt tối đa trong quá trình xây dựng các ứng dụng agent phức tạp.",
+        "claims": [
+          {
+            "claim": "DeepSeek Harness là mã nguồn mở agent harness phát triển bởi DeepSeek AI với kiến trúc mọi thứ là plugin.",
+            "source_id": "88cc18d3d58e4bfd",
+            "excerpt": "DeepSeek Harness ( dsh ) is an open-source agent harness developed by DeepSeek AI ."
+          },
+          {
+            "claim": "Hệ thống chạy trên Cordis, nơi mọi thành phần như model adapter, tool registry, session log và agent loop đều là plugin có thể thay thế từ cấu hình.",
+            "source_id": "0b44a20daa3d1f25",
+            "excerpt": "tool registry, the session log, and the agent loop itself, so each is replaceable from configuration. There is"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "markdown": "Để quản lý cấu hình trong một hệ thống phân mảnh thành nhiều plugin, DeepSeek Harness sử dụng các lớp cấu hình xếp chồng lên nhau khi khởi động. Một phiên bản dsh đang chạy thực chất là một cây plugin được tổ hợp từ các lớp có thứ tự rõ ràng từ dưới lên trên.\n\nCấu trúc này dựa trên khái niệm profile và bundle, trong đó mỗi profile là một tập hợp có tên được lưu trong thư mục cấu hình chung, liệt kê các bundle mà nó xếp chồng và chứa tệp bản vá riêng của người dùng. Trong khi đó, bundle đóng vai trò là định dạng phân phối cho các hàng cấu hình Cordis và mã nguồn đi kèm, giúp mọi thành phần chèn vào đều giữ được tính có thể vá bởi các lớp nằm phía trên nó.",
+        "claims": [
+          {
+            "claim": "Hệ thống chạy dsh thực chất là một cây plugin được tổ hợp khi khởi động từ các lớp có thứ tự.",
+            "source_id": "0b44a20daa3d1f25",
+            "excerpt": "A running dsh is a plugin tree composed at boot from ordered layers."
+          },
+          {
+            "claim": "Bundle là định dạng phân phối cho các hàng cấu hình Cordis và mã nguồn mà nó gắn kết.",
+            "source_id": "0b44a20daa3d1f25",
+            "excerpt": "A bundle is a distribution format for Cordis config rows and the code they mount, so whatever it inserts stays patchable by the layers above it."
+          }
+        ]
+      }
+    ]
+  }
+}

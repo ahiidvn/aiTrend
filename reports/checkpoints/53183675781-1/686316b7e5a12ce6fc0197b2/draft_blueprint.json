@@ -1,0 +1,194 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "draft_blueprint",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2027-01-01T18:54:32.235371+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2027-01-01T18:59:45.127320+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [
+    "Assign every source knowledge requirement to exactly one primary explanatory section"
+  ],
+  "data": {
+    "title": "Tư duy phòng thủ trong kỷ nguyên AI: Bài học từ Niels Provos về bảo mật và rủi ro ẩn giấu",
+    "seo_title": "Bảo mật tác nhân AI và tư duy phòng thủ từ chuyên gia Niels Provos",
+    "description": "Phân tích tư duy dự đoán sai sót của Niels Provos, cách áp dụng honeypot cho tác nhân AI và xây dựng hệ thống bảo mật vững chắc.",
+    "slug": "tu-duy-phong-thu-bao-mat-ai-niels-provos",
+    "category": "coding",
+    "tags": [
+      "bảo mật tác nhân AI",
+      "honeypot cho AI",
+      "bảo mật phần mềm",
+      "Niels Provos",
+      "tấn công prompt injection"
+    ],
+    "summary": "Bài viết phân tích góc nhìn của chuyên gia bảo mật Niels Provos về việc giả định rủi ro trong mã nguồn cũ, cơ chế honeypot hiện đại cho tác nhân AI, và cách kiểm soát quyền hạn bằng chính sách xác định.",
+    "introduction": "Khi các công cụ phân tích tự động và mô hình AI ngày càng mạnh mẽ, việc nhìn nhận lại cách chúng ta đánh giá độ an toàn của phần mềm trở nên cấp thiết hơn bao giờ hết. Các lỗ hổng bảo mật có thể tồn tại trong mã nguồn nhiều thập kỷ và được phát hiện nhờ các công cụ phân tích mới. Điều này đặt ra câu hỏi lớn cho các kỹ sư: làm thế nào để chủ động dự đoán sai sót thay vì chỉ phản ứng sau khi sự cố xảy ra?",
+    "introduction_claims": [
+      {
+        "claim": "Các lỗ hổng bảo mật có thể tồn tại trong mã nguồn nhiều thập kỷ và được phát hiện nhờ các công cụ phân tích mới.",
+        "source_id": "fa13e0a87dca4e65",
+        "excerpt": "In April 2026, Anthropic announced that its Mythos model had found a serious vulnerability in OpenBSD, the security-focused open"
+      }
+    ],
+    "section_plans": [
+      {
+        "heading": "Tư duy phòng thủ và bài học từ mã nguồn lâu năm",
+        "reader_question": "Tại sao mã nguồn cũ, ít thay đổi vẫn tiềm ẩn rủi ro lớn trong hệ thống hiện đại?",
+        "contribution": "Làm rõ góc nhìn về việc mã nguồn cũ không tự động an toàn theo thời gian và nhu cầu rà soát liên tục.",
+        "knowledge_ids": [
+          "K001:1",
+          "K011:1"
+        ]
+      },
+      {
+        "heading": "Cơ chế Honeypot: Từ hệ thống truyền thống đến giám sát tác nhân AI",
+        "reader_question": "Honeypot hoạt động ra sao khi được áp dụng để bảo vệ hệ thống trước các tác nhân AI?",
+        "contribution": "Phân tích cơ chế của honeypot trong việc tạo ra các thành phần bẫy để giám sát hành vi bất thường.",
+        "knowledge_ids": [
+          "K006:1",
+          "K007:1"
+        ]
+      },
+      {
+        "heading": "Nhận diện rủi ro từ tác nhân AI và sự lệch lạc mục đích",
+        "reader_question": "Các tác nhân AI đối mặt với những nguy cơ bảo mật nào trong quá trình vận hành nhiều lượt?",
+        "contribution": "Chỉ rõ rủi ro prompt injection và intent drift khi trao quyền tự động hóa rộng rãi cho AI.",
+        "knowledge_ids": [
+          "K007:1"
+        ]
+      },
+      {
+        "heading": "Chính sách xác định thay vì phụ thuộc hoàn toàn vào LLM",
+        "reader_question": "Làm thế nào để kiểm soát hành vi của AI agent mà không gặp phải tính khó đoán của mô hình?",
+        "contribution": "Đề xuất chuyển đổi hiến pháp bảo mật thành chính sách xác định để con người xem xét.",
+        "knowledge_ids": [
+          "K007:2",
+          "K008:1",
+          "K008:2"
+        ]
+      },
+      {
+        "heading": "Quy trình kiểm soát điểm mù và nghiệm thu bảo mật",
+        "reader_question": "Kỹ sư cần thực hiện các bước thực tế nào để phát hiện và ngăn ngừa điểm mù?",
+        "contribution": "Đưa ra khung đánh giá thực tế bao gồm thiết lập thành phần bẫy và kiểm tra log truy cập.",
+        "knowledge_ids": [
+          "K008:3",
+          "K009:1"
+        ]
+      }
+    ],
+    "conclusion": "Việc bảo vệ hệ thống trong kỷ nguyên tự động hóa không dựa vào việc phát hiện hoàn hảo mọi mối đe dọa, mà nằm ở việc thiết kế các bất biến và dự đoán trước những điểm có thể sai sót. Bằng cách kết hợp các chính sách xác định và công cụ giám sát thích hợp, đội ngũ kỹ thuật có thể chủ động giảm thiểu rủi ro từ các tác nhân AI và mã nguồn cũ.",
+    "conclusion_claims": [
+      {
+        "claim": "Hệ thống nên được xây dựng với các bất biến để ngăn chặn toàn bộ nhóm tấn công thay vì chỉ dựa vào cơ chế phát hiện.",
+        "source_id": "fa13e0a87dca4e65",
+        "excerpt": "The most durable approach is to put invariants in place: build systems so that whole categories of attack aren’t"
+      }
+    ],
+    "limitations": [
+      "Các phương pháp kiểm tra bảo mật chỉ giúp giảm thiểu rủi ro, không thể đảm bảo ngăn chặn 100% mọi cuộc tấn công phức tạp.",
+      "Việc áp dụng chính sách xác định có thể đòi hỏi thêm thời gian rà soát thủ công từ con người."
+    ],
+    "editorial_notes": [
+      "Bài viết tập trung phân tích tư duy chiến lược bảo mật hệ thống dựa trên nguồn thông tin chính thức từ GitHub Blog.",
+      "Không sử dụng dữ liệu giả mạo hoặc kết quả kiểm thử không có căn cứ từ tài liệu gốc."
+    ],
+    "workflow_steps": [
+      {
+        "kind": "action",
+        "title": "Rà soát thành phần honeypot nội bộ",
+        "input": "Cấu trúc tài liệu hoặc giao diện thử nghiệm nội bộ",
+        "prompt": "Thiết lập một tài liệu hoặc giao diện giả trong hệ thống để phát hiện các tác nhân AI truy vấn vào các thành phần nội dung không dành cho nó.",
+        "expected_output": "Log ghi nhận các lượt truy cập bất thường vào trang bẫy",
+        "validation": "Kiểm tra log hệ thống xem có xuất hiện tương tác từ các bot hoặc AI agent không mong muốn hay không.",
+        "handoff": "Chuyển tiếp kết quả ghi nhận log cho đội ngũ bảo mật đánh giá."
+      }
+    ]
+  }
+}

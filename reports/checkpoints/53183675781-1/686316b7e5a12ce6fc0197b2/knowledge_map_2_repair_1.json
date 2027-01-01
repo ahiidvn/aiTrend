@@ -1,0 +1,447 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "knowledge_map_2_repair_1",
+  "topic": {
+    "product": "GitHub Blog",
+    "event": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "feature": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "event_date": "",
+    "release_status": "unknown",
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "category": "coding",
+    "content_type": "Technology Explained",
+    "search_intent": "Informational",
+    "primary_keyword": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "GitHub Blog"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Phân tích thông tin nguồn, giá trị thực tế và giới hạn",
+    "evidence_ids": [
+      "fa13e0a87dca4e65",
+      "a9dc05f0a17d340b"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 3,
+      "utility": 16,
+      "search_intent": 13,
+      "reliability": 14,
+      "originality": 8,
+      "depth": 5
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "fa13e0a87dca4e65",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": "2026-12-29T16:00:00+00:00",
+      "updated": "2026-12-29T16:00:00+00:00",
+      "accessed": "2027-01-01T18:54:32.235371+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "comments": 0
+      },
+      "technical_links": [
+        "https://blog.github.com/security/"
+      ]
+    },
+    {
+      "id": "a9dc05f0a17d340b",
+      "url": "https://blog.github.com/security/",
+      "title": "The latest security news for developers",
+      "source": "GitHub Blog",
+      "source_id": "githubblog",
+      "category": "coding",
+      "official": true,
+      "reliability": 90,
+      "published": null,
+      "updated": null,
+      "accessed": "2027-01-01T18:59:45.127320+00:00",
+      "author": "Pamela Fox",
+      "signal": 0,
+      "publisher": "github",
+      "signal_type": "",
+      "evergreen": false,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": false,
+        "supplemental_official_doc": true,
+        "document_role": "official_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "selection": {
+      "core_chunks": [
+        {
+          "chunk_id": "K008",
+          "rationale": "Phân tích phương pháp tiếp cận của Niels Provos trong việc sử dụng các công cụ tự động để phát hiện lỗ hổng phần mềm thay vì phụ thuộc vào đánh giá không ổn định của mô hình ngôn ngữ lớn (LLM).",
+          "requirements": [
+            {
+              "explanation": "Tránh phụ thuộc vào LLM làm cơ chế bảo vệ (guardrail) do tính chất dự đoán không chính xác của chúng.",
+              "evidence_id": "KE14b16a52db8ac13a7661",
+              "terms": [
+                "LLM"
+              ]
+            },
+            {
+              "explanation": "Việc phát hiện lỗ hổng hiệu quả dựa vào việc xây dựng môi trường thử nghiệm (harness) chuyên dụng kết hợp với các mô hình thương mại sẵn có.",
+              "evidence_id": "KEc6cf91c530f0de9cf93d",
+              "terms": [
+                "Iron Curtain"
+              ]
+            },
+            {
+              "explanation": "Khả năng phân biệt lỗ hổng thực tế với các báo cáo sai lệch là thách thức chính đối với những người bảo trì dự án nguồn mở.",
+              "evidence_id": "KE8d37d25874f6f41a2bdd",
+              "terms": [
+                "curl",
+                "FFmpeg"
+              ]
+            }
+          ]
+        }
+      ],
+      "context_chunks": []
+    },
+    "registry": [
+      {
+        "evidence_id": "KE87ca87e488e92ad9b9d1",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 0,
+        "excerpt": "The goal is to avoid relying on an LLM as the guardrail, since its judgments about what’s allowed can be"
+      },
+      {
+        "evidence_id": "KEcd223aad331e342ae319",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 10,
+        "excerpt": "the guardrail, since its judgments about what’s allowed can be unpredictable. AI bug hunting for everyone When Anthropic announced the"
+      },
+      {
+        "evidence_id": "KE8f64c56094652d5400a9",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 20,
+        "excerpt": "unpredictable. AI bug hunting for everyone When Anthropic announced the Mythos vulnerability discoveries, much of the concern focused on the"
+      },
+      {
+        "evidence_id": "KE554846d7c47e4098286e",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 30,
+        "excerpt": "Mythos vulnerability discoveries, much of the concern focused on the power of the model itself. Niels believes that much of"
+      },
+      {
+        "evidence_id": "KE739b8f1453fa58bfbf7d",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 40,
+        "excerpt": "power of the model itself. Niels believes that much of what makes Mythos effective at finding bugs can be reproduced"
+      },
+      {
+        "evidence_id": "KEc6cf91c530f0de9cf93d",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 50,
+        "excerpt": "what makes Mythos effective at finding bugs can be reproduced with the right harness and today’s commercially available models. To"
+      },
+      {
+        "evidence_id": "KE7e7a023e43e87bc69302",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 60,
+        "excerpt": "with the right harness and today’s commercially available models. To test that idea, he built a vulnerability discovery workflow into"
+      },
+      {
+        "evidence_id": "KEadbf6dcfdd9097a35a26",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 70,
+        "excerpt": "test that idea, he built a vulnerability discovery workflow into Iron Curtain . It rediscovered the 16-year-old FFmpeg vulnerability that"
+      },
+      {
+        "evidence_id": "KEc235f264ef6cd179d13e",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 80,
+        "excerpt": "Iron Curtain . It rediscovered the 16-year-old FFmpeg vulnerability that Mythos had found, then a new FFmpeg zero-day. He made"
+      },
+      {
+        "evidence_id": "KEdbb3aad6693f2f674d4d",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 90,
+        "excerpt": "Mythos had found, then a new FFmpeg zero-day. He made it open source so that maintainers can use these tools"
+      },
+      {
+        "evidence_id": "KE3ee62bb19fcc51a9dfbc",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 100,
+        "excerpt": "it open source so that maintainers can use these tools too. “If you set up these gated environments, maybe the"
+      },
+      {
+        "evidence_id": "KE4191ebab47fbff00829f",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 110,
+        "excerpt": "too. “If you set up these gated environments, maybe the people who would really benefit don’t get the tools that"
+      },
+      {
+        "evidence_id": "KE299c95f0baf16afb1632",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 120,
+        "excerpt": "people who would really benefit don’t get the tools that they need to make them safe.” But finding potential vulnerabilities"
+      },
+      {
+        "evidence_id": "KE9a992fabeaab480b9f10",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 130,
+        "excerpt": "they need to make them safe.” But finding potential vulnerabilities isn’t enough. Maintainers of projects like curl and FFmpeg have"
+      },
+      {
+        "evidence_id": "KE17225a8734dd36b70497",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 140,
+        "excerpt": "isn’t enough. Maintainers of projects like curl and FFmpeg have been flooded with low-quality AI-generated security reports. Many maintain their"
+      },
+      {
+        "evidence_id": "KE1b54dca4264abb402cf9",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 150,
+        "excerpt": "been flooded with low-quality AI-generated security reports. Many maintain their projects on the side, so money alone won’t help. They"
+      },
+      {
+        "evidence_id": "KE8d37d25874f6f41a2bdd",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 160,
+        "excerpt": "projects on the side, so money alone won’t help. They need a way to tell real vulnerabilities from false alarms."
+      },
+      {
+        "evidence_id": "KE2d2659495dcc27889187",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 170,
+        "excerpt": "need a way to tell real vulnerabilities from false alarms. The point is not, can you find potential vulnerabilities? Can"
+      },
+      {
+        "evidence_id": "KEbe78129586255c3ccb0d",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 180,
+        "excerpt": "The point is not, can you find potential vulnerabilities? Can you prove that these are really real vulnerabilities?"
+      },
+      {
+        "evidence_id": "KE6acfabf3a4aa9c285878",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 190,
+        "excerpt": "you prove that these are really real vulnerabilities?"
+      },
+      {
+        "evidence_id": "KE14b16a52db8ac13a7661",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 0,
+        "excerpt": "The goal is to avoid relying on an LLM as the guardrail,"
+      },
+      {
+        "evidence_id": "KE20bf069e6050044569bc",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 8,
+        "excerpt": "LLM as the guardrail, since its judgments about what’s allowed can be"
+      },
+      {
+        "evidence_id": "KE7de61bc2193418d4d510",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 16,
+        "excerpt": "what’s allowed can be unpredictable. AI bug hunting for everyone When Anthropic"
+      },
+      {
+        "evidence_id": "KE4e13832d23f8482b8d3b",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 24,
+        "excerpt": "for everyone When Anthropic announced the Mythos vulnerability discoveries, much of the"
+      },
+      {
+        "evidence_id": "KE40d1ecff50d74cbaaae2",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 32,
+        "excerpt": "discoveries, much of the concern focused on the power of the model"
+      },
+      {
+        "evidence_id": "KE7a970040e634665bf0ce",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 40,
+        "excerpt": "power of the model itself. Niels believes that much of what makes"
+      },
+      {
+        "evidence_id": "KE2599bb79e2bf1c6ade72",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 48,
+        "excerpt": "much of what makes Mythos effective at finding bugs can be reproduced"
+      },
+      {
+        "evidence_id": "KE3c603c18a1f2862d2547",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 56,
+        "excerpt": "bugs can be reproduced with the right harness and today’s commercially available"
+      },
+      {
+        "evidence_id": "KE82de67e6173cb06cfa5f",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 64,
+        "excerpt": "and today’s commercially available models. To test that idea, he built a"
+      },
+      {
+        "evidence_id": "KE871e37b4cfc1707a9665",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 72,
+        "excerpt": "idea, he built a vulnerability discovery workflow into Iron Curtain . It"
+      },
+      {
+        "evidence_id": "KEacf6e248109e47370ff2",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 80,
+        "excerpt": "Iron Curtain . It rediscovered the 16-year-old FFmpeg vulnerability that Mythos had"
+      },
+      {
+        "evidence_id": "KE001e2f399e6818f1ff65",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 88,
+        "excerpt": "vulnerability that Mythos had found, then a new FFmpeg zero-day. He made"
+      },
+      {
+        "evidence_id": "KEc4027ab4090ec0cc7099",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 96,
+        "excerpt": "FFmpeg zero-day. He made it open source so that maintainers can use"
+      },
+      {
+        "evidence_id": "KE6fe3404ec541b1796a63",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 104,
+        "excerpt": "that maintainers can use these tools too. “If you set up these"
+      },
+      {
+        "evidence_id": "KEf0cd4f38ef1d702624f2",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 112,
+        "excerpt": "you set up these gated environments, maybe the people who would really"
+      },
+      {
+        "evidence_id": "KEfeb6fdf2721b0d7f3a52",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 120,
+        "excerpt": "people who would really benefit don’t get the tools that they need"
+      },
+      {
+        "evidence_id": "KEe2c8b7a74c06d9f819b0",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 128,
+        "excerpt": "tools that they need to make them safe.” But finding potential vulnerabilities"
+      },
+      {
+        "evidence_id": "KE3303bf520e135ac5d8df",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 136,
+        "excerpt": "But finding potential vulnerabilities isn’t enough. Maintainers of projects like curl and"
+      },
+      {
+        "evidence_id": "KE98bdf7bddfd89ec1acd0",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 144,
+        "excerpt": "projects like curl and FFmpeg have been flooded with low-quality AI-generated security"
+      },
+      {
+        "evidence_id": "KE1b057a83fa388ffe55ad",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 152,
+        "excerpt": "with low-quality AI-generated security reports. Many maintain their projects on the side,"
+      },
+      {
+        "evidence_id": "KEfca961eb4be350844573",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 160,
+        "excerpt": "projects on the side, so money alone won’t help. They need a"
+      },
+      {
+        "evidence_id": "KEad347f9ea6640602aec6",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 168,
+        "excerpt": "help. They need a way to tell real vulnerabilities from false alarms."
+      },
+      {
+        "evidence_id": "KEe73b9078b6dc3455f17f",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 176,
+        "excerpt": "vulnerabilities from false alarms. The point is not, can you find potential"
+      },
+      {
+        "evidence_id": "KE581aeb05704f9bc8fdb4",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 184,
+        "excerpt": "can you find potential vulnerabilities? Can you prove that these are really"
+      },
+      {
+        "evidence_id": "KEea96fcfd405b79b966b5",
+        "chunk_id": "K008",
+        "source_id": "fa13e0a87dca4e65",
+        "word_offset": 192,
+        "excerpt": "that these are really real vulnerabilities?"
+      }
+    ]
+  }
+}

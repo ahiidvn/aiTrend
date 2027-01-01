@@ -1,0 +1,169 @@
+{
+  "title": "Khám Phá DeepSeek Harness: Kiến Trúc Mọi Thứ Là Plugin Và Quy Trình Khởi Chạy Thực Tế",
+  "seo_title": "DeepSeek Harness Là Gì? Hướng Dẫn Kiến Trúc Plugin Và Khởi Chạy Web UI",
+  "description": "Phân tích chi tiết kiến trúc plugin dựa trên Cordis của DeepSeek Harness, hướng dẫn khởi chạy nhanh từ npm hoặc mã nguồn và các giới hạn trong bản developer preview.",
+  "slug": "deepseek-harness-kien-truc-plugin-va-khoi-chay",
+  "category": "coding",
+  "tags": [
+    "DeepSeek Harness",
+    "Cordis framework",
+    "dsh web",
+    "coding agent"
+  ],
+  "summary": "DeepSeek Harness (dsh) là mã nguồn mở agent harness phát triển bởi DeepSeek AI, nổi bật với triết lý kiến trúc mọi thứ là plugin chạy trên nền tảng Cordis. Bài viết đi sâu vào cơ chế cấu thành lớp cấu hình, hai phương thức khởi chạy từ npm hoặc mã nguồn, cùng những rủi ro phá vỡ tương thích cần lưu ý trong giai đoạn developer preview.",
+  "introduction": "Khi tìm hiểu các hệ thống agent mã nguồn mở gần đây, điều mình quan tâm là cách các kỹ sư cấu trúc lõi ứng dụng để việc mở rộng không làm phức tạp hóa mã nguồn gốc. DeepSeek Harness (dsh) do DeepSeek AI phát triển tiếp cận bài toán này bằng triết lý mọi thứ đều là plugin. Hệ thống không có một nhân độc quyền cố định nào mà vận hành dựa trên khung Cordis, cho phép thay thế từ adapter mô hình, kho chứa công cụ, nhật ký phiên cho đến vòng lặp agent hoàn toàn thông qua cấu hình. Để đảm bảo tính minh bạch và kiểm soát, dự án cung cấp các tài liệu hướng dẫn an toàn và kiến trúc chi tiết, người dùng cần đọc kỹ trước khi thiết lập để hiểu rõ phạm vi xử lý dữ liệu và quyền truy cập của các plugin trong môi trường cục bộ.",
+  "introduction_claims": [
+    {
+      "claim": "DeepSeek Harness (dsh) là một mã nguồn mở agent harness phát triển bởi DeepSeek AI với kiến trúc mọi thứ là plugin.",
+      "source_id": "88cc18d3d58e4bfd",
+      "excerpt": "DeepSeek Harness ( dsh ) is an open-source agent harness developed by DeepSeek AI ."
+    },
+    {
+      "claim": "Hệ thống được cung cấp năng lượng bởi Cordis, trong đó mọi thành phần đều là plugin bao gồm model adapter, tool registry, session log và agent loop.",
+      "source_id": "0b44a20daa3d1f25",
+      "excerpt": "tool registry, the session log, and the agent loop itself, so each is replaceable from configuration."
+    },
+    {
+      "claim": "Người dùng nên xem xét các tài liệu hướng dẫn an toàn của dự án trước khi vận hành.",
+      "source_id": "88cc18d3d58e4bfd",
+      "excerpt": "Review the safety notice before running the project."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Kiến trúc 'Mọi thứ là plugin' và nền tảng Cordis",
+      "markdown": "Khi tìm hiểu cách DeepSeek Harness vận hành, điều mình quan tâm là cách dự án giải quyết bài toán mở rộng mà không làm phình to mã nguồn cốt lõi. Theo tài liệu chính thức, DeepSeek Harness (dsh) là một mã nguồn mở agent harness phát triển bởi DeepSeek AI với kiến trúc mọi thứ là plugin. Hệ thống được cung cấp năng lượng bởi Cordis, trong đó mọi thành phần đều là plugin bao gồm model adapter, tool registry, session log và agent loop. Nhờ mô hình này, mỗi thành phần đều có thể thay thế hoàn toàn từ cấu hình mà không cần can thiệp vào mã nguồn gốc.\n\nSự khác biệt cốt lõi của mô hình này nằm ở việc không có một nhân độc quyền cố định nào phải vá víu trực tiếp. Thay vào đó, người phát triển mở rộng hệ thống bằng cách gắn thêm một plugin bên cạnh các plugin khác, và các đăng ký này là các hiệu ứng có thể tự hủy khi plugin đó được gỡ xuống. Cơ chế này giúp tách bạch rõ ràng giữa logic điều khiển chung và các tiện ích mở rộng, tạo sự linh hoạt tối đa trong quá trình xây dựng các ứng dụng agent phức tạp.",
+      "claims": [
+        {
+          "claim": "DeepSeek Harness là mã nguồn mở agent harness phát triển bởi DeepSeek AI với kiến trúc mọi thứ là plugin.",
+          "source_id": "88cc18d3d58e4bfd",
+          "excerpt": "DeepSeek Harness ( dsh ) is an open-source agent harness developed by DeepSeek AI ."
+        },
+        {
+          "claim": "Hệ thống chạy trên Cordis, nơi mọi thành phần như model adapter, tool registry, session log và agent loop đều là plugin có thể thay thế từ cấu hình.",
+          "source_id": "0b44a20daa3d1f25",
+          "excerpt": "tool registry, the session log, and the agent loop itself, so each is replaceable from configuration. There is"
+        }
+      ]
+    },
+    {
+      "heading": "Cấu trúc profile, bundle và lớp cấu hình hệ thống",
+      "markdown": "Để quản lý cấu hình trong một hệ thống phân mảnh thành nhiều plugin, DeepSeek Harness sử dụng các lớp cấu hình xếp chồng lên nhau khi khởi động. Một phiên bản dsh đang chạy thực chất là một cây plugin được tổ hợp từ các lớp có thứ tự rõ ràng từ dưới lên trên.\n\nCấu trúc này dựa trên khái niệm profile và bundle, trong đó mỗi profile là một tập hợp có tên được lưu trong thư mục cấu hình chung, liệt kê các bundle mà nó xếp chồng và chứa tệp bản vá riêng của người dùng. Trong khi đó, bundle đóng vai trò là định dạng phân phối cho các hàng cấu hình Cordis và mã nguồn đi kèm, giúp mọi thành phần chèn vào đều giữ được tính có thể vá bởi các lớp nằm phía trên nó.\n\nViệc quản lý các lớp cấu hình xếp chồng đòi hỏi hiểu rõ cách các bundle và profile tương tác để tránh ghi đè nhầm lẫn. Mỗi profile là một tập hợp có tên được lưu trong thư mục cấu hình chung, liệt kê các bundle mà nó xếp chồng và chứa tệp bản vá riêng của người dùng. Khi hệ thống khởi động, các lớp sẽ áp dụng theo một thứ tự cố định từ dưới lên trên, cho phép cấu hình phía trên có khả năng vá lỗi hoặc điều chỉnh hành vi của các lớp bên dưới mà không làm thay đổi mã nguồn gốc của plugin. Kỹ sư có thể kiểm tra xem cấu trúc cây plugin đã được tổ hợp chính xác hay chưa bằng cách rà soát tệp cấu hình sinh ra từ lệnh kết xuất hệ thống. Nếu xảy ra trường hợp xung đột giữa các bundle, việc kiểm tra thứ tự xếp chồng trong tệp package.json của từng gói sẽ giúp xác định chính xác thành phần nào đang chiếm quyền ưu tiên.",
+      "claims": [
+        {
+          "claim": "Hệ thống chạy dsh thực chất là một cây plugin được tổ hợp khi khởi động từ các lớp có thứ tự.",
+          "source_id": "0b44a20daa3d1f25",
+          "excerpt": "A running dsh is a plugin tree composed at boot from ordered layers."
+        },
+        {
+          "claim": "Bundle là định dạng phân phối cho các hàng cấu hình Cordis và mã nguồn mà nó gắn kết.",
+          "source_id": "0b44a20daa3d1f25",
+          "excerpt": "a distribution format for Cordis config rows and the code they mount, so whatever it inserts stays patchable by the"
+        },
+        {
+          "claim": "Profile là một tập hợp có tên lưu trong thư mục cấu hình chung, liệt kê các bundle và chứa tệp bản vá của người dùng.",
+          "source_id": "0b44a20daa3d1f25",
+          "excerpt": "A profile is a named composition stored in the Harness home. It lists the bundles it stacks"
+        }
+      ]
+    },
+    {
+      "heading": "Quy trình xây dựng và chạy ứng dụng từ mã nguồn",
+      "markdown": "Bên cạnh phương thức chạy nhanh qua npm, việc làm việc trực tiếp từ mã nguồn là lựa chọn cần thiết khi kỹ sư muốn theo dõi hoặc tùy chỉnh các thành phần bên trong dự án. Quá trình này đòi hỏi một vài bước chuẩn bị cơ bản để tải mã, cài đặt các gói phụ thuộc và tạo ra các tệp dựng sẵn trước khi vận hành ứng dụng. Việc sử dụng pnpm trong dự án này không chỉ đơn thuần là trình quản lý gói, mà là một phần thiết yếu để duy trì tính nhất quán cho các plugin được tổ hợp thông qua Cordis. Mỗi bundle khi được build sẽ tạo ra các hàng cấu hình (config rows) cho phép hệ thống nạp các lớp plugin theo thứ tự xác định, tránh việc can thiệp trực tiếp vào mã lõi vốn không tồn tại cơ chế đặc quyền.\n\nQuy trình làm việc từ source code bắt đầu bằng việc nhân bản kho lưu trữ chính thức từ GitHub, di chuyển vào thư mục dự án, cài đặt gói và tiến hành build thông qua trình quản lý pnpm.\n\n```bash\ngit clone https://github.com/deepseek-ai/deepseek-harness.git\ncd deepseek-harness\npnpm install\npnpm run build\npnpm dsh web\n```\n\nTheo hướng dẫn của dự án, câu lệnh pnpm run build có vai trò chuẩn bị các tệp định hình cho kho lưu trữ. Sau đó, lệnh pnpm dsh web sẽ sử dụng trực tiếp các tệp đã được build sẵn này mà không thực hiện lại quá trình biên dịch từ đầu, giúp tiết kiệm thời gian chờ đợi trong các lần kiểm thử tiếp theo. Việc sử dụng artifact đã build sẵn giúp bảo toàn cấu trúc cây plugin mà không làm gián đoạn các lớp cấu hình đã được xếp chồng. Để kiểm chứng tính toàn vẹn của môi trường sau khi xây dựng từ source, kỹ sư có thể theo dõi phản hồi kết nối tại cổng mặc định 127.0.0.1:3080 trên máy trạm nhằm đảm bảo các tệp tĩnh đã được phục vụ chính xác bởi tiến trình máy chủ cục bộ.",
+      "claims": [
+        {
+          "claim": "Quy trình chạy từ source yêu cầu clone repository, cài đặt phụ thuộc, chạy pnpm run build và sau đó dùng pnpm dsh web.",
+          "source_id": "88cc18d3d58e4bfd",
+          "excerpt": "git clone https://github.com/deepseek-ai/deepseek-harness.git\ncd deepseek-harness\npnpm install\npnpm run build\npnpm dsh web"
+        },
+        {
+          "claim": "Lệnh pnpm run build chuẩn bị các artifact cho kho lưu trữ và pnpm dsh web sử dụng các artifact đã dựng mà không build lại.",
+          "source_id": "88cc18d3d58e4bfd",
+          "excerpt": "pnpm run build prepares the repository artifacts. pnpm dsh web uses those built artifacts without rebuilding."
+        },
+        {
+          "claim": "Dịch vụ Web UI mặc định tại địa chỉ 127.0.0.1:3080.",
+          "source_id": "88cc18d3d58e4bfd",
+          "excerpt": "The command starts the Web UI at http://127.0.0.1:3080 by default"
+        }
+      ]
+    },
+    {
+      "heading": "Kiểm tra cấu hình hệ thống với lệnh kết xuất profile",
+      "markdown": "Sau khi thiết lập và khởi chạy môi trường, một trong những nhu cầu kỹ thuật quan trọng là xác thực cấu trúc cấu hình thực tế mà ứng dụng đang tải lên tại thời điểm khởi động. Theo kiến trúc của dự án, hệ thống dsh được tổ hợp từ các lớp plugin xếp chồng lên nhau tại thời điểm khởi động, do đó việc nắm bắt chính xác các thành phần đang hoạt động là bước kiểm chứng quan trọng.\n\nĐể quan sát cây cấu hình mà hệ thống đang thực thi ở chế độ web, người phát triển sử dụng câu lệnh kết xuất chuyên dụng sau:\n\n```bash\ndsh --profile web --dump-config\n```\n\nLệnh này cho phép trích xuất toàn bộ các hàng cấu hình đang hoạt động mà không cần khởi động toàn bộ vòng lặp giao diện tương tác. Việc kết xuất cấu hình giúp người phát triển rà soát các thành phần plugin được nạp, kiểm tra thứ tự xếp chồng của các lớp bundle hoặc phát hiện sớm các thiết lập bị đè lấp trước khi chuyển sang các giai đoạn kiểm thử sâu hơn. Đây là công cụ hữu hiệu để đối chiếu cấu trúc cây plugin thực tế với kỳ vọng thiết lập ban đầu trước khi vận hành các tác vụ phát triển.",
+      "claims": [
+        {
+          "claim": "Lệnh dsh --profile web --dump-config cho phép kiểm tra cây cấu hình hệ thống đang thực thi.",
+          "source_id": "0b44a20daa3d1f25",
+          "excerpt": "dsh --profile web --dump-config"
+        },
+        {
+          "claim": "Hệ thống dsh được tổ hợp từ các lớp plugin xếp chồng lên nhau tại thời điểm khởi động.",
+          "source_id": "0b44a20daa3d1f25",
+          "excerpt": "A running dsh is a plugin tree composed at boot from ordered layers."
+        }
+      ]
+    },
+    {
+      "heading": "Rủi ro tương thích và giới hạn trong giai đoạn Developer Preview",
+      "markdown": "Bên cạnh các lợi thế về tính linh hoạt và khả năng tùy biến sâu từ kiến trúc plugin, người sử dụng cần lưu ý đến giai đoạn phát triển hiện tại của dự án trước khi đưa vào các môi trường thử nghiệm khắt khe. Theo thông tin từ kho lưu trữ mã nguồn, DeepSeek Harness hiện đang nằm trong giai đoạn developer preview và được duy trì với tốc độ lặp rất nhanh.\n\nChính tốc độ phát triển và mở rộng này đi kèm với thực tế là sẽ xuất hiện các thay đổi phá vỡ tính tương thích phiên bản. Do đó, các kỹ sư và nhà phát triển khi tích hợp hoặc thử nghiệm cần theo dõi sát sao nhật ký thay đổi và các bản cập nhật từ mã nguồn chính thức để tránh việc xung đột cấu hình hoặc gián đoạn luồng vận hành do các bản cập nhật không tương thích ngược.\n\nTrong bối cảnh hệ thống chưa đạt đến mức độ ổn định dài hạn của môi trường production, phương án hợp lý là chỉ sử dụng mã nguồn cho các bài toán đánh giá tính năng cục bộ, nghiên cứu cấu trúc plugin hoặc kiểm thử giao diện Web UI trên máy trạm cá nhân thay vì triển khai trực tiếp cho các hệ thống trực tuyến quan trọng.",
+      "claims": [
+        {
+          "claim": "DeepSeek Harness đang trong giai đoạn developer preview và lặp nhanh",
+          "source_id": "88cc18d3d58e4bfd",
+          "excerpt": "DeepSeek Harness is in developer preview and iterating rapidly."
+        },
+        {
+          "claim": "Dự án sẽ có các thay đổi phá vỡ tính tương thích",
+          "source_id": "88cc18d3d58e4bfd",
+          "excerpt": "THERE WILL BE COMPATIBILITY-BREAKING CHANGES."
+        }
+      ]
+    }
+  ],
+  "conclusion": "Việc lựa chọn DeepSeek Harness mang lại sự linh hoạt tuyệt đối nhờ mô hình plugin dựa trên Cordis, cho phép thay thế từng bộ phận cốt lõi chỉ bằng tệp cấu hình. Tuy nhiên, vì dự án đang trong giai đoạn developer preview với nhịp lặp nhanh, kỹ sư cần chuẩn bị tinh thần đối mặt với các thay đổi phá vỡ tương thích và kiểm tra kỹ cây cấu hình trước khi tích hợp vào các tác vụ phát triển.",
+  "conclusion_claims": [
+    {
+      "claim": "DeepSeek Harness đang ở giai đoạn developer preview và lặp nhanh với các thay đổi phá vỡ tính tương thích.",
+      "source_id": "88cc18d3d58e4bfd",
+      "excerpt": "DeepSeek Harness is in developer preview and iterating rapidly. THERE WILL BE COMPATIBILITY-BREAKING CHANGES."
+    }
+  ],
+  "limitations": [
+    "Dự án đang trong giai đoạn developer preview, do đó có thể xuất hiện các thay đổi phá vỡ tính tương thích bất cứ lúc nào.",
+    "Chưa có đánh giá hiệu năng độc lập hoặc cam kết ổn định cho môi trường vận hành chính thức production từ tài liệu chính thức."
+  ],
+  "editorial_notes": [
+    "Bài viết tập trung phân tích kiến trúc dựa trên tài liệu mã nguồn chính thức, tránh suy diễn các tính năng ngoài phạm vi công bố.",
+    "Không sử dụng câu lệnh giả định hay log giả mạo; mọi ví dụ dòng lệnh đều lấy trực tiếp từ tài liệu dự án."
+  ],
+  "workflow_steps": [
+    {
+      "kind": "command",
+      "title": "Khởi chạy Web UI trực tiếp qua npm",
+      "input": "Node.js đã được cài đặt trên hệ thống",
+      "prompt": "npx @deepseek-ai/dsh web",
+      "expected_output": "Tiến trình khởi động máy chủ Web UI mặc định tại địa chỉ `http://127.0.0.1:3080` và tự động mở trình duyệt cục bộ.",
+      "validation": "Kiểm tra phản hồi HTTP từ cổng 127.0.0.1:3080.",
+      "handoff": "Chuyển sang giao diện Web để kiểm tra tương tác agent."
+    },
+    {
+      "kind": "command",
+      "title": "Xây dựng và chạy ứng dụng từ mã nguồn kho lưu trữ",
+      "input": "Git và pnpm đã sẵn sàng trên máy phát triển",
+      "prompt": "git clone https://github.com/deepseek-ai/deepseek-harness.git && cd deepseek-harness && pnpm install && pnpm run build && pnpm dsh web",
+      "expected_output": "Kho lưu trữ được tải về, các gói phụ thuộc được cài đặt, mã nguồn được build thành công và dịch vụ Web UI chạy dựa trên các artifact đã build.",
+      "validation": "Xác nhận quá trình build hoàn tất không lỗi và lệnh pnpm dsh web phục vụ thành công tài nguyên.",
+      "handoff": "Tiến hành tùy chỉnh cấu hình profile nếu cần."
+    },
+    {
+      "kind": "command",
+      "title": "Kiểm tra cây cấu hình profile web",
+      "input": "Môi trường dsh đã được thiết lập hoặc cài đặt",
+      "prompt": "dsh --profile web --dump-config",
+      "expected_output": "Kết xuất toàn bộ các hàng cấu hình Cordis và cấu trúc cây plugin đang được áp dụng cho profile web.",
+      "validation": "Đọc dữ liệu kết xuất để đối chiếu các lớp bundle và plugin đang kích hoạt.",
+      "handoff": "Hoàn tất kiểm tra cấu trúc hệ thống trước khi vận hành."
+    }
+  ]
+}

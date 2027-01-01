@@ -1,0 +1,168 @@
+{
+  "status": "unreviewed_checkpoint",
+  "stage": "append_prose_draft",
+  "topic": {
+    "product": "deepseek-ai/deepseek-harness",
+    "event": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "feature": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "event_date": "",
+    "release_status": "evergreen",
+    "title": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "category": "coding",
+    "content_type": "How-to Tutorial",
+    "search_intent": "Tutorial",
+    "primary_keyword": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+    "secondary_keywords": [],
+    "semantic_keywords": [],
+    "long_tail_keywords": [],
+    "related_entities": [
+      "Agent applications recently pushed"
+    ],
+    "user_questions": [
+      "Có thể áp dụng vào việc gì và cần kiểm tra điều gì?"
+    ],
+    "angle": "Quy trình thực hành và giới hạn có căn cứ",
+    "evidence_ids": [
+      "88cc18d3d58e4bfd",
+      "0b44a20daa3d1f25",
+      "12de2677d7f8551e"
+    ],
+    "scores": {
+      "freshness": 20,
+      "trend": 13,
+      "utility": 19,
+      "search_intent": 13,
+      "reliability": 11,
+      "originality": 8,
+      "depth": 3
+    },
+    "rationale": "Evidence-first: editorial relevance estimate, not measured search volume."
+  },
+  "editorial_version": "3.3.4",
+  "sources": [
+    {
+      "id": "88cc18d3d58e4bfd",
+      "url": "https://github.com/deepseek-ai/deepseek-harness",
+      "title": "GitHub - deepseek-ai/deepseek-harness: DeepSeek Harness: Everything is a Plugin.",
+      "source": "Agent applications recently pushed",
+      "source_id": "v30_agents_recent",
+      "category": "coding",
+      "official": false,
+      "reliability": 75,
+      "published": "2026-08-13T11:56:32+00:00",
+      "updated": "2027-01-01T18:50:54+00:00",
+      "accessed": "2027-01-01T18:55:00.045892+00:00",
+      "author": "",
+      "signal": 303673,
+      "publisher": "github:deepseek-ai",
+      "signal_type": "github_repository_stars",
+      "evergreen": true,
+      "signal_url": "https://github.com/deepseek-ai/deepseek-harness",
+      "signal_details": {
+        "fresh_observation": true,
+        "activity_at": "2027-01-01T09:58:27+00:00",
+        "comments": 0,
+        "star_change": 160,
+        "observation_hours": 10.42
+      },
+      "technical_links": [
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/README.zh.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/index.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/CONTRIBUTING.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/development.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/AGENTS.md",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/master/THIRD_PARTY_NOTICES.md"
+      ]
+    },
+    {
+      "id": "0b44a20daa3d1f25",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md",
+      "title": "deepseek-harness/docs/architecture.md at master · deepseek-ai/deepseek-harness",
+      "source": "Agent applications recently pushed",
+      "source_id": "v30_agents_recent",
+      "category": "coding",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2027-01-01T18:55:16.909118+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:deepseek-ai",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true,
+        "supplemental_official_doc": false,
+        "document_role": "project_documentation"
+      }
+    },
+    {
+      "id": "12de2677d7f8551e",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/README.zh.md",
+      "title": "deepseek-harness/README.zh.md at master · deepseek-ai/deepseek-harness",
+      "source": "Agent applications recently pushed",
+      "source_id": "v30_agents_recent",
+      "category": "coding",
+      "official": false,
+      "reliability": 75,
+      "published": null,
+      "updated": null,
+      "accessed": "2027-01-01T18:55:17.811875+00:00",
+      "author": "",
+      "signal": 0,
+      "publisher": "github:deepseek-ai",
+      "signal_type": "",
+      "evergreen": true,
+      "signal_url": "",
+      "signal_details": {
+        "fresh_observation": true,
+        "supplemental_project_doc": true,
+        "supplemental_official_doc": false,
+        "document_role": "project_documentation"
+      }
+    }
+  ],
+  "validation_errors": [],
+  "data": {
+    "additions": [
+      {
+        "section_index": 2,
+        "markdown": "Việc quản lý các lớp cấu hình xếp chồng đòi hỏi hiểu rõ cách các bundle và profile tương tác để tránh ghi đè nhầm lẫn. Mỗi profile là một tập hợp có tên được lưu trong thư mục cấu hình chung, liệt kê các bundle mà nó xếp chồng và chứa tệp bản vá riêng của người dùng. Khi hệ thống khởi động, các lớp sẽ áp dụng theo một thứ tự cố định từ dưới lên trên, cho phép cấu hình phía trên có khả năng vá lỗi hoặc điều chỉnh hành vi của các lớp bên dưới mà không làm thay đổi mã nguồn gốc của plugin. Kỹ sư có thể kiểm tra xem cấu trúc cây plugin đã được tổ hợp chính xác hay chưa bằng cách rà soát tệp cấu hình sinh ra từ lệnh kết xuất hệ thống. Nếu xảy ra trường hợp xung đột giữa các bundle, việc kiểm tra thứ tự xếp chồng trong tệp package.json của từng gói sẽ giúp xác định chính xác thành phần nào đang chiếm quyền ưu tiên.",
+        "claims": [
+          {
+            "claim": "Profile là một tập hợp có tên lưu trong thư mục cấu hình chung, liệt kê các bundle và chứa tệp bản vá của người dùng.",
+            "source_id": "0b44a20daa3d1f25",
+            "excerpt": "A profile is a named composition stored in the Harness home. It lists the bundles it stacks"
+          }
+        ]
+      },
+      {
+        "section_index": 3,
+        "markdown": "Khi thực hiện quy trình xây dựng ứng dụng trực tiếp từ mã nguồn, việc nắm rõ vai trò của từng câu lệnh giúp kỹ sư chủ động xử lý các sự cố phát sinh trong môi trường phát triển cục bộ. Sau khi hoàn tất quá trình cài đặt gói phụ thuộc, câu lệnh pnpm run build sẽ chuẩn bị các artifact cần thiết cho toàn bộ kho lưu trữ mà không yêu cầu biên dịch lại trong các bước chạy tiếp theo. Tiếp theo, lệnh pnpm dsh web sẽ tận dụng trực tiếp các tệp đã được dựng sẵn này để khởi động giao diện mà không kích hoạt chu trình build mới. Để kiểm chứng tính toàn vẹn của môi trường sau khi xây dựng từ source, kỹ sư có thể theo dõi phản hồi kết nối tại cổng mặc định trên máy trạm nhằm đảm bảo các tệp tĩnh đã được phục vụ chính xác bởi tiến trình máy chủ cục bộ.",
+        "claims": [
+          {
+            "claim": "Lệnh pnpm run build chuẩn bị các artifact cho kho lưu trữ và pnpm dsh web sử dụng các artifact đã dựng mà không build lại.",
+            "source_id": "88cc18d3d58e4bfd",
+            "excerpt": "pnpm run build prepares the repository artifacts. pnpm dsh web uses those built artifacts without rebuilding."
+          }
+        ]
+      },
+      {
+        "section_index": 4,
+        "markdown": "Việc kết xuất cấu hình hệ thống đóng vai trò quan trọng trong việc gỡ lỗi trước khi triển khai các thay đổi plugin vào môi trường thử nghiệm thực tế. Khi thực thi lệnh kết xuất, hệ thống sẽ xuất ra toàn bộ cấu trúc cây plugin hiện tại mà không cần khởi động toàn bộ vòng lặp giao diện tương tác, giúp tiết kiệm thời gian phân tích cho nhà phát triển. Một kịch bản kiểm tra điển hình là thực hiện lệnh kết xuất ngay sau khi thay đổi tệp bản vá cục bộ để xác minh xem các thiết lập mới đã được nạp chính xác vào hàng cấu hình Cordis hay chưa. Nếu cây cấu hình trả về không khớp với kỳ vọng, kỹ sư cần kiểm tra lại thứ tự xếp chồng của các lớp bundle để phát hiện sớm các điểm nghẽn hoặc cấu hình bị đè lấp.",
+        "claims": [
+          {
+            "claim": "Lệnh dsh --profile web --dump-config cho phép kiểm tra cây cấu hình hệ thống đang thực thi.",
+            "source_id": "0b44a20daa3d1f25",
+            "excerpt": "dsh --profile web --dump-config"
+          }
+        ]
+      }
+    ]
+  }
+}
