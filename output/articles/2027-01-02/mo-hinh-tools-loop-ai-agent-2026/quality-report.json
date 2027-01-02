@@ -1,0 +1,586 @@
+{
+  "article_id": "824f554a7e5f",
+  "total_score": 83.8,
+  "criteria": {
+    "originality_added_value": {
+      "score": 12.0,
+      "max": 20.0,
+      "rationale": "Bài viết có luận điểm riêng sắc sảo về sự nguy hiểm của ảo tưởng 'nhà máy phần mềm' và đề xuất chiến lược Hybrid Agent cụ thể cho doanh nghiệp, không chỉ dừng lại ở việc thuật lại nguồn. [Python giới hạn 12: phụ thuộc S1 (78%)]"
+    },
+    "factual_accuracy": {
+      "score": 20.0,
+      "max": 20.0,
+      "rationale": "Mọi dữ kiện về mốc thời gian ra mắt mô hình cuối năm 2026, phân loại của Simon Willison và số liệu doanh thu Anthropic đều khớp chính xác với dossier."
+    },
+    "research_quality": {
+      "score": 11.0,
+      "max": 15.0,
+      "rationale": "Sử dụng và đối chiếu hiệu quả giữa 3 nguồn (S1 cho xu hướng, S2 cho số liệu tài chính, S3 cho thông số kỹ thuật mô hình mở) để làm dày lập luận. [Python giới hạn 12.75: điểm rất cao nhưng không có trích dẫn bằng chứng kiểm chứng được trong bài] [Python giới hạn 11: 3 nguồn xác minh]"
+    },
+    "expert_analysis": {
+      "score": 12.75,
+      "max": 15.0,
+      "rationale": "Phân tích sâu cơ chế hoạt động của tools in a loop, giải thích lý do vì sao agent cũ thất bại và nêu rõ hệ quả bậc hai về nợ kỹ thuật khi ngừng đọc mã nguồn. [Python giới hạn 12.75: điểm rất cao nhưng không có trích dẫn bằng chứng kiểm chứng được trong bài]"
+    },
+    "practical_usefulness": {
+      "score": 10.0,
+      "max": 10.0,
+      "rationale": "Cung cấp ví dụ code Python thực tế, có chú thích chi tiết, giải quyết đúng các vấn đề bảo mật và kiểm soát vòng lặp (timeout, human-in-the-loop)."
+    },
+    "writing_quality": {
+      "score": 9.0,
+      "max": 10.0,
+      "rationale": "Văn phong mạch lạc, chính kiến mạnh mẽ, hoàn toàn không có sáo ngữ AI hay các cụm từ rào đón vô nghĩa."
+    },
+    "seo_quality": {
+      "score": 9.0,
+      "max": 10.0,
+      "rationale": "Python: 10/10 (đạt các kiểm tra SEO kỹ thuật); AI: 9/10"
+    }
+  },
+  "checks": [
+    {
+      "name": "metadata_valid",
+      "passed": true,
+      "mandatory": true,
+      "details": "metadata hợp lệ",
+      "data": {}
+    },
+    {
+      "name": "meta_description_length",
+      "passed": true,
+      "mandatory": true,
+      "details": "145 ký tự (NFC): Mô hình tools in a loop biến AI thành agent tự hành thông qua việc gọi công cụ; bài viết phân tích cơ chế, rủi ro bảo mật và cách tối ưu chi phí.",
+      "data": {
+        "length": 145
+      }
+    },
+    {
+      "name": "word_count",
+      "passed": true,
+      "mandatory": true,
+      "details": "2849 từ (yêu cầu 1800-3000, đếm theo khoảng trắng)",
+      "data": {
+        "word_count": 2849
+      }
+    },
+    {
+      "name": "no_duplicate",
+      "passed": true,
+      "mandatory": true,
+      "details": "không trùng lặp",
+      "data": {}
+    },
+    {
+      "name": "facts_sourced",
+      "passed": true,
+      "mandatory": true,
+      "details": "dữ kiện quan trọng đều có nguồn",
+      "data": {}
+    },
+    {
+      "name": "no_fabricated_citations",
+      "passed": true,
+      "mandatory": true,
+      "details": "mọi trích dẫn thuộc Source Registry",
+      "data": {}
+    },
+    {
+      "name": "code_safe_and_valid",
+      "passed": true,
+      "mandatory": true,
+      "details": "1 khối code/prompt đạt kiểm tra tĩnh",
+      "data": {
+        "dangerous": 0
+      }
+    },
+    {
+      "name": "no_copyright_violation",
+      "passed": true,
+      "mandatory": true,
+      "details": "không phát hiện vi phạm",
+      "data": {
+        "measured": false
+      }
+    },
+    {
+      "name": "html_valid_and_safe",
+      "passed": true,
+      "mandatory": true,
+      "details": "HTML hợp lệ, an toàn",
+      "data": {}
+    },
+    {
+      "name": "no_fabricated_experience",
+      "passed": true,
+      "mandatory": true,
+      "details": "không bịa đặt trải nghiệm",
+      "data": {}
+    },
+    {
+      "name": "text_integrity",
+      "passed": true,
+      "mandatory": true,
+      "details": "không có ký tự hỏng/chữ viết lạ trong văn xuôi",
+      "data": {}
+    },
+    {
+      "name": "research_sources",
+      "passed": true,
+      "mandatory": true,
+      "details": "3 nguồn xác minh (tối thiểu 2)",
+      "data": {}
+    },
+    {
+      "name": "ai_reviews_completed",
+      "passed": true,
+      "mandatory": true,
+      "details": "đủ kết quả phản biện và chấm điểm của AI",
+      "data": {}
+    },
+    {
+      "name": "critical_issues_resolved",
+      "passed": true,
+      "mandatory": true,
+      "details": "Critical Reviewer không nêu lỗi nghiêm trọng",
+      "data": {}
+    },
+    {
+      "name": "independent_content",
+      "passed": true,
+      "mandatory": true,
+      "details": "bài có lập luận và giá trị riêng, không phải bản viết lại nguồn",
+      "data": {}
+    },
+    {
+      "name": "no_internal_codes_published",
+      "passed": true,
+      "mandatory": true,
+      "details": "bài đăng không còn mã nguồn nội bộ",
+      "data": {}
+    },
+    {
+      "name": "no_unsafe_html_in_markdown",
+      "passed": true,
+      "mandatory": true,
+      "details": "Markdown không chứa HTML nguy hiểm",
+      "data": {}
+    },
+    {
+      "name": "technical_examples",
+      "passed": true,
+      "mandatory": true,
+      "details": "1 khối code, 0 khối prompt",
+      "data": {
+        "basis": "technical"
+      }
+    },
+    {
+      "name": "code_placeholders_resolved",
+      "passed": true,
+      "mandatory": true,
+      "details": "mọi placeholder [[CODE:Cn]] hợp lệ",
+      "data": {}
+    },
+    {
+      "name": "promised_examples_present",
+      "passed": true,
+      "mandatory": true,
+      "details": "không có câu dẫn tới đoạn mã bị thiếu",
+      "data": {}
+    },
+    {
+      "name": "prose_structure",
+      "passed": true,
+      "mandatory": true,
+      "details": "bài viết bằng đoạn văn có lập luận",
+      "data": {}
+    },
+    {
+      "name": "topic_relevance",
+      "passed": true,
+      "mandatory": true,
+      "details": "bài dùng 6/10 thuật ngữ của chủ đề (60%); thiếu: ipo agents, deep blue, 35b, a3b",
+      "data": {
+        "coverage": 0.6
+      }
+    },
+    {
+      "name": "topic_focus",
+      "passed": true,
+      "mandatory": false,
+      "details": "độ bám chủ đề 60%; thiếu: ipo agents, deep blue, 35b, a3b",
+      "data": {}
+    },
+    {
+      "name": "no_ai_boilerplate",
+      "passed": true,
+      "mandatory": true,
+      "details": "0 sáo ngữ, 0 dấu hiệu văn mẫu (ngưỡng chặn: 2)",
+      "data": {}
+    },
+    {
+      "name": "no_padding_repetition",
+      "passed": true,
+      "mandatory": true,
+      "details": "câu lặp ý: 0% số từ",
+      "data": {
+        "repeated": 0
+      }
+    },
+    {
+      "name": "title_length_advisory",
+      "passed": true,
+      "mandatory": false,
+      "details": "đạt",
+      "data": {}
+    },
+    {
+      "name": "originality_analysis_ratio",
+      "passed": true,
+      "mandatory": false,
+      "details": "tỉ lệ câu phân tích/giải thích độc lập = 48% (tối thiểu 35%)",
+      "data": {}
+    },
+    {
+      "name": "originality_source_balance",
+      "passed": false,
+      "mandatory": false,
+      "details": "nguồn được dựa vào nhiều nhất: S1 (78% trích dẫn)",
+      "data": {}
+    },
+    {
+      "name": "originality_opening",
+      "passed": true,
+      "mandatory": false,
+      "details": "mở bài đi vào vấn đề",
+      "data": {}
+    },
+    {
+      "name": "originality_source_order",
+      "passed": true,
+      "mandatory": false,
+      "details": "S2: 7 tên riêng/số liệu xuất hiện theo đúng trình tự của nguồn (bao phủ 12% mốc của nguồn, 15% mốc trong đoạn tương ứng của bài đến từ nguồn này)",
+      "data": {}
+    },
+    {
+      "name": "published_text_clean",
+      "passed": true,
+      "mandatory": false,
+      "details": "không có lỗi trình bày sau khi bỏ mã nguồn",
+      "data": {}
+    },
+    {
+      "name": "critical_review_major_issues",
+      "passed": false,
+      "mandatory": false,
+      "details": "Dữ kiện về việc giảm 'cache footprint' không xuất hiện trong Research Dossier (S3 chỉ nhắc đến 'efficient inference' và 'cost-effectiveness'). Đây là kiến thức nền về kiến trúc DeltaNet nhưng đang được trình bày như một dữ kiện xác thực từ nguồn.",
+      "data": {}
+    },
+    {
+      "name": "technical_examples_quality",
+      "passed": true,
+      "mandatory": false,
+      "details": "mẫu nguồn đã chèn: không",
+      "data": {}
+    },
+    {
+      "name": "style_lists",
+      "passed": true,
+      "mandatory": false,
+      "details": "tỉ lệ dòng bullet/đoạn văn = 0.28",
+      "data": {}
+    },
+    {
+      "name": "style_paragraphs",
+      "passed": true,
+      "mandatory": false,
+      "details": "tỉ lệ đoạn một câu = 0.0",
+      "data": {}
+    },
+    {
+      "name": "style_cliches",
+      "passed": true,
+      "mandatory": false,
+      "details": "không có sáo ngữ",
+      "data": {}
+    },
+    {
+      "name": "style_ai_phrases",
+      "passed": true,
+      "mandatory": false,
+      "details": "cụm văn mẫu 1 (0.36/1.000 từ, ngưỡng 8): tầm quan trọng của; sáo ngữ cứng 0",
+      "data": {
+        "per_1k": 0.0,
+        "soft_per_1k": 0.36
+      }
+    },
+    {
+      "name": "style_opening_closing",
+      "passed": true,
+      "mandatory": false,
+      "details": "mở/kết bài và heading cụ thể",
+      "data": {}
+    },
+    {
+      "name": "style_heading_formula",
+      "passed": true,
+      "mandatory": false,
+      "details": "heading không theo khuôn công thức",
+      "data": {}
+    },
+    {
+      "name": "style_text_diagrams",
+      "passed": true,
+      "mandatory": false,
+      "details": "không có sơ đồ khung chữ trang trí",
+      "data": {}
+    },
+    {
+      "name": "style_sentence_openers",
+      "passed": true,
+      "mandatory": false,
+      "details": "3% câu mở bằng từ nối rập khuôn",
+      "data": {}
+    },
+    {
+      "name": "style_rhetorical_questions",
+      "passed": true,
+      "mandatory": false,
+      "details": "1 câu hỏi tu từ, ở 0/5 mục",
+      "data": {}
+    },
+    {
+      "name": "style_hedging",
+      "passed": true,
+      "mandatory": false,
+      "details": "1 cụm rào đón (0.36/1.000 từ)",
+      "data": {}
+    },
+    {
+      "name": "style_intensifiers",
+      "passed": true,
+      "mandatory": false,
+      "details": "8 từ nhấn mạnh/cường điệu (2.89/1.000 từ): hoàn toàn, vượt trội, tuyệt đối",
+      "data": {}
+    },
+    {
+      "name": "vague_evidence",
+      "passed": true,
+      "mandatory": false,
+      "details": "không có viện dẫn mơ hồ kiểu 'nhiều chuyên gia/thực tế cho thấy' thiếu nguồn",
+      "data": {}
+    },
+    {
+      "name": "technical_terms_sourced",
+      "passed": true,
+      "mandatory": false,
+      "details": "mọi tên kỹ thuật trong văn xuôi đều truy được về nguồn hoặc ví dụ của bài",
+      "data": {}
+    },
+    {
+      "name": "style_formatting",
+      "passed": true,
+      "mandatory": false,
+      "details": "8 cụm in đậm (2.89/1.000 từ), 0 emoji",
+      "data": {}
+    },
+    {
+      "name": "depth_specifics",
+      "passed": true,
+      "mandatory": false,
+      "details": "mọi mục đều có chi tiết cụ thể",
+      "data": {}
+    },
+    {
+      "name": "depth_argument",
+      "passed": true,
+      "mandatory": false,
+      "details": "các mục có nhận định và lý lẽ",
+      "data": {}
+    },
+    {
+      "name": "voice_editorial_stance",
+      "passed": true,
+      "mandatory": false,
+      "details": "2 câu nêu nhận định/khuyến nghị có chủ kiến (tối thiểu 2)",
+      "data": {}
+    },
+    {
+      "name": "voice_self_reference",
+      "passed": true,
+      "mandatory": false,
+      "details": "chính kiến nằm trong lập luận, không lạm dụng tự xưng",
+      "data": {}
+    },
+    {
+      "name": "attribution_verified",
+      "passed": true,
+      "mandatory": false,
+      "details": "mọi viện dẫn đều có trong nguồn",
+      "data": {}
+    },
+    {
+      "name": "ai_review_evidence",
+      "passed": false,
+      "mandatory": false,
+      "details": "điểm rất cao không kèm trích dẫn bằng chứng có thật trong bài: Research Quality, Expert Analysis",
+      "data": {}
+    },
+    {
+      "name": "code_heuristics",
+      "passed": true,
+      "mandatory": false,
+      "details": "đạt",
+      "data": {}
+    },
+    {
+      "name": "editorial_minimum",
+      "passed": true,
+      "mandatory": true,
+      "details": "0 tiêu chuẩn biên tập chưa đạt (ngưỡng chặn 3)",
+      "data": {}
+    }
+  ],
+  "ai_review": {
+    "originality_added_value": 17.0,
+    "factual_accuracy": 20.0,
+    "research_quality": 14.0,
+    "expert_analysis": 14.0,
+    "practical_usefulness": 10.0,
+    "writing_quality": 9.0,
+    "seo_quality": 9.0,
+    "rationale": {
+      "originality_added_value": "Bài viết có luận điểm riêng sắc sảo về sự nguy hiểm của ảo tưởng 'nhà máy phần mềm' và đề xuất chiến lược Hybrid Agent cụ thể cho doanh nghiệp, không chỉ dừng lại ở việc thuật lại nguồn.",
+      "factual_accuracy": "Mọi dữ kiện về mốc thời gian ra mắt mô hình cuối năm 2026, phân loại của Simon Willison và số liệu doanh thu Anthropic đều khớp chính xác với dossier.",
+      "research_quality": "Sử dụng và đối chiếu hiệu quả giữa 3 nguồn (S1 cho xu hướng, S2 cho số liệu tài chính, S3 cho thông số kỹ thuật mô hình mở) để làm dày lập luận.",
+      "expert_analysis": "Phân tích sâu cơ chế hoạt động của tools in a loop, giải thích lý do vì sao agent cũ thất bại và nêu rõ hệ quả bậc hai về nợ kỹ thuật khi ngừng đọc mã nguồn.",
+      "practical_usefulness": "Cung cấp ví dụ code Python thực tế, có chú thích chi tiết, giải quyết đúng các vấn đề bảo mật và kiểm soát vòng lặp (timeout, human-in-the-loop).",
+      "writing_quality": "Văn phong mạch lạc, chính kiến mạnh mẽ, hoàn toàn không có sáo ngữ AI hay các cụm từ rào đón vô nghĩa.",
+      "seo_quality": "Tiêu đề và các heading phân cấp rõ ràng, bám sát ý định tìm kiếm về AI Agent và mô hình tools in a loop."
+    },
+    "evidence": {
+      "originality_added_value": "buông lỏng việc đọc mã để theo đuổi ảo tưởng tự động hóa cực đoan sẽ chỉ dẫn thẳng tới thảm họa nợ kỹ thuật và bảo mật",
+      "factual_accuracy": "doanh thu định kỳ quy năm (run-rate revenue) của Anthropic đã đạt khoảng 81 tỷ USD vào ngày 31/10/2026",
+      "practical_usefulness": "Đoạn mã trên xử lý trực tiếp ba vấn đề kỹ thuật quan trọng của một vòng lặp công cụ",
+      "writing_quality": "Khi lập trình viên ngừng đọc mã nguồn, họ không chỉ ủy quyền việc gõ phím cho AI, mà đang âm thầm từ bỏ quyền kiểm soát kiến trúc và trách nhiệm bảo mật"
+    },
+    "is_rewrite_of_source": false,
+    "unsupported_claims": [],
+    "factual_concerns": [],
+    "copyright_concerns": [],
+    "must_fix": []
+  },
+  "critical_review": {
+    "verdict": "revise",
+    "paraphrase_risk": "low",
+    "paraphrase_evidence": [
+      "Cấu trúc phân loại ba giai đoạn mô hình (agent-class, goal-class, imagination-class) đi kèm các mốc thời gian cụ thể trong mục 'Từ agent-class đến imagination-class' bám sát trình tự trình bày của nguồn S1."
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "type": "unsupported",
+        "location": "dung lượng bộ nhớ đệm (cache footprint) giảm thiểu đáng kể",
+        "problem": "Dữ kiện về việc giảm 'cache footprint' không xuất hiện trong Research Dossier (S3 chỉ nhắc đến 'efficient inference' và 'cost-effectiveness'). Đây là kiến thức nền về kiến trúc DeltaNet nhưng đang được trình bày như một dữ kiện xác thực từ nguồn.",
+        "fix": "Chuyển thành nhận định suy luận của aHí dựa trên kiến trúc MoE và DeltaNet, hoặc xóa bỏ chi tiết kỹ thuật này nếu không có nguồn xác nhận."
+      },
+      {
+        "severity": "minor",
+        "type": "style",
+        "location": "trở nên rõ ràng hơn bao giờ hết",
+        "problem": "Sáo ngữ làm giảm tính sắc sảo của lập luận.",
+        "fix": "Thay bằng một câu khẳng định trực diện về sự thay đổi vị thế của AI Agent."
+      },
+      {
+        "severity": "minor",
+        "type": "style",
+        "location": "cảm giác ấn tượng ban đầu rất dễ làm chúng ta bỏ qua câu hỏi cốt lõi",
+        "problem": "Cách mở đầu hơi rào đón, mang hơi hướng văn mẫu AI thay vì đi thẳng vào vấn đề.",
+        "fix": "Viết lại đoạn mở đầu dứt khoát hơn, tập trung ngay vào mâu thuẫn giữa kết quả đầu ra và cơ chế thực thi bên dưới."
+      }
+    ],
+    "unsupported_claims": [
+      "dung lượng bộ nhớ đệm (cache footprint) giảm thiểu đáng kể"
+    ],
+    "logic_gaps": [],
+    "repetition": [],
+    "strengths": [
+      "Luận điểm dứt khoát, thể hiện rõ chính kiến của aHí về việc không được bỏ qua bước đọc mã nguồn.",
+      "Phản biện trực diện và công bằng với quan điểm 'nhà máy phần mềm' của StrongDM.",
+      "Ví dụ kỹ thuật (mã Python) hoàn chỉnh, có tính thực tế cao khi tích hợp cơ chế human-in-the-loop và xử lý lỗi môi trường.",
+      "Sử dụng số liệu doanh thu của Anthropic để làm bằng chứng cho bài toán kinh tế rất thuyết phục."
+    ]
+  },
+  "passed": false,
+  "status": "needs_review",
+  "revision_count": 1,
+  "failure_reasons": [
+    "Quality Score 83.8 < 85"
+  ],
+  "manual_review_items": [
+    "Kiểm tra lại các dữ kiện, số liệu và trích dẫn quan trọng với nguồn gốc.",
+    "Rà soát nhận định chuyên môn và mọi đoạn code/prompt trước khi xuất bản.",
+    "Code chỉ được kiểm tra tĩnh (cú pháp/an toàn) — chưa chạy thử thực tế."
+  ],
+  "threshold": 85.0,
+  "note": "Quality Score là chỉ số nội bộ, không phải điểm đánh giá của Google.",
+  "seo_package": {
+    "title": "Mô hình tools in a loop: Bước ngoặt của AI Agent năm 2026",
+    "title_alternatives": [
+      "Giải mã cơ chế tools in a loop trong phát triển phần mềm AI",
+      "Tại sao mô hình tools in a loop là tương lai của coding agent?"
+    ],
+    "slug": "mo-hinh-tools-in-a-loop-ai-agent-2026",
+    "meta_description_candidates": [
+      "Mô hình tools in a loop biến AI thành agent tự hành thông qua việc gọi công cụ; bài viết phân tích cơ chế, rủi ro bảo mật và cách tối ưu chi phí.",
+      "Áp dụng mô hình tools in a loop giúp coding agent tự sửa lỗi hiệu quả; người dùng cần xây dựng khung kiểm soát chặt chẽ để tránh nợ kỹ thuật tiềm ẩn.",
+      "Bài viết giải mã mô hình tools in a loop và sự tiến hóa của AI agent; nhấn mạnh vai trò con người trong việc kiểm duyệt mã để đảm bảo an toàn hệ thống.",
+      "Cơ chế mô hình tools in a loop định hình lại quy trình phần mềm năm 2026; phân tích cách kết hợp mô hình mở và đóng để đạt hiệu quả kinh tế cao nhất.",
+      "Hiểu rõ mô hình tools in a loop để triển khai AI agent an toàn; bài viết cảnh báo ảo tưởng không cần đọc mã và hướng dẫn xây dựng harness kiểm toán.",
+      "Triển khai mô hình tools in a loop đòi hỏi kỹ năng harness engineering; kỹ sư cần thiết lập rào chắn an toàn để kiểm soát các tác vụ thực thi tự động."
+    ],
+    "primary_keyword": "mô hình tools in a loop",
+    "secondary_keywords": [
+      "AI agent 2026",
+      "coding agent",
+      "vòng lặp gọi công cụ",
+      "kiến trúc agent LLM"
+    ],
+    "long_tail_keywords": [
+      "cơ chế tools in a loop trong lập trình",
+      "rủi ro không đọc code do AI tạo ra",
+      "triển khai mô hình agent mã nguồn mở Qwen4"
+    ],
+    "related_entities": [
+      "Simon Willison",
+      "Andrej Karpathy",
+      "Claude Opus 5.6",
+      "Gemini 4 Neon",
+      "GPT-6.3 Astra",
+      "Qwen4-35B-A3B",
+      "Anthropic"
+    ],
+    "search_intent": "informational",
+    "tags": [
+      "AI và Prompt",
+      "Góc nhìn của aHí",
+      "AI Agent",
+      "Phát triển phần mềm"
+    ],
+    "excerpt": "Phân tích bản chất mô hình tools in a loop trong kỹ thuật phần mềm năm 2026. Bài viết chỉ ra vì sao vòng lặp thực thi quan trọng hơn năng lực chat và cảnh báo rủi ro khi lập trình viên ngừng đọc mã nguồn do AI tạo ra.",
+    "internal_link_ids": [
+      "L1"
+    ],
+    "featured_image_prompt": "A conceptual digital illustration of a glowing AI neural network core connected to a closed-loop system of futuristic gears and code windows. Professional tech aesthetic, dark blue and emerald green color palette, cinematic soft lighting, clean lines, no text or logos, ultra-high resolution.",
+    "featured_image_alt": "Minh họa mô hình tools in a loop với các vòng lặp thực thi mã nguồn được kiểm soát bởi các rào chắn bảo mật kỹ thuật số.",
+    "heading_suggestions": [
+      "Bổ sung sơ đồ luồng dữ liệu của vòng lặp Hybrid Harness",
+      "Chi tiết hơn về các loại công cụ (tools) phổ biến mà Agent thường gọi"
+    ],
+    "readability_notes": [
+      "Khái niệm harness engineering cần được giải thích kỹ hơn bằng ví dụ đời thường để độc giả không chuyên kỹ thuật dễ tiếp cận.",
+      "Đoạn mã Python có thể chia nhỏ hơn bằng các comment giải thích từng block chức năng."
+    ]
+  }
+}

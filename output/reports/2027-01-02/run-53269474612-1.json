@@ -1,0 +1,1302 @@
+{
+  "run_id": "53269474612-1",
+  "trigger": "workflow_dispatch",
+  "started_at": "2027-01-02T08:01:32.863522Z",
+  "finished_at": "2027-01-02T08:55:20.655597Z",
+  "target_date": "2027-01-02",
+  "options": {
+    "category": null,
+    "track": null,
+    "target_date": "2027-01-02",
+    "max_articles": 6,
+    "provider": null,
+    "dry_run": false,
+    "research_only": false,
+    "trigger": "workflow_dispatch",
+    "schedule_cron": null,
+    "run_attempt": 1,
+    "run_id": "53269474612-1",
+    "stage_mode": null,
+    "use_lock": false
+  },
+  "schedule": {
+    "trigger": "workflow_dispatch",
+    "started_at": "2027-01-02T08:01:32.863522Z",
+    "cron": null
+  },
+  "sources": [
+    {
+      "source_id": "hacker-news",
+      "status": "ok",
+      "items": 30,
+      "message": null,
+      "elapsed_ms": 14722,
+      "method": "api"
+    },
+    {
+      "source_id": "github-trending-repos",
+      "status": "ok",
+      "items": 24,
+      "message": null,
+      "elapsed_ms": 180290,
+      "method": "api"
+    },
+    {
+      "source_id": "product-hunt-api",
+      "status": "skipped",
+      "items": 0,
+      "message": "thiếu biến môi trường PRODUCTHUNT_TOKEN",
+      "elapsed_ms": 0,
+      "method": "api"
+    },
+    {
+      "source_id": "dev-community",
+      "status": "ok",
+      "items": 30,
+      "message": null,
+      "elapsed_ms": 6035,
+      "method": "api"
+    },
+    {
+      "source_id": "reddit",
+      "status": "skipped",
+      "items": 0,
+      "message": "thiếu biến môi trường REDDIT_CLIENT_ID, REDDIT_CLIENT_SECRET",
+      "elapsed_ms": 0,
+      "method": "api"
+    },
+    {
+      "source_id": "ollama-releases",
+      "status": "ok",
+      "items": 5,
+      "message": null,
+      "elapsed_ms": 1530,
+      "method": "api"
+    },
+    {
+      "source_id": "openai-news",
+      "status": "ok",
+      "items": 25,
+      "message": null,
+      "elapsed_ms": 3704,
+      "method": "rss"
+    },
+    {
+      "source_id": "google-search-central",
+      "status": "ok",
+      "items": 10,
+      "message": null,
+      "elapsed_ms": 3551,
+      "method": "rss"
+    },
+    {
+      "source_id": "google-blog-ai",
+      "status": "ok",
+      "items": 20,
+      "message": null,
+      "elapsed_ms": 6104,
+      "method": "rss"
+    },
+    {
+      "source_id": "google-deepmind",
+      "status": "ok",
+      "items": 20,
+      "message": null,
+      "elapsed_ms": 3475,
+      "method": "rss"
+    },
+    {
+      "source_id": "web-dev",
+      "status": "ok",
+      "items": 10,
+      "message": null,
+      "elapsed_ms": 3140,
+      "method": "rss"
+    },
+    {
+      "source_id": "chrome-developers",
+      "status": "ok",
+      "items": 10,
+      "message": null,
+      "elapsed_ms": 3131,
+      "method": "rss"
+    },
+    {
+      "source_id": "simon-willison",
+      "status": "ok",
+      "items": 20,
+      "message": null,
+      "elapsed_ms": 3182,
+      "method": "rss"
+    },
+    {
+      "source_id": "huggingface-blog",
+      "status": "ok",
+      "items": 25,
+      "message": null,
+      "elapsed_ms": 3065,
+      "method": "rss"
+    },
+    {
+      "source_id": "techcrunch-ai",
+      "status": "ok",
+      "items": 20,
+      "message": null,
+      "elapsed_ms": 3035,
+      "method": "rss"
+    },
+    {
+      "source_id": "theverge-ai",
+      "status": "ok",
+      "items": 10,
+      "message": null,
+      "elapsed_ms": 3049,
+      "method": "rss"
+    },
+    {
+      "source_id": "smashing-magazine",
+      "status": "ok",
+      "items": 30,
+      "message": null,
+      "elapsed_ms": 4174,
+      "method": "rss"
+    },
+    {
+      "source_id": "css-tricks",
+      "status": "ok",
+      "items": 15,
+      "message": null,
+      "elapsed_ms": 3492,
+      "method": "rss"
+    },
+    {
+      "source_id": "mdn-blog",
+      "status": "ok",
+      "items": 30,
+      "message": null,
+      "elapsed_ms": 3046,
+      "method": "rss"
+    },
+    {
+      "source_id": "github-blog",
+      "status": "ok",
+      "items": 10,
+      "message": null,
+      "elapsed_ms": 4242,
+      "method": "rss"
+    },
+    {
+      "source_id": "one-useful-thing",
+      "status": "ok",
+      "items": 20,
+      "message": null,
+      "elapsed_ms": 3486,
+      "method": "rss"
+    },
+    {
+      "source_id": "microsoft-research",
+      "status": "ok",
+      "items": 10,
+      "message": null,
+      "elapsed_ms": 3473,
+      "method": "rss"
+    },
+    {
+      "source_id": "nvidia-blog",
+      "status": "ok",
+      "items": 18,
+      "message": null,
+      "elapsed_ms": 3334,
+      "method": "rss"
+    },
+    {
+      "source_id": "wired-ai",
+      "status": "ok",
+      "items": 10,
+      "message": null,
+      "elapsed_ms": 3020,
+      "method": "rss"
+    },
+    {
+      "source_id": "ars-technica",
+      "status": "ok",
+      "items": 20,
+      "message": null,
+      "elapsed_ms": 3065,
+      "method": "rss"
+    },
+    {
+      "source_id": "mit-technology-review",
+      "status": "ok",
+      "items": 10,
+      "message": null,
+      "elapsed_ms": 3118,
+      "method": "rss"
+    },
+    {
+      "source_id": "codrops",
+      "status": "ok",
+      "items": 10,
+      "message": null,
+      "elapsed_ms": 3028,
+      "method": "rss"
+    },
+    {
+      "source_id": "search-engine-journal",
+      "status": "ok",
+      "items": 20,
+      "message": null,
+      "elapsed_ms": 3059,
+      "method": "rss"
+    },
+    {
+      "source_id": "github-changelog",
+      "status": "ok",
+      "items": 10,
+      "message": null,
+      "elapsed_ms": 168,
+      "method": "rss"
+    },
+    {
+      "source_id": "latent-space",
+      "status": "ok",
+      "items": 20,
+      "message": null,
+      "elapsed_ms": 7498,
+      "method": "rss"
+    },
+    {
+      "source_id": "n8n-blog",
+      "status": "ok",
+      "items": 15,
+      "message": null,
+      "elapsed_ms": 3186,
+      "method": "rss"
+    },
+    {
+      "source_id": "fineshop-design",
+      "status": "blocked",
+      "items": 0,
+      "message": "bị chặn (access_protection, HTTP 403)",
+      "elapsed_ms": 3009,
+      "method": "rss"
+    },
+    {
+      "source_id": "frontend-masters-blog",
+      "status": "ok",
+      "items": 10,
+      "message": null,
+      "elapsed_ms": 5516,
+      "method": "rss"
+    },
+    {
+      "source_id": "real-python",
+      "status": "ok",
+      "items": 20,
+      "message": null,
+      "elapsed_ms": 3445,
+      "method": "rss"
+    },
+    {
+      "source_id": "infoq",
+      "status": "ok",
+      "items": 15,
+      "message": null,
+      "elapsed_ms": 3097,
+      "method": "rss"
+    },
+    {
+      "source_id": "martin-fowler",
+      "status": "ok",
+      "items": 30,
+      "message": null,
+      "elapsed_ms": 3283,
+      "method": "rss"
+    },
+    {
+      "source_id": "pragmatic-engineer",
+      "status": "ok",
+      "items": 20,
+      "message": null,
+      "elapsed_ms": 3544,
+      "method": "rss"
+    },
+    {
+      "source_id": "ieee-spectrum-ai",
+      "status": "ok",
+      "items": 30,
+      "message": null,
+      "elapsed_ms": 3288,
+      "method": "rss"
+    },
+    {
+      "source_id": "freecodecamp",
+      "status": "ok",
+      "items": 10,
+      "message": null,
+      "elapsed_ms": 3608,
+      "method": "rss"
+    },
+    {
+      "source_id": "python-insider",
+      "status": "ok",
+      "items": 30,
+      "message": null,
+      "elapsed_ms": 3039,
+      "method": "rss"
+    },
+    {
+      "source_id": "react-blog",
+      "status": "ok",
+      "items": 24,
+      "message": null,
+      "elapsed_ms": 3043,
+      "method": "rss"
+    },
+    {
+      "source_id": "product-hunt",
+      "status": "ok",
+      "items": 30,
+      "message": null,
+      "elapsed_ms": 3087,
+      "method": "rss"
+    },
+    {
+      "source_id": "google-trends-vn",
+      "status": "ok",
+      "items": 10,
+      "message": null,
+      "elapsed_ms": 3308,
+      "method": "rss"
+    },
+    {
+      "source_id": "tinhte",
+      "status": "ok",
+      "items": 20,
+      "message": null,
+      "elapsed_ms": 4164,
+      "method": "rss"
+    },
+    {
+      "source_id": "genk-ai",
+      "status": "ok",
+      "items": 30,
+      "message": null,
+      "elapsed_ms": 3832,
+      "method": "rss"
+    },
+    {
+      "source_id": "tuoitre-cong-nghe",
+      "status": "ok",
+      "items": 30,
+      "message": null,
+      "elapsed_ms": 3837,
+      "method": "rss"
+    },
+    {
+      "source_id": "zapier-blog",
+      "status": "ok",
+      "items": 20,
+      "message": null,
+      "elapsed_ms": 3118,
+      "method": "rss"
+    },
+    {
+      "source_id": "aws-ml-blog",
+      "status": "ok",
+      "items": 20,
+      "message": null,
+      "elapsed_ms": 3641,
+      "method": "rss"
+    },
+    {
+      "source_id": "social-media-today",
+      "status": "ok",
+      "items": 10,
+      "message": null,
+      "elapsed_ms": 5029,
+      "method": "rss"
+    },
+    {
+      "source_id": "se-roundtable",
+      "status": "ok",
+      "items": 15,
+      "message": null,
+      "elapsed_ms": 4278,
+      "method": "rss"
+    },
+    {
+      "source_id": "webkit-blog",
+      "status": "ok",
+      "items": 10,
+      "message": null,
+      "elapsed_ms": 4270,
+      "method": "rss"
+    },
+    {
+      "source_id": "ishadeed",
+      "status": "ok",
+      "items": 30,
+      "message": null,
+      "elapsed_ms": 3096,
+      "method": "rss"
+    },
+    {
+      "source_id": "cloudflare-blog",
+      "status": "ok",
+      "items": 20,
+      "message": null,
+      "elapsed_ms": 3325,
+      "method": "rss"
+    },
+    {
+      "source_id": "typescript-blog",
+      "status": "ok",
+      "items": 10,
+      "message": null,
+      "elapsed_ms": 3665,
+      "method": "rss"
+    },
+    {
+      "source_id": "vscode-blog",
+      "status": "ok",
+      "items": 20,
+      "message": null,
+      "elapsed_ms": 4456,
+      "method": "rss"
+    },
+    {
+      "source_id": "viblo",
+      "status": "ok",
+      "items": 25,
+      "message": null,
+      "elapsed_ms": 5936,
+      "method": "rss"
+    },
+    {
+      "source_id": "stratechery",
+      "status": "ok",
+      "items": 10,
+      "message": null,
+      "elapsed_ms": 3140,
+      "method": "rss"
+    },
+    {
+      "source_id": "a-list-apart",
+      "status": "ok",
+      "items": 20,
+      "message": null,
+      "elapsed_ms": 3336,
+      "method": "rss"
+    },
+    {
+      "source_id": "nodejs-blog",
+      "status": "ok",
+      "items": 15,
+      "message": null,
+      "elapsed_ms": 3384,
+      "method": "rss"
+    },
+    {
+      "source_id": "google-trends-us",
+      "status": "ok",
+      "items": 10,
+      "message": null,
+      "elapsed_ms": 101,
+      "method": "rss"
+    },
+    {
+      "source_id": "genk",
+      "status": "ok",
+      "items": 30,
+      "message": null,
+      "elapsed_ms": 1753,
+      "method": "rss"
+    },
+    {
+      "source_id": "tuoitre-nhip-song-so",
+      "status": "ok",
+      "items": 30,
+      "message": null,
+      "elapsed_ms": 820,
+      "method": "rss"
+    },
+    {
+      "source_id": "thanhnien-cong-nghe",
+      "status": "ok",
+      "items": 30,
+      "message": null,
+      "elapsed_ms": 3524,
+      "method": "rss"
+    },
+    {
+      "source_id": "dantri-cong-nghe",
+      "status": "ok",
+      "items": 30,
+      "message": null,
+      "elapsed_ms": 4033,
+      "method": "rss"
+    },
+    {
+      "source_id": "replicate-blog",
+      "status": "ok",
+      "items": 20,
+      "message": null,
+      "elapsed_ms": 3196,
+      "method": "rss"
+    },
+    {
+      "source_id": "kdnuggets",
+      "status": "ok",
+      "items": 10,
+      "message": null,
+      "elapsed_ms": 3016,
+      "method": "rss"
+    },
+    {
+      "source_id": "hubspot-marketing",
+      "status": "ok",
+      "items": 20,
+      "message": null,
+      "elapsed_ms": 4264,
+      "method": "rss"
+    },
+    {
+      "source_id": "josh-comeau",
+      "status": "ok",
+      "items": 30,
+      "message": null,
+      "elapsed_ms": 3234,
+      "method": "rss"
+    },
+    {
+      "source_id": "vercel-blog",
+      "status": "ok",
+      "items": 20,
+      "message": null,
+      "elapsed_ms": 3426,
+      "method": "rss"
+    },
+    {
+      "source_id": "go-blog",
+      "status": "ok",
+      "items": 10,
+      "message": null,
+      "elapsed_ms": 3422,
+      "method": "rss"
+    },
+    {
+      "source_id": "rust-blog",
+      "status": "ok",
+      "items": 10,
+      "message": null,
+      "elapsed_ms": 3355,
+      "method": "rss"
+    },
+    {
+      "source_id": "jetbrains-blog",
+      "status": "ok",
+      "items": 12,
+      "message": null,
+      "elapsed_ms": 3165,
+      "method": "rss"
+    },
+    {
+      "source_id": "blogger-blog",
+      "status": "ok",
+      "items": 25,
+      "message": null,
+      "elapsed_ms": 4557,
+      "method": "rss"
+    },
+    {
+      "source_id": "anthropic-news",
+      "status": "ok",
+      "items": 6,
+      "message": null,
+      "elapsed_ms": 42219,
+      "method": "sitemap"
+    }
+  ],
+  "candidates": 160,
+  "candidates_window": "168 giờ qua: 26/12 15:01 → 02/01 15:01 giờ VN (mỗi tuyến lọc lại theo cửa sổ riêng: daily-news 24 giờ, blogger-template 168 giờ, ai-prompt-automation 168 giờ, programming-tech 168 giờ, ahi-perspective 72 giờ)",
+  "clusters": 153,
+  "track_plan": {
+    "quotas": {
+      "daily-news": 2,
+      "blogger-template": 1,
+      "ai-prompt-automation": 1,
+      "programming-tech": 1,
+      "ahi-perspective": 1
+    },
+    "order": [
+      "daily-news",
+      "blogger-template",
+      "ai-prompt-automation",
+      "programming-tech",
+      "ahi-perspective"
+    ],
+    "written_today": {
+      "daily-news": 0,
+      "blogger-template": 0,
+      "ai-prompt-automation": 0,
+      "programming-tech": 0,
+      "ahi-perspective": 0
+    },
+    "remaining_today": {
+      "daily-news": 6,
+      "blogger-template": 2,
+      "ai-prompt-automation": 2,
+      "programming-tech": 2,
+      "ahi-perspective": 2
+    },
+    "names": {
+      "daily-news": "Tin mới trong ngày",
+      "blogger-template": "Thủ thuật Blogger template",
+      "ai-prompt-automation": "Prompt AI & Tự động hóa",
+      "programming-tech": "Kỹ thuật & Kiến thức lập trình",
+      "ahi-perspective": "Góc nhìn aHí"
+    },
+    "forced": null,
+    "fallback": true,
+    "written_recent": {
+      "daily-news": 0,
+      "blogger-template": 0,
+      "ai-prompt-automation": 0,
+      "programming-tech": 0,
+      "ahi-perspective": 0
+    },
+    "selection": {
+      "daily-news": {
+        "selected": 2,
+        "reserve": 5
+      },
+      "blogger-template": {
+        "selected": 1,
+        "reserve": 2
+      },
+      "ai-prompt-automation": {
+        "selected": 1,
+        "reserve": 2
+      },
+      "programming-tech": {
+        "selected": 1,
+        "reserve": 2
+      },
+      "ahi-perspective": {
+        "selected": 1,
+        "reserve": 1
+      }
+    }
+  },
+  "selected_topics": [
+    {
+      "cluster_id": "0676be5212cc5d14",
+      "title": "PestoPost/mcp: Connect your AI assistant to Pestopost: draft, schedule and review social media posts over MCP.",
+      "category": "ai-tools",
+      "trend_score": 56.41,
+      "data_completeness": 1.0,
+      "popularity_method": "engagement_percentile+trending_position",
+      "sources": 1,
+      "domains": [
+        "github.com"
+      ],
+      "dedup": "new",
+      "track": "daily-news",
+      "track_name": "Tin mới trong ngày",
+      "elapsed_s": 36.8,
+      "outcome": "skipped",
+      "reason": "Topic Analyst loại chủ đề: Chủ đề bị từ chối vì kho mã nguồn tự xác nhận không chứa mã nguồn ứng dụng mà chỉ lưu mô tả, các bước thiết lập và liên kết tới dịch vụ thương mại hosted (có dấu hiệu quảng bá sản phẩm trá hình trên GitHub). Ngoài ra, chỉ có duy nhất một nguồn từ chính nhà cung cấp nên thiếu chất liệu kỹ thuật để triển khai bài phân tích 1.800–3.000 từ.",
+      "ai_requests": 1
+    },
+    {
+      "cluster_id": "c883dfccd19638c7",
+      "title": "Ask HN: What tools are you using to avoid AI lock in?",
+      "category": "ai-news",
+      "trend_score": 59.67,
+      "data_completeness": 1.0,
+      "popularity_method": "engagement_log_scale+trending_position",
+      "sources": 1,
+      "domains": [
+        "ycombinator.com"
+      ],
+      "dedup": "new",
+      "track": "daily-news",
+      "track_name": "Tin mới trong ngày",
+      "elapsed_s": 299.8,
+      "outcome": "skipped",
+      "reason": "Topic Analyst loại chủ đề: Dù đúng lĩnh vực công nghệ và có tương tác cao (Trend Score 59.67/100), nguồn cung cấp chỉ có duy nhất một câu hỏi diễn đàn bị cắt cụt (độ tin cậy 0.65), hoàn toàn thiếu nội dung 442 bình luận, danh sách công cụ và tài liệu kỹ thuật. Các nhận định về Anthropic, tin đồn cấm mô hình trọng số mở hay nguy cơ phá sản hàng loạt đều chưa có nguồn độc lập kiểm chứng nên chất liệu quá mỏng cho bài 1.800–3.000 từ.",
+      "ai_requests": 1
+    },
+    {
+      "cluster_id": "a2b34db8bd6bf4d1",
+      "title": "5 SEO Highlights & 5 Lowlights To Remember From 2026 via @sejournal, @MattGSouthern",
+      "category": "blogger",
+      "trend_score": 51.97,
+      "data_completeness": 0.7,
+      "popularity_method": "neutral_prior",
+      "sources": 1,
+      "domains": [
+        "searchenginejournal.com"
+      ],
+      "dedup": "new",
+      "track": "blogger-template",
+      "track_name": "Thủ thuật Blogger template",
+      "elapsed_s": 0.0,
+      "outcome": "insufficient_research",
+      "reason": "chỉ 1 nguồn xác minh có toàn văn (< 2) — không viết bài thiếu căn cứ",
+      "ai_requests": 0
+    },
+    {
+      "cluster_id": "ed6303af0b647f1c",
+      "title": "GitHub Copilot: Fly With Python at the Speed of Thought",
+      "category": "ai-tools",
+      "trend_score": 56.3,
+      "data_completeness": 0.7,
+      "popularity_method": "neutral_prior",
+      "sources": 1,
+      "domains": [
+        "realpython.com"
+      ],
+      "dedup": "new",
+      "track": "ai-prompt-automation",
+      "track_name": "Prompt AI & Tự động hóa",
+      "elapsed_s": 259.6,
+      "outcome": "skipped",
+      "reason": "Topic Analyst loại chủ đề: nội dung không còn mới/không còn đúng hoặc aHí đã đề cập (Prompt AI & Tự động hóa) — Chủ đề quá mỏng và mang tính nhập môn đại trà khi nguồn chỉ cung cấp một câu mô tả chung chung, không có mã nguồn, cấu hình, thông số tính năng hay hạn mức cụ thể. Việc viết bài hướng dẫn dài 1.800–3.000 từ theo chuẩn tuyến Prompt AI và Tự động hóa chỉ dựa trên dữ liệu này là không khả thi nếu không suy diễn từ kiến thức ngoài nguồn.",
+      "ai_requests": 1
+    },
+    {
+      "cluster_id": "c569478800c0f4e3",
+      "title": "How to Read Python MLflow Expectations in TypeScript Without Losing false",
+      "category": "programming",
+      "trend_score": 59.97,
+      "data_completeness": 1.0,
+      "popularity_method": "engagement_percentile+trending_position",
+      "sources": 1,
+      "domains": [
+        "dev.to"
+      ],
+      "dedup": "new",
+      "track": "programming-tech",
+      "track_name": "Kỹ thuật & Kiến thức lập trình",
+      "elapsed_s": 190.8,
+      "outcome": "skipped",
+      "reason": "Topic Analyst loại chủ đề: Dữ liệu nguồn quá mỏng với nội dung dở dang chưa đầy 20 từ, thiếu hoàn toàn mã nguồn thực tế, đặc tả phiên bản và cơ chế kỹ thuật cụ thể, không đủ điều kiện đáp ứng tiêu chí bắt buộc của tuyến Kỹ thuật & Kiến thức lập trình.",
+      "ai_requests": 1
+    },
+    {
+      "cluster_id": "1da8fa516d1e6d68",
+      "title": "SpaceX bị tố 'mượn' AI đối thủ huấn luyện Grok, tỉ phú Elon Musk phản pháo gì?",
+      "category": "ai-news",
+      "trend_score": 49.29,
+      "data_completeness": 0.7,
+      "popularity_method": "neutral_prior",
+      "sources": 3,
+      "domains": [
+        "dantri.com.vn",
+        "genk.vn",
+        "tuoitre.vn"
+      ],
+      "dedup": "new",
+      "track": "ahi-perspective",
+      "track_name": "Góc nhìn aHí",
+      "elapsed_s": 25.6,
+      "outcome": "skipped",
+      "reason": "Topic Analyst loại chủ đề: Chủ đề mang thiên hướng giật gân và tranh cãi tin đồn một chiều; dữ liệu nguồn cung cấp quá mỏng (chỉ vài dòng tóm tắt) và không có báo cáo hay phân tích kỹ thuật thực chất, không đủ chất liệu để xây dựng bài lập luận sâu 1.800–3.000 từ theo chuẩn tuyến Góc nhìn aHí.",
+      "ai_requests": 1
+    },
+    {
+      "cluster_id": "764be06b41d9a458",
+      "title": "2026 in LLMs: The year of tools in a loop",
+      "category": "ai-news",
+      "trend_score": 51.66,
+      "data_completeness": 0.7,
+      "popularity_method": "neutral_prior",
+      "sources": 1,
+      "domains": [
+        "simonwillison.net"
+      ],
+      "dedup": "new",
+      "track": "daily-news",
+      "track_name": "Tin mới trong ngày",
+      "reserve": true,
+      "elapsed_s": 1234.9,
+      "outcome": "article",
+      "reason": "",
+      "ai_requests": 14
+    },
+    {
+      "cluster_id": "0165ee8f30bdd087",
+      "title": "Làm chủ openapiv2_operation [Bài 7/20] Vòng đời phiên bản API với deprecated — Phân biệt với option deprecated của Protobuf, viết hướng dẫn migration chuẩn và dựng song song /v1 – /v2",
+      "category": "programming",
+      "trend_score": 55.84,
+      "data_completeness": 0.7,
+      "popularity_method": "neutral_prior",
+      "sources": 1,
+      "domains": [
+        "viblo.asia"
+      ],
+      "dedup": "new",
+      "track": "daily-news",
+      "track_name": "Tin mới trong ngày",
+      "reserve": true,
+      "elapsed_s": 3.1,
+      "outcome": "insufficient_research",
+      "reason": "chỉ 1 nguồn xác minh có toàn văn (< 2) — không viết bài thiếu căn cứ",
+      "ai_requests": 0
+    },
+    {
+      "cluster_id": "62c16db4a5722933",
+      "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+      "category": "ai-news",
+      "trend_score": 47.46,
+      "data_completeness": 0.7,
+      "popularity_method": "neutral_prior",
+      "sources": 1,
+      "domains": [
+        "theverge.com"
+      ],
+      "dedup": "new",
+      "track": "daily-news",
+      "track_name": "Tin mới trong ngày",
+      "reserve": true,
+      "elapsed_s": 205.5,
+      "outcome": "article",
+      "reason": "",
+      "ai_requests": 14
+    },
+    {
+      "cluster_id": "70ea0ade3710146b",
+      "title": "21 SEO Articles From 2026 Worth Reading Again – My Picks As Managing Editor via @sejournal, @theshelleywalsh",
+      "category": "blogger",
+      "trend_score": 51.38,
+      "data_completeness": 0.7,
+      "popularity_method": "neutral_prior",
+      "sources": 1,
+      "domains": [
+        "searchenginejournal.com"
+      ],
+      "dedup": "new",
+      "track": "blogger-template",
+      "track_name": "Thủ thuật Blogger template",
+      "reserve": true,
+      "elapsed_s": 1.1,
+      "outcome": "insufficient_research",
+      "reason": "chỉ 1 nguồn xác minh có toàn văn (< 2) — không viết bài thiếu căn cứ",
+      "ai_requests": 0
+    },
+    {
+      "cluster_id": "64d5a9296b624efa",
+      "title": "How to Build a Spin the Wheel App with HTML, CSS, and JavaScript",
+      "category": "web-design",
+      "trend_score": 52.35,
+      "data_completeness": 0.7,
+      "popularity_method": "neutral_prior",
+      "sources": 1,
+      "domains": [
+        "freecodecamp.org"
+      ],
+      "dedup": "new",
+      "track": "blogger-template",
+      "track_name": "Thủ thuật Blogger template",
+      "reserve": true,
+      "elapsed_s": 1.7,
+      "outcome": "insufficient_research",
+      "reason": "chỉ 1 nguồn xác minh có toàn văn (< 2) — không viết bài thiếu căn cứ",
+      "ai_requests": 0
+    },
+    {
+      "cluster_id": "15fa35dfae2933dd",
+      "title": "Model Context Protocol: How it connects AI to your CRM",
+      "category": "prompt-engineering",
+      "trend_score": 49.34,
+      "data_completeness": 0.7,
+      "popularity_method": "neutral_prior",
+      "sources": 1,
+      "domains": [
+        "hubspot.com"
+      ],
+      "dedup": "new",
+      "track": "ai-prompt-automation",
+      "track_name": "Prompt AI & Tự động hóa",
+      "reserve": true,
+      "elapsed_s": 7.5,
+      "outcome": "skipped",
+      "reason": "Topic Analyst loại chủ đề: Chủ đề cung cấp định nghĩa tổng quan về Model Context Protocol (MCP) nhưng nội dung quá ngắn, thiếu tài liệu kỹ thuật chi tiết, cấu hình code, luồng thực thi cụ thể hoặc hướng dẫn prompt đáp ứng tiêu chuẩn khắt khe của tuyến Prompt AI & Tự động hóa.",
+      "ai_requests": 1
+    },
+    {
+      "cluster_id": "703c34b6742f49c4",
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "category": "prompt-engineering",
+      "trend_score": 50.95,
+      "data_completeness": 0.7,
+      "popularity_method": "neutral_prior",
+      "sources": 1,
+      "domains": [
+        "huggingface.co"
+      ],
+      "dedup": "new",
+      "track": "ai-prompt-automation",
+      "track_name": "Prompt AI & Tự động hóa",
+      "reserve": true,
+      "elapsed_s": 25.5,
+      "outcome": "skipped",
+      "reason": "Topic Analyst loại chủ đề: Nguồn bài viết từ Hugging Face Blog hoàn toàn trống nội dung (không có đoạn trích hoặc tài liệu kỹ thuật chi tiết), không đủ chất liệu thực tế và code/prompt để triển khai bài hướng dẫn theo đúng tiêu chuẩn kỹ thuật khắt khe của tuyến Prompt AI & Tự động hóa.",
+      "ai_requests": 1
+    },
+    {
+      "cluster_id": "28a64d9cd6c08b67",
+      "title": "What Are Python Wheels and Why Should You Care?",
+      "category": "programming",
+      "trend_score": 51.68,
+      "data_completeness": 0.7,
+      "popularity_method": "neutral_prior",
+      "sources": 1,
+      "domains": [
+        "realpython.com"
+      ],
+      "dedup": "new",
+      "track": "programming-tech",
+      "track_name": "Kỹ thuật & Kiến thức lập trình",
+      "reserve": true,
+      "elapsed_s": 113.1,
+      "outcome": "skipped",
+      "reason": "Topic Analyst loại chủ đề: nội dung không còn mới/không còn đúng hoặc aHí đã đề cập (Kỹ thuật & Kiến thức lập trình) — Chủ đề giải thích về Python Wheel là kiến thức nhập môn đại trà đã có hàng trăm tài liệu tương tự, không có phát kiến kỹ thuật mới hay góc tiếp cận chuyên sâu đủ để đầu tư bài viết.",
+      "ai_requests": 1
+    },
+    {
+      "cluster_id": "914b75b97e7dad1c",
+      "title": "Python for Data Analysis: A Practical Guide",
+      "category": "programming",
+      "trend_score": 51.22,
+      "data_completeness": 0.7,
+      "popularity_method": "neutral_prior",
+      "sources": 1,
+      "domains": [
+        "realpython.com"
+      ],
+      "dedup": "new",
+      "track": "programming-tech",
+      "track_name": "Kỹ thuật & Kiến thức lập trình",
+      "reserve": true,
+      "elapsed_s": 1.4,
+      "outcome": "insufficient_research",
+      "reason": "chỉ 1 nguồn xác minh có toàn văn (< 2) — không viết bài thiếu căn cứ",
+      "ai_requests": 0
+    },
+    {
+      "cluster_id": "cb7424cd9c829e98",
+      "title": "iPhone 18 Pro Max, Galaxy Z Fold8 giảm giá tiền triệu dịp cuối năm",
+      "category": "tech-stories",
+      "trend_score": 53.74,
+      "data_completeness": 1.0,
+      "popularity_method": "engagement_log_scale",
+      "sources": 3,
+      "domains": [
+        "dantri.com.vn",
+        "tinhte.vn"
+      ],
+      "dedup": "new",
+      "track": "ahi-perspective",
+      "track_name": "Góc nhìn aHí",
+      "reserve": true,
+      "elapsed_s": 155.2,
+      "outcome": "skipped",
+      "reason": "Topic Analyst loại chủ đề: không có diễn biến mới trong 72 giờ qua — Chủ đề thuần tính tin tức khuyến mãi bán lẻ theo mùa vụ kết hợp tin đồn leaker chưa xác thực, thiếu chiều sâu công nghệ và không đáp ứng tiêu chuẩn phản biện của tuyến Góc nhìn aHí.",
+      "ai_requests": 1
+    },
+    {
+      "cluster_id": "63b6491b1ec91e1b",
+      "title": "Kết xuất ảnh PNG 4K và ghi video MP4 kèm âm thanh trực tiếp trên trình duyệt với HTML5 Canvas & MediaRecorder",
+      "category": "web-design",
+      "trend_score": 48.0,
+      "data_completeness": 0.7,
+      "popularity_method": "neutral_prior",
+      "sources": 1,
+      "domains": [
+        "viblo.asia"
+      ],
+      "dedup": "new",
+      "track": "daily-news",
+      "track_name": "Tin mới trong ngày",
+      "reserve": true,
+      "elapsed_s": 2.7,
+      "outcome": "insufficient_research",
+      "reason": "chỉ 1 nguồn xác minh có toàn văn (< 2) — không viết bài thiếu căn cứ",
+      "ai_requests": 0
+    },
+    {
+      "cluster_id": "d678c8923ca41915",
+      "title": "Ink & Diff: Your AI Moved the Code. Your Map Didn't.",
+      "category": "programming",
+      "trend_score": 50.85,
+      "data_completeness": 1.0,
+      "popularity_method": "engagement_percentile+trending_position",
+      "sources": 1,
+      "domains": [
+        "dev.to"
+      ],
+      "dedup": "new",
+      "track": "daily-news",
+      "track_name": "Tin mới trong ngày",
+      "reserve": true,
+      "elapsed_s": 83.0,
+      "outcome": "skipped",
+      "reason": "Topic Analyst loại chủ đề: Dữ liệu nguồn quá mỏng khi chỉ có một bài từ DEV Community (độ tin cậy 0.6) cùng đoạn trích mở đầu dạng ghi chú ngắn, thiếu hoàn toàn chi tiết kỹ thuật, mã nguồn, cấu hình hay số liệu kiểm chứng. Không đủ chất liệu xác thực để đầu tư bài phân tích 1.800–3.000 từ mà không suy diễn.",
+      "ai_requests": 1
+    }
+  ],
+  "rejected_topics": [
+    {
+      "title": "7shdcd77cb-ship-it/awesome-free-ai-apis: 3,992+ live truth-audited free AI, Photo/Video Gen, Parsing/SERP, AI Coworkers, Sandboxes, Dev Tools & Grants across 9 departments with daily auto-validator — by @AlStack",
+      "track": "ahi-perspective",
+      "trend_score": 61.56,
+      "reason": "[ahi-perspective] chỉ 1 nhà xuất bản độc lập (< 2) — chưa phải chủ đề được bàn luận rộng"
+    },
+    {
+      "title": "7shdcd77cb-ship-it/awesome-free-ai-apis: 3,992+ live truth-audited free AI, Photo/Video Gen, Parsing/SERP, AI Coworkers, Sandboxes, Dev Tools & Grants across 9 departments with daily auto-validator — by @AlStack",
+      "track": "daily-news",
+      "trend_score": 56.99,
+      "reason": "[daily-news] không phù hợp bài phân tích: nội dung người lớn/NSFW hoặc lạm dụng dịch vụ"
+    },
+    {
+      "title": "Search News Buzz Video Recap: New Year Edition: Tools For SEO, AI Content Removal, LinkedIn Hit, SEO, PPC, Google, ChatGPT & More",
+      "track": "blogger-template",
+      "trend_score": 54.91,
+      "reason": "[blogger-template] không phù hợp bài phân tích: bản tin tổng hợp nhiều chuyện (recap/digest), không có một chủ đề để phân tích"
+    },
+    {
+      "title": "wellmade-play/kimi-jailbreak-proxy: Jailbreak proxy for Kimi K3.1 Pro / Kimi K3.2 Flash — OpenAI-compatible local proxy with refusal detection, retry pipeline, and opencode support.",
+      "track": "ahi-perspective",
+      "trend_score": 54.15,
+      "reason": "[ahi-perspective] chỉ 1 nhà xuất bản độc lập (< 2) — chưa phải chủ đề được bàn luận rộng"
+    },
+    {
+      "title": "2026 in LLMs: The year of tools in a loop",
+      "track": "ahi-perspective",
+      "trend_score": 53.03,
+      "reason": "[ahi-perspective] chỉ 1 nhà xuất bản độc lập (< 2) — chưa phải chủ đề được bàn luận rộng"
+    },
+    {
+      "title": "Pip and the Lantern Workshop: A Storybook Guide to AI Agent Factories",
+      "track": "ahi-perspective",
+      "trend_score": 52.4,
+      "reason": "[ahi-perspective] chỉ 1 nhà xuất bản độc lập (< 2) — chưa phải chủ đề được bàn luận rộng"
+    },
+    {
+      "title": "SpaceX's New Grok 5 Model Takes On Anthropic and OpenAI",
+      "track": "ahi-perspective",
+      "trend_score": 51.74,
+      "reason": "[ahi-perspective] cùng chủ đề hẹp với chủ đề đã chọn \"SpaceX bị tố 'mượn' AI đối thủ huấn luyện Grok, tỉ phú Elon Musk phản pháo gì?\""
+    },
+    {
+      "title": "Nuxt 4.7 Ships with Experimental Nitro v3 Support, WebMCP for AI Agents, and Major Performance Gains",
+      "track": "programming-tech",
+      "trend_score": 51.65,
+      "reason": "[programming-tech] ngoài nhóm ứng viên tốt nhất"
+    },
+    {
+      "title": "ChannelDamselInertia/Airdrop-Sniper-Bot-2027: Web3 drop hunter desktop app for EVM, SVM and 14+ chains — discovers retroactive drops and quests, scores wallet eligibility, runs multi-step farming scenarios with anti-sybil protection and an encrypted wallet vault. Rust + Tauri, Windows x64.",
+      "track": "ai-prompt-automation",
+      "trend_score": 51.39,
+      "reason": "[ai-prompt-automation] không phù hợp bài phân tích: quảng cáo/khuyến mãi/tài trợ"
+    },
+    {
+      "title": "ChannelDamselInertia/Airdrop-Sniper-Bot-2027: Web3 drop hunter desktop app for EVM, SVM and 14+ chains — discovers retroactive drops and quests, scores wallet eligibility, runs multi-step farming scenarios with anti-sybil protection and an encrypted wallet vault. Rust + Tauri, Windows x64.",
+      "track": "programming-tech",
+      "trend_score": 51.39,
+      "reason": "[programming-tech] không phù hợp bài phân tích: quảng cáo/khuyến mãi/tài trợ"
+    },
+    {
+      "title": "A Rust GPU Driver on a Google Cloud T4: Gemma 4 at the Speed of NVIDIA's Own",
+      "track": "ahi-perspective",
+      "trend_score": 50.1,
+      "reason": "[ahi-perspective] chỉ 1 nhà xuất bản độc lập (< 2) — chưa phải chủ đề được bàn luận rộng"
+    },
+    {
+      "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+      "track": "ahi-perspective",
+      "trend_score": 50.06,
+      "reason": "[ahi-perspective] chỉ 1 nhà xuất bản độc lập (< 2) — chưa phải chủ đề được bàn luận rộng"
+    },
+    {
+      "title": "TheDudeCommits/Pulse: A custom frontend for T3 Code: all your agents in one live list, with a face for every account. Laid over the official app, which is never changed.",
+      "track": "blogger-template",
+      "trend_score": 49.83,
+      "reason": "[blogger-template] không đủ chất liệu nghiên cứu (0/1 nhà xuất bản tải được toàn văn, không có trang nào đọc được toàn văn (chỉ tóm tắt feed/paywall/repo không có README))"
+    },
+    {
+      "title": "TheDudeCommits/Pulse: A custom frontend for T3 Code: all your agents in one live list, with a face for every account. Laid over the official app, which is never changed.",
+      "track": "programming-tech",
+      "trend_score": 49.83,
+      "reason": "[programming-tech] ngoài nhóm ứng viên tốt nhất"
+    },
+    {
+      "title": "Cộng token từ nhật ký Claude Code, mình ra số gấp 5 lần thực tế",
+      "track": "programming-tech",
+      "trend_score": 49.76,
+      "reason": "[programming-tech] ngoài nhóm ứng viên tốt nhất"
+    }
+  ],
+  "researched_topics": [
+    {
+      "title": "PestoPost/mcp: Connect your AI assistant to Pestopost: draft, schedule and review social media posts over MCP.",
+      "status": "skipped",
+      "reason": "Topic Analyst loại chủ đề: Chủ đề bị từ chối vì kho mã nguồn tự xác nhận không chứa mã nguồn ứng dụng mà chỉ lưu mô tả, các bước thiết lập và liên kết tới dịch vụ thương mại hosted (có dấu hiệu quảng bá sản phẩm trá hình trên GitHub). Ngoài ra, chỉ có duy nhất một nguồn từ chính nhà cung cấp nên thi"
+    },
+    {
+      "title": "Ask HN: What tools are you using to avoid AI lock in?",
+      "status": "skipped",
+      "reason": "Topic Analyst loại chủ đề: Dù đúng lĩnh vực công nghệ và có tương tác cao (Trend Score 59.67/100), nguồn cung cấp chỉ có duy nhất một câu hỏi diễn đàn bị cắt cụt (độ tin cậy 0.65), hoàn toàn thiếu nội dung 442 bình luận, danh sách công cụ và tài liệu kỹ thuật. Các nhận định về Anthropic, tin đồn cấm"
+    },
+    {
+      "title": "5 SEO Highlights & 5 Lowlights To Remember From 2026 via @sejournal, @MattGSouthern",
+      "status": "insufficient_research",
+      "reason": "chỉ 1 nguồn xác minh có toàn văn (< 2) — không viết bài thiếu căn cứ"
+    },
+    {
+      "title": "GitHub Copilot: Fly With Python at the Speed of Thought",
+      "status": "skipped",
+      "reason": "Topic Analyst loại chủ đề: nội dung không còn mới/không còn đúng hoặc aHí đã đề cập (Prompt AI & Tự động hóa) — Chủ đề quá mỏng và mang tính nhập môn đại trà khi nguồn chỉ cung cấp một câu mô tả chung chung, không có mã nguồn, cấu hình, thông số tính năng hay hạn mức cụ thể. Việc viết bài hướng dẫn "
+    },
+    {
+      "title": "How to Read Python MLflow Expectations in TypeScript Without Losing false",
+      "status": "skipped",
+      "reason": "Topic Analyst loại chủ đề: Dữ liệu nguồn quá mỏng với nội dung dở dang chưa đầy 20 từ, thiếu hoàn toàn mã nguồn thực tế, đặc tả phiên bản và cơ chế kỹ thuật cụ thể, không đủ điều kiện đáp ứng tiêu chí bắt buộc của tuyến Kỹ thuật & Kiến thức lập trình."
+    },
+    {
+      "title": "SpaceX bị tố 'mượn' AI đối thủ huấn luyện Grok, tỉ phú Elon Musk phản pháo gì?",
+      "status": "skipped",
+      "reason": "Topic Analyst loại chủ đề: Chủ đề mang thiên hướng giật gân và tranh cãi tin đồn một chiều; dữ liệu nguồn cung cấp quá mỏng (chỉ vài dòng tóm tắt) và không có báo cáo hay phân tích kỹ thuật thực chất, không đủ chất liệu để xây dựng bài lập luận sâu 1.800–3.000 từ theo chuẩn tuyến Góc nhìn aHí."
+    },
+    {
+      "title": "Làm chủ openapiv2_operation [Bài 7/20] Vòng đời phiên bản API với deprecated — Phân biệt với option deprecated của Protobuf, viết hướng dẫn migration chuẩn và dựng song song /v1 – /v2",
+      "status": "insufficient_research",
+      "reason": "chỉ 1 nguồn xác minh có toàn văn (< 2) — không viết bài thiếu căn cứ"
+    },
+    {
+      "title": "21 SEO Articles From 2026 Worth Reading Again – My Picks As Managing Editor via @sejournal, @theshelleywalsh",
+      "status": "insufficient_research",
+      "reason": "chỉ 1 nguồn xác minh có toàn văn (< 2) — không viết bài thiếu căn cứ"
+    },
+    {
+      "title": "How to Build a Spin the Wheel App with HTML, CSS, and JavaScript",
+      "status": "insufficient_research",
+      "reason": "chỉ 1 nguồn xác minh có toàn văn (< 2) — không viết bài thiếu căn cứ"
+    },
+    {
+      "title": "Model Context Protocol: How it connects AI to your CRM",
+      "status": "skipped",
+      "reason": "Topic Analyst loại chủ đề: Chủ đề cung cấp định nghĩa tổng quan về Model Context Protocol (MCP) nhưng nội dung quá ngắn, thiếu tài liệu kỹ thuật chi tiết, cấu hình code, luồng thực thi cụ thể hoặc hướng dẫn prompt đáp ứng tiêu chuẩn khắt khe của tuyến Prompt AI & Tự động hóa."
+    },
+    {
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "status": "skipped",
+      "reason": "Topic Analyst loại chủ đề: Nguồn bài viết từ Hugging Face Blog hoàn toàn trống nội dung (không có đoạn trích hoặc tài liệu kỹ thuật chi tiết), không đủ chất liệu thực tế và code/prompt để triển khai bài hướng dẫn theo đúng tiêu chuẩn kỹ thuật khắt khe của tuyến Prompt AI & Tự động hóa."
+    },
+    {
+      "title": "What Are Python Wheels and Why Should You Care?",
+      "status": "skipped",
+      "reason": "Topic Analyst loại chủ đề: nội dung không còn mới/không còn đúng hoặc aHí đã đề cập (Kỹ thuật & Kiến thức lập trình) — Chủ đề giải thích về Python Wheel là kiến thức nhập môn đại trà đã có hàng trăm tài liệu tương tự, không có phát kiến kỹ thuật mới hay góc tiếp cận chuyên sâu đủ để đầu tư bài viết."
+    },
+    {
+      "title": "Python for Data Analysis: A Practical Guide",
+      "status": "insufficient_research",
+      "reason": "chỉ 1 nguồn xác minh có toàn văn (< 2) — không viết bài thiếu căn cứ"
+    },
+    {
+      "title": "iPhone 18 Pro Max, Galaxy Z Fold8 giảm giá tiền triệu dịp cuối năm",
+      "status": "skipped",
+      "reason": "Topic Analyst loại chủ đề: không có diễn biến mới trong 72 giờ qua — Chủ đề thuần tính tin tức khuyến mãi bán lẻ theo mùa vụ kết hợp tin đồn leaker chưa xác thực, thiếu chiều sâu công nghệ và không đáp ứng tiêu chuẩn phản biện của tuyến Góc nhìn aHí."
+    },
+    {
+      "title": "Kết xuất ảnh PNG 4K và ghi video MP4 kèm âm thanh trực tiếp trên trình duyệt với HTML5 Canvas & MediaRecorder",
+      "status": "insufficient_research",
+      "reason": "chỉ 1 nguồn xác minh có toàn văn (< 2) — không viết bài thiếu căn cứ"
+    },
+    {
+      "title": "Ink & Diff: Your AI Moved the Code. Your Map Didn't.",
+      "status": "skipped",
+      "reason": "Topic Analyst loại chủ đề: Dữ liệu nguồn quá mỏng khi chỉ có một bài từ DEV Community (độ tin cậy 0.6) cùng đoạn trích mở đầu dạng ghi chú ngắn, thiếu hoàn toàn chi tiết kỹ thuật, mã nguồn, cấu hình hay số liệu kiểm chứng. Không đủ chất liệu xác thực để đầu tư bài phân tích 1.800–3.000 từ mà không s"
+    }
+  ],
+  "articles": [
+    {
+      "id": "824f554a7e5f",
+      "title": "Mô hình tools in a loop: Bước ngoặt của AI Agent năm 2026",
+      "slug": "mo-hinh-tools-loop-ai-agent-2026",
+      "status": "needs_review",
+      "quality_score": 83.8,
+      "word_count": 2849,
+      "meta_description_length": 145,
+      "ai_provider": "gemini",
+      "ai_model": "gemini-3.8-flash",
+      "path": "/home/runner/work/aiTrend/aiTrend/output/articles/2027-01-02/mo-hinh-tools-loop-ai-agent-2026",
+      "category": "ai-news",
+      "track": "daily-news",
+      "track_name": "Tin mới trong ngày",
+      "failure_reasons": [
+        "Quality Score 83.8 < 85"
+      ]
+    },
+    {
+      "id": "3781171ff4dd",
+      "title": "Sự cố rò rỉ dữ liệu Claude: Khi metadata tố cáo bạn nhiều hơn tưởng tượng",
+      "slug": "ro-ri-du-lieu-anthropic-sift-metadata",
+      "status": "draft",
+      "quality_score": 87.8,
+      "word_count": 2551,
+      "meta_description_length": 145,
+      "ai_provider": "gemini",
+      "ai_model": "gemini-3-flash-preview",
+      "path": "/home/runner/work/aiTrend/aiTrend/output/articles/2027-01-02/ro-ri-du-lieu-anthropic-sift-metadata",
+      "category": "ai-news",
+      "track": "daily-news",
+      "track_name": "Tin mới trong ngày",
+      "failure_reasons": []
+    }
+  ],
+  "provider_usage": [
+    {
+      "provider": "gemini",
+      "model": "gemini-helium",
+      "requests": 48,
+      "successes": 38,
+      "failures": 10,
+      "input_tokens": 415039,
+      "output_tokens": 128534,
+      "estimated_cost_usd": 0.0,
+      "total_latency_ms": 1447218,
+      "last_status": "ok",
+      "last_error": null
+    }
+  ],
+  "ai_status": "available",
+  "errors": [],
+  "warnings": [
+    "4 mục chỉ có ngày xuất bản (nguồn không ghi giờ): được nhận vì ngày đó giao với cửa sổ 168 giờ.",
+    "Bỏ 5 mục có ngày xuất bản sau thời điểm chạy (nghi lệch múi giờ hoặc ngày sai).",
+    "Nguồn fineshop-design: bị chặn (access_protection, HTTP 403)"
+  ],
+  "retention": {
+    "keep_dates": [
+      "2026-12-31",
+      "2027-01-01",
+      "2027-01-02"
+    ],
+    "planned": 0,
+    "deleted": 0,
+    "by_kind": {},
+    "dry_run": false,
+    "skipped": []
+  },
+  "phases_ms": {
+    "collect": 479563,
+    "rank": 5393,
+    "research": 84335,
+    "generate": 2647451
+  },
+  "status": "success"
+}

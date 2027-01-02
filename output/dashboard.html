@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="vi" data-theme="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src 'self' about:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>aHí Editorial Intelligence — Dashboard</title>
+<style>
+/* ===== Tokens: thương hiệu ahi.id.vn + vai trò dữ liệu (light / dark được chọn riêng) ===== */
+:root {
+  color-scheme: light;
+  --bg: #FFFDF8; --surface: #FFFFFF; --surface-2: #FBF7F0; --line: #EFE7DB; --line-2: #E2D8C8;
+  --text: #1E2430; --text-2: #4F5563; --text-3: #6F7480;
+  --primary: #E8590C; --primary-ink: #B8440A; --accent: #E8A33D; --tint: #FFF1E8;
+  --focus: #2a78d6;
+  /* Trend Score: thang tuần tự một sắc độ (xanh), track = bước nhạt hơn cùng dải */
+  --seq-fill: #2a78d6; --seq-track: #cde2fb;
+  /* Trạng thái (cố định, luôn đi kèm icon + nhãn) */
+  --good: #0ca30c; --good-track: #d3eed3; --good-ink: #006300;
+  --warning: #fab219; --warning-track: #fdebc2; --warning-ink: #8a5a00;
+  --critical: #d03b3b; --critical-track: #f5d3d3; --critical-ink: #a32a2a;
+  --info-ink: #1c5cab;
+  --radius: 14px; --shadow: 0 1px 2px rgba(30,36,48,.06), 0 12px 32px -18px rgba(30,36,48,.25);
+  --font-ui: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "Cascadia Code", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --bg: #13161D; --surface: #1A1F29; --surface-2: #181C24; --line: #2A303B; --line-2: #3A4250;
+    --text: #ECE7DF; --text-2: #C3BEB6; --text-3: #A39F98;
+    --primary: #FF8A4C; --primary-ink: #FF9A62; --accent: #E9B45A; --tint: #2B1D16; --focus: #6da7ec;
+    --seq-fill: #3987e5; --seq-track: #1c3557;
+    --good-track: #183a1a; --good-ink: #5fd35f; --warning-track: #3d3115; --warning-ink: #f6c457;
+    --critical-track: #3d1d1d; --critical-ink: #f08a8a; --info-ink: #86b6ef;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 16px 40px -20px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #13161D; --surface: #1A1F29; --surface-2: #181C24; --line: #2A303B; --line-2: #3A4250;
+  --text: #ECE7DF; --text-2: #C3BEB6; --text-3: #A39F98;
+  --primary: #FF8A4C; --primary-ink: #FF9A62; --accent: #E9B45A; --tint: #2B1D16; --focus: #6da7ec;
+  --seq-fill: #3987e5; --seq-track: #1c3557;
+  --good-track: #183a1a; --good-ink: #5fd35f; --warning-track: #3d3115; --warning-ink: #f6c457;
+  --critical-track: #3d1d1d; --critical-ink: #f08a8a; --info-ink: #86b6ef;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 16px 40px -20px rgba(0,0,0,.7);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--text); font: 15px/1.6 var(--font-ui); -webkit-font-smoothing: antialiased; }
+a { color: var(--primary-ink); }
+button, select, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px 48px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ===== Header ===== */
+header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0 14px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo { width: 40px; height: 40px; border-radius: 12px; background: var(--primary); color: #fff; display: grid; place-items: center; font-weight: 800; letter-spacing: -.02em; }
+.brand h1 { font-size: 19px; line-height: 1.25; margin: 0; letter-spacing: -.01em; }
+.brand p { margin: 0; color: var(--text-3); font-size: 13px; }
+.top-actions { display: flex; align-items: center; gap: 10px; color: var(--text-3); font-size: 13px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line-2); background: var(--surface); border-radius: 10px; padding: 7px 12px; cursor: pointer; font-size: 13.5px; text-decoration: none; color: var(--text); }
+.btn:hover { border-color: var(--primary); }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn.small { padding: 4px 9px; font-size: 12.5px; border-radius: 8px; }
+.notice { border: 1px solid var(--line); border-left: 4px solid var(--accent); background: var(--surface); border-radius: var(--radius); padding: 10px 14px; color: var(--text-2); font-size: 13.5px; margin: 6px 0 18px; }
+
+/* ===== KPI row ===== */
+.kpis { display: grid; grid-template-columns: 1.3fr repeat(3, 1fr); gap: 14px; }
+.kpis-2 { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 14px; margin-top: 14px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); min-width: 0; }
+.tile .label { color: var(--text-3); font-size: 13px; }
+.tile .value { font-size: 30px; font-weight: 650; letter-spacing: -.02em; line-height: 1.2; margin-top: 4px; }
+.tile.hero .value { font-size: 52px; }
+.tile .sub { color: var(--text-2); font-size: 13px; margin-top: 4px; }
+.tile .title-link { font-weight: 600; font-size: 15.5px; line-height: 1.4; margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line-2); border-radius: 999px; padding: 1px 9px; font-size: 12.5px; color: var(--text-2); background: var(--surface-2); white-space: nowrap; }
+
+/* ===== Filter row (một hàng phía trên danh sách nó lọc) ===== */
+section.block { margin-top: 28px; }
+section.block > h2 { font-size: 17px; margin: 0 0 10px; letter-spacing: -.01em; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; }
+.filters label { font-size: 12.5px; color: var(--text-3); display: flex; flex-direction: column; gap: 2px; }
+.filters select, .filters input { border: 1px solid var(--line-2); background: var(--surface-2); border-radius: 9px; padding: 6px 9px; min-width: 150px; }
+.filters input[type=search] { min-width: 240px; }
+.filters .count { margin-left: auto; color: var(--text-3); font-size: 13px; }
+
+/* ===== Article table ===== */
+.table-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); margin-top: 12px; overflow-x: auto; box-shadow: var(--shadow); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { font-size: 12.5px; color: var(--text-3); font-weight: 600; background: var(--surface-2); position: sticky; top: 0; }
+tr:last-child td { border-bottom: 0; }
+tbody tr { cursor: pointer; }
+tbody tr:hover td { background: var(--tint); }
+td.title-cell { min-width: 280px; }
+td.title-cell .t { font-weight: 600; line-height: 1.4; }
+td.title-cell .m { color: var(--text-3); font-size: 12.5px; margin-top: 2px; }
+.badge { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 2px 9px 2px 6px; font-size: 12.5px; font-weight: 600; white-space: nowrap; border: 1px solid transparent; }
+.badge .ic { width: 16px; height: 16px; border-radius: 50%; display: inline-grid; place-items: center; color: #fff; font-size: 11px; line-height: 1; }
+.badge.draft { background: var(--good-track); color: var(--good-ink); }
+.badge.draft .ic { background: var(--good); }
+.badge.needs_review { background: var(--warning-track); color: var(--warning-ink); }
+.badge.needs_review .ic { background: var(--warning); color: #1E2430; }
+.badge.rejected { background: var(--critical-track); color: var(--critical-ink); }
+.badge.rejected .ic { background: var(--critical); }
+.badge.neutral { background: var(--surface-2); color: var(--text-2); border-color: var(--line-2); }
+.badge.neutral .ic { background: var(--text-3); }
+
+/* Meter: fill mang giá trị/mức độ; track là bước nhạt hơn cùng dải; vạch ngưỡng 85 */
+.meter { display: flex; align-items: center; gap: 8px; min-width: 150px; }
+.meter .bar { position: relative; flex: 1; height: 8px; border-radius: 4px; background: var(--seq-track); }
+.meter .fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--seq-fill); }
+.meter.q-good .bar { background: var(--good-track); } .meter.q-good .fill { background: var(--good); }
+.meter.q-warn .bar { background: var(--warning-track); } .meter.q-warn .fill { background: var(--warning); }
+.meter.q-crit .bar { background: var(--critical-track); } .meter.q-crit .fill { background: var(--critical); }
+.meter .tick { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); border-radius: 1px; opacity: .8; }
+.meter .num { min-width: 36px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text); }
+.empty { padding: 28px; text-align: center; color: var(--text-3); }
+
+/* ===== Lists ===== */
+.list { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.list-item { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.list-item:last-child { border-bottom: 0; }
+.list-item .t { font-weight: 600; }
+.list-item .m { color: var(--text-3); font-size: 13px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* ===== Detail drawer ===== */
+dialog#detail { width: min(1100px, 96vw); max-height: 92vh; border: 1px solid var(--line-2); border-radius: 18px; padding: 0; background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+dialog::backdrop { background: rgba(19,22,29,.55); }
+.d-head { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; padding: 18px 20px 10px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--surface); z-index: 2; }
+.d-head h3 { margin: 0; font-size: 19px; line-height: 1.35; }
+.d-head .m { color: var(--text-3); font-size: 13px; margin-top: 4px; }
+.tabs { display: flex; gap: 4px; padding: 8px 20px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; position: sticky; top: 0; }
+.tab { border: 0; background: none; padding: 9px 12px; border-bottom: 2px solid transparent; cursor: pointer; color: var(--text-2); font-weight: 600; font-size: 14px; }
+.tab[aria-selected="true"] { color: var(--primary-ink); border-bottom-color: var(--primary); }
+.panel { padding: 18px 20px 22px; }
+.panel[hidden] { display: none; }
+iframe.preview { width: 100%; height: 64vh; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.kv { display: grid; grid-template-columns: 170px 1fr auto; gap: 10px 14px; align-items: start; }
+.kv .k { color: var(--text-3); font-size: 13px; padding-top: 3px; }
+.kv .v { word-break: break-word; }
+.kv .v.mono { font-family: var(--font-mono); font-size: 13px; }
+.len { font-size: 12px; color: var(--text-3); margin-left: 6px; }
+.crit-table td, .crit-table th { padding: 8px 10px; }
+.check-row td:first-child { width: 34px; }
+.downloads { display: flex; flex-wrap: wrap; gap: 8px; }
+pre.code { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; white-space: pre-wrap; font: 12.5px/1.55 var(--font-mono); max-height: 340px; overflow: auto; }
+.toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: 10px; font-size: 13.5px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 50; }
+.toast.show { opacity: 1; }
+footer { color: var(--text-3); font-size: 12.5px; margin-top: 36px; border-top: 1px solid var(--line); padding-top: 14px; }
+
+@media (max-width: 980px) {
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .kpis-2, .grid-2 { grid-template-columns: 1fr; }
+  .kv { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .kpis { grid-template-columns: 1fr; }
+  .tile.hero .value { font-size: 46px; }
+  .filters select, .filters input, .filters input[type=search] { min-width: 0; width: 100%; }
+  .filters label { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+@media (forced-colors: active) { .meter .fill, .badge .ic { forced-color-adjust: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">aH</div>
+      <div>
+        <h1>aHí Editorial Intelligence</h1>
+        <p id="slogan">Tôi viết mình vào những điều biết chạy.</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="generated">Đang tải dữ liệu…</span>
+      <button class="btn" id="theme-toggle" type="button" aria-label="Chuyển chế độ sáng/tối">◐ Giao diện</button>
+    </div>
+  </header>
+
+  <div class="notice" role="note">
+    Mọi bài viết là <strong>bản nháp</strong> (draft / needs_review) cần chủ website kiểm duyệt dữ kiện, nhận định, số liệu, trích dẫn và code trước khi xuất bản.
+    Quality Score là chỉ số nội bộ, không phải điểm đánh giá của Google. Dashboard chỉ hiển thị dữ liệu biên tập — không chứa API key hay dữ liệu nhạy cảm.
+  </div>
+
+  <section aria-label="Chỉ số tổng quan">
+    <div class="kpis">
+      <div class="tile hero"><div class="label">Bài viết trong 3 ngày</div><div class="value" id="k-articles">—</div><div class="sub" id="k-articles-sub"></div></div>
+      <div class="tile"><div class="label">Chủ đề đã nghiên cứu</div><div class="value" id="k-researched">—</div><div class="sub">Gồm cả chủ đề không viết bài</div></div>
+      <div class="tile"><div class="label">Bài bị loại</div><div class="value" id="k-rejected">—</div><div class="sub" id="k-review"></div></div>
+      <div class="tile"><div class="label">Quality Score trung bình</div><div class="value" id="k-quality">—</div><div class="sub" id="k-quality-sub"></div></div>
+    </div>
+    <div class="kpis-2">
+      <div class="tile"><div class="label">Bài viết mới nhất</div><div id="k-latest" class="title-link">—</div><div class="sub" id="k-latest-sub"></div></div>
+      <div class="tile"><div class="label">Lần chạy gần nhất</div><div class="value" id="k-lastrun" style="font-size:22px">—</div><div class="sub" id="k-lastrun-sub"></div></div>
+      <div class="tile"><div class="label">AI provider đã sử dụng</div><div class="chips" id="k-providers"><span class="chip">—</span></div></div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-articles">
+    <h2 id="h-articles">Bài viết</h2>
+    <div class="filters" role="search">
+      <label>Ngày<select id="f-date"><option value="">Tất cả ngày</option></select></label>
+      <label>Danh mục<select id="f-category"><option value="">Tất cả danh mục</option></select></label>
+      <label>Tuyến nội dung<select id="f-track"><option value="">Tất cả tuyến</option></select></label>
+      <label>Trạng thái<select id="f-status">
+        <option value="">Tất cả trạng thái</option>
+        <option value="draft">Đạt chuẩn (draft)</option>
+        <option value="needs_review">Cần biên tập</option>
+        <option value="rejected">Bị loại</option>
+      </select></label>
+      <label>Tìm kiếm<input id="f-search" type="search" placeholder="Tiêu đề, từ khóa, slug…" autocomplete="off"></label>
+      <span class="count" id="f-count" aria-live="polite"></span>
+    </div>
+    <div class="table-card">
+      <table aria-describedby="h-articles">
+        <thead><tr>
+          <th scope="col">Bài viết</th><th scope="col">Danh mục</th><th scope="col">Trạng thái</th>
+          <th scope="col">Trend Score</th><th scope="col">Quality Score <span class="sr-only">(ngưỡng 85)</span></th>
+          <th scope="col">Số từ</th><th scope="col">AI</th>
+        </tr></thead>
+        <tbody id="article-rows"></tbody>
+      </table>
+      <div class="empty" id="article-empty" hidden>Chưa có bài viết nào phù hợp bộ lọc.</div>
+    </div>
+  </section>
+
+  <div class="grid-2">
+    <section class="block" aria-labelledby="h-research">
+      <h2 id="h-research">Chủ đề đã nghiên cứu nhưng chưa viết</h2>
+      <div class="list" id="research-list"><div class="empty">Không có.</div></div>
+    </section>
+    <section class="block" aria-labelledby="h-runs">
+      <h2 id="h-runs">Lịch sử chạy</h2>
+      <div class="list" id="run-list"><div class="empty">Chưa có lần chạy nào.</div></div>
+    </section>
+  </div>
+
+  <footer>
+    <span id="footer-site"></span> · Dữ liệu giữ trong 3 ngày (Asia/Ho_Chi_Minh). Xóa tệp khỏi nhánh hiện tại không xóa khỏi lịch sử Git.
+  </footer>
+</div>
+
+<dialog id="detail" aria-labelledby="d-title">
+  <div class="d-head">
+    <div><h3 id="d-title"></h3><div class="m" id="d-meta"></div></div>
+    <button class="btn" type="button" id="d-close" aria-label="Đóng">✕ Đóng</button>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-tab="preview">Xem trước</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="seo">SEO & sao chép</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="sources">Nguồn tham khảo</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="quality">Báo cáo chất lượng</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="files">Tải xuống</button>
+  </div>
+  <div class="panel" data-panel="preview"><iframe class="preview" id="d-preview" title="Xem trước HTML bài viết (đã sanitize, không chạy script)" sandbox="" referrerpolicy="no-referrer"></iframe></div>
+  <div class="panel" data-panel="seo" hidden><div class="kv" id="d-seo"></div></div>
+  <div class="panel" data-panel="sources" hidden><ol id="d-sources"></ol></div>
+  <div class="panel" data-panel="quality" hidden><div id="d-quality"></div></div>
+  <div class="panel" data-panel="files" hidden><div class="downloads" id="d-files"></div><div id="d-extra"></div></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="embedded-data">{"index":{"schema_version":1,"generated_at":"2027-01-02T08:55:21.732974Z","site":{"name":"aHí Editorial Intelligence","website":"https://www.ahi.id.vn","author":"aHí","slogan":"Tôi viết mình vào những điều biết chạy."},"timezone":"Asia/Ho_Chi_Minh","retention_days":3,"dates":["2027-01-02"],"stats":{"articles_total":2,"by_status":{"draft":1,"needs_review":1},"by_category":{"ai-news":2},"rejected":0,"topics_researched":18,"providers_used":{"gemini":2},"avg_quality":85.8,"quality_threshold":85},"last_run":{"run_id":"53269474612-1","trigger":"workflow_dispatch","started_at":"2027-01-02T08:01:32.863522Z","finished_at":"2027-01-02T08:55:20.655597Z","status":"success","candidates":160,"window":"168 giờ qua: 26/12 15:01 → 02/01 15:01 giờ VN (mỗi tuyến lọc lại theo cửa sổ riêng: daily-news 24 giờ, blogger-template 168 giờ, ai-prompt-automation 168 giờ, programming-tech 168 giờ, ahi-perspective 72 giờ)","phases_ms":{"collect":479563,"rank":5393,"research":84335,"generate":2647451},"clusters":153,"articles":2,"researched":16,"ai_status":"available","schedule":{"trigger":"workflow_dispatch","started_at":"2027-01-02T08:01:32.863522Z","cron":null},"options":{"category":null,"track":null,"target_date":"2027-01-02","max_articles":6,"provider":null,"dry_run":false,"research_only":false,"trigger":"workflow_dispatch","schedule_cron":null,"run_attempt":1,"run_id":"53269474612-1","stage_mode":null,"use_lock":false},"providers":[{"provider":"gemini","model":"gemini-helium","requests":48,"input_tokens":415039,"output_tokens":128534,"estimated_cost_usd":0.0}],"report":"reports/2027-01-02/run-53269474612-1.json"},"runs":[{"run_id":"53269474612-1","trigger":"workflow_dispatch","started_at":"2027-01-02T08:01:32.863522Z","finished_at":"2027-01-02T08:55:20.655597Z","status":"success","candidates":160,"window":"168 giờ qua: 26/12 15:01 → 02/01 15:01 giờ VN (mỗi tuyến lọc lại theo cửa sổ riêng: daily-news 24 giờ, blogger-template 168 giờ, ai-prompt-automation 168 giờ, programming-tech 168 giờ, ahi-perspective 72 giờ)","phases_ms":{"collect":479563,"rank":5393,"research":84335,"generate":2647451},"clusters":153,"articles":2,"researched":16,"ai_status":"available","schedule":{"trigger":"workflow_dispatch","started_at":"2027-01-02T08:01:32.863522Z","cron":null},"options":{"category":null,"track":null,"target_date":"2027-01-02","max_articles":6,"provider":null,"dry_run":false,"research_only":false,"trigger":"workflow_dispatch","schedule_cron":null,"run_attempt":1,"run_id":"53269474612-1","stage_mode":null,"use_lock":false},"providers":[{"provider":"gemini","model":"gemini-helium","requests":48,"input_tokens":415039,"output_tokens":128534,"estimated_cost_usd":0.0}],"report":"reports/2027-01-02/run-53269474612-1.json"}],"articles":[{"id":"3781171ff4dd","date":"2027-01-02","slug":"ro-ri-du-lieu-anthropic-sift-metadata","title":"Sự cố rò rỉ dữ liệu Claude: Khi metadata tố cáo bạn nhiều hơn tưởng tượng","meta_description":"Đánh giá rủi ro từ sự cố rò rỉ dữ liệu Anthropic Sift, khi metadata và vị trí người dùng bị chia sẻ trái phép và các bước xử lý kịp thời cho bạn.","meta_description_length":145,"excerpt":"Sự cố rò rỉ dữ liệu Anthropic Sift kéo dài hơn hai năm không chỉ là lỗi cấu hình mà còn là hồi chuông cảnh báo về mức độ an toàn của metadata và tiêu đề chat.","category":"ai-news","category_name":"Tin tức AI","track":"daily-news","track_name":"Tin mới trong ngày","tags":["AI và Prompt","Góc nhìn của aHí"],"status":"draft","trend_score":47.46,"quality_score":87.8,"confidence_score":0.873,"word_count":2551,"created_at":"2027-01-02T08:48:45.792913Z","ai_provider":"gemini","ai_model":"gemini-3-flash-preview","source_count":7,"view_count":null,"popularity_method":"neutral_prior","primary_keyword":"rò rỉ dữ liệu Anthropic Sift","featured_image_prompt":"A conceptual digital illustration showing data streams flowing from an AI chat interface towards an external third-party server, cybersecurity concept, dark background with subtle blue and orange warning highlights, professional tech journalism style, clean vector art, no text, no logos.","featured_image_alt":"Minh họa khái niệm rò rỉ dữ liệu và metadata từ giao diện AI ra bên ngoài","suggested_internal_links":[],"files":{"article.md":"articles/2027-01-02/ro-ri-du-lieu-anthropic-sift-metadata/article.md","article.html":"articles/2027-01-02/ro-ri-du-lieu-anthropic-sift-metadata/article.html","metadata.json":"articles/2027-01-02/ro-ri-du-lieu-anthropic-sift-metadata/metadata.json","research.json":"articles/2027-01-02/ro-ri-du-lieu-anthropic-sift-metadata/research.json","quality-report.json":"articles/2027-01-02/ro-ri-du-lieu-anthropic-sift-metadata/quality-report.json"},"extra_files":["articles/2027-01-02/ro-ri-du-lieu-anthropic-sift-metadata/code/snippet-01.js"],"sources":[{"id":"S1","title":"Chat titles and location data erroneously shared with our fraud prevention provider","url":"https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider","publisher":"Claude Help Center","type":"official_docs","verified":true},{"id":"S2","title":"Fraud Detection Service Integration Docs | Sift","url":"https://developers.sift.com/docs","publisher":"sift.com","type":"official_docs","verified":true},{"id":"S3","title":"Anthropic Admits Sharing Claude Users’ Chat Titles and Location Data With Fraud Detection Vendor","url":"https://securityaffairs.com/206990/cyber-crime/anthropic-admits-sharing-claude-users-chat-titles-and-location-data-with-fraud-detection-vendor.html","publisher":"Security Affairs","type":"analysis","verified":true},{"id":"S4","title":"Anthropic Shared Claude Chat Titles With Fraud Vendor for Over Two Years","url":"https://www.gadgetreview.com/anthropic-shared-claude-chat-titles-with-fraud-vendor-for-over-two-years","publisher":"Gadget Review","type":"analysis","verified":true},{"id":"S5","title":"Anthropic claims that it “erroneously shared” Claude chat names and locations with Sift","url":"https://www.xda-developers.com/anthropic-claims-that-it-erroneously-shared-claude-chat-names-and-locations-with-sift/","publisher":"XDA","type":"analysis","verified":true},{"id":"S6","title":"Anthropic user data sent to outside firm: what was shared","url":"https://www.el-balad.com/17081979","publisher":"El-Balad.com","type":"analysis","verified":true},{"id":"S7","title":"Anthropic says it ‘unintentionally’ sent chat and location data to a third party","url":"https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift","publisher":"The Verge — AI","type":"news","verified":true}],"quality":{"total":87.8,"threshold":85.0,"passed":true,"status":"draft","revision_count":2,"criteria":{"originality_added_value":{"score":17.0,"max":20.0,"rationale":"Bài viết đưa ra góc nhìn sâu sắc về rủi ro của metadata, so sánh với sự cố Umber Finch trước đó và phân tích nghịch lý quản trị dữ liệu của Anthropic. Có khuyến nghị riêng biệt theo đối tượng người dùng Việt Nam và lập trình viên."},"factual_accuracy":{"score":18.0,"max":20.0,"rationale":"Mọi thông tin về thời gian, đối tác Sift, phạm vi ảnh hưởng (Web/Desktop so với API/Bedrock) đều khớp hoàn toàn với dossier và nguồn S1-S6."},"research_quality":{"score":14.0,"max":15.0,"rationale":"Sử dụng đa dạng 6 nguồn (từ tài liệu chính thức của Claude Help Center đến các bài phân tích kỹ thuật), có đối chiếu thông tin về cam kết xóa dữ liệu và những điểm còn bỏ ngỏ."},"expert_analysis":{"score":12.75,"max":15.0,"rationale":"Phân tích rõ cơ chế cấu hình sai SDK dẫn đến lọt dữ liệu PII qua metadata, bóc tách nguyên nhân thất bại của hệ thống kiểm toán hơn hai năm và đánh giá rủi ro bậc hai của việc lạm dụng SDK bên thứ ba. [Python giới hạn 12.75: điểm rất cao nhưng không có trích dẫn bằng chứng kiểm chứng được trong bài]"},"practical_usefulness":{"score":9.0,"max":10.0,"rationale":"Cung cấp các bước hành động cụ thể cho người dùng (cập nhật app phiên bản 1.260709, dọn dẹp tiêu đề dự án, tắt quyền GPS) kèm theo đoạn mã mẫu JavaScript minh họa cách lọc dữ liệu an toàn (Data Sanitization) cho lập trình viên SaaS."},"writing_quality":{"score":9.0,"max":10.0,"rationale":"Văn phong sắc sảo, tự nhiên, lập luận sắc bén, không lạm dụng sáo ngữ hay từ rào đón, thể hiện rõ chính kiến của aHí."},"seo_quality":{"score":8.0,"max":10.0,"rationale":"Python: 8/10 (đạt các kiểm tra SEO kỹ thuật); AI: 9/10"}},"checks":[{"name":"metadata_valid","passed":true,"mandatory":true,"details":"metadata hợp lệ"},{"name":"meta_description_length","passed":true,"mandatory":true,"details":"145 ký tự (NFC): Đánh giá rủi ro từ sự cố rò rỉ dữ liệu Anthropic Sift, khi metadata và vị trí người dùng bị chia sẻ trái phép và các bước xử lý kịp thời cho bạn."},{"name":"word_count","passed":true,"mandatory":true,"details":"2551 từ (yêu cầu 1800-3000, đếm theo khoảng trắng)"},{"name":"no_duplicate","passed":true,"mandatory":true,"details":"không trùng lặp"},{"name":"facts_sourced","passed":true,"mandatory":true,"details":"dữ kiện quan trọng đều có nguồn"},{"name":"no_fabricated_citations","passed":true,"mandatory":true,"details":"mọi trích dẫn thuộc Source Registry"},{"name":"code_safe_and_valid","passed":true,"mandatory":true,"details":"1 khối code/prompt đạt kiểm tra tĩnh"},{"name":"no_copyright_violation","passed":true,"mandatory":true,"details":"không phát hiện vi phạm"},{"name":"html_valid_and_safe","passed":true,"mandatory":true,"details":"HTML hợp lệ, an toàn"},{"name":"no_fabricated_experience","passed":true,"mandatory":true,"details":"không bịa đặt trải nghiệm"},{"name":"text_integrity","passed":true,"mandatory":true,"details":"không có ký tự hỏng/chữ viết lạ trong văn xuôi"},{"name":"research_sources","passed":true,"mandatory":true,"details":"6 nguồn xác minh (tối thiểu 2)"},{"name":"ai_reviews_completed","passed":true,"mandatory":true,"details":"đủ kết quả phản biện và chấm điểm của AI"},{"name":"critical_issues_resolved","passed":true,"mandatory":true,"details":"Critical Reviewer không nêu lỗi nghiêm trọng"},{"name":"independent_content","passed":true,"mandatory":true,"details":"bài có lập luận và giá trị riêng, không phải bản viết lại nguồn"},{"name":"no_internal_codes_published","passed":true,"mandatory":true,"details":"bài đăng không còn mã nguồn nội bộ"},{"name":"no_unsafe_html_in_markdown","passed":true,"mandatory":true,"details":"Markdown không chứa HTML nguy hiểm"},{"name":"technical_examples","passed":true,"mandatory":true,"details":"1 khối code, 0 khối prompt"},{"name":"code_placeholders_resolved","passed":true,"mandatory":true,"details":"mọi placeholder [[CODE:Cn]] hợp lệ"},{"name":"promised_examples_present","passed":true,"mandatory":true,"details":"không có câu dẫn tới đoạn mã bị thiếu"},{"name":"prose_structure","passed":true,"mandatory":true,"details":"bài viết bằng đoạn văn có lập luận"},{"name":"topic_relevance","passed":true,"mandatory":true,"details":"bài dùng 7/10 thuật ngữ của chủ đề (70%); thiếu: friday, axios, business insider sift"},{"name":"topic_focus","passed":true,"mandatory":false,"details":"độ bám chủ đề 70%; thiếu: friday, axios, business insider sift"},{"name":"no_ai_boilerplate","passed":true,"mandatory":true,"details":"0 sáo ngữ, 0 dấu hiệu văn mẫu (ngưỡng chặn: 2)"},{"name":"no_padding_repetition","passed":true,"mandatory":true,"details":"câu lặp ý: 0% số từ"},{"name":"title_length_advisory","passed":false,"mandatory":false,"details":"độ dài 73 ký tự ngoài khoảng khuyến nghị 45-65; tiêu đề không chứa từ khóa chính"},{"name":"originality_analysis_ratio","passed":true,"mandatory":false,"details":"tỉ lệ câu phân tích/giải thích độc lập = 54% (tối thiểu 35%)"},{"name":"originality_source_balance","passed":true,"mandatory":false,"details":"nguồn được dựa vào nhiều nhất: S1 (46% trích dẫn, nguồn chính thức)"},{"name":"originality_opening","passed":true,"mandatory":false,"details":"mở bài đi vào vấn đề"},{"name":"originality_source_order","passed":true,"mandatory":false,"details":"S6: 13 tên riêng/số liệu xuất hiện theo đúng trình tự của nguồn (bao phủ 31% mốc của nguồn, 37% mốc trong đoạn tương ứng của bài đến từ nguồn này)"},{"name":"published_text_clean","passed":true,"mandatory":false,"details":"không có lỗi trình bày sau khi bỏ mã nguồn"},{"name":"critical_review_major_issues","passed":true,"mandatory":false,"details":"đạt"},{"name":"technical_examples_quality","passed":true,"mandatory":false,"details":"mẫu nguồn đã chèn: không"},{"name":"style_lists","passed":true,"mandatory":false,"details":"tỉ lệ dòng bullet/đoạn văn = 0.083"},{"name":"style_paragraphs","passed":true,"mandatory":false,"details":"tỉ lệ đoạn một câu = 0.042"},{"name":"style_cliches","passed":true,"mandatory":false,"details":"không có sáo ngữ"},{"name":"style_ai_phrases","passed":true,"mandatory":false,"details":"cụm văn mẫu 2 (0.8/1.000 từ, ngưỡng 8): có thể thấy, điều này cho thấy; sáo ngữ cứng 0"},{"name":"style_opening_closing","passed":true,"mandatory":false,"details":"mở/kết bài và heading cụ thể"},{"name":"style_heading_formula","passed":true,"mandatory":false,"details":"heading không theo khuôn công thức"},{"name":"style_text_diagrams","passed":true,"mandatory":false,"details":"không có sơ đồ khung chữ trang trí"},{"name":"style_sentence_openers","passed":true,"mandatory":false,"details":"3% câu mở bằng từ nối rập khuôn"},{"name":"style_rhetorical_questions","passed":true,"mandatory":false,"details":"4 câu hỏi tu từ, ở 1/5 mục"},{"name":"style_hedging","passed":true,"mandatory":false,"details":"0 cụm rào đón (0/1.000 từ)"},{"name":"style_intensifiers","passed":true,"mandatory":false,"details":"7 từ nhấn mạnh/cường điệu (2.82/1.000 từ): triệt để, hoàn toàn, lập tức, tuyệt đối"},{"name":"vague_evidence","passed":true,"mandatory":false,"details":"không có viện dẫn mơ hồ kiểu 'nhiều chuyên gia/thực tế cho thấy' thiếu nguồn"},{"name":"technical_terms_sourced","passed":false,"mandatory":false,"details":"tên API/cờ/tệp/thư viện không có trong nguồn nào (có thể bịa hoặc gõ sai): chat_title, project_title"},{"name":"style_formatting","passed":true,"mandatory":false,"details":"8 cụm in đậm (3.22/1.000 từ), 0 emoji"},{"name":"depth_specifics","passed":true,"mandatory":false,"details":"mọi mục đều có chi tiết cụ thể"},{"name":"depth_argument","passed":true,"mandatory":false,"details":"các mục có nhận định và lý lẽ"},{"name":"voice_editorial_stance","passed":true,"mandatory":false,"details":"6 câu nêu nhận định/khuyến nghị có chủ kiến (tối thiểu 2)"},{"name":"voice_self_reference","passed":true,"mandatory":false,"details":"chính kiến nằm trong lập luận, không lạm dụng tự xưng"},{"name":"attribution_verified","passed":true,"mandatory":false,"details":"mọi viện dẫn đều có trong nguồn"},{"name":"ai_review_evidence","passed":false,"mandatory":false,"details":"điểm rất cao không kèm trích dẫn bằng chứng có thật trong bài: Expert Analysis"},{"name":"code_heuristics","passed":true,"mandatory":false,"details":"đạt"},{"name":"editorial_minimum","passed":true,"mandatory":true,"details":"0 tiêu chuẩn biên tập chưa đạt (ngưỡng chặn 3)"}],"failure_reasons":[],"manual_review_items":["Kiểm tra lại các dữ kiện, số liệu và trích dẫn quan trọng với nguồn gốc.","Rà soát nhận định chuyên môn và mọi đoạn code/prompt trước khi xuất bản.","Code chỉ được kiểm tra tĩnh (cú pháp/an toàn) — chưa chạy thử thực tế."]}},{"id":"824f554a7e5f","date":"2027-01-02","slug":"mo-hinh-tools-loop-ai-agent-2026","title":"Mô hình tools in a loop: Bước ngoặt của AI Agent năm 2026","meta_description":"Mô hình tools in a loop biến AI thành agent tự hành thông qua việc gọi công cụ; bài viết phân tích cơ chế, rủi ro bảo mật và cách tối ưu chi phí.","meta_description_length":145,"excerpt":"Phân tích bản chất mô hình tools in a loop trong kỹ thuật phần mềm năm 2026. Bài viết chỉ ra vì sao vòng lặp thực thi quan trọng hơn năng lực chat và cảnh báo rủi ro khi lập trình viên ngừng đọc mã nguồn do AI tạo ra.","category":"ai-news","category_name":"Tin tức AI","track":"daily-news","track_name":"Tin mới trong ngày","tags":["AI và Prompt","Góc nhìn của aHí","AI Agent","Phát triển phần mềm"],"status":"needs_review","trend_score":51.66,"quality_score":83.8,"confidence_score":0.861,"word_count":2849,"created_at":"2027-01-02T08:43:41.565942Z","ai_provider":"gemini","ai_model":"gemini-3.8-flash","source_count":3,"view_count":null,"popularity_method":"neutral_prior","primary_keyword":"mô hình tools in a loop","featured_image_prompt":"A conceptual digital illustration of a glowing AI neural network core connected to a closed-loop system of futuristic gears and code windows. Professional tech aesthetic, dark blue and emerald green color palette, cinematic soft lighting, clean lines, no text or logos, ultra-high resolution.","featured_image_alt":"Minh họa mô hình tools in a loop với các vòng lặp thực thi mã nguồn được kiểm soát bởi các rào chắn bảo mật kỹ thuật số.","suggested_internal_links":[{"lid":"L1","url":"https://www.ahi.id.vn/2026/12/coding-agent-headless-completion-check.html","title":"Cơ chế kiểm tra hoàn thành xác định cho AI coding agent tự động","similarity":0.0895}],"files":{"article.md":"articles/2027-01-02/mo-hinh-tools-loop-ai-agent-2026/article.md","article.html":"articles/2027-01-02/mo-hinh-tools-loop-ai-agent-2026/article.html","metadata.json":"articles/2027-01-02/mo-hinh-tools-loop-ai-agent-2026/metadata.json","research.json":"articles/2027-01-02/mo-hinh-tools-loop-ai-agent-2026/research.json","quality-report.json":"articles/2027-01-02/mo-hinh-tools-loop-ai-agent-2026/quality-report.json"},"extra_files":["articles/2027-01-02/mo-hinh-tools-loop-ai-agent-2026/code/snippet-01.py"],"sources":[{"id":"S1","title":"2026 in LLMs: The year of tools in a loop","url":"https://simonwillison.net/2027/Jan/1/2026-in-llms/","publisher":"Simon Willison's Weblog","type":"news","verified":true},{"id":"S2","title":"citations.md","url":"https://gist.github.com/simonw/32eb136d43ce28649e838d9d06ebe5bf","publisher":"Gist","type":"analysis","verified":true},{"id":"S3","title":"Qwen/Qwen4-35B-A3B · Hugging Face","url":"https://huggingface.co/Qwen/Qwen4-35B-A3B","publisher":"huggingface.co","type":"reference","verified":true}],"quality":{"total":83.8,"threshold":85.0,"passed":false,"status":"needs_review","revision_count":1,"criteria":{"originality_added_value":{"score":12.0,"max":20.0,"rationale":"Bài viết có luận điểm riêng sắc sảo về sự nguy hiểm của ảo tưởng 'nhà máy phần mềm' và đề xuất chiến lược Hybrid Agent cụ thể cho doanh nghiệp, không chỉ dừng lại ở việc thuật lại nguồn. [Python giới hạn 12: phụ thuộc S1 (78%)]"},"factual_accuracy":{"score":20.0,"max":20.0,"rationale":"Mọi dữ kiện về mốc thời gian ra mắt mô hình cuối năm 2026, phân loại của Simon Willison và số liệu doanh thu Anthropic đều khớp chính xác với dossier."},"research_quality":{"score":11.0,"max":15.0,"rationale":"Sử dụng và đối chiếu hiệu quả giữa 3 nguồn (S1 cho xu hướng, S2 cho số liệu tài chính, S3 cho thông số kỹ thuật mô hình mở) để làm dày lập luận. [Python giới hạn 12.75: điểm rất cao nhưng không có trích dẫn bằng chứng kiểm chứng được trong bài] [Python giới hạn 11: 3 nguồn xác minh]"},"expert_analysis":{"score":12.75,"max":15.0,"rationale":"Phân tích sâu cơ chế hoạt động của tools in a loop, giải thích lý do vì sao agent cũ thất bại và nêu rõ hệ quả bậc hai về nợ kỹ thuật khi ngừng đọc mã nguồn. [Python giới hạn 12.75: điểm rất cao nhưng không có trích dẫn bằng chứng kiểm chứng được trong bài]"},"practical_usefulness":{"score":10.0,"max":10.0,"rationale":"Cung cấp ví dụ code Python thực tế, có chú thích chi tiết, giải quyết đúng các vấn đề bảo mật và kiểm soát vòng lặp (timeout, human-in-the-loop)."},"writing_quality":{"score":9.0,"max":10.0,"rationale":"Văn phong mạch lạc, chính kiến mạnh mẽ, hoàn toàn không có sáo ngữ AI hay các cụm từ rào đón vô nghĩa."},"seo_quality":{"score":9.0,"max":10.0,"rationale":"Python: 10/10 (đạt các kiểm tra SEO kỹ thuật); AI: 9/10"}},"checks":[{"name":"metadata_valid","passed":true,"mandatory":true,"details":"metadata hợp lệ"},{"name":"meta_description_length","passed":true,"mandatory":true,"details":"145 ký tự (NFC): Mô hình tools in a loop biến AI thành agent tự hành thông qua việc gọi công cụ; bài viết phân tích cơ chế, rủi ro bảo mật và cách tối ưu chi phí."},{"name":"word_count","passed":true,"mandatory":true,"details":"2849 từ (yêu cầu 1800-3000, đếm theo khoảng trắng)"},{"name":"no_duplicate","passed":true,"mandatory":true,"details":"không trùng lặp"},{"name":"facts_sourced","passed":true,"mandatory":true,"details":"dữ kiện quan trọng đều có nguồn"},{"name":"no_fabricated_citations","passed":true,"mandatory":true,"details":"mọi trích dẫn thuộc Source Registry"},{"name":"code_safe_and_valid","passed":true,"mandatory":true,"details":"1 khối code/prompt đạt kiểm tra tĩnh"},{"name":"no_copyright_violation","passed":true,"mandatory":true,"details":"không phát hiện vi phạm"},{"name":"html_valid_and_safe","passed":true,"mandatory":true,"details":"HTML hợp lệ, an toàn"},{"name":"no_fabricated_experience","passed":true,"mandatory":true,"details":"không bịa đặt trải nghiệm"},{"name":"text_integrity","passed":true,"mandatory":true,"details":"không có ký tự hỏng/chữ viết lạ trong văn xuôi"},{"name":"research_sources","passed":true,"mandatory":true,"details":"3 nguồn xác minh (tối thiểu 2)"},{"name":"ai_reviews_completed","passed":true,"mandatory":true,"details":"đủ kết quả phản biện và chấm điểm của AI"},{"name":"critical_issues_resolved","passed":true,"mandatory":true,"details":"Critical Reviewer không nêu lỗi nghiêm trọng"},{"name":"independent_content","passed":true,"mandatory":true,"details":"bài có lập luận và giá trị riêng, không phải bản viết lại nguồn"},{"name":"no_internal_codes_published","passed":true,"mandatory":true,"details":"bài đăng không còn mã nguồn nội bộ"},{"name":"no_unsafe_html_in_markdown","passed":true,"mandatory":true,"details":"Markdown không chứa HTML nguy hiểm"},{"name":"technical_examples","passed":true,"mandatory":true,"details":"1 khối code, 0 khối prompt"},{"name":"code_placeholders_resolved","passed":true,"mandatory":true,"details":"mọi placeholder [[CODE:Cn]] hợp lệ"},{"name":"promised_examples_present","passed":true,"mandatory":true,"details":"không có câu dẫn tới đoạn mã bị thiếu"},{"name":"prose_structure","passed":true,"mandatory":true,"details":"bài viết bằng đoạn văn có lập luận"},{"name":"topic_relevance","passed":true,"mandatory":true,"details":"bài dùng 6/10 thuật ngữ của chủ đề (60%); thiếu: ipo agents, deep blue, 35b, a3b"},{"name":"topic_focus","passed":true,"mandatory":false,"details":"độ bám chủ đề 60%; thiếu: ipo agents, deep blue, 35b, a3b"},{"name":"no_ai_boilerplate","passed":true,"mandatory":true,"details":"0 sáo ngữ, 0 dấu hiệu văn mẫu (ngưỡng chặn: 2)"},{"name":"no_padding_repetition","passed":true,"mandatory":true,"details":"câu lặp ý: 0% số từ"},{"name":"title_length_advisory","passed":true,"mandatory":false,"details":"đạt"},{"name":"originality_analysis_ratio","passed":true,"mandatory":false,"details":"tỉ lệ câu phân tích/giải thích độc lập = 48% (tối thiểu 35%)"},{"name":"originality_source_balance","passed":false,"mandatory":false,"details":"nguồn được dựa vào nhiều nhất: S1 (78% trích dẫn)"},{"name":"originality_opening","passed":true,"mandatory":false,"details":"mở bài đi vào vấn đề"},{"name":"originality_source_order","passed":true,"mandatory":false,"details":"S2: 7 tên riêng/số liệu xuất hiện theo đúng trình tự của nguồn (bao phủ 12% mốc của nguồn, 15% mốc trong đoạn tương ứng của bài đến từ nguồn này)"},{"name":"published_text_clean","passed":true,"mandatory":false,"details":"không có lỗi trình bày sau khi bỏ mã nguồn"},{"name":"critical_review_major_issues","passed":false,"mandatory":false,"details":"Dữ kiện về việc giảm 'cache footprint' không xuất hiện trong Research Dossier (S3 chỉ nhắc đến 'efficient inference' và 'cost-effectiveness'). Đây là kiến thức nền về kiến trúc DeltaNet nhưng đang được trình bày như một dữ kiện xác thực từ nguồn."},{"name":"technical_examples_quality","passed":true,"mandatory":false,"details":"mẫu nguồn đã chèn: không"},{"name":"style_lists","passed":true,"mandatory":false,"details":"tỉ lệ dòng bullet/đoạn văn = 0.28"},{"name":"style_paragraphs","passed":true,"mandatory":false,"details":"tỉ lệ đoạn một câu = 0.0"},{"name":"style_cliches","passed":true,"mandatory":false,"details":"không có sáo ngữ"},{"name":"style_ai_phrases","passed":true,"mandatory":false,"details":"cụm văn mẫu 1 (0.36/1.000 từ, ngưỡng 8): tầm quan trọng của; sáo ngữ cứng 0"},{"name":"style_opening_closing","passed":true,"mandatory":false,"details":"mở/kết bài và heading cụ thể"},{"name":"style_heading_formula","passed":true,"mandatory":false,"details":"heading không theo khuôn công thức"},{"name":"style_text_diagrams","passed":true,"mandatory":false,"details":"không có sơ đồ khung chữ trang trí"},{"name":"style_sentence_openers","passed":true,"mandatory":false,"details":"3% câu mở bằng từ nối rập khuôn"},{"name":"style_rhetorical_questions","passed":true,"mandatory":false,"details":"1 câu hỏi tu từ, ở 0/5 mục"},{"name":"style_hedging","passed":true,"mandatory":false,"details":"1 cụm rào đón (0.36/1.000 từ)"},{"name":"style_intensifiers","passed":true,"mandatory":false,"details":"8 từ nhấn mạnh/cường điệu (2.89/1.000 từ): hoàn toàn, vượt trội, tuyệt đối"},{"name":"vague_evidence","passed":true,"mandatory":false,"details":"không có viện dẫn mơ hồ kiểu 'nhiều chuyên gia/thực tế cho thấy' thiếu nguồn"},{"name":"technical_terms_sourced","passed":true,"mandatory":false,"details":"mọi tên kỹ thuật trong văn xuôi đều truy được về nguồn hoặc ví dụ của bài"},{"name":"style_formatting","passed":true,"mandatory":false,"details":"8 cụm in đậm (2.89/1.000 từ), 0 emoji"},{"name":"depth_specifics","passed":true,"mandatory":false,"details":"mọi mục đều có chi tiết cụ thể"},{"name":"depth_argument","passed":true,"mandatory":false,"details":"các mục có nhận định và lý lẽ"},{"name":"voice_editorial_stance","passed":true,"mandatory":false,"details":"2 câu nêu nhận định/khuyến nghị có chủ kiến (tối thiểu 2)"},{"name":"voice_self_reference","passed":true,"mandatory":false,"details":"chính kiến nằm trong lập luận, không lạm dụng tự xưng"},{"name":"attribution_verified","passed":true,"mandatory":false,"details":"mọi viện dẫn đều có trong nguồn"},{"name":"ai_review_evidence","passed":false,"mandatory":false,"details":"điểm rất cao không kèm trích dẫn bằng chứng có thật trong bài: Research Quality, Expert Analysis"},{"name":"code_heuristics","passed":true,"mandatory":false,"details":"đạt"},{"name":"editorial_minimum","passed":true,"mandatory":true,"details":"0 tiêu chuẩn biên tập chưa đạt (ngưỡng chặn 3)"}],"failure_reasons":["Quality Score 83.8 \u003c 85"],"manual_review_items":["Kiểm tra lại các dữ kiện, số liệu và trích dẫn quan trọng với nguồn gốc.","Rà soát nhận định chuyên môn và mọi đoạn code/prompt trước khi xuất bản.","Code chỉ được kiểm tra tĩnh (cú pháp/an toàn) — chưa chạy thử thực tế."]}}],"research":[{"date":"2027-01-02","slug":"21-seo-articles-from-2026-worth-reading-again-70ea0a","title":"21 SEO Articles From 2026 Worth Reading Again – My Picks As Managing Editor via @sejournal, @theshelleywalsh","category":"blogger","track":"blogger-template","trend_score":51.38,"status":"insufficient_research","reason":"chỉ 1 nguồn xác minh có toàn văn (\u003c 2) — không viết bài thiếu căn cứ","sources":1,"file":"research/2027-01-02/21-seo-articles-from-2026-worth-reading-again-70ea0a/research.json"},{"date":"2027-01-02","slug":"5-seo-highlights-5-lowlights-remember-from-2026-a2b34d","title":"5 SEO Highlights \u0026 5 Lowlights To Remember From 2026 via @sejournal, @MattGSouthern","category":"blogger","track":"blogger-template","trend_score":51.97,"status":"insufficient_research","reason":"chỉ 1 nguồn xác minh có toàn văn (\u003c 2) — không viết bài thiếu căn cứ","sources":1,"file":"research/2027-01-02/5-seo-highlights-5-lowlights-remember-from-2026-a2b34d/research.json"},{"date":"2027-01-02","slug":"agentic-resource-discovery-1-0-banyan-connecting-agents-703c34","title":"Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data","category":"prompt-engineering","track":"ai-prompt-automation","trend_score":50.95,"status":"skipped","reason":"Topic Analyst loại chủ đề: Nguồn bài viết từ Hugging Face Blog hoàn toàn trống nội dung (không có đoạn trích hoặc tài liệu kỹ thuật chi tiết), không đủ chất liệu thực tế và code/prompt để triển khai bài hướng dẫn theo đúng tiêu chuẩn kỹ thuật khắt khe của tuyến Prompt AI \u0026 Tự động hóa.","sources":9,"file":"research/2027-01-02/agentic-resource-discovery-1-0-banyan-connecting-agents-703c34/research.json"},{"date":"2027-01-02","slug":"ask-hn-what-tools-are-you-using-avoid-c883df","title":"Ask HN: What tools are you using to avoid AI lock in?","category":"ai-news","track":"daily-news","trend_score":59.67,"status":"skipped","reason":"Topic Analyst loại chủ đề: Dù đúng lĩnh vực công nghệ và có tương tác cao (Trend Score 59.67/100), nguồn cung cấp chỉ có duy nhất một câu hỏi diễn đàn bị cắt cụt (độ tin cậy 0.65), hoàn toàn thiếu nội dung 442 bình luận, danh sách công cụ và tài liệu kỹ thuật. Các nhận định về Anthropic, tin đồn cấm","sources":3,"file":"research/2027-01-02/ask-hn-what-tools-are-you-using-avoid-c883df/research.json"},{"date":"2027-01-02","slug":"github-copilot-fly-with-python-at-speed-thought-ed6303","title":"GitHub Copilot: Fly With Python at the Speed of Thought","category":"ai-tools","track":"ai-prompt-automation","trend_score":56.3,"status":"skipped","reason":"Topic Analyst loại chủ đề: nội dung không còn mới/không còn đúng hoặc aHí đã đề cập (Prompt AI \u0026 Tự động hóa) — Chủ đề quá mỏng và mang tính nhập môn đại trà khi nguồn chỉ cung cấp một câu mô tả chung chung, không có mã nguồn, cấu hình, thông số tính năng hay hạn mức cụ thể. Việc viết bài hướng dẫn ","sources":4,"file":"research/2027-01-02/github-copilot-fly-with-python-at-speed-thought-ed6303/research.json"},{"date":"2027-01-02","slug":"how-build-spin-wheel-app-with-html-css-64d5a9","title":"How to Build a Spin the Wheel App with HTML, CSS, and JavaScript","category":"web-design","track":"blogger-template","trend_score":52.35,"status":"insufficient_research","reason":"chỉ 1 nguồn xác minh có toàn văn (\u003c 2) — không viết bài thiếu căn cứ","sources":1,"file":"research/2027-01-02/how-build-spin-wheel-app-with-html-css-64d5a9/research.json"},{"date":"2027-01-02","slug":"how-read-python-mlflow-expectations-typescript-without-losing-c56947","title":"How to Read Python MLflow Expectations in TypeScript Without Losing false","category":"programming","track":"programming-tech","trend_score":59.97,"status":"skipped","reason":"Topic Analyst loại chủ đề: Dữ liệu nguồn quá mỏng với nội dung dở dang chưa đầy 20 từ, thiếu hoàn toàn mã nguồn thực tế, đặc tả phiên bản và cơ chế kỹ thuật cụ thể, không đủ điều kiện đáp ứng tiêu chí bắt buộc của tuyến Kỹ thuật \u0026 Kiến thức lập trình.","sources":3,"file":"research/2027-01-02/how-read-python-mlflow-expectations-typescript-without-losing-c56947/research.json"},{"date":"2027-01-02","slug":"ink-diff-your-ai-moved-code-your-map-d678c8","title":"Ink \u0026 Diff: Your AI Moved the Code. Your Map Didn't.","category":"programming","track":"daily-news","trend_score":50.85,"status":"skipped","reason":"Topic Analyst loại chủ đề: Dữ liệu nguồn quá mỏng khi chỉ có một bài từ DEV Community (độ tin cậy 0.6) cùng đoạn trích mở đầu dạng ghi chú ngắn, thiếu hoàn toàn chi tiết kỹ thuật, mã nguồn, cấu hình hay số liệu kiểm chứng. Không đủ chất liệu xác thực để đầu tư bài phân tích 1.800–3.000 từ mà không s","sources":5,"file":"research/2027-01-02/ink-diff-your-ai-moved-code-your-map-d678c8/research.json"},{"date":"2027-01-02","slug":"iphone-18-pro-max-galaxy-z-fold8-giam-cb7424","title":"iPhone 18 Pro Max, Galaxy Z Fold8 giảm giá tiền triệu dịp cuối năm","category":"tech-stories","track":"ahi-perspective","trend_score":53.74,"status":"skipped","reason":"Topic Analyst loại chủ đề: không có diễn biến mới trong 72 giờ qua — Chủ đề thuần tính tin tức khuyến mãi bán lẻ theo mùa vụ kết hợp tin đồn leaker chưa xác thực, thiếu chiều sâu công nghệ và không đáp ứng tiêu chuẩn phản biện của tuyến Góc nhìn aHí.","sources":5,"file":"research/2027-01-02/iphone-18-pro-max-galaxy-z-fold8-giam-cb7424/research.json"},{"date":"2027-01-02","slug":"ket-xuat-anh-png-4k-ghi-video-mp4-63b649","title":"Kết xuất ảnh PNG 4K và ghi video MP4 kèm âm thanh trực tiếp trên trình duyệt với HTML5 Canvas \u0026 MediaRecorder","category":"web-design","track":"daily-news","trend_score":48.0,"status":"insufficient_research","reason":"chỉ 1 nguồn xác minh có toàn văn (\u003c 2) — không viết bài thiếu căn cứ","sources":1,"file":"research/2027-01-02/ket-xuat-anh-png-4k-ghi-video-mp4-63b649/research.json"},{"date":"2027-01-02","slug":"lam-chu-openapiv2-operation-bai-7-20-vong-0165ee","title":"Làm chủ openapiv2_operation [Bài 7/20] Vòng đời phiên bản API với deprecated — Phân biệt với option deprecated của Protobuf, viết hướng dẫn migration chuẩn và dựng song song /v1 – /v2","category":"programming","track":"daily-news","trend_score":55.84,"status":"insufficient_research","reason":"chỉ 1 nguồn xác minh có toàn văn (\u003c 2) — không viết bài thiếu căn cứ","sources":1,"file":"research/2027-01-02/lam-chu-openapiv2-operation-bai-7-20-vong-0165ee/research.json"},{"date":"2027-01-02","slug":"model-context-protocol-how-it-connects-ai-your-15fa35","title":"Model Context Protocol: How it connects AI to your CRM","category":"prompt-engineering","track":"ai-prompt-automation","trend_score":49.34,"status":"skipped","reason":"Topic Analyst loại chủ đề: Chủ đề cung cấp định nghĩa tổng quan về Model Context Protocol (MCP) nhưng nội dung quá ngắn, thiếu tài liệu kỹ thuật chi tiết, cấu hình code, luồng thực thi cụ thể hoặc hướng dẫn prompt đáp ứng tiêu chuẩn khắt khe của tuyến Prompt AI \u0026 Tự động hóa.","sources":3,"file":"research/2027-01-02/model-context-protocol-how-it-connects-ai-your-15fa35/research.json"},{"date":"2027-01-02","slug":"pestopost-mcp-connect-your-ai-assistant-pestopost-draft-0676be","title":"PestoPost/mcp: Connect your AI assistant to Pestopost: draft, schedule and review social media posts over MCP.","category":"ai-tools","track":"daily-news","trend_score":56.41,"status":"skipped","reason":"Topic Analyst loại chủ đề: Chủ đề bị từ chối vì kho mã nguồn tự xác nhận không chứa mã nguồn ứng dụng mà chỉ lưu mô tả, các bước thiết lập và liên kết tới dịch vụ thương mại hosted (có dấu hiệu quảng bá sản phẩm trá hình trên GitHub). Ngoài ra, chỉ có duy nhất một nguồn từ chính nhà cung cấp nên thi","sources":5,"file":"research/2027-01-02/pestopost-mcp-connect-your-ai-assistant-pestopost-draft-0676be/research.json"},{"date":"2027-01-02","slug":"python-for-data-analysis-a-practical-guide-914b75","title":"Python for Data Analysis: A Practical Guide","category":"programming","track":"programming-tech","trend_score":51.22,"status":"insufficient_research","reason":"chỉ 1 nguồn xác minh có toàn văn (\u003c 2) — không viết bài thiếu căn cứ","sources":1,"file":"research/2027-01-02/python-for-data-analysis-a-practical-guide-914b75/research.json"},{"date":"2027-01-02","slug":"spacex-bi-muon-ai-doi-thu-huan-luyen-1da8fa","title":"SpaceX bị tố 'mượn' AI đối thủ huấn luyện Grok, tỉ phú Elon Musk phản pháo gì?","category":"ai-news","track":"ahi-perspective","trend_score":49.29,"status":"skipped","reason":"Topic Analyst loại chủ đề: Chủ đề mang thiên hướng giật gân và tranh cãi tin đồn một chiều; dữ liệu nguồn cung cấp quá mỏng (chỉ vài dòng tóm tắt) và không có báo cáo hay phân tích kỹ thuật thực chất, không đủ chất liệu để xây dựng bài lập luận sâu 1.800–3.000 từ theo chuẩn tuyến Góc nhìn aHí.","sources":4,"file":"research/2027-01-02/spacex-bi-muon-ai-doi-thu-huan-luyen-1da8fa/research.json"},{"date":"2027-01-02","slug":"what-are-python-wheels-why-should-you-care-28a64d","title":"What Are Python Wheels and Why Should You Care?","category":"programming","track":"programming-tech","trend_score":51.68,"status":"skipped","reason":"Topic Analyst loại chủ đề: nội dung không còn mới/không còn đúng hoặc aHí đã đề cập (Kỹ thuật \u0026 Kiến thức lập trình) — Chủ đề giải thích về Python Wheel là kiến thức nhập môn đại trà đã có hàng trăm tài liệu tương tự, không có phát kiến kỹ thuật mới hay góc tiếp cận chuyên sâu đủ để đầu tư bài viết.","sources":3,"file":"research/2027-01-02/what-are-python-wheels-why-should-you-care-28a64d/research.json"}]},"html":{"3781171ff4dd":"\u003cp\u003eKhi đặt niềm tin vào một mô hình ngôn ngữ lớn, người dùng thường thực hiện một giao kèo ngầm định: đổi lấy sự thông minh của AI bằng dữ liệu cá nhân, với lời hứa rằng chúng sẽ được bảo mật trong một \"chiếc hộp đen\" an toàn. Tuy nhiên, sự cố \u003cstrong\u003erò rỉ dữ liệu Anthropic Sift\u003c/strong\u003e vừa được công bố đã bóc trần một sự thật khắc nghiệt rằng ngay cả những cái tên tự nhận là \"đạo đức nhất\" trong ngành cũng có thể mắc những lỗi quản trị sơ đẳng. Việc Anthropic xác nhận đã gửi nhầm tiêu đề hội thoại, tiêu đề dự án và dữ liệu vị trí người dùng cho bên thứ ba không đơn thuần là một lỗi cấu hình kỹ thuật. Đây là minh chứng cho thấy hãng đã ưu tiên tốc độ tích hợp các công cụ chống gian lận hơn là việc thiết lập các hàng rào kiểm toán chặt chẽ cho luồng dữ liệu đi ra bên ngoài.\u003c/p\u003e\n\u003cp\u003eSự cố kéo dài liên tục từ tháng 6/2024 đến tận tháng 12/2026, ảnh hưởng trực tiếp đến người dùng Claude trên nền tảng web và ứng dụng máy tính. Trong khi cộng đồng mải mê tranh luận về việc liệu nội dung chat có bị dùng để huấn luyện mô hình hay không, thì metadata — thứ vốn được coi là dữ liệu phụ — đã âm thầm chảy về máy chủ của Sift, một đối tác chuyên về ngăn chặn gian lận. Mình cho rằng lỗ hổng này nghiêm trọng vì nó phá vỡ ranh giới giữa dữ liệu vận hành và dữ liệu nội dung, biến những tóm tắt vô hại thành những \"mồi ngon\" để định danh người dùng.\u003c/p\u003e\n\u003ch2\u003eTiêu đề hội thoại không phải là metadata vô hại\u003c/h2\u003e\n\u003cp\u003eSai lầm phổ biến nhất trong quản trị dữ liệu là đánh giá thấp sức mạnh định danh của các tiêu đề tóm tắt. Thực tế, cơ chế của Claude thường tự động tạo tiêu đề dựa trên nội dung prompt đầu tiên của người dùng. Trong nhiều trường hợp, tiêu đề này không chỉ là một tóm tắt ngắn mà còn trích dẫn nguyên văn các đoạn lệnh hoặc chứa các thông tin chỉnh sửa trực tiếp mang tính riêng tư cao. Nếu bạn mở đầu bằng một yêu cầu nhạy cảm liên quan đến chiến lược kinh doanh hay dữ liệu nhân sự, tiêu đề cuộc trò chuyện sẽ lưu giữ chính xác những từ khóa cốt lõi đó.\u003c/p\u003e\n\u003cp\u003eHệ quả của việc này là ranh giới giữa metadata (dữ liệu về dữ liệu) và PII (thông tin định danh cá nhân) gần như biến mất. Anthropic thừa nhận rằng tiêu đề hội thoại có thể mang theo các chủ đề về sức khỏe, pháp lý hoặc tài chính. Khi các tiêu đề này được gửi đến Sift, chúng không còn nằm trong phạm vi bảo vệ của triết lý \"Constitutional AI\" mà Anthropic quảng bá. Dù nội dung chi tiết của cuộc hội thoại không bị gửi đi, nhưng chỉ riêng tiêu đề cũng đủ để phác họa lên mục đích sử dụng, danh tính và các vấn đề mà người dùng đang cố gắng giải quyết.\u003c/p\u003e\n\u003cp\u003eMột rủi ro kỹ thuật khác nằm ở các địa chỉ URL của trang web Claude. Khi người dùng truy cập từ một liên kết có chứa prompt điền sẵn, chính địa chỉ URL đó đã mang theo nội dung prompt và bị gửi thẳng đến máy chủ bên thứ ba. Tại giao diện Claude Console, các tham số tìm kiếm, bộ lọc sử dụng hoặc đoạn mở đầu của prompt trong Playground cũng nằm trong danh sách rò rỉ dữ liệu. Đối với các nhóm làm việc chuyên sâu, đây là một lỗ hổng phơi nhiễm thông tin nghiêm trọng vì URL thường được các hệ thống mặc định coi là dữ liệu vận hành an toàn và ít khi được mã hóa hoặc ẩn danh triệt để trước khi chuyển tiếp.\u003c/p\u003e\n\u003ch2\u003eSự thất bại của hệ thống kiểm toán trong hơn hai năm\u003c/h2\u003e\n\u003cp\u003eMốc thời gian rò rỉ kéo dài hơn 30 tháng là một con số gây sốc, đặt ra câu hỏi lớn về năng lực thực thi quy trình bảo mật của Anthropic. Đối với một công ty công nghệ ở quy mô này, các chu kỳ kiểm toán dữ liệu và tuân thủ (compliance) thường diễn ra định kỳ 6 tháng hoặc hàng năm. Việc một lỗi cấu hình SDK dẫn đến gửi nhầm dữ liệu nhạy cảm tồn tại từ giữa năm 2024 đến tận cuối năm 2026 cho thấy quy trình hậu kiểm luồng dữ liệu (data egress) đã bị bỏ qua hoặc thực hiện một cách hời hợt.\u003c/p\u003e\n\u003cp\u003eSự cố này không phải là trường hợp đơn lẻ. Trước đó, vụ việc mang tên \"Umber Finch\" cũng đã gây xôn xao khi ứng dụng Claude Desktop bị phát hiện thu thập dữ liệu máy tính người dùng nhằm ngăn chặn việc bán lại tài khoản. Khi kết nối hai sự việc, có thể thấy một mô hình hành vi nhất quán: Anthropic sẵn sàng thu thập và chia sẻ nhiều dữ liệu hơn mức cần thiết để bảo vệ mô hình kinh doanh của mình. Trong trường hợp với Sift, việc ưu tiên ngăn chặn tài khoản giả mạo đã khiến hãng lỏng tay trong việc kiểm soát các trường dữ liệu được đẩy đi qua SDK của đối tác.\u003c/p\u003e\n\u003cp\u003eĐáng chú ý là các dịch vụ dành cho doanh nghiệp lớn và nhà phát triển như Claude API, Amazon Bedrock hay Google Vertex AI hoàn toàn không bị ảnh hưởng. Điều này cho thấy Anthropic có đủ năng lực kỹ thuật để thiết kế những hệ thống cô lập dữ liệu chuẩn mực. Tuy nhiên, sự khác biệt trong tiêu chuẩn bảo mật giữa nhóm người dùng Enterprise và nhóm dùng bản Web/Desktop cho thấy một sự phân cấp rõ rệt. Người dùng cá nhân và doanh nghiệp nhỏ đang phải đối mặt với mức độ rủi ro cao hơn khi dữ liệu của họ bị biến thành đối tượng cho các công cụ chống gian lận của bên thứ ba mà không có sự kiểm soát tương xứng.\u003c/p\u003e\n\u003ch2\u003eKhi mục tiêu chống gian lận lấn át quyền riêng tư\u003c/h2\u003e\n\u003cp\u003eSift là một đơn vị cung cấp giải pháp Digital Trust \u0026amp; Safety, sử dụng máy học để phân tích hàng tỷ tín hiệu nhằm xác định hành vi gian lận. Thông thường, để xác định một tài khoản là giả mạo hay có hành vi thanh toán bất thường, các hệ thống chỉ cần dữ liệu về vân tay thiết bị, địa chỉ IP hoặc lịch sử giao dịch. Việc Anthropic gửi thêm cả tiêu đề dự án và tọa độ GPS chính xác của người dùng di động rõ ràng vượt xa nhu cầu xác thực thông thường.\u003c/p\u003e\n\u003cp\u003eDữ liệu vị trí là một trong những loại thông tin nhạy cảm nhất. Anthropic thừa nhận rằng Sift có thể đã thu thập tọa độ chính xác từ các phiên bản ứng dụng di động phát hành từ tháng 9/2025 đến tháng 7/2026 đối với những người dùng đã cấp quyền truy cập vị trí. Mặc dù hãng khẳng định Sift không cần dữ liệu này và việc gửi đi là một sai sót, nhưng sự thật là dữ liệu đã rời khỏi tầm kiểm soát của hãng. Điều này tạo ra một rủi ro pháp lý và an ninh cho người dùng, đặc biệt là khi việc thu thập diễn ra âm thầm cho một mục đích khác hoàn toàn với tính năng của ứng dụng.\u003c/p\u003e\n\u003cp\u003eMột phản biện có thể đưa ra là: \"Tiêu đề chat chỉ là bản tóm tắt tự động, không chứa toàn bộ nội dung nên mức độ rủi ro thấp\". Tuy nhiên, lập luận này bỏ qua thực tế rằng các thuật toán tóm tắt của AI thường cô đọng những gì quan trọng nhất. Một tiêu đề như \"Phân tích lỗ hổng mã nguồn dự án ngân hàng A\" chứa đựng giá trị thông tin đủ lớn để trở thành mục tiêu cho các cuộc tấn công lừa đảo có chủ đích. Hiện tại, lời hứa xóa dữ liệu của Sift vẫn chỉ là tuyên bố đơn phương và chưa có bất kỳ báo cáo kiểm toán độc lập nào xác nhận quá trình này đã hoàn tất. Sự phụ thuộc vào lòng tin của bên thứ ba là điểm yếu chí tử trong mô hình bảo mật của Anthropic hiện nay.\u003c/p\u003e\n\u003ch2\u003eCách người dùng Việt Nam đánh giá mức độ phơi nhiễm thông tin\u003c/h2\u003e\n\u003cp\u003eVới cộng đồng người dùng Claude tại Việt Nam — những người thường xuyên dùng AI để lập trình, viết lách hoặc xử lý dữ liệu kinh doanh — sự cố này yêu cầu một cuộc rà soát thủ công thay vì chỉ chờ đợi các thông báo tự động. Dưới đây là các bước hành động cụ thể để giảm thiểu rủi ro:\u003c/p\u003e\n\u003cp\u003e\u003cstrong\u003eKiểm tra và cập nhật ứng dụng di động\u003c/strong\u003e\nNgười dùng trên iOS và Android bắt buộc phải cập nhật ứng dụng Claude lên phiên bản \u003ccode\u003e1.260709\u003c/code\u003e hoặc cao hơn ngay lập tức. Đây là phiên bản được xác nhận đã loại bỏ cơ chế chia sẻ dữ liệu vị trí và tiêu đề sai sót cho Sift. Nếu bạn đang dùng ứng dụng bản cũ và đã từng cấp quyền vị trí cho Claude trong khoảng thời gian từ tháng 9/2025 đến tháng 7/2026, hãy mặc định rằng dữ liệu vị trí của mình đã nằm trong máy chủ của bên thứ ba.\u003c/p\u003e\n\u003cp\u003e\u003cstrong\u003eLàm sạch tiêu đề Dự án và Artifact\u003c/strong\u003e\nDữ liệu rò rỉ không chỉ dừng lại ở các cuộc trò chuyện đơn lẻ mà bao gồm cả tiêu đề các Dự án (Projects) và Artifact. Đây thường là những nơi lưu trữ thông tin có tính hệ thống và nhạy cảm hơn nhiều so với một phiên chat ngẫu nhiên.\n- Hãy rà soát lại danh sách tiêu đề trong mục Project. Nếu tiêu đề chứa tên khách hàng, mã dự án nội bộ hoặc các thông số kỹ thuật mật, hãy thực hiện đổi tên chúng thành các cụm từ trung tính (ví dụ: \"Tài liệu 01\", \"Code Test\").\n- Với người dùng bản Web, hãy làm mới toàn bộ các tab trình duyệt đang mở và khởi động lại ứng dụng Desktop để các cập nhật về cấu hình bảo mật mới nhất được thực thi.\u003c/p\u003e\n\u003cp\u003e\u003cstrong\u003eHạn chế quyền truy cập và thay đổi thói quen dùng Playground\u003c/strong\u003e\nNếu bạn là nhà phát triển thường xuyên sử dụng Claude Console, hãy ngừng việc chia sẻ các liên kết Playground chứa nội dung nhạy cảm, vì prompt có thể xuất hiện trực tiếp trong URL. Đối với những người dùng thực sự cần mức độ bảo mật cao cho dữ liệu kinh doanh tại Việt Nam, mình khuyến nghị chuyển sang sử dụng Claude thông qua Amazon Bedrock hoặc Google Vertex AI. Các nền tảng này đã được xác nhận hoàn toàn không nằm trong phạm vi ảnh hưởng của sự cố rò rỉ metadata sang Sift.\u003c/p\u003e\n\u003ch2\u003eXây dựng hàng rào dữ liệu cho các sản phẩm SaaS\u003c/h2\u003e\n\u003cp\u003eSự cố của Anthropic để lại bài học xương máu cho các lập trình viên và doanh nghiệp phần mềm về rủi ro từ các SDK bên thứ ba. Tình trạng \"SDK Over-collection\" — nơi các thư viện chống gian lận hoặc phân tích hành vi thu thập quá mức dữ liệu — là một vấn đề phổ biến khi nhà phát triển chọn cách tích hợp nhanh bằng các cấu hình mặc định.\u003c/p\u003e\n\u003cp\u003eĐể tránh lặp lại sai lầm này, nguyên tắc hàng đầu là áp dụng \"Whitelisting\" (danh sách trắng) dữ liệu đầu ra. Thay vì gửi toàn bộ đối tượng người dùng cho đối tác, lập trình viên cần xây dựng một hàm lọc để chỉ trích xuất những trường dữ liệu tối thiểu cần thiết cho việc nhận diện gian lận. Dưới đây là ví dụ minh họa cách thiết lập một lớp bảo vệ dữ liệu trước khi đẩy sang SDK của bên thứ ba:\u003c/p\u003e\n\u003cpre class=\"js\"\u003e\u003ccode\u003e/**\n * Ví dụ minh họa cơ chế lọc dữ liệu (Data Sanitization) \n * Nhằm ngăn chặn rò rỉ metadata nhạy cảm sang SDK chống gian lận.\n */\n\nconst userSessionData = {\n    userId: \"user_vn_2027\",\n    sessionToken: \"abc-123-xyz\",\n    // Tiêu đề chứa thông tin dự án nhạy cảm - CẦN LOẠI BỎ\n    chatTitle: \"Thiết kế hệ thống thanh toán cho ngân hàng nội địa\", \n    // Tọa độ GPS chính xác - CẦN LOẠI BỎ\n    location: { lat: 10.762622, lng: 106.660172, precision: \"high\" },\n    deviceInfo: {\n        ip: \"14.161.x.x\",\n        userAgent: \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)...\"\n    }\n};\n\n/**\n * Hàm tạo đối tượng dữ liệu an toàn cho đối tác (như Sift)\n * Chỉ giữ lại các trường phục vụ mục đích chống gian lận.\n */\nfunction filterDataForVendor(rawSession) {\n    return {\n        \"$user_id\": rawSession.userId,\n        \"$session_id\": rawSession.sessionToken,\n        \"$ip\": rawSession.deviceInfo.ip,\n        // Chỉ gửi thông tin trình duyệt để định danh thiết bị\n        \"$browser\": {\n            \"$user_agent\": rawSession.deviceInfo.userAgent\n        },\n        // KHÔNG bao gồm chatTitle hay location chính xác.\n        // Thay thế bằng mã quốc gia nếu thực sự cần dữ liệu địa lý.\n        \"$site_country\": \"VN\" \n    };\n}\n\nconst safePayload = filterDataForVendor(userSessionData);\n\n// Sau khi lọc, payload mới chỉ chứa các thông tin định danh thiết bị cơ bản.\n// vendorSDK.track(\"$login_attempt\", safePayload);\n\nconsole.log(\"Payload đã lọc an toàn:\", JSON.stringify(safePayload, null, 2));\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e\u003cem\u003eMã minh họa — đã kiểm tra cấu trúc cơ bản (cân bằng ngoặc/thẻ), chưa chạy thử trong môi trường thực tế.\u003c/em\u003e\u003c/p\u003e\n\u003cp\u003eĐoạn mã trên thể hiện tư duy \"Privacy by Design\" (Quyền riêng tư từ khâu thiết kế). Bằng cách chủ động định nghĩa những gì được phép rời khỏi hệ thống, bạn sẽ loại bỏ được rủi ro rò rỉ dữ liệu \"vô tình\" giống như Anthropic đã gặp phải với các trường \u003ccode\u003echat_title\u003c/code\u003e hay \u003ccode\u003eproject_title\u003c/code\u003e. Việc gửi dữ liệu vị trí chỉ nên dừng lại ở mức quốc gia hoặc thành phố dựa trên IP, thay vì gửi tọa độ GPS chính xác vốn không cần thiết cho phần lớn các tác vụ chống gian lận thương mại.\u003c/p\u003e\n\u003cp\u003eSau cùng, sự an toàn của người dùng trong kỷ nguyên AI không đến từ những lời hứa đạo đức mà đến từ sự kỷ luật kỹ thuật. Việc để rò rỉ dữ liệu kéo dài hơn hai năm cho thấy một lỗ hổng trong văn hóa bảo mật của Anthropic: họ đã quá tin tưởng vào các cấu hình mặc định của đối tác mà quên mất việc kiểm toán luồng dữ liệu của chính mình. Đối với người dùng, sự cố này là lời nhắc nhở rằng không có dữ liệu nào là \"vô hại\" khi nó nằm trên máy chủ của bên thứ ba. Cách bảo vệ tốt nhất vẫn là sự chủ động: kiểm soát nội dung tiêu đề, hạn chế quyền vị trí và luôn duy trì trạng thái cập nhật cao nhất cho mọi công cụ công nghệ đang sử dụng.\u003c/p\u003e\n\u003chr\u003e\n\u003ch3\u003eCâu hỏi thường gặp (FAQ)\u003c/h3\u003e\n\u003cp\u003e\u003cstrong\u003eDữ liệu nội dung chat của tôi có bị rò rỉ cho Sift không?\u003c/strong\u003e\nAnthropic khẳng định rằng nội dung hội thoại đầy đủ hoàn toàn không bị chia sẻ. Tuy nhiên, vì tiêu đề chat được tạo ra bằng cách tóm tắt hoặc trích dẫn trực tiếp từ prompt, một phần nội dung nhạy cảm của bạn vẫn có thể đã nằm trong tiêu đề và bị gửi đi.\u003c/p\u003e\n\u003cp\u003e\u003cstrong\u003eTôi dùng Claude qua API của doanh nghiệp thì có bị ảnh hưởng không?\u003c/strong\u003e\nKhông. Theo thông báo chính thức, các dịch vụ dành cho doanh nghiệp và nhà phát triển bao gồm Claude API, Amazon Bedrock, Google Vertex AI và Microsoft Foundry không bị ảnh hưởng bởi sự cố này.\u003c/p\u003e\n\u003cp\u003e\u003cstrong\u003eLàm sao để biết Sift đã thực sự xóa dữ liệu của tôi?\u003c/strong\u003e\nHiện tại, việc xóa dữ liệu đang được thực hiện theo cam kết giữa Anthropic và Sift. Tuy nhiên, chưa có bất kỳ báo cáo kiểm toán độc lập hay bằng chứng kỹ thuật nào được công bố để xác nhận quá trình xóa bỏ đã hoàn tất.\u003c/p\u003e\n\u003cp\u003e\u003cstrong\u003eTôi có nên tiếp tục cấp quyền vị trí cho ứng dụng Claude?\u003c/strong\u003e\nTrừ khi bạn có nhu cầu cụ thể cần AI biết vị trí chính xác (như tìm kiếm địa điểm xung quanh), bạn nên tắt quyền vị trí cho Claude trong cài đặt hệ thống của iOS/Android để đảm bảo an toàn tuyệt đối, tránh việc dữ liệu này bị các SDK bên thứ ba thu thập sai mục đích.\u003c/p\u003e\n\u003ch2\u003eNguồn tham khảo\u003c/h2\u003e\n\u003col\u003e\n\u003cli\u003e\u003ca href=\"https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider\" rel=\"noopener\" target=\"_blank\"\u003eChat titles and location data erroneously shared with our fraud prevention provider\u003c/a\u003e — Claude Help Center, 01/01/2027\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"https://securityaffairs.com/206990/cyber-crime/anthropic-admits-sharing-claude-users-chat-titles-and-location-data-with-fraud-detection-vendor.html\" rel=\"noopener\" target=\"_blank\"\u003eAnthropic Admits Sharing Claude Users’ Chat Titles and Location Data With Fraud Detection Vendor\u003c/a\u003e — Security Affairs, 01/01/2027\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"https://www.xda-developers.com/anthropic-claims-that-it-erroneously-shared-claude-chat-names-and-locations-with-sift/\" rel=\"noopener\" target=\"_blank\"\u003eAnthropic claims that it “erroneously shared” Claude chat names and locations with Sift\u003c/a\u003e — XDA, 02/01/2027\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"https://www.gadgetreview.com/anthropic-shared-claude-chat-titles-with-fraud-vendor-for-over-two-years\" rel=\"noopener\" target=\"_blank\"\u003eAnthropic Shared Claude Chat Titles With Fraud Vendor for Over Two Years\u003c/a\u003e — Gadget Review, 01/01/2027\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"https://www.el-balad.com/17081979\" rel=\"noopener\" target=\"_blank\"\u003eAnthropic user data sent to outside firm: what was shared\u003c/a\u003e — El-Balad.com, 01/01/2027\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"https://developers.sift.com/docs\" rel=\"noopener\" target=\"_blank\"\u003eFraud Detection Service Integration Docs | Sift\u003c/a\u003e — sift.com, 01/01/2024\u003c/li\u003e\n\u003c/ol\u003e\n\u003cp\u003e\u003cem\u003eBài viết được aHí biên tập với sự hỗ trợ của công cụ AI trong khâu nghiên cứu và soạn thảo; các nguồn tham khảo được liệt kê ở cuối bài.\u003c/em\u003e\u003c/p\u003e\n","824f554a7e5f":"\u003cp\u003eKhi nhìn vào một đoạn mã do mô hình ngôn ngữ lớn sinh ra chạy trơn tru ngay lần đầu, cảm giác ấn tượng ban đầu rất dễ làm chúng ta bỏ qua câu hỏi cốt lõi: hệ thống nào vừa thực sự thực thi các bước kiểm thử, bắt lỗi và sửa sai để cho ra kết quả đó? Thực tế kỹ thuật của năm 2026 đã chứng minh rằng việc biến AI thành công cụ phát triển phần mềm hữu dụng không nằm ở việc nới rộng dung lượng prompt hay các lượt hội thoại thông thường, mà hoàn toàn phụ thuộc vào việc triển khai \u003cstrong\u003emô hình tools in a loop\u003c/strong\u003e.\u003c/p\u003e\n\u003cp\u003eKhi các bài tổng kết công nghệ cuối năm 2026 định hình lại vai trò của coding agent, ranh giới giữa một trợ lý ảo trả lời câu hỏi và một thực thể tự hành đã trở nên rõ ràng hơn bao giờ hết. Tuy nhiên, sự dịch chuyển này không đồng nghĩa với việc chúng ta có thể phó mặc mã nguồn cho một cỗ máy tự động khép kín. Giá trị cốt lõi của agent nằm ở khung kiểm soát phản hồi và rào chắn kiểm toán do con người thiết lập; buông lỏng việc đọc mã để theo đuổi ảo tưởng tự động hóa cực đoan sẽ chỉ dẫn thẳng tới thảm họa nợ kỹ thuật và bảo mật.\u003c/p\u003e\n\u003ch2\u003eCơ chế vòng lặp công cụ đã thay đổi căn bản cách AI viết phần mềm\u003c/h2\u003e\n\u003cp\u003eBản chất của một mô hình ngôn ngữ lớn khi đứng độc lập chỉ là một bộ dự đoán token tiếp theo dựa trên phân phối xác suất. Nếu một chatbot sinh mã đưa ra một hàm sai cú pháp hoặc dùng một thư viện không tồn tại, phiên trò chuyện một lượt sẽ kết thúc ngay tại điểm lỗi đó và đẩy toàn bộ gánh nặng sửa sai sang lập trình viên. Cơ chế tools in a loop đảo ngược hoàn toàn quy trình này bằng cách biến mô hình thành một bộ điều phối suy luận nằm bên trong một vòng lặp kín.\u003c/p\u003e\n\u003cp\u003eTrong kiến trúc này, mô hình không trả lời trực tiếp cho người dùng mà tương tác với môi trường bên ngoài thông qua các lời gọi hàm có cấu trúc rõ ràng. Toàn bộ quy trình vận hành theo bốn bước liên tục:\n1. Xác định dự định hành động dựa trên bối cảnh hiện tại.\n2. Phát lệnh gọi công cụ chuyên biệt (đọc tệp tin, chỉnh sửa tệp, chạy lệnh terminal hoặc truy vấn cơ sở dữ liệu).\n3. Đọc dữ liệu phản hồi trả về từ môi trường (mã lỗi trình biên dịch, thông báo ngoại lệ, kết quả chạy unit test).\n4. Cân chỉnh lại suy luận nội bộ và tiếp tục vòng lặp cho đến khi thỏa mãn điều kiện dừng.\u003c/p\u003e\n\u003cp\u003eSự chuyển dịch này lý giải vì sao các thử nghiệm agent trước đây thường thất bại trong các dự án phần mềm thực tế. Một mô hình dù có số lượng tham số khổng lồ đến đâu cũng nhanh chóng đi chệch hướng nếu phải tự suy diễn toàn bộ tiến trình hàng chục bước mà không có phản hồi thực tế từ môi trường.\u003c/p\u003e\n\u003cp\u003eAndrej Karpathy từng nhận định vào ngày 26/02/2026 rằng các coding agent đã tạo ra bước nhảy vọt kể từ tháng 12/2025 không chỉ nhờ chất lượng mô hình mà chủ yếu nhờ tính mạch lạc dài hạn và sự kiên trì vượt qua các tác vụ lớn. Khi mô hình có khả năng kiên trì lặp lại các thao tác thử sai, đọc kết quả biên dịch và tự viết lại các hàm hỏng, nó vượt qua rào cản mất dấu mục tiêu vốn là điểm yếu cố hữu của các hệ thống cũ. Điều này đòi hỏi kỹ sư phần mềm phải thay đổi trọng tâm: thay vì cố gắng trau chuốt từng câu chữ trong prompt, công việc quan trọng hơn nhiều là thiết kế một bộ công cụ phản hồi chuẩn xác để mô hình tự kiểm chứng hành động của chính nó.\u003c/p\u003e\n\u003ch2\u003eTừ agent-class đến imagination-class: Ba nấc thang tiến hóa của mô hình biên giới\u003c/h2\u003e\n\u003cp\u003eNhìn lại bức tranh công nghệ năm 2026, Simon Willison đã hệ thống hóa sự phát triển của các mô hình ngôn ngữ phục vụ agent qua ba cột mốc then chốt. Sự phân định này phản ánh mức độ tự chủ của mô hình bên trong vòng lặp công cụ:\u003c/p\u003e\n\u003cp\u003eCột mốc đầu tiên xuất hiện vào khoảng tháng 11/2025 với sự ra đời của các mô hình cấp độ tác nhân (agent-class). Đây là những mô hình đầu tiên có khả năng duy trì mục tiêu đủ ổn định để các khung thực thi agent trở thành công cụ làm việc đáng tin cậy hằng ngày của giới kỹ thuật phần mềm. Ở cấp độ này, mô hình vẫn cần bài toán được cấu trúc tương đối chặt chẽ, nhưng nó đã biết cách tương tác với công cụ để hoàn thành từng phân đoạn công việc mà không bị lạc dòng suy luận.\u003c/p\u003e\n\u003cp\u003eNấc thang thứ hai được ghi nhận vào tháng 06/2026 với nhóm mô hình cấp độ mục tiêu (goal-class). Điểm khác biệt của nhóm này là tính chủ động bền bỉ: khi được giao một mục tiêu tổng thể và các công cụ cần thiết, chúng có thể áp dụng chiến lược dò tìm liên tục để đạt được kết quả mà không cần con người mớm từng bước trung gian.\u003c/p\u003e\n\u003cp\u003eBước nhảy vọt tiếp theo dồn vào quý 4/2026 với sự xuất hiện của nhóm mô hình cấp độ sáng tạo (imagination-class), dẫn đầu bởi Gemini 4 Neon của Google (18/11/2026), GPT-6.3 Astra của OpenAI (11/12/2026) và Claude Opus 5.6 của Anthropic (21/12/2026). Cùng thời điểm ngày 31/12/2026, SpaceX công bố mô hình Grok 5 dù chưa phát hành rộng rãi tính đến ngày 01/01/2027. Điểm cốt lõi khiến nhóm mô hình cuối năm 2026 được xếp vào cấp độ sáng tạo không nằm ở điểm số benchmark văn bản đơn thuần, mà ở khả năng tự ngoại suy các mục tiêu chi tiết từ những mô tả nghiệp vụ mơ hồ.\u003c/p\u003e\n\u003cp\u003eQuan trọng hơn, các mô hình này bắt đầu thể hiện năng lực phối hợp đa agent (swarm), nơi các agent tự phân chia vai trò, tự viết prompt cho nhau và giám sát lẫn nhau qua các vòng lặp độc lập. Một agent có thể đóng vai trò lập trình viên viết tính năng, trong khi một agent khác vận hành song song để viết test case và cố gắng tìm cách bẻ gãy mã nguồn đó trước khi hợp nhất.\u003c/p\u003e\n\u003ch2\u003eCạm bẫy 'nhà máy phần mềm': Cái giá của việc ngừng đọc mã nguồn\u003c/h2\u003e\n\u003cp\u003eSự trỗi dậy của các vòng lặp tự động hóa đã làm nảy sinh một quan điểm cực đoan về quy trình phát triển. Vào tháng 02/2026, StrongDM đã công bố mô hình \"nhà máy phần mềm\" với tuyên bố rằng lập trình viên hiện đại không chỉ không cần viết code mà thậm chí không cần đọc lại mã do AI tạo ra. Lập luận của trường phái này cho rằng nếu agent có thể tự viết mã, tự chạy bộ kiểm thử và tự triển khai, thì mã nguồn chỉ đơn thuần là một tầng trung gian tạm thời, tương tự như mã máy (assembly) được tạo ra từ trình biên dịch.\u003c/p\u003e\n\u003cp\u003eQuan điểm này bỏ qua bản chất thực sự của việc duy trì một hệ thống phần mềm lâu dài. Vòng lặp công cụ tự động được tối ưu hóa để thỏa mãn các điều kiện dừng mà nó được cung cấp. Nếu điều kiện dừng chỉ là \"vượt qua toàn bộ unit test hiện có\", mô hình hoàn toàn có thể chọn các giải pháp cục bộ, cắt góc kiến trúc hoặc đưa vào các khối mã giả định (mock) vụng về chỉ để bộ kiểm thử chuyển sang màu xanh. Kết quả là mã nguồn tích tụ nợ kỹ thuật vô hình với tốc độ mà không một đội ngũ con người nào có thể theo kịp.\u003c/p\u003e\n\u003cp\u003eHệ quả nghiêm trọng hơn nằm ở phương diện an ninh mạng. Khi các agent liên tục gọi công cụ trong vòng lặp kín để tạo và vá phần mềm, chúng đồng thời phát tán các lỗ hổng bảo mật mới vào kho mã. Một đoạn mã vượt qua toàn bộ bài kiểm tra chức năng vẫn có thể chứa lỗi tràn bộ đệm, rò rỉ quyền truy cập hoặc cấu hình sai cơ chế mã hóa.\u003c/p\u003e\n\u003cp\u003eMột phản biện thường gặp cho rằng các mô hình cấp độ sáng tạo cuối năm 2026 như Claude Opus 5.6, GPT-6.3 Astra hay Gemini 4 Neon đã có khả năng suy luận vượt trội để tự rà soát bảo mật. Tuy nhiên, suy luận của mô hình chỉ vận hành trên những giả định mà nó nhìn thấy trong cửa sổ ngữ cảnh. Nó không thể nhận biết được các rủi ro phát sinh từ sự tương thích ngầm giữa các dịch vụ phân tán, hoặc những thay đổi tinh vi trong hạ tầng production.\u003c/p\u003e\n\u003cp\u003eNếu kỹ sư phần mềm hoàn toàn từ bỏ việc đọc mã, năng lực gỡ lỗi của đội ngũ sẽ dần bị triệt tiêu. Khi một sự cố ngoài biên xảy ra trên môi trường thực tế làm sập dịch vụ, không ai trong tổ chức còn đủ hiểu biết về cấu trúc bên dưới để can thiệp kịp thời. Bạn có thể tham khảo thêm về \u003ca href=\"https://www.ahi.id.vn/2026/12/coding-agent-headless-completion-check.html\"\u003eCơ chế kiểm tra hoàn thành xác định cho AI coding agent tự động\u003c/a\u003e để hiểu rõ tầm quan trọng của việc lượng hóa ranh giới kiểm thử thay vì tin tưởng tuyệt đối vào khả năng tự đánh giá của mô hình.\u003c/p\u003e\n\u003cblockquote\u003e\n\u003cp\u003eKhi lập trình viên ngừng đọc mã nguồn, họ không chỉ ủy quyền việc gõ phím cho AI, mà đang âm thầm từ bỏ quyền kiểm soát kiến trúc và trách nhiệm bảo mật của toàn bộ hệ thống.\u003c/p\u003e\n\u003c/blockquote\u003e\n\u003ch2\u003eGiải bài toán chi phí token bằng kiến trúc vòng lặp lai\u003c/h2\u003e\n\u003cp\u003eMặc dù vòng lặp công cụ mang lại hiệu quả vượt bậc, việc duy trì các tiến trình tự hành liên tục đặt ra một bài toán kinh tế nan giải. Mỗi vòng lặp của agent đều tiêu tốn một lượng token khổng lồ: toàn bộ lịch sử công cụ, kết quả phản hồi của terminal và nội dung các tệp mã nguồn phải liên tục được nạp ngược lại vào ngữ cảnh của mô hình.\u003c/p\u003e\n\u003cp\u003eQuy mô tiêu thụ tài nguyên này được phản ánh rõ rệt qua tình hình tài chính của các nhà cung cấp mô hình biên giới. Theo bản cáo bạch gửi Ủy ban Giao dịch và Chứng khoán Hoa Kỳ (SEC), doanh thu định kỳ quy năm (run-rate revenue) của Anthropic đã đạt khoảng 81 tỷ USD vào ngày 31/10/2026, tăng vọt từ mốc xấp xỉ 1 tỷ USD vào đầu năm 2025 và khoảng 71 tỷ USD vào cuối tháng 9/2026. Sự bùng nổ doanh thu này là minh chứng trực tiếp cho thấy các doanh nghiệp đang bơm một lượng tiền khổng lồ vào các API thương mại để duy trì các vòng lặp coding agent vận hành liên tục.\u003c/p\u003e\n\u003cp\u003eNếu phụ thuộc hoàn toàn vào các mô hình thương mại đắt đỏ như GPT-6.3 Astra hay Claude Opus 5.6 cho mọi tác vụ từ nhỏ đến lớn, chi phí vận hành sẽ nhanh chóng trở thành gánh nặng không thể gánh vác. Giải pháp bền vững cho các nhóm kỹ thuật là áp dụng kiến trúc vòng lặp lai (hybrid harness), kết hợp sức mạnh suy luận của mô hình biên giới với tính kinh tế của các mô hình mở chuyên dụng.\u003c/p\u003e\n\u003cp\u003eỞ phân khúc mô hình mở, mô hình Qwen4-35B-A3B ra mắt vào đầu tháng 12/2026 là một bước tiến đáng chú ý. Mô hình này kết hợp kiến trúc giữa Gated DeltaNet và Sparse Attention với tổng cộng 35 tỷ tham số nhưng chỉ kích hoạt 3 tỷ tham số theo dạng MoE (Mixture of Experts). Cấu trúc này cho phép mô hình hỗ trợ cửa sổ ngữ cảnh lên tới 1.048.576 token với dung lượng bộ nhớ đệm (cache footprint) giảm thiểu đáng kể, tối ưu hóa cho các tác vụ agent dài hạn đòi hỏi duy trì lượng lịch sử thực thi lớn.\u003c/p\u003e\n\u003ctable\u003e\n\u003cthead\u003e\n\u003ctr\u003e\n\u003cth\u003eTiêu chí\u003c/th\u003e\n\u003cth\u003eMô hình biên giới thương mại (Frontier API)\u003c/th\u003e\n\u003cth\u003eMô hình mở tối ưu cục bộ (như Qwen4-35B-A3B)\u003c/th\u003e\n\u003c/tr\u003e\n\u003c/thead\u003e\n\u003ctbody\u003e\n\u003ctr\u003e\n\u003ctd\u003e\u003cstrong\u003eVai trò chính\u003c/strong\u003e\u003c/td\u003e\n\u003ctd\u003eLập kế hoạch kiến trúc, phân tích bài toán mơ hồ\u003c/td\u003e\n\u003ctd\u003eChạy vòng lặp kiểm thử, sửa lỗi cú pháp, refactor\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003e\u003cstrong\u003eChi phí token\u003c/strong\u003e\u003c/td\u003e\n\u003ctd\u003eRất cao, tăng tuyến tính theo số vòng lặp\u003c/td\u003e\n\u003ctd\u003eCố định theo chi phí phần cứng tự host\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003e\u003cstrong\u003eCửa sổ ngữ cảnh\u003c/strong\u003e\u003c/td\u003e\n\u003ctd\u003eThường từ 200k đến vài triệu token\u003c/td\u003e\n\u003ctd\u003e1.048.576 token với chi phí suy luận thấp\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003e\u003cstrong\u003eMức độ kiểm soát\u003c/strong\u003e\u003c/td\u003e\n\u003ctd\u003ePhụ thuộc vào chính sách và độ trễ nhà cung cấp\u003c/td\u003e\n\u003ctd\u003eToàn quyền kiểm soát dữ liệu và tham số\u003c/td\u003e\n\u003c/tr\u003e\n\u003c/tbody\u003e\n\u003c/table\u003e\n\u003cp\u003eTrong mô hình kiến trúc lai, kỹ sư sẽ dùng một mô hình biên giới để tiếp nhận yêu cầu từ con người, phân tích phạm vi nghiệp vụ và vạch ra bản kế hoạch kỹ thuật chi tiết. Sau khi các ranh giới công việc được xác lập, nhiệm vụ chạy vòng lặp lặp đi lặp lại — bao gồm việc đọc mã, chạy linter, chạy test và sửa lỗi cục bộ — sẽ được chuyển giao cho mô hình mở như Qwen4-35B-A3B thực hiện trên hạ tầng nội bộ. Cách phân bổ này vừa khai thác được năng lực sáng tạo của mô hình đỉnh cao, vừa giữ cho chi phí vận hành ở mức kiểm soát được.\u003c/p\u003e\n\u003ch2\u003eThiết lập vòng lặp công cụ an toàn: Lập trình viên cần làm gì ngay bây giờ?\u003c/h2\u003e\n\u003cp\u003eSự phát triển của cơ chế tools in a loop buộc lập trình viên phải chuyển dịch kỹ năng từ kỹ nghệ prompt (prompt engineering) sang kỹ nghệ xây dựng khung thực thi (harness engineering). Khung thực thi chính là lớp phần mềm trung gian quản lý các quyền hạn của mô hình, đảm bảo agent có thể làm việc hiệu quả mà không vượt qua các ranh giới an toàn của hệ thống.\u003c/p\u003e\n\u003cp\u003eMột khung thực thi an toàn bắt buộc phải có cơ chế can thiệp của con người (human-in-the-loop) đối với các hành động mang tính phá hủy hoặc sửa đổi hệ thống, thu thập đầy đủ lỗi từ luồng chuẩn và có giới hạn thời gian chờ để tránh treo tiến trình. Dưới đây là ví dụ minh họa cách triển khai một vòng lặp công cụ an toàn bằng Python, tương thích với chuẩn OpenAI API để kết nối tới mô hình cục bộ như Qwen4-35B-A3B:\u003c/p\u003e\n\u003cpre class=\"python\"\u003e\u003ccode\u003eimport json\nimport os\nimport subprocess\nfrom openai import OpenAI\n\n# Khởi tạo client kết nối tới endpoint tương thích OpenAI cục bộ (vLLM, SGLang)\nclient = OpenAI(\n    base_url=os.getenv(\"OPENAI_BASE_URL\", \"http://localhost:8000/v1\"),\n    api_key=os.getenv(\"OPENAI_API_KEY\", \"EMPTY\"),\n)\n\ndef run_system_command(command: str) -\u0026gt; str:\n    \"\"\"Rào chắn an toàn: Phê duyệt của con người và thực thi lệnh có timeout.\"\"\"\n    print(f\"\\n[CẢNH BÁO KIỂM DUYỆT] Agent yêu cầu thực thi: {command}\")\n    approval = input(\"Bạn có cho phép thực thi lệnh này không? (y/n): \").strip().lower()\n    if approval != \"y\":\n        return \"Lỗi: Lệnh bị từ chối bởi người giám sát.\"\n\n    try:\n        # Bắt đầy đủ stdout và stderr, giới hạn thời gian chạy 60 giây\n        result = subprocess.run(\n            command,\n            shell=True,\n            capture_output=True,\n            text=True,\n            timeout=60,\n        )\n        \n        output_parts = []\n        if result.stdout.strip():\n            output_parts.append(f\"STDOUT:\\n{result.stdout.strip()}\")\n        if result.stderr.strip():\n            output_parts.append(f\"STDERR:\\n{result.stderr.strip()}\")\n            \n        execution_summary = \"\\n\".join(output_parts)\n        if not execution_summary:\n            execution_summary = \"Lệnh đã chạy xong, không có đầu ra văn bản.\"\n            \n        return f\"Mã thoát: {result.returncode}\\n{execution_summary}\"\n        \n    except subprocess.TimeoutExpired:\n        return \"Lỗi: Quá trình thực thi vượt quá thời gian chờ (60s) và đã bị hủy bỏ.\"\n    except Exception as e:\n        return f\"Lỗi ngoại lệ khi chạy lệnh: {str(e)}\"\n\ntools = [\n    {\n        \"type\": \"function\",\n        \"function\": {\n            \"name\": \"run_system_command\",\n            \"description\": \"Chạy một lệnh shell để kiểm tra mã nguồn hoặc chạy test suite.\",\n            \"parameters\": {\n                \"type\": \"object\",\n                \"properties\": {\n                    \"command\": {\n                        \"type\": \"string\",\n                        \"description\": \"Lệnh bash cần chạy, ví dụ: pytest tests/test_core.py\",\n                    }\n                },\n                \"required\": [\"command\"],\n            },\n        },\n    }\n]\n\ndef safe_tool_loop(prompt: str, max_iterations: int = 5):\n    messages = [\n        {\n            \"role\": \"system\",\n            \"content\": \"Bạn là coding agent tự hành. Hãy dùng công cụ để kiểm tra mã trước khi đưa ra câu trả lời cuối.\",\n        },\n        {\"role\": \"user\", \"content\": prompt},\n    ]\n\n    iteration = 0\n    while iteration \u0026lt; max_iterations:\n        iteration += 1\n        print(f\"\\n--- Vòng lặp thứ {iteration}/{max_iterations} ---\")\n\n        response = client.chat.completions.create(\n            model=\"Qwen/Qwen4-35B-A3B\",\n            messages=messages,\n            tools=tools,\n            tool_choice=\"auto\",\n        )\n\n        message = response.choices[0].message\n        messages.append(message)\n\n        # Nếu mô hình không gọi thêm công cụ nào, hoàn tất vòng lặp\n        if not message.tool_calls:\n            print(\"\\nAgent đã hoàn tất tác vụ.\")\n            print(f\"Kết quả cuối cùng:\\n{message.content}\")\n            break\n\n        # Xử lý tuần tự các lời gọi công cụ\n        for tool_call in message.tool_calls:\n            function_name = tool_call.function.name\n            arguments = json.loads(tool_call.function.arguments)\n\n            if function_name == \"run_system_command\":\n                tool_result = run_system_command(arguments.get(\"command\", \"\"))\n            else:\n                tool_result = \"Lỗi: Công cụ yêu cầu không tồn tại trong hệ thống.\"\n\n            # Nạp lại kết quả môi trường vào ngữ cảnh cho lượt suy luận kế tiếp\n            messages.append({\n                \"role\": \"tool\",\n                \"tool_call_id\": tool_call.id,\n                \"content\": tool_result,\n            })\n    else:\n        print(\"\\nĐạt giới hạn vòng lặp tối đa. Buộc dừng để ngăn chặn tiêu tốn tài nguyên vô hạn.\")\n\nif __name__ == \"__main__\":\n    safe_tool_loop(\"Hãy chạy bộ kiểm thử trong thư mục tests và phân tích lỗi nếu có.\")\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e\u003cem\u003eMã minh họa — đã kiểm tra cú pháp tự động (Python ast.parse), chưa chạy thử trong môi trường thực tế.\u003c/em\u003e\u003c/p\u003e\n\u003cp\u003eĐoạn mã trên xử lý trực tiếp ba vấn đề kỹ thuật quan trọng của một vòng lặp công cụ:\n- \u003cstrong\u003eKiểm soát thời gian chờ và luồng lỗi chuẩn (\u003ccode\u003esubprocess.run\u003c/code\u003e)\u003c/strong\u003e: Việc sử dụng \u003ccode\u003ecapture_output=True\u003c/code\u003e và \u003ccode\u003etimeout=60\u003c/code\u003e đảm bảo mô hình nhận được toàn bộ thông tin từ cả \u003ccode\u003estdout\u003c/code\u003e và \u003ccode\u003estderr\u003c/code\u003e để sửa sai khi test thất bại, đồng thời bảo vệ hệ thống không bị treo vô tận khi lệnh rơi vào trạng thái bế tắc.\n- \u003cstrong\u003eCơ chế chốt chặn con người (\u003ccode\u003erun_system_command\u003c/code\u003e)\u003c/strong\u003e: Trước khi bất kỳ lệnh hệ thống nào được đưa vào terminal, người giám sát phải xác nhận trực tiếp. Điều này loại bỏ nguy cơ agent vô tình chạy các lệnh xóa dữ liệu hoặc thay đổi cấu hình hạ tầng ngoài ý muốn.\n- \u003cstrong\u003eXác định giới hạn dừng (\u003ccode\u003emax_iterations\u003c/code\u003e)\u003c/strong\u003e: Ngăn chặn tình trạng agent tiêu tốn tài nguyên vô ích khi gặp phải các lỗi logic nằm ngoài khả năng xử lý của mô hình.\u003c/p\u003e\n\u003cdiv class=\"callout warn\"\u003e\n\u003cp\u003eTuyệt đối không cho phép agent thực thi trực tiếp các lệnh shell mà không có môi trường cô lập hoặc sự xác nhận của con người. Vòng lặp công cụ tự hành có thể biến một lỗi suy luận nhỏ thành hành động xóa dữ liệu trên diện rộng.\u003c/p\u003e\n\u003c/div\u003e\n\u003cp\u003eNếu bạn đang là một lập trình viên độc lập hoặc làm việc trong một nhóm kỹ thuật nhỏ, chiến lược hợp lý nhất hiện nay không phải là cố gắng chạy đua theo các mô hình thương mại lớn nhất với chi phí khổng lồ. Thay vào đó, hãy tập trung chuẩn hóa kho mã của mình: viết bộ unit test thật chặt chẽ, thiết lập linter tự động và dựng các khung thực thi an toàn như đoạn mã trên. Agent chỉ thực sự trở thành đồng đội đắc lực khi nó có một môi trường phản hồi chuẩn xác để tự soi chiếu; nếu dự án của bạn thiếu các tiêu chí nghiệm thu rõ ràng, việc đưa agent vào vòng lặp chỉ khiến bạn tốn thêm chi phí token để nhận lại sự hỗn loạn.\u003c/p\u003e\n\u003ch2\u003eNguồn tham khảo\u003c/h2\u003e\n\u003col\u003e\n\u003cli\u003e\u003ca href=\"https://simonwillison.net/2027/Jan/1/2026-in-llms/\" rel=\"noopener\" target=\"_blank\"\u003e2026 in LLMs: The year of tools in a loop\u003c/a\u003e — Simon Willison's Weblog, 01/01/2027\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"https://gist.github.com/simonw/32eb136d43ce28649e838d9d06ebe5bf\" rel=\"noopener\" target=\"_blank\"\u003ecitations.md\u003c/a\u003e — Gist, 01/01/2027\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"https://huggingface.co/Qwen/Qwen4-35B-A3B\" rel=\"noopener\" target=\"_blank\"\u003eQwen/Qwen4-35B-A3B · Hugging Face\u003c/a\u003e — huggingface.co, 04/12/2026\u003c/li\u003e\n\u003c/ol\u003e\n\u003cp\u003e\u003cem\u003eBài viết được aHí biên tập với sự hỗ trợ của công cụ AI trong khâu nghiên cứu và soạn thảo; các nguồn tham khảo được liệt kê ở cuối bài.\u003c/em\u003e\u003c/p\u003e\n"}}</script>
+<script>
+(function () {
+  "use strict";
+  var TZ = "Asia/Ho_Chi_Minh";
+  var STATUS = {
+    draft: { label: "Đạt chuẩn — bản nháp", icon: "✓" },
+    needs_review: { label: "Cần biên tập", icon: "!" },
+    rejected: { label: "Bị loại", icon: "✕" }
+  };
+  var state = { index: null, html: {}, filtered: [] };
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ---------- Theme ----------
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem("ahi-theme"); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
+  $("theme-toggle").addEventListener("click", function () {
+    var dark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    var next = dark ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("ahi-theme", next); } catch (e) {}
+  });
+
+  // ---------- Helpers (mọi dữ liệu được gán bằng textContent, không innerHTML) ----------
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === "text") node.textContent = attrs[k];
+      else if (k === "class") node.className = attrs[k];
+      else node.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function (c) { if (c) node.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return node;
+  }
+  function fmtNum(n) { return (n === null || n === undefined || n === "") ? "—" : Number(n).toLocaleString("vi-VN"); }
+  function fmtTime(iso) {
+    if (!iso) return "—";
+    var d = new Date(iso); if (isNaN(d)) return iso;
+    return new Intl.DateTimeFormat("vi-VN", { timeZone: TZ, dateStyle: "medium", timeStyle: "short" }).format(d);
+  }
+  function relTime(iso) {
+    if (!iso) return "";
+    var diff = (Date.now() - new Date(iso).getTime()) / 60000;
+    if (isNaN(diff)) return "";
+    if (diff < 1) return "vừa xong";
+    if (diff < 60) return Math.round(diff) + " phút trước";
+    if (diff < 1440) return Math.round(diff / 60) + " giờ trước";
+    return Math.round(diff / 1440) + " ngày trước";
+  }
+  function safeUrl(u) { return (typeof u === "string" && /^https?:\/\//i.test(u)) ? u : null; }
+  function safeRel(p) { return (typeof p === "string" && !/^[a-z]+:/i.test(p) && p.indexOf("..") === -1) ? p : null; }
+  function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(function () { t.classList.remove("show"); }, 1600); }
+  function copy(text, label) {
+    var done = function () { toast("Đã sao chép " + label); };
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+    function fallback() {
+      var ta = el("textarea", { "aria-hidden": "true" }); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { toast("Không sao chép được — hãy chọn và sao chép thủ công"); }
+      document.body.removeChild(ta);
+    }
+  }
+  function badge(status) {
+    var s = STATUS[status] || { label: status || "không rõ", icon: "?" };
+    return el("span", { class: "badge " + (STATUS[status] ? status : "neutral") }, [
+      el("span", { class: "ic", "aria-hidden": "true", text: s.icon }), s.label
+    ]);
+  }
+  function meter(value, kind, threshold) {
+    var v = Math.max(0, Math.min(100, Number(value) || 0));
+    var cls = "meter";
+    if (kind === "quality") cls += v >= threshold ? " q-good" : (v >= 60 ? " q-warn" : " q-crit");
+    var bar = el("span", { class: "bar", role: "meter", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(v),
+      "aria-label": (kind === "quality" ? "Quality Score " : "Trend Score ") + v + "/100" + (kind === "quality" ? " (ngưỡng " + threshold + ")" : ""),
+      title: (kind === "quality" ? "Quality Score " : "Trend Score ") + v + "/100" });
+    var fill = el("span", { class: "fill" }); fill.style.width = v + "%"; bar.appendChild(fill);
+    if (kind === "quality") { var tick = el("span", { class: "tick", "aria-hidden": "true" }); tick.style.left = "calc(" + threshold + "% - 1px)"; bar.appendChild(tick); }
+    return el("span", { class: cls }, [bar, el("span", { class: "num", text: value === null || value === undefined ? "—" : String(Math.round(v * 10) / 10) })]);
+  }
+
+  // ---------- Data loading: index.json (HTTP) -> dữ liệu nhúng (file://) ----------
+  function embedded() {
+    try { return JSON.parse($("embedded-data").textContent || "{}"); } catch (e) { return {}; }
+  }
+  function load() {
+    var emb = embedded();
+    state.html = emb.html || {};
+    if (location.protocol === "file:" || !window.fetch) return Promise.resolve(emb.index || null);
+    return fetch("index.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : (emb.index || null); })
+      .catch(function () { return emb.index || null; });
+  }
+
+  // ---------- Render ----------
+  function renderKpis(idx) {
+    var s = idx.stats || {};
+    var threshold = s.quality_threshold || 85;
+    $("k-articles").textContent = fmtNum(s.articles_total || 0);
+    var by = s.by_status || {};
+    $("k-articles-sub").textContent = "Đạt chuẩn " + fmtNum(by.draft || 0) + " · Cần biên tập " + fmtNum(by.needs_review || 0);
+    $("k-researched").textContent = fmtNum(s.topics_researched || 0);
+    $("k-rejected").textContent = fmtNum(s.rejected || 0);
+    $("k-review").textContent = "Cần biên tập: " + fmtNum(by.needs_review || 0);
+    $("k-quality").textContent = s.avg_quality === null || s.avg_quality === undefined ? "—" : String(s.avg_quality);
+    $("k-quality-sub").textContent = "Ngưỡng chấp nhận " + threshold + "/100";
+    var latest = (idx.articles || [])[0];
+    var lt = $("k-latest"); lt.textContent = "";
+    if (latest) {
+      var a = el("a", { href: "#", text: latest.title || latest.slug });
+      a.addEventListener("click", function (e) { e.preventDefault(); openDetail(latest); });
+      lt.appendChild(a);
+      $("k-latest-sub").textContent = fmtTime(latest.created_at) + " · " + (latest.category_name || latest.category || "");
+    } else { lt.textContent = "Chưa có bài viết"; }
+    var run = idx.last_run;
+    if (run) {
+      $("k-lastrun").textContent = relTime(run.finished_at || run.started_at) || fmtTime(run.started_at);
+      var sched = run.schedule || {};
+      var extra = sched.delayed ? " · trễ " + sched.delay_minutes + " phút" : "";
+      $("k-lastrun-sub").textContent = fmtTime(run.started_at) + " · " + (run.trigger || "") + " · " + (run.status || "") + extra;
+    } else { $("k-lastrun").textContent = "—"; $("k-lastrun-sub").textContent = "Chưa có báo cáo chạy"; }
+    var prov = $("k-providers"); prov.textContent = "";
+    var used = s.providers_used || {};
+    var runProv = {};
+    (idx.runs || []).forEach(function (r) { (r.providers || []).forEach(function (p) { if (p.requests) runProv[p.provider] = (runProv[p.provider] || 0) + p.requests; }); });
+    var names = Object.keys(Object.assign({}, runProv, used));
+    if (!names.length) prov.appendChild(el("span", { class: "chip", text: "Chưa dùng AI" }));
+    names.forEach(function (n) {
+      prov.appendChild(el("span", { class: "chip", title: "Bài viết: " + (used[n] || 0) + " · Request: " + (runProv[n] || 0),
+        text: n + " · " + fmtNum(runProv[n] || used[n] || 0) + " req" }));
+    });
+  }
+
+  function fillFilters(idx) {
+    var dates = $("f-date"), cats = $("f-category"), tracks = $("f-track");
+    (idx.dates || []).forEach(function (d) { dates.appendChild(el("option", { value: d, text: d })); });
+    var seen = {}, seenTrack = {};
+    (idx.articles || []).forEach(function (a) {
+      if (a.category && !seen[a.category]) { seen[a.category] = 1; cats.appendChild(el("option", { value: a.category, text: a.category_name || a.category })); }
+      if (a.track && !seenTrack[a.track]) { seenTrack[a.track] = 1; tracks.appendChild(el("option", { value: a.track, text: a.track_name || a.track })); }
+    });
+  }
+
+  function applyFilters() {
+    var idx = state.index || {};
+    var d = $("f-date").value, c = $("f-category").value, tk = $("f-track").value, st = $("f-status").value;
+    var q = $("f-search").value.trim().toLowerCase().normalize("NFC");
+    state.filtered = (idx.articles || []).filter(function (a) {
+      if (d && a.date !== d) return false;
+      if (c && a.category !== c) return false;
+      if (tk && a.track !== tk) return false;
+      if (st && a.status !== st) return false;
+      if (q) {
+        var hay = [a.title, a.slug, a.primary_keyword, a.meta_description, (a.tags || []).join(" ")].join(" ").toLowerCase().normalize("NFC");
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+    renderRows();
+  }
+
+  function renderRows() {
+    var idx = state.index || {};
+    var threshold = (idx.stats || {}).quality_threshold || 85;
+    var body = $("article-rows"); body.textContent = "";
+    state.filtered.forEach(function (a) {
+      var titleCell = el("td", { class: "title-cell" }, [
+        el("div", { class: "t", text: a.title || a.slug }),
+        el("div", { class: "m", text: a.date + " · /" + (a.slug || "") + " · " + fmtNum(a.source_count) + " nguồn" })
+      ]);
+      var tr = el("tr", { tabindex: "0", "aria-label": "Mở chi tiết: " + (a.title || a.slug) }, [
+        titleCell,
+        el("td", null, [el("span", { class: "chip", text: (a.track_name ? a.track_name + " · " : "") + (a.category_name || a.category || "—") })]),
+        el("td", null, [badge(a.status)]),
+        el("td", null, [meter(a.trend_score, "trend", threshold)]),
+        el("td", null, [meter(a.quality_score, "quality", threshold)]),
+        el("td", { text: fmtNum(a.word_count) }),
+        el("td", { class: "m", text: (a.ai_provider || "—") + (a.ai_model ? " · " + a.ai_model : "") })
+      ]);
+      tr.addEventListener("click", function () { openDetail(a); });
+      tr.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(a); } });
+      body.appendChild(tr);
+    });
+    $("article-empty").hidden = state.filtered.length > 0;
+    $("f-count").textContent = state.filtered.length + "/" + ((idx.articles || []).length) + " bài";
+  }
+
+  function renderResearch(idx) {
+    var list = $("research-list"); list.textContent = "";
+    var items = idx.research || [];
+    if (!items.length) { list.appendChild(el("div", { class: "empty", text: "Không có chủ đề tồn đọng." })); return; }
+    var labels = { researched: "Đã nghiên cứu", pending_ai: "Chờ AI (hết quota/chưa cấu hình)", insufficient_research: "Thiếu nguồn xác minh", skipped: "Topic Analyst loại", failed: "Lỗi xử lý" };
+    items.slice(0, 30).forEach(function (r) {
+      var link = safeRel(r.file) ? el("a", { href: r.file, text: "research.json" }) : null;
+      list.appendChild(el("div", { class: "list-item" }, [
+        el("div", null, [el("div", { class: "t", text: r.title || r.slug }),
+          el("div", { class: "m", text: r.date + " · " + (labels[r.status] || r.status) + (r.reason ? " — " + r.reason : "") })]),
+        el("div", { class: "m" }, ["Trend " + (r.trend_score === null || r.trend_score === undefined ? "—" : r.trend_score) + " · " + fmtNum(r.sources) + " nguồn ", link])
+      ]));
+    });
+  }
+
+  function renderRuns(idx) {
+    var list = $("run-list"); list.textContent = "";
+    var runs = idx.runs || [];
+    if (!runs.length) { list.appendChild(el("div", { class: "empty", text: "Chưa có lần chạy nào." })); return; }
+    runs.slice(0, 12).forEach(function (r) {
+      var sched = r.schedule || {};
+      var note = sched.delayed ? " · trễ " + sched.delay_minutes + " phút" : "";
+      if (sched.missed_slots && sched.missed_slots.length) note += " · bỏ lỡ " + sched.missed_slots.length + " lịch";
+      var link = safeRel(r.report) ? el("a", { href: r.report, text: "báo cáo" }) : null;
+      list.appendChild(el("div", { class: "list-item" }, [
+        el("div", null, [el("div", { class: "t", text: fmtTime(r.started_at) + " — " + (r.trigger || "") }),
+          el("div", { class: "m", text: (r.status || "") + " · " + fmtNum(r.candidates) + " ứng viên · " + fmtNum(r.articles) + " bài · " + fmtNum(r.researched) + " chủ đề nghiên cứu · AI: " + (r.ai_status || "—") + note })]),
+        el("div", { class: "m" }, [link])
+      ]));
+    });
+  }
+
+  // ---------- Detail dialog ----------
+  var dialog = $("detail");
+  function selectTab(name) {
+    Array.prototype.forEach.call(dialog.querySelectorAll(".tab"), function (t) { t.setAttribute("aria-selected", String(t.dataset.tab === name)); });
+    Array.prototype.forEach.call(dialog.querySelectorAll(".panel"), function (p) { p.hidden = p.dataset.panel !== name; });
+  }
+  Array.prototype.forEach.call(dialog.querySelectorAll(".tab"), function (t) { t.addEventListener("click", function () { selectTab(t.dataset.tab); }); });
+  $("d-close").addEventListener("click", function () { dialog.close(); });
+  dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+
+  function getHtml(a) {
+    if (state.html[a.id]) return Promise.resolve(state.html[a.id]);
+    var rel = safeRel((a.files || {})["article.html"]);
+    if (!rel || location.protocol === "file:") return Promise.resolve(null);
+    return fetch(rel, { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : null; }).catch(function () { return null; });
+  }
+
+  function previewDoc(html) {
+    // HTML đã được sanitize (nh3) khi xuất; iframe sandbox="" chặn thêm mọi script/form/điều hướng.
+    return "<!doctype html><html lang=\"vi\"><head><meta charset=\"utf-8\"><style>" +
+      "body{font:17px/1.75 Georgia,Cambria,serif;color:#1E2430;max-width:760px;margin:24px auto;padding:0 18px}" +
+      "h2,h3,h4{font-family:system-ui,sans-serif;line-height:1.3}pre{background:#0E1117;color:#e8e6e3;padding:14px;border-radius:10px;overflow:auto;font:13px/1.6 ui-monospace,monospace}" +
+      "pre.prompt{background:#2B1D16}code{font-family:ui-monospace,monospace}blockquote{border-left:3px solid #E8A33D;margin:1.4em 0;padding:2px 0 2px 18px;font-style:italic;color:#4F5563}" +
+      ".callout{border:1px solid #EFE7DB;border-left:4px solid #E8590C;border-radius:12px;padding:12px 16px;margin:1.4em 0;background:#FFF8F2;font-family:system-ui,sans-serif;font-size:15px}" +
+      "table{border-collapse:collapse}td,th{border:1px solid #EFE7DB;padding:6px 10px}a{color:#B8440A}" +
+      "</style></head><body>" + html + "</body></html>";
+  }
+
+  function kvRow(container, key, value, copyLabel, opts) {
+    opts = opts || {};
+    var v = el("div", { class: "v" + (opts.mono ? " mono" : "") }, [value || "—"]);
+    if (opts.len !== undefined) v.appendChild(el("span", { class: "len", text: "(" + opts.len + " ký tự)" }));
+    var actions = el("div");
+    if (copyLabel && value) {
+      var b = el("button", { class: "btn small", type: "button", text: "Sao chép" });
+      b.addEventListener("click", function () { copy(value, copyLabel); });
+      actions.appendChild(b);
+    }
+    container.appendChild(el("div", { class: "k", text: key })); container.appendChild(v); container.appendChild(actions);
+  }
+
+  function openDetail(a) {
+    $("d-title").textContent = a.title || a.slug;
+    var meta = $("d-meta"); meta.textContent = "";
+    meta.appendChild(badge(a.status));
+    meta.appendChild(document.createTextNode("  " + fmtTime(a.created_at) + " · " + (a.category_name || a.category || "") + " · " + fmtNum(a.word_count) + " từ · Quality " + (a.quality_score === null || a.quality_score === undefined ? "—" : a.quality_score) + " · Trend " + (a.trend_score === null || a.trend_score === undefined ? "—" : a.trend_score)));
+    // Preview
+    var frame = $("d-preview"); frame.srcdoc = previewDoc("<p style=\"color:#6F7480\">Đang tải nội dung…</p>");
+    getHtml(a).then(function (html) {
+      frame.srcdoc = previewDoc(html || "<p style=\"color:#6F7480\">Không tải được article.html. Hãy mở dashboard qua HTTP (python -m http.server) hoặc dùng bản nhúng.</p>");
+      a._html = html;
+    });
+    // SEO
+    var seo = $("d-seo"); seo.textContent = "";
+    kvRow(seo, "Tiêu đề", a.title, "tiêu đề", { len: (a.title || "").length });
+    kvRow(seo, "Slug", a.slug, "slug", { mono: true });
+    kvRow(seo, "Meta description", a.meta_description, "meta description", { len: a.meta_description_length });
+    kvRow(seo, "Từ khóa chính", a.primary_keyword, "từ khóa");
+    kvRow(seo, "Nhãn (Labels)", (a.tags || []).join(", "), "nhãn");
+    kvRow(seo, "Excerpt", a.excerpt, "excerpt");
+    kvRow(seo, "Prompt ảnh đại diện", a.featured_image_prompt, "prompt ảnh");
+    kvRow(seo, "Alt ảnh", a.featured_image_alt, "alt ảnh");
+    var htmlRow = el("button", { class: "btn primary small", type: "button", text: "Sao chép HTML cho Blogger" });
+    htmlRow.addEventListener("click", function () {
+      getHtml(a).then(function (h) { if (h) copy(h, "HTML cho Blogger"); else toast("Chưa tải được HTML"); });
+    });
+    seo.appendChild(el("div", { class: "k", text: "HTML bài viết" }));
+    seo.appendChild(el("div", { class: "v", text: "Dán vào chế độ HTML của trình soạn thảo Blogger (không gồm tiêu đề H1)." }));
+    seo.appendChild(el("div", null, [htmlRow]));
+    var links = a.suggested_internal_links || [];
+    if (links.length) {
+      var ul = el("ul");
+      links.forEach(function (l) { var u = safeUrl(l.url); if (u) ul.appendChild(el("li", null, [el("a", { href: u, target: "_blank", rel: "noopener", text: l.title || u })])); });
+      seo.appendChild(el("div", { class: "k", text: "Liên kết nội bộ gợi ý" })); seo.appendChild(el("div", { class: "v" }, [ul])); seo.appendChild(el("div"));
+    }
+    // Sources
+    var src = $("d-sources"); src.textContent = "";
+    (a.sources || []).forEach(function (s) {
+      var u = safeUrl(s.url);
+      src.appendChild(el("li", null, [
+        u ? el("a", { href: u, target: "_blank", rel: "noopener noreferrer", text: s.title || u }) : el("span", { text: s.title || "—" }),
+        el("span", { class: "len", text: " — " + (s.publisher || "") + " · " + (s.type || "") + " · " + (s.id || "") })
+      ]));
+    });
+    if (!(a.sources || []).length) src.appendChild(el("li", { text: "Không có nguồn xác minh." }));
+    // Quality
+    var q = a.quality || {}; var qd = $("d-quality"); qd.textContent = "";
+    qd.appendChild(el("p", null, [el("strong", { text: "Tổng điểm: " + (q.total === null || q.total === undefined ? "—" : q.total) + "/100" }),
+      " · ngưỡng " + (q.threshold || 85) + " · số lần sửa: " + (q.revision_count || 0) + " · ", badge(q.status || a.status)]));
+    var ct = el("table", { class: "crit-table" }, [el("thead", null, [el("tr", null, [el("th", { text: "Tiêu chí" }), el("th", { text: "Điểm" }), el("th", { text: "Nhận xét" })])])]);
+    var cb = el("tbody");
+    Object.keys(q.criteria || {}).forEach(function (k) {
+      var c = q.criteria[k];
+      cb.appendChild(el("tr", null, [el("td", { text: k }), el("td", { text: c.score + "/" + c.max }), el("td", { class: "m", text: c.rationale || "" })]));
+    });
+    ct.appendChild(cb); qd.appendChild(el("div", { class: "table-card" }, [ct]));
+    var chk = el("table", { class: "crit-table" }, [el("thead", null, [el("tr", null, [el("th", { text: "" }), el("th", { text: "Kiểm tra" }), el("th", { text: "Chi tiết" })])])]);
+    var kb = el("tbody");
+    (q.checks || []).forEach(function (c) {
+      var st = c.passed ? "draft" : (c.mandatory ? "rejected" : "needs_review");
+      var lbl = c.passed ? "Đạt" : (c.mandatory ? "Không đạt (bắt buộc)" : "Khuyến nghị");
+      kb.appendChild(el("tr", { class: "check-row" }, [el("td", null, [badge2(st, lbl)]), el("td", { text: c.name }), el("td", { class: "m", text: c.details || "" })]));
+    });
+    chk.appendChild(kb); qd.appendChild(el("h4", { text: "Kiểm tra bắt buộc & khuyến nghị" })); qd.appendChild(el("div", { class: "table-card" }, [chk]));
+    if ((q.manual_review_items || []).length) {
+      var ul2 = el("ul"); q.manual_review_items.forEach(function (m) { ul2.appendChild(el("li", { text: m })); });
+      qd.appendChild(el("h4", { text: "Cần kiểm tra thủ công" })); qd.appendChild(ul2);
+    }
+    // Files
+    var files = $("d-files"); files.textContent = "";
+    var names = { "article.md": "Markdown", "article.html": "HTML", "metadata.json": "metadata.json", "research.json": "research.json", "quality-report.json": "quality-report.json" };
+    Object.keys(names).forEach(function (f) {
+      var rel = safeRel((a.files || {})[f]);
+      if (rel) files.appendChild(el("a", { class: "btn", href: rel, download: (a.slug || "bai-viet") + "-" + f, text: "⬇ " + names[f] }));
+    });
+    var extra = $("d-extra"); extra.textContent = "";
+    if ((a.extra_files || []).length) {
+      extra.appendChild(el("h4", { text: "Tài nguyên kỹ thuật (code/prompts)" }));
+      var ul3 = el("ul");
+      a.extra_files.forEach(function (p) { var rel = safeRel(p); if (rel) ul3.appendChild(el("li", null, [el("a", { href: rel, download: "", text: rel })])); });
+      extra.appendChild(ul3);
+    }
+    selectTab("preview");
+    if (typeof dialog.showModal === "function") dialog.showModal(); else dialog.setAttribute("open", "");
+  }
+  function badge2(status, label) {
+    var icons = { draft: "✓", needs_review: "!", rejected: "✕" };
+    return el("span", { class: "badge " + status }, [el("span", { class: "ic", "aria-hidden": "true", text: icons[status] }), label]);
+  }
+
+  ["f-date", "f-category", "f-track", "f-status"].forEach(function (id) { $(id).addEventListener("change", applyFilters); });
+  $("f-search").addEventListener("input", applyFilters);
+
+  load().then(function (idx) {
+    if (!idx) { $("generated").textContent = "Không có dữ liệu (chưa chạy pipeline)."; idx = { articles: [], research: [], runs: [], stats: {} }; }
+    state.index = idx;
+    if (idx.generated_at) $("generated").textContent = "Cập nhật " + fmtTime(idx.generated_at);
+    if (idx.site) { $("slogan").textContent = idx.site.slogan || ""; $("footer-site").textContent = (idx.site.name || "") + " · " + (idx.site.website || ""); }
+    renderKpis(idx); fillFilters(idx); applyFilters(); renderResearch(idx); renderRuns(idx);
+  });
+})();
+</script>
+</body>
+</html>

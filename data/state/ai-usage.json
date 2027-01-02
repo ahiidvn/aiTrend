@@ -1,0 +1,78 @@
+{
+  "updated_at": "2027-01-02T08:55:17.066229Z",
+  "note": "Bộ đếm nội bộ để kiểm soát quota/chi phí; không thay thế trang quota/billing của provider.",
+  "days": {
+    "2027-01-02": {
+      "gemini": {
+        "requests": 48,
+        "successes": 38,
+        "failures": 10,
+        "input_tokens": 415039,
+        "output_tokens": 128534,
+        "latency_ms": 1447218,
+        "estimated_cost_usd": 0.0,
+        "models": {
+          "gemini-helium": 3,
+          "gemini-4-hydrogen": 1,
+          "gemini-3.8-flash": 10,
+          "gemini-3-flash-preview": 19,
+          "gemini-3.5-flash-lite": 5
+        },
+        "model_requests": {
+          "gemini-helium": 6,
+          "gemini-4-hydrogen": 3,
+          "gemini-3.8-flash": 12,
+          "gemini-3.6-flash": 2,
+          "gemini-3-flash-preview": 20,
+          "gemini-3.5-flash-lite": 5
+        }
+      }
+    }
+  },
+  "cost_days": {
+    "2027-01-02": 0.0
+  },
+  "quota": {
+    "gemini|gemini-helium": {
+      "exhausted_until": "2027-01-02T08:53:15.311943Z",
+      "reason": "model quá tải: Gemini network error: ReadTimeout",
+      "marked_at": "2027-01-02T08:33:15.311943Z",
+      "daily": false,
+      "cooldown_s": 1200.0
+    },
+    "gemini|gemini-4-hydrogen": {
+      "exhausted_until": "2027-01-02T08:59:10.788082Z",
+      "reason": "model quá tải: Gemini network error: ReadTimeout",
+      "marked_at": "2027-01-02T08:39:10.788082Z",
+      "daily": false,
+      "cooldown_s": 1200.0
+    },
+    "gemini|gemini-3.8-flash": {
+      "exhausted_until": "2027-01-02T08:49:25.291404Z",
+      "reason": "model quá tải: Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+      "marked_at": "2027-01-02T08:39:25.291404Z",
+      "daily": false,
+      "cooldown_s": 600.0
+    },
+    "gemini|gemini-3.6-flash": {
+      "exhausted_until": "2027-01-02T08:52:52.024142Z",
+      "reason": "model quá tải: Gemini network error: ReadTimeout",
+      "marked_at": "2027-01-02T08:42:52.024142Z",
+      "daily": false,
+      "cooldown_s": 600.0
+    },
+    "gemini|gemini-3-flash-preview": {
+      "exhausted_until": "2027-01-03T08:05:00Z",
+      "reason": "Gemini quota/rate limit [GenerateRequestsPerDayPerProjectPerModel-FreeTier=20 (gemini-3-flash)]: You exceeded your current quota, please check your plan and billing details. For more information on th",
+      "marked_at": "2027-01-02T08:48:31.753152Z",
+      "daily": true
+    }
+  },
+  "last_status": {
+    "gemini": {
+      "status": "ok",
+      "at": "2027-01-02T08:55:17.062051Z",
+      "model": "gemini-helium"
+    }
+  }
+}

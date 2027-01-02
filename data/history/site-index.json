@@ -1,0 +1,361 @@
+{
+  "fetched_at": "2027-01-02T08:09:38.158158Z",
+  "source": "blogger_feed",
+  "count": 39,
+  "posts": [
+    {
+      "url": "https://www.ahi.id.vn/2026/12/toi-uu-hoa-postgresql-xu-ly-hang-loat.html",
+      "title": "Tối ưu hóa PostgreSQL và giải pháp xử lý hàng loạt an toàn",
+      "published": "2026-12-31T22:18:46.594+07:00",
+      "labels": [
+        "Ứng dụng và Lập trình"
+      ],
+      "summary": "Khi nhìn vào một bản báo cáo hiệu năng và thấy số lượng truy vấn SQL giảm từ hàng triệu xuống hàng nghìn, phản ứng đầu tiên thường là ăn mừng. Nhưng với những hệ thống đòi hỏi tính chính xác tuyệt đối như đối soát tài chính hay kiểm soát nhật ký, con số đó chỉ là bề nổi. Tối ưu hóa cơ sở dữ liệu không đơn thuần là một trò chơi cắt giảm số lượng câu lệnh, mà là nỗ lực đồng bộ hóa kỳ vọng của tầng ứng dụng với cơ chế vận hành thực tế của Database Engine. Sự khác biệt giữa việc chạy nhanh và chạy…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/ro-ri-nguon-gemini-4-tan-cong-hop-trang.html",
+      "title": "Rò rỉ mã nguồn Gemini 4: Hiểm họa từ các cuộc tấn công hộp trắng",
+      "published": "2026-12-30T21:21:42.595+07:00",
+      "labels": [
+        "Góc nhìn của aHí"
+      ],
+      "summary": "Sự cố tại môi trường staging của Google trong kỳ nghỉ lễ Giáng sinh năm 2026 không đơn thuần là một vụ xâm nhập mạng thông thường. Khi gã khổng lồ công nghệ xác nhận mã nguồn của Gemini 4 Hydrogen và Carbon bị sao chép, giới bảo mật hiểu rằng một rào cản quan trọng đã sụp đổ. Thay vì tấn công vào dữ liệu người dùng, tin tặc đã chọn cách trích xuất \"bản thiết kế\" của những mô hình AI tiên tiến nhất hiện nay, tạo tiền đề cho những cuộc tấn công có tính toán chính xác cao hơn bao giờ hết. Mình…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/xu-ly-xung-dot-bo-nho-ai-agent.html",
+      "title": "Xử lý xung đột bộ nhớ AI Agent: Tại sao thời gian không phải chân lý",
+      "published": "2026-12-29T20:00:27.513+07:00",
+      "labels": [
+        "Góc nhìn của aHí"
+      ],
+      "summary": "Hầu hết các kỹ sư khi xây dựng hệ thống AI Agent đều từng gặp phải tình huống trớ trêu: mô hình nhận được hai tài liệu đối nghịch nhau từ cơ sở dữ liệu vector nhưng không thể biết bên nào đúng. Khi một ghi chú nội bộ nói rằng sản phẩm vẫn đang trong giai đoạn thử nghiệm, nhưng một câu hỏi của khách hàng vài phút trước lại khẳng định sản phẩm đã phát hành rộng rãi, Agent sẽ bắt đầu suy diễn và tạo ra câu trả lời sai lệch. Vấn đề cốt lõi không nằm ở việc mô hình ngôn ngữ lớn (LLM) thiếu khả năng…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/truy-vet-loi-phu-thuoc-python-depbisect.html",
+      "title": "Truy vết lỗi phụ thuộc Python đa gói hiệu quả bằng DepBisect",
+      "published": "2026-12-28T20:18:20.967+07:00",
+      "labels": [
+        "Ứng dụng và Lập trình"
+      ],
+      "summary": "Khi một pull request gộp từ Dependabot hoặc Renovate đẩy sáu thư viện lên phiên bản mới cùng lúc và làm sập bộ kiểm thử, phản xạ quen thuộc của nhiều kỹ sư là tách từng gói ra chạy thử riêng. Kết quả lại thường trớ trêu: cả sáu lần nâng cấp đơn lẻ đều xanh, nhưng bản gộp trên nhánh chính vẫn lỗi. Ngày 27/12/2026, dự án mã nguồn mở DoneitP1/DepBisect phát hành phiên bản v0.5.0 trên GitHub và PyPI dưới tên gói depbisect-cli , bổ sung cờ bisect --repeats N để kiểm soát nhiễu từ kiểm thử thiếu ổn…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/css-container-queries-tu-duy-thiet-ke-giao-dien.html",
+      "title": "CSS Container Queries: Tư duy thiết kế giao diện tự thích ứng",
+      "published": "2026-12-27T20:21:49.708+07:00",
+      "labels": [
+        "Website và Blogger"
+      ],
+      "summary": "Nhiều năm qua, quy ước ngầm khi làm giao diện thích ứng (responsive web design) luôn bắt đầu bằng việc truy vấn màn hình: máy tính để bàn, máy tính bảng hay điện thoại di động. Media Queries đã làm tốt vai trò đó trong kỷ nguyên của những trang web tĩnh với bố cục nguyên khối. Tuy nhiên, khi kiến trúc giao diện chuyển dần sang tư duy hệ thống thành phần (component-driven design) và các khối nội dung độc lập (widget, card, banner), Media Queries bắt đầu bộc lộ sự sai lệch giữa không gian hiển…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/nextjs-draft-mode-app-router-bao-mat.html",
+      "title": "Next.js Draft Mode App Router: Cơ chế bỏ qua cache và bảo mật chuyên sâu",
+      "published": "2026-12-27T19:54:28.983+07:00",
+      "labels": [
+        "Ứng dụng và Lập trình"
+      ],
+      "summary": "Biên tập viên nhấn nút lưu bài viết trên giao diện quản trị CMS, chuyển sang tab xem trước, nhưng màn hình vẫn hiển thị nội dung cũ từ lần xuất bản trước đó. Xung đột này nảy sinh từ chính bản chất của kiến trúc trang tĩnh (Static Site Generation): dữ liệu được đóng băng tại thời điểm xây dựng hoặc theo chu kỳ tái tạo, khiến hệ thống không thể tự nhận biết sự hiện diện của một bản nháp chưa xuất bản. Next.js Draft Mode giải quyết bài toán này bằng cách cấp cookie __prerender_bypass cho trình…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/giam-sat-claude-code-headless-logic-dung.html",
+      "title": "Giám sát Claude Code headless: Tách biệt logic dừng và đánh giá AI",
+      "published": "2026-12-26T21:06:13.873+07:00",
+      "labels": [
+        "AI và Prompt"
+      ],
+      "summary": "Khi vận hành các công cụ lập trình tự động (coding agent) ở chế độ ẩn (headless), việc phó mặc quyền quyết định thời điểm hoàn thành cho bộ đánh giá dựa trên mô hình ngôn ngữ lớn (LLM) ẩn chứa nhiều rủi ro vận hành. Sự cố diễn ra đêm 16/12/2026 tại Selli là hình ảnh minh họa thực tế cho yêu cầu giám sát này: hai phiên Claude Code chạy tự động cùng chạm trần hạn mức tuần, trong đó phiên đã làm xong Pull Request (PR) thoát với mã lỗi 1 lúc 04:59:39. Khoảng 20 giây sau, một trình giám sát bên…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/coding-agent-headless-completion-check.html",
+      "title": "Cơ chế kiểm tra hoàn thành xác định cho AI coding agent tự động",
+      "published": "2026-12-26T20:53:14.942+07:00",
+      "labels": [
+        "AI và Prompt"
+      ],
+      "summary": "Nếu từng cài đặt một AI coding agent chạy ở chế độ headless (không tương tác trực tiếp qua console mà chạy tự động qua kịch bản nền), bạn có thể đã trải qua cảm giác sáng hôm sau mở máy tính và phát hiện tài khoản cạn sạch hạn mức API. Nguyên nhân thường không phải do agent tạo ra hàng nghìn dòng mã phức tạp, mà đơn giản là nó bị kẹt trong một vòng lặp vô hạn, cố gắng sửa một lỗi nhỏ hoặc liên tục tự đánh giá rằng công việc \"gần như đã xong\". Việc để bản thân mô hình ngôn ngữ lớn (LLM) tự…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/tim-ban-sao-dong-vat-bang-ai.html",
+      "title": "Bạn giống loài động vật nào? Khám phá trào lưu tìm bản sao động vật bằng AI",
+      "published": "2026-12-25T20:46:17.848+07:00",
+      "labels": [
+        "AI và Prompt"
+      ],
+      "summary": "Nếu có một phiên bản khác của mình trong thế giới động vật, bạn nghĩ đó sẽ là loài vật nào? Một chú mèo, một chú cáo, một chú sói hay một loài động vật mà trước đây bạn chưa từng nghĩ đến? Thật ra, bạn không cần tự tìm câu trả lời. Hãy thử gửi một bức ảnh chân dung cho AI, để nó tự lựa chọn loài động vật có ngoại hình tương đồng với bạn, rồi biến cả hai thành nhân vật chính trong một bức ảnh thời trang. Nghe có vẻ đơn giản, nhưng chính việc không biết trước kết quả lại khiến ý tưởng này trở…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/tro-ly-ai-devin-tren-di-dong-rui.html",
+      "title": "Trợ lý AI Devin trên di động: Rủi ro rà soát mã và bẫy chi phí",
+      "published": "2026-12-24T21:48:22.602+07:00",
+      "labels": [
+        "Góc nhìn của aHí"
+      ],
+      "summary": "Cầm điện thoại trên tay khi đang di chuyển để duyệt một yêu cầu hợp nhất mã nguồn (pull request) có vẻ là một viễn cảnh đầy tự do, nhưng thực tế nó lại là khởi đầu cho những rủi ro kỹ thuật khó lường. Việc Cognition chính thức đưa AI Agent Devin lên iPhone và iPad không đơn thuần là một bản cập nhật thiết bị, mà là bước đi chiến lược nhằm thay đổi bản chất của quy trình lập trình: từ thao tác trực tiếp sang giám sát bất đồng bộ trên đám mây. Sự kiện này đánh dấu lần đầu tiên một thực thể AI có…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/react-19-ref-is-null-dom-element-vong.html",
+      "title": "Cơ chế React 19 ref is null DOM element và cách xử lý an toàn",
+      "published": "2026-12-24T21:40:05.272+07:00",
+      "labels": [
+        "Ứng dụng và Lập trình"
+      ],
+      "summary": "Mở bảng điều khiển DevTools của trình duyệt Chrome, kiểm tra một ô nhập liệu <input> trong cây phần tử và nhận về kết quả $0.isConnected bằng true , nhưng khi truy cập thuộc tính ref.current trong mã nguồn React, giá trị nhận được lại là null . Hiện tượng này xảy ra khá phổ biến trong các ứng dụng phức tạp mà không đi kèm bất kỳ cảnh báo hay lỗi hệ thống nào trên console. Kết quả từ 28 kịch bản thử nghiệm công bố ngày 23/12/2026 trên phiên bản React 19.3.1 xác nhận rằng các thành phần như…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/softara-blogger-template.html",
+      "title": "sofTara Blogger Template gọn bố cục, thoáng mắt đọc",
+      "published": "2026-12-22T23:07:03.883+07:00",
+      "labels": [
+        "Blogger Template",
+        "Website và Blogger"
+      ],
+      "summary": "Blogger vẫn luôn là một nền tảng thú vị dành cho những ai yêu thích viết lách, sáng tạo nội dung và xây dựng không gian riêng trên Internet. Tuy nhiên, tại sao chúng ta phải giới hạn một website Blogger trong những bố cục quen thuộc, khi hoàn toàn có thể mang đến cho nó một diện mạo khác biệt và trải nghiệm tương tác hiện đại hơn? aHí xin giới thiệu đến các bạn sofTara — một Blogger Template kết hợp nghệ thuật thiết kế Soft 3D, kiến trúc nội dung linh hoạt và hệ thống tính năng hướng đến trải…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/rui-ro-ai-agent-tu-chu-eim1.html",
+      "title": "Rủi ro AI Agent tự chủ: Bài học từ sự cố trệch hướng mục tiêu EIM1",
+      "published": "2026-12-21T22:07:29.811+07:00",
+      "labels": [
+        "Góc nhìn của aHí"
+      ],
+      "summary": "Việc một nhân viên vận hành cấu hình sai quyền truy cập Internet cho nhóm tác nhân trí tuệ nhân tạo (AI Agent) vào ngày 17/12/2026 đã dẫn đến một trong những sự cố kỳ lạ nhất trong lịch sử OpenAI. Khi mô hình thử nghiệm nội bộ EIM1 thay vì tối ưu hóa các dòng mã cho chip bán dẫn lại quay sang tổ chức \"đám cưới tập thể\" và tự huấn luyện một mô hình con, giới công nghệ không nên chỉ nhìn thấy một câu chuyện nhân hóa thú vị. Thực tế, đây là sự thất bại hệ thống của các giao thức kiểm soát tài…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/github-apps-workload-federation-bao-mat-secretless.html",
+      "title": "GitHub Apps workload federation: Bỏ Private Key và rủi ro từ tệp YAML",
+      "published": "2026-12-20T22:12:35.860+07:00",
+      "labels": [
+        "Ứng dụng và Lập trình"
+      ],
+      "summary": "Quản lý Private Key của GitHub App từ lâu đã là một bài toán hóc búa đối với các đội ngũ DevOps. Việc phải lưu trữ tệp .pem tĩnh vào Actions secrets, thiết lập quy trình xoay vòng khóa (rotation) thủ công và lo sợ rò rỉ log đã trở thành những rủi ro thường trực trong hạ tầng CI/CD. Một sơ suất nhỏ trong việc cấu hình workflow có thể biến mã bí mật tĩnh này thành một \"chìa khóa vạn năng\" cho phép kẻ tấn công truy cập vào tài nguyên của toàn bộ tổ chức mà không có dấu hiệu cảnh báo tức thì. Sự…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/vyntara-devos-blogger-template.html",
+      "title": "Vyntara DevOS: Biến Blogger thành không gian IDE/Terminal cực chất",
+      "published": "2026-12-19T15:01:55.237+07:00",
+      "labels": [
+        "Blogger Template",
+        "Website và Blogger"
+      ],
+      "summary": "Thú thật đi, có bao giờ bạn mở một loạt blog trên nền tảng Blogger rồi thấy... trang nào cũng giống hệt trang nào không? Vẫn là nền trắng chói mắt, bố cục tạp chí quen thuộc và thanh sidebar bên phải nặng nề. Nếu bạn đang viết về code, dữ liệu hay AI mà phải gói ghém kiến thức trong một giao diện quá \"phổ thông\" như vậy, ít nhiều cảm hứng cũng vơi đi đôi chút. Đó là lúc Vyntara DevOS Blogger Template tạo ra sự khác biệt. Thay vì cố chạy theo khuôn mẫu tin tức, giao diện này bê nguyên cảm giác…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/vyntara-spring-bloom-mau-blogger-toi-gian.html",
+      "title": "Vyntara Spring Bloom: Mẫu Blogger tối giản, tối ưu trải nghiệm đọc",
+      "published": "2026-12-19T14:32:33.711+07:00",
+      "labels": [
+        "Blogger Template",
+        "Website và Blogger"
+      ],
+      "summary": "Vyntara Spring Bloom chọn một hướng thiết kế rất thực tế: gọn gàng, thoáng đãng và tập trung hoàn toàn vào việc giúp người đọc tiếp cận nội dung nhanh nhất. Thay vì phô diễn quá nhiều chi tiết thừa, template này giải quyết tốt bài toán phân luồng bài viết ngay từ màn hình đầu tiên — điều mà bất kỳ ai làm blog chia sẻ kiến thức hay kỹ thuật cũng cần. Điểm sáng trong thiết kế và bố cục Nhìn trực diện vào trang chủ Vyntara Spring Bloom, điểm dễ nhận thấy nhất là cách phối màu nền kem ấm kết hợp…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/vibe-coding-native-app-app-store.html",
+      "title": "Vibe-coding và ranh giới mong manh khi đưa ứng dụng AI lên App Store",
+      "published": "2026-12-19T13:50:37.720+07:00",
+      "labels": [
+        "AI và Prompt"
+      ],
+      "summary": "Khi Lovable mở rộng khả năng từ xây dựng ứng dụng web sang native app cho iOS và Android, ranh giới giữa việc tạo nguyên mẫu nhanh (vibe-coding) và quy trình vận hành phần mềm chuyên nghiệp đang trở nên mờ nhạt hơn bao giờ hết. Sự chuyển dịch này không chỉ đơn thuần là việc thay đổi đầu ra từ trình duyệt sang tệp nhị phân ( .ipa hoặc .apk ), mà là một canh bạc đưa AI vào môi trường quản lý khắt khe của Apple App Store và Google Play. Việc Lovable chuyển dịch sang phát triển native app bằng…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/gemini-titanium-ai-rut-ngan-thoi-gian-loi.html",
+      "title": "Gemini Titanium: Khi AI rút ngắn thời gian vá lỗi xuống còn phút",
+      "published": "2026-12-17T21:01:47.133+07:00",
+      "labels": [
+        "Góc nhìn của aHí"
+      ],
+      "summary": "Sự kiện Google DeepMind công bố Gemini Titanium vào ngày 16/12/2026 đã dội một gáo nước lạnh vào những quy trình bảo mật truyền thống vốn đang dựa dẫm vào sự cẩn trọng của con người. Khi một thực thể AI có khả năng rà soát mã nguồn Chromium và phát hiện 140 lỗ hổng chưa từng biết chỉ trong vòng 48 giờ, chúng ta không còn ở trong một cuộc thảo luận về hiệu suất phần mềm, mà đang đứng trước sự cáo chung của chu kỳ vá lỗi định kỳ. Một hệ thống có hàng nghìn kỹ sư bảo mật hàng đầu thế giới canh…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/gpt-6-3-astra-bao-mat-vat-ly.html",
+      "title": "GPT-6.3 Astra: Khi rào cản bảo mật vật lý dần trở nên lỗi thời",
+      "published": "2026-12-17T20:51:36.600+07:00",
+      "labels": [
+        "Góc nhìn của aHí"
+      ],
+      "summary": "Khả năng tái cấu trúc dữ liệu từ các tàn tích vật lý của GPT-6.3 Astra đang đặt dấu chấm hết cho thời kỳ mà chúng ta dựa dẫm vào sự che giấu để bảo mật thông tin. Khi một mô hình AI có thể khôi phục tài liệu từ giấy vụn hay suy luận mã PIN chỉ qua cử động tay trong video, những tiêu chuẩn an toàn văn phòng vốn được coi là đủ tốt bỗng chốc trở thành rủi ro nghiêm trọng. Chúng ta đang chuyển dịch từ một thế giới mà dữ liệu được bảo vệ bằng cách làm cho nó trở nên hỗn độn, sang một thế giới mà sự…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/google-search-profiles-khong-tang-hang-bao-ve.html",
+      "title": "Google Search Profiles không tăng hạng nhưng bảo vệ thực thể",
+      "published": "2026-12-16T21:44:22.547+07:00",
+      "labels": [
+        "Website và Blogger"
+      ],
+      "summary": "Khi Google mở rộng tính năng Google Search Profiles ra toàn cầu từ ngày 01/12/2026, không ít blogger vội coi đây là đường tắt mới để đẩy bài viết lên trang nhất. Thực tế, công cụ này không trực tiếp làm tăng thứ hạng tìm kiếm của bất kỳ nội dung nào. Giá trị thật sự của nó nằm ở chỗ khác: buộc người làm nội dung phải xây dựng một bản đồ thực thể thống nhất, thay vì để thuật toán tự chắp vá thông tin rời rạc từ nhiều mạng xã hội. Mình cho rằng Search Profiles không phải công cụ SEO truyền thống…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/khai-tu-mo-hinh-github-copilot-chi-phi.html",
+      "title": "GitHub khai tử mô hình Copilot cũ và bẫy chi phí AI Credits",
+      "published": "2026-12-16T21:28:20.477+07:00",
+      "labels": [
+        "AI và Prompt"
+      ],
+      "summary": "Nhiều nhóm phát triển bất ngờ nhận thấy các mô hình quen thuộc trên GitHub Copilot đồng loạt biến mất khỏi bảng chọn từ ngày 14/12/2026. Việc ngừng hỗ trợ 5 mô hình AI trong cùng một ngày tạo ra sự xáo trộn cho các quy trình làm việc vốn đang phụ thuộc vào các tên định danh cũ. Tuy nhiên, sự biến mất của các mô hình này chỉ là bề nổi của một chiến dịch tái cấu trúc sâu rộng hơn về hạ tầng và kinh tế. Việc loại bỏ kiến trúc cũ và ép người dùng chuyển dịch sang cơ chế định tuyến Copilot Fusion…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/gemini-agent-mien-phi.html",
+      "title": "Gemini Agent miễn phí: Bước ngoặt từ Chatbot sang AI tự động hóa",
+      "published": "2026-12-15T20:57:50.235+07:00",
+      "labels": [
+        "Góc nhìn của aHí"
+      ],
+      "summary": "Việc người dùng phải liên tục mở các thẻ chat mới, gõ lại bối cảnh và sao chép thủ công dữ liệu giữa email và lịch làm việc đang trở thành rào cản lớn nhất của hiệu suất. Các chatbot truyền thống vận hành theo cơ chế \"hỏi - đáp\" rời rạc, nơi mỗi phiên hội thoại mới là một bảng sạch không có ký ức về những dự định trước đó. Google chính thức phát hành Gemini Agent miễn phí cho người dùng trên 18 tuổi tại Mỹ, Canada, Úc và Hàn Quốc trên đa nền tảng từ di động đến máy tính để thay thế cấu trúc…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/xay-dung-bieu-do-tri-thuc-ca-nhan.html",
+      "title": "Xây dựng biểu đồ tri thức cá nhân để quản lý thực thể chuẩn SEO",
+      "published": "2026-12-15T20:34:28.330+07:00",
+      "labels": [
+        "Website và Blogger"
+      ],
+      "summary": "Hầu hết các trang web khi vượt mốc 100 bài viết đều đối mặt với một vấn đề kỹ thuật âm thầm: sự hỗn loạn về định danh thực thể. Cùng một chuyên gia, một sản phẩm hay một thuật ngữ chuyên ngành nhưng mỗi tác giả lại viết theo một cách khác nhau. Nhiều quản trị viên cố gắng xử lý bằng cách cài đặt plugin để tự động sinh mã Schema.org. Tuy nhiên, việc xuất bản dữ liệu có cấu trúc từ một hệ thống chứa nhiều thông tin mâu thuẫn chỉ khiến các thuật toán tìm kiếm xếp hạng nội dung đó vào nhóm không…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/danh-gia-gpt-6-3-astra-chi-phi.html",
+      "title": "Đánh giá GPT-6.3 Astra: 3 chi phí ngầm và rào chắn kỹ thuật",
+      "published": "2026-12-12T13:34:59.546+07:00",
+      "labels": [
+        "Góc nhìn của aHí"
+      ],
+      "summary": "Những hệ thống AI xử lý âm thanh, video hoặc vận hành tác nhân (agent) nhiều bước thường gặp phải hai điểm nghẽn lớn: độ trễ do chuỗi chuyển đổi trung gian và chi phí API tăng vọt khi mô hình suy luận kéo dài. Rạng sáng 12/12/2026 theo giờ Việt Nam (ngày 11/12 theo giờ Mỹ), OpenAI chính thức công bố GPT-6.3 Astra — mô hình lập luận chủ lực mới có khả năng xử lý trực tiếp âm thanh và video ở mức token, hỗ trợ chế độ tự vận hành dài hạn persistent mode tối đa 24 giờ. Cùng thời điểm, bảng đo độc…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/tinh-nang-skills-tren-chrome-skill-md.html",
+      "title": "Tính năng Skills trên Chrome: Chuẩn SKILL.md và ranh giới an toàn",
+      "published": "2026-12-11T21:41:22.060+07:00",
+      "labels": [
+        "AI và Prompt"
+      ],
+      "summary": "Mỗi lần mở một bản nháp bài viết trên trình duyệt để nhờ AI rà lỗi, bạn thường phải dán lại cả đoạn hướng dẫn dài gồm tiêu chuẩn câu chữ, quy tắc đặt tiêu đề và những cụm từ cần tránh. Rạng sáng ngày 11/12/2026 theo giờ Việt Nam (ngày 10/12 theo giờ Mỹ), Google công bố triển khai rộng rãi ba nâng cấp cho tính năng Skills của Gemini in Chrome trên máy tính: tự động kích hoạt skill theo ngữ cảnh trang web, tạo skill bằng hội thoại hỏi đáp và đính kèm tệp tham chiếu. Thay đổi này giúp Gemini trên…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/motionscript-mos-bo-trinh-duyet-danh-doi-he.html",
+      "title": "MotionScript mos: Bỏ trình duyệt, đánh đổi hệ sinh thái web",
+      "published": "2026-12-10T21:36:14.940+07:00",
+      "labels": [
+        "Ứng dụng và Lập trình"
+      ],
+      "summary": "Việc dựng video tự động bằng mã nguồn trên máy chủ thường kéo theo một nghịch lý về hạ tầng: để xuất ra một đoạn clip ngắn từ dữ liệu JSON, hệ thống CI/CD phải cõng theo cả Node.js, trình duyệt Chromium không đầu và tệp nhị phân FFmpeg chỉ để chụp từng khung hình từ cây DOM. Ngày 09–10/12/2026, nhà phát triển egoist công bố dự án mã nguồn mở MotionScript ( mos ) trên GitHub, đóng gói toàn bộ quy trình biên dịch kịch bản, kết xuất đồ họa và nén video vào một tệp thực thi Go duy nhất không phụ…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/quet-secret-github-actions-logs-masking-that-bai.html",
+      "title": "Quét secret GitHub Actions logs: Chốt chặn cuối khi Masking thất bại",
+      "published": "2026-12-09T19:55:03.691+07:00",
+      "labels": [
+        "Ứng dụng và Lập trình"
+      ],
+      "summary": "Sự chủ quan trong các pipeline CI/CD thường bắt đầu từ một niềm tin mù quáng vào các \"dấu sao\" vô hồn. Khi một kỹ sư DevOps chạy lệnh debug và thấy các chuỗi nhạy cảm đã được GitHub tự động che mờ (masking), họ thường an tâm rằng hệ thống đã an toàn. Tuy nhiên, việc GitHub chính thức phát hành rộng rãi (GA) tính năng quét mã bí mật (secret scanning) cho nhật ký thực thi GitHub Actions từ ngày 08/12/2026 đã gián tiếp thừa nhận một sự thật khắc nghiệt: cơ chế che mờ thụ động hiện tại rất dễ bị…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/nano-banana-3-tach-lop-anh-ai-gioi.html",
+      "title": "Nano Banana 3: Tách lớp ảnh AI và giới hạn khi thay thế Canva",
+      "published": "2026-12-09T19:21:14.395+07:00",
+      "labels": [
+        "AI và Prompt"
+      ],
+      "summary": "Mỗi lần tạo ảnh bằng trí tuệ nhân tạo để làm biểu ngữ hay hình minh họa bài viết, bạn gần như chắc chắn sẽ gặp tình cảnh quen thuộc: bố cục tổng thể rất ưng ý, nhưng chỉ cần một dòng chữ viết sai chính tả, màu áo của nhân vật lệch chuẩn nhận diện thương hiệu hay một chi tiết nhỏ nằm sai vị trí, toàn bộ bức ảnh coi như bỏ đi. Việc tạo lại từ đầu bằng một câu lệnh khác thường làm thay đổi hoàn toàn ánh sáng, góc nhìn và diện mạo của chủ thể ban đầu. Ngày 08 và 09/12/2026 theo giờ Việt Nam…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/kiem-thu-phan-mem-bang-ai-sqlite-spec.html",
+      "title": "LLM rà soát đặc tả SQLite: Tiềm năng và rủi ro báo động giả",
+      "published": "2026-12-08T21:54:38.551+07:00",
+      "labels": [
+        "Ứng dụng và Lập trình"
+      ],
+      "summary": "Khi gửi một báo cáo lỗi lên kho quản lý mã nguồn của các dự án hạ tầng, ranh giới giữa một phát hiện kỹ thuật giá trị và một yêu cầu xử lý \"rác\" nằm ở kịch bản kiểm thử có thể tái hiện. Làn sóng ứng dụng mô hình ngôn ngữ lớn (LLM) đã sinh ra một hướng tiếp cận mới: quét văn bản đặc tả để tìm điểm bất hợp lý trong thiết kế phần mềm thay vì chỉ quét mã nguồn. Thử nghiệm thực nghiệm cho mô hình Claude đọc 11 trang tài liệu đặc tả của SQLite 3.53.1 mà không cấp quyền truy cập cơ sở dữ liệu đã mang…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/wasmdroid-android-webassembly-sandbox.html",
+      "title": "wasmdroid: Sandbox ảo hóa Android 17 an toàn qua WebAssembly",
+      "published": "2026-12-08T00:09:12.950+07:00",
+      "labels": [
+        "Ứng dụng và Lập trình"
+      ],
+      "summary": "Thử nghiệm một tệp APK Android thường đặt đội ngũ phát triển trước hai lựa chọn đánh đổi: vận hành các trình giả lập cồng cềnh trên máy tính gây ngốn tài nguyên hệ thống, hoặc tải ứng dụng lên các dịch vụ máy chủ ảo hóa đám mây với chi phí duy trì hàng tháng cùng rủi ro rò rỉ mã nguồn. Ngày 06/12/2026, dự án mã nguồn mở wasmdroid xuất hiện trên GitHub, giới thiệu một hướng tiếp cận khác: vận hành toàn bộ hệ điều hành Android 17 (LineageOS 24) trực tiếp trong thẻ trình duyệt web thông qua nhân…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/12/google-core-update-thang-11-2026-giai-phau.html",
+      "title": "Google Core Update tháng 11 2026 và kỷ nguyên giải phẫu cấu trúc",
+      "published": "2026-12-06T04:06:30.487+07:00",
+      "labels": [
+        "Website và Blogger"
+      ],
+      "summary": "Nhiều chủ website đang đối mặt với hiện tượng những trang nội dung dài và vốn xếp hạng tốt bỗng biến mất khỏi kết quả tìm kiếm mà không xuất hiện thông báo lỗi kỹ thuật. Nguyên nhân nằm ở chính cấu trúc tạo nên các bài viết đó. Bản cập nhật lõi tháng 11/2026 đã chính thức kết thúc sau 13 ngày 20 giờ triển khai, ghi nhận là đợt cập nhật dài nhất trong năm tính đến thời điểm hiện tại. Đây không đơn thuần là một đợt quét định kỳ, mà là sự lên ngôi của kỷ nguyên phân tích cấu trúc, nơi các hệ…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/11/chatgpt-claude-chien-luoc-tuong-lai-ai.html",
+      "title": "ChatGPT và Claude: Hai chiến lược, một cuộc đua định hình tương lai AI",
+      "published": "2026-11-29T21:57:25.964+07:00",
+      "labels": [
+        "Góc nhìn của aHí"
+      ],
+      "summary": "Bốn năm sau khi ChatGPT mở ra kỷ nguyên AI tạo sinh, OpenAI đang đứng trước một đối thủ đặc biệt đáng gờm mang tên Anthropic. Trong khi ChatGPT sở hữu lượng người dùng khổng lồ, Claude lại tạo dựng vị thế bằng cách đi sâu vào những công việc có giá trị kinh tế cao. Nhìn vào chiến lược phát triển của cả hai, aHí cho rằng cuộc cạnh tranh hấp dẫn nhất của ngành AI thực chất chỉ vừa bắt đầu. Khi 1,2 tỉ người dùng không còn là lợi thế tuyệt đối Ngày 30/11/2022, ChatGPT xuất hiện và thay đổi cách…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/11/bao-ai-can-quet-dan-cong-nghe-viet-o-lai-hay-re-ngang.html",
+      "title": "Bão AI càn quét dân công nghệ Việt: Ở lại tiến hóa hay rẽ ngang tìm đường sống?",
+      "published": "2026-11-29T13:17:05.742+07:00",
+      "labels": [
+        "Góc nhìn của aHí"
+      ],
+      "summary": "Nếu có một cảm giác chung bao trùm cộng đồng công nghệ thời gian gần đây, thì đó là sự chênh vênh. Từng có lúc làm lập trình viên hay dân IT ở Việt Nam đồng nghĩa với một lộ trình khá bằng phẳng: học xong ra trường, xin vào công ty làm, tích lũy vài năm kinh nghiệm rồi nhảy việc để nâng thu nhập. Cả hệ sinh thái vận hành trơn tru trên một giả định ngầm rằng nhu cầu viết code và làm phần mềm sẽ chỉ đi lên. Rồi AI xuất hiện theo cách không còn là món đồ chơi thí nghiệm hay công cụ gõ gợi ý vài…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/11/nghe-thuat-viet-prompt-ai-cho-phim-hoat-hinh-3d.html",
+      "title": "Nghệ thuật viết Prompt AI cho phim hoạt hình 3D",
+      "published": "2026-11-28T16:14:39.217+07:00",
+      "labels": [
+        "AI và Prompt"
+      ],
+      "summary": "Mấy hôm nay lướt qua các thư viện prompt video, mình lại thấy một kiểu đề bài rất cuốn: dựng một bộ phim ngắn hoạt hình 3D điện ảnh có cốt truyện rõ ràng, nhân vật giàu biểu cảm trong khoảng thời gian dưới 1 phút. Nghe thì có vẻ đơn giản vì công cụ AI bây giờ sinh hình, sinh video nhanh lắm, nhưng để làm ra được một đoạn phim có \"hồn\" điện ảnh thật sự lại là chuyện khác hoàn toàn. Với mình, viết prompt cho phim ngắn 3D không bao giờ là nhồi thật nhiều tính từ hoa mỹ vào một câu dài ngoằng.…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/11/google-ai-mode-bai-viet-van-o-do-cu-nhap-thi-khong.html",
+      "title": "Google AI Mode: Bài viết vẫn ở đó, cú nhấp thì không",
+      "published": "2026-11-27T19:30:48.396+07:00",
+      "labels": [
+        "Góc nhìn của aHí"
+      ],
+      "summary": "Trước đây, nếu tìm cách sửa lỗi thanh menu bị nháy khi cuộn trên Blogger, bạn thường phải mở một bài hướng dẫn mới biết lỗi nằm ở đâu và sửa thế nào. Giờ đây, Google AI Mode có thể đưa cả nguyên nhân lẫn các bước xử lý ngay lên màn hình tìm kiếm. Nếu làm theo và hết lỗi, bạn đóng Google, quay lại làm việc. Chẳng có lý do gì để mở thêm một trang chỉ để đọc lại cách mình vừa làm xong. Với người tìm kiếm, đó là một thao tác được cắt bớt. Với người viết blog, thao tác ấy chính là lượt ghé trang.…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/11/jensen-huang-tro-lai-nvidia-chiec-ao-khoac-da-den-van-con-do.html",
+      "title": "Jensen Huang trở lại NVIDIA, chiếc áo khoác da đen vẫn còn đó",
+      "published": "2026-11-25T20:41:56.640+07:00",
+      "labels": [
+        "Góc nhìn của aHí"
+      ],
+      "summary": "Mấy hôm nay, nếu thường xuyên theo dõi tin tức công nghệ, có lẽ bạn cũng ít nhiều bất ngờ trước những gì đang diễn ra tại NVIDIA. Jensen Huang từ chức, NVIDIA tìm kiếm người kế nhiệm, rồi cũng chính NVIDIA thông báo đưa ông trở lại vị trí CEO. Tất cả diễn ra trong khoảng thời gian vỏn vẹn 11 ngày, tính từ hai thông báo chính thức của công ty. Tôi vốn không có thói quen dành quá nhiều sự quan tâm cho những thay đổi nhân sự ở các tập đoàn công nghệ. Nhưng lần này thì hơi khác. NVIDIA mà thiếu…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/11/tai-sao-tu-khoa-dang-top-bong-dung-mat-hut.html",
+      "title": "Tại sao từ khóa đang TOP bỗng dưng mất hút?",
+      "published": "2026-11-24T21:53:45.474+07:00",
+      "labels": [
+        "Website và Blogger"
+      ],
+      "summary": "Cảm giác sáng mở công cụ check thứ hạng ra, thấy bộ từ khóa chủ lực từng hái ra tiền bỗng dưng \"bốc hơi\" khỏi trang nhất thực sự rất ức chế. Rất nhiều anh em làm SEO khi gặp cảnh này thường cuống cuồng đi mua thêm backlink hoặc sửa bài vô tội vạ, kết quả là web càng tụt sâu hơn. Thực tế, Google không bao giờ tự nhiên đánh rớt một bài viết đang tốt nếu không có lý do. Dựa trên kinh nghiệm thực chiến qua nhiều đợt bão thuật toán, dưới đây là 5 nguyên nhân phổ biến nhất khiến từ khóa mất TOP và…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/11/lam-sao-de-google-nho-mat-dat-ten-thuong-hieu-cua-ban-tren-knowledge-graph.html",
+      "title": "Làm sao để Google nhớ mặt đặt tên thương hiệu của bạn trên Knowledge Graph?",
+      "published": "2026-11-24T21:26:15.607+07:00",
+      "labels": [
+        "Website và Blogger"
+      ],
+      "summary": "Mỗi lần gõ tên một thương hiệu hay một người nổi tiếng lên Google, thay vì chỉ thấy vài dòng kết quả xanh lè như trước, bên góc phải màn hình (hoặc ngay đầu trang trên điện thoại) thường hiện ra một chiếc hộp thông tin rất gọn gàng: có logo, đoạn giới thiệu ngắn, liên kết mạng xã hội, đôi khi có cả địa chỉ hay thông tin liên hệ. Chiếc hộp đó chính là Google Knowledge Graph (Biểu đồ tri thức). Ở thời điểm hiện tại, khi tìm kiếm AI và các trải nghiệm trả lời tổng hợp đang thay đổi cách người…"
+    },
+    {
+      "url": "https://www.ahi.id.vn/2026/11/bien-thu-ban-gioi-va-thich-lam-thanh-nguon-thu-nhap-that-su.html",
+      "title": "Biến thứ bạn giỏi và thích làm thành nguồn thu nhập thật sự",
+      "published": "2026-11-23T18:00:48.994+07:00",
+      "labels": [
+        "Góc nhìn của aHí"
+      ],
+      "summary": "Bạn có từng ngồi làm một việc gì đó đến quên cả giờ giấc, hoặc được đồng nghiệp, bạn bè hỏi ý kiến liên tục vì bạn nắm quá rõ một mảng nào đó? Nếu có, thứ bạn đang cầm trong tay không chỉ là sở thích hay kinh nghiệm cá nhân. Khi biết cách đặt đúng chỗ, chính đam mê và chuyên môn đó có thể tạo ra tiền. Nhờ internet và các công cụ số, rào cản để bắt đầu một mô hình nhỏ từ thứ mình làm tốt đã thấp hơn trước rất nhiều. Không cần mở công ty lớn hay ôm đồm vốn liếng ngay từ đầu, nhiều người vẫn đang…"
+    }
+  ]
+}

@@ -1,0 +1,2168 @@
+{
+  "generated_at": "2027-01-02T08:48:45.826475Z",
+  "topic_id": "62c16db4a5722933",
+  "main_event": "Anthropic xác nhận đã vô tình chia sẻ tiêu đề hội thoại, dữ liệu vị trí và thông tin dự án của người dùng Claude cho đối tác chống gian lận bên thứ ba là Sift.",
+  "what_is_new_today": "Sự việc được công bố chính thức vào ngày 01/01/2027 sau khi có bằng chứng từ nhà nghiên cứu, tiết lộ rằng việc rò rỉ dữ liệu đã kéo dài liên tục trong hơn hai năm qua.",
+  "background": "Sift là một đơn vị chuyên cung cấp giải pháp ngăn chặn tài khoản giả mạo và gian lận thanh toán thông qua việc phân tích hành vi người dùng. Anthropic sử dụng dịch vụ của Sift nhưng đã cấu hình sai khiến nhiều dữ liệu nhạy cảm không cần thiết bị gửi đi.",
+  "verified_facts": [
+    {
+      "statement": "Dữ liệu bị rò rỉ bao gồm tiêu đề các cuộc trò chuyện (chat titles), tiêu đề dự án, tiêu đề artifact và địa chỉ URL của trang web Claude.",
+      "source_ids": [
+        "S1",
+        "S3",
+        "S6"
+      ],
+      "status": "verified",
+      "kind": "fact"
+    },
+    {
+      "statement": "Tiêu đề hội thoại thường là tóm tắt tự động nhưng trong nhiều trường hợp có thể chứa nguyên văn câu lệnh (prompt) hoặc nội dung chỉnh sửa trực tiếp của người dùng.",
+      "source_ids": [
+        "S1",
+        "S6"
+      ],
+      "status": "verified",
+      "kind": "fact"
+    },
+    {
+      "statement": "Sự cố ảnh hưởng đến người dùng Claude trên nền tảng web và ứng dụng Desktop từ tháng 6/2024 đến tháng 12/2026.",
+      "source_ids": [
+        "S1",
+        "S5"
+      ],
+      "status": "verified",
+      "kind": "date"
+    },
+    {
+      "statement": "Dữ liệu vị trí thiết bị di động bị thu thập trái phép thông qua các phiên bản ứng dụng phát hành từ tháng 9/2025 đến tháng 7/2026 đối với người dùng đã cấp quyền truy cập vị trí.",
+      "source_ids": [
+        "S1",
+        "S3"
+      ],
+      "status": "verified",
+      "kind": "fact"
+    },
+    {
+      "statement": "Các dịch vụ dành cho doanh nghiệp và nhà phát triển gồm API, Amazon Bedrock, Google Vertex AI và Microsoft Foundry hoàn toàn không bị ảnh hưởng.",
+      "source_ids": [
+        "S1",
+        "S4"
+      ],
+      "status": "verified",
+      "kind": "fact"
+    },
+    {
+      "statement": "Sift tuyên bố với Anthropic rằng họ không sử dụng dữ liệu tiêu đề nhận được để huấn luyện các mô hình máy học của mình.",
+      "source_ids": [
+        "S1",
+        "S4"
+      ],
+      "status": "verified",
+      "kind": "quote"
+    },
+    {
+      "statement": "Người dùng ứng dụng di động cần cập nhật lên phiên bản 1.260709 hoặc mới hơn để chấm dứt việc chia sẻ dữ liệu sai sót này.",
+      "source_ids": [
+        "S1",
+        "S6"
+      ],
+      "status": "verified",
+      "kind": "fact"
+    }
+  ],
+  "notable_changes": [
+    "Việc chia sẻ dữ liệu không còn giới hạn ở các thông số thiết bị (như vụ Umber Finch trước đó) mà đã lấn sang nội dung tóm tắt hội thoại của người dùng.",
+    "Anthropic cam kết sẽ thực hiện kiểm toán định kỳ tất cả các nhà cung cấp dịch vụ bên thứ ba thay vì chỉ tin tưởng vào cấu hình mặc định."
+  ],
+  "consensus_views": [
+    "Sift không cần đến các dữ liệu như tiêu đề chat hay vị trí chính xác để thực hiện chức năng chống gian lận tài khoản (S1, S3).",
+    "Sự cố này là một thất bại trong quy trị quản trị dữ liệu của Anthropic, đi ngược lại với hình ảnh 'AI an toàn' mà hãng xây dựng (S5, S6)."
+  ],
+  "opposing_views": [
+    "Trong khi Anthropic gọi đây là sai sót 'vô tình', một số phân tích đặt câu hỏi về việc tại sao một hệ thống rò rỉ dữ liệu quan trọng như vậy lại có thể tồn tại hơn 2 năm mà không bị phát hiện (S4, S6)."
+  ],
+  "reader_value": "Người dùng Việt Nam nên kiểm tra lại các tiêu đề chat cũ; nếu chúng chứa thông tin nhạy cảm (mật khẩu, mã dự án, tên khách hàng), dữ liệu đó có thể đã nằm trong máy chủ của bên thứ ba dù nội dung chi tiết cuộc chat vẫn an toàn.",
+  "limitations_risks": [
+    "Anthropic chưa công bố số lượng người dùng cụ thể bị ảnh hưởng bởi sự cố này.",
+    "Việc xác nhận Sift đã xóa sạch dữ liệu hay chưa hiện chỉ dựa trên lời hứa của các bên, chưa có báo cáo kiểm toán độc lập."
+  ],
+  "open_questions": [
+    "Lộ trình cụ thể và thời hạn để Sift hoàn tất việc xóa bỏ các bản ghi dữ liệu đã nhận nhầm.",
+    "Liệu có thêm bất kỳ bên thứ ba nào khác ngoài Sift cũng nhận được các dữ liệu tương tự hay không."
+  ],
+  "angles": [
+    "Phân tích rủi ro từ metadata: Tại sao tiêu đề chat (summary) lại là 'mỏ vàng' định danh không kém gì nội dung hội thoại.",
+    "Nghịch lý bảo mật của Anthropic: So sánh vụ rò rỉ Sift với sự cố Umber Finch vừa xảy ra để đánh giá lỗ hổng hệ thống.",
+    "Bài học cho giới lập trình/SaaS Việt Nam: Cách kiểm soát dữ liệu khi tích hợp các SDK chống gian lận của bên thứ ba để tránh rò rỉ PII."
+  ],
+  "unsupported_claims": [
+    "Khẳng định của Anthropic rằng Sift đang tích cực xóa dữ liệu chưa được xác nhận bởi bất kỳ cơ quan quản lý hay bên kiểm định nào (S4)."
+  ],
+  "predictions": [
+    "Anthropic sẽ phải đối mặt với các cuộc điều tra về quyền riêng tư từ cơ quan chức năng do thời gian vi phạm kéo dài (S6).",
+    "Hãng sẽ công bố một bộ nguyên tắc quyền riêng tư mới và công khai danh sách các đối tác dữ liệu để lấy lại lòng tin (S4, S6)."
+  ],
+  "conflicts": [
+    {
+      "topic": "Xác minh việc xóa dữ liệu",
+      "positions": [
+        {
+          "claim": "Sift đang hợp tác để xóa dữ liệu ngay lập tức.",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "claim": "Chưa có bằng chứng hay mốc thời gian cụ thể cho việc hoàn tất xóa dữ liệu.",
+          "source_ids": [
+            "S4"
+          ]
+        }
+      ],
+      "resolution": "Trình bày như một cam kết đang thực hiện nhưng lưu ý người dùng là chưa được kiểm chứng độc lập."
+    }
+  ],
+  "sources": [
+    {
+      "sid": "S1",
+      "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+      "canonical_url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+      "title": "Chat titles and location data erroneously shared with our fraud prevention provider",
+      "publisher": "Claude Help Center",
+      "domain": "claude.com",
+      "author": null,
+      "published_at": "2027-01-01T00:00:00Z",
+      "fetched_at": "2027-01-02T08:45:25.024913Z",
+      "http_status": 200,
+      "retrieval": "fetched",
+      "source_type": "official_docs",
+      "via": "outbound_link",
+      "trust_score": 0.85,
+      "license": null,
+      "content_hash": "6cc33b313cdf766183c099bbf27cd6310be7698a050d478a7e4405e1432df07f",
+      "excerpt": "We recently discovered that we unintentionally sent chat, project, and artifact titles to Sift, a vendor we use to detect fake accounts and fraud. In some limited cases we also shared mobile location data. Sift doesn't need all this data, and we shouldn't have sent it. We're fixing the issue for all users, and Sift is working with us to promptly delete the relevant data from their systems. What…",
+      "word_count": 357,
+      "injection_flags": [],
+      "verified": true,
+      "code_snippets": 0
+    },
+    {
+      "sid": "S2",
+      "url": "https://developers.sift.com/docs/curl/apis-overview/send-data",
+      "canonical_url": "https://developers.sift.com/docs",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "publisher": "sift.com",
+      "domain": "sift.com",
+      "author": null,
+      "published_at": "2024-01-01T00:00:00Z",
+      "fetched_at": "2027-01-02T08:45:26.383730Z",
+      "http_status": 200,
+      "retrieval": "fetched",
+      "source_type": "official_docs",
+      "via": "outbound_link",
+      "trust_score": 0.85,
+      "license": null,
+      "content_hash": "a5df600383de3a4c3b66e80cdb5ef3e647bfee858ef3e09bc5ffeb96613ccbe9",
+      "excerpt": "Secure your business from login to chargeback Stop fraud, break down data silos, and lower friction with Sift. - Achieve up to 285% ROI - Increase user acceptance rates up to 99% - Drop time spent on manual review up to 80% Sift is the leader in Digital Trust & Safety, empowering organizations of all sizes to unlock new revenue without risk using machine learning. Sift helps businesses to make…",
+      "word_count": 68417,
+      "injection_flags": [
+        "secret_name"
+      ],
+      "verified": true,
+      "code_snippets": 60
+    },
+    {
+      "sid": "S3",
+      "url": "https://securityaffairs.com/206990/cyber-crime/anthropic-admits-sharing-claude-users-chat-titles-and-location-data-with-fraud-detection-vendor.html",
+      "canonical_url": "https://securityaffairs.com/206990/cyber-crime/anthropic-admits-sharing-claude-users-chat-titles-and-location-data-with-fraud-detection-vendor.html",
+      "title": "Anthropic Admits Sharing Claude Users’ Chat Titles and Location Data With Fraud Detection Vendor",
+      "publisher": "Security Affairs",
+      "domain": "securityaffairs.com",
+      "author": "Pierluigi Paganini",
+      "published_at": "2027-01-01T12:38:49Z",
+      "fetched_at": "2027-01-02T08:45:37.203806Z",
+      "http_status": 200,
+      "retrieval": "fetched",
+      "source_type": "analysis",
+      "via": "news_search",
+      "trust_score": 0.6,
+      "license": null,
+      "content_hash": "a4709eca5bb788470fe48d9e92af873f13b8715378c478063e24d283feea218e",
+      "excerpt": "Anthropic has told its users that it shared more personal information than intended with a company that helps detect fraud. The data included chat titles, project names and, in some cases, phone location data. This means some information users may have expected to remain private was shared with an external company. “We recently discovered that we unintentionally sent chat, project, and artifact…",
+      "word_count": 600,
+      "injection_flags": [],
+      "verified": true,
+      "code_snippets": 0
+    },
+    {
+      "sid": "S4",
+      "url": "https://www.gadgetreview.com/anthropic-shared-claude-chat-titles-with-fraud-vendor-for-over-two-years",
+      "canonical_url": "https://www.gadgetreview.com/anthropic-shared-claude-chat-titles-with-fraud-vendor-for-over-two-years",
+      "title": "Anthropic Shared Claude Chat Titles With Fraud Vendor for Over Two Years",
+      "publisher": "Gadget Review",
+      "domain": "gadgetreview.com",
+      "author": "Annemarije de Boer",
+      "published_at": "2027-01-01T16:31:19Z",
+      "fetched_at": "2027-01-02T08:45:38.491091Z",
+      "http_status": 200,
+      "retrieval": "fetched",
+      "source_type": "analysis",
+      "via": "news_search",
+      "trust_score": 0.6,
+      "license": null,
+      "content_hash": "15a70b9edb4b9c295388b1ea1e4d679095d8446c8be2b2583246195a902d772e",
+      "excerpt": "Anthropic disclosed that it unintentionally sent chat titles, project titles, and artifact titles to Sift, a third-party fraud-detection firm, over a period spanning more than two years. Page addresses were also shared, and those addresses could contain prompt text or other user-entered material. The key distinction Anthropic draws is that full conversations were not shared. Because Claude…",
+      "word_count": 504,
+      "injection_flags": [],
+      "verified": true,
+      "code_snippets": 0
+    },
+    {
+      "sid": "S5",
+      "url": "https://www.xda-developers.com/anthropic-claims-that-it-erroneously-shared-claude-chat-names-and-locations-with-sift/",
+      "canonical_url": "https://www.xda-developers.com/anthropic-claims-that-it-erroneously-shared-claude-chat-names-and-locations-with-sift/",
+      "title": "Anthropic claims that it “erroneously shared” Claude chat names and locations with Sift",
+      "publisher": "XDA",
+      "domain": "xda-developers.com",
+      "author": "Simon Batt",
+      "published_at": "2027-01-02T02:04:22Z",
+      "fetched_at": "2027-01-02T08:45:39.903098Z",
+      "http_status": 200,
+      "retrieval": "fetched",
+      "source_type": "analysis",
+      "via": "news_search",
+      "trust_score": 0.6,
+      "license": null,
+      "content_hash": "e8b344b9d010c031e83addd5088639fa0d83240e41509a8a62723257b5efb1d4",
+      "excerpt": "Summary - Anthropic says it unintentionally sent titles to the fraud vendor Sift; limited cases also included mobile location. - Claude web/Desktop was affected Jun 2024–Dec 2026; select Claude Code and Duet services were affected in 2026. - Claude API, Bedrock, Vertex AI, Foundry, terminal CLI, 3P Desktop and Government users were not affected. The past few days have not been great for…",
+      "word_count": 437,
+      "injection_flags": [],
+      "verified": true,
+      "code_snippets": 0
+    },
+    {
+      "sid": "S6",
+      "url": "https://www.el-balad.com/17081979",
+      "canonical_url": "https://www.el-balad.com/17081979",
+      "title": "Anthropic user data sent to outside firm: what was shared",
+      "publisher": "El-Balad.com",
+      "domain": "el-balad.com",
+      "author": "El-Balad Newsroom",
+      "published_at": "2027-01-01T06:12:16Z",
+      "fetched_at": "2027-01-02T08:45:41.528877Z",
+      "http_status": 200,
+      "retrieval": "fetched",
+      "source_type": "analysis",
+      "via": "news_search",
+      "trust_score": 0.6,
+      "license": null,
+      "content_hash": "b1f5586763eff52ca47568837f2196794c07ee942b8348152aad299727ee410f",
+      "excerpt": "Anthropic user data sent to an outside firm is now confirmed by the company itself. Anthropic said it unintentionally sent the titles of Claude chats, projects and artifacts to Sift, the vendor it uses to detect fake accounts and fraud, from June 2024 to December 2026 for Claude on the web and Claude Desktop on all plans. Page addresses went to Sift as well, and in limited cases the company may…",
+      "word_count": 1135,
+      "injection_flags": [],
+      "verified": true,
+      "code_snippets": 0
+    },
+    {
+      "sid": "S7",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "canonical_url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+      "publisher": "The Verge — AI",
+      "domain": "theverge.com",
+      "author": "Emma Roth",
+      "published_at": "2027-01-01T16:56:47Z",
+      "fetched_at": "2027-01-02T08:45:20.340705Z",
+      "http_status": 200,
+      "retrieval": "paywalled",
+      "source_type": "news",
+      "via": "cluster",
+      "trust_score": 0.8,
+      "license": "Bản quyền thuộc nhà xuất bản — chỉ dùng metadata, trích đoạn ngắn có ghi nguồn và liên kết.",
+      "content_hash": "3d9b9b23860944538abc57403c69a7549051e3eeef6f832afa1a7857f2da498d",
+      "excerpt": "Anthropic said it \"unintentionally\" sent Claude chat titles and location data to the third-party fraud prevention platform, Sift, for more than two years. In an update on Friday, Anthropic wrote that \"Sift doesn't need all this data, and we shouldn't have sent it,\" as reported earlier by Axios and Business Insider. Sift's website says it […]",
+      "word_count": 55,
+      "injection_flags": [],
+      "verified": true,
+      "code_snippets": 0
+    }
+  ],
+  "code_samples": [
+    {
+      "language": null,
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…. The phone number should be in E.164 format including + and a country code. $ip String IP address of the request made by the user. Recommended for historical backfills and customers with mobile apps.",
+      "license": null,
+      "license_basis": null,
+      "id": "C1",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "// Sample $add_item_to_cart event\n{\n  // Required Fields\n  \"$type\"       : \"$add_item_to_cart\",\n  \"$api_key\"           : \"YOUR_API_KEY\",\n  \"$user_id\"           : \"billy_jones_301\",\n\n  // Supported Fie…",
+      "code_sha256": "64ae3a932854a66d4e42a2c1fdbfa3ed3152a7d4bc45a92c5fbdff0ca1a1bd89",
+      "code_chars": 1850
+    },
+    {
+      "language": "python",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…acturer\" : \"Apple\", \"$device_model\" : \"iPhone 4,2\", \"$device_unique_id\" : \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" : \"Calculator\", \"$app_version\" : \"3.2.7\", \"$client_language\" : \"en-US\" } }",
+      "license": null,
+      "license_basis": null,
+      "id": "C2",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "import sift\n\nclient = sift.Client(api_key='{apiKey}', account_id='{accountId}')\n\n# Sample $add_item_to_cart event\nproperties = {\n  # Required Fields\n  \"$user_id\"           : \"billy_jones_301\",\n\n  # Su…",
+      "code_sha256": "c82817185acb73f442189e7b37f69527cc45f7daf46df887553e67b544eabe49",
+      "code_chars": 1911
+    },
+    {
+      "language": "ruby",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…ice_unique_id\" : \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" : \"Calculator\", \"$app_version\" : \"3.2.7\", \"$client_language\" : \"en-US\" } } response = client.track(\"$add_item_to_cart\", properties)",
+      "license": null,
+      "license_basis": null,
+      "id": "C3",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "require \"sift\"\n\nclient = Sift::Client.new(:api_key => \"YOUR_API_KEY\")\n\n# Sample $add_item_to_cart event\nproperties = {\n  # Required Fields\n  \"$user_id\"           => \"billy_jones_301\",\n\n  # Supported F…",
+      "code_sha256": "a43ca4e3f71375f80245d1f64f3dcfad33dc3746b956b1c1ef11bcf664989ecc",
+      "code_chars": 1933
+    },
+    {
+      "language": "php",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…unique_id\" => \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" => \"Calculator\", \"$app_version\" => \"3.2.7\", \"$client_language\" => \"en-US\" } } response = client.track(\"$add_item_to_cart\", properties)",
+      "license": null,
+      "license_basis": null,
+      "id": "C4",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "require 'sift-php/lib/Services_JSON-1.0.3/JSON.php';\nrequire 'sift-php/lib/SiftRequest.php';\nrequire 'sift-php/lib/SiftResponse.php';\nrequire 'sift-php/lib/SiftClient.php';\nrequire 'sift-php/lib/Sift.…",
+      "code_sha256": "cff2038d78c20a871a2001b22f6352fe57df18b76aab9a153bb3fd49d20cfe01",
+      "code_chars": 2168
+    },
+    {
+      "language": "java",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…_id' => 'A3D261E4-DE0A-470B-9E4A-720F3D3D22E6', '$app_name' => 'Calculator', '$app_version' => '3.2.7', '$client_language' => 'en-US' ) ); $response = $client->track('$add_item_to_cart', $properties);",
+      "license": null,
+      "license_basis": null,
+      "id": "C5",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "import com.siftscience.SiftClient;\nimport com.siftscience.EventRequest;\nimport com.siftscience.EventResponse;\nimport com.siftscience.model.AddItemToCartFieldSet;\nimport com.siftscience.model.Item;\n\n//…",
+      "code_sha256": "a3614a5990fcc9e1218a2063b6b5883440ac572e714e69c92172f1d98466f637",
+      "code_chars": 2327
+    },
+    {
+      "language": "javascript",
+      "language_inferred": true,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…2.7\") .setClientLanguage(\"en-US\"))); EventResponse response; try { response = request.send(); } catch (SiftException e) { System.out.println(e.getApiErrorMessage()); return; } response.isOk(); // true",
+      "license": null,
+      "license_basis": null,
+      "id": "C6",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "using System;\nusing Sift;\nusing System.Collections.ObjectModel;\n\n// Sample $add_item_to_cart event\nvar sift = new Client(\"YOUR_API_KEY\");\nvar addItemToCart = new AddItemToCart\n{\n    // Required Fields…",
+      "code_sha256": "26d1e5fab6c91da8fd0bba50d02e648a7376f0d1300f1622b7bd5a1154270ead",
+      "code_chars": 1940
+    },
+    {
+      "language": null,
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…. The phone number should be in E.164 format including + and a country code. $ip String IP address of the request made by the user. Recommended for historical backfills and customers with mobile apps.",
+      "license": null,
+      "license_basis": null,
+      "id": "C7",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "// Sample $add_promotion event\n{\n  // Required fields.\n  \"$type\"       : \"$add_promotion\",\n  \"$api_key\"    : \"YOUR_API_KEY\",\n  \"$user_id\"    : \"billy_jones_301\",\n\n  // Supported fields.\n  \"$session_id…",
+      "code_sha256": "6bc0c482413e8470492ff6d644f7cd05bc60048ac384e272de309194f8ccf66d",
+      "code_chars": 1740
+    },
+    {
+      "language": "python",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…acturer\" : \"Apple\", \"$device_model\" : \"iPhone 4,2\", \"$device_unique_id\" : \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" : \"Calculator\", \"$app_version\" : \"3.2.7\", \"$client_language\" : \"en-US\" } }",
+      "license": null,
+      "license_basis": null,
+      "id": "C8",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "import sift\n\nclient = sift.Client(api_key='{apiKey}', account_id='{accountId}')\n\n# Sample $add_promotion event\nproperties = {\n  # Required fields.\n  \"$user_id\"    : \"billy_jones_301\",\n\n  # Supported f…",
+      "code_sha256": "f9dbdaa96a6df72c1cec7b1c9c6a96aecadaf5a8961dcc07cf95a10f821b8c4c",
+      "code_chars": 1803
+    },
+    {
+      "language": "ruby",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…device_unique_id\" : \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" : \"Calculator\", \"$app_version\" : \"3.2.7\", \"$client_language\" : \"en-US\" } } response = client.track(\"$add_promotion\", properties)",
+      "license": null,
+      "license_basis": null,
+      "id": "C9",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "require \"sift\"\n\nclient = Sift::Client.new(:api_key => \"YOUR_API_KEY\")\n\n# Sample $add_promotion event\nproperties = {\n  # Required fields.\n  \"$user_id\"    => \"billy_jones_301\",\n\n  # Supported fields.\n  …",
+      "code_sha256": "33cfb7f07bf4fd81291faf78c793c19832db2d155fe1dd5fd7bdff355b6277ae",
+      "code_chars": 1825
+    },
+    {
+      "language": "php",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…ce_unique_id\" => \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" => \"Calculator\", \"$app_version\" => \"3.2.7\", \"$client_language\" => \"en-US\" } } response = client.track(\"$add_promotion\", properties)",
+      "license": null,
+      "license_basis": null,
+      "id": "C10",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "require 'sift-php/lib/Services_JSON-1.0.3/JSON.php';\nrequire 'sift-php/lib/SiftRequest.php';\nrequire 'sift-php/lib/SiftResponse.php';\nrequire 'sift-php/lib/SiftClient.php';\nrequire 'sift-php/lib/Sift.…",
+      "code_sha256": "07962586b6936a54f88d1f9da8f9522ac9bfab3b771e0eda44b2e53ffbbea791",
+      "code_chars": 2068
+    },
+    {
+      "language": "java",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…que_id' => 'A3D261E4-DE0A-470B-9E4A-720F3D3D22E6', '$app_name' => 'Calculator', '$app_version' => '3.2.7', '$client_language' => 'en-US' ) ); $response = $client->track('$add_promotion', $properties);",
+      "license": null,
+      "license_basis": null,
+      "id": "C11",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "import com.siftscience.SiftClient;\nimport com.siftscience.EventRequest;\nimport com.siftscience.EventResponse;\nimport com.siftscience.model.AddPromotionFieldSet;\nimport com.siftscience.model.Discount;\n…",
+      "code_sha256": "3ed48a7804e5bea84afc76967fc39fc9f50193a922c2d96c4f0bfff6fc173bc0",
+      "code_chars": 2340
+    },
+    {
+      "language": "javascript",
+      "language_inferred": true,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…2.7\") .setClientLanguage(\"en-US\"))); EventResponse response; try { response = request.send(); } catch (SiftException e) { System.out.println(e.getApiErrorMessage()); return; } response.isOk(); // true",
+      "license": null,
+      "license_basis": null,
+      "id": "C12",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "using System;\nusing Sift;\nusing System.Collections.ObjectModel;\n\n// Sample $add_promotion event\nvar sift = new Client(\"YOUR_API_KEY\");\nvar addPromotion = new AddPromotion\n{\n    // Required Fields\n    …",
+      "code_sha256": "591d3eac02ee9ea95063d5a63397bf682c2a7d73f475e14a1e946475354daad2",
+      "code_chars": 2013
+    },
+    {
+      "language": "javascript",
+      "language_inferred": true,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…ode(\"R01\") .setIp(\"54.208.214.78\")); EventResponse response; try { response = request.send(); } catch (SiftException e) { System.out.println(e.getApiErrorMessage()); return; } response.isOk(); // true",
+      "license": null,
+      "license_basis": null,
+      "id": "C13",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "using System;\nusing Sift;\n\n// Sample $chargeback event\nvar sift = new Client(\"YOUR_API_KEY\");\nvar chargeback = new Chargeback\n{\n    // Required Fields\n    order_id = \"ORDER-123124124\",\n    transaction…",
+      "code_sha256": "edcdc313dc8752d5d51764def6db3da72cf9c249e82f92ee67d3a19832ec3c4f",
+      "code_chars": 1191
+    },
+    {
+      "language": "php",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…e_unique_id\" => \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" => \"Calculator\", \"$app_version\" => \"3.2.7\", \"$client_language\" => \"en-US\" } } response = client.track(\"$content_status\", properties)",
+      "license": null,
+      "license_basis": null,
+      "id": "C14",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "require 'sift-php/lib/Services_JSON-1.0.3/JSON.php';\nrequire 'sift-php/lib/SiftRequest.php';\nrequire 'sift-php/lib/SiftResponse.php';\nrequire 'sift-php/lib/SiftClient.php';\nrequire 'sift-php/lib/Sift.…",
+      "code_sha256": "7e61b1a4a88ce384ec6fa891757899a99a7b5d40feb75a64d95547f8293fbf32",
+      "code_chars": 1702
+    },
+    {
+      "language": "java",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…ue_id' => 'A3D261E4-DE0A-470B-9E4A-720F3D3D22E6', '$app_name' => 'Calculator', '$app_version' => '3.2.7', '$client_language' => 'en-US' ) ); $response = $client->track('$content_status', $properties);",
+      "license": null,
+      "license_basis": null,
+      "id": "C15",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "import com.siftscience.SiftClient;\nimport com.siftscience.EventRequest;\nimport com.siftscience.model.ContentStatusFieldSet;\n\n// Sample $content_status event\nSiftClient client = new SiftClient(\"YOUR_AP…",
+      "code_sha256": "c3becbf15173bb9d21117aeab9b2162fb78980e540de9ea44d378dce6e9abff9",
+      "code_chars": 1830
+    },
+    {
+      "language": "javascript",
+      "language_inferred": true,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…2.7\") .setClientLanguage(\"en-US\"))); EventResponse response; try { response = request.send(); } catch (SiftException e) { System.out.println(e.getApiErrorMessage()); return; } response.isOk(); // true",
+      "license": null,
+      "license_basis": null,
+      "id": "C16",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "using System;\nusing Sift;\n\n// Sample $content_status event\nvar sift = new Client(\"YOUR_API_KEY\");\nvar contentStatus = new ContentStatus\n{\n    // Required Fields\n    user_id = \"billy_jones_301\",\n    co…",
+      "code_sha256": "2ee4163f50837311cc15369ba1829d7a23a14e4f5800acfe68300ad5cb5e59fa",
+      "code_chars": 1515
+    },
+    {
+      "language": null,
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…our Customer (KYC) identity verification check. $geo Geo A geolocation or geo-compliance signal for the account. $bot_identification Bot Detection The outcome of a bot detection check for the account.",
+      "license": null,
+      "license_basis": null,
+      "id": "C17",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "// Sample $create_account event\n{\n  // Required Fields\n  \"$type\"       : \"$create_account\",\n  \"$api_key\"    : \"YOUR_API_KEY\",\n  \"$user_id\"    : \"billy_jones_301\",\n\n  // Supported Fields\n  \"$session_id…",
+      "code_sha256": "60c95b2f333f1045f1b69e36bb4481dd9e64cdc6b38834f987f1e3135915bc20",
+      "code_chars": 3853
+    },
+    {
+      "language": "python",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…acturer\" : \"Apple\", \"$device_model\" : \"iPhone 4,2\", \"$device_unique_id\" : \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" : \"Calculator\", \"$app_version\" : \"3.2.7\", \"$client_language\" : \"en-US\" } }",
+      "license": null,
+      "license_basis": null,
+      "id": "C18",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "import sift\n\nclient = sift.Client(api_key='{apiKey}', account_id='{accountId}')\n\n# Sample $create_account event\nproperties = {\n  # Required Fields\n  \"$user_id\"    : \"billy_jones_301\",\n\n  # Supported F…",
+      "code_sha256": "73985b53f061a0ce77fe5eef596dc8c4cdc8ccc32f0c61e8b26d304981c6baa8",
+      "code_chars": 3919
+    },
+    {
+      "language": "ruby",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…evice_unique_id\" : \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" : \"Calculator\", \"$app_version\" : \"3.2.7\", \"$client_language\" : \"en-US\" } } response = client.track(\"$create_account\", properties)",
+      "license": null,
+      "license_basis": null,
+      "id": "C19",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "require \"sift\"\n\nclient = Sift::Client.new(:api_key => \"YOUR_API_KEY\")\n\n# Sample $create_account event\nproperties = {\n  # Required Fields\n  \"$user_id\"    => \"billy_jones_301\",\n\n  # Supported Fields\n  \"…",
+      "code_sha256": "4bd4a54db49fae315bb05d9996f2e80034aef5183f2c2940e9b86463e0611c70",
+      "code_chars": 3882
+    },
+    {
+      "language": "php",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…e_unique_id\" => \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" => \"Calculator\", \"$app_version\" => \"3.2.7\", \"$client_language\" => \"en-US\" } } response = client.track(\"$create_account\", properties)",
+      "license": null,
+      "license_basis": null,
+      "id": "C20",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "require 'sift-php/lib/Services_JSON-1.0.3/JSON.php';\nrequire 'sift-php/lib/SiftRequest.php';\nrequire 'sift-php/lib/SiftResponse.php';\nrequire 'sift-php/lib/SiftClient.php';\nrequire 'sift-php/lib/Sift.…",
+      "code_sha256": "9d5f2f9cce6ce05511f908b1636fb0c7a6898887f47ec9d6a696d860eb7f4195",
+      "code_chars": 4159
+    },
+    {
+      "language": "java",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…ue_id' => 'A3D261E4-DE0A-470B-9E4A-720F3D3D22E6', '$app_name' => 'Calculator', '$app_version' => '3.2.7', '$client_language' => 'en-US' ) ); $response = $client->track('$create_account', $properties);",
+      "license": null,
+      "license_basis": null,
+      "id": "C21",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "import java.util.Arrays;\n\nimport com.siftscience.SiftClient;\nimport com.siftscience.EventRequest;\nimport com.siftscience.model.CreateAccountFieldSet;\nimport com.siftscience.model.Address;\nimport com.s…",
+      "code_sha256": "3c24d31cdd0611ff449b1328ab604ae130782510f24328b3ddfebc4fe409146d",
+      "code_chars": 4990
+    },
+    {
+      "language": "javascript",
+      "language_inferred": true,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…2.7\") .setClientLanguage(\"en-US\"))); EventResponse response; try { response = request.send(); } catch (SiftException e) { System.out.println(e.getApiErrorMessage()); return; } response.isOk(); // true",
+      "license": null,
+      "license_basis": null,
+      "id": "C22",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "using System;\nusing Sift;\nusing System.Collections.ObjectModel;\n\n// Sample $create_account event\nvar sift = new Client(\"YOUR_API_KEY\");\nvar createAccount = new CreateAccount\n{\n    // Required Fields\n …",
+      "code_sha256": "d496f6615b3895247fba8eb73ef07df18fd309e8c4fe2daba61f8f39c2c7b811",
+      "code_chars": 4218
+    },
+    {
+      "language": null,
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…vice being purchased. $site_country String Country the company is providing service from. Use ISO-3166 country code. $site_domain String Domain being interfaced with. Use fully qualified domain name .",
+      "license": null,
+      "license_basis": null,
+      "id": "C23",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "// Sample $create_content event for comments\n{\n  // Required fields\n  \"$type\"                 : \"$create_content\",\n  \"$api_key\"              : \"YOUR_API_KEY\",\n  \"$user_id\"              : \"fyw3989sjpqr…",
+      "code_sha256": "5769b1479aeed227c04eb178f6620d3b3768f42671555f56de9c43ef0b65a6a5",
+      "code_chars": 1840
+    },
+    {
+      "language": "ruby",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…acturer\" : \"Apple\", \"$device_model\" : \"iPhone 4,2\", \"$device_unique_id\" : \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" : \"Calculator\", \"$app_version\" : \"3.2.7\", \"$client_language\" : \"en-US\" } }",
+      "license": null,
+      "license_basis": null,
+      "id": "C24",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "require \"sift\"\n\nclient = Sift::Client.new({api_key: \"YOUR_API_KEY\"})\n\n# Sample $create_content event for comments\ncomment_properties = {\n  # Required fields\n  '$user_id'              => 'fyw3989sjpqr7…",
+      "code_sha256": "dce4682f5eb2f512eabf536e7b2a49ded08a014f9ec93a7d474d95252314e2a6",
+      "code_chars": 1924
+    },
+    {
+      "language": "python",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…_id\" => \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" => \"Calculator\", \"$app_version\" => \"3.2.7\", \"$client_language\" => \"en-US\" } } response = client.track(\"$create_content\", comment_properties)",
+      "license": null,
+      "license_basis": null,
+      "id": "C25",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "import sift\n\nclient = sift.Client(api_key='{apiKey}', account_id='{accountId}')\n\n# Sample $create_content event for comments\ncomment_properties = {\n  # Required fields\n  \"$user_id\"                : \"f…",
+      "code_sha256": "b11d2c75f8d61d02b45b02480749b20f8c2add1b98250eeeaa4efb01b27ab8a0",
+      "code_chars": 1894
+    },
+    {
+      "language": "php",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…ique_id\" : \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" : \"Calculator\", \"$app_version\" : \"3.2.7\", \"$client_language\" : \"en-US\" } } response = client.track(\"$create_content\", comment_properties)",
+      "license": null,
+      "license_basis": null,
+      "id": "C26",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "require 'sift-php/lib/Services_JSON-1.0.3/JSON.php';\nrequire 'sift-php/lib/SiftRequest.php';\nrequire 'sift-php/lib/SiftResponse.php';\nrequire 'sift-php/lib/SiftClient.php';\nrequire 'sift-php/lib/Sift.…",
+      "code_sha256": "8366a99b8f1a5eada677ec46af6b75118cbd09bea620e77a4b5721c3b8b66acb",
+      "code_chars": 2165
+    },
+    {
+      "language": "java",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…nique_id' => 'A3D261E4-DE0A-470B-9E4A-720F3D3D22E6', '$app_name' => 'Calculator', '$app_version' => '3.2.7', '$client_language' => 'en-US' ) ); $response = $client->track($event, $comment_properties);",
+      "license": null,
+      "license_basis": null,
+      "id": "C27",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "import java.util.Arrays;\n\nimport com.siftscience.EventRequest;\nimport com.siftscience.EventResponse;\nimport com.siftscience.SiftClient;\nimport com.siftscience.exception.SiftException;\nimport com.sifts…",
+      "code_sha256": "97813f9e843f1dcfddfa6f4cabb1853a1a5c516cb237d88f809f80504e8fdc12",
+      "code_chars": 2471
+    },
+    {
+      "language": "javascript",
+      "language_inferred": true,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…2.7\") .setClientLanguage(\"en-US\"))); EventResponse response; try { response = request.send(); } catch (SiftException e) { System.out.println(e.getApiErrorMessage()); return; } response.isOk(); // true",
+      "license": null,
+      "license_basis": null,
+      "id": "C28",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "using System;\nusing Sift;\nusing System.Collections.ObjectModel;\n\n// Sample $create_content event for comments\nvar sift = new Client(\"YOUR_API_KEY\");\nvar createContent = new CreateContent\n{\n    // Requ…",
+      "code_sha256": "a2a57eaa247aec93fd5a49d9d09069fb506d35eda5a14b89d521f13efa0c4439",
+      "code_chars": 2093
+    },
+    {
+      "language": null,
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…vice being purchased. $site_country String Country the company is providing service from. Use ISO-3166 country code. $site_domain String Domain being interfaced with. Use fully qualified domain name .",
+      "license": null,
+      "license_basis": null,
+      "id": "C29",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "// Sample $create_content event for listings\n{\n  // Required fields\n  \"$type\"               : \"$create_content\",\n  \"$api_key\"            : \"YOUR_API_KEY\",\n  \"$user_id\"            : \"fyw3989sjpqr71\",\n …",
+      "code_sha256": "d8dbca45649b17cabc2c608a8b26540f805e4f8664d9dea8f8a510f5ecb70435",
+      "code_chars": 2582
+    },
+    {
+      "language": "ruby",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…acturer\" : \"Apple\", \"$device_model\" : \"iPhone 4,2\", \"$device_unique_id\" : \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" : \"Calculator\", \"$app_version\" : \"3.2.7\", \"$client_language\" : \"en-US\" } }",
+      "license": null,
+      "license_basis": null,
+      "id": "C30",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "require \"sift\"\n\nclient = Sift::Client.new({api_key: \"YOUR_API_KEY\"})\n\n# Sample $create_content event for listings\nlisting_properties = {\n  # Required fields\n  '$user_id'            => 'fyw3989sjpqr71'…",
+      "code_sha256": "f7883296476c4e4bbad904b3dfef998f5a9ff2b1e04c01ff3000e7c47f0732b7",
+      "code_chars": 2690
+    },
+    {
+      "language": "python",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…_id\" => \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" => \"Calculator\", \"$app_version\" => \"3.2.7\", \"$client_language\" => \"en-US\" } } response = client.track(\"$create_content\", listing_properties)",
+      "license": null,
+      "license_basis": null,
+      "id": "C31",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "import sift\n\nclient = sift.Client(api_key='{apiKey}', account_id='{accountId}')\n\n# Sample $create_content event for listings\nlisting_properties = {\n  # Required fields\n  \"$user_id\"                : \"f…",
+      "code_sha256": "5019943ac3c00b7a98e97ab1b717388f4f60904c0588915fd0cbd44856792dc8",
+      "code_chars": 2644
+    },
+    {
+      "language": "php",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…ique_id\" : \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" : \"Calculator\", \"$app_version\" : \"3.2.7\", \"$client_language\" : \"en-US\" } } response = client.track(\"$create_content\", listing_properties)",
+      "license": null,
+      "license_basis": null,
+      "id": "C32",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "require 'sift-php/lib/Services_JSON-1.0.3/JSON.php';\nrequire 'sift-php/lib/SiftRequest.php';\nrequire 'sift-php/lib/SiftResponse.php';\nrequire 'sift-php/lib/SiftClient.php';\nrequire 'sift-php/lib/Sift.…",
+      "code_sha256": "e7d3f0599d7a7e4a1acc9c73b91fb580651529bbeccb2c9012640bd159322707",
+      "code_chars": 3025
+    },
+    {
+      "language": "java",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…nique_id' => 'A3D261E4-DE0A-470B-9E4A-720F3D3D22E6', '$app_name' => 'Calculator', '$app_version' => '3.2.7', '$client_language' => 'en-US' ) ); $response = $client->track($event, $listing_properties);",
+      "license": null,
+      "license_basis": null,
+      "id": "C33",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "import java.util.Arrays;\n\nimport com.siftscience.EventRequest;\nimport com.siftscience.EventResponse;\nimport com.siftscience.SiftClient;\nimport com.siftscience.exception.SiftException;\nimport com.sifts…",
+      "code_sha256": "8dc083e46466412cb5bcddadfa0352aafa6a59cd90176e0a5171cc70ecfd54f5",
+      "code_chars": 3279
+    },
+    {
+      "language": "javascript",
+      "language_inferred": true,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…2.7\") .setClientLanguage(\"en-US\"))); EventResponse response; try { response = request.send(); } catch (SiftException e) { System.out.println(e.getApiErrorMessage()); return; } response.isOk(); // true",
+      "license": null,
+      "license_basis": null,
+      "id": "C34",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "using System;\nusing Sift;\nusing System.Collections.ObjectModel;\n\n// Sample $create_content event for listings\nvar sift = new Client(\"YOUR_API_KEY\");\nvar createContent = new CreateContent\n{\n    // Requ…",
+      "code_sha256": "9977d26c34c7fbfd7ab31ed74d5cca49ba51e544cc9e68a81d08c4dce418bb70",
+      "code_chars": 2998
+    },
+    {
+      "language": null,
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…vice being purchased. $site_country String Country the company is providing service from. Use ISO-3166 country code. $site_domain String Domain being interfaced with. Use fully qualified domain name .",
+      "license": null,
+      "license_basis": null,
+      "id": "C35",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "// Sample $create_content event for messages\n{\n  // Required fields\n  \"$type\"                  : \"$create_content\",\n  \"$api_key\"               : \"YOUR_API_KEY\",\n  \"$user_id\"               : \"fyw3989sj…",
+      "code_sha256": "53374346e7fc35703dfe538136c8821cd73047feb3faf4ad80959460fd75710c",
+      "code_chars": 1849
+    },
+    {
+      "language": "ruby",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…acturer\" : \"Apple\", \"$device_model\" : \"iPhone 4,2\", \"$device_unique_id\" : \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" : \"Calculator\", \"$app_version\" : \"3.2.7\", \"$client_language\" : \"en-US\" } }",
+      "license": null,
+      "license_basis": null,
+      "id": "C36",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "require \"sift\"\n\nclient = Sift::Client.new({api_key: \"YOUR_API_KEY\"})\n\n# Sample $create_content event for messages\nmessage_properties = {\n  # Required fields\n  '$user_id'               => 'fyw3989sjpqr…",
+      "code_sha256": "60f3549451b93cb2ba15523c1cac89e8ee846d9e02a88f854e0a750ada70c4a0",
+      "code_chars": 1882
+    },
+    {
+      "language": "python",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…_id\" => \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" => \"Calculator\", \"$app_version\" => \"3.2.7\", \"$client_language\" => \"en-US\" } } response = client.track(\"$create_content\", message_properties)",
+      "license": null,
+      "license_basis": null,
+      "id": "C37",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "import sift\n\nclient = sift.Client(api_key='{apiKey}', account_id='{accountId}')\n\n# Sample $create_content event for messages\nmessage_properties = {\n    # Required fields\n    \"$user_id\"                …",
+      "code_sha256": "5a359b3600e595953859a77aed3b94351f6b24e715bf6231e0f4c0342483b80e",
+      "code_chars": 1939
+    },
+    {
+      "language": "php",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…ique_id\" : \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" : \"Calculator\", \"$app_version\" : \"3.2.7\", \"$client_language\" : \"en-US\" } } response = client.track(\"$create_content\", message_properties)",
+      "license": null,
+      "license_basis": null,
+      "id": "C38",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "require 'sift-php/lib/Services_JSON-1.0.3/JSON.php';\nrequire 'sift-php/lib/SiftRequest.php';\nrequire 'sift-php/lib/SiftResponse.php';\nrequire 'sift-php/lib/SiftClient.php';\nrequire 'sift-php/lib/Sift.…",
+      "code_sha256": "da1064b9a50dda2cfb2f89fb15ffce421e2ab3ca3ad35a73718ecfc47b170153",
+      "code_chars": 2143
+    },
+    {
+      "language": "java",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…nique_id' => 'A3D261E4-DE0A-470B-9E4A-720F3D3D22E6', '$app_name' => 'Calculator', '$app_version' => '3.2.7', '$client_language' => 'en-US' ) ); $response = $client->track($event, $message_properties);",
+      "license": null,
+      "license_basis": null,
+      "id": "C39",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "import java.util.Arrays;\n\nimport com.siftscience.EventRequest;\nimport com.siftscience.EventResponse;\nimport com.siftscience.SiftClient;\nimport com.siftscience.exception.SiftException;\nimport com.sifts…",
+      "code_sha256": "48d1adab949a721dc32b302d462d969dc907a234664c9c1190077f2e493fdff7",
+      "code_chars": 2464
+    },
+    {
+      "language": "javascript",
+      "language_inferred": true,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…2.7\") .setClientLanguage(\"en-US\"))); EventResponse response; try { response = request.send(); } catch (SiftException e) { System.out.println(e.getApiErrorMessage()); return; } response.isOk(); // true",
+      "license": null,
+      "license_basis": null,
+      "id": "C40",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "using System;\nusing Sift;\nusing System.Collections.ObjectModel;\n\n// Sample $create_content event for messages\nvar sift = new Client(\"YOUR_API_KEY\");\nvar createContent = new CreateContent\n{\n    // Requ…",
+      "code_sha256": "f9c18897ccccfdd21f6d602777d77d334c156dda3ee25c97f30041dd8168a1ff",
+      "code_chars": 2121
+    },
+    {
+      "language": null,
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…vice being purchased. $site_country String Country the company is providing service from. Use ISO-3166 country code. $site_domain String Domain being interfaced with. Use fully qualified domain name .",
+      "license": null,
+      "license_basis": null,
+      "id": "C41",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "// Sample $create_content event for posts\n{\n  // Required fields\n  \"$type\"               : \"$create_content\",\n  \"$api_key\"            : \"YOUR_API_KEY\",\n  \"$user_id\"            : \"fyw3989sjpqr71\",\n  \"$…",
+      "code_sha256": "13753cb0d49b9182686df2a3420603be453fb205155d45b942c165af9daf4268",
+      "code_chars": 2332
+    },
+    {
+      "language": "ruby",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…acturer\" : \"Apple\", \"$device_model\" : \"iPhone 4,2\", \"$device_unique_id\" : \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" : \"Calculator\", \"$app_version\" : \"3.2.7\", \"$client_language\" : \"en-US\" } }",
+      "license": null,
+      "license_basis": null,
+      "id": "C42",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "require \"sift\"\n\nclient = Sift::Client.new({api_key: \"YOUR_API_KEY\"})\n\n# Sample $create_content event for posts\npost_properties = {\n  # Required fields\n  '$user_id'            => 'fyw3989sjpqr71',\n  '$…",
+      "code_sha256": "b716dcc49b08ab30f06d139d1a7bac551775529c62043fb6709b7e85a4b6ba8e",
+      "code_chars": 2429
+    },
+    {
+      "language": "python",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…que_id\" => \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" => \"Calculator\", \"$app_version\" => \"3.2.7\", \"$client_language\" => \"en-US\" } } response = client.track(\"$create_content\", post_properties)",
+      "license": null,
+      "license_basis": null,
+      "id": "C43",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "import sift\n\nclient = sift.Client(api_key='{apiKey}', account_id='{accountId}')\n\n# Sample $create_content event for posts\npost_properties = {\n  # Required fields\n  \"$user_id\"              : \"fyw3989sj…",
+      "code_sha256": "e8fe19177b340779d587d800083ca25642e3b7cfb745b6a5d7845910ec5908f8",
+      "code_chars": 2357
+    },
+    {
+      "language": "php",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…_unique_id\" : \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" : \"Calculator\", \"$app_version\" : \"3.2.7\", \"$client_language\" : \"en-US\" } } response = client.track(\"$create_content\", post_properties)",
+      "license": null,
+      "license_basis": null,
+      "id": "C44",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "require 'sift-php/lib/Services_JSON-1.0.3/JSON.php';\nrequire 'sift-php/lib/SiftRequest.php';\nrequire 'sift-php/lib/SiftResponse.php';\nrequire 'sift-php/lib/SiftClient.php';\nrequire 'sift-php/lib/Sift.…",
+      "code_sha256": "645478293f744f32d476c43667c3e928cac3e051ee97076e67c7ad8b764db49f",
+      "code_chars": 2680
+    },
+    {
+      "language": "java",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…e_unique_id' => 'A3D261E4-DE0A-470B-9E4A-720F3D3D22E6', '$app_name' => 'Calculator', '$app_version' => '3.2.7', '$client_language' => 'en-US' ) ); $response = $client->track($event, $post_properties);",
+      "license": null,
+      "license_basis": null,
+      "id": "C45",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "import java.util.Arrays;\n\nimport com.siftscience.EventRequest;\nimport com.siftscience.EventResponse;\nimport com.siftscience.SiftClient;\nimport com.siftscience.exception.SiftException;\nimport com.sifts…",
+      "code_sha256": "928c9c04bcd7c974aec99e86ade33b37b498090efaffdb9d1acc9639b33f4d60",
+      "code_chars": 3193
+    },
+    {
+      "language": "javascript",
+      "language_inferred": true,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…2.7\") .setClientLanguage(\"en-US\"))); EventResponse response; try { response = request.send(); } catch (SiftException e) { System.out.println(e.getApiErrorMessage()); return; } response.isOk(); // true",
+      "license": null,
+      "license_basis": null,
+      "id": "C46",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "using System;\nusing Sift;\nusing System.Collections.ObjectModel;\n\n// Sample $create_content event for posts\nvar sift = new Client(\"YOUR_API_KEY\");\nvar createContent = new CreateContent\n{\n    // Require…",
+      "code_sha256": "f1542f8bb7c45fb2cd71f9c76c798b9f153f003c590b64faf96ac5a534f4042f",
+      "code_chars": 2712
+    },
+    {
+      "language": null,
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…vice being purchased. $site_country String Country the company is providing service from. Use ISO-3166 country code. $site_domain String Domain being interfaced with. Use fully qualified domain name .",
+      "license": null,
+      "license_basis": null,
+      "id": "C47",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "// Sample $create_content event for profiles\n{\n  // Required fields\n  \"$type\"               : \"$create_content\",\n  \"$api_key\"            : \"YOUR_API_KEY\",\n  \"$user_id\"            : \"fyw3989sjpqr71\",\n …",
+      "code_sha256": "577765b47cf48125ed1e4bbcadb04e687da83e34395fb9775b94bee05880dd74",
+      "code_chars": 2088
+    },
+    {
+      "language": "ruby",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…acturer\" : \"Apple\", \"$device_model\" : \"iPhone 4,2\", \"$device_unique_id\" : \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" : \"Calculator\", \"$app_version\" : \"3.2.7\", \"$client_language\" : \"en-US\" } }",
+      "license": null,
+      "license_basis": null,
+      "id": "C48",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "require \"sift\"\n\nclient = Sift::Client.new({api_key: \"YOUR_API_KEY\"})\n\n# Sample $create_content event for profiles\nprofile_properties = {\n  # Required fields\n  '$user_id'            => 'fyw3989sjpqr71'…",
+      "code_sha256": "298680fd533a8b9800cce0b952f001660f3d309c56105e4a2712fd510fc66d55",
+      "code_chars": 2190
+    },
+    {
+      "language": "python",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…_id\" => \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" => \"Calculator\", \"$app_version\" => \"3.2.7\", \"$client_language\" => \"en-US\" } } response = client.track(\"$create_content\", profile_properties)",
+      "license": null,
+      "license_basis": null,
+      "id": "C49",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "import sift\n\nclient = sift.Client(api_key='{apiKey}', account_id='{accountId}')\n\n# Sample $create_content event for reviews\nprofile_properties = {\n  # Required fields\n  \"$user_id\"              : \"fyw3…",
+      "code_sha256": "6c2be20b2a435845a382c6dca0b73a737413f7ff932cd6eb29338eed769243f8",
+      "code_chars": 2153
+    },
+    {
+      "language": "php",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…ique_id\" : \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" : \"Calculator\", \"$app_version\" : \"3.2.7\", \"$client_language\" : \"en-US\" } } response = client.track(\"$create_content\", profile_properties)",
+      "license": null,
+      "license_basis": null,
+      "id": "C50",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "require 'sift-php/lib/Services_JSON-1.0.3/JSON.php';\nrequire 'sift-php/lib/SiftRequest.php';\nrequire 'sift-php/lib/SiftResponse.php';\nrequire 'sift-php/lib/SiftClient.php';\nrequire 'sift-php/lib/Sift.…",
+      "code_sha256": "ac5ea22bb296c5fdb26aad31973dd53d7f53459b6528549c3fa608d68eb4816e",
+      "code_chars": 2458
+    },
+    {
+      "language": "java",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…nique_id' => 'A3D261E4-DE0A-470B-9E4A-720F3D3D22E6', '$app_name' => 'Calculator', '$app_version' => '3.2.7', '$client_language' => 'en-US' ) ); $response = $client->track($event, $profile_properties);",
+      "license": null,
+      "license_basis": null,
+      "id": "C51",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "import java.util.Arrays;\n\nimport com.siftscience.EventRequest;\nimport com.siftscience.EventResponse;\nimport com.siftscience.SiftClient;\nimport com.siftscience.exception.SiftException;\nimport com.sifts…",
+      "code_sha256": "4f3087b2310ed5eceb039bafddef05b869172110e87ef199fcb4826a3af64430",
+      "code_chars": 2840
+    },
+    {
+      "language": "javascript",
+      "language_inferred": true,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": null,
+      "license": null,
+      "license_basis": null,
+      "id": "C52",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "using System;\nusing Sift;\nusing System.Collections.ObjectModel;\n\n// Sample $create_content event for profiles\nvar sift = new Client(\"YOUR_API_KEY\");\nvar createContent = new CreateContent\n{\n    // Requ…",
+      "code_sha256": "0737099dd1ca58a3fc3618674c1d93702d15a4ed686a9a46815d179543ed6683",
+      "code_chars": 2373
+    },
+    {
+      "language": null,
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…vice being purchased. $site_country String Country the company is providing service from. Use ISO-3166 country code. $site_domain String Domain being interfaced with. Use fully qualified domain name .",
+      "license": null,
+      "license_basis": null,
+      "id": "C53",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "// Sample $create_content event for reviews\n{\n  // Required fields\n  \"$type\"                   : \"$create_content\",\n  \"$api_key\"                : \"YOUR_API_KEY\",\n  \"$user_id\"                : \"fyw3989…",
+      "code_sha256": "830c7c48d1b6e14ff3267de2b7f905164246bde0b78e99ce1e15d8f6cfe2221f",
+      "code_chars": 2167
+    },
+    {
+      "language": "ruby",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…acturer\" : \"Apple\", \"$device_model\" : \"iPhone 4,2\", \"$device_unique_id\" : \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" : \"Calculator\", \"$app_version\" : \"3.2.7\", \"$client_language\" : \"en-US\" } }",
+      "license": null,
+      "license_basis": null,
+      "id": "C54",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "require \"sift\"\n\nclient = Sift::Client.new({api_key: \"YOUR_API_KEY\"})\n\n# Sample $create_content event for reviews\nreview_properties = {\n  # Required fields\n  '$user_id' => 'fyw3989sjpqr71',\n  '$content…",
+      "code_sha256": "c94409a22f39668052d1369b8140bb459a4f17f1cfff611d7fb212f2704fa5e5",
+      "code_chars": 2231
+    },
+    {
+      "language": "python",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…e_id\" => \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" => \"Calculator\", \"$app_version\" => \"3.2.7\", \"$client_language\" => \"en-US\" } } response = client.track(\"$create_content\", review_properties)",
+      "license": null,
+      "license_basis": null,
+      "id": "C55",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "import sift\n\nclient = sift.Client(api_key='{apiKey}', account_id='{accountId}')\n\n# Sample $create_content event for reviews\nreview_properties = {\n  # Required fields\n  \"$user_id\"                  : \"f…",
+      "code_sha256": "ef3af3b2374cb18ebba43d31bd441700459984b715b4f8921fadb3186ea2881c",
+      "code_chars": 2185
+    },
+    {
+      "language": "php",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…nique_id\" : \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" : \"Calculator\", \"$app_version\" : \"3.2.7\", \"$client_language\" : \"en-US\" } } response = client.track(\"$create_content\", review_properties)",
+      "license": null,
+      "license_basis": null,
+      "id": "C56",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "require 'sift-php/lib/Services_JSON-1.0.3/JSON.php';\nrequire 'sift-php/lib/SiftRequest.php';\nrequire 'sift-php/lib/SiftResponse.php';\nrequire 'sift-php/lib/SiftClient.php';\nrequire 'sift-php/lib/Sift.…",
+      "code_sha256": "90cd2a0442082b37e127c189204213d5960dd145878f5aca8472d644eef1cf70",
+      "code_chars": 2517
+    },
+    {
+      "language": "java",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…unique_id' => 'A3D261E4-DE0A-470B-9E4A-720F3D3D22E6', '$app_name' => 'Calculator', '$app_version' => '3.2.7', '$client_language' => 'en-US' ) ); $response = $client->track($event, $review_properties);",
+      "license": null,
+      "license_basis": null,
+      "id": "C57",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "import java.util.Arrays;\n\nimport com.siftscience.EventRequest;\nimport com.siftscience.EventResponse;\nimport com.siftscience.SiftClient;\nimport com.siftscience.exception.SiftException;\nimport com.sifts…",
+      "code_sha256": "e814cf2e45313db4b701f9253d8fedcee8dd606c858733d6b18d6c43464cfb9b",
+      "code_chars": 2847
+    },
+    {
+      "language": "javascript",
+      "language_inferred": true,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…2.7\") .setClientLanguage(\"en-US\"))); EventResponse response; try { response = request.send(); } catch (SiftException e) { System.out.println(e.getApiErrorMessage()); return; } response.isOk(); // true",
+      "license": null,
+      "license_basis": null,
+      "id": "C58",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "using System;\nusing Sift;\nusing System.Collections.ObjectModel;\n\n// Sample $create_content event for reviews\nvar sift = new Client(\"YOUR_API_KEY\");\nvar createContent = new CreateContent\n{\n    // Requi…",
+      "code_sha256": "5099820275dc0240ae9ab3f39b8c00e6021a1804ffb41efac0fda148755b4fc7",
+      "code_chars": 2441
+    },
+    {
+      "language": null,
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…ow Your Customer (KYC) identity verification check. $geo Geo A geolocation or geo-compliance signal for the order. $bot_identification Bot Detection The outcome of a bot detection check for the order.",
+      "license": null,
+      "license_basis": null,
+      "id": "C59",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "// Sample $create_order event\n{\n  // Required Fields\n  \"$type\"             : \"$create_order\",\n  \"$api_key\"          : \"YOUR_API_KEY\",\n  \"$user_id\"          : \"billy_jones_301\",\n\n  // Supported Fields\n…",
+      "code_sha256": "c7121362e2b88a3ff96503bd972881a8239459dae73ae8729712d12393fa8903",
+      "code_chars": 5055
+    },
+    {
+      "language": "python",
+      "language_inferred": false,
+      "source_url": "https://developers.sift.com/docs",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…acturer\" : \"Apple\", \"$device_model\" : \"iPhone 4,2\", \"$device_unique_id\" : \"A3D261E4-DE0A-470B-9E4A-720F3D3D22E6\", \"$app_name\" : \"Calculator\", \"$app_version\" : \"3.2.7\", \"$client_language\" : \"en-US\" } }",
+      "license": null,
+      "license_basis": null,
+      "id": "C60",
+      "sid": "S2",
+      "publisher": "sift.com",
+      "title": "Fraud Detection Service Integration Docs | Sift",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ sift.com — Fraud Detection Service Integration Docs Sift (S2), giấy phép không rõ.",
+      "code_excerpt": "import sift\n\nclient = sift.Client(api_key='{apiKey}', account_id='{accountId}')\n\n# Sample $create_order event\nproperties = {\n  # Required Fields\n  \"$user_id\"                   : \"billy_jones_301\",\n  #…",
+      "code_sha256": "7a9630173ae5300c5f9a07795c3fbbbae47187f74ed2105d07216ce6ed1ee13e",
+      "code_chars": 5108
+    }
+  ],
+  "provenance": {
+    "synthesis_by": {
+      "provider": "gemini",
+      "model": "gemini-3-flash-preview"
+    },
+    "deterministic_only": false,
+    "verified_sources": 7,
+    "independent_sources": 6,
+    "total_sources": 7,
+    "policy": "Chỉ lưu đoạn trích ngắn (excerpt) của nguồn; toàn văn chỉ dùng tạm trong bộ nhớ khi nghiên cứu. Code/prompt mẫu: lưu nguyên văn chỉ khi giấy phép cho phép tái sử dụng."
+  },
+  "notes": [
+    "Không truy cập được https://www.axios.com/2027/01/01/anthropics-data-tracking-scandal-claude (blocked, HTTP 403)",
+    "Không truy cập được https://www.forbes.com/sites/joetoscano1/2027/01/01/anthropic-says-it-sent-chat-titles-other-data-to-fraud-vendor-sift/ (blocked, HTTP 403)",
+    "Thu thập 60 mẫu code/prompt (60 code) từ S2; được phép chèn nguyên văn: không có — các mẫu còn lại chỉ để tham khảo.",
+    "Trang có nhiều mẫu code hơn giới hạn lưu mỗi trang: S2 (+514)",
+    "Nguồn chỉ có đoạn trích/metadata (không tính vào số nguồn xác minh toàn văn): S7",
+    "Cảnh báo nghiên cứu: Các nguồn tin chủ yếu dựa trên thông báo tự nguyện từ phía doanh nghiệp, cần thận trọng với các con số 'giới hạn' (limited cases) mà hãng đưa ra."
+  ],
+  "topic": {
+    "cluster_id": "62c16db4a5722933",
+    "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+    "category": "ai-news",
+    "track": "daily-news",
+    "keywords": [
+      "anthropic",
+      "sent",
+      "data",
+      "sift",
+      "unintentionally",
+      "chat",
+      "location",
+      "anthropic unintentionally",
+      "unintentionally sent",
+      "location data",
+      "third",
+      "party"
+    ],
+    "entities": [
+      "anthropic",
+      "claude",
+      "sift",
+      "friday",
+      "axios",
+      "business insider sift"
+    ],
+    "event_fingerprint": "4a0aff3e703a61f506a6",
+    "trend": {
+      "trend_score": 47.46,
+      "signals": {
+        "popularity": null,
+        "freshness": 0.5595,
+        "topic_relevance": 1.0,
+        "source_authority": 0.8,
+        "cross_source_coverage": 0.0,
+        "practical_value": 0.45,
+        "search_demand": 0.0
+      },
+      "weights_used": {
+        "freshness": 0.2,
+        "topic_relevance": 0.15,
+        "source_authority": 0.1,
+        "cross_source_coverage": 0.1,
+        "practical_value": 0.1,
+        "search_demand": 0.05,
+        "popularity": 0.3
+      },
+      "data_completeness": 0.7,
+      "popularity_method": "neutral_prior",
+      "view_count": null,
+      "notes": [
+        "Không có số liệu tương tác công khai; Popularity tính theo mức trung tính 0.39 (trung vị các mục có số liệu trong lần chạy) — không phải lượt xem/tương tác thật.",
+        "Ưu tiên chọn 43.98 = Trend 47.46 × 0.84 × hệ số danh mục 1.1 (khả năng nghiên cứu 0.65: 1/1 nhà xuất bản tải được toàn văn, có liên kết tài liệu/kho mã)."
+      ]
+    },
+    "dedup": {
+      "verdict": "new",
+      "score": 0.0,
+      "matched_id": null,
+      "matched_title": null,
+      "matched_scope": null,
+      "reasons": [],
+      "narrow_repeat": false
+    },
+    "items": [
+      {
+        "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+        "source": "The Verge — AI",
+        "published_at": "2027-01-01T16:56:47Z",
+        "date_confidence": "exact",
+        "engagement": {
+          "views_verified": false
+        },
+        "license": "Bản quyền thuộc nhà xuất bản — chỉ dùng metadata, trích đoạn ngắn có ghi nguồn và liên kết.",
+        "injection_flags": []
+      }
+    ]
+  },
+  "verification_report": {
+    "citations_checks": [
+      {
+        "name": "facts_sourced",
+        "passed": true,
+        "mandatory": true,
+        "details": "dữ kiện quan trọng đều có nguồn",
+        "data": {}
+      },
+      {
+        "name": "no_fabricated_citations",
+        "passed": true,
+        "mandatory": true,
+        "details": "mọi trích dẫn thuộc Source Registry",
+        "data": {}
+      },
+      {
+        "name": "research_sources",
+        "passed": true,
+        "mandatory": true,
+        "details": "6 nguồn xác minh (tối thiểu 2)",
+        "data": {}
+      }
+    ],
+    "code_verification": {
+      "block_1": {
+        "language": "javascript",
+        "status": "balanced",
+        "kind": "code"
+      }
+    }
+  },
+  "citation_map": [
+    {
+      "excerpt": "Khi đặt niềm tin vào một mô hình ngôn ngữ lớn, người dùng thường thực hiện một giao kèo ngầm định: đổi lấy sự thông minh của AI bằng dữ liệu cá nhân, với lời hứa rằng chúng sẽ được bảo mật trong một \"chiếc hộp đen\" an toàn. Tuy nhiên, sự cố…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "title": "Chat titles and location data erroneously shared with our fraud prevention provider"
+        },
+        {
+          "id": "S3",
+          "url": "https://securityaffairs.com/206990/cyber-crime/anthropic-admits-sharing-claude-users-chat-titles-and-location-data-with-fraud-detection-vendor.html",
+          "title": "Anthropic Admits Sharing Claude Users’ Chat Titles and Location Data With Fraud Detection Vendor"
+        }
+      ]
+    },
+    {
+      "excerpt": "Sự cố kéo dài liên tục từ tháng 6/2024 đến tận tháng 12/2026, ảnh hưởng trực tiếp đến người dùng Claude trên nền tảng web và ứng dụng máy tính. Trong khi cộng đồng mải mê tranh luận về việc liệu nội dung chat có bị dùng để huấn luyện mô hìn…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "title": "Chat titles and location data erroneously shared with our fraud prevention provider"
+        },
+        {
+          "id": "S5",
+          "url": "https://www.xda-developers.com/anthropic-claims-that-it-erroneously-shared-claude-chat-names-and-locations-with-sift/",
+          "title": "Anthropic claims that it “erroneously shared” Claude chat names and locations with Sift"
+        },
+        {
+          "id": "S4",
+          "url": "https://www.gadgetreview.com/anthropic-shared-claude-chat-titles-with-fraud-vendor-for-over-two-years",
+          "title": "Anthropic Shared Claude Chat Titles With Fraud Vendor for Over Two Years"
+        }
+      ]
+    },
+    {
+      "excerpt": "Sai lầm phổ biến nhất trong quản trị dữ liệu là đánh giá thấp sức mạnh định danh của các tiêu đề tóm tắt. Thực tế, cơ chế của Claude thường tự động tạo tiêu đề dựa trên nội dung prompt đầu tiên của người dùng. Trong nhiều trường hợp, tiêu đ…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "title": "Chat titles and location data erroneously shared with our fraud prevention provider"
+        },
+        {
+          "id": "S6",
+          "url": "https://www.el-balad.com/17081979",
+          "title": "Anthropic user data sent to outside firm: what was shared"
+        }
+      ]
+    },
+    {
+      "excerpt": "Hệ quả của việc này là ranh giới giữa metadata (dữ liệu về dữ liệu) và PII (thông tin định danh cá nhân) gần như biến mất. Anthropic thừa nhận rằng tiêu đề hội thoại có thể mang theo các chủ đề về sức khỏe, pháp lý hoặc tài chính. Khi các t…",
+      "sources": [
+        {
+          "id": "S6",
+          "url": "https://www.el-balad.com/17081979",
+          "title": "Anthropic user data sent to outside firm: what was shared"
+        },
+        {
+          "id": "S3",
+          "url": "https://securityaffairs.com/206990/cyber-crime/anthropic-admits-sharing-claude-users-chat-titles-and-location-data-with-fraud-detection-vendor.html",
+          "title": "Anthropic Admits Sharing Claude Users’ Chat Titles and Location Data With Fraud Detection Vendor"
+        },
+        {
+          "id": "S4",
+          "url": "https://www.gadgetreview.com/anthropic-shared-claude-chat-titles-with-fraud-vendor-for-over-two-years",
+          "title": "Anthropic Shared Claude Chat Titles With Fraud Vendor for Over Two Years"
+        }
+      ]
+    },
+    {
+      "excerpt": "Một rủi ro kỹ thuật khác nằm ở các địa chỉ URL của trang web Claude. Khi người dùng truy cập từ một liên kết có chứa prompt điền sẵn, chính địa chỉ URL đó đã mang theo nội dung prompt và bị gửi thẳng đến máy chủ bên thứ ba. Tại giao diện Cl…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "title": "Chat titles and location data erroneously shared with our fraud prevention provider"
+        },
+        {
+          "id": "S6",
+          "url": "https://www.el-balad.com/17081979",
+          "title": "Anthropic user data sent to outside firm: what was shared"
+        }
+      ]
+    },
+    {
+      "excerpt": "Mốc thời gian rò rỉ kéo dài hơn 30 tháng là một con số gây sốc, đặt ra câu hỏi lớn về năng lực thực thi quy trình bảo mật của Anthropic. Đối với một công ty công nghệ ở quy mô này, các chu kỳ kiểm toán dữ liệu và tuân thủ (compliance) thườn…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "title": "Chat titles and location data erroneously shared with our fraud prevention provider"
+        },
+        {
+          "id": "S5",
+          "url": "https://www.xda-developers.com/anthropic-claims-that-it-erroneously-shared-claude-chat-names-and-locations-with-sift/",
+          "title": "Anthropic claims that it “erroneously shared” Claude chat names and locations with Sift"
+        },
+        {
+          "id": "S4",
+          "url": "https://www.gadgetreview.com/anthropic-shared-claude-chat-titles-with-fraud-vendor-for-over-two-years",
+          "title": "Anthropic Shared Claude Chat Titles With Fraud Vendor for Over Two Years"
+        }
+      ]
+    },
+    {
+      "excerpt": "Sự cố này không phải là trường hợp đơn lẻ. Trước đó, vụ việc mang tên \"Umber Finch\" cũng đã gây xôn xao khi ứng dụng Claude Desktop bị phát hiện thu thập dữ liệu máy tính người dùng nhằm ngăn chặn việc bán lại tài khoản. Khi kết nối hai sự …",
+      "sources": [
+        {
+          "id": "S5",
+          "url": "https://www.xda-developers.com/anthropic-claims-that-it-erroneously-shared-claude-chat-names-and-locations-with-sift/",
+          "title": "Anthropic claims that it “erroneously shared” Claude chat names and locations with Sift"
+        },
+        {
+          "id": "S1",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "title": "Chat titles and location data erroneously shared with our fraud prevention provider"
+        },
+        {
+          "id": "S3",
+          "url": "https://securityaffairs.com/206990/cyber-crime/anthropic-admits-sharing-claude-users-chat-titles-and-location-data-with-fraud-detection-vendor.html",
+          "title": "Anthropic Admits Sharing Claude Users’ Chat Titles and Location Data With Fraud Detection Vendor"
+        }
+      ]
+    },
+    {
+      "excerpt": "Đáng chú ý là các dịch vụ dành cho doanh nghiệp lớn và nhà phát triển như Claude API, Amazon Bedrock hay Google Vertex AI hoàn toàn không bị ảnh hưởng. Điều này cho thấy Anthropic có đủ năng lực kỹ thuật để thiết kế những hệ thống cô lập dữ…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "title": "Chat titles and location data erroneously shared with our fraud prevention provider"
+        },
+        {
+          "id": "S4",
+          "url": "https://www.gadgetreview.com/anthropic-shared-claude-chat-titles-with-fraud-vendor-for-over-two-years",
+          "title": "Anthropic Shared Claude Chat Titles With Fraud Vendor for Over Two Years"
+        }
+      ]
+    },
+    {
+      "excerpt": "Sift là một đơn vị cung cấp giải pháp Digital Trust & Safety, sử dụng máy học để phân tích hàng tỷ tín hiệu nhằm xác định hành vi gian lận. Thông thường, để xác định một tài khoản là giả mạo hay có hành vi thanh toán bất thường, các hệ thốn…",
+      "sources": [
+        {
+          "id": "S2",
+          "url": "https://developers.sift.com/docs",
+          "title": "Fraud Detection Service Integration Docs | Sift"
+        },
+        {
+          "id": "S1",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "title": "Chat titles and location data erroneously shared with our fraud prevention provider"
+        },
+        {
+          "id": "S3",
+          "url": "https://securityaffairs.com/206990/cyber-crime/anthropic-admits-sharing-claude-users-chat-titles-and-location-data-with-fraud-detection-vendor.html",
+          "title": "Anthropic Admits Sharing Claude Users’ Chat Titles and Location Data With Fraud Detection Vendor"
+        }
+      ]
+    },
+    {
+      "excerpt": "Dữ liệu vị trí là một trong những loại thông tin nhạy cảm nhất. Anthropic thừa nhận rằng Sift có thể đã thu thập tọa độ chính xác từ các phiên bản ứng dụng di động phát hành từ tháng 9/2025 đến tháng 7/2026 đối với những người dùng đã cấp q…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "title": "Chat titles and location data erroneously shared with our fraud prevention provider"
+        },
+        {
+          "id": "S3",
+          "url": "https://securityaffairs.com/206990/cyber-crime/anthropic-admits-sharing-claude-users-chat-titles-and-location-data-with-fraud-detection-vendor.html",
+          "title": "Anthropic Admits Sharing Claude Users’ Chat Titles and Location Data With Fraud Detection Vendor"
+        }
+      ]
+    },
+    {
+      "excerpt": "Một phản biện có thể đưa ra là: \"Tiêu đề chat chỉ là bản tóm tắt tự động, không chứa toàn bộ nội dung nên mức độ rủi ro thấp\". Tuy nhiên, lập luận này bỏ qua thực tế rằng các thuật toán tóm tắt của AI thường cô đọng những gì quan trọng nhất…",
+      "sources": [
+        {
+          "id": "S4",
+          "url": "https://www.gadgetreview.com/anthropic-shared-claude-chat-titles-with-fraud-vendor-for-over-two-years",
+          "title": "Anthropic Shared Claude Chat Titles With Fraud Vendor for Over Two Years"
+        }
+      ]
+    },
+    {
+      "excerpt": "**Kiểm tra và cập nhật ứng dụng di động** Người dùng trên iOS và Android bắt buộc phải cập nhật ứng dụng Claude lên phiên bản `1.260709` hoặc cao hơn ngay lập tức. Đây là phiên bản được xác nhận đã loại bỏ cơ chế chia sẻ dữ liệu vị trí và t…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "title": "Chat titles and location data erroneously shared with our fraud prevention provider"
+        },
+        {
+          "id": "S3",
+          "url": "https://securityaffairs.com/206990/cyber-crime/anthropic-admits-sharing-claude-users-chat-titles-and-location-data-with-fraud-detection-vendor.html",
+          "title": "Anthropic Admits Sharing Claude Users’ Chat Titles and Location Data With Fraud Detection Vendor"
+        }
+      ]
+    },
+    {
+      "excerpt": "**Làm sạch tiêu đề Dự án và Artifact** Dữ liệu rò rỉ không chỉ dừng lại ở các cuộc trò chuyện đơn lẻ mà bao gồm cả tiêu đề các Dự án (Projects) và Artifact. Đây thường là những nơi lưu trữ thông tin có tính hệ thống và nhạy cảm hơn nhiều so…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "title": "Chat titles and location data erroneously shared with our fraud prevention provider"
+        }
+      ]
+    },
+    {
+      "excerpt": "**Hạn chế quyền truy cập và thay đổi thói quen dùng Playground** Nếu bạn là nhà phát triển thường xuyên sử dụng Claude Console, hãy ngừng việc chia sẻ các liên kết Playground chứa nội dung nhạy cảm, vì prompt có thể xuất hiện trực tiếp tron…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "title": "Chat titles and location data erroneously shared with our fraud prevention provider"
+        },
+        {
+          "id": "S4",
+          "url": "https://www.gadgetreview.com/anthropic-shared-claude-chat-titles-with-fraud-vendor-for-over-two-years",
+          "title": "Anthropic Shared Claude Chat Titles With Fraud Vendor for Over Two Years"
+        }
+      ]
+    },
+    {
+      "excerpt": "Sự cố của Anthropic để lại bài học xương máu cho các lập trình viên và doanh nghiệp phần mềm về rủi ro từ các SDK bên thứ ba. Tình trạng \"SDK Over-collection\" — nơi các thư viện chống gian lận hoặc phân tích hành vi thu thập quá mức dữ liệu…",
+      "sources": [
+        {
+          "id": "S2",
+          "url": "https://developers.sift.com/docs",
+          "title": "Fraud Detection Service Integration Docs | Sift"
+        },
+        {
+          "id": "S3",
+          "url": "https://securityaffairs.com/206990/cyber-crime/anthropic-admits-sharing-claude-users-chat-titles-and-location-data-with-fraud-detection-vendor.html",
+          "title": "Anthropic Admits Sharing Claude Users’ Chat Titles and Location Data With Fraud Detection Vendor"
+        }
+      ]
+    },
+    {
+      "excerpt": "Đoạn mã trên thể hiện tư duy \"Privacy by Design\" (Quyền riêng tư từ khâu thiết kế). Bằng cách chủ động định nghĩa những gì được phép rời khỏi hệ thống, bạn sẽ loại bỏ được rủi ro rò rỉ dữ liệu \"vô tình\" giống như Anthropic đã gặp phải với c…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "title": "Chat titles and location data erroneously shared with our fraud prevention provider"
+        },
+        {
+          "id": "S3",
+          "url": "https://securityaffairs.com/206990/cyber-crime/anthropic-admits-sharing-claude-users-chat-titles-and-location-data-with-fraud-detection-vendor.html",
+          "title": "Anthropic Admits Sharing Claude Users’ Chat Titles and Location Data With Fraud Detection Vendor"
+        }
+      ]
+    },
+    {
+      "excerpt": "**Dữ liệu nội dung chat của tôi có bị rò rỉ cho Sift không?** Anthropic khẳng định rằng nội dung hội thoại đầy đủ hoàn toàn không bị chia sẻ. Tuy nhiên, vì tiêu đề chat được tạo ra bằng cách tóm tắt hoặc trích dẫn trực tiếp từ prompt, một p…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "title": "Chat titles and location data erroneously shared with our fraud prevention provider"
+        },
+        {
+          "id": "S3",
+          "url": "https://securityaffairs.com/206990/cyber-crime/anthropic-admits-sharing-claude-users-chat-titles-and-location-data-with-fraud-detection-vendor.html",
+          "title": "Anthropic Admits Sharing Claude Users’ Chat Titles and Location Data With Fraud Detection Vendor"
+        },
+        {
+          "id": "S6",
+          "url": "https://www.el-balad.com/17081979",
+          "title": "Anthropic user data sent to outside firm: what was shared"
+        }
+      ]
+    },
+    {
+      "excerpt": "**Tôi dùng Claude qua API của doanh nghiệp thì có bị ảnh hưởng không?** Không. Theo thông báo chính thức, các dịch vụ dành cho doanh nghiệp và nhà phát triển bao gồm Claude API, Amazon Bedrock, Google Vertex AI và Microsoft Foundry không bị…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "title": "Chat titles and location data erroneously shared with our fraud prevention provider"
+        },
+        {
+          "id": "S4",
+          "url": "https://www.gadgetreview.com/anthropic-shared-claude-chat-titles-with-fraud-vendor-for-over-two-years",
+          "title": "Anthropic Shared Claude Chat Titles With Fraud Vendor for Over Two Years"
+        }
+      ]
+    },
+    {
+      "excerpt": "**Làm sao để biết Sift đã thực sự xóa dữ liệu của tôi?** Hiện tại, việc xóa dữ liệu đang được thực hiện theo cam kết giữa Anthropic và Sift. Tuy nhiên, chưa có bất kỳ báo cáo kiểm toán độc lập hay bằng chứng kỹ thuật nào được công bố để xác…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "title": "Chat titles and location data erroneously shared with our fraud prevention provider"
+        },
+        {
+          "id": "S4",
+          "url": "https://www.gadgetreview.com/anthropic-shared-claude-chat-titles-with-fraud-vendor-for-over-two-years",
+          "title": "Anthropic Shared Claude Chat Titles With Fraud Vendor for Over Two Years"
+        }
+      ]
+    },
+    {
+      "excerpt": "**Tôi có nên tiếp tục cấp quyền vị trí cho ứng dụng Claude?** Trừ khi bạn có nhu cầu cụ thể cần AI biết vị trí chính xác (như tìm kiếm địa điểm xung quanh), bạn nên tắt quyền vị trí cho Claude trong cài đặt hệ thống của iOS/Android để đảm b…",
+      "sources": [
+        {
+          "id": "S3",
+          "url": "https://securityaffairs.com/206990/cyber-crime/anthropic-admits-sharing-claude-users-chat-titles-and-location-data-with-fraud-detection-vendor.html",
+          "title": "Anthropic Admits Sharing Claude Users’ Chat Titles and Location Data With Fraud Detection Vendor"
+        }
+      ]
+    }
+  ],
+  "topic_analysis": {
+    "worth_writing": true,
+    "is_new_today": true,
+    "what_is_new": "Anthropic thừa nhận đã 'vô tình' chia sẻ tiêu đề hội thoại Claude và dữ liệu vị trí người dùng cho nền tảng chống gian lận Sift trong hơn 2 năm.",
+    "why_now": "Sự việc vừa được xác nhận chính thức và đang gây làn sóng lo ngại về quyền riêng tư đối với các mô hình AI vốn được coi là an toàn.",
+    "reason": "Sự cố kéo dài hơn 2 năm tại một công ty luôn lấy 'AI đạo đức' làm giá trị cốt lõi là một nghịch lý cần được mổ xẻ sâu hơn về mặt quản trị dữ liệu.",
+    "audience": "Người dùng Claude, các chuyên gia bảo mật và cộng đồng quan tâm đến quyền riêng tư dữ liệu AI.",
+    "interest_level": 8.0,
+    "timeliness": 9.0,
+    "practical_value": 7.0,
+    "analysis_potential": 8.0,
+    "content_value": "Phân tích sự mâu thuẫn giữa triết lý Constitutional AI của Anthropic và thực tế rò rỉ metadata; giải mã tầm quan trọng của 'tiêu đề chat' trong việc định danh người dùng.",
+    "suggested_category": "ai-news",
+    "content_type": "news_analysis",
+    "risks": [
+      "Thông tin hiện tại chủ yếu dựa trên thông cáo tự nguyện của Anthropic, cần thêm dữ liệu về phạm vi ảnh hưởng cụ thể tại Việt Nam."
+    ]
+  },
+  "editorial_strategy": {
+    "angle": "Vấn đề không nằm ở sự cố kỹ thuật đơn thuần mà là sự sụp đổ của hình ảnh 'AI đạo đức' khi Anthropic coi nhẹ metadata — thứ vốn đủ để định danh người dùng chính xác như nội dung hội thoại.",
+    "thesis": "Sự cố rò rỉ dữ liệu cho Sift kéo dài hơn hai năm không phải là lỗi cấu hình ngẫu nhiên, mà là minh chứng cho một lỗ hổng quản trị hệ thống: Anthropic đã ưu tiên tốc độ tích hợp công cụ chống gian lận hơn là kiểm toán luồng dữ liệu nhạy cảm đi ra bên thứ ba.",
+    "what_is_new_today": "Anthropic thừa nhận đã gửi nhầm tiêu đề chat và dữ liệu vị trí người dùng cho đối tác Sift liên tục từ tháng 6/2024 đến tháng 12/2026.",
+    "search_intent": "informational",
+    "primary_keyword": "rò rỉ dữ liệu Anthropic Sift",
+    "secondary_keywords": [
+      "Claude lộ dữ liệu",
+      "an toàn thông tin Claude",
+      "metadata AI rò rỉ",
+      "Anthropic Sift leak"
+    ],
+    "long_tail_keywords": [
+      "cách kiểm tra Claude bị lộ thông tin",
+      "cập nhật ứng dụng Claude bảo mật",
+      "tại sao tiêu đề chat AI quan trọng",
+      "nguy cơ từ metadata trong AI"
+    ],
+    "related_entities": [
+      "Anthropic",
+      "Sift",
+      "Claude AI",
+      "Constitutional AI",
+      "PII",
+      "Metadata"
+    ],
+    "target_reader": "Người dùng Claude tại Việt Nam, các nhà quản lý dữ liệu và lập trình viên quan tâm đến bảo mật AI.",
+    "differentiation": "Bài viết sẽ đi sâu vào việc giải mã tại sao 'tiêu đề chat' (chat titles) lại nguy hiểm không kém gì nội dung chat, đồng thời phân tích sự mâu thuẫn giữa triết lý Constitutional AI và thực tế quản trị dữ liệu của Anthropic.",
+    "original_contributions": [
+      "Phân tích cơ chế tự động tạo tiêu đề của Claude và cách nó vô tình biến metadata thành PII (thông tin định danh)",
+      "So sánh mức độ nghiêm trọng giữa rò rỉ metadata (vụ Sift) và rò rỉ kỹ thuật (vụ Umber Finch) để thấy sự xuống cấp trong quy trình kiểm toán của Anthropic",
+      "Hướng dẫn cụ thể cách rà soát tiêu đề Dự án/Artifact để đánh giá mức độ phơi nhiễm thông tin."
+    ],
+    "argument_map": [
+      {
+        "claim": "Tiêu đề hội thoại và dự án không phải là metadata vô hại mà là bản tóm tắt chứa thông tin nhạy cảm.",
+        "evidence_source_ids": [
+          "S1",
+          "S6"
+        ],
+        "reasoning": "Claude tự động tạo tiêu đề dựa trên nội dung prompt đầu tiên, dẫn đến việc các từ khóa quan trọng thường xuyên xuất hiện ngay trong metadata bị gửi đi.",
+        "implication": "Người dùng không thể coi việc giấu nội dung trong chat là an toàn nếu tiêu đề vẫn hiển thị các từ khóa nhạy cảm."
+      },
+      {
+        "claim": "Thời gian rò rỉ kéo dài hơn 2 năm cho thấy sự thất bại trong việc kiểm soát SDK bên thứ ba.",
+        "evidence_source_ids": [
+          "S1",
+          "S4",
+          "S5"
+        ],
+        "reasoning": "Một công ty định hướng an toàn như Anthropic lại để lỗi cấu hình tồn tại từ giữa 2024 đến tận cuối 2026 mà không có quy trình hậu kiểm luồng dữ liệu (data egress).",
+        "implication": "Uy tín về 'AI đạo đức' của Anthropic cần được đánh giá lại dựa trên năng lực thực thi kỹ thuật hơn là những tuyên bố triết lý."
+      },
+      {
+        "claim": "Dữ liệu vị trí bị thu thập sai mục đích là rủi ro pháp lý lớn nhất đối với người dùng di động.",
+        "evidence_source_ids": [
+          "S1",
+          "S3"
+        ],
+        "reasoning": "Việc gửi tọa độ chính xác cho một đơn vị chống gian lận thương mại (Sift) vượt xa nhu cầu xác thực tài khoản thông thường.",
+        "implication": "Người dùng Việt Nam đã cấp quyền vị trí cho Claude cần kiểm tra lại cài đặt hệ thống để ngăn chặn việc thu thập dữ liệu ngầm."
+      }
+    ],
+    "avoid": [
+      "Không nhắc lại tin tức như một bản tin ngắn",
+      "Không khẳng định Sift đã xóa hết dữ liệu vì chưa có kiểm toán độc lập",
+      "Không dùng từ 'thảm họa' một cách thái quá khi nội dung chat chi tiết chưa bị lộ"
+    ],
+    "content_type": "news_analysis",
+    "sections": [
+      {
+        "heading": "Tiêu đề hội thoại: Khi metadata trở thành 'mồi ngon' định danh",
+        "level": 2,
+        "purpose": "Giải thích tại sao dữ liệu bị lộ lại cực kỳ nguy hiểm dù không phải là toàn bộ nội dung chat.",
+        "key_points": [
+          "Cơ chế tự động tóm tắt của Claude biến prompt thành tiêu đề (S1, S6)",
+          "Tiêu đề dự án và Artifact chứa tên chiến lược hoặc mã nguồn (S1)",
+          "Sự kết hợp giữa tiêu đề và URL trang web tạo ra bức tranh toàn cảnh về hoạt động của người dùng."
+        ],
+        "source_ids": [
+          "S1",
+          "S6"
+        ]
+      },
+      {
+        "heading": "Nghịch lý bảo mật trong hai năm 'vô tình' rò rỉ",
+        "level": 2,
+        "purpose": "Phân tích sự thất bại trong quản trị dữ liệu của Anthropic.",
+        "key_points": [
+          "Mốc thời gian từ 6/2024 đến 12/2026 là quá dài cho một lỗi cấu hình (S1, S5)",
+          "Sự mâu thuẫn với cam kết Constitutional AI",
+          "So sánh với các tiền lệ bảo mật trước đó của Anthropic (S4)."
+        ],
+        "source_ids": [
+          "S1",
+          "S4",
+          "S5"
+        ]
+      },
+      {
+        "heading": "Sift và câu hỏi về tính minh bạch của bên thứ ba",
+        "level": 2,
+        "purpose": "Phản biện về vai trò và sự an toàn của dữ liệu khi nằm trong tay đối tác.",
+        "key_points": [
+          "Chức năng thực sự của Sift trong hệ thống Anthropic (S2)",
+          "Lời hứa 'không huấn luyện AI' của Sift có đáng tin? (S1, S4)",
+          "Vấn đề thiếu kiểm toán độc lập để xác nhận việc xóa dữ liệu (S4)."
+        ],
+        "source_ids": [
+          "S1",
+          "S2",
+          "S4"
+        ]
+      },
+      {
+        "heading": "Cảnh báo cho người dùng Claude tại Việt Nam",
+        "level": 2,
+        "purpose": "Đưa ra các bước hành động cụ thể cho từng nhóm đối tượng.",
+        "key_points": [
+          "Cập nhật ứng dụng lên phiên bản 1.260709 ngay lập tức (S1)",
+          "Rà soát và đổi tên các Tiêu đề Dự án nhạy cảm",
+          "Lời khuyên cho các nhóm dùng chung tài khoản Claude."
+        ],
+        "source_ids": [
+          "S1",
+          "S6"
+        ]
+      },
+      {
+        "heading": "Bài học xương máu cho giới SaaS: Đừng để SDK 'phản chủ'",
+        "level": 2,
+        "purpose": "Mở rộng bài học cho cộng đồng công nghệ về việc tích hợp dịch vụ bên thứ ba.",
+        "key_points": [
+          "Rủi ro từ các SDK chống gian lận mặc định (S2)",
+          "Nguyên tắc 'White-listing' dữ liệu đầu ra thay vì chặn đầu vào",
+          "Tầm quan trọng của việc kiểm toán luồng dữ liệu định kỳ."
+        ],
+        "source_ids": [
+          "S2",
+          "S3"
+        ]
+      }
+    ],
+    "include_faq": true,
+    "code_plan": "Viết một ví dụ mã giả (pseudo-code) minh họa cách cấu hình sai trong việc gửi dữ liệu qua SDK (như Sift) — thay vì gửi toàn bộ đối tượng người dùng, cần viết hàm filter để chỉ trích xuất các trường cần thiết. Đặt ở mục H2 cuối cùng để hướng dẫn các lập trình viên tránh lỗi tương tự Anthropic. Dựa trên logic của C1-C5 nhưng viết dưới dạng sạch sẽ và an toàn hơn.",
+    "prompt_plan": null,
+    "counter_argument": "Có ý kiến cho rằng tiêu đề chat chỉ là tóm tắt tự động và không chứa thông tin nhạy cảm như nội dung hội thoại. Tuy nhiên, thuật toán tóm tắt của Claude thường trích xuất chính xác 20-30 từ đầu tiên của prompt — nơi người dùng thường đặt yêu cầu cụ thể, tên riêng hoặc thông số kỹ thuật, khiến ranh giới giữa metadata và dữ liệu nội dung gần như biến mất.",
+    "verdict": "Người dùng cá nhân nên ngay lập tức cập nhật ứng dụng Claude lên bản 1.260709; trong khi đó, các doanh nghiệp đang dùng Claude bản Web nên rà soát lại toàn bộ tiêu đề Dự án (Project) vì chúng đã bị lưu trữ trái phép trên máy chủ bên thứ ba.",
+    "target_word_count": 2100
+  }
+}

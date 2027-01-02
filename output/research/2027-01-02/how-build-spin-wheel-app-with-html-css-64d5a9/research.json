@@ -1,0 +1,205 @@
+{
+  "generated_at": "2027-01-02T08:48:48.624191Z",
+  "topic_id": "64d5a9296b624efa",
+  "main_event": "How to Build a Spin the Wheel App with HTML, CSS, and JavaScript",
+  "what_is_new_today": "",
+  "background": "",
+  "verified_facts": [],
+  "notable_changes": [],
+  "consensus_views": [],
+  "opposing_views": [],
+  "reader_value": "",
+  "limitations_risks": [],
+  "open_questions": [],
+  "angles": [],
+  "unsupported_claims": [],
+  "predictions": [],
+  "conflicts": [],
+  "sources": [
+    {
+      "sid": "S1",
+      "url": "https://www.freecodecamp.org/news/build-a-spin-the-wheel-app-with-html-css-and-javascript/",
+      "canonical_url": "https://www.freecodecamp.org/news/build-a-spin-the-wheel-app-with-html-css-and-javascript/",
+      "title": "How to Build a Spin the Wheel App with HTML, CSS, and JavaScript",
+      "publisher": "freeCodeCamp News",
+      "domain": "freecodecamp.org",
+      "author": "Bansidhar Kadiya",
+      "published_at": "2026-12-31T00:29:14Z",
+      "fetched_at": "2027-01-02T08:48:47.031707Z",
+      "http_status": 200,
+      "retrieval": "fetched",
+      "source_type": "news",
+      "via": "cluster",
+      "trust_score": 0.8,
+      "license": "Bản quyền thuộc nhà xuất bản — chỉ dùng metadata, trích đoạn ngắn có ghi nguồn và liên kết.",
+      "content_hash": "9efda152bff5e1a6431bf021c7f7bf6f636551d8e397b9ed922ef0dcbf9eb0ad",
+      "excerpt": "A spin-the-wheel picker is one of the most fun and practical front-end projects you can build. People use random wheels for classroom activities, giveaways, team standups, and everyday decisions like choosing where to eat. In this tutorial, you'll build a complete, interactive Spin the Wheel app using only HTML, CSS, and vanilla JavaScript. You won't need any external libraries or frameworks.…",
+      "word_count": 2625,
+      "injection_flags": [],
+      "verified": true,
+      "code_snippets": 3
+    }
+  ],
+  "code_samples": [
+    {
+      "language": "html",
+      "language_inferred": false,
+      "source_url": "https://www.freecodecamp.org/news/build-a-spin-the-wheel-app-with-html-css-and-javascript/",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…pp. The layout has two main sections: the wheel stage on the left, and a tabbed control panel on the right for Entries , Results , and Settings . It also includes a popup modal to announce the winner.",
+      "license": "Bản quyền thuộc nhà xuất bản — chỉ dùng metadata, trích đoạn ngắn có ghi nguồn và liên kết.",
+      "license_basis": "giấy phép nội dung của trang",
+      "id": "C1",
+      "sid": "S1",
+      "publisher": "freeCodeCamp News",
+      "title": "How to Build a Spin the Wheel App with HTML, CSS, and JavaScript",
+      "reusable": false,
+      "reuse_reason": "giấy phép 'Bản quyền thuộc nhà xuất bản — chỉ dùng metadata, trích đoạn ngắn có ghi nguồn và liên kết.' không nằm trong danh sách cho phép chép nguyên văn",
+      "attribution": "Mã mẫu trích nguyên văn từ freeCodeCamp News — How to Build a Spin the Wheel App with HTML, CSS, and JavaScript (S1), giấy phép Bản quyền thuộc nhà xuất bản — chỉ dùng metadata, trích đoạn ngắn có ghi nguồn và liên kết..",
+      "code_excerpt": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Spin the Wheel</title>\n    <link rel=\"styleshee…",
+      "code_sha256": "20caa64cf4af6348b07e41868e26e98e9e556313913e30e965c4eb13ada45f05",
+      "code_chars": 4014
+    },
+    {
+      "language": "css",
+      "language_inferred": false,
+      "source_url": "https://www.freecodecamp.org/news/build-a-spin-the-wheel-app-with-html-css-and-javascript/",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "… style.css and add the styles below. You'll use CSS variables for a sleek dark theme, CSS Grid for the two-column layout, and a CSS border trick to create the pointer triangle at the top of the wheel.",
+      "license": "Bản quyền thuộc nhà xuất bản — chỉ dùng metadata, trích đoạn ngắn có ghi nguồn và liên kết.",
+      "license_basis": "giấy phép nội dung của trang",
+      "id": "C2",
+      "sid": "S1",
+      "publisher": "freeCodeCamp News",
+      "title": "How to Build a Spin the Wheel App with HTML, CSS, and JavaScript",
+      "reusable": false,
+      "reuse_reason": "giấy phép 'Bản quyền thuộc nhà xuất bản — chỉ dùng metadata, trích đoạn ngắn có ghi nguồn và liên kết.' không nằm trong danh sách cho phép chép nguyên văn",
+      "attribution": "Mã mẫu trích nguyên văn từ freeCodeCamp News — How to Build a Spin the Wheel App with HTML, CSS, and JavaScript (S1), giấy phép Bản quyền thuộc nhà xuất bản — chỉ dùng metadata, trích đoạn ngắn có ghi nguồn và liên kết..",
+      "code_excerpt": ":root {\n    --bg-page: #0B1121;\n    --bg-card: #14162B;\n    --bg-input: #0F172A;\n    --border-color: rgba(255, 255, 255, 0.1);\n    --primary: #2563EB;\n    --primary-hover: #1D4ED8;\n    --text-main: #F…",
+      "code_sha256": "57c500ab75e6f1646f99280c31fa3b254acd9346a79ff9b0a7efe52fc5893be2",
+      "code_chars": 8378
+    },
+    {
+      "language": "javascript",
+      "language_inferred": false,
+      "source_url": "https://www.freecodecamp.org/news/build-a-spin-the-wheel-app-with-html-css-and-javascript/",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…e jobs: rendering the wheel on a high-DPI canvas, animating the spin with smooth easing, calculating the winning slice, playing tick sounds, and managing the tabs, color palettes, and results history.",
+      "license": "Bản quyền thuộc nhà xuất bản — chỉ dùng metadata, trích đoạn ngắn có ghi nguồn và liên kết.",
+      "license_basis": "giấy phép nội dung của trang",
+      "id": "C3",
+      "sid": "S1",
+      "publisher": "freeCodeCamp News",
+      "title": "How to Build a Spin the Wheel App with HTML, CSS, and JavaScript",
+      "reusable": false,
+      "reuse_reason": "giấy phép 'Bản quyền thuộc nhà xuất bản — chỉ dùng metadata, trích đoạn ngắn có ghi nguồn và liên kết.' không nằm trong danh sách cho phép chép nguyên văn",
+      "attribution": "Mã mẫu trích nguyên văn từ freeCodeCamp News — How to Build a Spin the Wheel App with HTML, CSS, and JavaScript (S1), giấy phép Bản quyền thuộc nhà xuất bản — chỉ dùng metadata, trích đoạn ngắn có ghi nguồn và liên kết..",
+      "code_excerpt": "const canvas = document.getElementById('wheelCanvas');\nconst ctx = canvas.getContext('2d');\nconst entriesInput = document.getElementById('entriesInput');\nconst entryCount = document.getElementById('en…",
+      "code_sha256": "74bdc7373650b3edb76707639f2b22a38f149b9e58205b3f109a2f6db81083e7",
+      "code_chars": 11110
+    }
+  ],
+  "provenance": {
+    "synthesis_by": null,
+    "deterministic_only": true,
+    "verified_sources": 1,
+    "independent_sources": 1,
+    "total_sources": 1,
+    "policy": "Chỉ lưu đoạn trích ngắn (excerpt) của nguồn; toàn văn chỉ dùng tạm trong bộ nhớ khi nghiên cứu. Code/prompt mẫu: lưu nguyên văn chỉ khi giấy phép cho phép tái sử dụng."
+  },
+  "notes": [
+    "Thu thập 3 mẫu code/prompt (3 code) từ S1; được phép chèn nguyên văn: không có — các mẫu còn lại chỉ để tham khảo.",
+    "Chỉ có 1 nguồn xác minh toàn văn độc lập (< 3); bài viết cần thận trọng hoặc chuyển trạng thái cần biên tập."
+  ],
+  "topic": {
+    "cluster_id": "64d5a9296b624efa",
+    "title": "How to Build a Spin the Wheel App with HTML, CSS, and JavaScript",
+    "category": "web-design",
+    "track": "blogger-template",
+    "keywords": [
+      "build",
+      "spin",
+      "wheel",
+      "app",
+      "css",
+      "javascript",
+      "spin-the-wheel",
+      "picker",
+      "one",
+      "fun",
+      "practical",
+      "front-end"
+    ],
+    "entities": [
+      "html",
+      "css",
+      "javascript",
+      "build",
+      "spin",
+      "wheel app",
+      "people"
+    ],
+    "event_fingerprint": "df7d1daac897c482fdd0",
+    "trend": {
+      "trend_score": 52.35,
+      "signals": {
+        "popularity": null,
+        "freshness": 0.6696,
+        "topic_relevance": 1.0,
+        "source_authority": 0.8,
+        "cross_source_coverage": 0.0,
+        "practical_value": 0.75,
+        "search_demand": 0.0
+      },
+      "weights_used": {
+        "freshness": 0.2,
+        "topic_relevance": 0.15,
+        "source_authority": 0.1,
+        "cross_source_coverage": 0.1,
+        "practical_value": 0.1,
+        "search_demand": 0.05,
+        "popularity": 0.3
+      },
+      "data_completeness": 0.7,
+      "popularity_method": "neutral_prior",
+      "view_count": null,
+      "notes": [
+        "Không có số liệu tương tác công khai; Popularity tính theo mức trung tính 0.39 (trung vị các mục có số liệu trong lần chạy) — không phải lượt xem/tương tác thật.",
+        "Ưu tiên chọn 45.3 = Trend 52.35 × 0.75 × hệ số danh mục 1.15 (khả năng nghiên cứu 0.45: 1/1 nhà xuất bản tải được toàn văn)."
+      ]
+    },
+    "dedup": {
+      "verdict": "new",
+      "score": 0.0,
+      "matched_id": null,
+      "matched_title": null,
+      "matched_scope": null,
+      "reasons": [],
+      "narrow_repeat": false
+    },
+    "items": [
+      {
+        "title": "How to Build a Spin the Wheel App with HTML, CSS, and JavaScript",
+        "url": "https://www.freecodecamp.org/news/build-a-spin-the-wheel-app-with-html-css-and-javascript/",
+        "source": "freeCodeCamp News",
+        "published_at": "2026-12-31T00:29:14Z",
+        "date_confidence": "exact",
+        "engagement": {
+          "views_verified": false
+        },
+        "license": "Bản quyền thuộc nhà xuất bản — chỉ dùng metadata, trích đoạn ngắn có ghi nguồn và liên kết.",
+        "injection_flags": []
+      }
+    ]
+  },
+  "outcome": {
+    "status": "insufficient_research",
+    "reason": "chỉ 1 nguồn xác minh có toàn văn (< 2) — không viết bài thiếu căn cứ"
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "generated_at": "2027-01-02T08:53:54.066547Z",
+  "topic_id": "63b6491b1ec91e1b",
+  "main_event": "Kết xuất ảnh PNG 4K và ghi video MP4 kèm âm thanh trực tiếp trên trình duyệt với HTML5 Canvas & MediaRecorder",
+  "what_is_new_today": "",
+  "background": "",
+  "verified_facts": [],
+  "notable_changes": [],
+  "consensus_views": [],
+  "opposing_views": [],
+  "reader_value": "",
+  "limitations_risks": [],
+  "open_questions": [],
+  "angles": [],
+  "unsupported_claims": [],
+  "predictions": [],
+  "conflicts": [],
+  "sources": [
+    {
+      "sid": "S1",
+      "url": "https://viblo.asia/p/ket-xuat-anh-png-4k-va-ghi-video-mp4-kem-am-thanh-truc-tiep-tren-trinh-duyet-voi-html5-canvas-mediarecorder-1j4lQn1KJwl",
+      "canonical_url": "https://viblo.asia/p/ket-xuat-anh-png-4k-va-ghi-video-mp4-kem-am-thanh-truc-tiep-tren-trinh-duyet-voi-html5-canvas-mediarecorder-1j4lQn1KJwl",
+      "title": "Kết xuất ảnh PNG 4K và ghi video MP4 kèm âm thanh trực tiếp trên trình duyệt với HTML5 Canvas & MediaRecorder",
+      "publisher": "Viblo",
+      "domain": "viblo.asia",
+      "author": "Fizibox Corp",
+      "published_at": "2027-01-02T03:09:37Z",
+      "fetched_at": "2027-01-02T08:53:52.699747Z",
+      "http_status": 200,
+      "retrieval": "fetched",
+      "source_type": "news",
+      "via": "cluster",
+      "trust_score": 0.65,
+      "license": "Sun* Inc.",
+      "content_hash": "1616aac479d3d0f78531fa9ef4363be5f89398cc533ebc5cb80d433b0b97dba7",
+      "excerpt": "Khi xây dựng các ứng dụng đồ họa động trên web như trình tạo thiệp sự kiện, chứng nhận vinh danh hoặc biểu đồ báo cáo động, bài toán xuất tệp độ phân giải cao (4K PNG và Full-HD 1080p MP4 kèm nhạc nền) thường tiêu tốn nhiều tài nguyên GPU nếu xử lý bằng headless browser phía máy chủ. Bài viết này tổng hợp cách tiếp cận kết xuất hoàn toàn phía trình duyệt (Zero-Server Rendering) bằng ba chuẩn Web…",
+      "word_count": 858,
+      "injection_flags": [],
+      "verified": true,
+      "code_snippets": 4
+    }
+  ],
+  "code_samples": [
+    {
+      "language": "typescript",
+      "language_inferred": false,
+      "source_url": "https://viblo.asia/p/ket-xuat-anh-png-4k-va-ghi-video-mp4-kem-am-thanh-truc-tiep-tren-trinh-duyet-voi-html5-canvas-mediarecorder-1j4lQn1KJwl",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "Để cùng một hàm vẽ hiển thị mượt ở khung preview nhỏ trên màn hình nhưng vẫn sắc nét khi xuất ra ảnh in 4K ( 3840 × 2160 ), mọi kích thước nét vẽ, cỡ chữ và khoảng đệm nên nhân theo hệ số đơn vị u :",
+      "license": "Sun* Inc.",
+      "license_basis": "giấy phép nội dung của trang",
+      "id": "C1",
+      "sid": "S1",
+      "publisher": "Viblo",
+      "title": "Kết xuất ảnh PNG 4K và ghi video MP4 kèm âm thanh trực tiếp trên trình duyệt với HTML5 Canvas & MediaRecorder",
+      "reusable": false,
+      "reuse_reason": "giấy phép 'Sun* Inc.' không nằm trong danh sách cho phép chép nguyên văn",
+      "attribution": "Mã mẫu trích nguyên văn từ Viblo — Kết xuất ảnh PNG 4K và ghi video MP4 kèm âm thanh trực tiếp trên trình duyệt với HTML5 Canvas & MediaRecorder (S1), giấy phép Sun* Inc..",
+      "code_excerpt": "export interface ExportDimensions {\n  pngW: number;\n  pngH: number;\n  vidW: number;\n  vidH: number;\n}\n\nexport const FORMAT_DIMENSIONS: Record<'portrait' | 'landscape' | 'square', ExportDimensions> = {…",
+      "code_sha256": "b41553ee908d67914b0417e6be9cbb9e8cf5bc4e6030f42ee905662f5d8a218d",
+      "code_chars": 790
+    },
+    {
+      "language": "typescript",
+      "language_inferred": false,
+      "source_url": "https://viblo.asia/p/ket-xuat-anh-png-4k-va-ghi-video-mp4-kem-am-thanh-truc-tiep-tren-trinh-duyet-voi-html5-canvas-mediarecorder-1j4lQn1KJwl",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…ào ctx.arc() hoặc ctx.arcTo() , trình duyệt sẽ ném ngoại lệ IndexSizeError làm ngắt vòng lặp requestAnimationFrame . Luôn bọc vòng lặp render trong try / finally và kẹp biên dương cho bán kính bo góc:",
+      "license": "Sun* Inc.",
+      "license_basis": "giấy phép nội dung của trang",
+      "id": "C2",
+      "sid": "S1",
+      "publisher": "Viblo",
+      "title": "Kết xuất ảnh PNG 4K và ghi video MP4 kèm âm thanh trực tiếp trên trình duyệt với HTML5 Canvas & MediaRecorder",
+      "reusable": false,
+      "reuse_reason": "giấy phép 'Sun* Inc.' không nằm trong danh sách cho phép chép nguyên văn",
+      "attribution": "Mã mẫu trích nguyên văn từ Viblo — Kết xuất ảnh PNG 4K và ghi video MP4 kèm âm thanh trực tiếp trên trình duyệt với HTML5 Canvas & MediaRecorder (S1), giấy phép Sun* Inc..",
+      "code_excerpt": "function safeRoundedRect(\n  ctx: CanvasRenderingContext2D,\n  x: number,\n  y: number,\n  w: number,\n  h: number,\n  r: number\n): void {\n  if (!(w > 0.05 && h > 0.05)) {\n    ctx.beginPath();\n    return;\n …",
+      "code_sha256": "d5074acca3d9989ef2193aa965979a37750c854287996d832518169267cfb17c",
+      "code_chars": 492
+    },
+    {
+      "language": "typescript",
+      "language_inferred": false,
+      "source_url": "https://viblo.asia/p/ket-xuat-anh-png-4k-va-ghi-video-mp4-kem-am-thanh-truc-tiep-tren-trinh-duyet-voi-html5-canvas-mediarecorder-1j4lQn1KJwl",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "… avc1.640028 ) giúp xuất tệp .mp4 mở trực tiếp được trên Zalo, iOS và Windows mà không cần bước chuyển mã trung gian. Nếu trình duyệt chưa hỗ trợ ghi MP4, ta fallback sang video/webm;codecs=vp9,opus :",
+      "license": "Sun* Inc.",
+      "license_basis": "giấy phép nội dung của trang",
+      "id": "C3",
+      "sid": "S1",
+      "publisher": "Viblo",
+      "title": "Kết xuất ảnh PNG 4K và ghi video MP4 kèm âm thanh trực tiếp trên trình duyệt với HTML5 Canvas & MediaRecorder",
+      "reusable": false,
+      "reuse_reason": "giấy phép 'Sun* Inc.' không nằm trong danh sách cho phép chép nguyên văn",
+      "attribution": "Mã mẫu trích nguyên văn từ Viblo — Kết xuất ảnh PNG 4K và ghi video MP4 kèm âm thanh trực tiếp trên trình duyệt với HTML5 Canvas & MediaRecorder (S1), giấy phép Sun* Inc..",
+      "code_excerpt": "export function pickRecorderMime(hasAudio: boolean): { mime: string; ext: 'mp4' | 'webm' } {\n  const candidates: Array<{ mime: string; ext: 'mp4' | 'webm' }> = hasAudio\n    ? [\n        { mime: 'video/…",
+      "code_sha256": "29fe492c9258cd3fd70a38332f1b27bddcfa4efff866c440ba5097617d75a040",
+      "code_chars": 739
+    },
+    {
+      "language": "typescript",
+      "language_inferred": false,
+      "source_url": "https://viblo.asia/p/ket-xuat-anh-png-4k-va-ghi-video-mp4-kem-am-thanh-truc-tiep-tren-trinh-duyet-voi-html5-canvas-mediarecorder-1j4lQn1KJwl",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "Để video xuất ra có sẵn nhạc nền đồng bộ mà không phụ thuộc micro ngoài, ta nối AudioContext.createMediaStreamDestination() với canvas.captureStream(30) thành một MediaStream hợp nhất:",
+      "license": "Sun* Inc.",
+      "license_basis": "giấy phép nội dung của trang",
+      "id": "C4",
+      "sid": "S1",
+      "publisher": "Viblo",
+      "title": "Kết xuất ảnh PNG 4K và ghi video MP4 kèm âm thanh trực tiếp trên trình duyệt với HTML5 Canvas & MediaRecorder",
+      "reusable": false,
+      "reuse_reason": "giấy phép 'Sun* Inc.' không nằm trong danh sách cho phép chép nguyên văn",
+      "attribution": "Mã mẫu trích nguyên văn từ Viblo — Kết xuất ảnh PNG 4K và ghi video MP4 kèm âm thanh trực tiếp trên trình duyệt với HTML5 Canvas & MediaRecorder (S1), giấy phép Sun* Inc..",
+      "code_excerpt": "export async function recordCanvasWithAudio(\n  offCanvas: HTMLCanvasElement,\n  audioTrack: MediaStreamTrack | null,\n  durationMs: number,\n  drawAt: (elapsedMs: number) => void\n): Promise<Blob> {\n  con…",
+      "code_sha256": "0959749b96dd227e067ed38361ad438533b79dc4e2f1f28ec5b4f82b56debfd3",
+      "code_chars": 1323
+    }
+  ],
+  "provenance": {
+    "synthesis_by": null,
+    "deterministic_only": true,
+    "verified_sources": 1,
+    "independent_sources": 1,
+    "total_sources": 1,
+    "policy": "Chỉ lưu đoạn trích ngắn (excerpt) của nguồn; toàn văn chỉ dùng tạm trong bộ nhớ khi nghiên cứu. Code/prompt mẫu: lưu nguyên văn chỉ khi giấy phép cho phép tái sử dụng."
+  },
+  "notes": [
+    "Thu thập 4 mẫu code/prompt (4 code) từ S1; được phép chèn nguyên văn: không có — các mẫu còn lại chỉ để tham khảo.",
+    "Chỉ có 1 nguồn xác minh toàn văn độc lập (< 3); bài viết cần thận trọng hoặc chuyển trạng thái cần biên tập."
+  ],
+  "topic": {
+    "cluster_id": "63b6491b1ec91e1b",
+    "title": "Kết xuất ảnh PNG 4K và ghi video MP4 kèm âm thanh trực tiếp trên trình duyệt với HTML5 Canvas & MediaRecorder",
+    "category": "web-design",
+    "track": "daily-news",
+    "keywords": [
+      "do",
+      "xuat",
+      "trinh",
+      "dung",
+      "dong",
+      "ket",
+      "anh",
+      "png",
+      "4k",
+      "ghi",
+      "video",
+      "mp4"
+    ],
+    "entities": [
+      "mp 4",
+      "html 5",
+      "ket",
+      "png",
+      "mp4",
+      "html5 canvas",
+      "mediarecorder"
+    ],
+    "event_fingerprint": "a123d019dc01316e5bed",
+    "trend": {
+      "trend_score": 48.0,
+      "signals": {
+        "popularity": null,
+        "freshness": 0.8291,
+        "topic_relevance": 0.7393,
+        "source_authority": 0.65,
+        "cross_source_coverage": 0.0,
+        "practical_value": 0.51,
+        "search_demand": 0.0
+      },
+      "weights_used": {
+        "freshness": 0.2,
+        "topic_relevance": 0.15,
+        "source_authority": 0.1,
+        "cross_source_coverage": 0.1,
+        "practical_value": 0.1,
+        "search_demand": 0.05,
+        "popularity": 0.3
+      },
+      "data_completeness": 0.7,
+      "popularity_method": "neutral_prior",
+      "view_count": null,
+      "notes": [
+        "Không có số liệu tương tác công khai; Popularity tính theo mức trung tính 0.39 (trung vị các mục có số liệu trong lần chạy) — không phải lượt xem/tương tác thật.",
+        "Ưu tiên chọn 41.54 = Trend 48 × 0.75 × hệ số danh mục 1.15 (khả năng nghiên cứu 0.45: 1/1 nhà xuất bản tải được toàn văn)."
+      ]
+    },
+    "dedup": {
+      "verdict": "new",
+      "score": 0.0,
+      "matched_id": null,
+      "matched_title": null,
+      "matched_scope": null,
+      "reasons": [],
+      "narrow_repeat": false
+    },
+    "items": [
+      {
+        "title": "Kết xuất ảnh PNG 4K và ghi video MP4 kèm âm thanh trực tiếp trên trình duyệt với HTML5 Canvas & MediaRecorder",
+        "url": "https://viblo.asia/p/ket-xuat-anh-png-4k-va-ghi-video-mp4-kem-am-thanh-truc-tiep-tren-trinh-duyet-voi-html5-canvas-mediarecorder-1j4lQn1KJwl",
+        "source": "Viblo",
+        "published_at": "2027-01-02T03:09:37Z",
+        "date_confidence": "assumed_tz",
+        "engagement": {
+          "views_verified": false
+        },
+        "license": "Sun* Inc.",
+        "injection_flags": []
+      }
+    ]
+  },
+  "outcome": {
+    "status": "insufficient_research",
+    "reason": "chỉ 1 nguồn xác minh có toàn văn (< 2) — không viết bài thiếu căn cứ"
+  }
+}

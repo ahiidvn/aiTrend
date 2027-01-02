@@ -1,0 +1,244 @@
+{
+  "generated_at": "2027-01-02T08:51:14.729785Z",
+  "topic_id": "28a64d9cd6c08b67",
+  "main_event": "What Are Python Wheels and Why Should You Care?",
+  "what_is_new_today": "",
+  "background": "",
+  "verified_facts": [],
+  "notable_changes": [],
+  "consensus_views": [],
+  "opposing_views": [],
+  "reader_value": "",
+  "limitations_risks": [],
+  "open_questions": [],
+  "angles": [],
+  "unsupported_claims": [],
+  "predictions": [],
+  "conflicts": [],
+  "sources": [
+    {
+      "sid": "S1",
+      "url": "https://packaging.python.org/en/latest/glossary/",
+      "canonical_url": "https://packaging.python.org/en/latest/glossary/",
+      "title": "Glossary - Python Packaging User Guide",
+      "publisher": "python.org",
+      "domain": "python.org",
+      "author": "Python Packaging Authority",
+      "published_at": "2026-12-24T00:00:00Z",
+      "fetched_at": "2027-01-02T08:49:24.709217Z",
+      "http_status": 200,
+      "retrieval": "fetched",
+      "source_type": "original",
+      "via": "outbound_link",
+      "trust_score": 0.85,
+      "license": null,
+      "content_hash": "fd474c73a08c3ea98f46952344e715299ce53fe0f0e966f647e90eae8877ff85",
+      "excerpt": "Glossary - Binary Distribution¶ A specific kind of Built Distribution that contains compiled extensions. - Build Backend¶ A library that takes a source tree and builds a source distribution or built distribution from it. The build is delegated to the backend by a frontend. All backends offer a standardized interface. Examples of build backends are flit’s flit-core, hatch’s hatchling, Maturin…",
+      "word_count": 1728,
+      "injection_flags": [],
+      "verified": true,
+      "code_snippets": 0
+    },
+    {
+      "sid": "S2",
+      "url": "https://github.com/unbit/uwsgi",
+      "canonical_url": "https://github.com/unbit/uwsgi",
+      "title": "unbit/uwsgi",
+      "publisher": "github.com",
+      "domain": "github.com",
+      "author": null,
+      "published_at": null,
+      "fetched_at": "2027-01-02T08:49:26.303749Z",
+      "http_status": 200,
+      "retrieval": "fetched",
+      "source_type": "reference",
+      "via": "outbound_link",
+      "trust_score": 0.6,
+      "license": null,
+      "content_hash": "da406c2353ec4f2d8f0a01278c3452bcb347676a24ca81abb93fc4dc6e391323",
+      "excerpt": "The uWSGI project For official documentation check: https://uwsgi-docs.readthedocs.io/en/latest/ Note: The project is in maintenance mode (only bugfixes and updates for new languages apis) Do not expect quick answers on github issues and/or pull requests (sorry for that) A big thanks to all of the users and contributors since 2009. uWSGI development has been sponsored by: http://unbit.it…",
+      "word_count": 60,
+      "injection_flags": [],
+      "verified": true,
+      "code_snippets": 0
+    },
+    {
+      "sid": "S3",
+      "url": "https://github.com/pypa/cibuildwheel",
+      "canonical_url": "https://github.com/pypa/cibuildwheel",
+      "title": "pypa/cibuildwheel: 🎡 Build Python wheels for all the platforms with minimal configuration.",
+      "publisher": "github.com",
+      "domain": "github.com",
+      "author": null,
+      "published_at": null,
+      "fetched_at": "2027-01-02T08:49:26.306566Z",
+      "http_status": 200,
+      "retrieval": "fetched",
+      "source_type": "community",
+      "via": "github_search",
+      "trust_score": 0.5,
+      "license": "BSD-2-Clause",
+      "content_hash": "00ba3aac42523fb3219360b17781d3e46b9c05c4dacc666eabcf7c39e5a8338f",
+      "excerpt": "cibuildwheel ============ [![PyPI](https://img.shields.io/pypi/v/cibuildwheel.svg)](https://pypi.python.org/pypi/cibuildwheel) [![Documentation Status](https://readthedocs.org/projects/cibuildwheel/badge/?version=stable)](https://cibuildwheel.pypa.io/en/stable/?badge=stable) [![Actions…",
+      "word_count": 2330,
+      "injection_flags": [],
+      "verified": true,
+      "code_snippets": 1
+    },
+    {
+      "sid": "S4",
+      "url": "https://realpython.com/python-wheels/",
+      "canonical_url": "https://realpython.com/python-wheels/",
+      "title": "What Are Python Wheels and Why Should You Care?",
+      "publisher": "Real Python",
+      "domain": "realpython.com",
+      "author": null,
+      "published_at": "2027-01-01T14:00:00Z",
+      "fetched_at": "2027-01-02T08:49:21.717284Z",
+      "http_status": 403,
+      "retrieval": "blocked",
+      "source_type": "news",
+      "via": "cluster",
+      "trust_score": 0.86,
+      "license": "Bản quyền thuộc nhà xuất bản — chỉ dùng metadata, trích đoạn ngắn có ghi nguồn và liên kết.",
+      "content_hash": "1fea3b48f800852bdd1ee1cdfeae474b3518833391050e6daa00303e78232a76",
+      "excerpt": "Learn what Python wheels are, why they make package installs faster and more stable, and how you can build your own wheels as a developer.",
+      "word_count": 25,
+      "injection_flags": [],
+      "verified": false,
+      "code_snippets": 0
+    }
+  ],
+  "code_samples": [
+    {
+      "language": "yaml",
+      "language_inferred": false,
+      "code": "name: Build\n\non: [push, pull_request]\n\njobs:\n  build_wheels:\n    name: Build wheels on ${{ matrix.os }}\n    runs-on: ${{ matrix.os }}\n    strategy:\n      matrix:\n        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, windows-11-arm, macos-15-intel, macos-latest]\n\n    steps:\n      - uses: actions/checkout@v6\n        with:\n          persist-credentials: false\n\n      # Used to host cibuildwheel\n      - uses: actions/setup-python@v6\n\n      - name: Install cibuildwheel\n        run: python -m pip install cibuildwheel==4.4.0\n\n      - name: Build wheels\n        run: python -m cibuildwheel --output-dir wheelhouse\n        # to supply options, put them in 'env', like:\n        # env:\n        #   CIBW_SOME_OPTION: value\n        #   ...\n\n      - uses: actions/upload-artifact@v6\n        with:\n          name: cibw-wheels-${{ matrix.os }}-${{ strategy.job-index }}\n          path: ./wheelhouse/*.whl",
+      "source_url": "https://github.com/pypa/cibuildwheel",
+      "kind": "structure",
+      "truncated": false,
+      "original_chars": null,
+      "label": "<!--generic-github-start-->",
+      "license": "BSD-2-Clause",
+      "license_basis": "giấy phép của repository (GitHub API)",
+      "id": "C1",
+      "sid": "S3",
+      "publisher": "github.com",
+      "title": "pypa/cibuildwheel: 🎡 Build Python wheels for all the platforms with minimal configuration.",
+      "reusable": true,
+      "reuse_reason": "giấy phép BSD-2-Clause cho phép sao chép kèm ghi nguồn",
+      "attribution": "Cấu trúc mẫu trích nguyên văn từ github.com — pypa/cibuildwheel: 🎡 Build Python wheels for all the platforms with minimal configuration. (S3), giấy phép BSD-2-Clause."
+    }
+  ],
+  "provenance": {
+    "synthesis_by": null,
+    "deterministic_only": true,
+    "verified_sources": 3,
+    "independent_sources": 3,
+    "total_sources": 4,
+    "policy": "Chỉ lưu đoạn trích ngắn (excerpt) của nguồn; toàn văn chỉ dùng tạm trong bộ nhớ khi nghiên cứu. Code/prompt mẫu: lưu nguyên văn chỉ khi giấy phép cho phép tái sử dụng."
+  },
+  "notes": [
+    "Thu thập 1 mẫu code/prompt (1 structure) từ S3; được phép chèn nguyên văn: C1 — các mẫu còn lại chỉ để tham khảo."
+  ],
+  "topic": {
+    "cluster_id": "28a64d9cd6c08b67",
+    "title": "What Are Python Wheels and Why Should You Care?",
+    "category": "programming",
+    "track": "programming-tech",
+    "keywords": [
+      "wheels",
+      "python",
+      "python wheels",
+      "care",
+      "learn",
+      "package",
+      "installs",
+      "faster",
+      "stable",
+      "build",
+      "developer"
+    ],
+    "entities": [
+      "python",
+      "python wheels",
+      "should care",
+      "learn"
+    ],
+    "event_fingerprint": "9161ac66d9f9edc8ca62",
+    "trend": {
+      "trend_score": 51.68,
+      "signals": {
+        "popularity": null,
+        "freshness": 0.878,
+        "topic_relevance": 0.675,
+        "source_authority": 0.86,
+        "cross_source_coverage": 0.0,
+        "practical_value": 0.69,
+        "search_demand": 0.0
+      },
+      "weights_used": {
+        "freshness": 0.2,
+        "topic_relevance": 0.15,
+        "source_authority": 0.1,
+        "cross_source_coverage": 0.1,
+        "practical_value": 0.1,
+        "search_demand": 0.05,
+        "popularity": 0.3
+      },
+      "data_completeness": 0.7,
+      "popularity_method": "neutral_prior",
+      "view_count": null,
+      "notes": [
+        "Không có số liệu tương tác công khai; Popularity tính theo mức trung tính 0.39 (trung vị các mục có số liệu trong lần chạy) — không phải lượt xem/tương tác thật.",
+        "Ưu tiên chọn 45.72 = Trend 51.68 × 0.84 × hệ số danh mục 1.05 (khả năng nghiên cứu 0.65: 1/1 nhà xuất bản tải được toàn văn, có liên kết tài liệu/kho mã)."
+      ]
+    },
+    "dedup": {
+      "verdict": "new",
+      "score": 0.0,
+      "matched_id": null,
+      "matched_title": null,
+      "matched_scope": null,
+      "reasons": [],
+      "narrow_repeat": false
+    },
+    "items": [
+      {
+        "title": "What Are Python Wheels and Why Should You Care?",
+        "url": "https://realpython.com/python-wheels/",
+        "source": "Real Python",
+        "published_at": "2027-01-01T14:00:00Z",
+        "date_confidence": "exact",
+        "engagement": {
+          "views_verified": false
+        },
+        "license": "Bản quyền thuộc nhà xuất bản — chỉ dùng metadata, trích đoạn ngắn có ghi nguồn và liên kết.",
+        "injection_flags": []
+      }
+    ]
+  },
+  "outcome": {
+    "status": "skipped",
+    "reason": "Topic Analyst loại chủ đề: nội dung không còn mới/không còn đúng hoặc aHí đã đề cập (Kỹ thuật & Kiến thức lập trình) — Chủ đề giải thích về Python Wheel là kiến thức nhập môn đại trà đã có hàng trăm tài liệu tương tự, không có phát kiến kỹ thuật mới hay góc tiếp cận chuyên sâu đủ để đầu tư bài viết."
+  },
+  "topic_analysis": {
+    "worth_writing": false,
+    "is_new_today": false,
+    "what_is_new": "Định dạng gói phân phối Python Wheel (.whl) và cơ chế tăng tốc cài đặt gói so với sdist truyền thống.",
+    "why_now": "Bài viết mới được cập nhật lại trên Real Python nhưng bản chất là kiến thức nền tảng đã tồn tại nhiều năm.",
+    "reason": "Chủ đề giải thích về Python Wheel là kiến thức nhập môn đại trà đã có hàng trăm tài liệu tương tự, không có phát kiến kỹ thuật mới hay góc tiếp cận chuyên sâu đủ để đầu tư bài viết.",
+    "audience": "Lập trình viên Python mới bắt đầu tìm hiểu về cơ chế đóng gói và phân phối thư viện",
+    "interest_level": 4.0,
+    "timeliness": 3.0,
+    "practical_value": 5.0,
+    "analysis_potential": 3.0,
+    "content_value": "Giải thích cấu trúc bên trong của file .whl và so sánh cơ chế giải nén trực tiếp với quá trình build source distribution.",
+    "suggested_category": "programming",
+    "content_type": "explainer",
+    "risks": [
+      "Nội dung trùng lặp với kiến thức nhập môn phổ quát trong cộng đồng Python",
+      "Dữ liệu bài nguồn quá ngắn gọn và không có kỹ thuật mới phát sinh"
+    ]
+  }
+}

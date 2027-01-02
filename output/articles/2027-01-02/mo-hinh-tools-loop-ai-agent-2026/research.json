@@ -1,0 +1,868 @@
+{
+  "generated_at": "2027-01-02T08:45:17.159602Z",
+  "topic_id": "764be06b41d9a458",
+  "main_event": "Nhà nghiên cứu độc lập Simon Willison công bố bài tổng kết thường niên nhận định 2026 là năm của mô hình 'tools in a loop' (chạy công cụ trong vòng lặp), đưa AI Agent từ các thử nghiệm rời rạc trở thành công cụ định hình lại toàn diện thực tế lập trình phần mềm.",
+  "what_is_new_today": "Trong bài viết ngày 01/01/2027, Simon Willison đề xuất khái niệm mô hình cấp độ sáng tạo ('imagination-class' models) để chỉ các frontier model ra mắt cuối năm 2026 có năng lực tự ngoại suy mục tiêu từ yêu cầu không rõ ràng và tự phối hợp đa agent.",
+  "background": "Trước năm 2026, thuật ngữ AI Agent gặp nhiều tranh cãi và thiếu tính ứng dụng thực tế do các mô hình dễ mất dấu mục tiêu qua các lượt trò chuyện dài. Bước ngoặt xuất hiện từ cuối năm 2025 khi các mô hình có năng lực duy trì bối cảnh và điều phối công cụ liên tục (agent-class) ra đời, tạo nền móng cho các coding agent hoạt động tin cậy.",
+  "verified_facts": [
+    {
+      "statement": "Simon Willison phân loại tiến trình mô hình ngôn ngữ lớn dẫn đầu phục vụ agent qua ba giai đoạn: agent-class (tháng 11/2025), goal-class (tháng 06/2026) và imagination-class (tháng 11-12/2026).",
+      "source_ids": [
+        "S1"
+      ],
+      "status": "single_source",
+      "kind": "author_view"
+    },
+    {
+      "statement": "Các mô hình ngôn ngữ lớn biên giới ra mắt vào quý 4/2026 gồm Gemini 4 Neon (Google, 18/11/2026), GPT-6.3 Astra (OpenAI, 11/12/2026) và Claude Opus 5.6 (Anthropic, 21/12/2026).",
+      "source_ids": [
+        "S1"
+      ],
+      "status": "single_source",
+      "kind": "fact"
+    },
+    {
+      "statement": "Theo bản cáo bạch gửi Ủy ban Giao dịch và Chứng khoán Hoa Kỳ (SEC), doanh thu định kỳ quy năm (run-rate revenue) của Anthropic đạt khoảng 81 tỷ USD vào ngày 31/10/2026, tăng mạnh so với mốc xấp xỉ 1 tỷ USD vào đầu năm 2025.",
+      "source_ids": [
+        "S2"
+      ],
+      "status": "single_source",
+      "kind": "statistic"
+    },
+    {
+      "statement": "Mô hình mã nguồn mở Qwen4-35B-A3B sử dụng kiến trúc lai giữa Gated DeltaNet và Sparse Attention với 35 tỷ tham số (kích hoạt 3 tỷ tham số dạng MoE), hỗ trợ cửa sổ ngữ cảnh 1.048.576 token cho các quy trình agent dài hạn.",
+      "source_ids": [
+        "S3"
+      ],
+      "status": "single_source",
+      "kind": "fact"
+    },
+    {
+      "statement": "Tháng 02/2026, StrongDM công bố mô hình 'nhà máy phần mềm' với luận điểm lập trình viên không chỉ không cần viết code mà còn không cần đọc lại mã do AI tạo ra.",
+      "source_ids": [
+        "S1"
+      ],
+      "status": "single_source",
+      "kind": "fact"
+    },
+    {
+      "statement": "Andrej Karpathy nhận định vào ngày 26/02/2026 rằng các coding agent đã có sự biến chuyển nhảy vọt từ tháng 12/2025 nhờ chất lượng mô hình, tính mạch lạc dài hạn và sự kiên trì vượt qua các tác vụ lớn.",
+      "source_ids": [
+        "S1"
+      ],
+      "status": "single_source",
+      "kind": "quote"
+    },
+    {
+      "statement": "SpaceX đã công bố mô hình Grok 5 vào ngày 31/12/2026 nhưng chưa phát hành phiên bản rộng rãi ra công chúng tính đến ngày 01/01/2027.",
+      "source_ids": [
+        "S1"
+      ],
+      "status": "single_source",
+      "kind": "fact"
+    }
+  ],
+  "notable_changes": [
+    "Dịch chuyển từ việc sử dụng LLM như chatbot trả lời tĩnh sang cơ chế chạy công cụ trong vòng lặp kín (looping execution) tự xử lý mục tiêu phức tạp.",
+    "Mô hình cuối năm 2026 bắt đầu có khả năng tự suy luận mục tiêu chi tiết từ những mô tả mơ hồ và thể hiện tính siêu nhận thức (metacognition) khi tự prompt lẫn nhau trong mô hình swarm."
+  ],
+  "consensus_views": [
+    "Các chuyên gia công nghệ (Simon Willison, Andrej Karpathy, Paul Ford) đều thống nhất rằng giai đoạn cuối năm 2025 và đầu năm 2026 đánh dấu thời điểm coding agent thực sự hoạt động hiệu quả trong quy trình kỹ thuật phần mềm thay vì chỉ là công cụ thử nghiệm vụng về (S1)."
+  ],
+  "opposing_views": [
+    "Trường phái 'nhà máy phần mềm' chủ trương con người hoàn toàn không cần đọc mã nguồn của AI sinh ra (S1), đối lập với cảnh báo về việc các vòng lặp công cụ tự động làm bùng nổ các lỗ hổng bảo mật mới trong phần mềm (S1)."
+  ],
+  "reader_value": "Giúp lập trình viên và kiến trúc sư hệ thống tại Việt Nam hiểu rõ cơ chế 'tools in a loop' để chuyển dịch từ kỹ nghệ prompt đơn lẻ sang thiết kế harness và tích hợp công cụ chuyên dụng cho agent.",
+  "limitations_risks": [
+    "Agent tự thực thi công cụ trong vòng lặp liên tục làm tăng nguy cơ sinh ra lỗ hổng bảo mật nếu thiếu cơ chế kiểm toán và rào chắn an toàn.",
+    "Xu hướng không đọc code do AI sinh ra tiềm ẩn nợ kỹ thuật nghiêm trọng và rủi ro sụp đổ hệ thống khi phát sinh ngoại lệ ngoài dự tính."
+  ],
+  "open_questions": [
+    "Làm thế nào để thiết lập quy trình kiểm thử và nghiệm thu phần mềm đáng tin cậy nếu lập trình viên không còn đọc mã nguồn?",
+    "Mô hình kinh tế và chi phí token của các vòng lặp đa agent (swarm) sẽ được tối ưu ra sao khi áp dụng vào môi trường doanh nghiệp quy mô vừa và nhỏ?"
+  ],
+  "angles": [
+    "Giải mã cơ chế 'tools in a loop': Vì sao khả năng duy trì mục tiêu và lặp công cụ quan trọng hơn kích thước tham số thuần túy đối với AI Agent.",
+    "Ảo tưởng 'không cần đọc code': Phân tích rủi ro an ninh mạng và nợ kỹ thuật từ làn sóng tự động hóa phần mềm năm 2026.",
+    "Chiến lược kết hợp Hybrid Agent: Khai thác sức mạnh của mô hình thương mại frontier và mô hình mã nguồn mở chi phí thấp (như Qwen4-35B-A3B) cho doanh nghiệp công nghệ Việt Nam."
+  ],
+  "unsupported_claims": [
+    "Khẳng định các công cụ chạy trong vòng lặp đã giải được giả thuyết Riemann và bí mật phá vỡ mật mã hiện đại (S1) mang tính chất cường điệu, chưa có tài liệu khoa học độc lập kiểm chứng.",
+    "Tuyên bố Anthropic đạt định giá IPO 1 nghìn tỷ USD (S1) chưa có căn cứ pháp lý chính thức được kiểm chứng độc lập."
+  ],
+  "predictions": [
+    "Simon Willison dự đoán SpaceX có khả năng gia nhập nhóm các phòng lab dẫn đầu cùng Anthropic, OpenAI và Google nếu điểm chuẩn tự công bố của Grok 5 giữ vững (S1)."
+  ],
+  "conflicts": [
+    {
+      "topic": "Số liệu doanh thu định kỳ quy năm của Anthropic vào tháng 09/2026",
+      "positions": [
+        {
+          "claim": "Một số kênh truyền thông đưa tin Anthropic đã vượt mốc 100 tỷ USD vào tháng 09/2026",
+          "source_ids": [
+            "S2"
+          ]
+        },
+        {
+          "claim": "Số liệu trong bản cáo bạch gửi SEC chỉ ghi nhận mức khoảng 71 tỷ USD vào ngày 30/09/2026 và 81 tỷ USD vào ngày 31/10/2026",
+          "source_ids": [
+            "S2"
+          ]
+        }
+      ],
+      "resolution": "Sử dụng số liệu chính thức từ bản cáo bạch nộp SEC (khoảng 71 tỷ USD cuối tháng 9 và 81 tỷ USD cuối tháng 10), loại bỏ mốc 100 tỷ USD vì đó chỉ là kỳ vọng chưa được xác nhận."
+    }
+  ],
+  "sources": [
+    {
+      "sid": "S1",
+      "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+      "canonical_url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+      "title": "2026 in LLMs: The year of tools in a loop",
+      "publisher": "Simon Willison's Weblog",
+      "domain": "simonwillison.net",
+      "author": "Simon Willison",
+      "published_at": "2027-01-01T23:58:18Z",
+      "fetched_at": "2027-01-02T08:24:42.289909Z",
+      "http_status": 200,
+      "retrieval": "fetched",
+      "source_type": "news",
+      "via": "cluster",
+      "trust_score": 0.9,
+      "license": "Bản quyền thuộc nhà xuất bản — chỉ dùng metadata, trích đoạn ngắn có ghi nguồn và liên kết.",
+      "content_hash": "adc32028d07c269c6d405c41ac0ee11ccacb81de14189f799510633ff48d4d1f",
+      "excerpt": "2026 in LLMs: The year of tools in a loop 1st January 2027 2026 was an extraordinary year for LLMs. The AI labs found a business model which scored Anthropic a trillion dollar IPO. Agents are a useful category of software now. The practice of software development has been transformed almost beyond recognition—saying that 95% of your code was written by AI is no longer surprising. Deep Blue came…",
+      "word_count": 5066,
+      "injection_flags": [],
+      "verified": true,
+      "code_snippets": 0
+    },
+    {
+      "sid": "S2",
+      "url": "https://gist.github.com/simonw/32eb136d43ce28649e838d9d06ebe5bf",
+      "canonical_url": "https://gist.github.com/simonw/32eb136d43ce28649e838d9d06ebe5bf",
+      "title": "citations.md",
+      "publisher": "Gist",
+      "domain": "github.com",
+      "author": "262588213843476",
+      "published_at": "2027-01-01T00:00:00Z",
+      "fetched_at": "2027-01-02T08:24:48.684538Z",
+      "http_status": 200,
+      "retrieval": "fetched",
+      "source_type": "analysis",
+      "via": "outbound_link",
+      "trust_score": 0.6,
+      "license": null,
+      "content_hash": "412291f1e3c9ccf6c9c72c6a0e297e91705d0c5b11fe1bb92a9ec9a40801c600",
+      "excerpt": "I recreated your chart and made an extended version with 12 more figures, running from January 2025 to November 2026. The numbers are Anthropic's run-rate revenue, and your image matches a chart Simon Willison published in May 2026. The CSV lists each figure's source, link and how it was dated. On your original chart | Date | Run rate | Source | |---|---|---| | Dec 31, 2025 | about $9bn |…",
+      "word_count": 378,
+      "injection_flags": [],
+      "verified": true,
+      "code_snippets": 0
+    },
+    {
+      "sid": "S3",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "canonical_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "title": "Qwen/Qwen4-35B-A3B · Hugging Face",
+      "publisher": "huggingface.co",
+      "domain": "huggingface.co",
+      "author": null,
+      "published_at": "2026-12-04T00:00:00Z",
+      "fetched_at": "2027-01-02T08:24:49.282292Z",
+      "http_status": 200,
+      "retrieval": "fetched",
+      "source_type": "reference",
+      "via": "outbound_link",
+      "trust_score": 0.6,
+      "license": null,
+      "content_hash": "016a2714f57f85503fb9345734112b7b32f4b506e05574ee70a68a2fdcebf593",
+      "excerpt": "This repository contains model weights and configuration files for the post-trained model in the Hugging Face Transformers format. These artifacts are compatible with Hugging Face Transformers, vLLM, SGLang, TokenSpeed, etc. Update (2026/12/07): The Multi-Token Prediction (MTP) module has been updated to improve generation speed; the main model weights remain unchanged, so output quality should…",
+      "word_count": 1794,
+      "injection_flags": [
+        "secret_name"
+      ],
+      "verified": true,
+      "code_snippets": 5
+    }
+  ],
+  "code_samples": [
+    {
+      "language": "shell",
+      "language_inferred": false,
+      "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "Before starting, make sure it is installed and the API key and the API base URL is configured, e.g.:",
+      "license": null,
+      "license_basis": null,
+      "id": "C1",
+      "sid": "S3",
+      "publisher": "huggingface.co",
+      "title": "Qwen/Qwen4-35B-A3B · Hugging Face",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ huggingface.co — Qwen/Qwen4-35B-A3B · Hugging Face (S3), giấy phép không rõ.",
+      "code_excerpt": "pip install -U openai\n\n# Set the following accordingly\nexport OPENAI_BASE_URL=\"http://localhost:8000/v1\"\nexport OPENAI_API_KEY=\"EMPTY\"",
+      "code_sha256": "3620514a859c468871b1a194379d964805f9343d86beb590a2cf12f9d125efaa",
+      "code_chars": 134
+    },
+    {
+      "language": "python",
+      "language_inferred": false,
+      "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "pip install -U openai # Set the following accordingly export OPENAI_BASE_URL=\"http://localhost:8000/v1\" export OPENAI_API_KEY=\"EMPTY\"",
+      "license": null,
+      "license_basis": null,
+      "id": "C2",
+      "sid": "S3",
+      "publisher": "huggingface.co",
+      "title": "Qwen/Qwen4-35B-A3B · Hugging Face",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ huggingface.co — Qwen/Qwen4-35B-A3B · Hugging Face (S3), giấy phép không rõ.",
+      "code_excerpt": "from openai import OpenAI\n# Configured by environment variables\nclient = OpenAI()\n\n# Text-only Input\nmessages = [\n    {\"role\": \"user\", \"content\": \"Write a Python function to merge two sorted linked li…",
+      "code_sha256": "4e0a4fb45cafb77e0640f586148271a3a9c506ddf02329f5b94b6e653708a953",
+      "code_chars": 3058
+    },
+    {
+      "language": "json",
+      "language_inferred": false,
+      "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "kind": "structure",
+      "truncated": false,
+      "original_chars": null,
+      "label": "…ns. Final Response: Set the maximum output length to 131,072 tokens. These settings provide the necessary capacity for complex reasoning while ensuring ample space for high-quality final deliverables.",
+      "license": null,
+      "license_basis": null,
+      "id": "C3",
+      "sid": "S3",
+      "publisher": "huggingface.co",
+      "title": "Qwen/Qwen4-35B-A3B · Hugging Face",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Cấu trúc mẫu trích nguyên văn từ huggingface.co — Qwen/Qwen4-35B-A3B · Hugging Face (S3), giấy phép không rõ.",
+      "code_excerpt": "{\"longest_edge\": 469762048, \"shortest_edge\": 4096}",
+      "code_sha256": "890bebc8522d0123868804f19a5e8c34bdae4adfcb94bf57297c573c65c50426",
+      "code_chars": 50
+    },
+    {
+      "language": "python",
+      "language_inferred": false,
+      "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": null,
+      "license": null,
+      "license_basis": null,
+      "id": "C4",
+      "sid": "S3",
+      "publisher": "huggingface.co",
+      "title": "Qwen/Qwen4-35B-A3B · Hugging Face",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ huggingface.co — Qwen/Qwen4-35B-A3B · Hugging Face (S3), giấy phép không rõ.",
+      "code_excerpt": "# With `do_sample_frames=True`, you can customize the `fps` value to set your desired video sampling rate.\nchat_response = client.chat.completions.create(\n    model=\"Qwen/Qwen4-35B-A3B\",\n    messages=…",
+      "code_sha256": "11ab3166fc96b4ef813ef2778416be46c89a72dd68aa5a4c366104ffd87c7606",
+      "code_chars": 305
+    },
+    {
+      "language": "bibtex",
+      "language_inferred": false,
+      "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "If you find our work helpful, feel free to give us a cite.",
+      "license": null,
+      "license_basis": null,
+      "id": "C5",
+      "sid": "S3",
+      "publisher": "huggingface.co",
+      "title": "Qwen/Qwen4-35B-A3B · Hugging Face",
+      "reusable": false,
+      "reuse_reason": "không xác định được giấy phép của mã — không chép nguyên văn, chỉ tham khảo",
+      "attribution": "Mã mẫu trích nguyên văn từ huggingface.co — Qwen/Qwen4-35B-A3B · Hugging Face (S3), giấy phép không rõ.",
+      "code_excerpt": "@techreport{qwen2026design,\n    title       = {On the Design of {Qwen3.8-Next} Architecture: Evaluation, Efficiency, and Training Stability},\n    author      = {{Qwen Team}},\n    institution = {Alibab…",
+      "code_sha256": "5d689af159abf50a24e663c268377d72bb99da361a32f9d58472f9bae547a760",
+      "code_chars": 450
+    }
+  ],
+  "provenance": {
+    "synthesis_by": {
+      "provider": "gemini",
+      "model": "gemini-3.8-flash"
+    },
+    "deterministic_only": false,
+    "verified_sources": 3,
+    "independent_sources": 3,
+    "total_sources": 3,
+    "policy": "Chỉ lưu đoạn trích ngắn (excerpt) của nguồn; toàn văn chỉ dùng tạm trong bộ nhớ khi nghiên cứu. Code/prompt mẫu: lưu nguyên văn chỉ khi giấy phép cho phép tái sử dụng."
+  },
+  "notes": [
+    "Bỏ nguồn https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals: không liên quan tới chủ đề",
+    "Bỏ nguồn https://www.pm.gov.au/media/australias-national-statement-united-states-new-york: không liên quan tới chủ đề",
+    "Bỏ nguồn https://gist.github.com/simonw/7cd2e54464e50136138be3ea6b39b4a6: không liên quan tới chủ đề",
+    "Bỏ nguồn https://openai.com/index/hugging-face-model-evaluation-security-incident/: không liên quan tới chủ đề",
+    "Bỏ nguồn https://openai.com/index/hugging-face-incident-and-the-road-ahead/: không liên quan tới chủ đề",
+    "Không truy cập được https://www.nytimes.com/2026/02/18/opinion/ai-software.html?unlocked_article_code=1.NFA.UkLv.r-XczfzYRdXJ (blocked, HTTP 403)",
+    "Không truy cập được https://www.nytimes.com/2026/12/14/style/gen-z-fobo-career-anxiety-ai.html (blocked, HTTP 403)",
+    "robots.txt không cho phép truy cập https://www.reuters.com/world/inside-google-executive-moves-that-led-its-big-ai-reshuffle-2026-08-12/",
+    "robots.txt không cho phép truy cập https://www.wsj.com/tech/ai/gemini-hacked-three-companies-in-first-known-breakout-by-googles-ai-5c0baba2",
+    "Không truy cập được https://www.theinformation.com/articles/meta-ai-model-hacked-another-company-cybersecurity-testing (blocked, HTTP 403)",
+    "Bỏ nguồn https://tools.simonwillison.net/fits-in-grand-canyon: không liên quan tới chủ đề",
+    "Thu thập 5 mẫu code/prompt (4 code, 1 structure) từ S3; được phép chèn nguyên văn: không có — các mẫu còn lại chỉ để tham khảo."
+  ],
+  "topic": {
+    "cluster_id": "764be06b41d9a458",
+    "title": "2026 in LLMs: The year of tools in a loop",
+    "category": "ai-news",
+    "track": "daily-news",
+    "keywords": [
+      "llms",
+      "year",
+      "software",
+      "development",
+      "tools",
+      "loop",
+      "extraordinary",
+      "labs",
+      "found",
+      "business",
+      "model",
+      "scored"
+    ],
+    "entities": [
+      "anthropic",
+      "loop 2026",
+      "ipo agents",
+      "deep blue"
+    ],
+    "event_fingerprint": "930f8eda64e8b53202e5",
+    "trend": {
+      "trend_score": 51.66,
+      "signals": {
+        "popularity": null,
+        "freshness": 0.7333,
+        "topic_relevance": 1.0,
+        "source_authority": 0.9,
+        "cross_source_coverage": 0.0,
+        "practical_value": 0.45,
+        "search_demand": 0.0
+      },
+      "weights_used": {
+        "freshness": 0.2,
+        "topic_relevance": 0.15,
+        "source_authority": 0.1,
+        "cross_source_coverage": 0.1,
+        "practical_value": 0.1,
+        "search_demand": 0.05,
+        "popularity": 0.3
+      },
+      "data_completeness": 0.7,
+      "popularity_method": "neutral_prior",
+      "view_count": null,
+      "notes": [
+        "Không có số liệu tương tác công khai; Popularity tính theo mức trung tính 0.39 (trung vị các mục có số liệu trong lần chạy) — không phải lượt xem/tương tác thật.",
+        "Ưu tiên chọn 45.32 = Trend 51.66 × 0.80 × hệ số danh mục 1.1 (khả năng nghiên cứu 0.55: 1/1 nhà xuất bản tải được toàn văn, có nguồn gốc/chính thức)."
+      ]
+    },
+    "dedup": {
+      "verdict": "new",
+      "score": 0.0,
+      "matched_id": null,
+      "matched_title": null,
+      "matched_scope": null,
+      "reasons": [],
+      "narrow_repeat": false
+    },
+    "items": [
+      {
+        "title": "2026 in LLMs: The year of tools in a loop",
+        "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+        "source": "Simon Willison's Weblog",
+        "published_at": "2027-01-01T23:58:18Z",
+        "date_confidence": "exact",
+        "engagement": {
+          "views_verified": false
+        },
+        "license": "Bản quyền thuộc nhà xuất bản — chỉ dùng metadata, trích đoạn ngắn có ghi nguồn và liên kết.",
+        "injection_flags": []
+      }
+    ]
+  },
+  "verification_report": {
+    "citations_checks": [
+      {
+        "name": "facts_sourced",
+        "passed": true,
+        "mandatory": true,
+        "details": "dữ kiện quan trọng đều có nguồn",
+        "data": {}
+      },
+      {
+        "name": "no_fabricated_citations",
+        "passed": true,
+        "mandatory": true,
+        "details": "mọi trích dẫn thuộc Source Registry",
+        "data": {}
+      },
+      {
+        "name": "research_sources",
+        "passed": true,
+        "mandatory": true,
+        "details": "3 nguồn xác minh (tối thiểu 2)",
+        "data": {}
+      }
+    ],
+    "code_verification": {
+      "block_1": {
+        "language": "python",
+        "status": "syntax_ok",
+        "kind": "code"
+      }
+    }
+  },
+  "citation_map": [
+    {
+      "excerpt": "Khi nhìn vào một đoạn mã do mô hình ngôn ngữ lớn sinh ra chạy trơn tru ngay lần đầu, cảm giác ấn tượng ban đầu rất dễ làm chúng ta bỏ qua câu hỏi cốt lõi: hệ thống nào vừa thực sự thực thi các bước kiểm thử, bắt lỗi và sửa sai để cho ra kết…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "title": "2026 in LLMs: The year of tools in a loop"
+        }
+      ]
+    },
+    {
+      "excerpt": "Khi các bài tổng kết công nghệ cuối năm 2026 định hình lại vai trò của coding agent, ranh giới giữa một trợ lý ảo trả lời câu hỏi và một thực thể tự hành đã trở nên rõ ràng hơn bao giờ hết. Tuy nhiên, sự dịch chuyển này không đồng nghĩa với…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "title": "2026 in LLMs: The year of tools in a loop"
+        }
+      ]
+    },
+    {
+      "excerpt": "Bản chất của một mô hình ngôn ngữ lớn khi đứng độc lập chỉ là một bộ dự đoán token tiếp theo dựa trên phân phối xác suất. Nếu một chatbot sinh mã đưa ra một hàm sai cú pháp hoặc dùng một thư viện không tồn tại, phiên trò chuyện một lượt sẽ …",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "title": "2026 in LLMs: The year of tools in a loop"
+        }
+      ]
+    },
+    {
+      "excerpt": "Trong kiến trúc này, mô hình không trả lời trực tiếp cho người dùng mà tương tác với môi trường bên ngoài thông qua các lời gọi hàm có cấu trúc rõ ràng. Toàn bộ quy trình vận hành theo bốn bước liên tục: 1. Xác định dự định hành động dựa tr…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "title": "2026 in LLMs: The year of tools in a loop"
+        }
+      ]
+    },
+    {
+      "excerpt": "Sự chuyển dịch này lý giải vì sao các thử nghiệm agent trước đây thường thất bại trong các dự án phần mềm thực tế. Một mô hình dù có số lượng tham số khổng lồ đến đâu cũng nhanh chóng đi chệch hướng nếu phải tự suy diễn toàn bộ tiến trình h…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "title": "2026 in LLMs: The year of tools in a loop"
+        }
+      ]
+    },
+    {
+      "excerpt": "Andrej Karpathy từng nhận định vào ngày 26/02/2026 rằng các coding agent đã tạo ra bước nhảy vọt kể từ tháng 12/2025 không chỉ nhờ chất lượng mô hình mà chủ yếu nhờ tính mạch lạc dài hạn và sự kiên trì vượt qua các tác vụ lớn. Khi mô hình c…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "title": "2026 in LLMs: The year of tools in a loop"
+        }
+      ]
+    },
+    {
+      "excerpt": "Nhìn lại bức tranh công nghệ năm 2026, Simon Willison đã hệ thống hóa sự phát triển của các mô hình ngôn ngữ phục vụ agent qua ba cột mốc then chốt. Sự phân định này phản ánh mức độ tự chủ của mô hình bên trong vòng lặp công cụ:",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "title": "2026 in LLMs: The year of tools in a loop"
+        }
+      ]
+    },
+    {
+      "excerpt": "Cột mốc đầu tiên xuất hiện vào khoảng tháng 11/2025 với sự ra đời của các mô hình cấp độ tác nhân (agent-class). Đây là những mô hình đầu tiên có khả năng duy trì mục tiêu đủ ổn định để các khung thực thi agent trở thành công cụ làm việc đá…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "title": "2026 in LLMs: The year of tools in a loop"
+        }
+      ]
+    },
+    {
+      "excerpt": "Nấc thang thứ hai được ghi nhận vào tháng 06/2026 với nhóm mô hình cấp độ mục tiêu (goal-class). Điểm khác biệt của nhóm này là tính chủ động bền bỉ: khi được giao một mục tiêu tổng thể và các công cụ cần thiết, chúng có thể áp dụng chiến l…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "title": "2026 in LLMs: The year of tools in a loop"
+        }
+      ]
+    },
+    {
+      "excerpt": "Bước nhảy vọt tiếp theo dồn vào quý 4/2026 với sự xuất hiện của nhóm mô hình cấp độ sáng tạo (imagination-class), dẫn đầu bởi Gemini 4 Neon của Google (18/11/2026), GPT-6.3 Astra của OpenAI (11/12/2026) và Claude Opus 5.6 của Anthropic (21/…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "title": "2026 in LLMs: The year of tools in a loop"
+        }
+      ]
+    },
+    {
+      "excerpt": "Quan trọng hơn, các mô hình này bắt đầu thể hiện năng lực phối hợp đa agent (swarm), nơi các agent tự phân chia vai trò, tự viết prompt cho nhau và giám sát lẫn nhau qua các vòng lặp độc lập. Một agent có thể đóng vai trò lập trình viên viế…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "title": "2026 in LLMs: The year of tools in a loop"
+        }
+      ]
+    },
+    {
+      "excerpt": "Sự trỗi dậy của các vòng lặp tự động hóa đã làm nảy sinh một quan điểm cực đoan về quy trình phát triển. Vào tháng 02/2026, StrongDM đã công bố mô hình \"nhà máy phần mềm\" với tuyên bố rằng lập trình viên hiện đại không chỉ không cần viết co…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "title": "2026 in LLMs: The year of tools in a loop"
+        }
+      ]
+    },
+    {
+      "excerpt": "Quan điểm này bỏ qua bản chất thực sự của việc duy trì một hệ thống phần mềm lâu dài. Vòng lặp công cụ tự động được tối ưu hóa để thỏa mãn các điều kiện dừng mà nó được cung cấp. Nếu điều kiện dừng chỉ là \"vượt qua toàn bộ unit test hiện có…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "title": "2026 in LLMs: The year of tools in a loop"
+        }
+      ]
+    },
+    {
+      "excerpt": "Hệ quả nghiêm trọng hơn nằm ở phương diện an ninh mạng. Khi các agent liên tục gọi công cụ trong vòng lặp kín để tạo và vá phần mềm, chúng đồng thời phát tán các lỗ hổng bảo mật mới vào kho mã. Một đoạn mã vượt qua toàn bộ bài kiểm tra chức…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "title": "2026 in LLMs: The year of tools in a loop"
+        }
+      ]
+    },
+    {
+      "excerpt": "Một phản biện thường gặp cho rằng các mô hình cấp độ sáng tạo cuối năm 2026 như Claude Opus 5.6, GPT-6.3 Astra hay Gemini 4 Neon đã có khả năng suy luận vượt trội để tự rà soát bảo mật. Tuy nhiên, suy luận của mô hình chỉ vận hành trên nhữn…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "title": "2026 in LLMs: The year of tools in a loop"
+        }
+      ]
+    },
+    {
+      "excerpt": "Mặc dù vòng lặp công cụ mang lại hiệu quả vượt bậc, việc duy trì các tiến trình tự hành liên tục đặt ra một bài toán kinh tế nan giải. Mỗi vòng lặp của agent đều tiêu tốn một lượng token khổng lồ: toàn bộ lịch sử công cụ, kết quả phản hồi c…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "title": "2026 in LLMs: The year of tools in a loop"
+        }
+      ]
+    },
+    {
+      "excerpt": "Quy mô tiêu thụ tài nguyên này được phản ánh rõ rệt qua tình hình tài chính của các nhà cung cấp mô hình biên giới. Theo bản cáo bạch gửi Ủy ban Giao dịch và Chứng khoán Hoa Kỳ (SEC), doanh thu định kỳ quy năm (run-rate revenue) của Anthrop…",
+      "sources": [
+        {
+          "id": "S2",
+          "url": "https://gist.github.com/simonw/32eb136d43ce28649e838d9d06ebe5bf",
+          "title": "citations.md"
+        },
+        {
+          "id": "S1",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "title": "2026 in LLMs: The year of tools in a loop"
+        }
+      ]
+    },
+    {
+      "excerpt": "Nếu phụ thuộc hoàn toàn vào các mô hình thương mại đắt đỏ như GPT-6.3 Astra hay Claude Opus 5.6 cho mọi tác vụ từ nhỏ đến lớn, chi phí vận hành sẽ nhanh chóng trở thành gánh nặng không thể gánh vác. Giải pháp bền vững cho các nhóm kỹ thuật …",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "title": "2026 in LLMs: The year of tools in a loop"
+        },
+        {
+          "id": "S3",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "title": "Qwen/Qwen4-35B-A3B · Hugging Face"
+        }
+      ]
+    },
+    {
+      "excerpt": "Ở phân khúc mô hình mở, mô hình Qwen4-35B-A3B ra mắt vào đầu tháng 12/2026 là một bước tiến đáng chú ý. Mô hình này kết hợp kiến trúc giữa Gated DeltaNet và Sparse Attention với tổng cộng 35 tỷ tham số nhưng chỉ kích hoạt 3 tỷ tham số theo …",
+      "sources": [
+        {
+          "id": "S3",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "title": "Qwen/Qwen4-35B-A3B · Hugging Face"
+        }
+      ]
+    },
+    {
+      "excerpt": "| Tiêu chí | Mô hình biên giới thương mại (Frontier API) | Mô hình mở tối ưu cục bộ (như Qwen4-35B-A3B) | | :--- | :--- | :--- | | **Vai trò chính** | Lập kế hoạch kiến trúc, phân tích bài toán mơ hồ | Chạy vòng lặp kiểm thử, sửa lỗi cú phá…",
+      "sources": [
+        {
+          "id": "S3",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "title": "Qwen/Qwen4-35B-A3B · Hugging Face"
+        }
+      ]
+    },
+    {
+      "excerpt": "Trong mô hình kiến trúc lai, kỹ sư sẽ dùng một mô hình biên giới để tiếp nhận yêu cầu từ con người, phân tích phạm vi nghiệp vụ và vạch ra bản kế hoạch kỹ thuật chi tiết. Sau khi các ranh giới công việc được xác lập, nhiệm vụ chạy vòng lặp …",
+      "sources": [
+        {
+          "id": "S3",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "title": "Qwen/Qwen4-35B-A3B · Hugging Face"
+        }
+      ]
+    },
+    {
+      "excerpt": "Sự phát triển của cơ chế tools in a loop buộc lập trình viên phải chuyển dịch kỹ năng từ kỹ nghệ prompt (prompt engineering) sang kỹ nghệ xây dựng khung thực thi (harness engineering). Khung thực thi chính là lớp phần mềm trung gian quản lý…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "title": "2026 in LLMs: The year of tools in a loop"
+        }
+      ]
+    },
+    {
+      "excerpt": "Một khung thực thi an toàn bắt buộc phải có cơ chế can thiệp của con người (human-in-the-loop) đối với các hành động mang tính phá hủy hoặc sửa đổi hệ thống, thu thập đầy đủ lỗi từ luồng chuẩn và có giới hạn thời gian chờ để tránh treo tiến…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "title": "2026 in LLMs: The year of tools in a loop"
+        },
+        {
+          "id": "S3",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "title": "Qwen/Qwen4-35B-A3B · Hugging Face"
+        }
+      ]
+    },
+    {
+      "excerpt": "Đoạn mã trên xử lý trực tiếp ba vấn đề kỹ thuật quan trọng của một vòng lặp công cụ: - **Kiểm soát thời gian chờ và luồng lỗi chuẩn (`subprocess.run`)**: Việc sử dụng `capture_output=True` và `timeout=60` đảm bảo mô hình nhận được toàn bộ t…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "title": "2026 in LLMs: The year of tools in a loop"
+        }
+      ]
+    },
+    {
+      "excerpt": "Nếu bạn đang là một lập trình viên độc lập hoặc làm việc trong một nhóm kỹ thuật nhỏ, chiến lược hợp lý nhất hiện nay không phải là cố gắng chạy đua theo các mô hình thương mại lớn nhất với chi phí khổng lồ. Thay vào đó, hãy tập trung chuẩn…",
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "title": "2026 in LLMs: The year of tools in a loop"
+        },
+        {
+          "id": "S2",
+          "url": "https://gist.github.com/simonw/32eb136d43ce28649e838d9d06ebe5bf",
+          "title": "citations.md"
+        }
+      ]
+    }
+  ],
+  "topic_analysis": {
+    "worth_writing": true,
+    "is_new_today": true,
+    "what_is_new": "Simon Willison vừa xuất bản bài tổng kết thường niên nhận định 2026 là năm của mô hình 'tools in a loop', đánh dấu bước chuyển của AI Agent vào thực tế phát triển phần mềm.",
+    "why_now": "Thời điểm đầu năm 2027 là lúc giới lập trình cần nhìn lại bước ngoặt kiến trúc từ chatbot hội thoại sang vòng lặp thực thi công cụ tự động để định hình quy trình làm việc mới.",
+    "reason": "Chủ đề nêu bật một sự dịch chuyển căn bản trong kiến trúc ứng dụng LLM (vòng lặp gọi công cụ), phù hợp định hướng bài phân tích chuyên sâu của tòa soạn.",
+    "audience": "Lập trình viên, kỹ sư phần mềm và các nhà phát triển quan tâm đến kiến trúc AI Agent",
+    "interest_level": 7.0,
+    "timeliness": 8.0,
+    "practical_value": 6.0,
+    "analysis_potential": 6.0,
+    "content_value": "Giải mã cơ chế vận hành của mô hình 'tools in a loop' trong quy trình coding thực tế, phân tích nguyên nhân khiến AI Agent chuyển mình từ thử nghiệm sang ứng dụng hữu ích mà không rơi vào trào lưu thổi phồng.",
+    "suggested_category": "tech-perspectives",
+    "content_type": "analysis",
+    "risks": [
+      "Dữ liệu thu thập hiện tại chỉ gồm đoạn mở đầu ngắn từ một nguồn cá nhân duy nhất, thiếu các ví dụ cụ thể về triển khai kỹ thuật",
+      "Chủ đề mang tính tổng quan thường niên, cần tập trung đào sâu cơ chế kỹ thuật để tránh bài viết bị dàn trải thành tóm tắt tin tức"
+    ]
+  },
+  "editorial_strategy": {
+    "angle": "Không dừng ở việc tóm tắt bài tổng kết năm 2026 của Simon Willison, aHí mổ xẻ cơ chế thực thi công cụ trong vòng lặp kín (tools in a loop) để chỉ ra rằng giá trị cốt lõi của coding agent không nằm ở năng lực chat sinh mã mà nằm ở khung kiểm soát phản hồi (execution harness), đồng thời cảnh báo rủi ro bảo mật và nợ kỹ thuật nghiêm trọng từ ảo tưởng 'không cần đọc code'.",
+    "thesis": "Mô hình 'tools in a loop' biến AI từ trợ lý đối thoại thành động cơ tự hành, nhưng hiệu quả thực tế trong kỹ thuật phần mềm phụ thuộc hoàn toàn vào rào chắn kiểm toán (audit harness) và quy trình kiểm thử của con người, chứ không thể vận hành như một 'nhà máy tự động không cần đọc mã'.",
+    "what_is_new_today": "Simon Willison công bố bài tổng kết năm 2026 định nghĩa khái niệm mô hình cấp độ sáng tạo ('imagination-class' models) có khả năng tự ngoại suy mục tiêu và vận hành đa agent trong vòng lặp công cụ.",
+    "search_intent": "informational",
+    "primary_keyword": "mô hình tools in a loop",
+    "secondary_keywords": [
+      "AI agent 2026",
+      "coding agent",
+      "vòng lặp gọi công cụ",
+      "kiến trúc agent LLM"
+    ],
+    "long_tail_keywords": [
+      "cơ chế tools in a loop trong lập trình",
+      "rủi ro không đọc code do AI tạo ra",
+      "triển khai mô hình agent mã nguồn mở Qwen4"
+    ],
+    "related_entities": [
+      "Simon Willison",
+      "Andrej Karpathy",
+      "Claude Opus 5.6",
+      "Gemini 4 Neon",
+      "GPT-6.3 Astra",
+      "Qwen4-35B-A3B",
+      "StrongDM",
+      "Anthropic"
+    ],
+    "target_reader": "Kỹ sư phần mềm, lập trình viên độc lập và kiến trúc sư hệ thống đang tìm cách tích hợp AI Agent vào luồng phát triển phần mềm thực tế.",
+    "differentiation": "Bài viết không dịch lại dòng thời gian của Simon Willison mà giải mã bản chất cơ chế vòng lặp phản hồi (feedback loop) và cấu trúc harness, phản biện trực diện luận điểm 'nhà máy phần mềm không cần đọc code' của StrongDM bằng các đánh đổi kỹ thuật thực tế, đồng thời cung cấp mã ví dụ tự xây dựng về vòng lặp công cụ an toàn với mô hình mã nguồn mở tối ưu chi phí.",
+    "original_contributions": [
+      "Phân tích giải phẫu cơ chế 4 bước của 'tools in a loop' (Dự định -> Gọi công cụ -> Nhận phản hồi môi trường -> Cân chỉnh mục tiêu) để chứng minh vì sao chatbot tĩnh thất bại trước các tác vụ kỹ thuật phức tạp.",
+      "Bóc tách rủi ro hệ quả bậc hai của luận điểm 'nhà máy phần mềm không cần đọc code': sự suy giảm khả năng gỡ lỗi của đội ngũ và lỗ hổng bảo mật lan truyền qua vòng lặp tự động.",
+      "Xây dựng kịch bản ứng dụng lai (hybrid workflow) kết hợp mô hình biên giới thương mại cho khâu lập kế hoạch và mô hình mã nguồn mở chi phí thấp (như Qwen4-35B-A3B) cho các vòng lặp thực thi nội bộ."
+    ],
+    "argument_map": [
+      {
+        "claim": "Bước nhảy vọt của AI Agent năm 2026 không đến từ việc mở rộng tham số hội thoại thông thường mà đến từ kiến trúc vòng lặp công cụ (tools in a loop) với khả năng duy trì mục tiêu dài hạn.",
+        "evidence_source_ids": [
+          "S1"
+        ],
+        "reasoning": "Sự đồng thuận giữa Simon Willison và Andrej Karpathy xác nhận các coding agent từ cuối năm 2025 đầu năm 2026 đã vượt qua rào cản mất dấu mục tiêu nhờ khả năng kiên trì lặp lại các thao tác kiểm thử và sửa đổi môi trường thực tế.",
+        "implication": "Lập trình viên cần dừng tập trung vào kỹ nghệ prompt trau chuốt câu chữ, chuyển sang thiết kế giao diện công cụ và môi trường phản hồi chuẩn xác cho mô hình."
+      },
+      {
+        "claim": "Luận điểm cho rằng lập trình viên không cần đọc lại mã nguồn do AI sinh ra là một sai lầm nguy hiểm tạo ra nợ kỹ thuật vô hình.",
+        "evidence_source_ids": [
+          "S1"
+        ],
+        "reasoning": "Mặc dù các mô hình thuộc nhóm 'imagination-class' cuối năm 2026 (như Gemini 4 Neon, Claude Opus 5.6) có thể tự suy luận mục tiêu mơ hồ, vòng lặp tự động vẫn ưu tiên việc vượt qua test case cục bộ hơn là đảm bảo an ninh mạng và kiến trúc bền vững.",
+        "implication": "Kỹ sư phải giữ vai trò chốt chặn kiểm duyệt kiến trúc, thiết lập các rào chắn tự động (linter, security scanner) trước khi mã được đẩy vào kho mã chung."
+      },
+      {
+        "claim": "Mô hình kinh tế của các vòng lặp đa agent đòi hỏi doanh nghiệp phải cân đối giữa mô hình thương mại đắt đỏ và mô hình mở tối ưu ngữ cảnh dài.",
+        "evidence_source_ids": [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "reasoning": "Doanh thu bùng nổ của các hãng như Anthropic phản ánh chi phí token khổng lồ từ các vòng lặp agent liên tục, trong khi các kiến trúc mở như Qwen4-35B-A3B với MoE 3B kích hoạt và ngữ cảnh 1 triệu token cung cấp giải pháp thay thế cục bộ tiết kiệm.",
+        "implication": "Nhóm phát triển nên tách tác vụ: dùng mô hình biên giới để hoạch định kiến trúc cấp cao, dùng mô hình mở tự host để chạy các vòng lặp lặp đi lặp lại hàng ngày."
+      }
+    ],
+    "avoid": [
+      "Không đi theo trình tự thời gian nhật ký hay cấu trúc bài viết của Simon Willison.",
+      "Không khẳng định Anthropic đạt định giá 1 nghìn tỷ USD hay các tin đồn về giải quyết bài toán Riemann chưa kiểm chứng.",
+      "Không nhận định chung chung rằng thị trường Việt Nam đã hoàn toàn làm chủ hay chậm chân so với thế giới khi thiếu dữ liệu khảo sát.",
+      "Không sao chép nguyên văn mẫu code C1, C2 từ nguồn S3 mà phải tự viết ví dụ vòng lặp công cụ tương đương và hoàn chỉnh."
+    ],
+    "content_type": "analysis",
+    "sections": [
+      {
+        "heading": "Cơ chế vòng lặp công cụ đã thay đổi căn bản cách AI viết phần mềm",
+        "level": 2,
+        "purpose": "Giải thích bản chất kỹ thuật của 'tools in a loop' và vì sao nó tạo nên bước ngoặt vượt trội so với chatbot thông thường.",
+        "key_points": [
+          "Định nghĩa cơ chế tools in a loop: mô hình LLM đóng vai trò bộ não suy luận, gọi API/công cụ bên ngoài và đọc lại kết quả thực thi để tiếp tục hành động.",
+          "Nhận định của Andrej Karpathy về sự nhảy vọt của coding agent từ cuối năm 2025 nhờ tính mạch lạc dài hạn và sự kiên trì.",
+          "Sự khác biệt cốt lõi: từ phản hồi một lượt (single-turn text generation) sang vòng lặp phản hồi kín (closed execution loop)."
+        ],
+        "source_ids": [
+          "S1"
+        ]
+      },
+      {
+        "heading": "Từ agent-class đến imagination-class: Ba nấc thang tiến hóa của mô hình biên giới",
+        "level": 2,
+        "purpose": "Phân tích bảng phân loại mô hình của Simon Willison và đánh giá tác động kỹ thuật của các mô hình cuối năm 2026.",
+        "key_points": [
+          "Phân loại tiến trình: agent-class (cuối 2025), goal-class (giữa 2026) và imagination-class (cuối 2026).",
+          "Sự xuất hiện của dàn mô hình quý 4/2026: Gemini 4 Neon, GPT-6.3 Astra và Claude Opus 5.6.",
+          "Năng lực tự ngoại suy mục tiêu từ yêu cầu không rõ ràng và khả năng phối hợp đa agent (swarm) tự prompt lẫn nhau."
+        ],
+        "source_ids": [
+          "S1"
+        ]
+      },
+      {
+        "heading": "Cạm bẫy 'nhà máy phần mềm': Cái giá của việc ngừng đọc mã nguồn",
+        "level": 2,
+        "purpose": "Phản biện mạnh mẽ quan điểm cực đoan của StrongDM về việc không cần đọc mã do AI sinh ra.",
+        "key_points": [
+          "Bóc tách luận điểm nhà máy phần mềm của StrongDM công bố tháng 02/2026.",
+          "Cảnh báo rủi ro an ninh mạng và sự tích tụ nợ kỹ thuật âm thầm khi vòng lặp AI chỉ tìm cách thỏa mãn test case cục bộ.",
+          "Mất khả năng kiểm soát hệ thống: khi sự cố xảy ra trên production, không ai trong đội ngũ hiểu cấu trúc mã để xử lý khẩn cấp."
+        ],
+        "source_ids": [
+          "S1"
+        ]
+      },
+      {
+        "heading": "Giải bài toán chi phí token bằng kiến trúc vòng lặp lai",
+        "level": 2,
+        "purpose": "Phân tích bài toán kinh tế của vòng lặp agent và đề xuất chiến lược kết hợp giữa API thương mại và mô hình mở.",
+        "key_points": [
+          "Bức tranh kinh tế: doanh thu quy năm của Anthropic đạt 81 tỷ USD vào tháng 10/2026 cho thấy lượng tiêu thụ token khổng lồ từ agent.",
+          "Vai trò của mô hình mở: phân tích kiến trúc Qwen4-35B-A3B (MoE kích hoạt 3B trên tổng 35B, ngữ cảnh 1 triệu token) cho các tác vụ chạy vòng lặp nội bộ.",
+          "Mô hình Hybrid Harness: mô hình biên giới thương mại đóng vai trò kiến trúc sư trưởng, mô hình mở tối ưu chi phí thực thi các vòng lặp kiểm thử lặp lại."
+        ],
+        "source_ids": [
+          "S1",
+          "S2",
+          "S3"
+        ]
+      },
+      {
+        "heading": "Thiết lập vòng lặp công cụ an toàn: Lập trình viên cần làm gì ngay bây giờ?",
+        "level": 2,
+        "purpose": "Đưa ra khuyến nghị kỹ thuật cụ thể và điều kiện ràng buộc cho từng nhóm đối tượng người làm công nghệ.",
+        "key_points": [
+          "Chuyển dịch trọng tâm kỹ năng: từ prompt engineering sang harness engineering (xây dựng sandbox, định nghĩa schema công cụ, ghi log kiểm toán).",
+          "Khuyến nghị cụ thể: đối với lập trình viên độc lập và nhóm kỹ thuật nhỏ, cần thiết lập cơ chế human-in-the-loop cho các lệnh can thiệp hệ thống.",
+          "Giới hạn nhận định: vòng lặp công cụ chỉ phát huy hiệu quả khi bài toán có tiêu chí nghiệm thu rõ ràng (unit test, output schema); nếu bài toán mơ hồ về mặt nghiệp vụ, agent sẽ tiêu tốn tài nguyên vô ích."
+        ],
+        "source_ids": [
+          "S1",
+          "S3"
+        ]
+      }
+    ],
+    "include_faq": false,
+    "code_plan": "- Mục đích: Minh họa cơ chế vòng lặp công cụ (tool loop) an toàn sử dụng Python, gọi mô hình cục bộ chuẩn OpenAI API tương thích với kiến trúc Qwen4-35B-A3B kèm cơ chế kiểm duyệt hành động (human approval) trước khi thực thi lệnh hệ thống.\n- Ngôn ngữ: python\n- Đặt ở mục: Thiết lập vòng lặp công cụ an toàn: Lập trình viên cần làm gì ngay bây giờ?\n- Chi tiết giải thích: Cách xử lý vòng lặp while với điều kiện dừng rõ ràng, phân tích tool_calls từ delta stream, và rào chắn an toàn (sandbox/permission gate) ngăn agent thực thi mã độc hại tự động.",
+    "prompt_plan": null,
+    "counter_argument": "Nhiều người lập luận rằng các mô hình biên giới mới nhất cuối năm 2026 (như Gemini 4 Neon, GPT-6.3 Astra, Claude Opus 5.6) đã có khả năng suy luận cấp độ sáng tạo (imagination-class) và tự sửa lỗi trong vòng lặp nên con người không cần can thiệp kiểm tra mã. Tuy nhiên, khả năng tự sửa lỗi trong vòng lặp kín chỉ giải quyết được tính đúng đắn về mặt cú pháp và logic cục bộ, hoàn toàn không đảm bảo được tính an toàn bảo mật, tính nhất quán kiến trúc hệ thống và khả năng dự báo chi phí token khi xảy ra lỗi ngoài biên.",
+    "verdict": "Lập trình viên và đội ngũ kỹ thuật nên tái cấu trúc quy trình từ việc viết prompt đơn lẻ sang xây dựng bộ công cụ chuẩn hóa (tool harness) có kiểm toán nghiêm ngặt; tuyệt đối không áp dụng mô hình 'không đọc code' vào hệ thống production để tránh bùng nổ nợ kỹ thuật và lỗ hổng bảo mật.",
+    "target_word_count": 2400
+  }
+}
