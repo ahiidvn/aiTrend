@@ -1,0 +1,166 @@
+# =============================================================================
+# Tuyến nội dung (editorial tracks)
+#
+# Mỗi lần chạy viết TỐI ĐA 6 bài (trần cứng MAX_ARTICLES_CAP). Các suất được chia cho các tuyến:
+#   - allocation.reserved : suất cố định mỗi lần chạy (mặc định 2 suất "Tin mới trong ngày").
+#                            Mặc định 6 suất = 2 tin mới + 1 suất cho MỖI tuyến chuyên đề (4 tuyến).
+#   - các suất còn lại     : xoay vòng cho các tuyến chuyên đề — tuyến có ÍT bài nhất trong ngày được ưu
+#                            tiên; hòa thì tuyến ít bài nhất trong các ngày trước còn lưu (lịch 1 lần/ngày ->
+#                            hôm sau đến lượt tuyến khác), rồi theo thứ tự khai báo bên dưới.
+#   - allocation.fallback : tuyến không có chủ đề đạt chuẩn -> nhường suất cho tuyến kế tiếp (không bao giờ
+#                            hạ chuẩn để lấp suất: chủ đề vẫn phải qua mọi ngưỡng chọn, Topic Analyst và
+#                            Quality Gate như cũ).
+# Chạy riêng một tuyến: python -m src.main run --track blogger-template
+#
+# Trường của một tuyến:
+#   id, name_vi, description : định danh, tên hiển thị
+#   categories                : danh mục (categories.yaml) thuộc tuyến; rỗng = mọi danh mục
+#   window_hours              : chỉ nhận nguồn xuất bản trong N giờ trước thời điểm chạy
+#   evergreen                 : true = bài hướng dẫn/kiến thức (không bắt buộc "sự kiện trong 24 giờ"; nguồn
+#                               vẫn phải mới trong cửa sổ của tuyến và nội dung phải còn đúng ở hiện tại)
+#   content_types             : loại bài cho phép (rỗng = Editorial Strategist tự chọn); loại đầu tiên là mặc định
+#                               khi Strategist chọn loại không thuộc tuyến
+#   max_per_run / max_per_day : số bài tối đa của tuyến trong một lần chạy / một ngày
+#   reserve_size              : số chủ đề dự phòng của tuyến (chỉ nghiên cứu khi chủ đề chính bị loại)
+#   min_trend_score           : ghi đè ranking.selection.min_trend_score cho tuyến
+#   freshness_half_life_hours : ghi đè ranking.freshness.half_life_hours khi chấm điểm chủ đề của tuyến
+#   min_publishers            : số nhà xuất bản độc lập tối thiểu trong cụm (chủ đề "đang được bàn luận")
+#   blogger_labels            : nhãn Blogger đặt trước nhãn của danh mục
+#   brief / checklist         : định hướng biên tập và tiêu chí bắt buộc đưa vào prompt của MỌI giai đoạn AI
+#                               (Critical Reviewer / Quality Reviewer chấm theo checklist)
+# =============================================================================
+
+enabled: true
+default_track: daily-news
+
+allocation:
+  reserved: { daily-news: 2 }
+  rotate: true
+  fallback: true
+
+tracks:
+  # ---------------------------------------------------------------------------
+  - id: daily-news
+    name_vi: Tin mới trong ngày
+    description: Phân tích diễn biến công nghệ mới trong 24 giờ qua (hành vi trước khi có các tuyến).
+    categories: []
+    window_hours: 24
+    evergreen: false
+    content_types: []
+    max_per_run: 2
+    max_per_day: 6
+    reserve_size: 5
+    brief: ""
+    checklist: []
+
+  # ---------------------------------------------------------------------------
+  - id: blogger-template
+    name_vi: Thủ thuật Blogger template
+    description: Thủ thuật, mẹo, hướng dẫn nâng cấp giao diện và tính năng cho Blogger template.
+    categories: [blogger, web-design]
+    window_hours: 168
+    evergreen: true
+    content_types: [tutorial]
+    max_per_run: 1
+    max_per_day: 2
+    reserve_size: 2
+    min_trend_score: 25
+    freshness_half_life_hours: 96
+    blogger_labels: ["Website và Blogger"]
+    brief: |
+      Bài hướng dẫn giúp chủ blog Blogger (Blogspot) nâng cấp GIAO DIỆN hoặc TÍNH NĂNG của template — ahi.id.vn chạy trên Blogger nên người đọc cần làm theo được ngay.
+      - Chuyển kỹ thuật trong nguồn (CSS, JavaScript, HTML, dữ liệu có cấu trúc, hiệu năng, SEO kỹ thuật, khả năng truy cập) thành cách áp dụng cụ thể vào template Blogger: chèn ở đâu (trong b:skin / trước thẻ đóng head / trước thẻ đóng body / tiện ích HTML-JavaScript), điều kiện hiển thị theo loại trang nếu cần.
+      - Mã phải hoàn chỉnh và dán được: template Blogger là XML nên HTML phải đóng thẻ đúng, ký tự & viết thành &amp;, script nội tuyến đặt trong CDATA. Chỉ dùng thẻ/biến Blogger có trong nguồn hoặc tài liệu chính thức; nếu nguồn không nói về Blogger thì dùng HTML/CSS/JS chuẩn và nói rõ vị trí chèn.
+      - Bắt buộc có: bước sao lưu template trước khi sửa và cách hoàn tác; cách kiểm tra kết quả (DevTools, PageSpeed Insights, Rich Results Test… khi phù hợp); ảnh hưởng tới tốc độ tải, giao diện di động và SEO.
+      - Không hứa hẹn tăng hạng/traffic; không khẳng định tính năng Blogger mà nguồn không nêu.
+    checklist:
+      - Có ít nhất một khối code hoàn chỉnh dán được vào template Blogger, kèm vị trí chèn chính xác.
+      - Có bước sao lưu template và cách hoàn tác khi lỗi.
+      - Có cách kiểm tra kết quả và lưu ý tương thích (di động, tốc độ tải, SEO).
+      - Không có thẻ/tính năng Blogger bịa đặt hoặc không có trong nguồn/tài liệu chính thức.
+
+  # ---------------------------------------------------------------------------
+  - id: ai-prompt-automation
+    name_vi: Prompt AI & Tự động hóa
+    description: Hướng dẫn, tính năng, công nghệ mới về Prompt AI để tạo sản phẩm; công cụ tự động hóa, xây dựng flow, ứng dụng hay.
+    categories: [prompt-engineering, ai-tools, useful-apps]
+    window_hours: 168
+    evergreen: true
+    content_types: [prompt_guide, tutorial]
+    max_per_run: 1
+    max_per_day: 2
+    reserve_size: 2
+    min_trend_score: 30
+    freshness_half_life_hours: 96
+    blogger_labels: ["AI và Prompt"]
+    brief: |
+      Bài hướng dẫn dùng AI để làm ra SẢN PHẨM THẬT, người đọc làm theo là ra kết quả dùng được: prompt tạo nội dung/code/tài liệu/hình ảnh/video, công cụ tự động hóa, xây dựng flow (n8n, Make, Zapier, Apps Script, agent, MCP, API của mô hình ngôn ngữ…) và ứng dụng hữu ích.
+      - Mở bài bằng bài toán cụ thể: sản phẩm cuối là gì (vd. video ngắn quảng cáo sản phẩm trên TikTok, bộ mô tả sản phẩm cho shop, báo cáo tuần tự động), ai dùng, đầu vào có sẵn là gì, tiêu chí "đạt" của sản phẩm cuối.
+      - Prompt HOÀN CHỈNH do aHí tự xây dựng, đủ 5 phần: vai trò; nhiệm vụ & bối cảnh; biến đầu vào đặt trong {ngoặc_nhọn} (vd. {ten_san_pham}, {khach_hang_muc_tieu}); ràng buộc (điều không được làm, giới hạn độ dài, giọng văn, tuân thủ chính sách); định dạng đầu ra (bảng, JSON, danh sách đánh số có trường cố định). Không đưa prompt một dòng hay đoạn trích.
+      - Sản phẩm cần nhiều công đoạn -> CHUỖI PROMPT nhiều bước, mỗi bước một khối prompt riêng đánh số "Bước 1/2/3…", nêu rõ: mục tiêu của bước, đầu vào (dán đầu ra của bước trước vào biến nào), đầu ra, tiêu chí kiểm tra trước khi sang bước sau. Ví dụ hình mẫu cho video quảng cáo TikTok: (1) phân tích sản phẩm & khách hàng -> điểm bán hàng, nỗi đau, lợi ích được phép nói; (2) 3 phương án hook 1-3 giây + kịch bản theo giây; (3) shot list/storyboard từng cảnh (khung hình, chuyển động máy, chữ trên màn hình); (4) prompt cho công cụ tạo video/ảnh theo từng cảnh; (5) lời thoại/voice-over, caption, hashtag, lời kêu gọi hành động; (6) checklist duyệt trước khi đăng.
+      - Có ví dụ chạy thử đầy đủ cho một sản phẩm giả định, ghi rõ "ví dụ minh họa" — không khẳng định đã đo được doanh số/lượt xem/tỉ lệ chuyển đổi.
+      - Có phần tinh chỉnh: lỗi đầu ra hay gặp (chung chung, sai thông tin sản phẩm, quá dài, sai định dạng) và câu lệnh sửa tương ứng; cách đổi biến để áp dụng cho sản phẩm/nền tảng khác.
+      - Thông số nền tảng và công cụ (tỉ lệ khung hình, thời lượng, độ phân giải, chính sách quảng cáo, tham số của công cụ tạo video, giá, hạn mức) CHỈ nêu khi có trong nguồn; không có thì hướng dẫn người đọc kiểm tra trang chính thức, không tự đặt số.
+      - Quảng cáo trung thực: prompt phải yêu cầu AI chỉ dùng công dụng/thông số người bán cung cấp, không bịa cam kết, không so sánh hạ thấp đối thủ, có bước người thật duyệt nội dung; lưu ý bản quyền nhạc/hình ảnh, quyền hình ảnh người thật và việc gắn nhãn nội dung do AI tạo nếu nguồn/nền tảng yêu cầu.
+      - Với flow tự động hóa: mô tả từng bước (trigger → xử lý → đầu ra) bằng văn xuôi hoặc bảng — không vẽ sơ đồ bằng ký tự; kèm cấu hình/code của bước quan trọng; xử lý lỗi, giới hạn gọi API, chi phí/hạn mức chỉ khi nguồn có số liệu.
+      - Bắt buộc nói về an toàn: không đưa API key/token thật, dữ liệu nhạy cảm, kiểm tra đầu ra AI trước khi dùng, khi nào KHÔNG nên tự động hóa.
+      - Chỉ mô tả tính năng, giá, hạn mức có trong nguồn; không sao chép prompt/flow thương mại.
+    checklist:
+      - Nêu rõ sản phẩm cuối, đầu vào có sẵn và tiêu chí "đạt" của sản phẩm.
+      - Có prompt hoàn chỉnh đủ 5 phần (vai trò, nhiệm vụ, biến đầu vào, ràng buộc, định dạng đầu ra) hoặc cấu hình/code flow dùng được ngay (không phải đoạn trích).
+      - Sản phẩm nhiều công đoạn có chuỗi prompt đánh số; mỗi bước nêu đầu vào (từ bước trước), đầu ra và tiêu chí kiểm tra.
+      - Có ví dụ minh họa được gắn nhãn minh họa và phần tinh chỉnh khi đầu ra chưa đạt.
+      - Có phần an toàn dữ liệu/khóa API, quảng cáo trung thực, kiểm soát lỗi và giới hạn của cách làm.
+      - Tính năng/giá/hạn mức/thông số nền tảng nêu trong bài đều có trong nguồn.
+
+  # ---------------------------------------------------------------------------
+  - id: programming-tech
+    name_vi: Kỹ thuật & Kiến thức lập trình
+    description: Kỹ thuật, kiến thức lập trình và ứng dụng mới trong thời đại công nghệ số.
+    categories: [programming, web-design, useful-apps]
+    window_hours: 168
+    evergreen: true
+    content_types: [tutorial, explainer, analysis]
+    max_per_run: 1
+    max_per_day: 2
+    reserve_size: 2
+    min_trend_score: 30
+    freshness_half_life_hours: 96
+    blogger_labels: ["Lập trình"]
+    brief: |
+      Bài kiến thức/kỹ thuật lập trình hoặc ứng dụng mới giúp người đọc hiểu sâu và làm được: cơ chế hoạt động (vì sao), so sánh với cách làm cũ, khi nào nên và không nên dùng.
+      - Ví dụ mã do aHí tự viết, hoàn chỉnh, chạy được, minh họa trực tiếp vấn đề trung tâm; giải thích từng phần quan trọng ngay sau khối mã.
+      - Nêu phiên bản/môi trường áp dụng, tương thích, bảo mật và hiệu năng theo đúng nguồn; kiến thức phải còn đúng với phiên bản hiện hành trong nguồn.
+      - Không viết bài nhập môn đại trà đã có hàng trăm bài tương tự; phải có góc tiếp cận hoặc tình huống áp dụng riêng.
+    checklist:
+      - Giải thích được cơ chế (vì sao), không chỉ liệt kê bước làm.
+      - Có ví dụ mã hoàn chỉnh tự viết kèm giải thích; phiên bản/môi trường áp dụng rõ ràng.
+      - Có phần giới hạn, rủi ro bảo mật/hiệu năng hoặc trường hợp không nên dùng.
+
+  # ---------------------------------------------------------------------------
+  - id: ahi-perspective
+    name_vi: Góc nhìn aHí
+    description: Bài nhận định, góc nhìn, quan điểm riêng của aHí về chủ đề công nghệ đang được bàn luận nhiều.
+    categories: [tech-perspectives, tech-stories, ai-news, ai-tools]
+    window_hours: 72
+    evergreen: false
+    content_types: [opinion]
+    max_per_run: 1
+    max_per_day: 2
+    reserve_size: 2
+    min_trend_score: 45
+    freshness_half_life_hours: 36
+    min_publishers: 2
+    blogger_labels: ["Góc nhìn của aHí"]
+    brief: |
+      Bài QUAN ĐIỂM của aHí về một chủ đề công nghệ đang nóng, được nhiều nơi bàn luận. Mục tiêu là lập luận thuyết phục, không phải thuật lại tin.
+      - Luận điểm dứt khoát của aHí xuất hiện trong hai đoạn đầu; mỗi mục H2 là một bước lập luận (nhận định → bằng chứng có mã nguồn → lý giải → hệ quả).
+      - Tách bạch dữ kiện (có trong nguồn, kèm [S#]) với nhận định của aHí (viết thành câu khẳng định có lý do); không gán quan điểm cho người/tổ chức khi nguồn không nói.
+      - Bắt buộc có một mục trình bày công bằng quan điểm trái chiều mạnh nhất rồi phản hồi bằng lý lẽ; nêu điều kiện khiến nhận định của aHí có thể sai.
+      - Kết bài bằng khuyến nghị cụ thể cho từng nhóm người đọc (người làm website, nhà phát triển, người dùng phổ thông).
+      - Không công kích cá nhân, không giật gân, không dự đoán chắc chắn, không bịa số liệu thị trường Việt Nam.
+    checklist:
+      - Luận điểm rõ ràng trong hai đoạn đầu và được giữ nhất quán tới kết bài.
+      - Có mục phản biện trình bày công bằng quan điểm trái chiều và lời đáp có lý lẽ.
+      - Dữ kiện có nguồn tách bạch với nhận định; không có tuyên bố cảm tính thiếu căn cứ.
+      - Kết bài là khuyến nghị cụ thể theo nhóm người đọc.

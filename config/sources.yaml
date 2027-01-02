@@ -1,0 +1,1152 @@
+# =============================================================================
+# aHí Editorial Intelligence — danh mục nguồn dữ liệu
+#
+# Thứ tự ưu tiên phương thức thu thập: api > rss > jsonld > sitemap > html.
+# Mỗi nguồn đã được kiểm tra thực tế ngày 2026-11-30 bằng User-Agent của bot
+# (xem `verification`). Chạy lại kiểm tra bất cứ lúc nào:
+#     python -m src.main sources check
+# Kết quả sức khỏe nguồn được lưu ở data/state/source-health.json; nguồn lỗi liên
+# tiếp sẽ tự động tạm ngưng (circuit breaker) mà không cần sửa tệp này.
+#
+# Trường:
+#   id, name, domain        : định danh nguồn
+#   url                     : RSS/Atom/API/sitemap URL
+#   homepage                : trang chủ (tham khảo)
+#   method                  : api | rss | jsonld | sitemap | html
+#   collector               : bộ thu thập cụ thể (rss, hn_algolia, devto, github_search,
+#                             reddit, producthunt_api, google_trends, sitemap,
+#                             jsonld_listing, html_listing)
+#   role                    : content (ứng viên bài viết) | signal (chỉ là tín hiệu xếp hạng)
+#   categories, language    : danh mục gợi ý (categories.yaml) & ngôn ngữ
+#   trust_score             : 0-1, độ tin cậy biên tập của nguồn
+#   priority                : 1-10, mức ưu tiên
+#   rate_limit              : requests_per_minute cho domain của nguồn
+#   enabled                 : bật/tắt
+#   fetch_full_text         : cho phép tải trang bài viết để trích xuất (vẫn kiểm tra robots.txt)
+#   license / terms_url     : giấy phép hoặc chính sách sử dụng nếu xác định được
+#   requires_env            : biến môi trường bắt buộc (thiếu -> bỏ qua nguồn)
+#   options                 : tham số riêng của collector
+# =============================================================================
+
+defaults:
+  trust_score: 0.7
+  priority: 5
+  rate_limit: { requests_per_minute: 20 }
+  enabled: true
+  fetch_full_text: true
+  language: en
+  role: content
+  license: "Bản quyền thuộc nhà xuất bản — chỉ dùng metadata, trích đoạn ngắn có ghi nguồn và liên kết."
+
+sources:
+  # ---------------------------------------------------------------------------
+  # AI & Công nghệ
+  # ---------------------------------------------------------------------------
+  - id: openai-news
+    name: OpenAI News
+    domain: openai.com
+    url: https://openai.com/news/rss.xml
+    homepage: https://openai.com/news/
+    method: rss
+    collector: rss
+    categories: [ai-news, ai-tools]
+    trust_score: 0.95
+    priority: 9
+    options: { max_items: 25 }
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, RSS 1430 mục, robots cho phép" }
+
+  - id: google-blog-ai
+    name: Google Blog — AI
+    domain: blog.google
+    url: https://blog.google/technology/ai/rss/
+    homepage: https://blog.google/technology/ai/
+    method: rss
+    collector: rss
+    categories: [ai-news, ai-tools]
+    trust_score: 0.93
+    priority: 8
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200 (redirect tới /innovation-and-ai/technology/ai/rss/), 20 mục" }
+
+  - id: google-deepmind
+    name: Google DeepMind Blog
+    domain: deepmind.google
+    url: https://deepmind.google/blog/rss.xml
+    homepage: https://deepmind.google/discover/blog/
+    method: rss
+    collector: rss
+    categories: [ai-news, tech-perspectives]
+    trust_score: 0.95
+    priority: 8
+    options: { max_items: 20 }
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 100 mục" }
+
+  - id: anthropic-news
+    name: Anthropic News
+    domain: anthropic.com
+    url: https://www.anthropic.com/sitemap.xml
+    homepage: https://www.anthropic.com/news
+    method: sitemap
+    collector: sitemap
+    categories: [ai-news, ai-tools]
+    trust_score: 0.95
+    priority: 9
+    rate_limit: { requests_per_minute: 10 }
+    options:
+      include_patterns: ["/news/"]
+      # lastmod của sitemap không phản ánh ngày đăng (đồng loạt là ngày rebuild),
+      # nên chỉ xét URL MỚI so với baseline rồi đọc ngày thật từ JSON-LD/meta của trang.
+      trust_lastmod: false
+      max_new_pages: 6
+    verification: { status: verified, checked_at: "2026-11-30", note: "Không có RSS chính thức; sitemap 598 URL (282 /news/), robots cho phép" }
+
+  - id: huggingface-blog
+    name: Hugging Face Blog
+    domain: huggingface.co
+    url: https://huggingface.co/blog/feed.xml
+    homepage: https://huggingface.co/blog
+    method: rss
+    collector: rss
+    categories: [ai-news, ai-tools, programming]
+    trust_score: 0.9
+    priority: 7
+    options: { max_items: 25 }
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 919 mục" }
+
+  - id: microsoft-research
+    name: Microsoft Research Blog
+    domain: microsoft.com
+    url: https://www.microsoft.com/en-us/research/feed/
+    homepage: https://www.microsoft.com/en-us/research/blog/
+    method: rss
+    collector: rss
+    categories: [ai-news, tech-perspectives]
+    trust_score: 0.92
+    priority: 6
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 10 mục" }
+
+  - id: nvidia-blog
+    name: NVIDIA Blog
+    domain: blogs.nvidia.com
+    url: https://blogs.nvidia.com/feed/
+    homepage: https://blogs.nvidia.com/
+    method: rss
+    collector: rss
+    categories: [ai-news, tech-stories]
+    trust_score: 0.88
+    priority: 6
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 18 mục" }
+
+  - id: techcrunch-ai
+    name: TechCrunch — AI
+    domain: techcrunch.com
+    url: https://techcrunch.com/category/artificial-intelligence/feed/
+    homepage: https://techcrunch.com/category/artificial-intelligence/
+    method: rss
+    collector: rss
+    categories: [ai-news, tech-stories]
+    trust_score: 0.82
+    priority: 7
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 20 mục" }
+
+  - id: theverge-ai
+    name: The Verge — AI
+    domain: theverge.com
+    url: https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
+    homepage: https://www.theverge.com/ai-artificial-intelligence
+    method: rss
+    collector: rss
+    categories: [ai-news, tech-stories, tech-perspectives]
+    trust_score: 0.8
+    priority: 7
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 10 mục" }
+
+  - id: wired-ai
+    name: WIRED — AI
+    domain: wired.com
+    url: https://www.wired.com/feed/tag/ai/latest/rss
+    homepage: https://www.wired.com/tag/artificial-intelligence/
+    method: rss
+    collector: rss
+    categories: [ai-news, tech-perspectives, tech-stories]
+    trust_score: 0.8
+    priority: 6
+    fetch_full_text: false   # nhiều bài có paywall — chỉ dùng metadata/đoạn trích từ RSS
+    paywall: true
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 10 mục; có metered paywall" }
+
+  - id: ars-technica
+    name: Ars Technica
+    domain: arstechnica.com
+    url: https://feeds.arstechnica.com/arstechnica/index
+    homepage: https://arstechnica.com/
+    method: rss
+    collector: rss
+    categories: [ai-news, tech-stories, programming]
+    trust_score: 0.82
+    priority: 6
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 20 mục" }
+
+  - id: mit-technology-review
+    name: MIT Technology Review
+    domain: technologyreview.com
+    url: https://www.technologyreview.com/feed/
+    homepage: https://www.technologyreview.com/
+    method: rss
+    collector: rss
+    categories: [ai-news, tech-perspectives]
+    trust_score: 0.86
+    priority: 6
+    fetch_full_text: false
+    paywall: true
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 10 mục; có paywall" }
+
+  - id: venturebeat-ai
+    name: VentureBeat — AI
+    domain: venturebeat.com
+    url: https://venturebeat.com/category/ai/feed/
+    homepage: https://venturebeat.com/category/ai/
+    method: rss
+    collector: rss
+    categories: [ai-news, ai-tools]
+    trust_score: 0.75
+    priority: 5
+    enabled: false
+    verification: { status: failed, checked_at: "2026-11-30", note: "HTTP 429 với User-Agent bot (chặn tự động) — không vượt rào, để tắt" }
+
+  # ---------------------------------------------------------------------------
+  # Thiết kế website
+  # ---------------------------------------------------------------------------
+  - id: smashing-magazine
+    name: Smashing Magazine
+    domain: smashingmagazine.com
+    url: https://www.smashingmagazine.com/feed/
+    homepage: https://www.smashingmagazine.com/
+    method: rss
+    collector: rss
+    categories: [web-design]
+    trust_score: 0.88
+    priority: 7
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 40 mục" }
+
+  - id: css-tricks
+    name: CSS-Tricks
+    domain: css-tricks.com
+    url: https://css-tricks.com/feed/
+    homepage: https://css-tricks.com/
+    method: rss
+    collector: rss
+    categories: [web-design, programming]
+    trust_score: 0.85
+    priority: 7
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 15 mục" }
+
+  - id: web-dev
+    name: web.dev Blog
+    domain: web.dev
+    url: https://web.dev/static/blog/feed.xml
+    homepage: https://web.dev/blog
+    method: rss
+    collector: rss
+    categories: [web-design, programming]
+    trust_score: 0.93
+    priority: 8
+    license: "Nội dung CC BY 4.0, mã mẫu Apache 2.0 (trừ khi ghi chú khác)"
+    terms_url: https://developers.google.com/terms/site-policies
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 10 mục" }
+
+  - id: chrome-developers
+    name: Chrome for Developers Blog
+    domain: developer.chrome.com
+    url: https://developer.chrome.com/static/blog/feed.xml
+    homepage: https://developer.chrome.com/blog
+    method: rss
+    collector: rss
+    categories: [web-design, programming]
+    trust_score: 0.93
+    priority: 8
+    license: "Nội dung CC BY 4.0, mã mẫu Apache 2.0 (trừ khi ghi chú khác)"
+    terms_url: https://developers.google.com/terms/site-policies
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 10 mục" }
+
+  - id: mdn-blog
+    name: MDN Blog
+    domain: developer.mozilla.org
+    url: https://developer.mozilla.org/en-US/blog/rss.xml
+    homepage: https://developer.mozilla.org/en-US/blog/
+    method: rss
+    collector: rss
+    categories: [web-design, programming]
+    trust_score: 0.93
+    priority: 7
+    license: "MDN: CC-BY-SA 2.5 (nội dung tài liệu); bài blog theo điều khoản Mozilla"
+    terms_url: https://www.mozilla.org/en-US/about/legal/terms/mozilla/
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 71 mục (cập nhật thưa)" }
+
+  - id: codrops
+    name: Codrops
+    domain: tympanus.net
+    url: https://tympanus.net/codrops/feed/
+    homepage: https://tympanus.net/codrops/
+    method: rss
+    collector: rss
+    categories: [web-design]
+    trust_score: 0.82
+    priority: 6
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 10 mục" }
+
+  - id: a-list-apart
+    name: A List Apart
+    domain: alistapart.com
+    url: https://alistapart.com/main/feed/
+    homepage: https://alistapart.com/
+    method: rss
+    collector: rss
+    categories: [web-design, tech-perspectives]
+    trust_score: 0.85
+    priority: 4
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 20 mục (cập nhật thưa, mới nhất 06/2026)" }
+
+  # ---------------------------------------------------------------------------
+  # Blogger & SEO
+  # ---------------------------------------------------------------------------
+  - id: google-search-central
+    name: Google Search Central Blog
+    domain: developers.google.com
+    url: https://developers.google.com/search/blog/feed.xml
+    homepage: https://developers.google.com/search/blog
+    method: rss
+    collector: rss
+    categories: [blogger, web-design]
+    trust_score: 0.96
+    priority: 9
+    license: "Nội dung CC BY 4.0, mã mẫu Apache 2.0 (trừ khi ghi chú khác)"
+    terms_url: https://developers.google.com/terms/site-policies
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 10 mục" }
+
+  - id: blogger-blog
+    name: Blogger Blog (Blogger Buzz)
+    domain: blogger.googleblog.com
+    url: https://blogger.googleblog.com/feeds/posts/default
+    homepage: https://blogger.googleblog.com/
+    method: rss
+    collector: rss
+    categories: [blogger]
+    trust_score: 0.95
+    priority: 3
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, Atom 25 mục; bài mới nhất 05/2020 (ít hoạt động, chi phí 1 request)" }
+
+  - id: blogger-help
+    name: Blogger Help Center
+    domain: support.google.com
+    url: https://support.google.com/blogger
+    homepage: https://support.google.com/blogger
+    method: html
+    collector: html_listing
+    categories: [blogger]
+    trust_score: 0.95
+    priority: 3
+    enabled: false
+    verification: { status: unverified, checked_at: "2026-11-30", note: "Không có RSS/API; chưa cấu hình HTML extraction cho Help Center (cần chọn selector và xác nhận điều khoản)" }
+
+  - id: search-engine-journal
+    name: Search Engine Journal
+    domain: searchenginejournal.com
+    url: https://www.searchenginejournal.com/feed/
+    homepage: https://www.searchenginejournal.com/
+    method: rss
+    collector: rss
+    categories: [blogger, web-design]
+    trust_score: 0.78
+    priority: 6
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 20 mục" }
+
+  - id: search-engine-land
+    name: Search Engine Land
+    domain: searchengineland.com
+    url: https://searchengineland.com/feed
+    homepage: https://searchengineland.com/
+    method: rss
+    collector: rss
+    categories: [blogger]
+    trust_score: 0.78
+    priority: 5
+    enabled: false
+    verification: { status: failed, checked_at: "2026-11-30", note: "HTTP 403 với User-Agent bot — tôn trọng chặn truy cập, để tắt" }
+
+  # ---------------------------------------------------------------------------
+  # Lập trình & Open Source
+  # ---------------------------------------------------------------------------
+  - id: github-trending-repos
+    name: GitHub — kho mã nổi bật mới tạo (Search API)
+    domain: api.github.com
+    url: https://api.github.com/search/repositories
+    homepage: https://github.com/trending
+    method: api
+    collector: github_search
+    categories: [programming, useful-apps, ai-tools]
+    trust_score: 0.75
+    priority: 7
+    rate_limit: { requests_per_minute: 8 }
+    # true: bước nghiên cứu đọc trang repo (README) — robots.txt của github.com cho phép /<owner>/<repo>.
+    # (false trước đây làm mọi chủ đề repo chỉ có 1 dòng mô tả -> luôn "insufficient_research".)
+    fetch_full_text: true
+    license: "Giấy phép theo từng repository (trường license.spdx_id)"
+    terms_url: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
+    options:
+      # Repo tạo trong cửa sổ run.window_hours (24 giờ trước thời điểm chạy, truy vấn created:>=<ISO>),
+      # xếp theo sao. Bộ lọc chất lượng nằm NGAY TRONG truy vấn (forks/fork:false/archived:false): top
+      # sao thô toàn repo mồi nhử 0 fork kèm sao ảo — lọc sau khi tải 1 trang thì không còn gì.
+      # created_within_hours: 24   # mặc định = run.window_hours
+      min_stars: 30
+      min_forks: 2
+      per_page: 100
+      # README (GET /repos/{repo}/readme, cache 24 giờ) cho tối đa N repo đầu danh sách: làm tóm tắt khi
+      # mô tả quá ngắn, gắn tag "readme-ok" (đủ chất liệu nghiên cứu) và phát hiện README dụ tải tệp .exe/.zip.
+      # Tuổi tài khoản chủ repo (GET /users/{login}, cache 7 ngày) chỉ kiểm tra khi repo có dấu hiệu nghi vấn.
+      # Không token: REST API 60 request/giờ -> 12 + 12 request/lần chạy, tự dừng khi x-ratelimit-remaining <= 2.
+      readme_max: 12
+      owner_checks_max: 12
+      # Có thể thay bằng danh sách regex riêng; mặc định lọc repo mồi nhử (crack, cheat,
+      # "free windows ... customizer"...) thường kèm sao ảo và phát tán mã độc.
+      # exclude_patterns: ["\\bcrack\\b", "\\bcheat\\b"]
+      # Ngoài ra luôn áp dụng heuristic sao ảo (src/collectors/apis.py): lô repo cùng chủ đề của nhiều tài khoản
+      # tạo trong 90 phút, fork ~ sao trên repo rất nhỏ, nhồi >= 15 topic, đẩy code một lần rồi bỏ, tài khoản mới.
+    verification: { status: verified, checked_at: "2026-11-30", note: "GitHub REST Search API chính thức (trang /trending không có API). Không token: 10 req/phút. 30/11: top 30 theo sao (chưa lọc fork) đều là repo mồi nhử 0 fork" }
+
+  - id: github-blog
+    name: GitHub Blog
+    domain: github.blog
+    url: https://github.blog/feed/
+    homepage: https://github.blog/
+    method: rss
+    collector: rss
+    categories: [programming, ai-tools]
+    trust_score: 0.92
+    priority: 7
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 10 mục" }
+
+  - id: github-changelog
+    name: GitHub Changelog
+    domain: github.blog
+    url: https://github.blog/changelog/feed/
+    homepage: https://github.blog/changelog/
+    method: rss
+    collector: rss
+    categories: [programming, ai-tools]
+    trust_score: 0.93
+    priority: 6
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 10 mục" }
+
+  - id: hacker-news
+    name: Hacker News (Algolia API)
+    domain: news.ycombinator.com
+    url: https://hn.algolia.com/api/v1/search
+    homepage: https://news.ycombinator.com/
+    method: api
+    collector: hn_algolia
+    categories: [programming, ai-news, tech-stories, useful-apps]
+    trust_score: 0.65
+    priority: 8
+    rate_limit: { requests_per_minute: 20 }
+    license: "Liên kết tới bài gốc; điểm/bình luận là dữ liệu công khai của HN"
+    terms_url: https://www.ycombinator.com/legal/
+    options: { hits_per_page: 40 }
+    verification: { status: verified, checked_at: "2026-11-30", note: "Algolia HN Search API: HTTP 200, robots cho phép. (Firebase API bị robots.txt chặn nên không dùng)" }
+
+  - id: dev-community
+    name: DEV Community (API)
+    domain: dev.to
+    url: https://dev.to/api/articles
+    homepage: https://dev.to/
+    method: api
+    collector: devto
+    categories: [programming, web-design, ai-tools]
+    trust_score: 0.6
+    priority: 5
+    rate_limit: { requests_per_minute: 10 }
+    license: "Bản quyền thuộc tác giả bài viết trên DEV"
+    terms_url: https://dev.to/terms
+    options: { top_days: 1, per_page: 30 }
+    verification: { status: verified, checked_at: "2026-11-30", note: "Forem API công khai: HTTP 200, robots cho phép" }
+
+  - id: freecodecamp
+    name: freeCodeCamp News
+    domain: freecodecamp.org
+    url: https://www.freecodecamp.org/news/rss/
+    homepage: https://www.freecodecamp.org/news/
+    method: rss
+    collector: rss
+    categories: [programming, web-design]
+    trust_score: 0.8
+    priority: 5
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 10 mục" }
+
+  - id: stackoverflow-blog
+    name: Stack Overflow Blog
+    domain: stackoverflow.blog
+    url: https://stackoverflow.blog/feed/
+    homepage: https://stackoverflow.blog/
+    method: rss
+    collector: rss
+    categories: [programming, tech-perspectives]
+    trust_score: 0.82
+    priority: 5
+    enabled: false
+    verification: { status: failed, checked_at: "2026-11-30", note: "Kết nối bị đóng từ phía máy chủ khi kiểm tra từ máy local; kiểm tra lại trên GitHub Actions bằng 'sources check' rồi bật" }
+
+  - id: python-insider
+    name: Python Insider
+    domain: blog.python.org
+    url: https://blog.python.org/feeds/posts/default
+    homepage: https://blog.python.org/
+    method: rss
+    collector: rss
+    categories: [programming]
+    trust_score: 0.95
+    priority: 5
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, Atom 50 mục" }
+
+  - id: nodejs-blog
+    name: Node.js Blog
+    domain: nodejs.org
+    url: https://nodejs.org/en/feed/blog.xml
+    homepage: https://nodejs.org/en/blog
+    method: rss
+    collector: rss
+    categories: [programming]
+    trust_score: 0.95
+    priority: 4
+    options: { max_items: 15 }
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200" }
+
+  - id: react-blog
+    name: React Blog
+    domain: react.dev
+    url: https://react.dev/rss.xml
+    homepage: https://react.dev/blog
+    method: rss
+    collector: rss
+    categories: [programming, web-design]
+    trust_score: 0.95
+    priority: 5
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 24 mục" }
+
+  - id: ollama-releases
+    name: Ollama Releases (GitHub REST API)
+    domain: api.github.com
+    url: https://api.github.com/repos/ollama/ollama/releases
+    homepage: https://github.com/ollama/ollama/releases
+    method: api
+    collector: github_search   # chế độ releases_repo của collector GitHub (REST API chính thức)
+    categories: [ai-tools, useful-apps]
+    trust_score: 0.9
+    priority: 3
+    rate_limit: { requests_per_minute: 8 }
+    fetch_full_text: false
+    license: "MIT (repository ollama/ollama)"
+    terms_url: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
+    options: { releases_repo: ollama/ollama, max_items: 5 }
+    verification: { status: verified, checked_at: "2026-11-30", note: "Không dùng releases.atom: robots.txt của github.com có 'Disallow: /*.atom$' cho User-agent: * (RFC 9309). Dùng REST API /repos/{owner}/{repo}/releases" }
+
+  # ---------------------------------------------------------------------------
+  # Cộng đồng & xu hướng
+  # ---------------------------------------------------------------------------
+  - id: product-hunt
+    name: Product Hunt (RSS)
+    domain: producthunt.com
+    url: https://www.producthunt.com/feed
+    homepage: https://www.producthunt.com/
+    method: rss
+    collector: rss
+    categories: [useful-apps, ai-tools]
+    trust_score: 0.6
+    priority: 5
+    fetch_full_text: false
+    verification: { status: verified, checked_at: "2026-11-30", note: "Atom 50 mục; RSS không có số vote" }
+
+  - id: product-hunt-api
+    name: Product Hunt (API v2)
+    domain: api.producthunt.com
+    url: https://api.producthunt.com/v2/api/graphql
+    homepage: https://www.producthunt.com/
+    method: api
+    collector: producthunt_api
+    categories: [useful-apps, ai-tools]
+    trust_score: 0.62
+    priority: 6
+    fetch_full_text: false
+    requires_env: [PRODUCTHUNT_TOKEN]
+    terms_url: https://api.producthunt.com/v2/docs
+    options: { first: 20 }
+    verification: { status: unverified, checked_at: "2026-11-30", note: "Cần developer token (PRODUCTHUNT_TOKEN) — chưa kiểm thử thực tế" }
+
+  - id: reddit
+    name: Reddit (OAuth API)
+    domain: reddit.com
+    url: https://oauth.reddit.com
+    homepage: https://www.reddit.com/
+    method: api
+    collector: reddit
+    categories: [programming, ai-news, web-design, useful-apps]
+    trust_score: 0.5
+    priority: 5
+    rate_limit: { requests_per_minute: 30 }
+    fetch_full_text: false
+    requires_env: [REDDIT_CLIENT_ID, REDDIT_CLIENT_SECRET]
+    terms_url: https://redditinc.com/policies/data-api-terms
+    options:
+      subreddits: [programming, webdev, MachineLearning, LocalLLaMA, artificial, Blogger, PromptEngineering]
+      time_filter: day
+      limit: 15
+      rate_limit_hosts: [www.reddit.com]   # máy chủ cấp OAuth token cũng chịu cùng giới hạn tốc độ
+    verification: { status: unverified, checked_at: "2026-11-30", note: "Cần OAuth app; truy cập không xác thực bị đóng kết nối khi kiểm tra — chưa kiểm thử thực tế" }
+
+  - id: google-trends-vn
+    name: Google Trends — Việt Nam
+    domain: trends.google.com
+    url: https://trends.google.com/trending/rss?geo=VN
+    homepage: https://trends.google.com/trending?geo=VN
+    method: rss
+    collector: google_trends
+    role: signal
+    categories: []
+    language: vi
+    trust_score: 0.9
+    priority: 5
+    fetch_full_text: false
+    options: { geo: VN }
+    verification: { status: verified, checked_at: "2026-11-30", note: "RSS xu hướng tìm kiếm (approx traffic) — dùng làm tín hiệu Search Demand" }
+
+  - id: google-trends-us
+    name: Google Trends — Hoa Kỳ
+    domain: trends.google.com
+    url: https://trends.google.com/trending/rss?geo=US
+    homepage: https://trends.google.com/trending?geo=US
+    method: rss
+    collector: google_trends
+    role: signal
+    categories: []
+    trust_score: 0.9
+    priority: 4
+    fetch_full_text: false
+    options: { geo: US }
+    verification: { status: verified, checked_at: "2026-11-30", note: "RSS xu hướng tìm kiếm — tín hiệu Search Demand" }
+
+  # ---------------------------------------------------------------------------
+  # Nguồn tiếng Việt
+  # ---------------------------------------------------------------------------
+  - id: vnexpress-so-hoa
+    name: VnExpress Số hóa
+    domain: vnexpress.net
+    url: https://vnexpress.net/rss/so-hoa.rss
+    homepage: https://vnexpress.net/so-hoa
+    method: rss
+    collector: rss
+    categories: [tech-stories, ai-news, useful-apps]
+    language: vi
+    trust_score: 0.8
+    priority: 6
+    enabled: false
+    verification: { status: failed, checked_at: "2026-11-30", note: "Trả 404 cho mọi URL (kể cả robots.txt) khi dùng User-Agent bot đã khai báo -> coi là không cho phép truy cập tự động; không giả mạo User-Agent" }
+
+  - id: tinhte
+    name: Tinh tế
+    domain: tinhte.vn
+    url: https://tinhte.vn/rss
+    homepage: https://tinhte.vn/
+    method: rss
+    collector: rss
+    categories: [tech-stories, useful-apps, ai-news]
+    language: vi
+    trust_score: 0.7
+    priority: 5
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 20 mục" }
+
+  - id: genk-ai
+    name: GenK — AI
+    domain: genk.vn
+    url: https://genk.vn/rss/ai.rss
+    homepage: https://genk.vn/ai.chn
+    method: rss
+    collector: rss
+    categories: [ai-news, ai-tools]
+    language: vi
+    trust_score: 0.68
+    priority: 5
+    options: { default_timezone: "Asia/Ho_Chi_Minh" }
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 61 mục" }
+
+  - id: genk
+    name: GenK
+    domain: genk.vn
+    url: https://genk.vn/rss/home.rss
+    homepage: https://genk.vn/
+    method: rss
+    collector: rss
+    categories: [tech-stories, useful-apps]
+    language: vi
+    trust_score: 0.65
+    priority: 4
+    options: { default_timezone: "Asia/Ho_Chi_Minh", max_items: 30 }
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 61 mục" }
+
+  - id: vietnamnet-cong-nghe
+    name: VietNamNet Công nghệ
+    domain: vietnamnet.vn
+    url: https://vietnamnet.vn/cong-nghe.rss
+    homepage: https://vietnamnet.vn/cong-nghe
+    method: rss
+    collector: rss
+    categories: [tech-stories]
+    language: vi
+    trust_score: 0.75
+    priority: 4
+    enabled: false
+    verification: { status: failed, checked_at: "2026-11-30", note: "Feed còn truy cập được nhưng ngừng cập nhật (mục mới nhất 10/03/2025)" }
+
+  - id: tuoitre-cong-nghe
+    name: Tuổi Trẻ Công nghệ
+    domain: tuoitre.vn
+    url: https://tuoitre.vn/rss/cong-nghe.rss
+    homepage: https://tuoitre.vn/cong-nghe.htm
+    method: rss
+    collector: rss
+    categories: [tech-stories, ai-news]
+    language: vi
+    trust_score: 0.78
+    priority: 5
+    options: { default_timezone: "Asia/Ho_Chi_Minh" }
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 50 mục; pubDate dạng 'MM/DD/YYYY h:mm:ss AM' không chuẩn RFC, không có múi giờ" }
+
+  - id: tuoitre-nhip-song-so
+    name: Tuổi Trẻ Nhịp sống số
+    domain: tuoitre.vn
+    url: https://tuoitre.vn/rss/nhip-song-so.rss
+    homepage: https://tuoitre.vn/nhip-song-so.htm
+    method: rss
+    collector: rss
+    categories: [tech-stories, useful-apps]
+    language: vi
+    trust_score: 0.78
+    priority: 4
+    options: { default_timezone: "Asia/Ho_Chi_Minh" }
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 50 mục" }
+
+  - id: thanhnien-cong-nghe
+    name: Thanh Niên Công nghệ
+    domain: thanhnien.vn
+    url: https://thanhnien.vn/rss/cong-nghe.rss
+    homepage: https://thanhnien.vn/cong-nghe.htm
+    method: rss
+    collector: rss
+    categories: [tech-stories, ai-news]
+    language: vi
+    trust_score: 0.75
+    priority: 4
+    options: { default_timezone: "Asia/Ho_Chi_Minh" }
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 50 mục" }
+
+  - id: dantri-cong-nghe
+    name: Dân trí Sức mạnh số
+    domain: dantri.com.vn
+    url: https://dantri.com.vn/rss/cong-nghe.rss
+    homepage: https://dantri.com.vn/cong-nghe.htm
+    method: rss
+    collector: rss
+    categories: [tech-stories, ai-news]
+    language: vi
+    trust_score: 0.72
+    priority: 4
+    options: { default_timezone: "Asia/Ho_Chi_Minh", max_items: 30 }
+    verification: { status: verified, checked_at: "2026-11-30", note: "HTTP 200, 100 mục" }
+
+  # ---------------------------------------------------------------------------
+  # Prompt AI, tự động hóa & sản phẩm AI (bổ sung 2027-01)
+  # ---------------------------------------------------------------------------
+  - id: simon-willison
+    name: Simon Willison's Weblog
+    domain: simonwillison.net
+    url: https://simonwillison.net/atom/everything/
+    homepage: https://simonwillison.net/
+    method: rss
+    collector: rss
+    categories: [prompt-engineering, ai-tools]
+    trust_score: 0.9
+    priority: 8
+    options: { max_items: 20 }
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 30 mục, 12 mục/7 ngày; thử nghiệm prompt/LLM có mã và kết quả thật" }
+
+  - id: one-useful-thing
+    name: One Useful Thing (Ethan Mollick)
+    domain: oneusefulthing.org
+    url: https://www.oneusefulthing.org/feed
+    homepage: https://www.oneusefulthing.org/
+    method: rss
+    collector: rss
+    categories: [prompt-engineering, tech-perspectives]
+    trust_score: 0.88
+    priority: 7
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 20 mục, mục mới nhất 2026-12-21; nghiên cứu cách dùng AI trong công việc" }
+
+  - id: latent-space
+    name: Latent Space
+    domain: latent.space
+    url: https://www.latent.space/feed
+    homepage: https://www.latent.space/
+    method: rss
+    collector: rss
+    categories: [ai-tools, prompt-engineering]
+    trust_score: 0.82
+    priority: 6
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 20 mục, 9 mục/7 ngày; kỹ thuật AI engineering, agent" }
+
+  - id: n8n-blog
+    name: n8n Blog
+    domain: blog.n8n.io
+    url: https://blog.n8n.io/rss/
+    homepage: https://blog.n8n.io/
+    method: rss
+    collector: rss
+    categories: [ai-tools, useful-apps]
+    trust_score: 0.8
+    priority: 6
+    terms_url: https://n8n.io/legal/
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 15 mục; hướng dẫn xây dựng workflow/agent tự động hóa" }
+
+  - id: zapier-blog
+    name: Zapier Blog
+    domain: zapier.com
+    url: https://zapier.com/blog/feeds/latest/
+    homepage: https://zapier.com/blog/
+    method: rss
+    collector: rss
+    categories: [useful-apps, ai-tools]
+    trust_score: 0.78
+    priority: 5
+    terms_url: https://zapier.com/legal
+    options: { max_items: 20 }
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 25 mục; tự động hóa & ứng dụng AI văn phòng (có nội dung quảng bá sản phẩm riêng)" }
+
+  - id: aws-ml-blog
+    name: AWS Machine Learning Blog
+    domain: aws.amazon.com
+    url: https://aws.amazon.com/blogs/machine-learning/feed/
+    homepage: https://aws.amazon.com/blogs/machine-learning/
+    method: rss
+    collector: rss
+    categories: [ai-tools, prompt-engineering]
+    trust_score: 0.85
+    priority: 5
+    options: { max_items: 20 }
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 20 mục, 10 mục/7 ngày; hướng dẫn kỹ thuật prompt/RAG/agent có mã" }
+
+  - id: replicate-blog
+    name: Replicate Blog
+    domain: replicate.com
+    url: https://replicate.com/blog/rss
+    homepage: https://replicate.com/blog
+    method: rss
+    collector: rss
+    categories: [ai-tools, prompt-engineering]
+    trust_score: 0.8
+    priority: 4
+    options: { max_items: 20 }
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 40 mục, mục mới nhất 2026-11-03; mô hình tạo ảnh/video và tham số dùng thực tế" }
+
+  - id: kdnuggets
+    name: KDnuggets
+    domain: kdnuggets.com
+    url: https://www.kdnuggets.com/feed
+    homepage: https://www.kdnuggets.com/
+    method: rss
+    collector: rss
+    categories: [ai-tools, programming]
+    trust_score: 0.72
+    priority: 4
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 10 mục, 6 mục/7 ngày" }
+
+  - id: social-media-today
+    name: Social Media Today
+    domain: socialmediatoday.com
+    url: https://www.socialmediatoday.com/feeds/news/
+    homepage: https://www.socialmediatoday.com/
+    method: rss
+    collector: rss
+    categories: [useful-apps, tech-stories]
+    trust_score: 0.78
+    priority: 5
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 10 mục, mục mới nhất 2026-12-22; cập nhật TikTok/Meta/YouTube cho nhà sáng tạo & quảng cáo" }
+
+  - id: hubspot-marketing
+    name: HubSpot Marketing Blog
+    domain: blog.hubspot.com
+    url: https://blog.hubspot.com/marketing/rss.xml
+    homepage: https://blog.hubspot.com/marketing
+    method: rss
+    collector: rss
+    categories: [useful-apps, prompt-engineering]
+    trust_score: 0.72
+    priority: 4
+    options: { max_items: 20 }
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 40 mục, 6 mục/7 ngày; marketing nội dung/video ngắn và AI marketing" }
+
+
+  # ---------------------------------------------------------------------------
+  # Blogger, giao diện web & SEO (bổ sung 2027-01)
+  # ---------------------------------------------------------------------------
+  - id: fineshop-design
+    name: Fineshop Design (thủ thuật Blogger)
+    domain: fineshopdesign.com
+    url: https://www.fineshopdesign.com/feeds/posts/default
+    homepage: https://www.fineshopdesign.com/
+    method: rss
+    collector: rss
+    categories: [blogger, web-design]
+    trust_score: 0.72
+    priority: 6
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 25 mục, mục mới nhất 2026-12-24; hướng dẫn/snippet tùy biến template Blogger — phải đối chiếu tài liệu Blogger chính thức" }
+
+  - id: se-roundtable
+    name: Search Engine Roundtable
+    domain: seroundtable.com
+    url: https://www.seroundtable.com/index.xml
+    homepage: https://www.seroundtable.com/
+    method: rss
+    collector: rss
+    categories: [blogger]
+    trust_score: 0.78
+    priority: 5
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 15 mục/7 ngày; tin Google Search cập nhật hằng ngày" }
+
+  - id: frontend-masters-blog
+    name: Frontend Masters Blog
+    domain: frontendmasters.com
+    url: https://frontendmasters.com/blog/feed/
+    homepage: https://frontendmasters.com/blog/
+    method: rss
+    collector: rss
+    categories: [web-design, programming]
+    trust_score: 0.85
+    priority: 6
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 10 mục, 3 mục/7 ngày; kỹ thuật CSS/JS có demo" }
+
+  - id: webkit-blog
+    name: WebKit Blog
+    domain: webkit.org
+    url: https://webkit.org/feed/
+    homepage: https://webkit.org/blog/
+    method: rss
+    collector: rss
+    categories: [web-design]
+    trust_score: 0.92
+    priority: 5
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 10 mục; tính năng CSS/HTML mới trong Safari (nguồn gốc)" }
+
+  - id: ishadeed
+    name: Ahmad Shadeed
+    domain: ishadeed.com
+    url: https://ishadeed.com/feed.xml
+    homepage: https://ishadeed.com/
+    method: rss
+    collector: rss
+    categories: [web-design]
+    trust_score: 0.86
+    priority: 5
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 40 mục; bài phân tích CSS bố cục chuyên sâu" }
+
+  - id: josh-comeau
+    name: Josh W. Comeau
+    domain: joshwcomeau.com
+    url: https://www.joshwcomeau.com/rss.xml
+    homepage: https://www.joshwcomeau.com/
+    method: rss
+    collector: rss
+    categories: [web-design, programming]
+    trust_score: 0.86
+    priority: 4
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 40 mục, mục mới nhất 2026-12-01; hướng dẫn CSS/React tương tác" }
+
+
+  # ---------------------------------------------------------------------------
+  # Lập trình & công nghệ số (bổ sung 2027-01)
+  # ---------------------------------------------------------------------------
+  - id: real-python
+    name: Real Python
+    domain: realpython.com
+    url: https://realpython.com/atom.xml
+    homepage: https://realpython.com/
+    method: rss
+    collector: rss
+    categories: [programming]
+    trust_score: 0.86
+    priority: 6
+    options: { max_items: 20 }
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 40 mục, 20 mục/7 ngày; hướng dẫn Python có mã" }
+
+  - id: infoq
+    name: InfoQ
+    domain: infoq.com
+    url: https://feed.infoq.com/
+    homepage: https://www.infoq.com/
+    method: rss
+    collector: rss
+    categories: [programming, tech-perspectives]
+    trust_score: 0.84
+    priority: 6
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 15 mục/7 ngày; kiến trúc phần mềm, AI engineering" }
+
+  - id: martin-fowler
+    name: Martin Fowler
+    domain: martinfowler.com
+    url: https://martinfowler.com/feed.atom
+    homepage: https://martinfowler.com/
+    method: rss
+    collector: rss
+    categories: [programming, tech-perspectives]
+    trust_score: 0.92
+    priority: 6
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 30 mục, mục mới nhất 2026-12-21; kiến trúc & thực hành phần mềm (có loạt bài về AI coding)" }
+
+  - id: pragmatic-engineer
+    name: The Pragmatic Engineer
+    domain: newsletter.pragmaticengineer.com
+    url: https://newsletter.pragmaticengineer.com/feed
+    homepage: https://newsletter.pragmaticengineer.com/
+    method: rss
+    collector: rss
+    categories: [programming, tech-perspectives]
+    trust_score: 0.88
+    priority: 6
+    paywall: true
+    fetch_full_text: false
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 20 mục; một phần bài dành cho người trả phí — chỉ dùng phần công khai" }
+
+  - id: cloudflare-blog
+    name: Cloudflare Blog
+    domain: blog.cloudflare.com
+    url: https://blog.cloudflare.com/rss/
+    homepage: https://blog.cloudflare.com/
+    method: rss
+    collector: rss
+    categories: [programming, ai-tools]
+    trust_score: 0.88
+    priority: 5
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 20 mục, mục mới nhất 2026-12-23; kỹ thuật hạ tầng web, sự cố có postmortem" }
+
+  - id: vercel-blog
+    name: Vercel Blog
+    domain: vercel.com
+    url: https://vercel.com/atom
+    homepage: https://vercel.com/blog
+    method: rss
+    collector: rss
+    categories: [programming, web-design]
+    trust_score: 0.82
+    priority: 4
+    options: { max_items: 20 }
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 40 mục, 3 mục/7 ngày; Next.js, AI SDK (có nội dung quảng bá sản phẩm riêng)" }
+
+  - id: typescript-blog
+    name: TypeScript Blog
+    domain: devblogs.microsoft.com
+    url: https://devblogs.microsoft.com/typescript/feed/
+    homepage: https://devblogs.microsoft.com/typescript/
+    method: rss
+    collector: rss
+    categories: [programming, web-design]
+    trust_score: 0.95
+    priority: 5
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 10 mục; thông báo phiên bản TypeScript (nguồn gốc)" }
+
+  - id: go-blog
+    name: The Go Blog
+    domain: go.dev
+    url: https://go.dev/blog/feed.atom
+    homepage: https://go.dev/blog/
+    method: rss
+    collector: rss
+    categories: [programming]
+    trust_score: 0.95
+    priority: 4
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 10 mục; nguồn gốc ngôn ngữ Go" }
+
+  - id: rust-blog
+    name: Rust Blog
+    domain: blog.rust-lang.org
+    url: https://blog.rust-lang.org/feed.xml
+    homepage: https://blog.rust-lang.org/
+    method: rss
+    collector: rss
+    categories: [programming]
+    trust_score: 0.95
+    priority: 4
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 10 mục; nguồn gốc ngôn ngữ Rust" }
+
+  - id: vscode-blog
+    name: Visual Studio Code Blog
+    domain: code.visualstudio.com
+    url: https://code.visualstudio.com/feed.xml
+    homepage: https://code.visualstudio.com/blogs
+    method: rss
+    collector: rss
+    categories: [programming, ai-tools]
+    trust_score: 0.92
+    priority: 5
+    options: { max_items: 20 }
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 40 mục; cập nhật VS Code & Copilot (nguồn gốc)" }
+
+  - id: jetbrains-blog
+    name: JetBrains Blog
+    domain: blog.jetbrains.com
+    url: https://blog.jetbrains.com/feed/
+    homepage: https://blog.jetbrains.com/
+    method: rss
+    collector: rss
+    categories: [programming, ai-tools]
+    trust_score: 0.85
+    priority: 4
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 12 mục; IDE, ngôn ngữ, AI coding" }
+
+  - id: viblo
+    name: Viblo
+    domain: viblo.asia
+    url: https://viblo.asia/rss
+    homepage: https://viblo.asia/
+    method: rss
+    collector: rss
+    categories: [programming, ai-tools]
+    language: vi
+    trust_score: 0.65
+    priority: 5
+    options: { max_items: 25 }
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 40 mục/7 ngày; cộng đồng lập trình tiếng Việt — bài do người dùng viết, cần đối chiếu nguồn gốc" }
+
+
+  # ---------------------------------------------------------------------------
+  # Góc nhìn & phân tích công nghệ (bổ sung 2027-01)
+  # ---------------------------------------------------------------------------
+  - id: stratechery
+    name: Stratechery
+    domain: stratechery.com
+    url: https://stratechery.com/feed/
+    homepage: https://stratechery.com/
+    method: rss
+    collector: rss
+    categories: [tech-perspectives]
+    trust_score: 0.88
+    priority: 5
+    paywall: true
+    fetch_full_text: false
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 10 mục; phân tích chiến lược công nghệ — phần lớn bài cập nhật là trả phí, chỉ dùng phần công khai" }
+
+  - id: ieee-spectrum-ai
+    name: IEEE Spectrum — AI
+    domain: spectrum.ieee.org
+    url: https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss
+    homepage: https://spectrum.ieee.org/topic/artificial-intelligence/
+    method: rss
+    collector: rss
+    categories: [ai-news, tech-perspectives]
+    trust_score: 0.9
+    priority: 6
+    verification: { status: verified, checked_at: "2027-01-01", note: "HTTP 200, robots cho phép; 30 mục, 6 mục/7 ngày; phân tích AI có kiểm chứng kỹ thuật" }

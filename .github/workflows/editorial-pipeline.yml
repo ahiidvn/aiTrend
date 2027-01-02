@@ -1,0 +1,215 @@
+# =============================================================================
+# aHí Editorial Intelligence — pipeline biên tập tự động
+# Lịch: 1 lần/ngày lúc 17:00 giờ Việt Nam (UTC+7) = 10:00 UTC.
+# GitHub Actions không đảm bảo khởi chạy đúng từng phút (có thể trễ hoặc bỏ lỡ khi tải cao);
+# pipeline tự ghi nhận độ trễ/lịch bị bỏ lỡ vào báo cáo và Job Summary.
+# =============================================================================
+name: Editorial Pipeline
+
+on:
+  schedule:
+    - cron: "0 10 * * *"
+  workflow_dispatch:
+    inputs:
+      category:
+        description: "Danh mục (id trong config/categories.yaml) — 'all' = tất cả"
+        type: choice
+        default: all
+        options: [all, web-design, blogger, ai-news, ai-tools, prompt-engineering, programming, useful-apps, tech-stories, tech-perspectives]
+      track:
+        description: "Tuyến nội dung (id trong config/tracks.yaml) — 'auto' = chia suất theo tracks.yaml"
+        type: choice
+        default: auto
+        options: [auto, daily-news, blogger-template, ai-prompt-automation, programming-tech, ahi-perspective]
+      target_date:
+        description: "Ngày mục tiêu YYYY-MM-DD (để trống = hôm nay theo Asia/Ho_Chi_Minh)"
+        type: string
+        default: ""
+      max_articles:
+        description: "Số bài tối đa (0-6)"
+        type: choice
+        default: "6"
+        options: ["6", "5", "4", "3", "2", "1", "0"]
+      gemini_model:
+        description: "Model Gemini ưu tiên ('auto' = theo thứ tự trong config/providers.yaml; hết hạn mức -> model kế tiếp)"
+        type: choice
+        default: auto
+        options: [auto, gemini-helium, gemini-4-hydrogen, gemini-3.8-flash, gemini-3.6-flash, gemini-3-flash-preview, gemini-3.5-flash-lite, gemini-3.1-flash-lite]
+      dry_run:
+        description: "Dry-run: thu thập & xếp hạng, không gọi AI, không ghi/commit kết quả"
+        type: boolean
+        default: false
+      research_only:
+        description: "Research-only: chỉ nghiên cứu, không viết bài"
+        type: boolean
+        default: false
+
+# Mặc định không cấp quyền nào; job cần commit mới được cấp contents: write.
+permissions: {}
+
+# Không cho hai lần chạy cùng ghi dữ liệu; lần sau chờ lần trước xong (không hủy giữa chừng).
+concurrency:
+  group: editorial-pipeline-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  editorial:
+    name: Collect → Rank → Research → Write → Publish drafts
+    runs-on: ubuntu-24.04
+    # Đủ cho 6 bài với Gemini free tier (giới hạn RPM); bước viết tự dừng nhận chủ đề mới sau
+    # run.generate_budget_minutes (90 phút) / run.total_budget_minutes (120 phút tính từ lúc thu thập) để các bước
+    # dọn dẹp/commit luôn kịp chạy.
+    timeout-minutes: 150
+    permissions:
+      contents: write   # commit output/ và data/history
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+      # Đặt trong Settings > Variables (không phải secrets).
+      MAX_ARTICLES_PER_RUN: ${{ vars.MAX_ARTICLES_PER_RUN || '6' }}
+      MAX_RETRIES: ${{ vars.MAX_RETRIES || '3' }}
+      # Tham số chạy (workflow_dispatch); lịch tự động dùng mặc định.
+      IN_CATEGORY: ${{ inputs.category != 'all' && inputs.category || '' }}
+      IN_TRACK: ${{ inputs.track != 'auto' && inputs.track || '' }}
+      IN_DATE: ${{ inputs.target_date || '' }}
+      IN_MAX: ${{ inputs.max_articles || '' }}
+      # Model Gemini ưu tiên: tham số chạy tay > biến GEMINI_MODEL (Settings > Variables) > thứ tự trong providers.yaml.
+      GEMINI_MODEL: ${{ inputs.gemini_model != 'auto' && inputs.gemini_model || vars.GEMINI_MODEL }}
+      IN_DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+      IN_RESEARCH_ONLY: ${{ inputs.research_only && 'true' || 'false' }}
+      IN_TRIGGER: ${{ github.event_name }}
+      IN_SCHEDULE: ${{ github.event.schedule || '' }}
+      IN_RUN_ATTEMPT: ${{ github.run_attempt }}
+    steps:
+      - name: "1. Checkout repository"
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Lấy đầu nhánh MỚI NHẤT, không phải commit của sự kiện: "Re-run" và lần chạy phải xếp hàng chờ
+          # (concurrency) vẫn giữ commit lúc kích hoạt -> sẽ thiếu bài/chỉ mục lịch sử của lần chạy trước.
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+
+      - name: "2. Thiết lập Python"
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-optional.txt
+
+      - name: "3. Cài đặt dependencies"
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: "3b. Khôi phục HTTP cache"
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: data/cache
+          key: http-cache-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: http-cache-
+
+      - name: "4. Load configuration & kiểm tra secrets"
+        id: config
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python -m src.main config check
+          python -m src.main providers check   # không in giá trị secret
+
+      - name: "5-6. Thu thập, chuẩn hóa, phân loại"
+        id: collect
+        timeout-minutes: 25
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          PRODUCTHUNT_TOKEN: ${{ secrets.PRODUCTHUNT_TOKEN }}
+        run: python -m src.main step collect --run-id "$RUN_ID" --no-lock --category="$IN_CATEGORY" --track="$IN_TRACK" --date="$IN_DATE" --max-articles="$IN_MAX" --dry-run="$IN_DRY_RUN" --research-only="$IN_RESEARCH_ONLY" --trigger="$IN_TRIGGER" --schedule="$IN_SCHEDULE" --run-attempt="$IN_RUN_ATTEMPT"
+
+      - name: "6-7. Chống trùng lặp & xếp hạng chủ đề"
+        id: rank
+        run: python -m src.main step rank --run-id "$RUN_ID" --no-lock --category="$IN_CATEGORY" --track="$IN_TRACK" --date="$IN_DATE" --max-articles="$IN_MAX" --dry-run="$IN_DRY_RUN" --research-only="$IN_RESEARCH_ONLY" --trigger="$IN_TRIGGER"
+
+      - name: "8. Nghiên cứu tối đa 6 chủ đề"
+        id: research
+        timeout-minutes: 30
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
+          SEARXNG_BASE_URL: ${{ secrets.SEARXNG_BASE_URL }}
+        run: python -m src.main step research --run-id "$RUN_ID" --no-lock --date="$IN_DATE" --max-articles="$IN_MAX" --dry-run="$IN_DRY_RUN" --research-only="$IN_RESEARCH_ONLY" --trigger="$IN_TRIGGER"
+
+      - name: "9-11. Tạo, kiểm duyệt, xuất bài & cập nhật chỉ mục lịch sử"
+        id: generate
+        timeout-minutes: 115
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
+        run: |
+          python -m src.main step generate --run-id "$RUN_ID" --no-lock --date="$IN_DATE" --max-articles="$IN_MAX" --dry-run="$IN_DRY_RUN" --research-only="$IN_RESEARCH_ONLY" --trigger="$IN_TRIGGER"
+          python -m src.main recover   # bảo đảm chỉ mục lịch sử khớp với bài đã ghi
+
+      - name: "12. Xóa nội dung hết hạn (luôn chạy)"
+        if: always()
+        run: |
+          # --run-id: lưu kết quả cho bước 13 (finalize dùng lại, không dọn lần hai -> báo cáo đúng số mục đã xóa)
+          if [ "$IN_DRY_RUN" = "true" ]; then python -m src.main retention --dry-run --run-id "$RUN_ID"; else python -m src.main retention --run-id "$RUN_ID"; fi
+
+      - name: "13. Cập nhật index.json, dashboard & báo cáo (luôn chạy)"
+        if: always()
+        run: |
+          # Bước bị hủy (cancelled: hủy tay hoặc quá timeout) cũng tính là lỗi để báo cáo không ghi "success".
+          FAILED=""
+          for s in "config:${{ steps.config.outcome }}" "collect:${{ steps.collect.outcome }}" "rank:${{ steps.rank.outcome }}" "research:${{ steps.research.outcome }}" "generate:${{ steps.generate.outcome }}"; do
+            case "${s#*:}" in
+              failure|cancelled) FAILED="${FAILED:+$FAILED,}${s%%:*}(${s#*:})" ;;
+            esac
+          done
+          python -m src.main step finalize --run-id "$RUN_ID" --no-lock --date="$IN_DATE" --dry-run="$IN_DRY_RUN" --research-only="$IN_RESEARCH_ONLY" --trigger="$IN_TRIGGER" --failed-step="$FAILED"
+
+      - name: "14. Commit & push kết quả (không force-push)"
+        if: always() && env.IN_DRY_RUN != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A output data/history data/state
+          if git diff --cached --quiet; then
+            echo "Không có thay đổi để commit."
+            exit 0
+          fi
+          git commit -q -m "chore(editorial): kết quả lần chạy ${RUN_ID} [skip ci]"
+          # Nhánh có commit mới trong lúc chạy -> rebase lên đầu nhánh. Xung đột chỉ có thể ở dữ liệu do pipeline
+          # sinh ra: giữ bản của lần chạy này (khi rebase, "--theirs" = commit đang áp dụng lại), dòng của
+          # data/history/*.jsonl được gộp tự động (merge=union trong .gitattributes), rồi dựng lại index.json và
+          # dashboard từ cây đã gộp để không mất bài của bên nào. Rebase dở dang luôn được hủy trước lần thử sau.
+          for attempt in 1 2 3; do
+            if ! git pull --rebase --autostash origin "${GITHUB_REF_NAME}"; then
+              echo "::warning::Xung đột khi rebase (lần ${attempt}) — giữ bản của lần chạy này cho tệp xung đột."
+              while [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; do
+                git diff --name-only --diff-filter=U -z | while IFS= read -r -d '' f; do
+                  if git checkout --theirs -- "$f" 2>/dev/null; then git add -- "$f" || true; else git rm -q -f --ignore-unmatch -- "$f" || true; fi
+                done
+                if ! GIT_EDITOR=true git rebase --continue; then
+                  git rebase --abort || true
+                  break
+                fi
+              done
+            fi
+            python -m src.main index || echo "::warning::Không dựng lại được index/dashboard sau khi rebase."
+            git add -A output
+            git diff --cached --quiet || git commit -q --amend --no-edit
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            sleep $((attempt * 10))
+          done
+          echo "::error::Không push được sau 3 lần thử. Không force-push để tránh ghi đè lịch sử Git."
+          exit 1
+
+      - name: "15. GitHub Actions Job Summary"
+        if: always()
+        run: python -m src.main summary --run-id "$RUN_ID"

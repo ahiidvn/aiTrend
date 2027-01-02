@@ -1,0 +1,8 @@
+# Chuẩn hóa xuống dòng LF trong repository (tránh diff "toàn tệp" khi sửa trên Windows)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+
+# Chỉ mục lịch sử chỉ được nối thêm dòng: khi hai lần chạy cùng ghi, gộp cả hai phía (không xung đột rebase)
+data/history/*.jsonl merge=union

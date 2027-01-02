@@ -1,0 +1,192 @@
+# =============================================================================
+# aHí Editorial Intelligence — cấu hình chung
+# Các giá trị có thể bị ghi đè bởi biến môi trường (xem .env.example):
+#   MAX_ARTICLES_PER_RUN, MAX_RETRIES
+# =============================================================================
+
+project:
+  name: "aHí Editorial Intelligence"
+  author: "aHí"
+  website: "https://www.ahi.id.vn"
+  website_domain: "ahi.id.vn"
+  slogan: "Tôi viết mình vào những điều biết chạy."
+  mission: "Chia sẻ kiến thức, xây dựng công cụ và mang đến những góc nhìn hữu ích về công nghệ."
+  language: "vi"
+  timezone: "Asia/Ho_Chi_Minh"
+
+run:
+  max_articles_per_run: 6          # ENV: MAX_ARTICLES_PER_RUN (trần cứng: 6 — MAX_ARTICLES_CAP)
+  # Chủ đề CHỈ được chọn từ bài xuất bản trong N giờ trước thời điểm chạy. Cửa sổ tính theo
+  # thời điểm chạy thực tế, nên đổi giờ chạy (cron trong editorial-pipeline.yml) không cần sửa gì ở đây.
+  # Nguồn tham khảo/làm rõ ở bước nghiên cứu thì không giới hạn ngày.
+  window_hours: 24
+  max_items_per_source: 30
+  lock_stale_minutes: 120
+  # Bước viết bài không bắt đầu chủ đề mới sau số phút này (job Actions có timeout 150 phút, bước viết 115 phút;
+  # QA: 5-26 phút cho 2-3 bài, tệ nhất ~42 phút -> 6 bài cần ~60-90 phút); chủ đề
+  # còn lại được liệt kê trong data/state/pending-topics.json (chỉ để theo dõi). Chúng chưa vào lịch sử nên
+  # chạy tay lại trong ngày thì được thu thập/xếp hạng lại như chủ đề mới (nếu vẫn nằm trong cửa sổ 24 giờ).
+  generate_budget_minutes: 90
+  # Trần tổng tính từ lúc bắt đầu thu thập: timeout các bước collect 25 + research 30 + generate 115 phút cộng lại
+  # vượt timeout 150 phút của job — bước viết không bắt đầu chủ đề mới khi cả lần chạy đã quá số phút này, để
+  # retention/finalize/commit luôn kịp chạy.
+  total_budget_minutes: 120
+  # Cảnh báo khi lần chạy theo lịch bắt đầu trễ hơn số phút này so với giờ trong cron.
+  schedule_delay_warning_minutes: 30
+
+http:
+  user_agent: "aHiEditorialBot/1.0 (+https://www.ahi.id.vn; editorial research; respects robots.txt)"
+  timeout_seconds: 20
+  connect_timeout_seconds: 10
+  max_retries: 3                   # ENV: MAX_RETRIES
+  backoff_base_seconds: 1.5
+  backoff_max_seconds: 30
+  default_min_interval_seconds: 1.0   # giãn cách tối thiểu giữa 2 request cùng domain
+  respect_robots_txt: true
+  robots_cache_hours: 24
+  cache_ttl_minutes: 50            # cache HTTP (ETag/Last-Modified được tái sử dụng)
+  cache_max_age_hours: 48          # retention xóa cache cũ hơn mức này
+  max_response_bytes: 6000000
+  block_private_networks: true     # chống SSRF khi fetch URL lấy từ nội dung bên ngoài
+
+ai:
+  # AI: CHỈ Gemini API free tier (config/providers.yaml). Không có provider trả phí hay dịch vụ AI khác.
+  max_retries: 3                   # ENV: MAX_RETRIES
+  # full    : 7 stage, mỗi stage một request
+  # economy : gộp Stage 1-3 và Stage 5-7 để tiết kiệm quota (vẫn giữ output riêng từng stage)
+  # auto    : tự chọn theo quota còn lại
+  stage_mode: auto
+  max_revisions: 2                 # số lần AI được sửa bài tối đa
+  tokens_per_word_vi: 1.8          # ước lượng token đầu ra cho tiếng Việt (bảo thủ)
+  chars_per_token: 3.2             # ước lượng token đầu vào
+  request_timeout_seconds: 180
+
+research:
+  min_sources: 3
+  min_sources_to_write: 2          # ít hơn -> chuyển sang chủ đề dự phòng, không viết bài thiếu căn cứ
+  max_sources: 8
+  max_chars_per_source: 7000       # phần văn bản đưa vào prompt cho mỗi nguồn (Researcher/Strategist)
+  writer_chars_per_source: 2500    # trích đoạn nguồn thật cho Expert Writer (tự giảm khi provider nhỏ)
+  review_chars_per_source: 1500    # trích đoạn cho Critical/Quality Reviewer để phát hiện bài dịch/viết lại
+  code_samples_max_chars: 12000    # code/prompt mẫu nguyên văn (mã C#) đưa cho Strategist/Writer/Reviewer
+  excerpt_chars: 400               # đoạn trích được lưu trong research.json
+  max_outbound_links_per_source: 25
+  use_hn_search: true
+  use_news_search: true            # bài của các báo khác về cùng sự kiện (Bing News RSS, miễn phí, không cần key)
+  use_github_search: true
+  # Wikipedia: robots.txt của wikipedia.org chặn /w/ và /api/ với crawler chung -> mặc định tắt.
+  use_wikipedia: false
+  wikipedia_languages: ["en", "vi"]
+  web_search_provider: none        # none | brave | searxng (cần cấu hình key/URL)
+  preferred_source_domains:        # nguồn gốc / tài liệu chính thức được ưu tiên
+    - github.com
+    - arxiv.org
+    - developer.mozilla.org
+    - web.dev
+    - developer.chrome.com
+    - developers.google.com
+    - docs.python.org
+    - openai.com
+    - platform.openai.com
+    - anthropic.com
+    - docs.anthropic.com
+    - ai.google.dev
+    - deepmind.google
+    - blog.google
+    - huggingface.co
+    - microsoft.com
+    - nvidia.com
+    - w3.org
+    - whatwg.org
+    - nodejs.org
+    - react.dev
+    - python.org
+  blocked_domains:                 # không dùng làm nguồn nghiên cứu
+    - facebook.com
+    - x.com
+    - twitter.com
+    - instagram.com
+    - tiktok.com
+    - pinterest.com
+    - linkedin.com
+
+editorial:
+  word_count_min: 1800
+  word_count_max: 3000
+  meta_description_min: 140
+  meta_description_max: 149
+  title_preferred_min: 45
+  title_preferred_max: 65
+  quality_threshold: 85            # Quality Score tối thiểu để đạt trạng thái draft
+  reject_below: 60                 # dưới ngưỡng này -> rejected (thay vì needs_review)
+  max_list_ratio: 0.30             # tỉ lệ dòng bullet/đoạn tối đa (văn phong aHí)
+  max_single_sentence_paragraph_ratio: 0.35
+  verbatim_ngram_size: 8           # n-gram dùng phát hiện sao chép nguyên văn
+  max_verbatim_overlap_ratio: 0.06
+  max_quote_words: 60
+  # Chống "viết lại/thuật lại tin": tỉ lệ đoạn phân tích (không mang mã dữ kiện) tối thiểu và
+  # tỉ trọng tối đa một nguồn được dựa vào (khi có >= 3 nguồn xác minh).
+  min_analysis_ratio: 0.35
+  max_source_dominance: 0.6
+  samples_max_chars: 6000          # lượng văn bản mẫu editorial-samples đưa vào prompt
+  default_status: draft            # mọi bài đầu ra chỉ là draft hoặc needs_review
+  ai_disclosure:
+    enabled: true
+    text: "Bài viết được aHí biên tập với sự hỗ trợ của công cụ AI trong khâu nghiên cứu và soạn thảo; các nguồn tham khảo được liệt kê ở cuối bài."
+
+deduplication:
+  # Ngưỡng được hiệu chỉnh 2026-11-30 bằng `python -m src.main dedup calibrate` trên
+  # tests/fixtures/dedup_pairs.jsonl (30 cặp có nhãn): tiêu đề 75 -> precision 1.0, recall 0.8
+  # (điểm không báo trùng sai thấp nhất là 70, giữ biên an toàn); cosine 0.72 -> precision 1.0.
+  # Bổ sung cặp thực tế của bạn vào tập dữ liệu rồi chạy lại lệnh để hiệu chỉnh tiếp.
+  recent_days: 3
+  title_fuzzy_threshold: 75        # 0-100 (rapidfuzz, chống "tập con" và khác số phiên bản)
+  cosine_duplicate_threshold: 0.72 # TF-IDF cosine: >= ngưỡng -> trùng chủ đề
+  cosine_related_threshold: 0.40   # >= ngưỡng -> liên quan (có thể là bài cập nhật)
+  simhash_max_distance: 6          # Hamming distance tối đa (64-bit) coi là gần trùng (nội dung dài)
+  entity_overlap_threshold: 0.6
+  update_min_days: 1               # sự kiện mới hơn bài cũ ít nhất N ngày mới xét "cập nhật"
+  update_min_new_terms_ratio: 0.45
+  # Cùng chủ đề HẸP (tên sản phẩm/công nghệ ngách, vd. "WebMCP") với bài đã viết trong N ngày gần đây: không
+  # viết thêm trừ khi là bài cập nhật thật (phiên bản mới / nhiều thực thể, khái niệm mới). 0 = tắt.
+  narrow_repeat_days: 5
+  # Chủ đề bị Topic Analyst loại chỉ chặn trong N ngày (sau đó được xét lại nếu tin xuất hiện lại); bài đã viết vẫn
+  # chặn vĩnh viễn. 0 = không hết hạn.
+  rejected_expiry_days: 14
+  semantic:
+    enabled: false                 # ENV: AHI_SEMANTIC_DEDUP=true (cần sentence-transformers)
+    model: "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+    threshold: 0.86
+  clustering:
+    title_fuzzy_threshold: 84
+    cosine_threshold: 0.48
+    min_shared_entities: 2
+    max_hours_apart: 72
+
+retention:
+  keep_days: 3                     # hôm nay + 2 ngày trước (Asia/Ho_Chi_Minh)
+  staging_max_age_minutes: 60
+
+site_index:
+  feed_url: "https://www.ahi.id.vn/feeds/posts/default?alt=json"
+  sitemap_url: "https://www.ahi.id.vn/sitemap.xml"
+  refresh_hours: 12
+  max_posts: 500
+  internal_link_min_similarity: 0.08
+  max_internal_links: 3
+
+paths:
+  output_dir: output
+  articles_dir: output/articles
+  research_dir: output/research
+  reports_dir: output/reports
+  staging_dir: output/.staging
+  index_file: output/index.json
+  dashboard_file: output/dashboard.html
+  dashboard_md_file: output/README.md   # bảng tin Markdown — GitHub hiển thị khi mở thư mục output/
+  data_dir: data
+  history_dir: data/history
+  cache_dir: data/cache
+  state_dir: data/state
+  prompts_dir: prompts
+  samples_dir: editorial-samples

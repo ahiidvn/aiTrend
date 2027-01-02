@@ -1,0 +1,222 @@
+# =============================================================================
+# Hệ thống phân loại nội dung — có thể mở rộng
+# - So khớp không phân biệt hoa/thường nhưng PHÂN BIỆT dấu tiếng Việt: từ khóa có dấu chỉ khớp
+#   đúng từ đó ("kiện" ≠ "kiến"), từ khóa tiếng Anh không khớp từ Việt khác dấu ("seo" ≠ "sẹo",
+#   "go" ≠ "gỡ"). Viết từ khóa tiếng Việt CÓ DẤU. Riêng "ai" trong văn bản tiếng Việt chỉ khớp
+#   chữ viết hoa "AI" (vì "ai" = đại từ "ai").
+# - Mỗi danh mục có các nhóm từ khóa với trọng số; điểm = tổng trọng số khớp
+#   (tiêu đề nhân title_weight, tag nhân tag_weight, tóm tắt nhân summary_weight).
+# - TỪ KHÓA NEO vs NGỮ CẢNH: nhóm có weight >= 2.5 là từ khóa NEO (đặc trưng cho danh mục: "seo",
+#   "chatgpt", "css", "vụ kiện"...); nhóm weight < 2.5 là từ NGỮ CẢNH (chung chung: "google", "why",
+#   "vì sao", "câu chuyện", "ứng dụng"...) chỉ cộng thêm điểm. Một bài chỉ thuộc danh mục khi có
+#   >= 1 từ neo VÀ (>= 2 từ khóa khác nhau, ít nhất một trong tiêu đề) — hoặc nguồn chuyên về danh mục
+#   (<= 2 danh mục, trust >= 0.85) + từ khóa trong tiêu đề. Một từ chung chung không tạo ra chủ đề
+#   (trước đây "Why I can't sell you a €1 email inbox" thành tech-perspectives chỉ vì "why").
+#   Khi thêm từ khóa: từ cụ thể -> nhóm neo; từ dễ xuất hiện trong mọi loại tin -> nhóm ngữ cảnh.
+# - priority: hệ số ưu tiên của danh mục khi xếp hạng (0.5 - 1.5).
+# - practical_weight: mức "giá trị thực tiễn" mặc định của danh mục (0-1).
+# - blogger_labels: nhãn gợi ý khi đăng lên Blogger (nhãn đang dùng trên ahi.id.vn:
+#   "Góc nhìn của aHí", "Website và Blogger", "AI và Prompt").
+# - Bài dạng listicle ("8 Tips…"), truyện/hư cấu, quảng cáo/tài trợ, thông cáo giải thưởng, trang
+#   landing page sản phẩm được nhận diện trong src/ranking/quality.py (bị loại khi chọn chủ đề).
+# =============================================================================
+
+matching:
+  title_weight: 2.0
+  tag_weight: 1.5
+  summary_weight: 1.0
+  source_hint_bonus: 1.5     # cộng thêm khi danh mục nằm trong categories của nguồn
+  min_score: 2.5             # dưới ngưỡng -> không thuộc danh mục nào (bị loại)
+  max_score_for_relevance: 14  # điểm >= mức này được coi là liên quan tối đa (1.0)
+
+categories:
+  - id: web-design
+    name: Web Design
+    name_vi: Thiết kế website
+    priority: 1.15
+    practical_weight: 0.85
+    blogger_labels: ["Website và Blogger"]
+    keywords:
+      - weight: 3   # neo
+        terms: [css, html, "html5", "ui/ux", "ux design", "ui design", responsive, frontend, front-end,
+                "web design", "thiết kế web", "thiết kế website", "giao diện web", "core web vitals",
+                "web performance", "tốc độ tải trang", "view transitions", "container queries",
+                flexbox, "css grid", tailwind, "web accessibility", wcag, "web components",
+                "interaction to next paint", "largest contentful paint", "baseline 20", "web platform",
+                "design system", figma, lighthouse, pagespeed, devtools, webmcp, "web api", "web apis"]
+      - weight: 1.5  # ngữ cảnh
+        terms: [javascript, typescript, "css animation", svg, typography, "web font", browser, chromium, firefox,
+                safari, "landing page", "dark mode", "web vitals", "website", chrome, "trình duyệt"]
+    negative: ["spider web", "web3"]
+
+  - id: blogger
+    name: Blogger
+    name_vi: Blogger & SEO
+    priority: 1.2
+    practical_weight: 0.9
+    blogger_labels: ["Website và Blogger"]
+    keywords:
+      - weight: 3.5  # neo
+        terms: [blogger, blogspot, "blogger template", "template blogger", "theme blogger",
+                "google search central", "search console", "core update", "seo", "structured data",
+                "schema markup", "rich results", "sitemap", "robots.txt", "lập chỉ mục",
+                "google discover", "ai overviews", "ai mode", "ai search", "helpful content", "e-e-a-t",
+                "spam policy", "spam update", "search ranking", "search rankings", "googlebot"]
+      - weight: 1.5  # ngữ cảnh
+        terms: ["xml template", widget, "page experience", "canonical", "backlink", "keyword",
+                "từ khóa", "thứ hạng", "ranking", "ranks", "serp", "search engine", "blog", "adsense", "indexing",
+                "thủ thuật blogger", "blogger tips", "tốc độ tải trang", "page speed", "pagespeed", "lazy load",
+                google, "documentation", "web pages"]
+    negative: []
+
+  - id: ai-news
+    name: AI News
+    name_vi: Tin tức AI
+    priority: 1.1
+    practical_weight: 0.55
+    blogger_labels: ["AI và Prompt", "Góc nhìn của aHí"]
+    keywords:
+      - weight: 3  # neo
+        terms: [openai, chatgpt, gemini, claude, anthropic, deepmind, "google ai", "gpt-",
+                "large language model", llm, "mô hình ngôn ngữ", "trí tuệ nhân tạo",
+                "artificial intelligence", "generative ai", "ai tạo sinh", "frontier model",
+                "model release", "ra mắt mô hình", llama, mistral, deepseek, qwen, grok,
+                "hugging face", nvidia, "ai safety", "an toàn ai", "agi", "ai model", "mô hình ai",
+                "ai chatbot", "chatbot ai", "ai chip", "chip ai", "ai agent", "tác nhân ai", "ai agents", "llms",
+                "ai models", "chatbots", "ai chatbots", "edge ai", "on-device ai", "machine learning", "học máy"]
+      - weight: 2.5  # neo (viết tắt AI: chỉ khớp chữ hoa "AI" trong văn bản tiếng Việt)
+        terms: [" ai "]
+      - weight: 1.5  # ngữ cảnh
+        terms: [benchmark, multimodal, "đa phương thức", reasoning, "suy luận", "gpu", "data center",
+                "trung tâm dữ liệu", "regulation", "quy định ai", "copyright", "bản quyền", chatbot, "encrypted", "mã hóa"]
+    negative: []
+
+  - id: ai-tools
+    name: AI Tools
+    name_vi: Công cụ AI
+    priority: 1.1
+    practical_weight: 0.9
+    blogger_labels: ["AI và Prompt"]
+    keywords:
+      - weight: 3  # neo
+        terms: ["ai tool", "ai tools", "công cụ ai", copilot, "github copilot", cursor, "claude code", codex,
+                "notebooklm", perplexity, "ai assistant", "trợ lý ai", "ai app", "ứng dụng ai",
+                "text-to-image", "text-to-video", "image generation", "tạo ảnh", "tạo video",
+                "ai coding", "lập trình bằng ai", "ollama", "lm studio", "comfyui", "stable diffusion",
+                "midjourney", "sora", "veo", "nano banana", "ai extension", lovable, replit, "bolt.new",
+                "vibe coding", "vibe-coding", vibecode, windsurf, antigravity, "gemini cli", "codex cli", devin, n8n,
+                zapier, "coding agent", "coding agents", "ai skill", "agent skill", capcut, heygen, elevenlabs,
+                "kling ai", runwayml, "make.com", "workflow automation"]
+      - weight: 1.5  # ngữ cảnh
+        terms: ["productivity", "năng suất", "workflow", "automation", "tự động hóa", "plugin",
+                "integration", "tích hợp", "open-weight", "local model", "chạy local", "api", "linter",
+                "học tập", "giáo dục", "education", "students", "sáng tạo", "creative", "thiết kế bằng ai",
+                "văn phòng", "công việc"]
+    negative: []
+
+  - id: prompt-engineering
+    name: Prompt Engineering
+    name_vi: Prompt AI
+    priority: 1.2
+    practical_weight: 1.0
+    blogger_labels: ["AI và Prompt"]
+    keywords:
+      - weight: 3.5  # neo
+        terms: [prompt, "prompt engineering", "viết prompt", "câu lệnh ai", "system prompt",
+                "ai agent", "agentic", "ai workflow", "context engineering", "few-shot",
+                "chain-of-thought", "function calling", "tool use", "mcp", "model context protocol",
+                "rag", "retrieval-augmented", "structured output", "agent sdk", "mẫu prompt", "image prompt",
+                "video prompt", "multi-agent", webmcp, "deep agents", langchain, langgraph, "prompt chain",
+                "prompt chaining", "chuỗi prompt", "prompt template", "ai video ad", "ai marketing",
+                "ai copywriting"]
+      - weight: 1.5  # ngữ cảnh
+        terms: ["instruction", "hướng dẫn ai", "template", "evaluation", "eval", "orchestration", agents,
+                "tạo hình ảnh", "image generation", "tạo video", "video generation", "lập trình bằng ai",
+                "ai coding", "vibe coding", tiktok, "short-form video", "video ngắn", "quảng cáo",
+                "kịch bản", "storyboard", "content marketing"]
+    negative: ["prompt payment"]
+
+  - id: programming
+    name: Programming
+    name_vi: Lập trình
+    priority: 1.05
+    practical_weight: 0.95
+    blogger_labels: ["Lập trình"]
+    keywords:
+      - weight: 3  # neo
+        terms: [python, javascript, typescript, sql, algorithm, "thuật toán",
+                "software architecture", "kiến trúc phần mềm", "lập trình", programming,
+                "lập trình viên", golang, "go language", "go programming", "go module",
+                "node.js", nodejs, "react.js", reactjs, "react native", "react hooks", "react component", "next.js",
+                django, fastapi, flask, postgres, sqlite, docker, kubernetes,
+                "release notes", refactor, "unit test", "ci/cd", "github actions", "vs code", compiler,
+                "c#", ".net", java, kotlin, swiftui, "swift language", "swift 6", php, laravel, vue, svelte, angular,
+                deno, "bun runtime", "bun.js", webassembly, "rust language", rustlang, "rust crate",
+                wasm, aws, azure, cloudflare, vercel, "linux kernel", "git", "data breach", credentials, malware,
+                ransomware, phishing, "zero-day", "cve", backdoor, backdoors, "rò rỉ dữ liệu", "lỗ hổng bảo mật"]
+      - weight: 1.5  # ngữ cảnh — từ đa nghĩa ("react to", "Taylor Swift", "rust belt", "bun") chỉ là ngữ cảnh
+        terms: ["code", "mã nguồn", "repository", "repo", "devops", "backend", "database",
+                "cơ sở dữ liệu", "security", "bảo mật", "vulnerability", "lỗ hổng", "performance",
+                "hiệu năng", "cli", "sdk", api, github, developer, developers, framework, library, "thư viện",
+                "open source", "mã nguồn mở", testing, "software", react, swift, rust, bun]
+    negative: []
+
+  - id: useful-apps
+    name: Useful Applications
+    name_vi: Ứng dụng hữu ích
+    priority: 0.95
+    practical_weight: 0.95
+    blogger_labels: ["Ứng dụng hữu ích"]
+    keywords:
+      - weight: 3  # neo
+        terms: ["open-source tool", "công cụ online", "online tool", "productivity tool", "công cụ miễn phí",
+                "free tool", "self-hosted", "browser extension", "tiện ích mở rộng", "automation tool",
+                "note-taking", "password manager", "launches on product hunt", "alternative to",
+                "office suite", "google docs", "spreadsheet", "phần mềm miễn phí", "ứng dụng miễn phí", "email client",
+                "mail client", "local-first", "open-source alternative", "macos app", "menu bar app", "desktop app",
+                "cli tool", "command-line tool", "markdown editor", debian, ubuntu, "linux mint", fedora]
+      - weight: 1.5  # ngữ cảnh
+        terms: ["phần mềm", software, "ứng dụng", app, apps, "windows", "macos", "linux", "android", "ios",
+                "extension", "utility", "tiện ích", "miễn phí", "free", "update", "cập nhật", "tính năng mới",
+                "new feature", docs, sheets, slides]
+    negative: ["app store revenue"]
+
+  - id: tech-stories
+    name: Technology Stories
+    name_vi: Câu chuyện công nghệ
+    priority: 0.9
+    practical_weight: 0.45
+    blogger_labels: ["Góc nhìn của aHí"]
+    keywords:
+      - weight: 2.5  # neo
+        terms: ["startup", "founder", "nhà sáng lập", "behind the scenes", "acquisition", "thâu tóm", "layoffs",
+                "sa thải", "big tech", "lawsuit", "vụ kiện", "khởi kiện", "kiện tụng", "bị kiện", "phản kiện",
+                "đơn kiện", "antitrust", "chống độc quyền", "gọi vốn", "funding round", "ipo",
+                iphone, ipad, macbook, "galaxy", "google pixel", "humanoid", "robot hình người", robotaxi, "xe tự lái",
+                "điện thoại gập", foldable, "bán dẫn", semiconductor, tsmc, "testify", "điều trần", gpu, vram, rtx,
+                "thị trường smartphone", "smartphone market"]
+      - weight: 1.2  # ngữ cảnh
+        terms: ["ceo", "câu chuyện", "story", "history", "lịch sử", "phía sau", "apple", "microsoft", "google",
+                "meta", "amazon", "samsung", "tesla", "spacex", "xiaomi", "huawei", "company", "công ty",
+                "doanh nghiệp", "thị trường", "market", "product", "sản phẩm", "innovation", "đổi mới", "launch",
+                "ra mắt", "chip", "smartphone", "điện thoại", robot, congress, "quốc hội"]
+    negative: []
+
+  - id: tech-perspectives
+    name: Technology Perspectives
+    name_vi: Góc nhìn công nghệ
+    priority: 1.0
+    practical_weight: 0.6
+    blogger_labels: ["Góc nhìn của aHí"]
+    keywords:
+      - weight: 2.5  # neo
+        terms: ["future of", "workforce", "thị trường lao động", "ethics", "đạo đức", "privacy", "quyền riêng tư",
+                "surveillance", "misinformation", "tin giả", "deepfake", "digital sovereignty", "chủ quyền số",
+                "chủ quyền dữ liệu", "data sovereignty", "regulation", "quy định", "nis2", "gdpr",
+                "ai act", "đạo luật ai"]
+      - weight: 1.2  # ngữ cảnh
+        terms: ["why", "vì sao", "tại sao", "opinion", "analysis", "phân tích", "góc nhìn", "perspective",
+                "trend", "xu hướng", "impact", "tác động", "ảnh hưởng", "việc làm", "jobs", "society", "xã hội",
+                "education", "giáo dục", "policy", "chính sách", "tương lai", "risk", "rủi ro", "debate",
+                "tranh cãi", "research", "nghiên cứu", "study", "survey", "khảo sát", "report", "báo cáo"]
+    negative: []

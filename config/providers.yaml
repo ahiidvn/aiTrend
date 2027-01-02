@@ -1,0 +1,85 @@
+# =============================================================================
+# AI Engine — CHỈ Google Gemini API, free tier
+#
+# Dự án chỉ gọi Gemini API (Google AI Studio) ở hạn mức miễn phí. Không có provider trả phí hay dịch vụ AI
+# khác; schema cấu hình chỉ chấp nhận protocol: gemini và cost_model: free_tier.
+# Free tier chỉ thật sự miễn phí khi GEMINI_API_KEY thuộc một Google Cloud project KHÔNG bật billing.
+#
+# model: "auto" = dùng model đầu tiên trong model_preferences có trong danh sách model của API key
+#        (chuỗi thường = khớp chính xác; tiền tố "re:" = biểu thức chính quy). Có thể ghi đè bằng biến
+#        môi trường GEMINI_MODEL (khi đó vẫn tự chuyển model kế tiếp nếu model đó hết hạn mức ngày).
+#
+# model_limits: hạn mức THAM KHẢO từng model để kiểm tra trước khi gửi request. Hạn mức thực tế do Google quyết
+#               định và có thể thay đổi — hãy đối chiếu https://aistudio.google.com/rate-limit và chỉnh lại.
+#               Khi Google trả lỗi hết quota, router đánh dấu model "exhausted" tới thời điểm reset.
+# =============================================================================
+
+routing:
+  circuit_breaker_failures: 3       # lỗi liên tiếp trước khi tạm ngưng provider trong lần chạy
+  rpm_wait_max_seconds: 65          # chờ tối đa khi chạm RPM trước khi chuyển model
+  # Model quá tải (503 "high demand": thử lại N lần; timeout: không thử lại) được tạm tránh trong
+  # overload_cooldown_seconds và request chuyển sang model dự phòng kế tiếp. Khi MỌI model đều đang bị tạm tránh,
+  # router thử lại model hết hạn tạm tránh sớm nhất thay vì bỏ cuộc.
+  overload_retries_with_fallback: 1
+  overload_cooldown_seconds: 600
+
+providers:
+  - id: gemini
+    name: Google Gemini API (Google AI Studio, free tier)
+    protocol: gemini
+    enabled: true
+    priority: 1
+    cost_model: free_tier
+    api_key_env: GEMINI_API_KEY
+    base_url: https://generativelanguage.googleapis.com/v1beta
+    model: auto
+    model_env: GEMINI_MODEL
+    model_preferences:
+      # Đúng thứ tự ưu tiên do chủ website chọn (02/01/2027): model mạnh trước, Flash-Lite (hạn mức ngày lớn) sau.
+      # Model hết hạn mức ngày (model_limits/429) hoặc quá tải (503) -> chuyển sang model kế tiếp.
+      # Model KHÔNG có trong danh sách này thì không bao giờ được gọi.
+      - gemini-helium
+      - gemini-4-hydrogen
+      - gemini-3.8-flash
+      - gemini-3.6-flash
+      - gemini-3-flash-preview
+      - gemini-3.5-flash-lite
+      - gemini-3.1-flash-lite
+    discover_models: true
+    context_window: 1000000
+    max_output_tokens: 16384
+    temperature: 0.6
+    supports_json_mode: true
+    timeout_seconds: 180
+    # Gemini không có hạn mức chung cho cả project: RPM/TPM/RPD tính theo project VÀ theo TỪNG model (model_limits).
+    limits: { rpm: null, rpd: null, tpm: null, tpd: null }
+    # Hạn mức free tier từng model (AI Studio -> Rate limit). RPD reset 0h giờ Thái Bình Dương. Router giãn request
+    # theo RPM/TPM của chính model (TPM chỉ tính token ĐẦU VÀO) và chuyển model kế tiếp khi model đủ RPD trong ngày.
+    # Tổng: 5 model mạnh x 20 RPD = 100 request/ngày + 2 model Flash-Lite x 500 RPD — đủ cho 6 bài/lần ở chế độ full.
+    # Khi Google trả 429, log ghi hạn mức thật đã áp dụng, ví dụ
+    #   "Gemini quota/rate limit [GenerateRequestsPerDayPerProjectPerModel-FreeTier=20 (gemini-3.8-flash)]".
+    # Kiểm tra: python -m src.main providers check
+    model_limits:
+      gemini-helium: { rpm: 5, tpm: 250000, rpd: 20 }            # ra mắt 18/12/2026
+      gemini-4-hydrogen: { rpm: 5, tpm: 250000, rpd: 20 }
+      gemini-3.8-flash: { rpm: 5, tpm: 250000, rpd: 20 }
+      gemini-3.6-flash: { rpm: 5, tpm: 250000, rpd: 20 }
+      gemini-3-flash-preview: { rpm: 5, tpm: 250000, rpd: 20 }
+      gemini-3.5-flash-lite: { rpm: 15, tpm: 250000, rpd: 500 }
+      gemini-3.1-flash-lite: { rpm: 15, tpm: 250000, rpd: 500 }
+    quota_reset_timezone: America/Los_Angeles
+    options:
+      # Gemini 3 trở đi: thinking_level (low | medium | high); null = mặc định của model.
+      thinking_level: null
+      thinking_budget: null
+      # Token "thinking" tính vào maxOutputTokens: chừa khoảng dư để bài dài không bị cắt (MAX_TOKENS); nếu vẫn bị
+      # cắt, router thử lại 1 lần với ngân sách gấp đôi (trong giới hạn outputTokenLimit của model).
+      output_headroom: 8192
+      tpm_counts: input              # TPM của Gemini đo token đầu vào
+      quota_per_model: true          # hết quota model này -> dùng model kế tiếp trong model_preferences
+      # Gemini 3+ (và các model đặt tên như gemini-helium): temperature đã bị deprecate -> không gửi.
+      omit_temperature_models: ["re:^gemini-(?:[3-9]|\\d{2,})(?:\\.\\d+)?-", "re:^gemini-helium", "re:-latest$"]
+    billing_note: >-
+      Free tier chỉ đúng khi API key thuộc Google Cloud project KHÔNG bật billing. Nếu bật
+      billing, request vượt free tier sẽ bị tính phí — tạo key ở project riêng không billing.
+    docs_url: https://ai.google.dev/gemini-api/docs/rate-limits

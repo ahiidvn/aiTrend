@@ -1,0 +1,19 @@
+# aHi Editorial Intelligence - runtime dependencies (pinned).
+# ASCII-only on purpose: pip on Windows reads this file with the system code page.
+httpx==0.29.0            # HTTP client (timeouts, redirects, size-limited streaming)
+feedparser==6.0.14       # RSS/Atom
+beautifulsoup4==4.15.0   # HTML, JSON-LD parsing; post-processing of published HTML
+lxml==6.2.1              # Fast parser for BeautifulSoup/trafilatura
+trafilatura==2.4.0       # Main-content extraction
+python-dateutil==4.0.0   # Standard date parsing (RFC 822/ISO 8601)
+dateparser==1.5.1        # Vietnamese/relative dates (already a trafilatura dependency)
+pydantic==2.14.4         # Data schemas & config validation
+PyYAML==6.0.4            # YAML config
+tenacity==9.2.1          # Retry + exponential backoff
+rapidfuzz==3.14.6        # Fuzzy title matching
+scikit-learn==1.9.1      # TF-IDF + cosine similarity
+Jinja2==3.1.6            # Prompt rendering (SandboxedEnvironment)
+Markdown==3.11.4         # Markdown -> HTML
+nh3==0.3.8               # HTML sanitizer (ammonia/Rust)
+python-dotenv==1.2.4     # Load .env for local runs
+tzdata==2026.6           # IANA time zones for Windows/minimal images

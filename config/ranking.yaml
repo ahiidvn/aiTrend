@@ -1,0 +1,76 @@
+# =============================================================================
+# Trend Intelligence & Ranking Engine
+# Trend Score (thang 100) = tổng có trọng số của các tín hiệu chuẩn hóa 0-1.
+# Tín hiệu thiếu dữ liệu ở MỌI chủ đề của lần chạy (vd. không tải được Google Trends) bị loại khỏi
+# phép tính và trọng số được phân bổ lại theo tỉ lệ cho các tín hiệu còn lại. Riêng Popularity khi
+# chỉ một số chủ đề có số liệu: chủ đề thiếu số liệu nhận mức TRUNG TÍNH = trung vị độ phổ biến của
+# các mục có số liệu trong lần chạy (không phải lượt xem/tương tác thật, không hiển thị như số liệu)
+# để "không có dữ liệu" không bao giờ thắng chủ đề có số liệu từ mức trung vị trở lên.
+# Mức đầy đủ dữ liệu (data_completeness, chỉ tính tín hiệu đo được) được ghi lại cùng điểm.
+# Không bao giờ ước đoán lượt xem/search volume.
+# =============================================================================
+
+weights:
+  popularity: 0.30
+  freshness: 0.20
+  topic_relevance: 0.15
+  source_authority: 0.10
+  cross_source_coverage: 0.10
+  practical_value: 0.10
+  search_demand: 0.05
+
+freshness:
+  half_life_hours: 18        # điểm giảm một nửa sau mỗi 18 giờ kể từ thời điểm xuất bản
+  undated_score: null        # bài không có ngày hợp lệ -> tín hiệu freshness bị coi là thiếu
+
+popularity:
+  # Chuẩn hóa theo từng nền tảng (không so sánh trực tiếp upvote với lượt xem):
+  # điểm = percentile của log1p(chỉ số chính) + secondary_weight * log1p(chỉ số phụ)
+  # trong cùng nền tảng; khi nền tảng có ít mục hơn min_cohort thì dùng thang log
+  # tuyệt đối với giá trị tham chiếu reference.
+  # weight: hệ số độ phủ (reach) của nền tảng — percentile 100% trong một cộng đồng nhỏ
+  # (ví dụ số bình luận của một trang tin) không tương đương top của Hacker News.
+  min_cohort: 5
+  platforms:
+    hackernews:   { primary: reactions, secondary: comments, secondary_weight: 0.5, reference: 400,    weight: 1.0 }
+    reddit:       { primary: reactions, secondary: comments, secondary_weight: 0.5, reference: 3000,   weight: 0.9 }
+    github:       { primary: stars,     secondary: forks,    secondary_weight: 0.3, reference: 1500,   weight: 0.8 }
+    producthunt:  { primary: reactions, secondary: comments, secondary_weight: 0.3, reference: 500,    weight: 0.8 }
+    devto:        { primary: reactions, secondary: comments, secondary_weight: 0.5, reference: 150,    weight: 0.7 }
+    rss_comments: { primary: comments,  secondary: null,     secondary_weight: 0.0, reference: 200,    weight: 0.6 }
+    views:        { primary: views,     secondary: null,     secondary_weight: 0.0, reference: 100000, weight: 1.0 }
+  # Lượt xem chỉ được ưu tiên khi đã xác minh và có cùng phạm vi đo lường.
+  prefer_verified_views: true
+  trending_position_weight: 0.35   # trộn vị trí trong danh sách trending/popular (nếu có)
+
+coverage:
+  saturation_domains: 4      # số NGUỒN độc lập (theo domain nhà xuất bản, kể cả HN/Reddit) để đạt điểm tối đa
+
+practical_value:
+  base_from_category: 0.6    # tỉ trọng practical_weight của danh mục
+  keyword_bonus: 0.12        # mỗi tín hiệu thực tiễn khớp (tối đa max_bonus)
+  max_bonus: 0.4
+  # So khớp phân biệt dấu (viết từ khóa tiếng Việt có dấu, dùng cụm đủ nghĩa: "cách làm" thay vì
+  # "cách" vốn khớp cả "khoảng cách", "phong cách"; "mẫu prompt" thay vì "mẫu" vốn khớp "người mẫu").
+  keywords: ["how to", "hướng dẫn", "cách làm", "cách dùng", "cách sử dụng", "cách cài", "cách tạo",
+             "cách viết", "cách tối ưu", "tutorial", "guide", "step-by-step", "từng bước",
+             "release", "phát hành", "ra mắt", "open source", "mã nguồn mở", "free", "miễn phí",
+             "template", "mẫu prompt", "mẫu giao diện", "mẫu code", "prompt", "api", "library", "thư viện",
+             "tool", "công cụ", "best practice", "checklist", "benchmark", "so sánh", "migration", "nâng cấp",
+             "update", "cập nhật", "security fix", "vá lỗi", "example", "ví dụ", "code"]
+
+search_demand:
+  # Tín hiệu từ Google Trends RSS (approx traffic). Nếu không tải được dữ liệu
+  # xu hướng -> tín hiệu thiếu (phân bổ lại trọng số). Nếu tải được nhưng chủ đề
+  # không nằm trong xu hướng -> 0.
+  min_token_overlap: 0.6
+  traffic_reference: 1000000
+
+selection:
+  max_topics: 6              # trần cứng MAX_ARTICLES_CAP (6)
+  min_trend_score: 38
+  min_data_completeness: 0.45
+  min_topic_relevance: 0.3
+  max_per_category: 2        # đa dạng chủ đề trong một lần chạy (--track: không áp dụng, mọi suất thuộc một tuyến)
+  candidate_pool: 10         # số cluster tốt nhất được đưa qua kiểm tra trùng lặp & Topic Analyst
+  reserve_size: 10           # chủ đề dự phòng (chỉ nghiên cứu khi cần; E2E 01/12/2026: 5/7 suất thiếu nguồn)

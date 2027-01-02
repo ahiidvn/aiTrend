@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="vi" data-theme="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src 'self' about:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>aHí Editorial Intelligence — Dashboard</title>
+<style>
+/* ===== Tokens: thương hiệu ahi.id.vn + vai trò dữ liệu (light / dark được chọn riêng) ===== */
+:root {
+  color-scheme: light;
+  --bg: #FFFDF8; --surface: #FFFFFF; --surface-2: #FBF7F0; --line: #EFE7DB; --line-2: #E2D8C8;
+  --text: #1E2430; --text-2: #4F5563; --text-3: #6F7480;
+  --primary: #E8590C; --primary-ink: #B8440A; --accent: #E8A33D; --tint: #FFF1E8;
+  --focus: #2a78d6;
+  /* Trend Score: thang tuần tự một sắc độ (xanh), track = bước nhạt hơn cùng dải */
+  --seq-fill: #2a78d6; --seq-track: #cde2fb;
+  /* Trạng thái (cố định, luôn đi kèm icon + nhãn) */
+  --good: #0ca30c; --good-track: #d3eed3; --good-ink: #006300;
+  --warning: #fab219; --warning-track: #fdebc2; --warning-ink: #8a5a00;
+  --critical: #d03b3b; --critical-track: #f5d3d3; --critical-ink: #a32a2a;
+  --info-ink: #1c5cab;
+  --radius: 14px; --shadow: 0 1px 2px rgba(30,36,48,.06), 0 12px 32px -18px rgba(30,36,48,.25);
+  --font-ui: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "Cascadia Code", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --bg: #13161D; --surface: #1A1F29; --surface-2: #181C24; --line: #2A303B; --line-2: #3A4250;
+    --text: #ECE7DF; --text-2: #C3BEB6; --text-3: #A39F98;
+    --primary: #FF8A4C; --primary-ink: #FF9A62; --accent: #E9B45A; --tint: #2B1D16; --focus: #6da7ec;
+    --seq-fill: #3987e5; --seq-track: #1c3557;
+    --good-track: #183a1a; --good-ink: #5fd35f; --warning-track: #3d3115; --warning-ink: #f6c457;
+    --critical-track: #3d1d1d; --critical-ink: #f08a8a; --info-ink: #86b6ef;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 16px 40px -20px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #13161D; --surface: #1A1F29; --surface-2: #181C24; --line: #2A303B; --line-2: #3A4250;
+  --text: #ECE7DF; --text-2: #C3BEB6; --text-3: #A39F98;
+  --primary: #FF8A4C; --primary-ink: #FF9A62; --accent: #E9B45A; --tint: #2B1D16; --focus: #6da7ec;
+  --seq-fill: #3987e5; --seq-track: #1c3557;
+  --good-track: #183a1a; --good-ink: #5fd35f; --warning-track: #3d3115; --warning-ink: #f6c457;
+  --critical-track: #3d1d1d; --critical-ink: #f08a8a; --info-ink: #86b6ef;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 16px 40px -20px rgba(0,0,0,.7);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--text); font: 15px/1.6 var(--font-ui); -webkit-font-smoothing: antialiased; }
+a { color: var(--primary-ink); }
+button, select, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px 48px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ===== Header ===== */
+header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0 14px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo { width: 40px; height: 40px; border-radius: 12px; background: var(--primary); color: #fff; display: grid; place-items: center; font-weight: 800; letter-spacing: -.02em; }
+.brand h1 { font-size: 19px; line-height: 1.25; margin: 0; letter-spacing: -.01em; }
+.brand p { margin: 0; color: var(--text-3); font-size: 13px; }
+.top-actions { display: flex; align-items: center; gap: 10px; color: var(--text-3); font-size: 13px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line-2); background: var(--surface); border-radius: 10px; padding: 7px 12px; cursor: pointer; font-size: 13.5px; text-decoration: none; color: var(--text); }
+.btn:hover { border-color: var(--primary); }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn.small { padding: 4px 9px; font-size: 12.5px; border-radius: 8px; }
+.notice { border: 1px solid var(--line); border-left: 4px solid var(--accent); background: var(--surface); border-radius: var(--radius); padding: 10px 14px; color: var(--text-2); font-size: 13.5px; margin: 6px 0 18px; }
+
+/* ===== KPI row ===== */
+.kpis { display: grid; grid-template-columns: 1.3fr repeat(3, 1fr); gap: 14px; }
+.kpis-2 { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 14px; margin-top: 14px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); min-width: 0; }
+.tile .label { color: var(--text-3); font-size: 13px; }
+.tile .value { font-size: 30px; font-weight: 650; letter-spacing: -.02em; line-height: 1.2; margin-top: 4px; }
+.tile.hero .value { font-size: 52px; }
+.tile .sub { color: var(--text-2); font-size: 13px; margin-top: 4px; }
+.tile .title-link { font-weight: 600; font-size: 15.5px; line-height: 1.4; margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line-2); border-radius: 999px; padding: 1px 9px; font-size: 12.5px; color: var(--text-2); background: var(--surface-2); white-space: nowrap; }
+
+/* ===== Filter row (một hàng phía trên danh sách nó lọc) ===== */
+section.block { margin-top: 28px; }
+section.block > h2 { font-size: 17px; margin: 0 0 10px; letter-spacing: -.01em; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; }
+.filters label { font-size: 12.5px; color: var(--text-3); display: flex; flex-direction: column; gap: 2px; }
+.filters select, .filters input { border: 1px solid var(--line-2); background: var(--surface-2); border-radius: 9px; padding: 6px 9px; min-width: 150px; }
+.filters input[type=search] { min-width: 240px; }
+.filters .count { margin-left: auto; color: var(--text-3); font-size: 13px; }
+
+/* ===== Article table ===== */
+.table-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); margin-top: 12px; overflow-x: auto; box-shadow: var(--shadow); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { font-size: 12.5px; color: var(--text-3); font-weight: 600; background: var(--surface-2); position: sticky; top: 0; }
+tr:last-child td { border-bottom: 0; }
+tbody tr { cursor: pointer; }
+tbody tr:hover td { background: var(--tint); }
+td.title-cell { min-width: 280px; }
+td.title-cell .t { font-weight: 600; line-height: 1.4; }
+td.title-cell .m { color: var(--text-3); font-size: 12.5px; margin-top: 2px; }
+.badge { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 2px 9px 2px 6px; font-size: 12.5px; font-weight: 600; white-space: nowrap; border: 1px solid transparent; }
+.badge .ic { width: 16px; height: 16px; border-radius: 50%; display: inline-grid; place-items: center; color: #fff; font-size: 11px; line-height: 1; }
+.badge.draft { background: var(--good-track); color: var(--good-ink); }
+.badge.draft .ic { background: var(--good); }
+.badge.needs_review { background: var(--warning-track); color: var(--warning-ink); }
+.badge.needs_review .ic { background: var(--warning); color: #1E2430; }
+.badge.rejected { background: var(--critical-track); color: var(--critical-ink); }
+.badge.rejected .ic { background: var(--critical); }
+.badge.neutral { background: var(--surface-2); color: var(--text-2); border-color: var(--line-2); }
+.badge.neutral .ic { background: var(--text-3); }
+
+/* Meter: fill mang giá trị/mức độ; track là bước nhạt hơn cùng dải; vạch ngưỡng 85 */
+.meter { display: flex; align-items: center; gap: 8px; min-width: 150px; }
+.meter .bar { position: relative; flex: 1; height: 8px; border-radius: 4px; background: var(--seq-track); }
+.meter .fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--seq-fill); }
+.meter.q-good .bar { background: var(--good-track); } .meter.q-good .fill { background: var(--good); }
+.meter.q-warn .bar { background: var(--warning-track); } .meter.q-warn .fill { background: var(--warning); }
+.meter.q-crit .bar { background: var(--critical-track); } .meter.q-crit .fill { background: var(--critical); }
+.meter .tick { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); border-radius: 1px; opacity: .8; }
+.meter .num { min-width: 36px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text); }
+.empty { padding: 28px; text-align: center; color: var(--text-3); }
+
+/* ===== Lists ===== */
+.list { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.list-item { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.list-item:last-child { border-bottom: 0; }
+.list-item .t { font-weight: 600; }
+.list-item .m { color: var(--text-3); font-size: 13px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* ===== Detail drawer ===== */
+dialog#detail { width: min(1100px, 96vw); max-height: 92vh; border: 1px solid var(--line-2); border-radius: 18px; padding: 0; background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+dialog::backdrop { background: rgba(19,22,29,.55); }
+.d-head { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; padding: 18px 20px 10px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--surface); z-index: 2; }
+.d-head h3 { margin: 0; font-size: 19px; line-height: 1.35; }
+.d-head .m { color: var(--text-3); font-size: 13px; margin-top: 4px; }
+.tabs { display: flex; gap: 4px; padding: 8px 20px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; position: sticky; top: 0; }
+.tab { border: 0; background: none; padding: 9px 12px; border-bottom: 2px solid transparent; cursor: pointer; color: var(--text-2); font-weight: 600; font-size: 14px; }
+.tab[aria-selected="true"] { color: var(--primary-ink); border-bottom-color: var(--primary); }
+.panel { padding: 18px 20px 22px; }
+.panel[hidden] { display: none; }
+iframe.preview { width: 100%; height: 64vh; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.kv { display: grid; grid-template-columns: 170px 1fr auto; gap: 10px 14px; align-items: start; }
+.kv .k { color: var(--text-3); font-size: 13px; padding-top: 3px; }
+.kv .v { word-break: break-word; }
+.kv .v.mono { font-family: var(--font-mono); font-size: 13px; }
+.len { font-size: 12px; color: var(--text-3); margin-left: 6px; }
+.crit-table td, .crit-table th { padding: 8px 10px; }
+.check-row td:first-child { width: 34px; }
+.downloads { display: flex; flex-wrap: wrap; gap: 8px; }
+pre.code { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; white-space: pre-wrap; font: 12.5px/1.55 var(--font-mono); max-height: 340px; overflow: auto; }
+.toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: 10px; font-size: 13.5px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 50; }
+.toast.show { opacity: 1; }
+footer { color: var(--text-3); font-size: 12.5px; margin-top: 36px; border-top: 1px solid var(--line); padding-top: 14px; }
+
+@media (max-width: 980px) {
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .kpis-2, .grid-2 { grid-template-columns: 1fr; }
+  .kv { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .kpis { grid-template-columns: 1fr; }
+  .tile.hero .value { font-size: 46px; }
+  .filters select, .filters input, .filters input[type=search] { min-width: 0; width: 100%; }
+  .filters label { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+@media (forced-colors: active) { .meter .fill, .badge .ic { forced-color-adjust: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">aH</div>
+      <div>
+        <h1>aHí Editorial Intelligence</h1>
+        <p id="slogan">Tôi viết mình vào những điều biết chạy.</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="generated">Đang tải dữ liệu…</span>
+      <button class="btn" id="theme-toggle" type="button" aria-label="Chuyển chế độ sáng/tối">◐ Giao diện</button>
+    </div>
+  </header>
+
+  <div class="notice" role="note">
+    Mọi bài viết là <strong>bản nháp</strong> (draft / needs_review) cần chủ website kiểm duyệt dữ kiện, nhận định, số liệu, trích dẫn và code trước khi xuất bản.
+    Quality Score là chỉ số nội bộ, không phải điểm đánh giá của Google. Dashboard chỉ hiển thị dữ liệu biên tập — không chứa API key hay dữ liệu nhạy cảm.
+  </div>
+
+  <section aria-label="Chỉ số tổng quan">
+    <div class="kpis">
+      <div class="tile hero"><div class="label">Bài viết trong 3 ngày</div><div class="value" id="k-articles">—</div><div class="sub" id="k-articles-sub"></div></div>
+      <div class="tile"><div class="label">Chủ đề đã nghiên cứu</div><div class="value" id="k-researched">—</div><div class="sub">Gồm cả chủ đề không viết bài</div></div>
+      <div class="tile"><div class="label">Bài bị loại</div><div class="value" id="k-rejected">—</div><div class="sub" id="k-review"></div></div>
+      <div class="tile"><div class="label">Quality Score trung bình</div><div class="value" id="k-quality">—</div><div class="sub" id="k-quality-sub"></div></div>
+    </div>
+    <div class="kpis-2">
+      <div class="tile"><div class="label">Bài viết mới nhất</div><div id="k-latest" class="title-link">—</div><div class="sub" id="k-latest-sub"></div></div>
+      <div class="tile"><div class="label">Lần chạy gần nhất</div><div class="value" id="k-lastrun" style="font-size:22px">—</div><div class="sub" id="k-lastrun-sub"></div></div>
+      <div class="tile"><div class="label">AI provider đã sử dụng</div><div class="chips" id="k-providers"><span class="chip">—</span></div></div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-articles">
+    <h2 id="h-articles">Bài viết</h2>
+    <div class="filters" role="search">
+      <label>Ngày<select id="f-date"><option value="">Tất cả ngày</option></select></label>
+      <label>Danh mục<select id="f-category"><option value="">Tất cả danh mục</option></select></label>
+      <label>Tuyến nội dung<select id="f-track"><option value="">Tất cả tuyến</option></select></label>
+      <label>Trạng thái<select id="f-status">
+        <option value="">Tất cả trạng thái</option>
+        <option value="draft">Đạt chuẩn (draft)</option>
+        <option value="needs_review">Cần biên tập</option>
+        <option value="rejected">Bị loại</option>
+      </select></label>
+      <label>Tìm kiếm<input id="f-search" type="search" placeholder="Tiêu đề, từ khóa, slug…" autocomplete="off"></label>
+      <span class="count" id="f-count" aria-live="polite"></span>
+    </div>
+    <div class="table-card">
+      <table aria-describedby="h-articles">
+        <thead><tr>
+          <th scope="col">Bài viết</th><th scope="col">Danh mục</th><th scope="col">Trạng thái</th>
+          <th scope="col">Trend Score</th><th scope="col">Quality Score <span class="sr-only">(ngưỡng 85)</span></th>
+          <th scope="col">Số từ</th><th scope="col">AI</th>
+        </tr></thead>
+        <tbody id="article-rows"></tbody>
+      </table>
+      <div class="empty" id="article-empty" hidden>Chưa có bài viết nào phù hợp bộ lọc.</div>
+    </div>
+  </section>
+
+  <div class="grid-2">
+    <section class="block" aria-labelledby="h-research">
+      <h2 id="h-research">Chủ đề đã nghiên cứu nhưng chưa viết</h2>
+      <div class="list" id="research-list"><div class="empty">Không có.</div></div>
+    </section>
+    <section class="block" aria-labelledby="h-runs">
+      <h2 id="h-runs">Lịch sử chạy</h2>
+      <div class="list" id="run-list"><div class="empty">Chưa có lần chạy nào.</div></div>
+    </section>
+  </div>
+
+  <footer>
+    <span id="footer-site"></span> · Dữ liệu giữ trong 3 ngày (Asia/Ho_Chi_Minh). Xóa tệp khỏi nhánh hiện tại không xóa khỏi lịch sử Git.
+  </footer>
+</div>
+
+<dialog id="detail" aria-labelledby="d-title">
+  <div class="d-head">
+    <div><h3 id="d-title"></h3><div class="m" id="d-meta"></div></div>
+    <button class="btn" type="button" id="d-close" aria-label="Đóng">✕ Đóng</button>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-tab="preview">Xem trước</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="seo">SEO & sao chép</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="sources">Nguồn tham khảo</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="quality">Báo cáo chất lượng</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="files">Tải xuống</button>
+  </div>
+  <div class="panel" data-panel="preview"><iframe class="preview" id="d-preview" title="Xem trước HTML bài viết (đã sanitize, không chạy script)" sandbox="" referrerpolicy="no-referrer"></iframe></div>
+  <div class="panel" data-panel="seo" hidden><div class="kv" id="d-seo"></div></div>
+  <div class="panel" data-panel="sources" hidden><ol id="d-sources"></ol></div>
+  <div class="panel" data-panel="quality" hidden><div id="d-quality"></div></div>
+  <div class="panel" data-panel="files" hidden><div class="downloads" id="d-files"></div><div id="d-extra"></div></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="embedded-data">__EMBEDDED_DATA__</script>
+<script>
+(function () {
+  "use strict";
+  var TZ = "Asia/Ho_Chi_Minh";
+  var STATUS = {
+    draft: { label: "Đạt chuẩn — bản nháp", icon: "✓" },
+    needs_review: { label: "Cần biên tập", icon: "!" },
+    rejected: { label: "Bị loại", icon: "✕" }
+  };
+  var state = { index: null, html: {}, filtered: [] };
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ---------- Theme ----------
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem("ahi-theme"); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
+  $("theme-toggle").addEventListener("click", function () {
+    var dark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    var next = dark ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("ahi-theme", next); } catch (e) {}
+  });
+
+  // ---------- Helpers (mọi dữ liệu được gán bằng textContent, không innerHTML) ----------
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === "text") node.textContent = attrs[k];
+      else if (k === "class") node.className = attrs[k];
+      else node.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function (c) { if (c) node.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return node;
+  }
+  function fmtNum(n) { return (n === null || n === undefined || n === "") ? "—" : Number(n).toLocaleString("vi-VN"); }
+  function fmtTime(iso) {
+    if (!iso) return "—";
+    var d = new Date(iso); if (isNaN(d)) return iso;
+    return new Intl.DateTimeFormat("vi-VN", { timeZone: TZ, dateStyle: "medium", timeStyle: "short" }).format(d);
+  }
+  function relTime(iso) {
+    if (!iso) return "";
+    var diff = (Date.now() - new Date(iso).getTime()) / 60000;
+    if (isNaN(diff)) return "";
+    if (diff < 1) return "vừa xong";
+    if (diff < 60) return Math.round(diff) + " phút trước";
+    if (diff < 1440) return Math.round(diff / 60) + " giờ trước";
+    return Math.round(diff / 1440) + " ngày trước";
+  }
+  function safeUrl(u) { return (typeof u === "string" && /^https?:\/\//i.test(u)) ? u : null; }
+  function safeRel(p) { return (typeof p === "string" && !/^[a-z]+:/i.test(p) && p.indexOf("..") === -1) ? p : null; }
+  function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(function () { t.classList.remove("show"); }, 1600); }
+  function copy(text, label) {
+    var done = function () { toast("Đã sao chép " + label); };
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+    function fallback() {
+      var ta = el("textarea", { "aria-hidden": "true" }); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { toast("Không sao chép được — hãy chọn và sao chép thủ công"); }
+      document.body.removeChild(ta);
+    }
+  }
+  function badge(status) {
+    var s = STATUS[status] || { label: status || "không rõ", icon: "?" };
+    return el("span", { class: "badge " + (STATUS[status] ? status : "neutral") }, [
+      el("span", { class: "ic", "aria-hidden": "true", text: s.icon }), s.label
+    ]);
+  }
+  function meter(value, kind, threshold) {
+    var v = Math.max(0, Math.min(100, Number(value) || 0));
+    var cls = "meter";
+    if (kind === "quality") cls += v >= threshold ? " q-good" : (v >= 60 ? " q-warn" : " q-crit");
+    var bar = el("span", { class: "bar", role: "meter", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(v),
+      "aria-label": (kind === "quality" ? "Quality Score " : "Trend Score ") + v + "/100" + (kind === "quality" ? " (ngưỡng " + threshold + ")" : ""),
+      title: (kind === "quality" ? "Quality Score " : "Trend Score ") + v + "/100" });
+    var fill = el("span", { class: "fill" }); fill.style.width = v + "%"; bar.appendChild(fill);
+    if (kind === "quality") { var tick = el("span", { class: "tick", "aria-hidden": "true" }); tick.style.left = "calc(" + threshold + "% - 1px)"; bar.appendChild(tick); }
+    return el("span", { class: cls }, [bar, el("span", { class: "num", text: value === null || value === undefined ? "—" : String(Math.round(v * 10) / 10) })]);
+  }
+
+  // ---------- Data loading: index.json (HTTP) -> dữ liệu nhúng (file://) ----------
+  function embedded() {
+    try { return JSON.parse($("embedded-data").textContent || "{}"); } catch (e) { return {}; }
+  }
+  function load() {
+    var emb = embedded();
+    state.html = emb.html || {};
+    if (location.protocol === "file:" || !window.fetch) return Promise.resolve(emb.index || null);
+    return fetch("index.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : (emb.index || null); })
+      .catch(function () { return emb.index || null; });
+  }
+
+  // ---------- Render ----------
+  function renderKpis(idx) {
+    var s = idx.stats || {};
+    var threshold = s.quality_threshold || 85;
+    $("k-articles").textContent = fmtNum(s.articles_total || 0);
+    var by = s.by_status || {};
+    $("k-articles-sub").textContent = "Đạt chuẩn " + fmtNum(by.draft || 0) + " · Cần biên tập " + fmtNum(by.needs_review || 0);
+    $("k-researched").textContent = fmtNum(s.topics_researched || 0);
+    $("k-rejected").textContent = fmtNum(s.rejected || 0);
+    $("k-review").textContent = "Cần biên tập: " + fmtNum(by.needs_review || 0);
+    $("k-quality").textContent = s.avg_quality === null || s.avg_quality === undefined ? "—" : String(s.avg_quality);
+    $("k-quality-sub").textContent = "Ngưỡng chấp nhận " + threshold + "/100";
+    var latest = (idx.articles || [])[0];
+    var lt = $("k-latest"); lt.textContent = "";
+    if (latest) {
+      var a = el("a", { href: "#", text: latest.title || latest.slug });
+      a.addEventListener("click", function (e) { e.preventDefault(); openDetail(latest); });
+      lt.appendChild(a);
+      $("k-latest-sub").textContent = fmtTime(latest.created_at) + " · " + (latest.category_name || latest.category || "");
+    } else { lt.textContent = "Chưa có bài viết"; }
+    var run = idx.last_run;
+    if (run) {
+      $("k-lastrun").textContent = relTime(run.finished_at || run.started_at) || fmtTime(run.started_at);
+      var sched = run.schedule || {};
+      var extra = sched.delayed ? " · trễ " + sched.delay_minutes + " phút" : "";
+      $("k-lastrun-sub").textContent = fmtTime(run.started_at) + " · " + (run.trigger || "") + " · " + (run.status || "") + extra;
+    } else { $("k-lastrun").textContent = "—"; $("k-lastrun-sub").textContent = "Chưa có báo cáo chạy"; }
+    var prov = $("k-providers"); prov.textContent = "";
+    var used = s.providers_used || {};
+    var runProv = {};
+    (idx.runs || []).forEach(function (r) { (r.providers || []).forEach(function (p) { if (p.requests) runProv[p.provider] = (runProv[p.provider] || 0) + p.requests; }); });
+    var names = Object.keys(Object.assign({}, runProv, used));
+    if (!names.length) prov.appendChild(el("span", { class: "chip", text: "Chưa dùng AI" }));
+    names.forEach(function (n) {
+      prov.appendChild(el("span", { class: "chip", title: "Bài viết: " + (used[n] || 0) + " · Request: " + (runProv[n] || 0),
+        text: n + " · " + fmtNum(runProv[n] || used[n] || 0) + " req" }));
+    });
+  }
+
+  function fillFilters(idx) {
+    var dates = $("f-date"), cats = $("f-category"), tracks = $("f-track");
+    (idx.dates || []).forEach(function (d) { dates.appendChild(el("option", { value: d, text: d })); });
+    var seen = {}, seenTrack = {};
+    (idx.articles || []).forEach(function (a) {
+      if (a.category && !seen[a.category]) { seen[a.category] = 1; cats.appendChild(el("option", { value: a.category, text: a.category_name || a.category })); }
+      if (a.track && !seenTrack[a.track]) { seenTrack[a.track] = 1; tracks.appendChild(el("option", { value: a.track, text: a.track_name || a.track })); }
+    });
+  }
+
+  function applyFilters() {
+    var idx = state.index || {};
+    var d = $("f-date").value, c = $("f-category").value, tk = $("f-track").value, st = $("f-status").value;
+    var q = $("f-search").value.trim().toLowerCase().normalize("NFC");
+    state.filtered = (idx.articles || []).filter(function (a) {
+      if (d && a.date !== d) return false;
+      if (c && a.category !== c) return false;
+      if (tk && a.track !== tk) return false;
+      if (st && a.status !== st) return false;
+      if (q) {
+        var hay = [a.title, a.slug, a.primary_keyword, a.meta_description, (a.tags || []).join(" ")].join(" ").toLowerCase().normalize("NFC");
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+    renderRows();
+  }
+
+  function renderRows() {
+    var idx = state.index || {};
+    var threshold = (idx.stats || {}).quality_threshold || 85;
+    var body = $("article-rows"); body.textContent = "";
+    state.filtered.forEach(function (a) {
+      var titleCell = el("td", { class: "title-cell" }, [
+        el("div", { class: "t", text: a.title || a.slug }),
+        el("div", { class: "m", text: a.date + " · /" + (a.slug || "") + " · " + fmtNum(a.source_count) + " nguồn" })
+      ]);
+      var tr = el("tr", { tabindex: "0", "aria-label": "Mở chi tiết: " + (a.title || a.slug) }, [
+        titleCell,
+        el("td", null, [el("span", { class: "chip", text: (a.track_name ? a.track_name + " · " : "") + (a.category_name || a.category || "—") })]),
+        el("td", null, [badge(a.status)]),
+        el("td", null, [meter(a.trend_score, "trend", threshold)]),
+        el("td", null, [meter(a.quality_score, "quality", threshold)]),
+        el("td", { text: fmtNum(a.word_count) }),
+        el("td", { class: "m", text: (a.ai_provider || "—") + (a.ai_model ? " · " + a.ai_model : "") })
+      ]);
+      tr.addEventListener("click", function () { openDetail(a); });
+      tr.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(a); } });
+      body.appendChild(tr);
+    });
+    $("article-empty").hidden = state.filtered.length > 0;
+    $("f-count").textContent = state.filtered.length + "/" + ((idx.articles || []).length) + " bài";
+  }
+
+  function renderResearch(idx) {
+    var list = $("research-list"); list.textContent = "";
+    var items = idx.research || [];
+    if (!items.length) { list.appendChild(el("div", { class: "empty", text: "Không có chủ đề tồn đọng." })); return; }
+    var labels = { researched: "Đã nghiên cứu", pending_ai: "Chờ AI (hết quota/chưa cấu hình)", insufficient_research: "Thiếu nguồn xác minh", skipped: "Topic Analyst loại", failed: "Lỗi xử lý" };
+    items.slice(0, 30).forEach(function (r) {
+      var link = safeRel(r.file) ? el("a", { href: r.file, text: "research.json" }) : null;
+      list.appendChild(el("div", { class: "list-item" }, [
+        el("div", null, [el("div", { class: "t", text: r.title || r.slug }),
+          el("div", { class: "m", text: r.date + " · " + (labels[r.status] || r.status) + (r.reason ? " — " + r.reason : "") })]),
+        el("div", { class: "m" }, ["Trend " + (r.trend_score === null || r.trend_score === undefined ? "—" : r.trend_score) + " · " + fmtNum(r.sources) + " nguồn ", link])
+      ]));
+    });
+  }
+
+  function renderRuns(idx) {
+    var list = $("run-list"); list.textContent = "";
+    var runs = idx.runs || [];
+    if (!runs.length) { list.appendChild(el("div", { class: "empty", text: "Chưa có lần chạy nào." })); return; }
+    runs.slice(0, 12).forEach(function (r) {
+      var sched = r.schedule || {};
+      var note = sched.delayed ? " · trễ " + sched.delay_minutes + " phút" : "";
+      if (sched.missed_slots && sched.missed_slots.length) note += " · bỏ lỡ " + sched.missed_slots.length + " lịch";
+      var link = safeRel(r.report) ? el("a", { href: r.report, text: "báo cáo" }) : null;
+      list.appendChild(el("div", { class: "list-item" }, [
+        el("div", null, [el("div", { class: "t", text: fmtTime(r.started_at) + " — " + (r.trigger || "") }),
+          el("div", { class: "m", text: (r.status || "") + " · " + fmtNum(r.candidates) + " ứng viên · " + fmtNum(r.articles) + " bài · " + fmtNum(r.researched) + " chủ đề nghiên cứu · AI: " + (r.ai_status || "—") + note })]),
+        el("div", { class: "m" }, [link])
+      ]));
+    });
+  }
+
+  // ---------- Detail dialog ----------
+  var dialog = $("detail");
+  function selectTab(name) {
+    Array.prototype.forEach.call(dialog.querySelectorAll(".tab"), function (t) { t.setAttribute("aria-selected", String(t.dataset.tab === name)); });
+    Array.prototype.forEach.call(dialog.querySelectorAll(".panel"), function (p) { p.hidden = p.dataset.panel !== name; });
+  }
+  Array.prototype.forEach.call(dialog.querySelectorAll(".tab"), function (t) { t.addEventListener("click", function () { selectTab(t.dataset.tab); }); });
+  $("d-close").addEventListener("click", function () { dialog.close(); });
+  dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+
+  function getHtml(a) {
+    if (state.html[a.id]) return Promise.resolve(state.html[a.id]);
+    var rel = safeRel((a.files || {})["article.html"]);
+    if (!rel || location.protocol === "file:") return Promise.resolve(null);
+    return fetch(rel, { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : null; }).catch(function () { return null; });
+  }
+
+  function previewDoc(html) {
+    // HTML đã được sanitize (nh3) khi xuất; iframe sandbox="" chặn thêm mọi script/form/điều hướng.
+    return "<!doctype html><html lang=\"vi\"><head><meta charset=\"utf-8\"><style>" +
+      "body{font:17px/1.75 Georgia,Cambria,serif;color:#1E2430;max-width:760px;margin:24px auto;padding:0 18px}" +
+      "h2,h3,h4{font-family:system-ui,sans-serif;line-height:1.3}pre{background:#0E1117;color:#e8e6e3;padding:14px;border-radius:10px;overflow:auto;font:13px/1.6 ui-monospace,monospace}" +
+      "pre.prompt{background:#2B1D16}code{font-family:ui-monospace,monospace}blockquote{border-left:3px solid #E8A33D;margin:1.4em 0;padding:2px 0 2px 18px;font-style:italic;color:#4F5563}" +
+      ".callout{border:1px solid #EFE7DB;border-left:4px solid #E8590C;border-radius:12px;padding:12px 16px;margin:1.4em 0;background:#FFF8F2;font-family:system-ui,sans-serif;font-size:15px}" +
+      "table{border-collapse:collapse}td,th{border:1px solid #EFE7DB;padding:6px 10px}a{color:#B8440A}" +
+      "</style></head><body>" + html + "</body></html>";
+  }
+
+  function kvRow(container, key, value, copyLabel, opts) {
+    opts = opts || {};
+    var v = el("div", { class: "v" + (opts.mono ? " mono" : "") }, [value || "—"]);
+    if (opts.len !== undefined) v.appendChild(el("span", { class: "len", text: "(" + opts.len + " ký tự)" }));
+    var actions = el("div");
+    if (copyLabel && value) {
+      var b = el("button", { class: "btn small", type: "button", text: "Sao chép" });
+      b.addEventListener("click", function () { copy(value, copyLabel); });
+      actions.appendChild(b);
+    }
+    container.appendChild(el("div", { class: "k", text: key })); container.appendChild(v); container.appendChild(actions);
+  }
+
+  function openDetail(a) {
+    $("d-title").textContent = a.title || a.slug;
+    var meta = $("d-meta"); meta.textContent = "";
+    meta.appendChild(badge(a.status));
+    meta.appendChild(document.createTextNode("  " + fmtTime(a.created_at) + " · " + (a.category_name || a.category || "") + " · " + fmtNum(a.word_count) + " từ · Quality " + (a.quality_score === null || a.quality_score === undefined ? "—" : a.quality_score) + " · Trend " + (a.trend_score === null || a.trend_score === undefined ? "—" : a.trend_score)));
+    // Preview
+    var frame = $("d-preview"); frame.srcdoc = previewDoc("<p style=\"color:#6F7480\">Đang tải nội dung…</p>");
+    getHtml(a).then(function (html) {
+      frame.srcdoc = previewDoc(html || "<p style=\"color:#6F7480\">Không tải được article.html. Hãy mở dashboard qua HTTP (python -m http.server) hoặc dùng bản nhúng.</p>");
+      a._html = html;
+    });
+    // SEO
+    var seo = $("d-seo"); seo.textContent = "";
+    kvRow(seo, "Tiêu đề", a.title, "tiêu đề", { len: (a.title || "").length });
+    kvRow(seo, "Slug", a.slug, "slug", { mono: true });
+    kvRow(seo, "Meta description", a.meta_description, "meta description", { len: a.meta_description_length });
+    kvRow(seo, "Từ khóa chính", a.primary_keyword, "từ khóa");
+    kvRow(seo, "Nhãn (Labels)", (a.tags || []).join(", "), "nhãn");
+    kvRow(seo, "Excerpt", a.excerpt, "excerpt");
+    kvRow(seo, "Prompt ảnh đại diện", a.featured_image_prompt, "prompt ảnh");
+    kvRow(seo, "Alt ảnh", a.featured_image_alt, "alt ảnh");
+    var htmlRow = el("button", { class: "btn primary small", type: "button", text: "Sao chép HTML cho Blogger" });
+    htmlRow.addEventListener("click", function () {
+      getHtml(a).then(function (h) { if (h) copy(h, "HTML cho Blogger"); else toast("Chưa tải được HTML"); });
+    });
+    seo.appendChild(el("div", { class: "k", text: "HTML bài viết" }));
+    seo.appendChild(el("div", { class: "v", text: "Dán vào chế độ HTML của trình soạn thảo Blogger (không gồm tiêu đề H1)." }));
+    seo.appendChild(el("div", null, [htmlRow]));
+    var links = a.suggested_internal_links || [];
+    if (links.length) {
+      var ul = el("ul");
+      links.forEach(function (l) { var u = safeUrl(l.url); if (u) ul.appendChild(el("li", null, [el("a", { href: u, target: "_blank", rel: "noopener", text: l.title || u })])); });
+      seo.appendChild(el("div", { class: "k", text: "Liên kết nội bộ gợi ý" })); seo.appendChild(el("div", { class: "v" }, [ul])); seo.appendChild(el("div"));
+    }
+    // Sources
+    var src = $("d-sources"); src.textContent = "";
+    (a.sources || []).forEach(function (s) {
+      var u = safeUrl(s.url);
+      src.appendChild(el("li", null, [
+        u ? el("a", { href: u, target: "_blank", rel: "noopener noreferrer", text: s.title || u }) : el("span", { text: s.title || "—" }),
+        el("span", { class: "len", text: " — " + (s.publisher || "") + " · " + (s.type || "") + " · " + (s.id || "") })
+      ]));
+    });
+    if (!(a.sources || []).length) src.appendChild(el("li", { text: "Không có nguồn xác minh." }));
+    // Quality
+    var q = a.quality || {}; var qd = $("d-quality"); qd.textContent = "";
+    qd.appendChild(el("p", null, [el("strong", { text: "Tổng điểm: " + (q.total === null || q.total === undefined ? "—" : q.total) + "/100" }),
+      " · ngưỡng " + (q.threshold || 85) + " · số lần sửa: " + (q.revision_count || 0) + " · ", badge(q.status || a.status)]));
+    var ct = el("table", { class: "crit-table" }, [el("thead", null, [el("tr", null, [el("th", { text: "Tiêu chí" }), el("th", { text: "Điểm" }), el("th", { text: "Nhận xét" })])])]);
+    var cb = el("tbody");
+    Object.keys(q.criteria || {}).forEach(function (k) {
+      var c = q.criteria[k];
+      cb.appendChild(el("tr", null, [el("td", { text: k }), el("td", { text: c.score + "/" + c.max }), el("td", { class: "m", text: c.rationale || "" })]));
+    });
+    ct.appendChild(cb); qd.appendChild(el("div", { class: "table-card" }, [ct]));
+    var chk = el("table", { class: "crit-table" }, [el("thead", null, [el("tr", null, [el("th", { text: "" }), el("th", { text: "Kiểm tra" }), el("th", { text: "Chi tiết" })])])]);
+    var kb = el("tbody");
+    (q.checks || []).forEach(function (c) {
+      var st = c.passed ? "draft" : (c.mandatory ? "rejected" : "needs_review");
+      var lbl = c.passed ? "Đạt" : (c.mandatory ? "Không đạt (bắt buộc)" : "Khuyến nghị");
+      kb.appendChild(el("tr", { class: "check-row" }, [el("td", null, [badge2(st, lbl)]), el("td", { text: c.name }), el("td", { class: "m", text: c.details || "" })]));
+    });
+    chk.appendChild(kb); qd.appendChild(el("h4", { text: "Kiểm tra bắt buộc & khuyến nghị" })); qd.appendChild(el("div", { class: "table-card" }, [chk]));
+    if ((q.manual_review_items || []).length) {
+      var ul2 = el("ul"); q.manual_review_items.forEach(function (m) { ul2.appendChild(el("li", { text: m })); });
+      qd.appendChild(el("h4", { text: "Cần kiểm tra thủ công" })); qd.appendChild(ul2);
+    }
+    // Files
+    var files = $("d-files"); files.textContent = "";
+    var names = { "article.md": "Markdown", "article.html": "HTML", "metadata.json": "metadata.json", "research.json": "research.json", "quality-report.json": "quality-report.json" };
+    Object.keys(names).forEach(function (f) {
+      var rel = safeRel((a.files || {})[f]);
+      if (rel) files.appendChild(el("a", { class: "btn", href: rel, download: (a.slug || "bai-viet") + "-" + f, text: "⬇ " + names[f] }));
+    });
+    var extra = $("d-extra"); extra.textContent = "";
+    if ((a.extra_files || []).length) {
+      extra.appendChild(el("h4", { text: "Tài nguyên kỹ thuật (code/prompts)" }));
+      var ul3 = el("ul");
+      a.extra_files.forEach(function (p) { var rel = safeRel(p); if (rel) ul3.appendChild(el("li", null, [el("a", { href: rel, download: "", text: rel })])); });
+      extra.appendChild(ul3);
+    }
+    selectTab("preview");
+    if (typeof dialog.showModal === "function") dialog.showModal(); else dialog.setAttribute("open", "");
+  }
+  function badge2(status, label) {
+    var icons = { draft: "✓", needs_review: "!", rejected: "✕" };
+    return el("span", { class: "badge " + status }, [el("span", { class: "ic", "aria-hidden": "true", text: icons[status] }), label]);
+  }
+
+  ["f-date", "f-category", "f-track", "f-status"].forEach(function (id) { $(id).addEventListener("change", applyFilters); });
+  $("f-search").addEventListener("input", applyFilters);
+
+  load().then(function (idx) {
+    if (!idx) { $("generated").textContent = "Không có dữ liệu (chưa chạy pipeline)."; idx = { articles: [], research: [], runs: [], stats: {} }; }
+    state.index = idx;
+    if (idx.generated_at) $("generated").textContent = "Cập nhật " + fmtTime(idx.generated_at);
+    if (idx.site) { $("slogan").textContent = idx.site.slogan || ""; $("footer-site").textContent = (idx.site.name || "") + " · " + (idx.site.website || ""); }
+    renderKpis(idx); fillFilters(idx); applyFilters(); renderResearch(idx); renderRuns(idx);
+  });
+})();
+</script>
+</body>
+</html>

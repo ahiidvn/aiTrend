@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Secrets — KHÔNG BAO GIỜ commit
+.env
+.env.*
+!.env.example
+
+# Dữ liệu tạm/cache (không commit; được dọn bởi retention)
+data/cache/*
+!data/cache/.gitkeep
+data/state/runs/
+data/state/*.lock
+output/.staging/
+# Tệp tạm của các lần ghi nguyên tử bị gián đoạn (.<tên>.<ngẫu nhiên>.tmp) ở mọi thư mục
+*.tmp
+
+# Editor/OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

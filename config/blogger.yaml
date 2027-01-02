@@ -1,0 +1,110 @@
+# =============================================================================
+# Blogger-ready HTML — ánh xạ CSS class theo template hiện tại của ahi.id.vn
+#
+# Nguồn xác định: phân tích HTML/CSS/JS thực tế của https://www.ahi.id.vn ngày 2026-11-30:
+#   - JS template chú thích: "Code block: <pre class="sql|js|css|html|prompt|text">";
+#     đọc token ngôn ngữ từ data-lang, class của <pre> và class của <code> (bỏ tiền tố
+#     language-/lang-), bảng LANG gồm js, ts, html, css, json, sql, python, bash, ...
+#   - Prompt: class prompt|ai|chatgpt|copilot|gemini|claude; văn bản: text|txt|plain|output|log.
+#   - CSS callout: .callout.note | .callout.tip | .callout.warn | .callout.danger
+#     (tương đương .notification-box.info|warning|error).
+#   - Bảng: JS tự bọc <table> bằng <div class="table-wrap"> -> không cần tự bọc.
+#   - Khối liên kết nội bộ "Có thể bạn quan tâm" (.inlinks) do JS tự chèn quanh 50% thân bài
+#     -> bài viết KHÔNG tự chèn khối này (tránh hiển thị trùng).
+#
+# Nếu bạn có tệp template XML (Blogger > Chủ đề > Sao lưu), hãy phân tích lại:
+#   python -m src.main blogger analyze-template duong-dan/template.xml
+# Lệnh sẽ liệt kê class thực sự có trong template và cảnh báo nếu cấu hình dưới đây
+# dùng class không tồn tại.
+# =============================================================================
+
+template:
+  source: "https://www.ahi.id.vn (phân tích ngày 2026-11-30)"
+  xml_path: null                  # đường dẫn tệp template XML (nếu có) để kiểm tra class
+  # Danh sách class đã xác minh tồn tại trong template. Exporter chỉ dùng class trong danh sách này.
+  verified_classes: [prompt, text, callout, note, tip, warn, danger, separator,
+                     js, ts, jsx, html, xml, css, scss, json, sql, python, bash, shell,
+                     powershell, yaml, md, php, java, go, rust, kotlin, swift, c, cpp, cs,
+                     vba, dax]
+
+html:
+  strip_h1: true                  # Blogger đã hiển thị tiêu đề bài viết dạng H1
+  allowed_heading_levels: [2, 3, 4]
+  external_link_rel: "noopener"
+  external_link_target: "_blank"
+  # end_only (mặc định): bài hoàn chỉnh KHÔNG đánh dấu nguồn từng ý; mọi nguồn được tổng hợp ở mục
+  #           "Nguồn tham khảo" cuối bài. (Mã [S#] chỉ dùng nội bộ để Python kiểm chứng dữ kiện; bản đồ
+  #           đoạn văn <-> nguồn được lưu trong research.json để chủ website đối chiếu khi duyệt.)
+  # numeric : "... [1]" liên kết tới nguồn ngay trong câu;  publisher: "(theo Tên nguồn)".
+  citation_style: end_only
+  references_heading: "Nguồn tham khảo"
+  include_references_in_html: true
+  include_ai_disclosure_in_html: true
+
+code_blocks:
+  # Class ngôn ngữ đặt trên <pre>, nội dung bọc trong <code> (đúng chú thích của template).
+  class_on: pre
+  wrap_in_code: true
+  languages:                      # alias trong Markdown -> class template
+    js: js
+    javascript: js
+    mjs: js
+    ts: ts
+    typescript: ts
+    jsx: jsx
+    tsx: jsx
+    html: html
+    xml: xml
+    svg: xml
+    css: css
+    scss: scss
+    json: json
+    sql: sql
+    python: python
+    py: python
+    bash: bash
+    sh: bash
+    shell: shell
+    zsh: bash
+    powershell: powershell
+    ps1: powershell
+    yaml: yaml
+    yml: yaml
+    markdown: md
+    md: md
+    php: php
+    java: java
+    go: go
+    golang: go
+    rust: rust
+    kotlin: kotlin
+    swift: swift
+    c: c
+    cpp: cpp
+    "c++": cpp
+    csharp: cs
+    cs: cs
+    vba: vba
+    dax: dax
+  prompt_languages: [prompt, ai, chatgpt, gemini, claude, copilot]
+  prompt_class: prompt
+  text_languages: [text, txt, plain, plaintext, output, log]
+  text_class: text
+  unknown_language_class: null    # ngôn ngữ không có trong template -> không gắn class
+
+callouts:
+  enabled: true
+  element: div
+  # Cú pháp trong Markdown: "> [!NOTE]" ... (kiểu GitHub). Giá trị = class trên <div>.
+  mapping:
+    NOTE: "callout note"
+    TIP: "callout tip"
+    IMPORTANT: "callout note"
+    WARNING: "callout warn"
+    CAUTION: "callout danger"
+
+tables:
+  wrapper_class: null             # template tự bọc bằng .table-wrap
+
+internal_links_block:
+  insert: false                   # template tự chèn khối .inlinks
