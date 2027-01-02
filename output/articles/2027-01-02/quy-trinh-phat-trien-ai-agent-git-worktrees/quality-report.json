@@ -1,0 +1,579 @@
+{
+  "article_id": "9cedbb8e7a77",
+  "total_score": 73.2,
+  "criteria": {
+    "originality_added_value": {
+      "score": 12.0,
+      "max": 20.0,
+      "rationale": "Bài viết có phân tích sâu về tư duy quản trị Agent thay vì chỉ liệt kê công cụ, thể hiện quan điểm phản biện rõ ràng về rủi ro xung đột logic. [Python giới hạn 12: phụ thuộc S2 (77%)]"
+    },
+    "factual_accuracy": {
+      "score": 17.0,
+      "max": 20.0,
+      "rationale": "Mọi dữ kiện về công nghệ, Git worktrees và rủi ro merge đều khớp với dossier và nguồn S2, S3. [Python giới hạn 17: điểm rất cao nhưng không có trích dẫn bằng chứng kiểm chứng được trong bài]"
+    },
+    "research_quality": {
+      "score": 11.0,
+      "max": 15.0,
+      "rationale": "Có sự đối chiếu, so sánh giữa lợi ích của Git worktrees và các rủi ro tiềm ẩn, sử dụng nguồn S1, S2, S3 hợp lý. [Python giới hạn 12.75: điểm rất cao nhưng không có trích dẫn bằng chứng kiểm chứng được trong bài] [Python giới hạn 11: 3 nguồn xác minh]"
+    },
+    "expert_analysis": {
+      "score": 12.75,
+      "max": 15.0,
+      "rationale": "Bài viết nêu rõ cơ chế (worktrees/pipeline) đi kèm đánh đổi bậc hai về quản trị trạng thái và chi phí vận hành, không chỉ là danh sách mẹo. [Python giới hạn 12.75: điểm rất cao nhưng không có trích dẫn bằng chứng kiểm chứng được trong bài]"
+    },
+    "practical_usefulness": {
+      "score": 8.5,
+      "max": 10.0,
+      "rationale": "Cung cấp prompt cụ thể, mã lệnh (có dẫn nguồn) và quy trình từng bước để người đọc triển khai ngay. [Python giới hạn 8.5: điểm rất cao nhưng không có trích dẫn bằng chứng kiểm chứng được trong bài]"
+    },
+    "writing_quality": {
+      "score": 7.0,
+      "max": 10.0,
+      "rationale": "Văn phong sắc sảo, tự nhiên, không rào đón hay lạm dụng sáo ngữ, thể hiện chính kiến xuyên suốt. [Python giới hạn 8.5: điểm rất cao nhưng không có trích dẫn bằng chứng kiểm chứng được trong bài] [Python giới hạn 7: lạm dụng bullet list]"
+    },
+    "seo_quality": {
+      "score": 5.0,
+      "max": 10.0,
+      "rationale": "Python: 5/10 (meta description không đạt); AI: 8/10"
+    }
+  },
+  "checks": [
+    {
+      "name": "metadata_valid",
+      "passed": true,
+      "mandatory": true,
+      "details": "metadata hợp lệ",
+      "data": {}
+    },
+    {
+      "name": "meta_description_length",
+      "passed": false,
+      "mandatory": true,
+      "details": "không có phương án 140-149 ký tự hợp lệ (167 ký tự: quá dài: 167 ký tự (> 149); 168 ký tự: quá dài: 168 ký tự (> 149); 168 ký tự: quá dài: 168 ký tự (> 149); 169 ký tự: quá dài: 169 ký tự (> 149); 169 ký tự: quá dài: 169 ký tự (> 149))",
+      "data": {}
+    },
+    {
+      "name": "word_count",
+      "passed": true,
+      "mandatory": true,
+      "details": "2741 từ (yêu cầu 1800-3000, đếm theo khoảng trắng)",
+      "data": {
+        "word_count": 2741
+      }
+    },
+    {
+      "name": "no_duplicate",
+      "passed": true,
+      "mandatory": true,
+      "details": "không trùng lặp",
+      "data": {}
+    },
+    {
+      "name": "facts_sourced",
+      "passed": true,
+      "mandatory": true,
+      "details": "dữ kiện quan trọng đều có nguồn",
+      "data": {}
+    },
+    {
+      "name": "no_fabricated_citations",
+      "passed": true,
+      "mandatory": true,
+      "details": "mọi trích dẫn thuộc Source Registry",
+      "data": {}
+    },
+    {
+      "name": "code_safe_and_valid",
+      "passed": true,
+      "mandatory": true,
+      "details": "6 khối code/prompt đạt kiểm tra tĩnh",
+      "data": {
+        "dangerous": 0
+      }
+    },
+    {
+      "name": "no_copyright_violation",
+      "passed": true,
+      "mandatory": true,
+      "details": "không phát hiện vi phạm",
+      "data": {
+        "measured": false
+      }
+    },
+    {
+      "name": "html_valid_and_safe",
+      "passed": true,
+      "mandatory": true,
+      "details": "HTML hợp lệ, an toàn",
+      "data": {}
+    },
+    {
+      "name": "no_fabricated_experience",
+      "passed": true,
+      "mandatory": true,
+      "details": "không bịa đặt trải nghiệm",
+      "data": {}
+    },
+    {
+      "name": "text_integrity",
+      "passed": true,
+      "mandatory": true,
+      "details": "không có ký tự hỏng/chữ viết lạ trong văn xuôi",
+      "data": {}
+    },
+    {
+      "name": "research_sources",
+      "passed": true,
+      "mandatory": true,
+      "details": "3 nguồn xác minh (tối thiểu 2)",
+      "data": {}
+    },
+    {
+      "name": "ai_reviews_completed",
+      "passed": true,
+      "mandatory": true,
+      "details": "đủ kết quả phản biện và chấm điểm của AI",
+      "data": {}
+    },
+    {
+      "name": "critical_issues_resolved",
+      "passed": true,
+      "mandatory": true,
+      "details": "Critical Reviewer không nêu lỗi nghiêm trọng",
+      "data": {}
+    },
+    {
+      "name": "independent_content",
+      "passed": true,
+      "mandatory": true,
+      "details": "bài có lập luận và giá trị riêng, không phải bản viết lại nguồn",
+      "data": {}
+    },
+    {
+      "name": "no_internal_codes_published",
+      "passed": true,
+      "mandatory": true,
+      "details": "bài đăng không còn mã nguồn nội bộ",
+      "data": {}
+    },
+    {
+      "name": "no_unsafe_html_in_markdown",
+      "passed": true,
+      "mandatory": true,
+      "details": "Markdown không chứa HTML nguy hiểm",
+      "data": {}
+    },
+    {
+      "name": "technical_examples",
+      "passed": true,
+      "mandatory": true,
+      "details": "không bắt buộc ví dụ kỹ thuật",
+      "data": {
+        "basis": "technical"
+      }
+    },
+    {
+      "name": "code_placeholders_resolved",
+      "passed": true,
+      "mandatory": true,
+      "details": "mọi placeholder [[CODE:Cn]] hợp lệ",
+      "data": {}
+    },
+    {
+      "name": "promised_examples_present",
+      "passed": true,
+      "mandatory": true,
+      "details": "không có câu dẫn tới đoạn mã bị thiếu",
+      "data": {}
+    },
+    {
+      "name": "prose_structure",
+      "passed": true,
+      "mandatory": true,
+      "details": "bài viết bằng đoạn văn có lập luận",
+      "data": {}
+    },
+    {
+      "name": "topic_relevance",
+      "passed": true,
+      "mandatory": true,
+      "details": "bài dùng 4/10 thuật ngữ của chủ đề (40%); thiếu: openai, openai codex, sequential, parallel software engineering parallel, software engineering, parallel",
+      "data": {
+        "coverage": 0.4
+      }
+    },
+    {
+      "name": "topic_focus",
+      "passed": true,
+      "mandatory": false,
+      "details": "độ bám chủ đề 40%; thiếu: openai, openai codex, sequential, parallel software engineering parallel, software engineering, parallel",
+      "data": {}
+    },
+    {
+      "name": "no_ai_boilerplate",
+      "passed": true,
+      "mandatory": true,
+      "details": "0 sáo ngữ, 0 dấu hiệu văn mẫu (ngưỡng chặn: 2)",
+      "data": {}
+    },
+    {
+      "name": "no_padding_repetition",
+      "passed": true,
+      "mandatory": true,
+      "details": "câu lặp ý: 2% số từ",
+      "data": {
+        "repeated": 2
+      }
+    },
+    {
+      "name": "title_length_advisory",
+      "passed": false,
+      "mandatory": false,
+      "details": "độ dài 66 ký tự ngoài khoảng khuyến nghị 45-65",
+      "data": {}
+    },
+    {
+      "name": "originality_analysis_ratio",
+      "passed": true,
+      "mandatory": false,
+      "details": "tỉ lệ câu phân tích/giải thích độc lập = 51% (tối thiểu 35%)",
+      "data": {}
+    },
+    {
+      "name": "originality_source_balance",
+      "passed": false,
+      "mandatory": false,
+      "details": "nguồn được dựa vào nhiều nhất: S2 (77% trích dẫn)",
+      "data": {}
+    },
+    {
+      "name": "originality_opening",
+      "passed": true,
+      "mandatory": false,
+      "details": "mở bài đi vào vấn đề",
+      "data": {}
+    },
+    {
+      "name": "originality_source_order",
+      "passed": true,
+      "mandatory": false,
+      "details": "S2: 2 tên riêng/số liệu xuất hiện theo đúng trình tự của nguồn (bao phủ 3% mốc của nguồn, 100% mốc trong đoạn tương ứng của bài đến từ nguồn này)",
+      "data": {}
+    },
+    {
+      "name": "published_text_clean",
+      "passed": true,
+      "mandatory": false,
+      "details": "không có lỗi trình bày sau khi bỏ mã nguồn",
+      "data": {}
+    },
+    {
+      "name": "critical_review_major_issues",
+      "passed": true,
+      "mandatory": false,
+      "details": "đạt",
+      "data": {}
+    },
+    {
+      "name": "technical_examples_quality",
+      "passed": true,
+      "mandatory": false,
+      "details": "mẫu nguồn đã chèn: C16, C17",
+      "data": {}
+    },
+    {
+      "name": "prompt_structure_complete",
+      "passed": true,
+      "mandatory": false,
+      "details": "cả 1 prompt đủ thành phần",
+      "data": {}
+    },
+    {
+      "name": "style_lists",
+      "passed": false,
+      "mandatory": false,
+      "details": "tỉ lệ dòng bullet/đoạn văn = 0.333",
+      "data": {}
+    },
+    {
+      "name": "style_paragraphs",
+      "passed": true,
+      "mandatory": false,
+      "details": "tỉ lệ đoạn một câu = 0.25",
+      "data": {}
+    },
+    {
+      "name": "style_cliches",
+      "passed": true,
+      "mandatory": false,
+      "details": "không có sáo ngữ",
+      "data": {}
+    },
+    {
+      "name": "style_ai_phrases",
+      "passed": true,
+      "mandatory": false,
+      "details": "cụm văn mẫu 1 (0.37/1.000 từ, ngưỡng 8): đáp ứng nhu cầu; sáo ngữ cứng 0",
+      "data": {
+        "per_1k": 0.0,
+        "soft_per_1k": 0.37
+      }
+    },
+    {
+      "name": "style_opening_closing",
+      "passed": true,
+      "mandatory": false,
+      "details": "mở/kết bài và heading cụ thể",
+      "data": {}
+    },
+    {
+      "name": "style_heading_formula",
+      "passed": true,
+      "mandatory": false,
+      "details": "heading không theo khuôn công thức",
+      "data": {}
+    },
+    {
+      "name": "style_text_diagrams",
+      "passed": true,
+      "mandatory": false,
+      "details": "không có sơ đồ khung chữ trang trí",
+      "data": {}
+    },
+    {
+      "name": "style_sentence_openers",
+      "passed": true,
+      "mandatory": false,
+      "details": "1% câu mở bằng từ nối rập khuôn",
+      "data": {}
+    },
+    {
+      "name": "style_rhetorical_questions",
+      "passed": true,
+      "mandatory": false,
+      "details": "0 câu hỏi tu từ, ở 0/5 mục",
+      "data": {}
+    },
+    {
+      "name": "style_hedging",
+      "passed": true,
+      "mandatory": false,
+      "details": "1 cụm rào đón (0.37/1.000 từ)",
+      "data": {}
+    },
+    {
+      "name": "style_intensifiers",
+      "passed": true,
+      "mandatory": false,
+      "details": "6 từ nhấn mạnh/cường điệu (2.24/1.000 từ): hoàn hảo, hoàn toàn, tuyệt đối",
+      "data": {}
+    },
+    {
+      "name": "vague_evidence",
+      "passed": true,
+      "mandatory": false,
+      "details": "không có viện dẫn mơ hồ kiểu 'nhiều chuyên gia/thực tế cho thấy' thiếu nguồn",
+      "data": {}
+    },
+    {
+      "name": "technical_terms_sourced",
+      "passed": false,
+      "mandatory": false,
+      "details": "tên API/cờ/tệp/thư viện không có trong nguồn nào (có thể bịa hoặc gõ sai): auth.json, routes.ts",
+      "data": {}
+    },
+    {
+      "name": "style_formatting",
+      "passed": true,
+      "mandatory": false,
+      "details": "1 cụm in đậm (0.37/1.000 từ), 0 emoji",
+      "data": {}
+    },
+    {
+      "name": "depth_specifics",
+      "passed": true,
+      "mandatory": false,
+      "details": "mọi mục đều có chi tiết cụ thể",
+      "data": {}
+    },
+    {
+      "name": "depth_argument",
+      "passed": true,
+      "mandatory": false,
+      "details": "các mục có nhận định và lý lẽ",
+      "data": {}
+    },
+    {
+      "name": "voice_editorial_stance",
+      "passed": true,
+      "mandatory": false,
+      "details": "6 câu nêu nhận định/khuyến nghị có chủ kiến (tối thiểu 2)",
+      "data": {}
+    },
+    {
+      "name": "voice_self_reference",
+      "passed": true,
+      "mandatory": false,
+      "details": "chính kiến nằm trong lập luận, không lạm dụng tự xưng",
+      "data": {}
+    },
+    {
+      "name": "attribution_verified",
+      "passed": true,
+      "mandatory": false,
+      "details": "mọi viện dẫn đều có trong nguồn",
+      "data": {}
+    },
+    {
+      "name": "ai_review_evidence",
+      "passed": false,
+      "mandatory": false,
+      "details": "điểm rất cao không kèm trích dẫn bằng chứng có thật trong bài: Factual Accuracy, Research Quality, Expert Analysis, Practical Usefulness, Writing Quality",
+      "data": {}
+    },
+    {
+      "name": "code_heuristics",
+      "passed": true,
+      "mandatory": false,
+      "details": "đạt",
+      "data": {}
+    },
+    {
+      "name": "editorial_minimum",
+      "passed": true,
+      "mandatory": true,
+      "details": "1 tiêu chuẩn biên tập chưa đạt (ngưỡng chặn 3)",
+      "data": {}
+    }
+  ],
+  "ai_review": {
+    "originality_added_value": 16.0,
+    "factual_accuracy": 19.0,
+    "research_quality": 14.0,
+    "expert_analysis": 14.0,
+    "practical_usefulness": 9.0,
+    "writing_quality": 9.0,
+    "seo_quality": 8.0,
+    "rationale": {
+      "originality_added_value": "Bài viết có phân tích sâu về tư duy quản trị Agent thay vì chỉ liệt kê công cụ, thể hiện quan điểm phản biện rõ ràng về rủi ro xung đột logic.",
+      "factual_accuracy": "Mọi dữ kiện về công nghệ, Git worktrees và rủi ro merge đều khớp với dossier và nguồn S2, S3.",
+      "research_quality": "Có sự đối chiếu, so sánh giữa lợi ích của Git worktrees và các rủi ro tiềm ẩn, sử dụng nguồn S1, S2, S3 hợp lý.",
+      "expert_analysis": "Bài viết nêu rõ cơ chế (worktrees/pipeline) đi kèm đánh đổi bậc hai về quản trị trạng thái và chi phí vận hành, không chỉ là danh sách mẹo.",
+      "practical_usefulness": "Cung cấp prompt cụ thể, mã lệnh (có dẫn nguồn) và quy trình từng bước để người đọc triển khai ngay.",
+      "writing_quality": "Văn phong sắc sảo, tự nhiên, không rào đón hay lạm dụng sáo ngữ, thể hiện chính kiến xuyên suốt.",
+      "seo_quality": "Tiêu đề, heading phân cấp logic và từ khóa chính được lồng ghép tự nhiên."
+    },
+    "evidence": {
+      "originality_added_value": "Sự thay đổi này không chỉ là nâng cấp về tốc độ triển khai, mà thực chất là việc tái cấu trúc tư duy điều hành: chuyển từ quản lý chi tiết từng hành động (micromanaging) sang định nghĩa mục tiêu độc lập cho từng subagent."
+    },
+    "is_rewrite_of_source": false,
+    "unsupported_claims": [],
+    "factual_concerns": [],
+    "copyright_concerns": [],
+    "must_fix": []
+  },
+  "critical_review": {
+    "verdict": "pass",
+    "paraphrase_risk": "low",
+    "paraphrase_evidence": [],
+    "issues": [],
+    "unsupported_claims": [],
+    "logic_gaps": [],
+    "repetition": [],
+    "strengths": [
+      "Luận điểm chính về việc chuyển từ tuần tự sang song song được triển khai mạch lạc, đi kèm phản biện về xung đột logic và chi phí vận hành.",
+      "Phân tách rõ ràng giữa lợi ích của Git worktrees (cô lập môi trường) và rủi ro (vùng mù thông tin).",
+      "Khuyến nghị cụ thể cho người đọc khi nào nên/không nên áp dụng mô hình song song dựa trên tình trạng pipeline kiểm định.",
+      "Sử dụng ví dụ kỹ thuật cụ thể (Git worktrees commands, pipeline integration) gắn với bài toán thực tế của lập trình viên.",
+      "Tuân thủ nghiêm ngặt các nguyên tắc biên tập: không sáo ngữ, không câu hỏi tu từ, không kết bài rập khuôn."
+    ]
+  },
+  "passed": false,
+  "status": "needs_review",
+  "revision_count": 1,
+  "failure_reasons": [
+    "meta_description_length: không có phương án 140-149 ký tự hợp lệ (167 ký tự: quá dài: 167 ký tự (> 149); 168 ký tự: quá dài: 168 ký tự (> 149); 168 ký tự: quá dài: 168 ký tự (> 149); 169 ký tự: quá dài: 169 ký tự (> 149); 169 ký tự: quá dài: 169 ký tự (> 149))",
+    "Quality Score 73.2 < 85"
+  ],
+  "manual_review_items": [
+    "Kiểm tra lại các dữ kiện, số liệu và trích dẫn quan trọng với nguồn gốc.",
+    "Rà soát nhận định chuyên môn và mọi đoạn code/prompt trước khi xuất bản.",
+    "Code chỉ được kiểm tra tĩnh (cú pháp/an toàn) — chưa chạy thử thực tế.",
+    "Mẫu code/prompt chèn nguyên văn từ nguồn (giữ dòng ghi nguồn và giấy phép): C16, C17",
+    "Đã chèn nguyên văn mã/prompt mẫu từ nguồn: C16, C17 — kèm ghi nguồn và giấy phép; chủ website kiểm tra điều kiện giấy phép trước khi đăng.",
+    "Khối code AI tự gõ lại trùng mẫu được phép C17 — đã thay bằng bản gốc nguyên văn kèm ghi nguồn.",
+    "Meta description chưa đạt 140–149 ký tự — phương án gần đạt nhất để chỉnh tay: (167 ký tự) Quy trình phát triển AI Agent đạt hiệu năng cao nhờ Git worktrees để cô lập tác vụ song song, giúp loại bỏ độ trễ chờ đợi trong khi vẫn đảm bảo tính toàn vẹn mã nguồn.; (168 ký tự) Triển khai quy trình phát triển AI Agent song song với Git worktrees nhằm tăng tốc độ xử lý tác vụ, bảo đảm dự án luôn sạch sẽ thông qua cơ chế tích hợp kiểm định chất."
+  ],
+  "threshold": 85.0,
+  "note": "Quality Score là chỉ số nội bộ, không phải điểm đánh giá của Google.",
+  "seo_package": {
+    "title": "Quy trình phát triển AI Agent: Tối ưu hiệu suất bằng Git Worktrees",
+    "title_alternatives": [
+      "Vượt qua tư duy tuần tự trong phát triển phần mềm AI",
+      "Chiến lược song song hóa AI Agent với Git Worktrees"
+    ],
+    "slug": "quy-trinh-phat-trien-ai-agent-voi-git-worktrees",
+    "meta_description_candidates": [
+      "Quy trình phát triển AI Agent đạt hiệu năng cao nhờ Git worktrees để cô lập tác vụ song song, giúp loại bỏ độ trễ chờ đợi trong khi vẫn đảm bảo tính toàn vẹn mã nguồn.",
+      "Tối ưu quy trình phát triển AI Agent bằng cách chuyển từ lệnh tuần tự sang chạy song song với Git worktrees, đồng thời thiết lập pipeline kiểm định xử lý xung đột logic.",
+      "Triển khai quy trình phát triển AI Agent song song với Git worktrees nhằm tăng tốc độ xử lý tác vụ, bảo đảm dự án luôn sạch sẽ thông qua cơ chế tích hợp kiểm định chất.",
+      "Chuyển dịch quy trình phát triển AI Agent sang mô hình song song thông qua Git worktrees để tối đa hiệu suất, đi kèm các giải pháp quản lý xung đột và kiểm thử tích hợp.",
+      "Nâng cấp quy trình phát triển AI Agent bằng Git worktrees nhằm tối ưu hiệu suất làm việc nhóm, loại bỏ chờ đợi khi kiểm thử và quản lý xung đột mã nguồn dự án hiệu quả.",
+      "Áp dụng Git worktrees giúp quy trình phát triển AI Agent đạt hiệu suất vượt trội, cho phép tách biệt các luồng công việc song song mà vẫn giữ cấu trúc dự án ổn định nhất.",
+      "Khám phá quy trình phát triển AI Agent bằng kỹ thuật Git worktrees giúp lập trình viên xử lý đa nhiệm mượt mà, tăng tốc độ hoàn thiện tính năng và quản lý code hệ thống.",
+      "Xây dựng quy trình phát triển AI Agent chuyên nghiệp với Git worktrees nhằm tối ưu hóa hiệu suất lập trình, bảo đảm luồng công việc luôn tách biệt và tránh lỗi xung đột.",
+      "Quy trình phát triển AI Agent đạt hiệu năng cao nhờ Git worktrees để cô lập tác vụ song song, giúp loại bỏ độ trễ chờ đợi trong khi vẫn đảm bảo tính toàn vẹn của mã nguồn dự án.",
+      "Tối ưu hóa quy trình phát triển AI Agent bằng cách chuyển từ lệnh tuần tự sang chạy song song với Git worktrees, đồng thời thiết lập pipeline kiểm định bắt buộc để xử lý các xung đột logic.",
+      "Chuyển dịch quy trình phát triển AI Agent sang mô hình song song thông qua Git worktrees để tối đa hiệu suất, đi kèm các giải pháp quản lý xung đột logic và kiểm thử tích hợp tự động hóa.",
+      "Triển khai quy trình phát triển AI Agent song song với Git worktrees nhằm tăng tốc độ xử lý tác vụ, bảo đảm dự án luôn sạch sẽ thông qua cơ chế tích hợp kiểm định chất lượng chặt chẽ.",
+      "Xây dựng quy trình phát triển AI Agent hiệu quả bằng cách áp dụng Git worktrees nhằm cô lập các tác vụ đồng thời, giúp quản trị hạ tầng làm việc linh hoạt cho các kỹ sư lập trình chuyên nghiệp.",
+      "Tái cấu trúc quy trình phát triển AI Agent bằng hạ tầng Git worktrees giúp các subagent làm việc độc lập song song, từ đó giải quyết các nút thắt cổ chai trong toàn bộ vòng đời phát triển.",
+      "Quy trình phát triển AI Agent đạt hiệu năng cao nhờ Git worktrees để cô lập tác vụ song song, giúp loại bỏ độ trễ chờ đợi trong khi vẫn đảm bảo tính toàn vẹn của mã nguồn.",
+      "Tối ưu hóa quy trình phát triển AI Agent bằng cách chuyển từ lệnh tuần tự sang chạy song song với Git worktrees, đồng thời thiết lập pipeline kiểm định bắt buộc để xử lý xung đột.",
+      "Xây dựng quy trình phát triển AI Agent hiệu quả bằng cách áp dụng Git worktrees nhằm cô lập các tác vụ đồng thời, giúp quản trị hạ tầng làm việc linh hoạt cho kỹ sư lập trình chuyên nghiệp.",
+      "Chuyển dịch quy trình phát triển AI Agent sang mô hình song song thông qua Git worktrees để tối đa hiệu suất, đi kèm các giải pháp quản lý xung đột logic và kiểm thử tích hợp tự động.",
+      "Tái cấu trúc quy trình phát triển AI Agent bằng hạ tầng Git worktrees giúp các subagent làm việc độc lập song song, từ đó giải quyết các nút thắt cổ chai trong vòng đời phát triển phần mềm."
+    ],
+    "primary_keyword": "quy trình phát triển AI Agent",
+    "secondary_keywords": [
+      "Git worktrees",
+      "AI subagents",
+      "xử lý xung đột code"
+    ],
+    "long_tail_keywords": [
+      "tối ưu hóa AI coding agent",
+      "workflow phát triển phần mềm với AI",
+      "song song hóa tác vụ AI agent"
+    ],
+    "related_entities": [
+      "OpenAI Codex",
+      "Git Worktree",
+      "Claude Code",
+      "AI Agent Pipeline"
+    ],
+    "search_intent": "informational",
+    "tags": [
+      "AI",
+      "Prompt"
+    ],
+    "excerpt": "Chuyển dịch từ việc ra lệnh tuần tự sang quản trị hạ tầng Git Worktrees giúp tối ưu hiệu suất cho AI Agent, cho phép cô lập các tác vụ song song một cách hiệu quả.",
+    "internal_link_ids": [
+      "L1"
+    ],
+    "featured_image_prompt": "A futuristic architectural workspace showing multiple parallel digital threads connecting to a central glowing git repository, sleek minimalist aesthetic, cool blue and purple lighting, high-tech engineering environment, 8k resolution, photorealistic.",
+    "featured_image_alt": "Quy trình làm việc song song của nhiều AI Agent trong hạ tầng Git Worktree",
+    "heading_suggestions": [
+      "Từ tuần tự sang song song: Tư duy lại về workflow của Agent",
+      "Git Worktrees: Cách cô lập phiên làm việc mà không làm bẩn baseline",
+      "Quản trị rủi ro xung đột logic khi subagents can thiệp đồng thời",
+      "Thiết lập Integration Pipeline bắt buộc",
+      "Khi nào nên từ bỏ tư duy 'Song song hóa'?"
+    ],
+    "readability_notes": [
+      "Bài viết có độ dài tốt, giải quyết trực tiếp vấn đề xung đột logic giữa các Agent.",
+      "Phần hướng dẫn về Git worktrees và Integration Pipeline rất thực tế cho kỹ sư.",
+      "Nên nhấn mạnh hơn vào việc kiểm tra lỗi thủ công nếu không có pipeline tự động."
+    ]
+  }
+}

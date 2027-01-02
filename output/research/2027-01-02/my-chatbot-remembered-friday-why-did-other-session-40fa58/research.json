@@ -1,0 +1,229 @@
+{
+  "generated_at": "2027-01-02T17:19:58.698888Z",
+  "topic_id": "40fa587a1d5171da",
+  "main_event": "My Chatbot Remembered Friday. Why Did the Other Session Forget Tuesday?",
+  "what_is_new_today": "",
+  "background": "",
+  "verified_facts": [],
+  "notable_changes": [],
+  "consensus_views": [],
+  "opposing_views": [],
+  "reader_value": "",
+  "limitations_risks": [],
+  "open_questions": [],
+  "angles": [],
+  "unsupported_claims": [],
+  "predictions": [],
+  "conflicts": [],
+  "sources": [
+    {
+      "sid": "S1",
+      "url": "https://dev.to/gde/my-chatbot-remembered-friday-why-did-the-other-session-forget-tuesday-2iph",
+      "canonical_url": "https://dev.to/gde/my-chatbot-remembered-friday-why-did-the-other-session-forget-tuesday-2iph",
+      "title": "My Chatbot Remembered Friday. Why Did the Other Session Forget Tuesday?",
+      "publisher": "DEV Community (API)",
+      "domain": "dev.to",
+      "author": "Raju Dandigam",
+      "published_at": "2027-01-02T15:16:00Z",
+      "fetched_at": "2027-01-02T17:19:57.796176Z",
+      "http_status": 200,
+      "retrieval": "fetched",
+      "source_type": "community",
+      "via": "cluster",
+      "trust_score": 0.6,
+      "license": "Bản quyền thuộc tác giả bài viết trên DEV",
+      "content_hash": "d11a06993c532e4b360d731f803bca8842aca79c48440461246d0fa3d3c83393",
+      "excerpt": "Ask a delivery assistant for Monday. Change your mind to Friday. Ask which day it has on file. It answers Friday. The test passes. Now run exactly the same conversation while someone else asks for Tuesday. You still get Friday. So does the other person. The line that makes this bug easy to miss is the assertion at the end of the first conversation. It checks the only person for whom both…",
+      "word_count": 859,
+      "injection_flags": [],
+      "verified": true,
+      "code_snippets": 4
+    }
+  ],
+  "code_samples": [
+    {
+      "language": "typescript",
+      "language_inferred": false,
+      "source_url": "https://dev.to/gde/my-chatbot-remembered-friday-why-did-the-other-session-forget-tuesday-2iph",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "There are two sessions, A and B. A string means “set the day.” A null means “read the current day.”",
+      "license": "Bản quyền thuộc tác giả bài viết trên DEV",
+      "license_basis": "giấy phép nội dung của trang",
+      "id": "C1",
+      "sid": "S1",
+      "publisher": "DEV Community (API)",
+      "title": "My Chatbot Remembered Friday. Why Did the Other Session Forget Tuesday?",
+      "reusable": false,
+      "reuse_reason": "giấy phép 'Bản quyền thuộc tác giả bài viết trên DEV' không nằm trong danh sách cho phép chép nguyên văn",
+      "attribution": "Mã mẫu trích nguyên văn từ DEV Community API — My Chatbot Remembered Friday. Why Did the Other Session Forget Tuesday? (S1), giấy phép Bản quyền thuộc tác giả bài viết trên DEV.",
+      "code_excerpt": "const turns = [\n  ['A', 1, 'Monday'],\n  ['B', 1, 'Tuesday'],\n  ['A', 2, 'Friday'],\n  ['B', 2, null],\n  ['A', 3, null],\n] as const;",
+      "code_sha256": "7026c7e84a1c3653ea2f002ffcac05b86af7303d3e01e48f97e97fbf8519e901",
+      "code_chars": 130
+    },
+    {
+      "language": "typescript",
+      "language_inferred": false,
+      "source_url": "https://dev.to/gde/my-chatbot-remembered-friday-why-did-the-other-session-forget-tuesday-2iph",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "Here is the body of that span. The global mode puts every value in one slot. The keyed mode uses a slot for each session.",
+      "license": "Bản quyền thuộc tác giả bài viết trên DEV",
+      "license_basis": "giấy phép nội dung của trang",
+      "id": "C2",
+      "sid": "S1",
+      "publisher": "DEV Community (API)",
+      "title": "My Chatbot Remembered Friday. Why Did the Other Session Forget Tuesday?",
+      "reusable": false,
+      "reuse_reason": "giấy phép 'Bản quyền thuộc tác giả bài viết trên DEV' không nằm trong danh sách cho phép chép nguyên văn",
+      "attribution": "Mã mẫu trích nguyên văn từ DEV Community API — My Chatbot Remembered Friday. Why Did the Other Session Forget Tuesday? (S1), giấy phép Bản quyền thuộc tác giả bài viết trên DEV.",
+      "code_excerpt": "const key = mode === 'global' ? 'shared' : session;\nif (change) state.set(key, change);\ns.setInputs({ change });\ns.setOutputs({ day: state.get(key) });\nsdk.updateCurrentTrace({\n  sessionId: mode + '-'…",
+      "code_sha256": "7709310c417bd7ee12b26b1fab3e244e3c09b5bdbe93b14ef9dbfdb76c979d07",
+      "code_chars": 305
+    },
+    {
+      "language": "typescript",
+      "language_inferred": false,
+      "source_url": "https://dev.to/gde/my-chatbot-remembered-friday-why-did-the-other-session-forget-tuesday-2iph",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "Here locations points to that single experiment, client is an initialized MlflowClient and assert comes from node:assert/strict .",
+      "license": "Bản quyền thuộc tác giả bài viết trên DEV",
+      "license_basis": "giấy phép nội dung của trang",
+      "id": "C3",
+      "sid": "S1",
+      "publisher": "DEV Community (API)",
+      "title": "My Chatbot Remembered Friday. Why Did the Other Session Forget Tuesday?",
+      "reusable": false,
+      "reuse_reason": "giấy phép 'Bản quyền thuộc tác giả bài viết trên DEV' không nằm trong danh sách cho phép chép nguyên văn",
+      "attribution": "Mã mẫu trích nguyên văn từ DEV Community API — My Chatbot Remembered Friday. Why Did the Other Session Forget Tuesday? (S1), giấy phép Bản quyền thuộc tác giả bài viết trên DEV.",
+      "code_excerpt": "const answers: Record<string, string> = {};\n\nawait sdk.flushTraces();\nconst page = await client.searchTraces({ locations, maxResults: 20 });\nassert.equal(page.traces.length, 10);\nconst histories = new…",
+      "code_sha256": "3f7495c6cf58d2b1c3ae7246e7cf6641784425c87c40ef4f1cb4a15feff65827",
+      "code_chars": 960
+    },
+    {
+      "language": "typescript",
+      "language_inferred": false,
+      "source_url": "https://dev.to/gde/my-chatbot-remembered-friday-why-did-the-other-session-forget-tuesday-2iph",
+      "kind": "code",
+      "truncated": false,
+      "original_chars": null,
+      "label": "I keep an assertion for the broken version as well as the fix. If a change in the test schedule stops triggering the bug, I want to find out.",
+      "license": "Bản quyền thuộc tác giả bài viết trên DEV",
+      "license_basis": "giấy phép nội dung của trang",
+      "id": "C4",
+      "sid": "S1",
+      "publisher": "DEV Community (API)",
+      "title": "My Chatbot Remembered Friday. Why Did the Other Session Forget Tuesday?",
+      "reusable": false,
+      "reuse_reason": "giấy phép 'Bản quyền thuộc tác giả bài viết trên DEV' không nằm trong danh sách cho phép chép nguyên văn",
+      "attribution": "Mã mẫu trích nguyên văn từ DEV Community API — My Chatbot Remembered Friday. Why Did the Other Session Forget Tuesday? (S1), giấy phép Bản quyền thuộc tác giả bài viết trên DEV.",
+      "code_excerpt": "assert.deepEqual(sequences, {\n  'global-A': ['Monday', 'Friday', 'Friday'],\n  'global-B': ['Tuesday', 'Friday'],\n  'keyed-A': ['Monday', 'Friday', 'Friday'],\n  'keyed-B': ['Tuesday', 'Tuesday'],\n});",
+      "code_sha256": "cac509325adcb034585a3e41e9bce5df4d18b033be37e37891d44debc8b1817f",
+      "code_chars": 198
+    }
+  ],
+  "provenance": {
+    "synthesis_by": null,
+    "deterministic_only": true,
+    "verified_sources": 1,
+    "independent_sources": 1,
+    "total_sources": 1,
+    "policy": "Chỉ lưu đoạn trích ngắn (excerpt) của nguồn; toàn văn chỉ dùng tạm trong bộ nhớ khi nghiên cứu. Code/prompt mẫu: lưu nguyên văn chỉ khi giấy phép cho phép tái sử dụng."
+  },
+  "notes": [
+    "Thu thập 4 mẫu code/prompt (4 code) từ S1; được phép chèn nguyên văn: không có — các mẫu còn lại chỉ để tham khảo.",
+    "Chỉ có 1 nguồn xác minh toàn văn độc lập (< 3); bài viết cần thận trọng hoặc chuyển trạng thái cần biên tập."
+  ],
+  "topic": {
+    "cluster_id": "40fa587a1d5171da",
+    "title": "My Chatbot Remembered Friday. Why Did the Other Session Forget Tuesday?",
+    "category": "ai-news",
+    "track": "daily-news",
+    "keywords": [
+      "friday",
+      "ask",
+      "my",
+      "chatbot",
+      "remembered",
+      "session",
+      "forget",
+      "tuesday",
+      "delivery",
+      "assistant",
+      "monday",
+      "change"
+    ],
+    "entities": [
+      "chatbot remembered friday",
+      "friday",
+      "did",
+      "other session forget tuesday",
+      "monday change"
+    ],
+    "event_fingerprint": "c2e1befec072220d82f6",
+    "trend": {
+      "trend_score": 45.14,
+      "signals": {
+        "popularity": 0.2986,
+        "freshness": 0.9461,
+        "topic_relevance": 0.5304,
+        "source_authority": 0.6,
+        "cross_source_coverage": 0.0,
+        "practical_value": 0.33,
+        "search_demand": 0.0
+      },
+      "weights_used": {
+        "popularity": 0.3,
+        "freshness": 0.2,
+        "topic_relevance": 0.15,
+        "source_authority": 0.1,
+        "cross_source_coverage": 0.1,
+        "practical_value": 0.1,
+        "search_demand": 0.05
+      },
+      "data_completeness": 1.0,
+      "popularity_method": "engagement_percentile+trending_position",
+      "view_count": null,
+      "notes": [
+        "Ưu tiên chọn 37.36 = Trend 45.14 × 0.75 × hệ số danh mục 1.1 (khả năng nghiên cứu 0.45: 1/1 nhà xuất bản tải được toàn văn)."
+      ]
+    },
+    "dedup": {
+      "verdict": "new",
+      "score": 0.0,
+      "matched_id": null,
+      "matched_title": null,
+      "matched_scope": null,
+      "reasons": [],
+      "narrow_repeat": false
+    },
+    "items": [
+      {
+        "title": "My Chatbot Remembered Friday. Why Did the Other Session Forget Tuesday?",
+        "url": "https://dev.to/gde/my-chatbot-remembered-friday-why-did-the-other-session-forget-tuesday-2iph",
+        "source": "DEV Community (API)",
+        "published_at": "2027-01-02T15:16:00Z",
+        "date_confidence": "exact",
+        "engagement": {
+          "platform": "devto",
+          "views_verified": false,
+          "comments": 0,
+          "reactions": 5,
+          "list_name": "devto_top_1d",
+          "list_position": 15,
+          "list_size": 30
+        },
+        "license": "Bản quyền thuộc tác giả bài viết trên DEV",
+        "injection_flags": []
+      }
+    ]
+  },
+  "outcome": {
+    "status": "insufficient_research",
+    "reason": "chỉ 1 nguồn xác minh có toàn văn (< 2) — không viết bài thiếu căn cứ"
+  }
+}

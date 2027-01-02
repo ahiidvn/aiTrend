@@ -1,63 +1,66 @@
 {
-  "updated_at": "2027-01-02T08:55:17.066229Z",
+  "updated_at": "2027-01-02T17:21:31.241267Z",
   "note": "Bộ đếm nội bộ để kiểm soát quota/chi phí; không thay thế trang quota/billing của provider.",
   "days": {
     "2027-01-02": {
       "gemini": {
-        "requests": 48,
-        "successes": 38,
-        "failures": 10,
-        "input_tokens": 415039,
-        "output_tokens": 128534,
-        "latency_ms": 1447218,
+        "requests": 132,
+        "successes": 100,
+        "failures": 32,
+        "input_tokens": 1083145,
+        "output_tokens": 278247,
+        "latency_ms": 2279025,
         "estimated_cost_usd": 0.0,
         "models": {
-          "gemini-helium": 3,
+          "gemini-helium": 11,
           "gemini-4-hydrogen": 1,
           "gemini-3.8-flash": 10,
           "gemini-3-flash-preview": 19,
-          "gemini-3.5-flash-lite": 5
+          "gemini-3.5-flash-lite": 7,
+          "gemini-3.6-flash": 3,
+          "gemini-3.1-flash-lite": 49
         },
         "model_requests": {
-          "gemini-helium": 6,
-          "gemini-4-hydrogen": 3,
-          "gemini-3.8-flash": 12,
-          "gemini-3.6-flash": 2,
+          "gemini-helium": 20,
+          "gemini-4-hydrogen": 5,
+          "gemini-3.8-flash": 16,
+          "gemini-3.6-flash": 10,
           "gemini-3-flash-preview": 20,
-          "gemini-3.5-flash-lite": 5
+          "gemini-3.5-flash-lite": 9,
+          "gemini-3.1-flash-lite": 52
         }
       }
     }
   },
   "cost_days": {
-    "2027-01-02": 0.0
+    "2027-01-02": 0.0,
+    "2027-01-03": 0.0
   },
   "quota": {
     "gemini|gemini-helium": {
-      "exhausted_until": "2027-01-02T08:53:15.311943Z",
-      "reason": "model quá tải: Gemini network error: ReadTimeout",
-      "marked_at": "2027-01-02T08:33:15.311943Z",
-      "daily": false,
-      "cooldown_s": 1200.0
+      "exhausted_until": "2027-01-03T08:05:00Z",
+      "reason": "model gemini-helium đạt giới hạn 20 request/ngày (theo cấu hình)",
+      "marked_at": "2027-01-02T17:01:58.249749Z",
+      "daily": true
     },
     "gemini|gemini-4-hydrogen": {
-      "exhausted_until": "2027-01-02T08:59:10.788082Z",
+      "exhausted_until": "2027-01-02T17:38:02.242743Z",
       "reason": "model quá tải: Gemini network error: ReadTimeout",
-      "marked_at": "2027-01-02T08:39:10.788082Z",
+      "marked_at": "2027-01-02T17:18:02.242743Z",
       "daily": false,
       "cooldown_s": 1200.0
     },
     "gemini|gemini-3.8-flash": {
-      "exhausted_until": "2027-01-02T08:49:25.291404Z",
+      "exhausted_until": "2027-01-02T17:39:03.121198Z",
       "reason": "model quá tải: Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-      "marked_at": "2027-01-02T08:39:25.291404Z",
+      "marked_at": "2027-01-02T17:19:03.121198Z",
       "daily": false,
-      "cooldown_s": 600.0
+      "cooldown_s": 1200.0
     },
     "gemini|gemini-3.6-flash": {
-      "exhausted_until": "2027-01-02T08:52:52.024142Z",
-      "reason": "model quá tải: Gemini network error: ReadTimeout",
-      "marked_at": "2027-01-02T08:42:52.024142Z",
+      "exhausted_until": "2027-01-02T17:23:19.217361Z",
+      "reason": "model quá tải: Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+      "marked_at": "2027-01-02T17:13:19.217361Z",
       "daily": false,
       "cooldown_s": 600.0
     },
@@ -66,13 +69,20 @@
       "reason": "Gemini quota/rate limit [GenerateRequestsPerDayPerProjectPerModel-FreeTier=20 (gemini-3-flash)]: You exceeded your current quota, please check your plan and billing details. For more information on th",
       "marked_at": "2027-01-02T08:48:31.753152Z",
       "daily": true
+    },
+    "gemini|gemini-3.5-flash-lite": {
+      "exhausted_until": "2027-01-02T17:23:55.863875Z",
+      "reason": "model quá tải: Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+      "marked_at": "2027-01-02T17:13:55.863875Z",
+      "daily": false,
+      "cooldown_s": 600.0
     }
   },
   "last_status": {
     "gemini": {
       "status": "ok",
-      "at": "2027-01-02T08:55:17.062051Z",
-      "model": "gemini-helium"
+      "at": "2027-01-02T17:21:31.168483Z",
+      "model": "gemini-3.1-flash-lite"
     }
   }
 }

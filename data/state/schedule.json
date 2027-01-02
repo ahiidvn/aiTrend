@@ -4,11 +4,26 @@
       "trigger": "workflow_dispatch",
       "started_at": "2027-01-02T08:01:32.863522Z",
       "cron": null
+    },
+    {
+      "trigger": "schedule",
+      "started_at": "2027-01-02T16:42:17.063619Z",
+      "cron": "0 10 * * *",
+      "expected_slot": "2027-01-02T10:00:00Z",
+      "delay_minutes": 402,
+      "delayed": true,
+      "missed_slots": []
     }
   ],
   "last_run": {
-    "trigger": "workflow_dispatch",
-    "started_at": "2027-01-02T08:01:32.863522Z",
-    "cron": null
-  }
+    "trigger": "schedule",
+    "started_at": "2027-01-02T16:42:17.063619Z",
+    "cron": "0 10 * * *",
+    "expected_slot": "2027-01-02T10:00:00Z",
+    "delay_minutes": 402,
+    "delayed": true,
+    "missed_slots": []
+  },
+  "last_scheduled_slot": "2027-01-02T10:00:00Z",
+  "last_cron": "0 10 * * *"
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-02T08:55:21.732974Z",
+  "generated_at": "2027-01-02T17:21:34.952736Z",
   "site": {
     "name": "aHí Editorial Intelligence",
     "website": "https://www.ahi.id.vn",
@@ -13,44 +13,50 @@
     "2027-01-02"
   ],
   "stats": {
-    "articles_total": 2,
+    "articles_total": 5,
     "by_status": {
-      "draft": 1,
-      "needs_review": 1
+      "needs_review": 4,
+      "draft": 1
     },
     "by_category": {
+      "ai-tools": 1,
+      "programming": 2,
       "ai-news": 2
     },
     "rejected": 0,
-    "topics_researched": 18,
+    "topics_researched": 29,
     "providers_used": {
-      "gemini": 2
+      "gemini": 5
     },
-    "avg_quality": 85.8,
+    "avg_quality": 81.8,
     "quality_threshold": 85
   },
   "last_run": {
-    "run_id": "53269474612-1",
-    "trigger": "workflow_dispatch",
-    "started_at": "2027-01-02T08:01:32.863522Z",
-    "finished_at": "2027-01-02T08:55:20.655597Z",
+    "run_id": "53326410181-1",
+    "trigger": "schedule",
+    "started_at": "2027-01-02T16:42:17.063619Z",
+    "finished_at": "2027-01-02T17:21:34.037799Z",
     "status": "success",
-    "candidates": 160,
-    "window": "168 giờ qua: 26/12 15:01 → 02/01 15:01 giờ VN (mỗi tuyến lọc lại theo cửa sổ riêng: daily-news 24 giờ, blogger-template 168 giờ, ai-prompt-automation 168 giờ, programming-tech 168 giờ, ahi-perspective 72 giờ)",
+    "candidates": 180,
+    "window": "168 giờ qua: 26/12 23:42 → 02/01 23:42 giờ VN (mỗi tuyến lọc lại theo cửa sổ riêng: daily-news 24 giờ, blogger-template 168 giờ, ai-prompt-automation 168 giờ, programming-tech 168 giờ, ahi-perspective 72 giờ)",
     "phases_ms": {
-      "collect": 479563,
-      "rank": 5393,
-      "research": 84335,
-      "generate": 2647451
+      "collect": 224616,
+      "rank": 4309,
+      "research": 59492,
+      "generate": 2059502
     },
-    "clusters": 153,
-    "articles": 2,
-    "researched": 16,
+    "clusters": 169,
+    "articles": 3,
+    "researched": 11,
     "ai_status": "available",
     "schedule": {
-      "trigger": "workflow_dispatch",
-      "started_at": "2027-01-02T08:01:32.863522Z",
-      "cron": null
+      "trigger": "schedule",
+      "started_at": "2027-01-02T16:42:17.063619Z",
+      "cron": "0 10 * * *",
+      "expected_slot": "2027-01-02T10:00:00Z",
+      "delay_minutes": 402,
+      "delayed": true,
+      "missed_slots": []
     },
     "options": {
       "category": null,
@@ -60,26 +66,80 @@
       "provider": null,
       "dry_run": false,
       "research_only": false,
-      "trigger": "workflow_dispatch",
-      "schedule_cron": null,
+      "trigger": "schedule",
+      "schedule_cron": "0 10 * * *",
       "run_attempt": 1,
-      "run_id": "53269474612-1",
+      "run_id": "53326410181-1",
       "stage_mode": null,
       "use_lock": false
     },
     "providers": [
       {
         "provider": "gemini",
-        "model": "gemini-helium",
-        "requests": 48,
-        "input_tokens": 415039,
-        "output_tokens": 128534,
+        "model": "gemini-3.1-flash-lite",
+        "requests": 84,
+        "input_tokens": 668106,
+        "output_tokens": 149713,
         "estimated_cost_usd": 0.0
       }
     ],
-    "report": "reports/2027-01-02/run-53269474612-1.json"
+    "report": "reports/2027-01-02/run-53326410181-1.json"
   },
   "runs": [
+    {
+      "run_id": "53326410181-1",
+      "trigger": "schedule",
+      "started_at": "2027-01-02T16:42:17.063619Z",
+      "finished_at": "2027-01-02T17:21:34.037799Z",
+      "status": "success",
+      "candidates": 180,
+      "window": "168 giờ qua: 26/12 23:42 → 02/01 23:42 giờ VN (mỗi tuyến lọc lại theo cửa sổ riêng: daily-news 24 giờ, blogger-template 168 giờ, ai-prompt-automation 168 giờ, programming-tech 168 giờ, ahi-perspective 72 giờ)",
+      "phases_ms": {
+        "collect": 224616,
+        "rank": 4309,
+        "research": 59492,
+        "generate": 2059502
+      },
+      "clusters": 169,
+      "articles": 3,
+      "researched": 11,
+      "ai_status": "available",
+      "schedule": {
+        "trigger": "schedule",
+        "started_at": "2027-01-02T16:42:17.063619Z",
+        "cron": "0 10 * * *",
+        "expected_slot": "2027-01-02T10:00:00Z",
+        "delay_minutes": 402,
+        "delayed": true,
+        "missed_slots": []
+      },
+      "options": {
+        "category": null,
+        "track": null,
+        "target_date": "2027-01-02",
+        "max_articles": 6,
+        "provider": null,
+        "dry_run": false,
+        "research_only": false,
+        "trigger": "schedule",
+        "schedule_cron": "0 10 * * *",
+        "run_attempt": 1,
+        "run_id": "53326410181-1",
+        "stage_mode": null,
+        "use_lock": false
+      },
+      "providers": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "requests": 84,
+          "input_tokens": 668106,
+          "output_tokens": 149713,
+          "estimated_cost_usd": 0.0
+        }
+      ],
+      "report": "reports/2027-01-02/run-53326410181-1.json"
+    },
     {
       "run_id": "53269474612-1",
       "trigger": "workflow_dispatch",
@@ -132,6 +192,1389 @@
     }
   ],
   "articles": [
+    {
+      "id": "9cedbb8e7a77",
+      "date": "2027-01-02",
+      "slug": "quy-trinh-phat-trien-ai-agent-git-worktrees",
+      "title": "Quy trình phát triển AI Agent: Tối ưu hiệu suất bằng Git Worktrees",
+      "meta_description": "",
+      "meta_description_length": 0,
+      "excerpt": "Chuyển dịch từ việc ra lệnh tuần tự sang quản trị hạ tầng Git Worktrees giúp tối ưu hiệu suất cho AI Agent, cho phép cô lập các tác vụ song song một cách hiệu quả.",
+      "category": "ai-tools",
+      "category_name": "Công cụ AI",
+      "track": "daily-news",
+      "track_name": "Tin mới trong ngày",
+      "tags": [
+        "AI và Prompt",
+        "AI",
+        "Prompt"
+      ],
+      "status": "needs_review",
+      "trend_score": 41.52,
+      "quality_score": 73.2,
+      "confidence_score": 0.92,
+      "word_count": 2741,
+      "created_at": "2027-01-02T17:21:11.945491Z",
+      "ai_provider": "gemini",
+      "ai_model": "gemini-3.1-flash-lite",
+      "source_count": 3,
+      "view_count": null,
+      "popularity_method": "engagement_percentile+trending_position",
+      "primary_keyword": "quy trình phát triển AI Agent",
+      "featured_image_prompt": "A futuristic architectural workspace showing multiple parallel digital threads connecting to a central glowing git repository, sleek minimalist aesthetic, cool blue and purple lighting, high-tech engineering environment, 8k resolution, photorealistic.",
+      "featured_image_alt": "Quy trình làm việc song song của nhiều AI Agent trong hạ tầng Git Worktree",
+      "suggested_internal_links": [
+        {
+          "lid": "L1",
+          "url": "https://www.ahi.id.vn/2026/12/xu-ly-xung-dot-bo-nho-ai-agent.html",
+          "title": "Xử lý xung đột bộ nhớ AI Agent: Tại sao thời gian không phải chân lý",
+          "similarity": 0.0859
+        }
+      ],
+      "files": {
+        "article.md": "articles/2027-01-02/quy-trinh-phat-trien-ai-agent-git-worktrees/article.md",
+        "article.html": "articles/2027-01-02/quy-trinh-phat-trien-ai-agent-git-worktrees/article.html",
+        "metadata.json": "articles/2027-01-02/quy-trinh-phat-trien-ai-agent-git-worktrees/metadata.json",
+        "research.json": "articles/2027-01-02/quy-trinh-phat-trien-ai-agent-git-worktrees/research.json",
+        "quality-report.json": "articles/2027-01-02/quy-trinh-phat-trien-ai-agent-git-worktrees/quality-report.json"
+      },
+      "extra_files": [
+        "articles/2027-01-02/quy-trinh-phat-trien-ai-agent-git-worktrees/code/NGUON-VA-GIAY-PHEP.md",
+        "articles/2027-01-02/quy-trinh-phat-trien-ai-agent-git-worktrees/code/snippet-01.sh",
+        "articles/2027-01-02/quy-trinh-phat-trien-ai-agent-git-worktrees/code/snippet-02.sh",
+        "articles/2027-01-02/quy-trinh-phat-trien-ai-agent-git-worktrees/code/snippet-03.sh",
+        "articles/2027-01-02/quy-trinh-phat-trien-ai-agent-git-worktrees/code/snippet-04.sh",
+        "articles/2027-01-02/quy-trinh-phat-trien-ai-agent-git-worktrees/code/snippet-06.sh",
+        "articles/2027-01-02/quy-trinh-phat-trien-ai-agent-git-worktrees/prompts/prompt-05.md"
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "roberto-butti/codex-beyond-the-prompt",
+          "url": "https://github.com/roberto-butti/codex-beyond-the-prompt",
+          "publisher": "github.com",
+          "type": "reference",
+          "verified": true
+        },
+        {
+          "id": "S2",
+          "title": "OpenAI Codex: From Sequential to Parallel Software Engineering",
+          "url": "https://dev.to/robertobutti/openai-codex-from-sequential-to-parallel-software-engineering-l67",
+          "publisher": "DEV Community (API)",
+          "type": "community",
+          "verified": true
+        },
+        {
+          "id": "S3",
+          "title": "alirezarezvani/claude-skills: 410 Claude Code skills & agent skills & plugins (120+ Agents, custom commands, 410+ skills, customizable references, scripts)for Claude Code, Codex, Gemini CLI, Cursor, and 8 more coding agents — engineering, marketing, product, compliance, C-level advisory, research, business operations, commercial & finance, and your daily productivity skills.",
+          "url": "https://github.com/alirezarezvani/claude-skills",
+          "publisher": "github.com",
+          "type": "community",
+          "verified": true
+        }
+      ],
+      "quality": {
+        "total": 73.2,
+        "threshold": 85.0,
+        "passed": false,
+        "status": "needs_review",
+        "revision_count": 1,
+        "criteria": {
+          "originality_added_value": {
+            "score": 12.0,
+            "max": 20.0,
+            "rationale": "Bài viết có phân tích sâu về tư duy quản trị Agent thay vì chỉ liệt kê công cụ, thể hiện quan điểm phản biện rõ ràng về rủi ro xung đột logic. [Python giới hạn 12: phụ thuộc S2 (77%)]"
+          },
+          "factual_accuracy": {
+            "score": 17.0,
+            "max": 20.0,
+            "rationale": "Mọi dữ kiện về công nghệ, Git worktrees và rủi ro merge đều khớp với dossier và nguồn S2, S3. [Python giới hạn 17: điểm rất cao nhưng không có trích dẫn bằng chứng kiểm chứng được trong bài]"
+          },
+          "research_quality": {
+            "score": 11.0,
+            "max": 15.0,
+            "rationale": "Có sự đối chiếu, so sánh giữa lợi ích của Git worktrees và các rủi ro tiềm ẩn, sử dụng nguồn S1, S2, S3 hợp lý. [Python giới hạn 12.75: điểm rất cao nhưng không có trích dẫn bằng chứng kiểm chứng được trong bài] [Python giới hạn 11: 3 nguồn xác minh]"
+          },
+          "expert_analysis": {
+            "score": 12.75,
+            "max": 15.0,
+            "rationale": "Bài viết nêu rõ cơ chế (worktrees/pipeline) đi kèm đánh đổi bậc hai về quản trị trạng thái và chi phí vận hành, không chỉ là danh sách mẹo. [Python giới hạn 12.75: điểm rất cao nhưng không có trích dẫn bằng chứng kiểm chứng được trong bài]"
+          },
+          "practical_usefulness": {
+            "score": 8.5,
+            "max": 10.0,
+            "rationale": "Cung cấp prompt cụ thể, mã lệnh (có dẫn nguồn) và quy trình từng bước để người đọc triển khai ngay. [Python giới hạn 8.5: điểm rất cao nhưng không có trích dẫn bằng chứng kiểm chứng được trong bài]"
+          },
+          "writing_quality": {
+            "score": 7.0,
+            "max": 10.0,
+            "rationale": "Văn phong sắc sảo, tự nhiên, không rào đón hay lạm dụng sáo ngữ, thể hiện chính kiến xuyên suốt. [Python giới hạn 8.5: điểm rất cao nhưng không có trích dẫn bằng chứng kiểm chứng được trong bài] [Python giới hạn 7: lạm dụng bullet list]"
+          },
+          "seo_quality": {
+            "score": 5.0,
+            "max": 10.0,
+            "rationale": "Python: 5/10 (meta description không đạt); AI: 8/10"
+          }
+        },
+        "checks": [
+          {
+            "name": "metadata_valid",
+            "passed": true,
+            "mandatory": true,
+            "details": "metadata hợp lệ"
+          },
+          {
+            "name": "meta_description_length",
+            "passed": false,
+            "mandatory": true,
+            "details": "không có phương án 140-149 ký tự hợp lệ (167 ký tự: quá dài: 167 ký tự (> 149); 168 ký tự: quá dài: 168 ký tự (> 149); 168 ký tự: quá dài: 168 ký tự (> 149); 169 ký tự: quá dài: 169 ký tự (> 149); 169 ký tự: quá dài: 169 ký tự (> 149))"
+          },
+          {
+            "name": "word_count",
+            "passed": true,
+            "mandatory": true,
+            "details": "2741 từ (yêu cầu 1800-3000, đếm theo khoảng trắng)"
+          },
+          {
+            "name": "no_duplicate",
+            "passed": true,
+            "mandatory": true,
+            "details": "không trùng lặp"
+          },
+          {
+            "name": "facts_sourced",
+            "passed": true,
+            "mandatory": true,
+            "details": "dữ kiện quan trọng đều có nguồn"
+          },
+          {
+            "name": "no_fabricated_citations",
+            "passed": true,
+            "mandatory": true,
+            "details": "mọi trích dẫn thuộc Source Registry"
+          },
+          {
+            "name": "code_safe_and_valid",
+            "passed": true,
+            "mandatory": true,
+            "details": "6 khối code/prompt đạt kiểm tra tĩnh"
+          },
+          {
+            "name": "no_copyright_violation",
+            "passed": true,
+            "mandatory": true,
+            "details": "không phát hiện vi phạm"
+          },
+          {
+            "name": "html_valid_and_safe",
+            "passed": true,
+            "mandatory": true,
+            "details": "HTML hợp lệ, an toàn"
+          },
+          {
+            "name": "no_fabricated_experience",
+            "passed": true,
+            "mandatory": true,
+            "details": "không bịa đặt trải nghiệm"
+          },
+          {
+            "name": "text_integrity",
+            "passed": true,
+            "mandatory": true,
+            "details": "không có ký tự hỏng/chữ viết lạ trong văn xuôi"
+          },
+          {
+            "name": "research_sources",
+            "passed": true,
+            "mandatory": true,
+            "details": "3 nguồn xác minh (tối thiểu 2)"
+          },
+          {
+            "name": "ai_reviews_completed",
+            "passed": true,
+            "mandatory": true,
+            "details": "đủ kết quả phản biện và chấm điểm của AI"
+          },
+          {
+            "name": "critical_issues_resolved",
+            "passed": true,
+            "mandatory": true,
+            "details": "Critical Reviewer không nêu lỗi nghiêm trọng"
+          },
+          {
+            "name": "independent_content",
+            "passed": true,
+            "mandatory": true,
+            "details": "bài có lập luận và giá trị riêng, không phải bản viết lại nguồn"
+          },
+          {
+            "name": "no_internal_codes_published",
+            "passed": true,
+            "mandatory": true,
+            "details": "bài đăng không còn mã nguồn nội bộ"
+          },
+          {
+            "name": "no_unsafe_html_in_markdown",
+            "passed": true,
+            "mandatory": true,
+            "details": "Markdown không chứa HTML nguy hiểm"
+          },
+          {
+            "name": "technical_examples",
+            "passed": true,
+            "mandatory": true,
+            "details": "không bắt buộc ví dụ kỹ thuật"
+          },
+          {
+            "name": "code_placeholders_resolved",
+            "passed": true,
+            "mandatory": true,
+            "details": "mọi placeholder [[CODE:Cn]] hợp lệ"
+          },
+          {
+            "name": "promised_examples_present",
+            "passed": true,
+            "mandatory": true,
+            "details": "không có câu dẫn tới đoạn mã bị thiếu"
+          },
+          {
+            "name": "prose_structure",
+            "passed": true,
+            "mandatory": true,
+            "details": "bài viết bằng đoạn văn có lập luận"
+          },
+          {
+            "name": "topic_relevance",
+            "passed": true,
+            "mandatory": true,
+            "details": "bài dùng 4/10 thuật ngữ của chủ đề (40%); thiếu: openai, openai codex, sequential, parallel software engineering parallel, software engineering, parallel"
+          },
+          {
+            "name": "topic_focus",
+            "passed": true,
+            "mandatory": false,
+            "details": "độ bám chủ đề 40%; thiếu: openai, openai codex, sequential, parallel software engineering parallel, software engineering, parallel"
+          },
+          {
+            "name": "no_ai_boilerplate",
+            "passed": true,
+            "mandatory": true,
+            "details": "0 sáo ngữ, 0 dấu hiệu văn mẫu (ngưỡng chặn: 2)"
+          },
+          {
+            "name": "no_padding_repetition",
+            "passed": true,
+            "mandatory": true,
+            "details": "câu lặp ý: 2% số từ"
+          },
+          {
+            "name": "title_length_advisory",
+            "passed": false,
+            "mandatory": false,
+            "details": "độ dài 66 ký tự ngoài khoảng khuyến nghị 45-65"
+          },
+          {
+            "name": "originality_analysis_ratio",
+            "passed": true,
+            "mandatory": false,
+            "details": "tỉ lệ câu phân tích/giải thích độc lập = 51% (tối thiểu 35%)"
+          },
+          {
+            "name": "originality_source_balance",
+            "passed": false,
+            "mandatory": false,
+            "details": "nguồn được dựa vào nhiều nhất: S2 (77% trích dẫn)"
+          },
+          {
+            "name": "originality_opening",
+            "passed": true,
+            "mandatory": false,
+            "details": "mở bài đi vào vấn đề"
+          },
+          {
+            "name": "originality_source_order",
+            "passed": true,
+            "mandatory": false,
+            "details": "S2: 2 tên riêng/số liệu xuất hiện theo đúng trình tự của nguồn (bao phủ 3% mốc của nguồn, 100% mốc trong đoạn tương ứng của bài đến từ nguồn này)"
+          },
+          {
+            "name": "published_text_clean",
+            "passed": true,
+            "mandatory": false,
+            "details": "không có lỗi trình bày sau khi bỏ mã nguồn"
+          },
+          {
+            "name": "critical_review_major_issues",
+            "passed": true,
+            "mandatory": false,
+            "details": "đạt"
+          },
+          {
+            "name": "technical_examples_quality",
+            "passed": true,
+            "mandatory": false,
+            "details": "mẫu nguồn đã chèn: C16, C17"
+          },
+          {
+            "name": "prompt_structure_complete",
+            "passed": true,
+            "mandatory": false,
+            "details": "cả 1 prompt đủ thành phần"
+          },
+          {
+            "name": "style_lists",
+            "passed": false,
+            "mandatory": false,
+            "details": "tỉ lệ dòng bullet/đoạn văn = 0.333"
+          },
+          {
+            "name": "style_paragraphs",
+            "passed": true,
+            "mandatory": false,
+            "details": "tỉ lệ đoạn một câu = 0.25"
+          },
+          {
+            "name": "style_cliches",
+            "passed": true,
+            "mandatory": false,
+            "details": "không có sáo ngữ"
+          },
+          {
+            "name": "style_ai_phrases",
+            "passed": true,
+            "mandatory": false,
+            "details": "cụm văn mẫu 1 (0.37/1.000 từ, ngưỡng 8): đáp ứng nhu cầu; sáo ngữ cứng 0"
+          },
+          {
+            "name": "style_opening_closing",
+            "passed": true,
+            "mandatory": false,
+            "details": "mở/kết bài và heading cụ thể"
+          },
+          {
+            "name": "style_heading_formula",
+            "passed": true,
+            "mandatory": false,
+            "details": "heading không theo khuôn công thức"
+          },
+          {
+            "name": "style_text_diagrams",
+            "passed": true,
+            "mandatory": false,
+            "details": "không có sơ đồ khung chữ trang trí"
+          },
+          {
+            "name": "style_sentence_openers",
+            "passed": true,
+            "mandatory": false,
+            "details": "1% câu mở bằng từ nối rập khuôn"
+          },
+          {
+            "name": "style_rhetorical_questions",
+            "passed": true,
+            "mandatory": false,
+            "details": "0 câu hỏi tu từ, ở 0/5 mục"
+          },
+          {
+            "name": "style_hedging",
+            "passed": true,
+            "mandatory": false,
+            "details": "1 cụm rào đón (0.37/1.000 từ)"
+          },
+          {
+            "name": "style_intensifiers",
+            "passed": true,
+            "mandatory": false,
+            "details": "6 từ nhấn mạnh/cường điệu (2.24/1.000 từ): hoàn hảo, hoàn toàn, tuyệt đối"
+          },
+          {
+            "name": "vague_evidence",
+            "passed": true,
+            "mandatory": false,
+            "details": "không có viện dẫn mơ hồ kiểu 'nhiều chuyên gia/thực tế cho thấy' thiếu nguồn"
+          },
+          {
+            "name": "technical_terms_sourced",
+            "passed": false,
+            "mandatory": false,
+            "details": "tên API/cờ/tệp/thư viện không có trong nguồn nào (có thể bịa hoặc gõ sai): auth.json, routes.ts"
+          },
+          {
+            "name": "style_formatting",
+            "passed": true,
+            "mandatory": false,
+            "details": "1 cụm in đậm (0.37/1.000 từ), 0 emoji"
+          },
+          {
+            "name": "depth_specifics",
+            "passed": true,
+            "mandatory": false,
+            "details": "mọi mục đều có chi tiết cụ thể"
+          },
+          {
+            "name": "depth_argument",
+            "passed": true,
+            "mandatory": false,
+            "details": "các mục có nhận định và lý lẽ"
+          },
+          {
+            "name": "voice_editorial_stance",
+            "passed": true,
+            "mandatory": false,
+            "details": "6 câu nêu nhận định/khuyến nghị có chủ kiến (tối thiểu 2)"
+          },
+          {
+            "name": "voice_self_reference",
+            "passed": true,
+            "mandatory": false,
+            "details": "chính kiến nằm trong lập luận, không lạm dụng tự xưng"
+          },
+          {
+            "name": "attribution_verified",
+            "passed": true,
+            "mandatory": false,
+            "details": "mọi viện dẫn đều có trong nguồn"
+          },
+          {
+            "name": "ai_review_evidence",
+            "passed": false,
+            "mandatory": false,
+            "details": "điểm rất cao không kèm trích dẫn bằng chứng có thật trong bài: Factual Accuracy, Research Quality, Expert Analysis, Practical Usefulness, Writing Quality"
+          },
+          {
+            "name": "code_heuristics",
+            "passed": true,
+            "mandatory": false,
+            "details": "đạt"
+          },
+          {
+            "name": "editorial_minimum",
+            "passed": true,
+            "mandatory": true,
+            "details": "1 tiêu chuẩn biên tập chưa đạt (ngưỡng chặn 3)"
+          }
+        ],
+        "failure_reasons": [
+          "meta_description_length: không có phương án 140-149 ký tự hợp lệ (167 ký tự: quá dài: 167 ký tự (> 149); 168 ký tự: quá dài: 168 ký tự (> 149); 168 ký tự: quá dài: 168 ký tự (> 149); 169 ký tự: quá dài: 169 ký tự (> 149); 169 ký tự: quá dài: 169 ký tự (> 149))",
+          "Quality Score 73.2 < 85"
+        ],
+        "manual_review_items": [
+          "Kiểm tra lại các dữ kiện, số liệu và trích dẫn quan trọng với nguồn gốc.",
+          "Rà soát nhận định chuyên môn và mọi đoạn code/prompt trước khi xuất bản.",
+          "Code chỉ được kiểm tra tĩnh (cú pháp/an toàn) — chưa chạy thử thực tế.",
+          "Mẫu code/prompt chèn nguyên văn từ nguồn (giữ dòng ghi nguồn và giấy phép): C16, C17",
+          "Đã chèn nguyên văn mã/prompt mẫu từ nguồn: C16, C17 — kèm ghi nguồn và giấy phép; chủ website kiểm tra điều kiện giấy phép trước khi đăng.",
+          "Khối code AI tự gõ lại trùng mẫu được phép C17 — đã thay bằng bản gốc nguyên văn kèm ghi nguồn.",
+          "Meta description chưa đạt 140–149 ký tự — phương án gần đạt nhất để chỉnh tay: (167 ký tự) Quy trình phát triển AI Agent đạt hiệu năng cao nhờ Git worktrees để cô lập tác vụ song song, giúp loại bỏ độ trễ chờ đợi trong khi vẫn đảm bảo tính toàn vẹn mã nguồn.; (168 ký tự) Triển khai quy trình phát tr"
+        ]
+      }
+    },
+    {
+      "id": "ef6b85d48512",
+      "date": "2027-01-02",
+      "slug": "xay-dung-chatbot-bang-python-hybrid-memory",
+      "title": "Xây dựng chatbot bằng Python với kiến trúc Hybrid Memory",
+      "meta_description": "",
+      "meta_description_length": 0,
+      "excerpt": "Định hình lại vai trò của ChatterBot như một lớp bộ nhớ dài hạn giúp tối ưu hóa hiệu năng khi xây dựng chatbot bằng Python kết hợp với mô hình LLM từ Ollama.",
+      "category": "programming",
+      "category_name": "Lập trình",
+      "track": "daily-news",
+      "track_name": "Tin mới trong ngày",
+      "tags": [
+        "Lập trình",
+        "Python",
+        "AI",
+        "Chatbot"
+      ],
+      "status": "needs_review",
+      "trend_score": 51.28,
+      "quality_score": 77.8,
+      "confidence_score": 0.71,
+      "word_count": 1260,
+      "created_at": "2027-01-02T17:19:38.190832Z",
+      "ai_provider": "gemini",
+      "ai_model": "gemini-3.1-flash-lite",
+      "source_count": 2,
+      "view_count": null,
+      "popularity_method": "neutral_prior",
+      "primary_keyword": "xây dựng chatbot bằng Python",
+      "featured_image_prompt": "A clean, modern conceptual illustration showing a digital brain representing an LLM connected to a structured database layer, high-tech abstract style, blue and silver lighting, dark background, professional, cinematic lighting.",
+      "featured_image_alt": "Kiến trúc chatbot hybrid kết hợp bộ nhớ dữ liệu và suy luận AI",
+      "suggested_internal_links": [],
+      "files": {
+        "article.md": "articles/2027-01-02/xay-dung-chatbot-bang-python-hybrid-memory/article.md",
+        "article.html": "articles/2027-01-02/xay-dung-chatbot-bang-python-hybrid-memory/article.html",
+        "metadata.json": "articles/2027-01-02/xay-dung-chatbot-bang-python-hybrid-memory/metadata.json",
+        "research.json": "articles/2027-01-02/xay-dung-chatbot-bang-python-hybrid-memory/research.json",
+        "quality-report.json": "articles/2027-01-02/xay-dung-chatbot-bang-python-hybrid-memory/quality-report.json"
+      },
+      "extra_files": [
+        "articles/2027-01-02/xay-dung-chatbot-bang-python-hybrid-memory/code/snippet-01.py"
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "About ChatterBot — ChatterBot 1.2.19 documentation",
+          "url": "https://docs.chatterbot.us/",
+          "publisher": "chatterbot.us",
+          "type": "official_docs",
+          "verified": true
+        },
+        {
+          "id": "S2",
+          "title": "uhub/awesome-python: A curated list of awesome Python frameworks, libraries and software.",
+          "url": "https://github.com/uhub/awesome-python",
+          "publisher": "github.com",
+          "type": "community",
+          "verified": true
+        }
+      ],
+      "quality": {
+        "total": 77.8,
+        "threshold": 85.0,
+        "passed": false,
+        "status": "needs_review",
+        "revision_count": 2,
+        "criteria": {
+          "originality_added_value": {
+            "score": 17.0,
+            "max": 20.0,
+            "rationale": "Bài viết đưa ra góc nhìn mới khi định vị lại ChatterBot là lớp bộ nhớ dài hạn thay vì coi nó như một framework chatbot độc lập. Lập luận về việc giảm tải GPU bằng cách ưu tiên phản hồi từ cache giúp người đọc thấy được giá trị thực tế của kiến trúc hybrid."
+          },
+          "factual_accuracy": {
+            "score": 17.0,
+            "max": 20.0,
+            "rationale": "Các thông tin về ChatterBot, cơ chế tìm kiếm, và khả năng tích hợp LLM được trích dẫn chính xác từ dữ liệu nguồn S1. Bối cảnh kỹ thuật về xung đột tài nguyên giữa I/O và GPU rất xác thực. [Python giới hạn 17: điểm rất cao nhưng không có trích dẫn bằng chứng kiểm chứng được trong bài]"
+          },
+          "research_quality": {
+            "score": 8.0,
+            "max": 15.0,
+            "rationale": "Sử dụng hiệu quả dữ liệu từ S1 để phân tích khả năng kỹ thuật. Mâu thuẫn giữa việc dùng ChatterBot vs RAG hiện đại được trình bày rõ ràng. [Python giới hạn 12.75: điểm rất cao nhưng không có trích dẫn bằng chứng kiểm chứng được trong bài] [Python giới hạn 8: 2 nguồn xác minh]"
+          },
+          "expert_analysis": {
+            "score": 12.75,
+            "max": 15.0,
+            "rationale": "Phân tích được đánh đổi giữa việc dùng bộ đệm (cache) và suy luận LLM theo thời gian thực. Nêu bật hệ quả về quản lý đồng thời bằng asyncio để tránh nghẽn I/O. [Python giới hạn 12.75: điểm rất cao nhưng không có trích dẫn bằng chứng kiểm chứng được trong bài]"
+          },
+          "practical_usefulness": {
+            "score": 8.5,
+            "max": 10.0,
+            "rationale": "Ví dụ mã nguồn cung cấp một khung làm việc (HybridBot) có thể áp dụng được ngay với việc kết hợp ChatterBot và thư viện Ollama, cùng với các mẹo tối ưu hóa như sử dụng run_in_executor. [Python giới hạn 8.5: điểm rất cao nhưng không có trích dẫn bằng chứng kiểm chứng được trong bài]"
+          },
+          "writing_quality": {
+            "score": 8.5,
+            "max": 10.0,
+            "rationale": "Văn phong gãy gọn, chuyên nghiệp, không sử dụng các từ ngữ sáo rỗng thường thấy ở AI. Lập luận có tính chính kiến cao. [Python giới hạn 8.5: điểm rất cao nhưng không có trích dẫn bằng chứng kiểm chứng được trong bài]"
+          },
+          "seo_quality": {
+            "score": 6.0,
+            "max": 10.0,
+            "rationale": "Python: 6/10 (meta description không đạt); AI: 9/10"
+          }
+        },
+        "checks": [
+          {
+            "name": "metadata_valid",
+            "passed": true,
+            "mandatory": true,
+            "details": "metadata hợp lệ"
+          },
+          {
+            "name": "meta_description_length",
+            "passed": false,
+            "mandatory": true,
+            "details": "không có phương án 140-149 ký tự hợp lệ (177 ký tự: quá dài: 177 ký tự (> 149); 179 ký tự: quá dài: 179 ký tự (> 149); 180 ký tự: quá dài: 180 ký tự (> 149); 180 ký tự: quá dài: 180 ký tự (> 149); 181 ký tự: quá dài: 181 ký tự (> 149))"
+          },
+          {
+            "name": "word_count",
+            "passed": false,
+            "mandatory": true,
+            "details": "1260 từ (yêu cầu 1800-3000, đếm theo khoảng trắng)"
+          },
+          {
+            "name": "no_duplicate",
+            "passed": true,
+            "mandatory": true,
+            "details": "không trùng lặp"
+          },
+          {
+            "name": "facts_sourced",
+            "passed": true,
+            "mandatory": true,
+            "details": "dữ kiện quan trọng đều có nguồn"
+          },
+          {
+            "name": "no_fabricated_citations",
+            "passed": true,
+            "mandatory": true,
+            "details": "mọi trích dẫn thuộc Source Registry"
+          },
+          {
+            "name": "code_safe_and_valid",
+            "passed": true,
+            "mandatory": true,
+            "details": "1 khối code/prompt đạt kiểm tra tĩnh"
+          },
+          {
+            "name": "no_copyright_violation",
+            "passed": true,
+            "mandatory": true,
+            "details": "không phát hiện vi phạm"
+          },
+          {
+            "name": "html_valid_and_safe",
+            "passed": true,
+            "mandatory": true,
+            "details": "HTML hợp lệ, an toàn"
+          },
+          {
+            "name": "no_fabricated_experience",
+            "passed": true,
+            "mandatory": true,
+            "details": "không bịa đặt trải nghiệm"
+          },
+          {
+            "name": "text_integrity",
+            "passed": true,
+            "mandatory": true,
+            "details": "không có ký tự hỏng/chữ viết lạ trong văn xuôi"
+          },
+          {
+            "name": "research_sources",
+            "passed": true,
+            "mandatory": true,
+            "details": "2 nguồn xác minh (tối thiểu 2)"
+          },
+          {
+            "name": "ai_reviews_completed",
+            "passed": true,
+            "mandatory": true,
+            "details": "đủ kết quả phản biện và chấm điểm của AI"
+          },
+          {
+            "name": "critical_issues_resolved",
+            "passed": true,
+            "mandatory": true,
+            "details": "Critical Reviewer không nêu lỗi nghiêm trọng"
+          },
+          {
+            "name": "independent_content",
+            "passed": true,
+            "mandatory": true,
+            "details": "bài có lập luận và giá trị riêng, không phải bản viết lại nguồn"
+          },
+          {
+            "name": "no_internal_codes_published",
+            "passed": true,
+            "mandatory": true,
+            "details": "bài đăng không còn mã nguồn nội bộ"
+          },
+          {
+            "name": "no_unsafe_html_in_markdown",
+            "passed": true,
+            "mandatory": true,
+            "details": "Markdown không chứa HTML nguy hiểm"
+          },
+          {
+            "name": "technical_examples",
+            "passed": true,
+            "mandatory": true,
+            "details": "1 khối code, 0 khối prompt"
+          },
+          {
+            "name": "code_placeholders_resolved",
+            "passed": true,
+            "mandatory": true,
+            "details": "mọi placeholder [[CODE:Cn]] hợp lệ"
+          },
+          {
+            "name": "promised_examples_present",
+            "passed": true,
+            "mandatory": true,
+            "details": "không có câu dẫn tới đoạn mã bị thiếu"
+          },
+          {
+            "name": "prose_structure",
+            "passed": true,
+            "mandatory": true,
+            "details": "bài viết bằng đoạn văn có lập luận"
+          },
+          {
+            "name": "topic_relevance",
+            "passed": true,
+            "mandatory": true,
+            "details": "bài dùng 6/10 thuật ngữ của chủ đề (60%); thiếu: build, chatbot python build, clean, salvius"
+          },
+          {
+            "name": "topic_focus",
+            "passed": true,
+            "mandatory": false,
+            "details": "độ bám chủ đề 60%; thiếu: build, chatbot python build, clean, salvius"
+          },
+          {
+            "name": "no_ai_boilerplate",
+            "passed": true,
+            "mandatory": true,
+            "details": "0 sáo ngữ, 0 dấu hiệu văn mẫu (ngưỡng chặn: 2)"
+          },
+          {
+            "name": "no_padding_repetition",
+            "passed": true,
+            "mandatory": true,
+            "details": "câu lặp ý: 0% số từ"
+          },
+          {
+            "name": "title_length_advisory",
+            "passed": true,
+            "mandatory": false,
+            "details": "đạt"
+          },
+          {
+            "name": "originality_analysis_ratio",
+            "passed": true,
+            "mandatory": false,
+            "details": "tỉ lệ câu phân tích/giải thích độc lập = 76% (tối thiểu 35%)"
+          },
+          {
+            "name": "originality_source_balance",
+            "passed": true,
+            "mandatory": false,
+            "details": "nguồn được dựa vào nhiều nhất: S1 (100% trích dẫn, nguồn chính thức)"
+          },
+          {
+            "name": "originality_opening",
+            "passed": true,
+            "mandatory": false,
+            "details": "mở bài đi vào vấn đề"
+          },
+          {
+            "name": "originality_source_order",
+            "passed": true,
+            "mandatory": false,
+            "details": "S1: 3 tên riêng/số liệu xuất hiện theo đúng trình tự của nguồn (bao phủ 8% mốc của nguồn, 21% mốc trong đoạn tương ứng của bài đến từ nguồn này)"
+          },
+          {
+            "name": "published_text_clean",
+            "passed": true,
+            "mandatory": false,
+            "details": "không có lỗi trình bày sau khi bỏ mã nguồn"
+          },
+          {
+            "name": "critical_review_major_issues",
+            "passed": true,
+            "mandatory": false,
+            "details": "đạt"
+          },
+          {
+            "name": "technical_examples_quality",
+            "passed": true,
+            "mandatory": false,
+            "details": "mẫu nguồn đã chèn: không"
+          },
+          {
+            "name": "style_lists",
+            "passed": true,
+            "mandatory": false,
+            "details": "tỉ lệ dòng bullet/đoạn văn = 0.0"
+          },
+          {
+            "name": "style_paragraphs",
+            "passed": true,
+            "mandatory": false,
+            "details": "tỉ lệ đoạn một câu = 0.0"
+          },
+          {
+            "name": "style_cliches",
+            "passed": true,
+            "mandatory": false,
+            "details": "không có sáo ngữ"
+          },
+          {
+            "name": "style_ai_phrases",
+            "passed": true,
+            "mandatory": false,
+            "details": "cụm văn mẫu 0 (0/1.000 từ, ngưỡng 8): ; sáo ngữ cứng 0"
+          },
+          {
+            "name": "style_opening_closing",
+            "passed": true,
+            "mandatory": false,
+            "details": "mở/kết bài và heading cụ thể"
+          },
+          {
+            "name": "style_heading_formula",
+            "passed": true,
+            "mandatory": false,
+            "details": "heading không theo khuôn công thức"
+          },
+          {
+            "name": "style_text_diagrams",
+            "passed": true,
+            "mandatory": false,
+            "details": "không có sơ đồ khung chữ trang trí"
+          },
+          {
+            "name": "style_sentence_openers",
+            "passed": true,
+            "mandatory": false,
+            "details": "0% câu mở bằng từ nối rập khuôn"
+          },
+          {
+            "name": "style_rhetorical_questions",
+            "passed": true,
+            "mandatory": false,
+            "details": "0 câu hỏi tu từ, ở 0/5 mục"
+          },
+          {
+            "name": "style_hedging",
+            "passed": true,
+            "mandatory": false,
+            "details": "0 cụm rào đón (0/1.000 từ)"
+          },
+          {
+            "name": "style_intensifiers",
+            "passed": true,
+            "mandatory": false,
+            "details": "3 từ nhấn mạnh/cường điệu (2.48/1.000 từ): hoàn toàn, lập tức"
+          },
+          {
+            "name": "vague_evidence",
+            "passed": true,
+            "mandatory": false,
+            "details": "không có viện dẫn mơ hồ kiểu 'nhiều chuyên gia/thực tế cho thấy' thiếu nguồn"
+          },
+          {
+            "name": "technical_terms_sourced",
+            "passed": true,
+            "mandatory": false,
+            "details": "mọi tên kỹ thuật trong văn xuôi đều truy được về nguồn hoặc ví dụ của bài"
+          },
+          {
+            "name": "style_formatting",
+            "passed": true,
+            "mandatory": false,
+            "details": "1 cụm in đậm (0.83/1.000 từ), 0 emoji"
+          },
+          {
+            "name": "depth_specifics",
+            "passed": true,
+            "mandatory": false,
+            "details": "mọi mục đều có chi tiết cụ thể"
+          },
+          {
+            "name": "depth_argument",
+            "passed": true,
+            "mandatory": false,
+            "details": "các mục có nhận định và lý lẽ"
+          },
+          {
+            "name": "voice_editorial_stance",
+            "passed": true,
+            "mandatory": false,
+            "details": "4 câu nêu nhận định/khuyến nghị có chủ kiến (tối thiểu 2)"
+          },
+          {
+            "name": "voice_self_reference",
+            "passed": true,
+            "mandatory": false,
+            "details": "chính kiến nằm trong lập luận, không lạm dụng tự xưng"
+          },
+          {
+            "name": "attribution_verified",
+            "passed": true,
+            "mandatory": false,
+            "details": "mọi viện dẫn đều có trong nguồn"
+          },
+          {
+            "name": "ai_review_evidence",
+            "passed": false,
+            "mandatory": false,
+            "details": "điểm rất cao không kèm trích dẫn bằng chứng có thật trong bài: Factual Accuracy, Research Quality, Expert Analysis, Practical Usefulness, Writing Quality"
+          },
+          {
+            "name": "code_heuristics",
+            "passed": true,
+            "mandatory": false,
+            "details": "đạt"
+          },
+          {
+            "name": "editorial_minimum",
+            "passed": true,
+            "mandatory": true,
+            "details": "0 tiêu chuẩn biên tập chưa đạt (ngưỡng chặn 3)"
+          }
+        ],
+        "failure_reasons": [
+          "meta_description_length: không có phương án 140-149 ký tự hợp lệ (177 ký tự: quá dài: 177 ký tự (> 149); 179 ký tự: quá dài: 179 ký tự (> 149); 180 ký tự: quá dài: 180 ký tự (> 149); 180 ký tự: quá dài: 180 ký tự (> 149); 181 ký tự: quá dài: 181 ký tự (> 149))",
+          "word_count: 1260 từ (yêu cầu 1800-3000, đếm theo khoảng trắng)",
+          "Quality Score 77.8 < 85"
+        ],
+        "manual_review_items": [
+          "Kiểm tra lại các dữ kiện, số liệu và trích dẫn quan trọng với nguồn gốc.",
+          "Rà soát nhận định chuyên môn và mọi đoạn code/prompt trước khi xuất bản.",
+          "Code chỉ được kiểm tra tĩnh (cú pháp/an toàn) — chưa chạy thử thực tế.",
+          "Meta description chưa đạt 140–149 ký tự — phương án gần đạt nhất để chỉnh tay: (177 ký tự) Kỹ thuật xây dựng chatbot bằng Python với ChatterBot giúp bắt giữ các ý định truy vấn quen thuộc trước khi kích hoạt khả năng suy luận từ mô hình Ollama cực mạnh mẽ và hiệu quả.; (179 ký tự) Tối ưu quy trình x"
+        ]
+      }
+    },
+    {
+      "id": "4f7ec25a854a",
+      "date": "2027-01-02",
+      "slug": "tuan-tu-hoa-du-lieu-python-backend",
+      "title": "Chọn định dạng tuần tự hóa dữ liệu Python cho kiến trúc backend",
+      "meta_description": "Việc lựa chọn tuần tự hóa dữ liệu Python nên dựa theo ranh giới hệ thống, ưu tiên JSON nén HTTP cho API và loại bỏ pickle từ mạng không tin cậy.",
+      "meta_description_length": 144,
+      "excerpt": "Khung quyết định chọn tuần tự hóa dữ liệu Python theo ranh giới kiến trúc backend: ưu tiên văn bản nén HTTP và kiểm chứng schema, hạn chế nhị phân và cấm pickle qua mạng.",
+      "category": "programming",
+      "category_name": "Lập trình",
+      "track": "daily-news",
+      "track_name": "Tin mới trong ngày",
+      "tags": [
+        "Lập trình",
+        "Python",
+        "Backend",
+        "API"
+      ],
+      "status": "needs_review",
+      "trend_score": 52.41,
+      "quality_score": 86.5,
+      "confidence_score": 0.869,
+      "word_count": 5328,
+      "created_at": "2027-01-02T17:13:09.015311Z",
+      "ai_provider": "gemini",
+      "ai_model": "gemini-helium",
+      "source_count": 3,
+      "view_count": null,
+      "popularity_method": "neutral_prior",
+      "primary_keyword": "tuần tự hóa dữ liệu Python",
+      "featured_image_prompt": "A sleek modern conceptual 3D illustration of server architecture data flow, showing transparent data packets being formatted into JSON and compressed streams along glowing network pipelines, dark tech aesthetic, cyan and indigo lighting, clean design, no text, no logo.",
+      "featured_image_alt": "Minh họa kiến trúc luồng dữ liệu tuần tự hóa và nén thông điệp trong hệ thống backend Python",
+      "suggested_internal_links": [],
+      "files": {
+        "article.md": "articles/2027-01-02/tuan-tu-hoa-du-lieu-python-backend/article.md",
+        "article.html": "articles/2027-01-02/tuan-tu-hoa-du-lieu-python-backend/article.html",
+        "metadata.json": "articles/2027-01-02/tuan-tu-hoa-du-lieu-python-backend/metadata.json",
+        "research.json": "articles/2027-01-02/tuan-tu-hoa-du-lieu-python-backend/research.json",
+        "quality-report.json": "articles/2027-01-02/tuan-tu-hoa-du-lieu-python-backend/quality-report.json"
+      },
+      "extra_files": [
+        "articles/2027-01-02/tuan-tu-hoa-du-lieu-python-backend/code/snippet-01.py",
+        "articles/2027-01-02/tuan-tu-hoa-du-lieu-python-backend/code/snippet-02.sh",
+        "articles/2027-01-02/tuan-tu-hoa-du-lieu-python-backend/code/snippet-03.py",
+        "articles/2027-01-02/tuan-tu-hoa-du-lieu-python-backend/code/snippet-04.py"
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "HTTP: Hypertext Transfer Protocol | MDN",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+          "publisher": "MDN Web Docs",
+          "type": "official_docs",
+          "verified": true
+        },
+        {
+          "id": "S2",
+          "title": "Node.js — Run JavaScript Everywhere",
+          "url": "https://nodejs.org/en",
+          "publisher": "nodejs.org",
+          "type": "reference",
+          "verified": true
+        },
+        {
+          "id": "S3",
+          "title": "vinta/awesome-python: The definitive list that answers \"I want to do X in Python, which tool should I use?\"",
+          "url": "https://github.com/vinta/awesome-python",
+          "publisher": "github.com",
+          "type": "community",
+          "verified": true
+        }
+      ],
+      "quality": {
+        "total": 86.5,
+        "threshold": 85.0,
+        "passed": false,
+        "status": "needs_review",
+        "revision_count": 1,
+        "criteria": {
+          "originality_added_value": {
+            "score": 18.0,
+            "max": 20.0,
+            "rationale": "Bài viết đưa ra góc nhìn sắc sảo khi phân định tuần tự hóa dữ liệu theo ranh giới kiến trúc hệ thống thay vì so sánh cú pháp đơn thuần, kèm các khuyến nghị phản biện thực tế."
+          },
+          "factual_accuracy": {
+            "score": 18.0,
+            "max": 20.0,
+            "rationale": "Mọi dữ kiện về HTTP, Node.js vàAwesome Python đều chính xác tuyệt đối theo nguồn được cung cấp, nêu rõ bối cảnh và giới hạn nguồn tin."
+          },
+          "research_quality": {
+            "score": 11.0,
+            "max": 15.0,
+            "rationale": "Xử lý và đối chiếu khéo léo giữa đặc tả HTTP (S1), mô hình xử lý stream/crypto của Node.js (S2) và phân loại thư viện Python (S3) để xây dựng luận điểm. [Python giới hạn 11: 3 nguồn xác minh]"
+          },
+          "expert_analysis": {
+            "score": 15.0,
+            "max": 15.0,
+            "rationale": "Phân tích rất sâu về cơ chế kỹ thuật như mtime=0 trong gzip để giữ ETag ổn định, bẫy bool là subclass của int trong Python JSON, xử lý trọng số q=0 và phòng ngừa timing attack với HMAC."
+          },
+          "practical_usefulness": {
+            "score": 8.5,
+            "max": 10.0,
+            "rationale": "Cung cấp 3 khối mã nguồn Python hoàn chỉnh, chạy được ngay: máy chủ HTTP thương lượng định dạng/gzip, hàm validate schema an toàn chống duplicate key/recursion, và script tự benchmark. [Python giới hạn 8.5: điểm rất cao nhưng không có trích dẫn bằng chứng kiểm chứng được trong bài]"
+          },
+          "writing_quality": {
+            "score": 7.0,
+            "max": 10.0,
+            "rationale": "Văn phong kỹ thuật sắc sảo, mạch lạc, chính kiến rõ ràng, hoàn toàn không có sáo ngữ hay khuôn mẫu AI. [Python giới hạn 7: lạm dụng bullet list]"
+          },
+          "seo_quality": {
+            "score": 9.0,
+            "max": 10.0,
+            "rationale": "Python: 10/10 (đạt các kiểm tra SEO kỹ thuật); AI: 9/10"
+          }
+        },
+        "checks": [
+          {
+            "name": "metadata_valid",
+            "passed": true,
+            "mandatory": true,
+            "details": "metadata hợp lệ"
+          },
+          {
+            "name": "meta_description_length",
+            "passed": true,
+            "mandatory": true,
+            "details": "144 ký tự (NFC): Việc lựa chọn tuần tự hóa dữ liệu Python nên dựa theo ranh giới hệ thống, ưu tiên JSON nén HTTP cho API và loại bỏ pickle từ mạng không tin cậy."
+          },
+          {
+            "name": "word_count",
+            "passed": false,
+            "mandatory": true,
+            "details": "5328 từ (yêu cầu 1800-3000, đếm theo khoảng trắng)"
+          },
+          {
+            "name": "no_duplicate",
+            "passed": true,
+            "mandatory": true,
+            "details": "không trùng lặp"
+          },
+          {
+            "name": "facts_sourced",
+            "passed": true,
+            "mandatory": true,
+            "details": "dữ kiện quan trọng đều có nguồn"
+          },
+          {
+            "name": "no_fabricated_citations",
+            "passed": true,
+            "mandatory": true,
+            "details": "mọi trích dẫn thuộc Source Registry"
+          },
+          {
+            "name": "code_safe_and_valid",
+            "passed": true,
+            "mandatory": true,
+            "details": "4 khối code/prompt đạt kiểm tra tĩnh"
+          },
+          {
+            "name": "no_copyright_violation",
+            "passed": true,
+            "mandatory": true,
+            "details": "không phát hiện vi phạm"
+          },
+          {
+            "name": "html_valid_and_safe",
+            "passed": true,
+            "mandatory": true,
+            "details": "HTML hợp lệ, an toàn"
+          },
+          {
+            "name": "no_fabricated_experience",
+            "passed": true,
+            "mandatory": true,
+            "details": "không bịa đặt trải nghiệm"
+          },
+          {
+            "name": "text_integrity",
+            "passed": true,
+            "mandatory": true,
+            "details": "không có ký tự hỏng/chữ viết lạ trong văn xuôi"
+          },
+          {
+            "name": "research_sources",
+            "passed": true,
+            "mandatory": true,
+            "details": "3 nguồn xác minh (tối thiểu 2)"
+          },
+          {
+            "name": "ai_reviews_completed",
+            "passed": true,
+            "mandatory": true,
+            "details": "đủ kết quả phản biện và chấm điểm của AI"
+          },
+          {
+            "name": "critical_issues_resolved",
+            "passed": true,
+            "mandatory": true,
+            "details": "Critical Reviewer không nêu lỗi nghiêm trọng"
+          },
+          {
+            "name": "independent_content",
+            "passed": true,
+            "mandatory": true,
+            "details": "bài có lập luận và giá trị riêng, không phải bản viết lại nguồn"
+          },
+          {
+            "name": "no_internal_codes_published",
+            "passed": true,
+            "mandatory": true,
+            "details": "bài đăng không còn mã nguồn nội bộ"
+          },
+          {
+            "name": "no_unsafe_html_in_markdown",
+            "passed": true,
+            "mandatory": true,
+            "details": "Markdown không chứa HTML nguy hiểm"
+          },
+          {
+            "name": "technical_examples",
+            "passed": true,
+            "mandatory": true,
+            "details": "4 khối code, 0 khối prompt"
+          },
+          {
+            "name": "code_placeholders_resolved",
+            "passed": true,
+            "mandatory": true,
+            "details": "mọi placeholder [[CODE:Cn]] hợp lệ"
+          },
+          {
+            "name": "promised_examples_present",
+            "passed": true,
+            "mandatory": true,
+            "details": "không có câu dẫn tới đoạn mã bị thiếu"
+          },
+          {
+            "name": "prose_structure",
+            "passed": true,
+            "mandatory": true,
+            "details": "bài viết bằng đoạn văn có lập luận"
+          },
+          {
+            "name": "topic_relevance",
+            "passed": true,
+            "mandatory": true,
+            "details": "bài dùng 8/10 thuật ngữ của chủ đề (80%); thiếu: serialize data, python use python"
+          },
+          {
+            "name": "topic_focus",
+            "passed": true,
+            "mandatory": false,
+            "details": "độ bám chủ đề 80%; thiếu: serialize data, python use python"
+          },
+          {
+            "name": "no_ai_boilerplate",
+            "passed": true,
+            "mandatory": true,
+            "details": "0 sáo ngữ, 0 dấu hiệu văn mẫu (ngưỡng chặn: 2)"
+          },
+          {
+            "name": "no_padding_repetition",
+            "passed": true,
+            "mandatory": true,
+            "details": "câu lặp ý: 0% số từ"
+          },
+          {
+            "name": "title_length_advisory",
+            "passed": true,
+            "mandatory": false,
+            "details": "đạt"
+          },
+          {
+            "name": "originality_analysis_ratio",
+            "passed": true,
+            "mandatory": false,
+            "details": "tỉ lệ câu phân tích/giải thích độc lập = 88% (tối thiểu 35%)"
+          },
+          {
+            "name": "originality_source_balance",
+            "passed": true,
+            "mandatory": false,
+            "details": "nguồn được dựa vào nhiều nhất: S1 (64% trích dẫn, nguồn chính thức)"
+          },
+          {
+            "name": "originality_opening",
+            "passed": true,
+            "mandatory": false,
+            "details": "mở bài đi vào vấn đề"
+          },
+          {
+            "name": "originality_source_order",
+            "passed": true,
+            "mandatory": false,
+            "details": "S1: 9 tên riêng/số liệu xuất hiện theo đúng trình tự của nguồn (bao phủ 11% mốc của nguồn, 14% mốc trong đoạn tương ứng của bài đến từ nguồn này)"
+          },
+          {
+            "name": "published_text_clean",
+            "passed": true,
+            "mandatory": false,
+            "details": "không có lỗi trình bày sau khi bỏ mã nguồn"
+          },
+          {
+            "name": "critical_review_major_issues",
+            "passed": true,
+            "mandatory": false,
+            "details": "đạt"
+          },
+          {
+            "name": "technical_examples_quality",
+            "passed": true,
+            "mandatory": false,
+            "details": "mẫu nguồn đã chèn: không"
+          },
+          {
+            "name": "style_lists",
+            "passed": false,
+            "mandatory": false,
+            "details": "tỉ lệ dòng bullet/đoạn văn = 0.4"
+          },
+          {
+            "name": "style_paragraphs",
+            "passed": true,
+            "mandatory": false,
+            "details": "tỉ lệ đoạn một câu = 0.2"
+          },
+          {
+            "name": "style_cliches",
+            "passed": true,
+            "mandatory": false,
+            "details": "không có sáo ngữ"
+          },
+          {
+            "name": "style_ai_phrases",
+            "passed": true,
+            "mandatory": false,
+            "details": "cụm văn mẫu 0 (0/1.000 từ, ngưỡng 8): ; sáo ngữ cứng 0"
+          },
+          {
+            "name": "style_opening_closing",
+            "passed": true,
+            "mandatory": false,
+            "details": "mở/kết bài và heading cụ thể"
+          },
+          {
+            "name": "style_heading_formula",
+            "passed": true,
+            "mandatory": false,
+            "details": "heading không theo khuôn công thức"
+          },
+          {
+            "name": "style_text_diagrams",
+            "passed": true,
+            "mandatory": false,
+            "details": "không có sơ đồ khung chữ trang trí"
+          },
+          {
+            "name": "style_sentence_openers",
+            "passed": true,
+            "mandatory": false,
+            "details": "3% câu mở bằng từ nối rập khuôn"
+          },
+          {
+            "name": "style_rhetorical_questions",
+            "passed": true,
+            "mandatory": false,
+            "details": "0 câu hỏi tu từ, ở 0/8 mục"
+          },
+          {
+            "name": "style_hedging",
+            "passed": true,
+            "mandatory": false,
+            "details": "0 cụm rào đón (0/1.000 từ)"
+          },
+          {
+            "name": "style_intensifiers",
+            "passed": true,
+            "mandatory": false,
+            "details": "1 từ nhấn mạnh/cường điệu (0.2/1.000 từ): hoàn toàn"
+          },
+          {
+            "name": "vague_evidence",
+            "passed": true,
+            "mandatory": false,
+            "details": "không có viện dẫn mơ hồ kiểu 'nhiều chuyên gia/thực tế cho thấy' thiếu nguồn"
+          },
+          {
+            "name": "technical_terms_sourced",
+            "passed": false,
+            "mandatory": false,
+            "details": "tên API/cờ/tệp/thư viện không có trong nguồn nào (có thể bịa hoặc gõ sai): application/octet-stream, /orders-json, /orders-csv, SHA-256, -gzip, -identity"
+          },
+          {
+            "name": "style_formatting",
+            "passed": true,
+            "mandatory": false,
+            "details": "14 cụm in đậm (2.8/1.000 từ), 0 emoji"
+          },
+          {
+            "name": "depth_specifics",
+            "passed": true,
+            "mandatory": false,
+            "details": "mọi mục đều có chi tiết cụ thể"
+          },
+          {
+            "name": "depth_argument",
+            "passed": true,
+            "mandatory": false,
+            "details": "các mục có nhận định và lý lẽ"
+          },
+          {
+            "name": "voice_editorial_stance",
+            "passed": true,
+            "mandatory": false,
+            "details": "7 câu nêu nhận định/khuyến nghị có chủ kiến (tối thiểu 2)"
+          },
+          {
+            "name": "voice_self_reference",
+            "passed": true,
+            "mandatory": false,
+            "details": "chính kiến nằm trong lập luận, không lạm dụng tự xưng"
+          },
+          {
+            "name": "attribution_verified",
+            "passed": true,
+            "mandatory": false,
+            "details": "mọi viện dẫn đều có trong nguồn"
+          },
+          {
+            "name": "ai_review_evidence",
+            "passed": false,
+            "mandatory": false,
+            "details": "điểm rất cao không kèm trích dẫn bằng chứng có thật trong bài: Practical Usefulness"
+          },
+          {
+            "name": "code_heuristics",
+            "passed": true,
+            "mandatory": false,
+            "details": "đạt"
+          },
+          {
+            "name": "editorial_minimum",
+            "passed": true,
+            "mandatory": true,
+            "details": "1 tiêu chuẩn biên tập chưa đạt (ngưỡng chặn 3)"
+          }
+        ],
+        "failure_reasons": [
+          "word_count: 5328 từ (yêu cầu 1800-3000, đếm theo khoảng trắng)"
+        ],
+        "manual_review_items": [
+          "Kiểm tra lại các dữ kiện, số liệu và trích dẫn quan trọng với nguồn gốc.",
+          "Rà soát nhận định chuyên môn và mọi đoạn code/prompt trước khi xuất bản.",
+          "Code chỉ được kiểm tra tĩnh (cú pháp/an toàn) — chưa chạy thử thực tế."
+        ]
+      }
+    },
     {
       "id": "3781171ff4dd",
       "date": "2027-01-02",
@@ -1083,7 +2526,7 @@
       "title": "21 SEO Articles From 2026 Worth Reading Again – My Picks As Managing Editor via @sejournal, @theshelleywalsh",
       "category": "blogger",
       "track": "blogger-template",
-      "trend_score": 51.38,
+      "trend_score": 49.83,
       "status": "insufficient_research",
       "reason": "chỉ 1 nguồn xác minh có toàn văn (< 2) — không viết bài thiếu căn cứ",
       "sources": 1,
@@ -1095,7 +2538,7 @@
       "title": "5 SEO Highlights & 5 Lowlights To Remember From 2026 via @sejournal, @MattGSouthern",
       "category": "blogger",
       "track": "blogger-template",
-      "trend_score": 51.97,
+      "trend_score": 50.27,
       "status": "insufficient_research",
       "reason": "chỉ 1 nguồn xác minh có toàn văn (< 2) — không viết bài thiếu căn cứ",
       "sources": 1,
@@ -1112,6 +2555,18 @@
       "reason": "Topic Analyst loại chủ đề: Nguồn bài viết từ Hugging Face Blog hoàn toàn trống nội dung (không có đoạn trích hoặc tài liệu kỹ thuật chi tiết), không đủ chất liệu thực tế và code/prompt để triển khai bài hướng dẫn theo đúng tiêu chuẩn kỹ thuật khắt khe của tuyến Prompt AI & Tự động hóa.",
       "sources": 9,
       "file": "research/2027-01-02/agentic-resource-discovery-1-0-banyan-connecting-agents-703c34/research.json"
+    },
+    {
+      "date": "2027-01-02",
+      "slug": "anthropic-apologizes-sharing-claude-chat-location-data-c19283",
+      "title": "Anthropic Apologizes for Sharing Claude Chat and Location Data",
+      "category": "ai-news",
+      "track": "daily-news",
+      "trend_score": 55.55,
+      "status": "skipped",
+      "reason": "Topic Analyst loại chủ đề: không có diễn biến mới trong 24 giờ qua — Chủ đề này trùng lặp về bản chất với bản nháp 'Sự cố rò rỉ dữ liệu Claude' của aHí, và hiện tại chỉ là tin tổng hợp thay vì phân tích lỗi hệ thống cụ thể.",
+      "sources": 4,
+      "file": "research/2027-01-02/anthropic-apologizes-sharing-claude-chat-location-data-c19283/research.json"
     },
     {
       "date": "2027-01-02",
@@ -1139,11 +2594,23 @@
     },
     {
       "date": "2027-01-02",
+      "slug": "google-harbor-converge-atif-v2-0-record-ai-c0b29c",
+      "title": "Google and Harbor Converge on ATIF v2.0 to Record AI Agent Trajectories across Harnesses",
+      "category": "prompt-engineering",
+      "track": "ai-prompt-automation",
+      "trend_score": 52.28,
+      "status": "skipped",
+      "reason": "Topic Analyst loại chủ đề: Chủ đề không đáp ứng yêu cầu của tuyến Prompt AI & Tự động hóa vì đây là tin công bố chuẩn định dạng ghi log thay vì hướng dẫn prompt hay flow tự động hóa tạo sản phẩm thật; đồng thời dữ liệu nguồn quá mỏng (chỉ một đoạn tóm tắt ngắn từ InfoQ, không có đặc tả schema, code,",
+      "sources": 10,
+      "file": "research/2027-01-02/google-harbor-converge-atif-v2-0-record-ai-c0b29c/research.json"
+    },
+    {
+      "date": "2027-01-02",
       "slug": "how-build-spin-wheel-app-with-html-css-64d5a9",
       "title": "How to Build a Spin the Wheel App with HTML, CSS, and JavaScript",
       "category": "web-design",
       "track": "blogger-template",
-      "trend_score": 52.35,
+      "trend_score": 50.88,
       "status": "insufficient_research",
       "reason": "chỉ 1 nguồn xác minh có toàn văn (< 2) — không viết bài thiếu căn cứ",
       "sources": 1,
@@ -1223,6 +2690,30 @@
     },
     {
       "date": "2027-01-02",
+      "slug": "my-chatbot-remembered-friday-why-did-other-session-40fa58",
+      "title": "My Chatbot Remembered Friday. Why Did the Other Session Forget Tuesday?",
+      "category": "ai-news",
+      "track": "daily-news",
+      "trend_score": 45.14,
+      "status": "insufficient_research",
+      "reason": "chỉ 1 nguồn xác minh có toàn văn (< 2) — không viết bài thiếu căn cứ",
+      "sources": 1,
+      "file": "research/2027-01-02/my-chatbot-remembered-friday-why-did-other-session-40fa58/research.json"
+    },
+    {
+      "date": "2027-01-02",
+      "slug": "nightdolphincomply69-spotify-premium-2027-free-way-spotify-premium-4af113",
+      "title": "nightdolphincomply69/spotify-premium-2027-free-way: Spotify Premium 2027 Free Way is an unofficial guide and utility collection that claims to unlock ad-free streaming, unlimited skips, and offline playback on Spotify without a paid subscription. Users should exercise caution, as bypassing subscription protections violates Spotify's terms of service and often introduces malware or account bans.",
+      "category": "programming",
+      "track": "programming-tech",
+      "trend_score": 66.13,
+      "status": "insufficient_research",
+      "reason": "chỉ 1 nguồn xác minh có toàn văn (< 2) — không viết bài thiếu căn cứ",
+      "sources": 1,
+      "file": "research/2027-01-02/nightdolphincomply69-spotify-premium-2027-free-way-spotify-premium-4af113/research.json"
+    },
+    {
+      "date": "2027-01-02",
       "slug": "pestopost-mcp-connect-your-ai-assistant-pestopost-draft-0676be",
       "title": "PestoPost/mcp: Connect your AI assistant to Pestopost: draft, schedule and review social media posts over MCP.",
       "category": "ai-tools",
@@ -1232,6 +2723,18 @@
       "reason": "Topic Analyst loại chủ đề: Chủ đề bị từ chối vì kho mã nguồn tự xác nhận không chứa mã nguồn ứng dụng mà chỉ lưu mô tả, các bước thiết lập và liên kết tới dịch vụ thương mại hosted (có dấu hiệu quảng bá sản phẩm trá hình trên GitHub). Ngoài ra, chỉ có duy nhất một nguồn từ chính nhà cung cấp nên thi",
       "sources": 5,
       "file": "research/2027-01-02/pestopost-mcp-connect-your-ai-assistant-pestopost-draft-0676be/research.json"
+    },
+    {
+      "date": "2027-01-02",
+      "slug": "prompt-engineering-toolkit-every-data-scientist-needs-2026-753ba2",
+      "title": "The Prompt Engineering Toolkit Every Data Scientist Needs in 2026",
+      "category": "prompt-engineering",
+      "track": "ai-prompt-automation",
+      "trend_score": 50.03,
+      "status": "skipped",
+      "reason": "Topic Analyst loại chủ đề: nội dung không còn mới/không còn đúng hoặc aHí đã đề cập (Prompt AI & Tự động hóa) — Chủ đề này không đáp ứng được yêu cầu về 'sản phẩm thật' và 'quy trình có thể thực thi' của tuyến Prompt AI & Tự động hóa. Nội dung mang tính chất lý thuyết tổng quát, thiếu các bước thực ",
+      "sources": 3,
+      "file": "research/2027-01-02/prompt-engineering-toolkit-every-data-scientist-needs-2026-753ba2/research.json"
     },
     {
       "date": "2027-01-02",
@@ -1247,6 +2750,18 @@
     },
     {
       "date": "2027-01-02",
+      "slug": "rebuilding-paypal-s-chargehound-one-week-with-coordinated-b1b5b5",
+      "title": "Rebuilding PayPal's Chargehound in One Week with a Coordinated Multi-Agent Workflow",
+      "category": "prompt-engineering",
+      "track": "ai-prompt-automation",
+      "trend_score": 51.34,
+      "status": "skipped",
+      "reason": "Topic Analyst loại chủ đề: nội dung không còn mới/không còn đúng hoặc aHí đã đề cập (Prompt AI & Tự động hóa) — Chủ đề chỉ mang tính chất báo cáo kết quả doanh nghiệp, thiếu tài liệu kỹ thuật, mã nguồn hoặc quy trình cụ thể để người đọc có thể thực hiện theo (không đáp ứng tiêu chí bắt buộc của tuyế",
+      "sources": 2,
+      "file": "research/2027-01-02/rebuilding-paypal-s-chargehound-one-week-with-coordinated-b1b5b5/research.json"
+    },
+    {
+      "date": "2027-01-02",
       "slug": "spacex-bi-muon-ai-doi-thu-huan-luyen-1da8fa",
       "title": "SpaceX bị tố 'mượn' AI đối thủ huấn luyện Grok, tỉ phú Elon Musk phản pháo gì?",
       "category": "ai-news",
@@ -1256,6 +2771,30 @@
       "reason": "Topic Analyst loại chủ đề: Chủ đề mang thiên hướng giật gân và tranh cãi tin đồn một chiều; dữ liệu nguồn cung cấp quá mỏng (chỉ vài dòng tóm tắt) và không có báo cáo hay phân tích kỹ thuật thực chất, không đủ chất liệu để xây dựng bài lập luận sâu 1.800–3.000 từ theo chuẩn tuyến Góc nhìn aHí.",
       "sources": 4,
       "file": "research/2027-01-02/spacex-bi-muon-ai-doi-thu-huan-luyen-1da8fa/research.json"
+    },
+    {
+      "date": "2027-01-02",
+      "slug": "terminal-first-steps-useful-commands-python-developers-833a85",
+      "title": "The Terminal: First Steps and Useful Commands for Python Developers",
+      "category": "programming",
+      "track": "daily-news",
+      "trend_score": 55.87,
+      "status": "insufficient_research",
+      "reason": "chỉ 1 nguồn xác minh có toàn văn (< 2) — không viết bài thiếu căn cứ",
+      "sources": 1,
+      "file": "research/2027-01-02/terminal-first-steps-useful-commands-python-developers-833a85/research.json"
+    },
+    {
+      "date": "2027-01-02",
+      "slug": "trung-quoc-phat-trien-card-hoa-co-vram-2c5c32",
+      "title": "Trung Quốc phát triển card đồ họa có VRAM gấp 3 lần RTX 5090",
+      "category": "ai-news",
+      "track": "daily-news",
+      "trend_score": 52.35,
+      "status": "skipped",
+      "reason": "Topic Analyst loại chủ đề: không có diễn biến mới trong 24 giờ qua — Chủ đề bị trộn hai sự việc không liên quan trong cùng cụm dữ liệu, trong đó sự việc chính không còn mới trong 24 giờ qua (đã được đưa từ 31/12/2026) và phần mô tả nguồn quá mỏng để dựng bài phân tích 1.800–3.000 từ. Ngoài ra, câu c",
+      "sources": 5,
+      "file": "research/2027-01-02/trung-quoc-phat-trien-card-hoa-co-vram-2c5c32/research.json"
     },
     {
       "date": "2027-01-02",

@@ -1,0 +1,5 @@
+# Nguồn và giấy phép của mẫu trích nguyên văn
+
+- `snippet-01.sh`: Mã mẫu trích nguyên văn từ github.com — alirezarezvani/claude-skills: 410 Claude Code skills & agent skills & plugins 120+ Agents, custom commands, 410+ skills, customizable… (S3), giấy phép MIT. URL: https://github.com/alirezarezvani/claude-skills (căn cứ giấy phép: giấy phép của repository (GitHub API))
+- `snippet-02.sh`: Mã mẫu trích nguyên văn từ github.com — alirezarezvani/claude-skills: 410 Claude Code skills & agent skills & plugins 120+ Agents, custom commands, 410+ skills, customizable… (S3), giấy phép MIT. URL: https://github.com/alirezarezvani/claude-skills (căn cứ giấy phép: giấy phép của repository (GitHub API))
+- `snippet-06.sh`: Mã mẫu trích nguyên văn từ github.com — alirezarezvani/claude-skills: 410 Claude Code skills & agent skills & plugins 120+ Agents, custom commands, 410+ skills, customizable… (S3), giấy phép MIT. URL: https://github.com/alirezarezvani/claude-skills (căn cứ giấy phép: giấy phép của repository (GitHub API))

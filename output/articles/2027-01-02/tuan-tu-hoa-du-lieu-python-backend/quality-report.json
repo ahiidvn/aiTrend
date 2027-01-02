@@ -1,0 +1,563 @@
+{
+  "article_id": "4f7ec25a854a",
+  "total_score": 86.5,
+  "criteria": {
+    "originality_added_value": {
+      "score": 18.0,
+      "max": 20.0,
+      "rationale": "Bài viết đưa ra góc nhìn sắc sảo khi phân định tuần tự hóa dữ liệu theo ranh giới kiến trúc hệ thống thay vì so sánh cú pháp đơn thuần, kèm các khuyến nghị phản biện thực tế."
+    },
+    "factual_accuracy": {
+      "score": 18.0,
+      "max": 20.0,
+      "rationale": "Mọi dữ kiện về HTTP, Node.js vàAwesome Python đều chính xác tuyệt đối theo nguồn được cung cấp, nêu rõ bối cảnh và giới hạn nguồn tin."
+    },
+    "research_quality": {
+      "score": 11.0,
+      "max": 15.0,
+      "rationale": "Xử lý và đối chiếu khéo léo giữa đặc tả HTTP (S1), mô hình xử lý stream/crypto của Node.js (S2) và phân loại thư viện Python (S3) để xây dựng luận điểm. [Python giới hạn 11: 3 nguồn xác minh]"
+    },
+    "expert_analysis": {
+      "score": 15.0,
+      "max": 15.0,
+      "rationale": "Phân tích rất sâu về cơ chế kỹ thuật như mtime=0 trong gzip để giữ ETag ổn định, bẫy bool là subclass của int trong Python JSON, xử lý trọng số q=0 và phòng ngừa timing attack với HMAC."
+    },
+    "practical_usefulness": {
+      "score": 8.5,
+      "max": 10.0,
+      "rationale": "Cung cấp 3 khối mã nguồn Python hoàn chỉnh, chạy được ngay: máy chủ HTTP thương lượng định dạng/gzip, hàm validate schema an toàn chống duplicate key/recursion, và script tự benchmark. [Python giới hạn 8.5: điểm rất cao nhưng không có trích dẫn bằng chứng kiểm chứng được trong bài]"
+    },
+    "writing_quality": {
+      "score": 7.0,
+      "max": 10.0,
+      "rationale": "Văn phong kỹ thuật sắc sảo, mạch lạc, chính kiến rõ ràng, hoàn toàn không có sáo ngữ hay khuôn mẫu AI. [Python giới hạn 7: lạm dụng bullet list]"
+    },
+    "seo_quality": {
+      "score": 9.0,
+      "max": 10.0,
+      "rationale": "Python: 10/10 (đạt các kiểm tra SEO kỹ thuật); AI: 9/10"
+    }
+  },
+  "checks": [
+    {
+      "name": "metadata_valid",
+      "passed": true,
+      "mandatory": true,
+      "details": "metadata hợp lệ",
+      "data": {}
+    },
+    {
+      "name": "meta_description_length",
+      "passed": true,
+      "mandatory": true,
+      "details": "144 ký tự (NFC): Việc lựa chọn tuần tự hóa dữ liệu Python nên dựa theo ranh giới hệ thống, ưu tiên JSON nén HTTP cho API và loại bỏ pickle từ mạng không tin cậy.",
+      "data": {
+        "length": 144
+      }
+    },
+    {
+      "name": "word_count",
+      "passed": false,
+      "mandatory": true,
+      "details": "5328 từ (yêu cầu 1800-3000, đếm theo khoảng trắng)",
+      "data": {
+        "word_count": 5328
+      }
+    },
+    {
+      "name": "no_duplicate",
+      "passed": true,
+      "mandatory": true,
+      "details": "không trùng lặp",
+      "data": {}
+    },
+    {
+      "name": "facts_sourced",
+      "passed": true,
+      "mandatory": true,
+      "details": "dữ kiện quan trọng đều có nguồn",
+      "data": {}
+    },
+    {
+      "name": "no_fabricated_citations",
+      "passed": true,
+      "mandatory": true,
+      "details": "mọi trích dẫn thuộc Source Registry",
+      "data": {}
+    },
+    {
+      "name": "code_safe_and_valid",
+      "passed": true,
+      "mandatory": true,
+      "details": "4 khối code/prompt đạt kiểm tra tĩnh",
+      "data": {
+        "dangerous": 0
+      }
+    },
+    {
+      "name": "no_copyright_violation",
+      "passed": true,
+      "mandatory": true,
+      "details": "không phát hiện vi phạm",
+      "data": {
+        "measured": false
+      }
+    },
+    {
+      "name": "html_valid_and_safe",
+      "passed": true,
+      "mandatory": true,
+      "details": "HTML hợp lệ, an toàn",
+      "data": {}
+    },
+    {
+      "name": "no_fabricated_experience",
+      "passed": true,
+      "mandatory": true,
+      "details": "không bịa đặt trải nghiệm",
+      "data": {}
+    },
+    {
+      "name": "text_integrity",
+      "passed": true,
+      "mandatory": true,
+      "details": "không có ký tự hỏng/chữ viết lạ trong văn xuôi",
+      "data": {}
+    },
+    {
+      "name": "research_sources",
+      "passed": true,
+      "mandatory": true,
+      "details": "3 nguồn xác minh (tối thiểu 2)",
+      "data": {}
+    },
+    {
+      "name": "ai_reviews_completed",
+      "passed": true,
+      "mandatory": true,
+      "details": "đủ kết quả phản biện và chấm điểm của AI",
+      "data": {}
+    },
+    {
+      "name": "critical_issues_resolved",
+      "passed": true,
+      "mandatory": true,
+      "details": "Critical Reviewer không nêu lỗi nghiêm trọng",
+      "data": {}
+    },
+    {
+      "name": "independent_content",
+      "passed": true,
+      "mandatory": true,
+      "details": "bài có lập luận và giá trị riêng, không phải bản viết lại nguồn",
+      "data": {}
+    },
+    {
+      "name": "no_internal_codes_published",
+      "passed": true,
+      "mandatory": true,
+      "details": "bài đăng không còn mã nguồn nội bộ",
+      "data": {}
+    },
+    {
+      "name": "no_unsafe_html_in_markdown",
+      "passed": true,
+      "mandatory": true,
+      "details": "Markdown không chứa HTML nguy hiểm",
+      "data": {}
+    },
+    {
+      "name": "technical_examples",
+      "passed": true,
+      "mandatory": true,
+      "details": "4 khối code, 0 khối prompt",
+      "data": {
+        "basis": "technical"
+      }
+    },
+    {
+      "name": "code_placeholders_resolved",
+      "passed": true,
+      "mandatory": true,
+      "details": "mọi placeholder [[CODE:Cn]] hợp lệ",
+      "data": {}
+    },
+    {
+      "name": "promised_examples_present",
+      "passed": true,
+      "mandatory": true,
+      "details": "không có câu dẫn tới đoạn mã bị thiếu",
+      "data": {}
+    },
+    {
+      "name": "prose_structure",
+      "passed": true,
+      "mandatory": true,
+      "details": "bài viết bằng đoạn văn có lập luận",
+      "data": {}
+    },
+    {
+      "name": "topic_relevance",
+      "passed": true,
+      "mandatory": true,
+      "details": "bài dùng 8/10 thuật ngữ của chủ đề (80%); thiếu: serialize data, python use python",
+      "data": {
+        "coverage": 0.8
+      }
+    },
+    {
+      "name": "topic_focus",
+      "passed": true,
+      "mandatory": false,
+      "details": "độ bám chủ đề 80%; thiếu: serialize data, python use python",
+      "data": {}
+    },
+    {
+      "name": "no_ai_boilerplate",
+      "passed": true,
+      "mandatory": true,
+      "details": "0 sáo ngữ, 0 dấu hiệu văn mẫu (ngưỡng chặn: 2)",
+      "data": {}
+    },
+    {
+      "name": "no_padding_repetition",
+      "passed": true,
+      "mandatory": true,
+      "details": "câu lặp ý: 0% số từ",
+      "data": {
+        "repeated": 0
+      }
+    },
+    {
+      "name": "title_length_advisory",
+      "passed": true,
+      "mandatory": false,
+      "details": "đạt",
+      "data": {}
+    },
+    {
+      "name": "originality_analysis_ratio",
+      "passed": true,
+      "mandatory": false,
+      "details": "tỉ lệ câu phân tích/giải thích độc lập = 88% (tối thiểu 35%)",
+      "data": {}
+    },
+    {
+      "name": "originality_source_balance",
+      "passed": true,
+      "mandatory": false,
+      "details": "nguồn được dựa vào nhiều nhất: S1 (64% trích dẫn, nguồn chính thức)",
+      "data": {}
+    },
+    {
+      "name": "originality_opening",
+      "passed": true,
+      "mandatory": false,
+      "details": "mở bài đi vào vấn đề",
+      "data": {}
+    },
+    {
+      "name": "originality_source_order",
+      "passed": true,
+      "mandatory": false,
+      "details": "S1: 9 tên riêng/số liệu xuất hiện theo đúng trình tự của nguồn (bao phủ 11% mốc của nguồn, 14% mốc trong đoạn tương ứng của bài đến từ nguồn này)",
+      "data": {}
+    },
+    {
+      "name": "published_text_clean",
+      "passed": true,
+      "mandatory": false,
+      "details": "không có lỗi trình bày sau khi bỏ mã nguồn",
+      "data": {}
+    },
+    {
+      "name": "critical_review_major_issues",
+      "passed": true,
+      "mandatory": false,
+      "details": "đạt",
+      "data": {}
+    },
+    {
+      "name": "technical_examples_quality",
+      "passed": true,
+      "mandatory": false,
+      "details": "mẫu nguồn đã chèn: không",
+      "data": {}
+    },
+    {
+      "name": "style_lists",
+      "passed": false,
+      "mandatory": false,
+      "details": "tỉ lệ dòng bullet/đoạn văn = 0.4",
+      "data": {}
+    },
+    {
+      "name": "style_paragraphs",
+      "passed": true,
+      "mandatory": false,
+      "details": "tỉ lệ đoạn một câu = 0.2",
+      "data": {}
+    },
+    {
+      "name": "style_cliches",
+      "passed": true,
+      "mandatory": false,
+      "details": "không có sáo ngữ",
+      "data": {}
+    },
+    {
+      "name": "style_ai_phrases",
+      "passed": true,
+      "mandatory": false,
+      "details": "cụm văn mẫu 0 (0/1.000 từ, ngưỡng 8): ; sáo ngữ cứng 0",
+      "data": {
+        "per_1k": 0.0,
+        "soft_per_1k": 0.0
+      }
+    },
+    {
+      "name": "style_opening_closing",
+      "passed": true,
+      "mandatory": false,
+      "details": "mở/kết bài và heading cụ thể",
+      "data": {}
+    },
+    {
+      "name": "style_heading_formula",
+      "passed": true,
+      "mandatory": false,
+      "details": "heading không theo khuôn công thức",
+      "data": {}
+    },
+    {
+      "name": "style_text_diagrams",
+      "passed": true,
+      "mandatory": false,
+      "details": "không có sơ đồ khung chữ trang trí",
+      "data": {}
+    },
+    {
+      "name": "style_sentence_openers",
+      "passed": true,
+      "mandatory": false,
+      "details": "3% câu mở bằng từ nối rập khuôn",
+      "data": {}
+    },
+    {
+      "name": "style_rhetorical_questions",
+      "passed": true,
+      "mandatory": false,
+      "details": "0 câu hỏi tu từ, ở 0/8 mục",
+      "data": {}
+    },
+    {
+      "name": "style_hedging",
+      "passed": true,
+      "mandatory": false,
+      "details": "0 cụm rào đón (0/1.000 từ)",
+      "data": {}
+    },
+    {
+      "name": "style_intensifiers",
+      "passed": true,
+      "mandatory": false,
+      "details": "1 từ nhấn mạnh/cường điệu (0.2/1.000 từ): hoàn toàn",
+      "data": {}
+    },
+    {
+      "name": "vague_evidence",
+      "passed": true,
+      "mandatory": false,
+      "details": "không có viện dẫn mơ hồ kiểu 'nhiều chuyên gia/thực tế cho thấy' thiếu nguồn",
+      "data": {}
+    },
+    {
+      "name": "technical_terms_sourced",
+      "passed": false,
+      "mandatory": false,
+      "details": "tên API/cờ/tệp/thư viện không có trong nguồn nào (có thể bịa hoặc gõ sai): application/octet-stream, /orders-json, /orders-csv, SHA-256, -gzip, -identity",
+      "data": {}
+    },
+    {
+      "name": "style_formatting",
+      "passed": true,
+      "mandatory": false,
+      "details": "14 cụm in đậm (2.8/1.000 từ), 0 emoji",
+      "data": {}
+    },
+    {
+      "name": "depth_specifics",
+      "passed": true,
+      "mandatory": false,
+      "details": "mọi mục đều có chi tiết cụ thể",
+      "data": {}
+    },
+    {
+      "name": "depth_argument",
+      "passed": true,
+      "mandatory": false,
+      "details": "các mục có nhận định và lý lẽ",
+      "data": {}
+    },
+    {
+      "name": "voice_editorial_stance",
+      "passed": true,
+      "mandatory": false,
+      "details": "7 câu nêu nhận định/khuyến nghị có chủ kiến (tối thiểu 2)",
+      "data": {}
+    },
+    {
+      "name": "voice_self_reference",
+      "passed": true,
+      "mandatory": false,
+      "details": "chính kiến nằm trong lập luận, không lạm dụng tự xưng",
+      "data": {}
+    },
+    {
+      "name": "attribution_verified",
+      "passed": true,
+      "mandatory": false,
+      "details": "mọi viện dẫn đều có trong nguồn",
+      "data": {}
+    },
+    {
+      "name": "ai_review_evidence",
+      "passed": false,
+      "mandatory": false,
+      "details": "điểm rất cao không kèm trích dẫn bằng chứng có thật trong bài: Practical Usefulness",
+      "data": {}
+    },
+    {
+      "name": "code_heuristics",
+      "passed": true,
+      "mandatory": false,
+      "details": "đạt",
+      "data": {}
+    },
+    {
+      "name": "editorial_minimum",
+      "passed": true,
+      "mandatory": true,
+      "details": "1 tiêu chuẩn biên tập chưa đạt (ngưỡng chặn 3)",
+      "data": {}
+    }
+  ],
+  "ai_review": {
+    "originality_added_value": 18.0,
+    "factual_accuracy": 18.0,
+    "research_quality": 14.0,
+    "expert_analysis": 15.0,
+    "practical_usefulness": 10.0,
+    "writing_quality": 9.0,
+    "seo_quality": 9.0,
+    "rationale": {
+      "originality_added_value": "Bài viết đưa ra góc nhìn sắc sảo khi phân định tuần tự hóa dữ liệu theo ranh giới kiến trúc hệ thống thay vì so sánh cú pháp đơn thuần, kèm các khuyến nghị phản biện thực tế.",
+      "factual_accuracy": "Mọi dữ kiện về HTTP, Node.js vàAwesome Python đều chính xác tuyệt đối theo nguồn được cung cấp, nêu rõ bối cảnh và giới hạn nguồn tin.",
+      "research_quality": "Xử lý và đối chiếu khéo léo giữa đặc tả HTTP (S1), mô hình xử lý stream/crypto của Node.js (S2) và phân loại thư viện Python (S3) để xây dựng luận điểm.",
+      "expert_analysis": "Phân tích rất sâu về cơ chế kỹ thuật như mtime=0 trong gzip để giữ ETag ổn định, bẫy bool là subclass của int trong Python JSON, xử lý trọng số q=0 và phòng ngừa timing attack với HMAC.",
+      "practical_usefulness": "Cung cấp 3 khối mã nguồn Python hoàn chỉnh, chạy được ngay: máy chủ HTTP thương lượng định dạng/gzip, hàm validate schema an toàn chống duplicate key/recursion, và script tự benchmark.",
+      "writing_quality": "Văn phong kỹ thuật sắc sảo, mạch lạc, chính kiến rõ ràng, hoàn toàn không có sáo ngữ hay khuôn mẫu AI.",
+      "seo_quality": "Tiêu đề và hệ thống H2/H3 phân cấp logic, chèn từ khóa chính tự nhiên và đáp ứng chính xác search intent của lập trình viên backend."
+    },
+    "evidence": {
+      "originality_added_value": "Ranh giới hệ thống mới là thứ quyết định định dạng dữ liệu, không phải sự tiện tay của câu lệnh gọi thư viện trong một hàm Python đơn lẻ.",
+      "factual_accuracy": "Mô hình cổ điển của HTTP yêu cầu client chủ động mở kết nối gửi yêu cầu rồi đợi server phản hồi",
+      "research_quality": "Trong danh mục cộng đồng Awesome Python, mục Serialization được xếp dưới nhóm Database & Storage, tách biệt với Web Frameworks, Web APIs, HTTP Clients, Data Validation và Security",
+      "expert_analysis": "Đặt mtime=0 đảm bảo hai lần nén cùng một payload tạo ra chuỗi byte giống hệt nhau.",
+      "practical_usefulness": "Hàm parse_and_validate_order giới hạn kích thước byte trước khi giải mã, chặn JSON lồng quá sâu qua RecursionError",
+      "writing_quality": "Nó chỉ bùng phát khi API cần xuất cùng một tài nguyên dưới nhiều biểu diễn, khi chi phí băng thông tăng lên, hoặc khi một gói dữ liệu từ mạng đi thẳng vào bộ giải tuần tự hóa có khả năng thực thi mã.",
+      "seo_quality": "Với bài toán tuần tự hóa dữ liệu Python, câu hỏi đúng không phải định dạng nào nhanh nhất hay gọn nhất trên lý thuyết, mà là mỗi tầng kiến trúc cần hợp đồng dữ liệu gì."
+    },
+    "is_rewrite_of_source": false,
+    "unsupported_claims": [],
+    "factual_concerns": [],
+    "copyright_concerns": [],
+    "must_fix": []
+  },
+  "critical_review": {
+    "verdict": "pass",
+    "paraphrase_risk": "low",
+    "paraphrase_evidence": [],
+    "issues": [],
+    "unsupported_claims": [],
+    "logic_gaps": [],
+    "repetition": [],
+    "strengths": [
+      "Luận điểm kiến trúc sắc bén, phân tách rõ 4 ranh giới hệ thống và gắn chặt quyết định chọn định dạng với hợp đồng giao thức HTTP (Content-Type, thương lượng Accept, Vary, ETag tất định và nén HTTP).",
+      "Tuân thủ nghiêm ngặt nguyên tắc trung thực biên tập: chủ động nêu rõ giới hạn bộ nguồn S1–S3, không bịa đặt số liệu benchmark hay gán nội dung cho bài gốc chưa được xác minh.",
+      "Bộ mã Python 3 minh họa hoàn chỉnh, chạy được ngay bằng thư viện chuẩn, xử lý chính xác các trường hợp biên như trọng số q=0 trong thương lượng header, mtime=0 cho gzip, chặn khóa trùng JSON và kiểm chứng chữ ký HMAC-SHA256 theo thời gian hằng.",
+      "Thể hiện đầy đủ 5 chữ ký biên tập aHí: luận điểm dứt khoát ngay mở bài, nhận định sâu sắc về ranh giới an toàn tầng ứng dụng so với bảo mật tầng HTTP, phản biện công bằng về chi phí CPU/kiểu dữ liệu chặt, khuyến nghị hành động theo nhóm độc giả và các mốc điều kiện đảo ngược quyết định."
+    ]
+  },
+  "passed": false,
+  "status": "needs_review",
+  "revision_count": 1,
+  "failure_reasons": [
+    "word_count: 5328 từ (yêu cầu 1800-3000, đếm theo khoảng trắng)"
+  ],
+  "manual_review_items": [
+    "Kiểm tra lại các dữ kiện, số liệu và trích dẫn quan trọng với nguồn gốc.",
+    "Rà soát nhận định chuyên môn và mọi đoạn code/prompt trước khi xuất bản.",
+    "Code chỉ được kiểm tra tĩnh (cú pháp/an toàn) — chưa chạy thử thực tế."
+  ],
+  "threshold": 85.0,
+  "note": "Quality Score là chỉ số nội bộ, không phải điểm đánh giá của Google.",
+  "seo_package": {
+    "title": "Chọn định dạng tuần tự hóa dữ liệu Python cho kiến trúc backend",
+    "title_alternatives": [
+      "Cách chọn tuần tự hóa dữ liệu Python theo ranh giới hệ thống",
+      "Tối ưu tuần tự hóa dữ liệu Python cho API và hệ thống lưu trữ"
+    ],
+    "slug": "tuan-tu-hoa-du-lieu-python-backend",
+    "meta_description_candidates": [
+      "Việc lựa chọn tuần tự hóa dữ liệu Python nên dựa theo ranh giới hệ thống, ưu tiên JSON nén HTTP cho API và loại bỏ pickle từ mạng không tin cậy.",
+      "Giải pháp tối ưu tuần tự hóa dữ liệu Python là kết hợp văn bản chuẩn hóa với nén HTTP ở tầng giao vận và kiểm chứng dữ liệu ở tầng ứng dụng.",
+      "Backend nên phân tách quy định tuần tự hóa dữ liệu Python theo ranh giới: dùng HTTP nén cho API, Parquet cho phân tích và cấm pickle từ mạng.",
+      "Nhóm phát triển backend chỉ nên đổi tuần tự hóa dữ liệu Python sang nhị phân khi kết quả tự đo cho thấy nút thắt thực tế ở CPU hoặc băng thông.",
+      "Tối ưu tuần tự hóa dữ liệu Python bằng cách tận dụng Content-Type, Accept và nén gzip của giao thức HTTP trước khi thay đổi cú pháp mã nguồn.",
+      "Xây dựng hạ tầng tuần tự hóa dữ liệu Python an toàn bằng cách tách lớp kiểm chứng schema đầu vào và ký HMAC cho gói dữ liệu trao đổi nội bộ."
+    ],
+    "primary_keyword": "tuần tự hóa dữ liệu Python",
+    "secondary_keywords": [
+      "serialization Python",
+      "định dạng HTTP payload",
+      "so sánh JSON CSV Parquet",
+      "Protocol Buffers Python",
+      "rủi ro bảo mật pickle"
+    ],
+    "long_tail_keywords": [
+      "chọn định dạng tuần tự hóa dữ liệu cho API Python",
+      "nén gzip HTTP payload Python Content-Type Accept",
+      "khi nào dùng JSON thay vì Protocol Buffers trong Python",
+      "tại sao không dùng pickle cho dữ liệu HTTP không tin cậy"
+    ],
+    "related_entities": [
+      "Python",
+      "HTTP",
+      "MIME",
+      "Content-Type",
+      "Accept",
+      "JSON",
+      "CSV",
+      "Parquet",
+      "Protocol Buffers",
+      "pickle",
+      "gzip",
+      "MDN Web Docs",
+      "Awesome Python"
+    ],
+    "search_intent": "informational",
+    "tags": [
+      "Lập trình",
+      "Python",
+      "Backend",
+      "API"
+    ],
+    "excerpt": "Khung quyết định chọn tuần tự hóa dữ liệu Python theo ranh giới kiến trúc backend: ưu tiên văn bản nén HTTP và kiểm chứng schema, hạn chế nhị phân và cấm pickle qua mạng.",
+    "internal_link_ids": [],
+    "featured_image_prompt": "A sleek modern conceptual 3D illustration of server architecture data flow, showing transparent data packets being formatted into JSON and compressed streams along glowing network pipelines, dark tech aesthetic, cyan and indigo lighting, clean design, no text, no logo.",
+    "featured_image_alt": "Minh họa kiến trúc luồng dữ liệu tuần tự hóa và nén thông điệp trong hệ thống backend Python",
+    "heading_suggestions": [],
+    "readability_notes": []
+  }
+}
